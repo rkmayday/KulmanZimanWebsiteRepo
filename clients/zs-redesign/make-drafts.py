@@ -8,7 +8,7 @@ J = lambda d: json.dumps(d, separators=(',', ':'))
 def K(d, m=None, at=None):
     return f" data-k='{J(d)}'" + (f" data-km='{J(m)}'" if m else '') + (f' data-at="{at}"' if at else '')
 
-DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'start': 'zs-start'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
+DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'start': 'zs-start', 'ryder': 'zs-ryder'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
@@ -30,7 +30,7 @@ TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="
 def foot():
     links = ''.join(f'<a href="{link(k)}">{n}</a>' for k, n in [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('ryder', 'Ryder Ziman'), ('help', 'Help'), ('legal', 'Legal')])
     return f'<footer><div class="wrap"><span>© Ziman Sites</span><nav>{links}</nav></div></footer>'
-SCENES = {'pricing': 'pages', 'start': 'pages', 'portfolio': 'cloud', 'about': 'about', 'help': 'help', 'affiliates': 'coins', 'legal': 'docs'}   # each page's own 3D centerpiece (the ZS is Home only)
+SCENES = {'ryder': 'founder', 'pricing': 'pages', 'start': 'pages', 'portfolio': 'cloud', 'about': 'about', 'help': 'help', 'affiliates': 'coins', 'legal': 'docs'}   # each page's own 3D centerpiece (the ZS is Home only)
 def page(title, desc, body, css='', name='page'):
     return f'''<!doctype html>
 <html lang="en">
@@ -474,12 +474,12 @@ print('wrote zs-about')
 
 # ---------------- Help, Affiliates, Legal: the live pages' exact wording, in the new look ----------------
 import re as _re
-def carried(page_name):
+def carried(page_name, keep_head=False):
     """The live page's main content (built output, so emails and links are filled in), minus its old header and icons,
     with links pointing at the drafts where a draft exists."""
     s = (ROOT / 'dist-mono' / f'{page_name}.html').read_text()
     m = s[s.index('<main'):s.index('</main>')]; m = m[m.index('>') + 1:]
-    m = _re.sub(r'<section class="page-head".*?</section>', '', m, count=1, flags=_re.S)
+    if not keep_head: m = _re.sub(r'<section class="page-head".*?</section>', '', m, count=1, flags=_re.S)
     m = _re.sub(r'<img class="(?:eb-ico|g-ico)"[^>]*>', '', m)
     m = _re.sub(r'<div class="pfield[^"]*"[^>]*></div>', '', m)
     m = _re.sub(r'\?v=[0-9a-f]{8}', '', m)
@@ -605,6 +605,35 @@ def start():
     return page('Ziman Sites — Get Started Draft', 'Draft of the new Ziman Sites get started page.', body, PRICING_CSS, 'start')
 (ROOT / 'src/samples/zs-start.html').write_text(start())
 print('wrote zs-start')
+
+# ---------------- Ryder Ziman (unlisted: linked from About and every footer) ----------------
+RYDER_CSS = '''
+.rz-hero{position:relative;min-height:calc(100 * var(--vh, 1vh));display:flex;flex-direction:column;padding:calc(var(--navh) + 10px) 0 clamp(26px,5vh,60px)}
+.rz-hero .lslot{flex:1;min-height:200px}
+.rz-name{font:900 clamp(3.4rem,min(15vw,21vh),15rem)/.82 var(--d);letter-spacing:-.06em;text-align:center;text-transform:uppercase}
+.rz-name span:last-child{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7)}
+.rz-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:20px;font:500 12px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.rz-sub b{color:#fff;font-weight:500}
+.carry.rz{--paper:#0b0b0b;--paper-2:#161616;--paper-3:#202020;--ink:#fff;--ink-2:#d2d2d2;--ink-3:#9c9c9c;--ink-4:#6e6e6e;--line:#262626;--line-2:#343434;--font-display:var(--d);--font-sans:var(--d);--font-mono:var(--m);--r:22px;color:#fff}
+.carry.rz .page-head{padding-block:clamp(40px,8vh,90px)}
+.carry.rz .back{display:none}
+.carry.rz .eb-ico{display:none}
+'''
+def ryder():
+    body = f'''<section class="rz-hero"{K({"lx": 0, "ly": .12, "ls": .6, "lry": 0, "dust": .6}, {"ly": .16})}>
+  <div class="lslot" aria-hidden="true"></div>
+  <div class="wrap"><h1 class="rz-name" aria-label="Ryder Ziman"><span data-split>Ryder</span><span>Ziman</span></h1>
+    <p class="rz-sub"><span>CEO &amp; Founder, <b>Ziman Sites</b></span><span>Tech entrepreneur</span><span>Founded <b>Nov 12, 2026</b></span></p></div>
+</section>
+<div class="carry rz"{K({"lx": 0, "ly": .66, "ls": .3, "lry": 6.2, "lo": 0, "dust": .3}, at="top")}>
+{carried('ryderziman', keep_head=True)}
+</div>
+<script>__RZJS__
+document.addEventListener('click', e => {{ const b = e.target.closest('[data-copy]'); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => {{ const o = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = o, 1500); }}).catch(() => {{}}); }});
+</script>'''
+    return page('Ryder Ziman — Draft', 'Draft of the new Ryder Ziman page.', body, RYDER_CSS, 'ryder').replace('</head>', '<link rel="stylesheet" href="{{ASSETS}}zs-ryder.css">\n</head>', 1)
+(ROOT / 'src/samples/zs-ryder.html').write_text(ryder().replace('__RZJS__', (ROOT / 'clients/zs-redesign/ryder-live.js').read_text()))
+print('wrote zs-ryder')
 
 # the home draft's menu points at the drafts that exist
 h = ROOT / 'src/samples/zs-draft.html'; s = h.read_text()

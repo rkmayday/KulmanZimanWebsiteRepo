@@ -149,6 +149,18 @@
     const bs = defs.map(([tx, li, x, y, sc]) => { const m = new T.Mesh(new T.PlaneGeometry(1.6 * sc, 1.1 * sc), new T.MeshBasicMaterial({ map: bub(tx, li), transparent: true, side: T.DoubleSide, toneMapped: false })); sceneMats.push(m.material); m.userData = { x, y }; logo.add(m); return m; });
     sceneTick = t => { const s2 = still() ? 0 : 1; bs.forEach((m, i) => { m.position.set(m.userData.x + Math.sin(t * .6 + i) * .12 * s2, m.userData.y + Math.sin(t * .9 + i * 1.7) * .14 * s2, Math.cos(t * .5 + i) * .4 * s2); m.rotation.set(0, Math.sin(t * .4 + i) * .25 * s2, Math.sin(t * .5 + i) * .05 * s2); }); };
   }
+
+  if (SCENE === 'founder') {
+    // Ryder's photo at the center; every demo site he built orbits around him (tilted ring), turning with time and the scroll
+    const ph = new T.Mesh(new T.PlaneGeometry(2.2, 2.75), (() => { const m = new T.MeshBasicMaterial({ map: loadTex(ASSETS + 'ryder-ziman.jpg'), alphaMap: cvTex(220, 275, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; rr(g, 0, 0, w, h, 16); g.fill(); }), transparent: true, side: T.DoubleSide, toneMapped: false }); sceneMats.push(m); return m; })());
+    logo.add(ph);
+    const shots = ['joule.jpg?v=21', 'aurel.jpg?v=20', 'synthra.jpg?v=20', 'afterglow.jpg?v=20', 'ember-roast.jpg?v=20', 'deduction.jpg?v=20', 'ironpath.jpg?v=20'];
+    const ring = new T.Group(); ring.rotation.set(.32, 0, -.1); logo.add(ring);
+    const ps = shots.map(sh => { const m = new T.Mesh(new T.PlaneGeometry(1.5, .94), panelMat(loadTex(ASSETS + 'shots/' + sh))); ring.add(m); return m; });
+    sceneTick = (t, k, sp) => { const a0 = (still() ? 0 : t * .22) + sp * 6; ph.rotation.set(0, Math.sin(t * .5) * (still() ? 0 : .12), 0);
+      ps.forEach((m, i) => { const a = a0 + i / ps.length * Math.PI * 2; m.position.set(Math.sin(a) * 2.9, 0, Math.cos(a) * 1.7); m.rotation.set(0, a, 0); m.renderOrder = Math.round(Math.cos(a) * 10) + 10; });
+      ph.renderOrder = 10; };
+  }
   if (SCENE !== 'home') setTimeout(() => done('logo'), 50);
   let sceneA = 1;
   // a soft white glow under the front panel
