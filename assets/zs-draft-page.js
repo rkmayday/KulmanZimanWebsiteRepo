@@ -3,6 +3,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('scroll', () => $('.nav').classList.toggle('stuck', scrollY > 20), { passive: true });
+  // ---------- menu on small screens ----------
+  const burger = $('.burger');
+  burger && burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', String(o)); });
+  $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+  // ---------- black / white mode and the custom cursor (remembered on this device) ----------
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const html = document.documentElement;
+  const setLight = on => { html.classList.toggle('light', on); $$('[data-tg=light]').forEach(b => b.setAttribute('aria-pressed', String(on))); store('zs-light', on ? '1' : '0'); };
+  const fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let dot, ring;
+  const setCur = on => { on = on && fineP && !reduce; html.classList.toggle('has-cur', on); $$('[data-tg=cursor]').forEach(b => b.setAttribute('aria-pressed', String(on))); store('zs-cursor', on ? '1' : '0'); };
+  if (fineP) {
+    dot = document.createElement('div'); dot.className = 'cur-dot'; ring = document.createElement('div'); ring.className = 'cur-ring'; document.body.append(dot, ring);
+    let x = -100, y = -100, rx = -100, ry = -100;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.translate = x + 'px ' + y + 'px';
+      html.classList.toggle('cur-hot', !!(e.target.closest && e.target.closest('a,button,summary,input,label,.idc,.tier,.tool'))); }, { passive: true });
+    const follow = () => { rx += (x - rx) * .22; ry += (y - ry) * .22; ring.style.translate = rx + 'px ' + ry + 'px'; requestAnimationFrame(follow); }; follow();
+    document.addEventListener('mouseleave', () => html.classList.remove('has-cur-in'));
+  }
+  $$('[data-tg=light]').forEach(b => b.addEventListener('click', () => setLight(!html.classList.contains('light'))));
+  $$('[data-tg=cursor]').forEach(b => b.addEventListener('click', () => setCur(!html.classList.contains('has-cur'))));
+  setLight(store('zs-light') === '1'); setCur(store('zs-cursor') !== '0');
+
   // loading screen
   const ld = $('.ld'), root = document.documentElement; let real = 0, shown = 0, finished = false; const tStart = performance.now();
   addEventListener('zs:progress', e => { real = Math.max(real, e.detail); });

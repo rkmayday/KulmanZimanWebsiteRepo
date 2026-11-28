@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 28, 2026 (after v360).
+Last updated: Nov 28, 2026 (after v361).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 28, 2026 (after v360).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v360.**
+- **Latest version: v361.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -93,7 +93,8 @@ Last updated: Nov 28, 2026 (after v360).
 - One fixed 3D scene: a chrome ZS extruded from assets/kz-logo.svg; each section has an empty .lslot the logo is fitted into (works at every screen size); a showroom ring of 4 demos (Joule, Aurel, Synthra, Afterglow); Joule as the featured build; industries panels; process; pricing; final call. No founder section on Home (Ryder's call).
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
-- Done so far: Home (/samples/zs-draft), Pricing (/samples/zs-pricing). Next: Portfolio, About, Help, Get started, Affiliates, Legal, Ryder Ziman page.
+- Done so far: Home (/samples/zs-draft), Pricing (/samples/zs-pricing).
+- Ryder's notes (Nov 28): black/white mode switch (done: html.light flips the page, images keep colors), custom cursor switch (done), phone menu with every page (done), phone ZS glitch (fixed: phones only re-measure on width change), Portfolio "Our clients" as interactive boxes with logo, name, site link, the Ryder Ziman page must be "the coolest shit of all time", and he asked about other ways to get his photos on Google (besides TikTok, Insta, FB, YouTube, zimansites). Next: Portfolio, About, Help, Get started, Affiliates, Legal, Ryder Ziman page.
 
 ## To do next (Ryder, Nov 28)
 - Look at the top 10 most common industries for small-business websites and make sure there's a demo site for each one.

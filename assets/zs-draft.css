@@ -192,3 +192,41 @@ html.loading,html.loading body{overflow:hidden}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.sp > i,.rv{transform:none!important;opacity:1!important;transition:none!important}.scrollcue i,.si-name span{animation:none}}
+
+/* ===== menu on small screens: a button opens every page ===== */
+.burger{display:none;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);place-items:center}
+.burger span{display:block;width:16px;height:1.5px;margin:3px auto;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menu-open .burger span:first-child{transform:translateY(2.25px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-2.25px) rotate(-45deg)}
+.drawer{position:fixed;inset:var(--navh) 0 auto 0;z-index:29;max-height:calc(100dvh - var(--navh));overflow:auto;padding:10px max(22px,env(safe-area-inset-left)) 28px;background:rgba(5,5,6,.96);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line),0 40px 60px -30px rgba(0,0,0,.8);transform:translateY(-12px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.menu-open .drawer{transform:none;opacity:1;pointer-events:auto}
+.drawer a{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;font:700 1.35rem var(--d);letter-spacing:-.02em}
+.drawer a::after{content:"→";color:var(--mut);font-weight:400}
+.drawer a[aria-current=page]{color:#fff}.drawer a[aria-current=page]::after{content:"•";color:#fff}
+.drawer .tg-row{display:flex;gap:10px;margin-top:18px}
+.drawer .btn{margin-top:18px;width:100%}
+@media (max-width:860px){.burger{display:grid}.nav .btn.top-cta{display:none}}
+@media (min-width:861px){.drawer{display:none}}
+.nav-r{display:flex;align-items:center;gap:8px}
+/* ===== the two switches: black or white, and the custom cursor ===== */
+.tg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 10px;border:0;border-radius:99px;cursor:pointer;color:var(--fg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font:600 12px var(--d);transition:background .25s}
+@media (hover:hover){.tg:hover{background:rgba(255,255,255,.12)}}
+.tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tg .sw{position:relative;width:28px;height:16px;border-radius:99px;background:rgba(255,255,255,.2);transition:background .25s}
+.tg .sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.tg[aria-pressed=true] .sw{background:#fff}.tg[aria-pressed=true] .sw::after{background:#050506;transform:translateX(12px)}
+.tg .lbl{display:none}
+.drawer .tg{flex:1;justify-content:space-between;height:48px;padding:0 14px}.drawer .tg .lbl{display:inline}
+@media (max-width:1100px){.nav-r .tg{display:none}}
+/* white mode: the whole page flips to white, while photos, screenshots, videos and the 3D scene keep their real colors */
+html.light{filter:invert(1) hue-rotate(180deg);background:#fafaf8}
+html.light img,html.light video,html.light .zs-3d,html.light .keep{filter:invert(1) hue-rotate(180deg)}
+html.light .nav .brand img,html.light .ld-in img{filter:brightness(0) invert(1)}
+html{transition:filter .5s}
+/* the custom cursor: a dot that inverts what it passes over, and a ring over anything clickable */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .25s}
+.cur-dot{width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;box-shadow:inset 0 0 0 1.5px #fff;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.has-cur .cur-dot{opacity:1}
+.has-cur.cur-hot .cur-ring{opacity:1;transform:scale(1)}.has-cur.cur-hot .cur-dot{transform:scale(.5)}
+.has-cur,.has-cur a,.has-cur button,.has-cur input,.has-cur summary{cursor:none}

@@ -12,15 +12,20 @@ DRAFTS = {'pricing': 'zs-pricing'}                     # pages that have a draft
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
-    return '{{P:' + {'pricing': 'products', 'start': 'get-started'}.get(page, page) + '}}'
+    return '{{P:' + {'pricing': 'products', 'start': 'get-started', 'ryder': 'ryderziman'}.get(page, page) + '}}'
 def nav(cur):
     items = [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('help', 'Help')]
     lis = ''.join(f'<li><a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a></li>' for k, n in items)
+    every = [('home', 'Home'), ('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('ryder', 'Ryder Ziman'), ('affiliates', 'Affiliates'), ('help', 'Help'), ('legal', 'Legal')]
+    drawer = ''.join(f'<a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in every)
     return f'''<header class="nav"><div class="wrap">
   <a class="brand" href="{link('home')}" aria-label="Ziman Sites home"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a>
   <nav aria-label="Main"><ul>{lis}</ul></nav>
-  <a class="btn" href="{link('start')}">Get started</a>
-</div></header>'''
+  <div class="nav-r">{TOGGLES}<a class="btn top-cta" href="{link('start')}">Get started</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="All pages">{drawer}<div class="tg-row">{TOGGLES}</div><a class="btn" href="{link('start')}">Get started</a></nav>'''
+TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
+           '<button class="tg" data-tg="cursor" aria-pressed="true" aria-label="Custom cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="lbl">Custom cursor</span><span class="sw"></span></button>')
 def foot():
     links = ''.join(f'<a href="{link(k)}">{n}</a>' for k, n in [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('help', 'Help'), ('legal', 'Legal')])
     return f'<footer><div class="wrap"><span>© Ziman Sites</span><nav>{links}</nav></div></footer>'
