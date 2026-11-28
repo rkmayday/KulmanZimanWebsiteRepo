@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Draft of the new Ziman Sites home page.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<title>Ziman Sites — Home Page Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Ziman Sites home page, v2 DRAFT: black and white, one 3D scene behind the page (assets/zs-draft.js) */
+:root{--bg:#050506;--fg:#f5f5f3;--mut:rgba(245,245,243,.62);--line:rgba(255,255,255,.12);--glass:rgba(12,12,14,.55);--navh:72px;color-scheme:dark;
+  --d:"Inter Tight",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--d);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left))}
+.k{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--m);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.k::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.lede{color:var(--mut);font-size:clamp(1.02rem,1.3vw,1.18rem);max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;font:700 15px var(--d);
+  background:#fff;color:#050506;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px -12px rgba(255,255,255,.45)}.btn.ghost:hover{box-shadow:inset 0 0 0 1px #fff}}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+
+/* the 3D layer, the studio light behind it, and a fine grain */
+.zs-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 55% at 50% 0%,rgba(255,255,255,.07),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(255,255,255,.05),transparent 70%),#050506}
+.zs-bg::after{content:"";position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.zs-3d{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.zs-3d.on{opacity:1}
+main,footer{position:relative;z-index:2}
+
+/* menu */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--navh);transition:background .4s,box-shadow .4s}
+.nav.stuck{background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav .brand img{height:15px;width:auto;filter:invert(1)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:9px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.93rem;color:var(--mut);transition:color .25s}
+@media (hover:hover){.nav ul a:hover{color:#fff}}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+@media (max-width:860px){.nav ul{display:none}}
+.draft{position:fixed;left:14px;bottom:14px;z-index:40;padding:8px 13px;border-radius:99px;font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:#050506;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+
+/* hero */
+.hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:end;padding:calc(var(--navh) + 20px) 0 clamp(34px,7vh,80px)}
+.hero h1{font-size:clamp(2.8rem,8.6vw,8.8rem);max-width:13ch}
+.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 60px;margin-top:26px}
+.hero .k{margin-bottom:18px}
+.scrollcue{display:inline-flex;align-items:center;gap:12px;font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.scrollcue i{width:1px;height:44px;background:linear-gradient(#fff,transparent);animation:sc 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* chapters: text on one side, the logo on the other */
+.ch{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 60px}
+.ch .col{max-width:min(560px,47%)}
+.ch .col.r{margin-left:auto}
+.ch h2{font-size:clamp(2.2rem,5vw,4.6rem)}
+.ch .lede{margin-top:20px}
+.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line)}
+.ticks b{display:block;font-weight:700}
+.ticks span{color:var(--mut);font-size:.94rem}
+.ticks i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:700 12px var(--m);font-style:normal}
+@media (max-width:760px){
+  .ch{align-items:end}
+  .ch .col,.ch .col.r{max-width:none;margin:0;padding:22px;border-radius:24px;background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+}
+/* big words that fill in as you read */
+.sw{color:rgba(255,255,255,.16)}
+.sw span{transition:color .3s}
+.sw span.on{color:#fff}
+
+/* the showroom: the page holds still while the ring of demo sites turns */
+.show{position:relative;height:calc(100 * var(--vh, 1vh) * 6)}
+.show-pin{position:sticky;top:0;height:calc(100 * var(--vh, 1vh));overflow:hidden}
+.show-head{position:absolute;left:0;right:0;top:calc(var(--navh) + 22px);text-align:center}
+.show-head h2{font-size:clamp(1.6rem,3vw,2.6rem);margin-top:10px}
+.show-info{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px)}
+.show-info .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}
+.si-count{font:500 12px var(--m);letter-spacing:.2em;color:var(--mut)}
+.si-count b{color:#fff}
+.si-name{font:800 clamp(2.4rem,6vw,5.4rem)/.9 var(--d);letter-spacing:-.05em;margin:8px 0 10px}
+.si-ind{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.si-desc{color:var(--mut);max-width:40ch;margin-top:10px}
+.si-feat{display:none;margin-left:10px;padding:5px 10px;border-radius:99px;background:#fff;color:#050506;font:700 10px var(--m);letter-spacing:.12em;vertical-align:3px}
+.si-feat.on{display:inline-block}
+.si-bar{display:flex;gap:6px;margin-top:16px}.si-bar i{width:24px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .3s,width .3s}.si-bar i.on{background:#fff;width:40px}
+.si-name span{display:inline-block;animation:siIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes siIn{0%{transform:translateY(40%);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:none}}
+.show-list{display:none}
+/* without 3D the demos are a plain grid */
+.zs-no3d .show{height:auto}.zs-no3d .show-pin{position:relative;height:auto;padding-block:120px 40px}.zs-no3d .show-info,.zs-no3d .show-head{position:static}
+.zs-no3d .show-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;list-style:none;padding:0;margin:30px auto}
+.zs-no3d .show-list a{display:block;text-decoration:none;font-weight:700}.zs-no3d .show-list img{border-radius:14px;margin-bottom:8px}
+
+/* the featured build */
+.feat .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.feat .chips span{padding:7px 12px;border-radius:99px;font:500 11px var(--m);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.feat .tag{display:inline-block;margin-bottom:16px;padding:7px 12px;border-radius:99px;background:#ff2e8a;color:#050506;font:700 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 30px -4px #ff2e8a}
+
+/* process: three rounds of refinement */
+.steps3{display:grid;gap:12px;margin-top:30px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:20px 22px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line);
+  opacity:.35;transform:translateX(-10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.step.on{opacity:1;transform:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 30px 60px -30px rgba(255,255,255,.25)}
+.step em{font:800 3rem/1 var(--d);font-style:normal;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.4px #fff}
+.step b{display:block;font-size:1.1rem}
+.step span{color:var(--mut);font-size:.95rem}
+
+/* pricing */
+.price{padding-block:calc(var(--navh) + 40px) 100px}
+.price h2{font-size:clamp(2.2rem,5vw,4.6rem);text-align:center}
+.price .lede{text-align:center;margin:18px auto 0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:46px;perspective:1200px}
+@media (max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{--rx:0deg;--ry:0deg;position:relative;display:grid;gap:16px;align-content:start;padding:30px 28px 32px;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 0 0 1px var(--line);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out,box-shadow .4s;overflow:hidden}
+.tier::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.12),transparent 60%)}
+@media (hover:hover){.tier:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.tier:hover::after{opacity:1}}
+.tier.best{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02)),var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.tier small{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.tier h3{font-size:1.4rem;letter-spacing:-.03em}
+.tier .amt{font:800 clamp(3rem,5vw,4.2rem)/1 var(--d);letter-spacing:-.06em}
+.tier .amt sup{font-size:.4em;vertical-align:.9em;margin-right:2px}
+.tier .amt span{font:500 .9rem var(--d);letter-spacing:0;color:var(--mut);margin-left:6px}
+.tier ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;color:rgba(255,255,255,.8);font-size:.95rem}
+.tier li::before{content:"✓";margin-right:10px;color:#fff;font-weight:700}
+.tier .btn{margin-top:6px}
+.guar{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:.92rem}
+.guar span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;border-radius:50%;background:#fff;vertical-align:2px}
+
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center;padding-block:100px}
+.founder .ph{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 0 0 1px var(--line)}
+.founder .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s}
+@media (hover:hover){.founder .ph:hover img{transform:scale(1.08);filter:grayscale(0)}}
+.founder h2{font-size:clamp(2.2rem,5vw,4.4rem)}
+.founder .sig{height:60px;width:auto;filter:invert(1);opacity:.9;margin-top:24px}
+@media (max-width:860px){.founder{grid-template-columns:1fr}.founder .ph{max-width:420px}}
+
+/* the last call */
+.cta{min-height:calc(100 * var(--vh, 1vh));display:grid;place-items:end center;text-align:center;padding-bottom:clamp(60px,12vh,140px)}
+.cta h2{font-size:clamp(3rem,10vw,9.6rem)}
+.cta .actions{justify-content:center;margin-top:28px}
+footer{border-top:1px solid var(--line);background:#050506;color:var(--mut);font-size:.9rem;padding-block:40px 70px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
+
+/* letters that fly in */
+.sp{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;padding-bottom:.08em}
+.sp > i{display:inline-block;font-style:normal;transform:translateY(105%) rotate(6deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n) * 28ms)}
+.in .sp > i{transform:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sp > i,.rv{transform:none!important;opacity:1!important;transition:none!important}.scrollcue i,.si-name span{animation:none}}
+</style>
+</head>
+<body>
+<div class="zs-bg" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="{{P:}}" aria-label="Ziman Sites home"><img src="{{ASSETS}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a>
+  <nav aria-label="Main"><ul><li><a href="{{P:products}}">Pricing</a></li><li><a href="{{P:portfolio}}">Portfolio</a></li><li><a href="{{P:about}}">About</a></li><li><a href="{{P:help}}">Help</a></li></ul></nav>
+  <a class="btn" href="{{P:get-started}}">Get started</a>
+</div></header>
+<main>
+<section class="hero" data-k='{"lx":0,"ly":0.14,"ls":0.6,"dust":0.5}' data-km='{"ly":0.2,"ls":0.62}'>
+  <div class="wrap">
+    <p class="k">Ziman Sites</p>
+    <h1 data-split>Websites people remember.</h1>
+    <div class="hero-row"><p class="lede">Custom, hand-built, animated websites for businesses. No templates. From $284, paid once.</p>
+      <div class="actions"><a class="btn" href="{{P:get-started}}">Start your site</a><a class="btn ghost" href="#showroom">See our work</a></div></div>
+    <p class="scrollcue" style="margin-top:34px"><i></i>Scroll</p>
+  </div>
+</section>
+
+<section class="ch" data-k='{"lx":0.26,"ly":0,"ls":0.5,"lrx":0.15,"lry":-0.75,"lrz":0.08}' data-km='{"lx":0,"ly":0.26,"ls":0.5}'>
+  <div class="wrap"><div class="col">
+    <p class="k">No templates</p>
+    <h2 class="sw" data-sw>Every site starts from a blank page.</h2>
+    <p class="lede">We design and code each website by hand, around your business: your colors, your words, your customers. Nothing is dragged in from a theme store.</p>
+  </div></div>
+</section>
+
+<section class="ch" data-k='{"lx":-0.27,"ly":0,"ls":0.5,"lrx":-0.1,"lry":0.9,"lrz":-0.06}' data-km='{"lx":0,"ly":0.32,"ls":0.42}'>
+  <div class="wrap"><div class="col r">
+    <p class="k">What you get</p>
+    <h2 class="sw" data-sw>Built to make people stop scrolling.</h2>
+    <ul class="ticks">
+      <li class="rv"><i>01</i><span><b>Motion that means something</b>Scroll scenes, 3D and animation that show off what you sell.</span></li>
+      <li class="rv" style="--dl:.08s"><i>02</i><span><b>Perfect on every phone</b>Designed for small screens first, tested on real devices.</span></li>
+      <li class="rv" style="--dl:.16s"><i>03</i><span><b>Three rounds of refinement</b>You see it, we change it, until it feels right.</span></li>
+      <li class="rv" style="--dl:.24s"><i>04</i><span><b>Paid once</b>No monthly fees for the build. It's yours.</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="show" id="showroom" data-k='{"lx":0,"ly":0.6,"ls":0.3,"lo":0,"ring":1,"dust":0.7}' data-at="top">
+  <div class="show-pin">
+    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Scroll through our demo sites.</h2></div>
+    <div class="show-info"><div class="wrap">
+      <div><p class="si-count"><b class="si-n">01</b> / 07<span class="si-feat">Featured</span></p><p class="si-name"><span>Joule</span></p><p class="si-ind">Products &amp; E-commerce · 7 pages</p><div class="si-bar" aria-hidden="true"></div></div>
+      <div><p class="si-desc">Real 3D cans on a glowing charging dock, a shop with a cart, and five more pages.</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{HOME}}samples/joule">Open live demo →</a></div></div>
+    </div></div>
+    <ul class="show-list">
+      <li data-shot="joule.jpg?v=21" data-name="Joule" data-ind="Products &amp; E-commerce · 7 pages" data-href="joule" data-feat="1" data-desc="Real 3D cans on a glowing charging dock, a shop with a cart, and five more pages."><a href="{{HOME}}samples/joule"><img src="{{ASSETS}}shots/joule.jpg?v=21" alt="" loading="lazy">Joule</a></li>
+      <li data-shot="aurel.jpg?v=20" data-name="Aurel" data-ind="Products &amp; E-commerce · 1 page" data-href="aurel" data-desc="A headphone launch: one scroll brings the headphones up through the name."><a href="{{HOME}}samples/aurel"><img src="{{ASSETS}}shots/aurel.jpg?v=20" alt="" loading="lazy">Aurel</a></li>
+      <li data-shot="synthra.jpg?v=20" data-name="Synthra" data-ind="Technology &amp; IT · 1 page" data-href="synthra" data-desc="A slow 4K drift through space behind the page, and a live AI agent to try."><a href="{{HOME}}samples/synthra"><img src="{{ASSETS}}shots/synthra.jpg?v=20" alt="" loading="lazy">Synthra</a></li>
+      <li data-shot="afterglow.jpg?v=20" data-name="Afterglow" data-ind="Service Businesses · 1 page" data-href="afterglow" data-desc="Neon buttons that glow under your cursor, a real service-area map, a booking pop-up."><a href="{{HOME}}samples/afterglow"><img src="{{ASSETS}}shots/afterglow.jpg?v=20" alt="" loading="lazy">Afterglow</a></li>
+      <li data-shot="ember-roast.jpg?v=20" data-name="Ember Roast" data-ind="Local Services · 1 page" data-href="ember-roast" data-desc="A 4K coffee film plays as you scroll, plus a drink builder."><a href="{{HOME}}samples/ember-roast"><img src="{{ASSETS}}shots/ember-roast.jpg?v=20" alt="" loading="lazy">Ember Roast</a></li>
+      <li data-shot="deduction.jpg?v=20" data-name="Facet" data-ind="Creators &amp; Education · 1 page" data-href="deduction" data-desc="4K footage of a glossy bubble all the way down, a project reel and a coding playground."><a href="{{HOME}}samples/deduction"><img src="{{ASSETS}}shots/deduction.jpg?v=20" alt="" loading="lazy">Facet</a></li>
+      <li data-shot="ironpath.jpg?v=20" data-name="Ironpath" data-ind="Fitness &amp; Wellness · 1 page" data-href="ironpath" data-desc="A 4K gym film as you scroll, and a live 12-week plan builder."><a href="{{HOME}}samples/ironpath"><img src="{{ASSETS}}shots/ironpath.jpg?v=20" alt="" loading="lazy">Ironpath</a></li>
+    </ul>
+  </div>
+  <i class="show-end" aria-hidden="true" style="position:absolute;bottom:0;left:0;height:0;width:0" data-k='{"lx":0,"ly":0.6,"ls":0.3,"lo":0,"ring":1,"dust":0.7}' data-at="end"></i>
+</section>
+
+<section class="ch feat" data-k='{"lo":0,"ring":1,"feat":1,"fx":0.22,"fy":0,"fs":1.25,"fry":-0.38,"frz":0.04}' data-km='{"fx":0,"fy":0.22,"fs":0.62,"fry":-0.2}'>
+  <div class="wrap"><div class="col">
+    <span class="tag">★ Featured build</span>
+    <h2 data-split>Joule.</h2>
+    <p class="lede">Our flagship. A made-up energy drink, built like a real launch: 3D cans you can spin, scroll scenes, a shop with a working cart, a flavor quiz and a rewards club.</p>
+    <div class="chips"><span>3D</span><span>7 pages</span><span>Shop + cart</span><span>Premium $994</span></div>
+    <div class="actions" style="margin-top:26px"><a class="btn" href="{{HOME}}samples/joule">Open Joule →</a><a class="btn ghost" href="{{P:portfolio}}">All demos</a></div>
+  </div></div>
+</section>
+
+<section class="ch" id="process" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.2,"lry":3.6}' data-km='{"lx":0,"ly":0.32,"ls":0.36}'>
+  <div class="wrap"><div class="col">
+    <p class="k">How it works</p>
+    <h2 class="sw" data-sw>Three rounds, then it's yours.</h2>
+    <div class="steps3">
+      <div class="step" data-step="0"><em>01</em><span><b>Send a brief</b>Tell us about your business and what you want your site to do.</span></div>
+      <div class="step" data-step="1"><em>02</em><span><b>See it, shape it</b>We build it and you refine it with us over three rounds.</span></div>
+      <div class="step" data-step="2"><em>03</em><span><b>Go live</b>We polish it and hand over a finished site. On time, guaranteed.</span></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="price" id="pricing" data-k='{"lx":0,"ly":0.62,"ls":0.3,"lry":6,"lo":0,"dust":0.3}'>
+  <div class="wrap">
+    <p class="k" style="display:flex;justify-content:center">Pricing</p>
+    <h2 style="margin-top:14px" data-split>Pick a size. Pay once.</h2>
+    <p class="lede">Every package gets custom design, motion, mobile polish and three rounds of refinement.</p>
+    <div class="tiers">
+      <div class="tier rv"><small>1 page</small><h3>Starter</h3><p class="amt"><sup>$</sup>284<span>once</span></p><ul><li>A single interactive page</li><li>Introduces your business</li><li>Gets people in touch</li></ul><a class="btn ghost" href="{{P:get-started}}">Choose Starter</a></div>
+      <div class="tier rv best" style="--dl:.1s"><small>2–3 pages</small><h3>Professional</h3><p class="amt"><sup>$</sup>568<span>once</span></p><ul><li>A home page</li><li>Your services</li><li>A contact or booking page</li></ul><a class="btn" href="{{P:get-started}}">Choose Professional</a></div>
+      <div class="tier rv" style="--dl:.2s"><small>4–7 pages</small><h3>Premium</h3><p class="amt"><sup>$</sup>994<span>once</span></p><ul><li>A full business site</li><li>Services, about, gallery</li><li>Pricing and more</li></ul><a class="btn ghost" href="{{P:get-started}}">Choose Premium</a></div>
+    </div>
+    <p class="guar"><span>Money-back guarantee</span><span>Three rounds of refinement</span><span>Paid once, no monthly build fee</span></p>
+  </div>
+</section>
+
+<section class="wrap founder" data-k='{"lx":0,"ly":0.62,"ls":0.3,"lry":6,"lo":0,"dust":0.3}'>
+  <div class="ph rv"><img src="{{ASSETS}}ryder-ziman.jpg" alt="Ryder Ziman, founder of Ziman Sites" loading="lazy"></div>
+  <div>
+    <p class="k">The founder</p>
+    <h2 style="margin-top:14px" data-split>Built by Ryder Ziman.</h2>
+    <p class="lede" style="margin-top:20px">I started Ziman Sites to build the kind of websites I wanted to see: fast, animated and made for one business only. Every site gets my full attention, from the first sketch to launch day.</p>
+    <img class="sig" src="{{ASSETS}}ryder-signature.svg" alt="" loading="lazy">
+    <div class="actions" style="margin-top:20px"><a class="btn ghost" href="{{P:ryderziman}}">More about Ryder</a></div>
+  </div>
+</section>
+
+<section class="cta" data-k='{"lx":0,"ly":0.16,"ls":0.62,"lry":6.28,"dust":0.6}' data-km='{"ly":0.2}'>
+  <div class="wrap"><h2 data-split>Let's build yours.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Tell us about your business. We'll take it from there.</p>
+    <div class="actions"><a class="btn" href="{{P:get-started}}">Get started</a><a class="btn ghost" href="{{P:products}}">See pricing</a></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© Ziman Sites</span><nav><a href="{{P:products}}">Pricing</a><a href="{{P:portfolio}}">Portfolio</a><a href="{{P:about}}">About</a><a href="{{P:help}}">Help</a><a href="{{P:legal}}">Legal</a></nav></div></footer>
+<p class="draft">Draft · new home page</p>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}zs-draft.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+// Home page draft: the menu bar, titles that fly in, headings that light up word by word, the showroom read-out, the steps, the tilting price cards
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('scroll', () => $('.nav').classList.toggle('stuck', scrollY > 20), { passive: true });
+  // letters
+  $$('[data-split]').forEach(el => { let n = 0; el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sp" aria-hidden="true">${[...w].map(c => `<i style="--n:${n++}">${c}</i>`).join('')}</span>`).join(' '); });
+  // words
+  const sws = $$('[data-sw]').map(el => { const ws = el.textContent.trim().split(/\s+/); el.innerHTML = ws.map(w => `<span>${w}</span>`).join(' '); return el; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+  $$('[data-split],.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  // showroom read-out
+  const items = $$('.show-list li'), N = items.length, bar = $('.si-bar'); bar.innerHTML = items.map(() => '<i></i>').join('');
+  let cur = -1;
+  const setDemo = i => { if (i === cur) return; cur = i; const d = items[i].dataset;
+    $('.si-n').textContent = String(i + 1).padStart(2, '0'); $('.si-name').innerHTML = `<span>${d.name}</span>`; $('.si-ind').innerHTML = d.ind; $('.si-desc').textContent = d.desc;
+    $('.si-open').href = items[i].querySelector('a').getAttribute('href'); $('.si-feat').classList.toggle('on', !!d.feat);
+    [...bar.children].forEach((b, k) => b.classList.toggle('on', k === i)); };
+  setDemo(0);
+  const steps = $$('.step'), proc = $('#process');
+  const tick = () => {
+    const vh = innerHeight;
+    sws.forEach(el => { const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .45))), sp = el.children;
+      [...sp].forEach((s, k) => s.classList.toggle('on', reduce || k < p * (sp.length + 1))); });
+    const sh = $('.show').getBoundingClientRect(), p = Math.min(1, Math.max(0, -sh.top / Math.max(1, sh.height - vh)));
+    setDemo(Math.min(N - 1, Math.round(p * (N - 1))));
+    const pr = proc.getBoundingClientRect(), q = (vh * .6 - pr.top) / Math.max(1, pr.height * .7);
+    steps.forEach((s, k) => s.classList.toggle('on', reduce || q > k / 3));
+  };
+  let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, { passive: true }); tick();
+  // price cards tilt toward the pointer
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) $$('.tier').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg'); c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }); });
+  // the --vh unit
+  const vh = () => document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px'); vh(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; vh(); } });
+});
+</script>
+</body>
+</html>
