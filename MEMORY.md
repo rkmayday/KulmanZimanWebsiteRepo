@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 27, 2026 (after v298).
+Last updated: Nov 28, 2026 (after v345).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,15 +52,19 @@ Last updated: Nov 27, 2026 (after v298).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v344.**
+- **Latest version: v345.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
 - **Home intro:** a loader plays on first visit (3.75 s), then a 3D "ZS" (three.js).
   - Keep the Home page exactly as v260/v262; an attempt to change the intro was "laggy" and reverted.
   - The loader is the reason mobile PageSpeed isn't 100. Don't remove or shorten it unless Ryder decides to.
-- **Demos** (/samples/...): aurel, ember-roast, afterglow, synthra, deduction (Facet), ironpath.
-  - Portfolio order: aurel, synthra, afterglow, ember-roast, deduction, ironpath.
+- **Demos** (/samples/...): aurel, ember-roast, afterglow, synthra, deduction (Facet), ironpath, joule.
+  - Portfolio order: aurel, synthra, afterglow, ember-roast, deduction, ironpath, joule.
+  - **Joule** (Nov 28, v345): fictional sparkling energy drink, "Food & Beverage". Ryder asked for "another version" of ciaoenergy.com (Ciao Energy by Samana Studios): same kind of mechanics, our own brand, flavors, copy and look.
+    Files: src/samples/joule.html + assets/joule.js (three.js r128, procedural cans with canvas-drawn labels, one fixed 3D layer behind the whole page keyed to scroll).
+    Scenes: charging dock + flavor carousel (arrows, dial, drag, arrow keys) → dive to the can with the headline (data-stop .78) → 4 benefits (can turns; nutrition panel shows for "2 g sugar") → "ALL BUZZ. NO CRASH." with cans flying past → all six line up in #range → FAQ → sign-up.
+    Not yet on the profile page's demo grid (asked Ryder).
   - **Aurel:** a headphones demo. Don't modify it unless asked. Its card arrows are light gray #ececec.
 - **"Our clients" section:** Sports Culture links to our frozen, compressed copy at /work/sports-culture.
   - Made Construction and Made Properties logos wait in clients/portfolio-logos/ until Jason's deal is done.

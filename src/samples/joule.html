@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Joule is a fictional sparkling energy drink brand: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060607'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23ff2e8a' stroke-width='7'/%3E%3Cpath d='M55 26L37 54h12l-4 20 18-29H51z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Joule — Sample Energy Drink Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<style>
+:root{--bg:#060607;--bg2:#0d0d10;--fg:#f4f4f6;--mut:rgba(236,236,242,.64);--line:rgba(255,255,255,.12);--acc:#ff2e8a;--on-acc:#09090b;--panel:rgba(14,14,17,.7);--glass:rgba(14,14,17,.5);
+  --display:"Unbounded",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--hw:800;
+  --c1:#ff2e8a;--c2:#2a0316;--bgm:0;--lt:0;color-scheme:dark}
+body{background:var(--bg)}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.04}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== the backdrop behind the 3D cans: a dark studio, the flavor's own glow, and a bright version for the big line ===== */
+.jl-bg{position:fixed;inset:0;z-index:0;background:#050506;pointer-events:none}
+.jl-bg::before,.jl-bg i{content:"";position:absolute;inset:0}
+.jl-bg::before{background:radial-gradient(75% 48% at 50% 104%,rgba(150,150,160,.42),transparent 72%),radial-gradient(46% 34% at 50% 98%,color-mix(in srgb,var(--c1) 30%,transparent),transparent 72%),radial-gradient(60% 50% at 50% 0%,rgba(255,255,255,.05),transparent 70%)}
+.jl-bg .b1{opacity:var(--bgm);background:radial-gradient(95% 80% at 50% 112%,var(--c1),color-mix(in srgb,var(--c1) 45%,var(--c2)) 34%,var(--c2) 62%,#060607 100%)}
+.jl-bg .b2{opacity:var(--lt);background:radial-gradient(70% 70% at 50% 46%,color-mix(in srgb,var(--c1) 45%,#fff),var(--c1) 58%,color-mix(in srgb,var(--c1) 55%,var(--c2)) 100%)}
+/* fine grain over everything, like a studio photo */
+.jl-bg::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.jl-3d{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s}
+.jl-3d.on{opacity:1}
+.nav{z-index:30}
+main,.jl-foot{position:relative;z-index:3}
+@media (hover:hover){.stuck .nav{background:color-mix(in srgb,#060607 80%,transparent)}}
+@media (hover:none){.stuck .nav{background:#060607}}
+.brand{font:800 18px/1 var(--display);letter-spacing:.04em}
+.brand svg{width:28px;height:28px;color:var(--acc)}
+.brand svg path{fill:#fff}
+
+/* ===== the opening: the charging dock and the flavor carousel ===== */
+.stage{height:calc(260 * var(--vh, 1vh));z-index:3}
+@media (max-width:720px){.stage{height:calc(220 * var(--vh, 1vh))}}
+.stage .pin{display:block;touch-action:pan-y;--cy:44%;--ch:34%;--nt:76%}
+.jl-ui{position:absolute;inset:0;opacity:calc(var(--i,1) - var(--a,0) * 2.2)}
+.jl-ui.gone{pointer-events:none}
+.jl-ui.gone *{pointer-events:none!important}
+/* viewfinder corners */
+.jl-hud i{position:absolute;width:18px;height:18px;border:0 solid rgba(255,255,255,.4)}
+.jl-hud i:nth-child(1){left:max(18px,env(safe-area-inset-left));top:18px;border-width:1.5px 0 0 1.5px}
+.jl-hud i:nth-child(2){right:max(18px,env(safe-area-inset-right));top:18px;border-width:1.5px 1.5px 0 0}
+.jl-hud i:nth-child(3){left:max(18px,env(safe-area-inset-left));bottom:18px;border-width:0 0 1.5px 1.5px}
+.jl-hud i:nth-child(4){right:max(18px,env(safe-area-inset-right));bottom:18px;border-width:0 1.5px 1.5px 0}
+.jl-read{position:absolute;left:max(44px,calc(env(safe-area-inset-left) + 30px));top:40px;font:500 11px/1.8 var(--mono);letter-spacing:.18em;color:rgba(255,255,255,.62);text-transform:uppercase}
+.jl-read b{color:#fff;font-weight:500}
+.jl-bar{display:block;width:120px;height:3px;margin-top:8px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.jl-bar span{display:block;height:100%;width:calc(var(--chg,1) * 100%);background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.jl-side{position:absolute;right:max(44px,calc(env(safe-area-inset-right) + 30px));top:40px;text-align:right;font:500 11px/1.8 var(--mono);letter-spacing:.18em;color:rgba(255,255,255,.62);text-transform:uppercase}
+.jl-arrow{position:absolute;top:calc(var(--cy) - 26px);width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,box-shadow .25s,transform .25s}
+.jl-arrow svg{width:18px;height:18px}
+.jl-arrow.prev{left:calc(50% - var(--cw,120px) / 2 - 96px)}
+.jl-arrow.next{right:calc(50% - var(--cw,120px) / 2 - 96px)}
+@media (hover:hover){.jl-arrow:hover{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px var(--acc),0 0 24px -4px var(--acc)}}
+.jl-arrow:active{transform:scale(.92)}
+.jl-name{position:absolute;left:0;right:0;top:var(--nt);margin:0;text-align:center;font:900 clamp(1.7rem,4.2vw,3.4rem)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;color:#fff;
+  text-shadow:0 0 40px color-mix(in srgb,var(--acc) 45%,transparent);overflow:hidden;padding-block:.1em}
+.jl-name span{display:inline-block}
+.jl-name.swap span{animation:nameIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes nameIn{0%{transform:translateY(80%);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:none}}
+.jl-dial{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:99px;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.jl-dial::before{content:"";position:absolute;left:20px;right:20px;top:50%;height:2px;margin-top:-1px;border-radius:2px;
+  background:linear-gradient(90deg,#ff2e8a,#ff4a1f,#ffae12,#b6ec1f,#2fe3a8,#6b6dff);opacity:.55}
+.jl-dot{position:relative;width:30px;height:30px;border:0;border-radius:50%;cursor:pointer;background:transparent;display:grid;place-items:center}
+.jl-dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #0b0b0d;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
+.jl-dot[aria-pressed=true]::before{transform:scale(1.7);box-shadow:0 0 0 2px #0b0b0d,0 0 0 3.5px #fff,0 0 18px var(--c)}
+@media (hover:hover){.jl-dot:hover::before{transform:scale(1.4)}}
+.stage .cue{bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.62);gap:10px}
+.stage .cue i{width:16px;height:16px}
+.stage .cue i::after{width:5px;height:5px;border-width:0 1.5px 1.5px 0}
+/* the headline once the can lands: left of the can on computers, under it on phones */
+.stage .copy.jl-copy{position:absolute;left:max(22px,calc((100vw - 1180px) / 2 + 22px));top:50%;width:min(520px,44vw);padding:0;justify-items:start;text-align:left;gap:18px;
+  transform:translateY(-50%) translateY(calc((1 - var(--c,0)) * 36px))}
+.jl-kick{font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.jl-kick b{color:var(--acc);font-weight:500}
+.jl-title{font:900 clamp(2.4rem,5.4vw,4.8rem)/.95 var(--display);letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+.jl-copy .lede{color:rgba(255,255,255,.78);margin:0}
+.jl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.jl-chips li{padding:8px 13px;border-radius:99px;font-size:.86rem;color:rgba(255,255,255,.8);background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.jl-chips b{color:#fff}
+.jl-copy .btn{background:#fff;color:#09090b}
+.jl-copy .btn.ghost{background:rgba(0,0,0,.25);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:760px){
+  .jl-read,.jl-side{top:26px;left:28px}.jl-side{display:none}
+  .jl-arrow{width:44px;height:44px;top:calc(var(--cy) - 22px)}
+  .jl-arrow.prev{left:max(14px,calc(50% - var(--cw,100px) / 2 - 78px))}.jl-arrow.next{right:max(14px,calc(50% - var(--cw,100px) / 2 - 78px))}
+  .jl-dial{bottom:calc(52px + env(safe-area-inset-bottom,0px))}.jl-dot{width:28px;height:28px}
+  .stage .copy.jl-copy{left:20px;right:20px;width:auto;top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(calc((1 - var(--c,0)) * 36px));gap:13px}
+  .jl-title{font-size:clamp(2rem,10vw,2.8rem)}
+  .jl-copy .lede{font-size:.95rem}
+  .jl-chips li{font-size:.8rem;padding:7px 11px}
+  .jl-copy .actions .btn{height:46px;padding:0 18px;font-size:14px}
+}
+/* no 3D (or reduced motion): a flat can shape stands in */
+.jl-fb{display:none}
+.jl-no3d .jl-fb{display:block;position:absolute;left:50%;top:var(--cy);width:calc(var(--ch) * .38);aspect-ratio:1/2.7;transform:translate(-50%,-50%);border-radius:14% / 5%;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.25) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5)),var(--acc);box-shadow:0 30px 60px -20px var(--acc)}
+
+/* ===== why Joule: four benefits while the can turns under a spotlight ===== */
+.jl-why{position:relative}
+.bn{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center}
+.bn-in{display:grid;gap:18px;max-width:min(500px,44vw)}
+.bn-tag{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:7px 14px 7px 7px;border-radius:99px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.bn-tag i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#09090b;font-size:10px;letter-spacing:0}
+.bn h2{font-size:clamp(2.1rem,4.6vw,3.9rem);text-transform:uppercase;line-height:.98}
+.bn .lede{color:rgba(255,255,255,.8)}
+.jl-rail{position:fixed;right:max(22px,env(safe-area-inset-right));top:50%;z-index:4;display:grid;gap:10px;transform:translate(16px,-50%);opacity:0;pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.jl-rail.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.jl-rail button{width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:rgba(255,255,255,.7);background:rgba(0,0,0,.25);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,color .3s,box-shadow .3s}
+.jl-rail button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jl-rail button[aria-current=true]{background:#fff;color:#09090b;box-shadow:0 0 26px -2px rgba(255,255,255,.6)}
+@media (max-width:760px){
+  .bn{align-items:end;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  .bn-in{max-width:none;padding:20px;margin-inline:-6px;border-radius:22px;background:rgba(6,6,7,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .bn h2{font-size:clamp(1.7rem,8vw,2.3rem)}
+  .jl-rail{right:12px;top:calc(var(--navh) + 20px);transform:translate(10px,0);gap:8px}.jl-rail.on{transform:none}
+  .jl-rail button{width:38px;height:38px}.jl-rail button svg{width:17px;height:17px}
+}
+
+/* ===== the big line, behind the can (it sits under the 3D layer) ===== */
+.jl-nc{position:relative;z-index:1;height:calc(190 * var(--vh, 1vh))}
+.nc-pin{position:sticky;top:var(--navh);height:calc(100 * var(--vh, 1vh) - var(--navh));display:grid;place-items:center;overflow:hidden}
+.nc-big{margin:0;display:grid;justify-items:center;font:900 clamp(2.4rem,14vw,14rem)/.86 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:#0b0b0d;
+  opacity:var(--k,0);filter:blur(calc((1 - var(--k,0)) * 16px));transform:scale(calc(1.22 - var(--k,0) * .22));will-change:filter,transform}
+@media (max-width:760px){.nc-big{font-size:11.2vw}}
+.nc-big span:last-child{-webkit-text-stroke:.03em #0b0b0d;color:transparent}
+
+/* ===== the range: all six cans line up (the 3D cans stand in each slot) ===== */
+.jl-range{min-height:calc(100 * var(--vh, 1vh) - var(--navh));display:grid;grid-template-rows:auto 1fr;padding-block:clamp(22px,4vh,44px) clamp(20px,4vh,40px)}
+.rg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px}
+.rg-head h2{max-width:13ch;text-transform:uppercase}
+.rg-head .lede{max-width:34ch}
+.rg-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(18px,3vh,34px);min-height:clamp(300px,52vh,620px)}
+.rg-slot{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0 0 14px;border:0;border-radius:22px;cursor:pointer;color:#fff;background:transparent;font:inherit;
+  transition:background .35s,box-shadow .35s}
+.rg-can{flex:1;width:100%;position:relative}
+.rg-name{font:800 clamp(.72rem,1.15vw,.95rem)/1.15 var(--display);text-transform:uppercase;text-align:center;letter-spacing:.01em}
+.rg-p{font-size:.8rem;color:var(--mut)}
+.rg-slot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);order:2}
+.rg-slot .rg-name{order:3}.rg-slot .rg-p{order:4}
+@media (hover:hover){.rg-slot:hover{background:radial-gradient(70% 55% at 50% 60%,color-mix(in srgb,var(--c) 22%,transparent),transparent 75%)}}
+.rg-slot:focus-visible{outline:2px solid var(--c)}
+.jl-no3d .rg-can::before{content:"";position:absolute;left:50%;top:50%;height:80%;aspect-ratio:1/2.7;transform:translate(-50%,-50%);border-radius:14% / 5%;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.25) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5)),var(--c)}
+@media (max-width:760px){
+  .rg-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;min-height:clamp(420px,64vh,640px)}
+  .rg-name{font-size:.68rem}.rg-p{font-size:.72rem}
+}
+
+/* ===== FAQ and sign-up ===== */
+.jl-sec{padding-block:clamp(80px,11vw,150px)}
+.jl-faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
+.jl-faq h2{text-transform:uppercase;position:sticky;top:calc(var(--navh) + 30px)}
+@media (max-width:860px){.jl-faq .wrap{grid-template-columns:minmax(0,1fr)}.jl-faq h2{position:static}}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 2px;cursor:pointer;font:600 clamp(1rem,1.4vw,1.12rem)/1.35 var(--body)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);
+  background:linear-gradient(currentColor,currentColor) center/11px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 11px no-repeat;transition:transform .35s,background-color .3s}
+.qa[open] summary::after{transform:rotate(45deg);background-color:var(--acc);color:var(--on-acc)}
+.qa p{padding:0 2px 24px;color:var(--mut);max-width:60ch}
+.jl-join .cta h2{text-transform:uppercase;max-width:12ch}
+.jl-join form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.jl-join input{height:50px;padding:0 20px;border-radius:99px;border:0;font:500 15px var(--body);color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);min-width:280px}
+.jl-join input::placeholder{color:rgba(255,255,255,.5)}
+.jl-join input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.jl-foot{padding-block:40px 60px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem;background:#060607}
+.jl-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.jl-faq,.jl-join{background:#060607}
+.jl-join{border-top:1px solid var(--line)}
+
+/* reduced motion: no scroll scenes; the dock stays put at the top and the page reads normally */
+.no-stage .stage .pin{position:relative;height:calc(100svh - var(--navh));display:block;padding:0}
+.no-stage .stage .copy.jl-copy{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:620px;margin:0 auto;padding:40px 22px 60px;opacity:1}
+.no-stage .jl-3d{position:absolute;height:100%}
+.no-stage .jl-ui{opacity:1}
+.no-stage .nc-big{opacity:1;filter:none;transform:none;color:#fff}
+.no-stage @media (max-width:760px){.nc-big{font-size:11.2vw}}
+.nc-big span:last-child{-webkit-text-stroke-color:#fff}
+.no-stage .jl-nc{height:auto;padding-block:80px}.no-stage .nc-pin{position:relative;height:auto}
+@media (prefers-reduced-motion:reduce){.jl-name.swap span{animation:none}}
+</style>
+</head>
+<body id="top">
+<div class="jl-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="#top">Flavors</a></li><li><a href="#why">Why Joule</a></li><li><a href="#range">The range</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+  <div class="actions"><a class="btn sm" href="#range">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="#top">Flavors</a><a href="#why">Why Joule</a><a href="#range">The range</a><a href="#faq">FAQ</a><a class="btn" href="#range">Shop</a></nav>
+<main>
+<section class="stage jl-stage" data-stop=".78" data-hold=".84" aria-label="Joule flavors">
+  <div class="pin">
+    <h1 class="sr-only">Joule sparkling energy, in six flavors</h1>
+    <div class="jl-fb" aria-hidden="true"></div>
+    <div class="jl-ui">
+      <div class="jl-hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="jl-read" aria-hidden="true">Flavor <b data-fl="num">01</b> / 06<br>Charge <b class="jl-pct">100%</b><span class="jl-bar"><span></span></span></p>
+      <p class="jl-side" aria-hidden="true">120 mg caffeine<br>2 g sugar · 63 kJ</p>
+      <button class="jl-arrow prev" aria-label="Previous flavor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="jl-arrow next" aria-label="Next flavor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="jl-name" aria-live="polite"><span data-fl="name">Dragon Fruit</span></p>
+      <div class="jl-dial" role="group" aria-label="Flavors">
+        <button class="jl-dot" style="--c:#ff2e8a" aria-label="Dragon Fruit" aria-pressed="true"></button><button class="jl-dot" style="--c:#ff4a1f" aria-label="Blood Orange" aria-pressed="false"></button><button class="jl-dot" style="--c:#ffae12" aria-label="Pineapple Ginger" aria-pressed="false"></button><button class="jl-dot" style="--c:#b6ec1f" aria-label="Yuzu Basil" aria-pressed="false"></button><button class="jl-dot" style="--c:#2fe3a8" aria-label="Honeydew Mint" aria-pressed="false"></button><button class="jl-dot" style="--c:#6b6dff" aria-label="Blueberry Lavender" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="copy jl-copy">
+      <p class="jl-kick"><b data-fl="num">01</b> / 06 · Sparkling energy</p>
+      <h2 class="jl-title" data-fl="name">Dragon Fruit</h2>
+      <p class="lede" data-fl="note">Pink pitaya and wild strawberry. Juicy, a little tart, gone too fast.</p>
+      <ul class="jl-chips"><li><b>120 mg</b> caffeine</li><li><b>2 g</b> sugar</li><li><b>63 kJ</b> a can</li></ul>
+      <div class="actions"><a class="btn" href="#range" data-shop>Shop the 12-pack · $34</a><a class="btn ghost" href="#why">Why Joule</a></div>
+    </div>
+    <div class="cue"><i></i>Scroll to discover</div>
+  </div>
+</section>
+
+<section class="jl-why" id="why" aria-label="Why Joule">
+  <nav class="jl-rail" aria-label="Benefits">
+    <button aria-label="Smooth lift, no crash" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 6 9 6"/><path d="M17 4h4v4"/></svg></button>
+    <button aria-label="2 g of sugar" aria-current="false"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+    <button aria-label="Real fruit, real color" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></svg></button>
+    <button aria-label="Electrolytes built in" aria-current="false"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 11v6M9 14h6"/></svg></button>
+  </nav>
+  <article class="bn"><div class="wrap"><div class="bn-in">
+    <p class="bn-tag"><i>01</i>120 mg caffeine</p>
+    <h2>Smooth lift. No crash.</h2>
+    <p class="lede">Caffeine from yerba mate and green tea, paired with L-theanine. You feel it come on gently, and it never drops you off a cliff.</p>
+  </div></div></article>
+  <article class="bn"><div class="wrap"><div class="bn-in">
+    <p class="bn-tag"><i>02</i>15 calories · 63 kJ</p>
+    <h2>Just 2 g of sugar.</h2>
+    <p class="lede">Sweetened with monk fruit and a splash of real juice. That's 63 kJ of food energy a can, about the same as five grapes.</p>
+  </div></div></article>
+  <article class="bn"><div class="wrap"><div class="bn-in">
+    <p class="bn-tag"><i>03</i>No artificial colors</p>
+    <h2>Real fruit, real color.</h2>
+    <p class="lede">Flavored with fruit and botanicals, colored with fruit and vegetable juice. If it looks bright, it grew that way.</p>
+  </div></div></article>
+  <article class="bn"><div class="wrap"><div class="bn-in">
+    <p class="bn-tag"><i>04</i>+ B3, B6, B12</p>
+    <h2>Electrolytes built in.</h2>
+    <p class="lede">Magnesium, potassium and a pinch of sea salt, plus three B vitamins. Energy that keeps you hydrated too.</p>
+  </div></div></article>
+</section>
+
+<section class="jl-nc" id="nocrash" aria-label="All buzz, no crash">
+  <div class="nc-pin"><p class="nc-big"><span>All buzz.</span><span>No crash.</span></p></div>
+</section>
+
+<section class="jl-range" id="range" aria-label="The range">
+  <div class="wrap rg-head">
+    <div><p class="k">The range</p><h2 data-no-sw>Six flavors. Pick your charge.</h2></div>
+    <p class="lede">Every can: 120 mg caffeine, 2 g sugar, 15 calories. Free shipping on two 12-packs or more.</p>
+  </div>
+  <div class="wrap rg-row">
+    <button class="rg-slot" data-f="0" style="--c:#ff2e8a"><span class="rg-can"></span><span class="rg-name">Dragon Fruit</span><span class="rg-p">12-pack · $34</span></button>
+    <button class="rg-slot" data-f="1" style="--c:#ff4a1f"><span class="rg-can"></span><span class="rg-name">Blood Orange</span><span class="rg-p">12-pack · $34</span></button>
+    <button class="rg-slot" data-f="2" style="--c:#ffae12"><span class="rg-can"></span><span class="rg-name">Pineapple Ginger</span><span class="rg-p">12-pack · $34</span></button>
+    <button class="rg-slot" data-f="3" style="--c:#b6ec1f"><span class="rg-can"></span><span class="rg-name">Yuzu Basil</span><span class="rg-p">12-pack · $34</span></button>
+    <button class="rg-slot" data-f="4" style="--c:#2fe3a8"><span class="rg-can"></span><span class="rg-name">Honeydew Mint</span><span class="rg-p">12-pack · $34</span></button>
+    <button class="rg-slot" data-f="5" style="--c:#6b6dff"><span class="rg-can"></span><span class="rg-name">Blueberry Lavender</span><span class="rg-p">12-pack · $34</span></button>
+  </div>
+</section>
+
+<section class="jl-sec jl-faq" id="faq" aria-label="Questions">
+  <div class="wrap">
+    <h2>Questions, answered.</h2>
+    <div class="qas">
+      <details class="qa"><summary>How much caffeine is in a can?</summary><p>120 mg, from yerba mate and green tea. That's about a strong cup of coffee. Joule isn't for kids, or for anyone who is pregnant or sensitive to caffeine.</p></details>
+      <details class="qa"><summary>Why don't I crash after?</summary><p>The caffeine comes with L-theanine, which smooths it out, and there's only 2 g of sugar, so there's no sugar spike to fall from.</p></details>
+      <details class="qa"><summary>What is it sweetened with?</summary><p>Monk fruit and a little real fruit juice. No aspartame, no sucralose.</p></details>
+      <details class="qa"><summary>What does "63 kJ" mean?</summary><p>It's the food energy in one can, the same as 15 calories. The joule is the science unit for energy, which is where our name comes from.</p></details>
+      <details class="qa"><summary>Is it sparkling?</summary><p>Yes, lightly. Enough fizz to wake you up, not so much that it fights you.</p></details>
+      <details class="qa"><summary>Is it vegan and gluten-free?</summary><p>Both. And no artificial colors: every shade comes from fruit and vegetable juice.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="jl-sec jl-join" id="join" aria-label="Join">
+  <div class="wrap cta">
+    <p class="k">Join the charge</p>
+    <h2>First sip of every new flavor.</h2>
+    <p class="lede">New flavors, early drops and the odd free can. No spam, ever.</p>
+    <form><label class="sr-only" for="jl-mail">Email</label><input id="jl-mail" type="email" placeholder="you@email.com" required><button class="btn" type="submit">Sign me up</button></form>
+  </div>
+</section>
+</main>
+<footer class="jl-foot"><div class="wrap"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></div></footer>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+</body>
+</html>
