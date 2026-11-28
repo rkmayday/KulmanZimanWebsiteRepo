@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 28, 2026 (after v365).
+Last updated: Nov 28, 2026 (after v366).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 28, 2026 (after v365).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v365.**
+- **Latest version: v366.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -92,9 +92,10 @@ Last updated: Nov 28, 2026 (after v365).
 - Ryder said Joule is "5x better than our current site", so we're redesigning Ziman Sites itself, page by page, starting with Home. Draft: /samples/zs-draft (src/samples/zs-draft.html + assets/zs-draft.js, noindex, not linked). The live Home is unchanged until he approves.
 - One fixed 3D scene: a chrome ZS extruded from assets/kz-logo.svg; each section has an empty .lslot the logo is fitted into (works at every screen size); a showroom ring of 4 demos (Joule, Aurel, Synthra, Afterglow); Joule as the featured build; industries panels; process; pricing; final call. No founder section on Home (Ryder's call).
 - The Ryder Ziman page (/ryderziman) is NOT a listed page: never put it in a menu (Ryder, Nov 28).
+- Loader: only on entering the site (sessionStorage zs-in) or after clicking the Ziman Sites logo; design = the ZS filling with white. Custom cursor = the live site's blend cursor (copied from mono.css/site.js).
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
-- Done so far: Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
+- Done so far: Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
 - Ryder's notes (Nov 28): black/white mode switch (done: html.light flips the page, images keep colors), custom cursor switch (done), phone menu with every page (done), phone ZS glitch (fixed v362 from his 3 screen recordings: on phones the logo is pinned to the live slot of the section on screen and fades, so it never crosses text), Settings panel (v362: gear in the menu bar + Settings in the phone menu; theme Black default/White, text size, custom cursor default on, 3D scene, animations, smooth scrolling, reset; saved per device in localStorage zs-settings), Portfolio "Our clients" as interactive boxes with logo, name, site link, the Ryder Ziman page must be "the coolest shit of all time", and he asked about other ways to get his photos on Google (besides TikTok, Insta, FB, YouTube, zimansites). Next: Portfolio, About, Help, Get started, Affiliates, Legal, Ryder Ziman page.
 
 ## To do next (Ryder, Nov 28)

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Draft of the new Ziman Sites get started page.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<title>Ziman Sites — Get Started Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
+<style>
+/* pricing draft */
+.pr-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px;position:relative}
+.pr-hero h1{font-size:clamp(2.6rem,min(6.4vw,11vh),6.4rem);max-width:12ch}
+.pr-hero .col{max-width:min(600px,52%)}
+.pick{margin-top:30px;padding:24px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:16px}
+.pick label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.pick label output{font:500 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pick input{width:100%;accent-color:#fff;height:24px}
+.ticks7{display:flex;justify-content:space-between;font:500 11px var(--m);color:var(--mut);padding:0 4px;margin-top:-8px}
+.pick-out{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.pick-out b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--d);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.pick-out > div > span{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pick-out b span{font:inherit;letter-spacing:inherit;color:inherit}
+@media (max-width:760px){.pr-hero .col{max-width:none}.pr-hero{align-items:end}}
+.tiers-sec{padding-block:calc(var(--navh) + 30px) 80px}
+.tiers-sec h2,.inc h2,.tools h2{font-size:clamp(2.2rem,5vw,4.4rem);text-align:center}
+.tiers-sec .lede,.tools .lede{text-align:center;margin:16px auto 0}
+.tier .pop{position:absolute;right:18px;top:18px;padding:6px 11px;border-radius:99px;background:#fff;color:#050506;font:700 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
+.tier .sub{color:var(--mut);font-size:.94rem}
+.fine{text-align:center;color:var(--mut);font-size:.86rem;max-width:72ch;margin:26px auto 0}
+.fine a,.note a{color:#fff}
+.inc{padding-block:80px}
+.inc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px}
+@media (max-width:760px){.inc-grid{grid-template-columns:minmax(0,1fr)}}
+.inc-card{padding:28px;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.inc-card h3{font-size:1.3rem;letter-spacing:-.02em;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.inc-card h3 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:#fff;color:#050506}
+.inc-card.no h3 i{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.inc-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:rgba(255,255,255,.82)}
+.inc-card li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.inc-card li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.inc-card.no li::before{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.step .when{display:block;margin-top:6px;font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.note{margin-top:18px;padding:16px 18px;border-radius:16px;font-size:.92rem;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.note b{color:#fff}
+.tools{padding-block:80px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+@media (max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tool{position:relative;padding:26px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;align-content:start;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tool::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.12),transparent 60%)}
+@media (hover:hover){.tool:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.tool:hover::after{opacity:1}}
+.tool .n{font:500 11px var(--m);letter-spacing:.14em;color:var(--mut)}
+.tool svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tool h3{font-size:1.15rem;letter-spacing:-.02em}
+.tool p{color:var(--mut);font-size:.94rem}
+.tools .note{max-width:820px;margin:24px auto 0}
+</style>
+</head>
+<body>
+<script>try{if(!sessionStorage.getItem('zs-in'))document.documentElement.classList.add('loading')}catch(e){document.documentElement.classList.add('loading')}</script>
+<div class="ld" role="status" aria-live="polite"><div class="ld-in"><div class="ld-logo" aria-hidden="true"><img class="ld-base" src="{{ASSETS}}kz-logo.svg" alt=""><img class="ld-fill" src="{{ASSETS}}kz-logo.svg" alt=""></div><p class="ld-row"><span>Ziman Sites</span><span><span class="ld-n">0</span>%</span></p><div class="ld-bar"><i></i></div></div></div>
+<div class="zs-bg" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="{{S:zs-draft}}" aria-label="Ziman Sites home"><img src="{{ASSETS}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a>
+  <nav aria-label="Main"><ul><li><a href="{{S:zs-pricing}}">Pricing</a></li><li><a href="{{S:zs-portfolio}}">Portfolio</a></li><li><a href="{{S:zs-about}}">About</a></li><li><a href="{{S:zs-help}}">Help</a></li></ul></nav>
+  <div class="nav-r"><button class="gear" data-open-settings aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a class="btn top-cta" href="{{S:zs-start}}">Get started</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="All pages"><a href="{{S:zs-draft}}">Home</a><a href="{{S:zs-pricing}}">Pricing</a><a href="{{S:zs-portfolio}}">Portfolio</a><a href="{{S:zs-about}}">About</a><a href="{{S:zs-affiliates}}">Affiliates</a><a href="{{S:zs-help}}">Help</a><a href="{{S:zs-legal}}">Legal</a><button class="drawer-set" data-open-settings>Settings</button><a class="btn" href="{{S:zs-start}}">Get started</a></nav>
+<div class="setp" role="dialog" aria-modal="true" aria-label="Settings" hidden><div class="setp-in"><div class="setp-hd"><h2>Settings</h2><button class="setp-x" aria-label="Close settings">×</button></div><p class="set-k">Look</p><div class="set-row"><span><b>Theme</b><small>Black is the default</small></span><div class="seg" role="group" aria-label="Theme"><button data-theme="dark">Black</button><button data-theme="light">White</button></div></div><div class="set-row"><span><b>Text size</b><small>Bigger text on every page</small></span><div class="seg" role="group" aria-label="Text size"><button data-size="m">A</button><button data-size="l">A+</button><button data-size="xl">A++</button></div></div><p class="set-k">Motion</p><div class="set-row"><span><b>Custom cursor</b><small>A dot that inverts what it passes over</small></span><button class="set-sw" data-set="cursor" role="switch" aria-checked="false" aria-label="Custom cursor"><i></i></button></div><div class="set-row"><span><b>3D scene</b><small>The chrome logo and the showroom. Off saves battery</small></span><button class="set-sw" data-set="three" role="switch" aria-checked="false" aria-label="3D scene"><i></i></button></div><div class="set-row"><span><b>Animations</b><small>Titles flying in, floating, reveals</small></span><button class="set-sw" data-set="motion" role="switch" aria-checked="false" aria-label="Animations"><i></i></button></div><div class="set-row"><span><b>Smooth scrolling</b><small>Gentle glide on a mouse wheel or trackpad</small></span><button class="set-sw" data-set="smooth" role="switch" aria-checked="false" aria-label="Smooth scrolling"><i></i></button></div><button class="btn ghost setp-reset">Reset to defaults</button><p class="set-note">Saved on this device.</p></div></div>
+<main>
+<section class="tiers-sec wrap" style="padding-top:calc(var(--navh) + 40px)" data-k='{"lx":0,"ly":0.62,"ls":0.3,"lry":5.6,"lo":0,"dust":0.4}'>
+  <p class="k" style="display:flex;justify-content:center">Get started</p>
+  <h1 style="margin-top:14px;font-size:clamp(2.6rem,6vw,5.6rem);text-align:center" data-split>Choose your package.</h1>
+  <p class="lede" style="text-align:center;margin:16px auto 0">Pick the size that fits your business. You go straight to a secure Whop checkout for that package. Every package includes three rounds of refinement and on-time delivery, or a full refund.</p>
+  <div class="tiers"><a class="tier rv" style="--dl:0.0s;text-decoration:none;color:inherit" href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/"><small>1 page</small><h3>Starter</h3><p class="amt"><sup>$</sup>284<span>once</span></p><p class="sub">A single page that introduces your business and gets people in touch.</p><ul><li>1-page interactive website</li><li>Interactive, animated website experience</li><li>Mobile-friendly design tailored to your industry</li><li>Three rounds of refinement with you</li><li>Fast turnaround: on time, or a full refund</li><li>First-year domain paid by us when under $20</li><li>Fully handed over to you: yours to own</li><li>Tool connections included: forms, bookings, checkout and more</li></ul><span class="btn ghost">Choose Starter · $284</span></a><a class="tier rv best" style="--dl:0.1s;text-decoration:none;color:inherit" href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/"><span class="pop">Most popular</span><small>2–3 pages</small><h3>Professional</h3><p class="amt"><sup>$</sup>568<span>once</span></p><p class="sub">A home page plus your services and a contact or booking page.</p><ul><li>2–3-page interactive website</li><li>Interactive, animated website experience</li><li>Mobile-friendly design tailored to your industry</li><li>Three rounds of refinement with you</li><li>Fast turnaround: on time, or a full refund</li><li>First-year domain paid by us when under $20</li><li>Fully handed over to you: yours to own</li><li>Tool connections included: forms, bookings, checkout and more</li></ul><span class="btn">Choose Professional · $568</span></a><a class="tier rv" style="--dl:0.2s;text-decoration:none;color:inherit" href="https://whop.com/checkout/plan_kayas42uF3j2w/"><small>4–7 pages</small><h3>Premium</h3><p class="amt"><sup>$</sup>994<span>once</span></p><p class="sub">A full business site: services, about, gallery, pricing and more.</p><ul><li>4–7-page interactive website</li><li>Interactive, animated website experience</li><li>Mobile-friendly design tailored to your industry</li><li>Three rounds of refinement with you</li><li>Fast turnaround: on time, or a full refund</li><li>First-year domain paid by us when under $20</li><li>Fully handed over to you: yours to own</li><li>Tool connections included: forms, bookings, checkout and more</li></ul><span class="btn ghost">Choose Premium · $994</span></a></div>
+  <p class="fine">One-time payment, no subscription. Hosting and maintenance after delivery are not included. Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{{S:zs-legal}}">terms</a>.</p>
+  <p class="fine" style="margin-top:14px">Not sure which one? <a href="{{S:zs-about}}#contact">Send us a short brief</a> first and we will recommend a package before you pay.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>© Ziman Sites</span><nav><a href="{{S:zs-pricing}}">Pricing</a><a href="{{S:zs-portfolio}}">Portfolio</a><a href="{{S:zs-about}}">About</a><a href="{{P:ryderziman}}">Ryder Ziman</a><a href="{{S:zs-help}}">Help</a><a href="{{S:zs-legal}}">Legal</a></nav></div></footer>
+<p class="draft">Draft · start</p>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}zs-draft.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script src="{{ASSETS}}zs-draft-page.js" defer></script>
+</body>
+</html>

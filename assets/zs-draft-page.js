@@ -12,13 +12,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const DEF = { theme: 'dark', size: 'm', cursor: true, three: true, motion: !reduce, smooth: true };
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
-  let dot, ring;
+  // the custom cursor: the live site's blend cursor (a dot that inverts what it is over, a hollow ring over anything clickable)
   if (fineP) {
-    dot = document.createElement('div'); dot.className = 'cur-dot'; ring = document.createElement('div'); ring.className = 'cur-ring'; document.body.append(dot, ring);
-    let x = -100, y = -100, rx = -100, ry = -100;
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.translate = x + 'px ' + y + 'px';
-      html.classList.toggle('cur-hot', !!(e.target.closest && e.target.closest('a,button,summary,input,label,.idc,.tier,.tool'))); }, { passive: true });
-    const follow = () => { rx += (x - rx) * .22; ry += (y - ry) * .22; ring.style.translate = rx + 'px ' + ry + 'px'; requestAnimationFrame(follow); }; follow();
+    const cur = document.createElement('div'); cur.className = 'blend-cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    const tick = () => { cx += (x - cx) * .4; cy += (y - cy) * .4; cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > .2 ? requestAnimationFrame(tick) : 0; };
+    const show = v => { if (v !== on) { on = v; cur.classList.toggle('on', v); html.classList.toggle('blend-on', v); } };
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
+      if (!set.cursor) { show(false); return; } if (!on) { cx = x; cy = y; show(true); } if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
+    document.addEventListener('pointerover', e => { const t = e.target instanceof Element ? e.target : null;
+      cur.classList.toggle('big', !!(t && t.closest(HOT)));
+      cur.classList.toggle('text', !!(t && t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]'))); }, { passive: true });
+    html.addEventListener('mouseleave', () => show(false)); addEventListener('blur', () => show(false));
+    addEventListener('pointerdown', () => cur.classList.add('down'), { passive: true }); addEventListener('pointerup', () => cur.classList.remove('down'), { passive: true });
   }
   // smooth scrolling off: a wheel listener that runs first and lets the browser scroll normally
   addEventListener('wheel', e => { if (!set.smooth) e.stopImmediatePropagation(); }, { capture: true, passive: true });
@@ -47,16 +55,19 @@ document.addEventListener('DOMContentLoaded', () => {
   apply();
 
   // loading screen
-  const ld = $('.ld'), root = document.documentElement; let real = 0, shown = 0, finished = false; const tStart = performance.now();
+  // only on entering the site (once per visit) or after clicking the Ziman Sites logo; other pages open straight away
+  const ld = $('.ld'), root = document.documentElement; let real = 0, shown = 0, finished = !root.classList.contains('loading'); const tStart = performance.now();
+  if (finished) { ld && ld.remove(); setTimeout(() => dispatchEvent(new Event('zs:shown')), 0); }
+  $$('.nav .brand').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('zs-in'); } catch (e) {} }));
   addEventListener('zs:progress', e => { real = Math.max(real, e.detail); });
   addEventListener('load', () => { if (root.classList.contains('zs-no3d')) real = 1; });
   setTimeout(() => { real = 1; }, 7000);
-  const finish = () => { if (finished) return; finished = true; root.classList.remove('loading'); ld.classList.add('out'); scrollTo(0, 0);
+  const finish = () => { if (finished) return; finished = true; try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} root.classList.remove('loading'); ld.classList.add('out'); scrollTo(0, 0);
     dispatchEvent(new Event('zs:shown')); setTimeout(() => ld.remove(), 1100); };
   const tickL = now => { const minT = Math.min(1, (now - tStart) / 900); shown += (Math.min(real, minT) - shown) * .12; if (real >= 1 && minT >= 1 && shown > .995) shown = 1;
     $('.ld-n').textContent = Math.round(shown * 100); ld.style.setProperty('--lp', shown.toFixed(3));
     if (shown >= 1) setTimeout(finish, 180); else requestAnimationFrame(tickL); };
-  if (reduce) { real = 1; } requestAnimationFrame(tickL);
+  if (reduce) { real = 1; } if (!finished) requestAnimationFrame(tickL);
 
   // letters
   $$('[data-split]').forEach(el => { let n = 0; el.setAttribute('aria-label', el.textContent.trim());

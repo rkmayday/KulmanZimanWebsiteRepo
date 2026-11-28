@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Draft of the new Ziman Sites affiliates page.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<title>Ziman Sites — Affiliates Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
+<style>
+/* the live pages' content, restyled: sections, headings, boxes, lists, questions */
+.carry{position:relative;z-index:2}
+.carry .section{padding-block:clamp(60px,9vw,110px)}
+.carry .wrap,.carry .narrow{width:min(1240px,100%);margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left))}
+.carry .narrow{width:min(900px,100%)}
+.carry .section-head{display:grid;gap:14px;max-width:760px;margin:0 auto clamp(30px,4vw,50px);text-align:center;justify-items:center}
+.carry .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--m);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.carry .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.carry h2{font-size:clamp(2rem,4.4vw,3.8rem)}
+.carry h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:10px}
+.carry p,.carry li,.carry dd{color:rgba(255,255,255,.78)}
+.carry p + p{margin-top:12px}
+.carry a:not(.btn){color:#fff}
+.carry .muted{color:var(--mut)}
+.carry ul,.carry ol{padding-left:1.2em}
+.carry .box,.carry .stat,.carry .condition,.carry .calc,.carry .sheet{padding:clamp(20px,2.6vw,30px);border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.carry .grid-2,.carry .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.carry .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.carry .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.carry .grid-2,.carry .split,.carry .grid-3{grid-template-columns:minmax(0,1fr)}.carry .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carry .stat b,.carry .stat strong{display:block;font:800 clamp(2rem,4vw,3rem)/1 var(--d);letter-spacing:-.05em;color:#fff}
+.carry .ticks{list-style:none;padding:0;display:grid;gap:10px}
+.carry .ticks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.carry .ticks li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.carry .timeline{list-style:none;padding:0;display:grid;gap:12px;counter-reset:t}
+.carry .timeline li{padding:22px 24px;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.carry .timeline li::before{counter-increment:t;content:"0" counter(t);display:block;font:800 2.4rem/1 var(--d);color:transparent;-webkit-text-stroke:1.3px #fff;margin-bottom:10px}
+.carry .btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.carry .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px}
+.carry .tab{height:40px;padding:0 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--d);color:var(--mut);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s}
+.carry .tab[aria-selected=true],.carry .tab[aria-pressed=true]{background:#fff;color:#050506}
+.carry .search input{width:100%;height:54px;padding:0 20px;border:0;border-radius:99px;font:500 16px var(--d);color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:16px}
+.carry .search input:focus{outline:none;box-shadow:inset 0 0 0 1.5px #fff}
+.carry details{border-radius:20px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:10px;transition:box-shadow .3s}
+.carry details[open]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.carry summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:700;font-size:1.02rem}
+.carry summary::-webkit-details-marker{display:none}
+.carry summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:400;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.carry details[open] summary::after{transform:rotate(45deg);background:#fff;color:#050506}
+.carry summary .cat{display:block;font:500 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78)}
+.carry .empty{text-align:center;color:var(--mut);padding:20px}
+.carry input[type=range]{width:100%;accent-color:#fff}
+</style>
+</head>
+<body>
+<script>try{if(!sessionStorage.getItem('zs-in'))document.documentElement.classList.add('loading')}catch(e){document.documentElement.classList.add('loading')}</script>
+<div class="ld" role="status" aria-live="polite"><div class="ld-in"><div class="ld-logo" aria-hidden="true"><img class="ld-base" src="{{ASSETS}}kz-logo.svg" alt=""><img class="ld-fill" src="{{ASSETS}}kz-logo.svg" alt=""></div><p class="ld-row"><span>Ziman Sites</span><span><span class="ld-n">0</span>%</span></p><div class="ld-bar"><i></i></div></div></div>
+<div class="zs-bg" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="{{S:zs-draft}}" aria-label="Ziman Sites home"><img src="{{ASSETS}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a>
+  <nav aria-label="Main"><ul><li><a href="{{S:zs-pricing}}">Pricing</a></li><li><a href="{{S:zs-portfolio}}">Portfolio</a></li><li><a href="{{S:zs-about}}">About</a></li><li><a href="{{S:zs-help}}">Help</a></li></ul></nav>
+  <div class="nav-r"><button class="gear" data-open-settings aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a class="btn top-cta" href="{{S:zs-start}}">Get started</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="All pages"><a href="{{S:zs-draft}}">Home</a><a href="{{S:zs-pricing}}">Pricing</a><a href="{{S:zs-portfolio}}">Portfolio</a><a href="{{S:zs-about}}">About</a><a href="{{S:zs-affiliates}}" aria-current=page>Affiliates</a><a href="{{S:zs-help}}">Help</a><a href="{{S:zs-legal}}">Legal</a><button class="drawer-set" data-open-settings>Settings</button><a class="btn" href="{{S:zs-start}}">Get started</a></nav>
+<div class="setp" role="dialog" aria-modal="true" aria-label="Settings" hidden><div class="setp-in"><div class="setp-hd"><h2>Settings</h2><button class="setp-x" aria-label="Close settings">×</button></div><p class="set-k">Look</p><div class="set-row"><span><b>Theme</b><small>Black is the default</small></span><div class="seg" role="group" aria-label="Theme"><button data-theme="dark">Black</button><button data-theme="light">White</button></div></div><div class="set-row"><span><b>Text size</b><small>Bigger text on every page</small></span><div class="seg" role="group" aria-label="Text size"><button data-size="m">A</button><button data-size="l">A+</button><button data-size="xl">A++</button></div></div><p class="set-k">Motion</p><div class="set-row"><span><b>Custom cursor</b><small>A dot that inverts what it passes over</small></span><button class="set-sw" data-set="cursor" role="switch" aria-checked="false" aria-label="Custom cursor"><i></i></button></div><div class="set-row"><span><b>3D scene</b><small>The chrome logo and the showroom. Off saves battery</small></span><button class="set-sw" data-set="three" role="switch" aria-checked="false" aria-label="3D scene"><i></i></button></div><div class="set-row"><span><b>Animations</b><small>Titles flying in, floating, reveals</small></span><button class="set-sw" data-set="motion" role="switch" aria-checked="false" aria-label="Animations"><i></i></button></div><div class="set-row"><span><b>Smooth scrolling</b><small>Gentle glide on a mouse wheel or trackpad</small></span><button class="set-sw" data-set="smooth" role="switch" aria-checked="false" aria-label="Smooth scrolling"><i></i></button></div><button class="btn ghost setp-reset">Reset to defaults</button><p class="set-note">Saved on this device.</p></div></div>
+<main>
+<section class="ch" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.1,"lry":0.6,"dust":0.5}' data-km='{"lx":0,"ly":0.3,"ls":0.5}'>
+  <div class="lslot r" aria-hidden="true"></div>
+  <div class="wrap"><div class="col" style="max-width:min(620px,54%)">
+    <p class="k">Affiliates</p>
+    <h1 data-split style="font-size:clamp(2.6rem,min(6.6vw,12vh),6.6rem)">Earn 20% for every customer you bring us.</h1>
+    <p class="lede" style="margin-top:20px">A part-time role with nothing to build and no projects to manage. Introduce businesses that need a website, share your link, and earn when they buy.</p>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="https://whop.com/kulman-ziman/affiliates/" target="_blank" rel="noopener">Become an affiliate</a><a class="btn ghost solid" href="{{S:zs-legal}}#affiliate-terms">Read the terms</a></div>
+  </div></div>
+</section>
+<div class="carry" data-k='{"lx":0,"ly":0.62,"ls":0.3,"lry":5.6,"lo":0,"dust":0.3}' data-at="top">
+
+
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats4">
+      <div class="stat reveal"><b><span data-count="20">20</span>%</b><span>commission on every qualifying purchase</span></div>
+      <div class="stat reveal"><b>$<span data-count="113.60">113.60</span></b><span>per Professional package ($568)</span></div>
+      <div class="stat reveal"><b>Flexible</b><span>part-time, no minimum hours</span></div>
+      <div class="stat reveal"><b>0</b><span>websites to build or projects to manage</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section linen">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow eb-has">Your role</span>
+      <h2>Your only job is <em>bringing us customers.</em></h2>
+      <p class="lede">Promote us through social media, direct outreach, personal connections or any other honest method. We handle everything from building the website to delivering it.</p>
+    </div>
+    <div class="two-col">
+      <div class="box shine reveal"><h3>What you do</h3><ul class="ticks"><li>Find businesses that need a website</li><li>Introduce them to Ziman Sites</li><li>Share your unique affiliate link</li><li>Earn 20% on qualifying purchases</li></ul></div>
+      <div class="box shine reveal"><h3>What we do</h3><ul class="ticks"><li>Talk to the customer about their project</li><li>Design and build the website</li><li>Run the refinement process</li><li>Deliver the finished website</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="calc reveal">
+      <div>
+        <span class="eyebrow eb-has">Earnings</span>
+        <h2 style="margin:14px 0 18px;font-size:2.4rem">See what 20% looks like.</h2>
+        <div class="tabs calc-pkgs" role="group" aria-label="Package your customers buy">
+          <button class="tab" type="button" data-commission="56.80" data-label="Starter package ($284)" aria-pressed="false">Starter · $284</button>
+          <button class="tab" type="button" data-commission="113.60" data-label="Professional package ($568)" aria-pressed="true">Professional · $568</button>
+          <button class="tab" type="button" data-commission="198.80" data-label="Premium package ($994)" aria-pressed="false">Premium · $994</button>
+        </div>
+        <label for="refs" style="font-weight:600">Customers you refer: <span id="refs-n">5</span></label>
+        <input id="refs" type="range" min="1" max="30" value="5">
+        <p class="muted" style="font-size:.88rem;margin-top:12px">An illustration, not a promise of income. Results depend on your own effort, and refunded or charged-back purchases do not earn commission.</p>
+      </div>
+      <div style="text-align:center"><div class="coins" id="coins" aria-hidden="true"></div><div class="out" id="refs-out">$568.00</div><p class="muted">at <span id="refs-rate">$113.60</span> per <span id="refs-pkg">Professional package ($568)</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section linen">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:56px">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:36px"><span class="eyebrow eb-has">How to join</span><h2>Three steps. No application.</h2></div>
+      <ol class="timeline reveal" style="padding:0;margin:0">
+        <li><h3>Sign up on Whop</h3><p>Join our affiliate program on Whop in a minute. There is no application to send and nothing to wait for.</p></li>
+        <li><h3>Get your link</h3><p>Whop gives you your own affiliate link straight away. Customers who buy through it are credited to you.</p></li>
+        <li><h3>Share it and earn 20%</h3><p>Introduce businesses that need a website. When a qualifying purchase is made through your link, you earn 20%.</p></li>
+      </ol>
+      <p style="margin-top:28px"><a class="btn" href="https://whop.com/kulman-ziman/affiliates/" target="_blank" rel="noopener">Become an affiliate</a></p>
+    </div>
+    <div style="display:grid;gap:20px;align-content:start">
+      <div class="section-head reveal" style="margin-bottom:16px"><span class="eyebrow eb-has">Guidelines</span><h2>Promote honestly.</h2></div>
+      <div class="box shine reveal"><h3>Do</h3><ul class="ticks"><li>Describe Ziman Sites and its offer accurately</li><li>Tell people you may earn a commission</li><li>Send customers to your unique link</li></ul></div>
+      <div class="box dont shine reveal"><h3>Don’t</h3><ul class="ticks"><li>Send spam or unsolicited bulk messages</li><li>Make promises or misstate our price, process or refund policy</li><li>Pretend to be Ziman Sites or Ryder Ziman</li><li>Use fake accounts or buy through your own link</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  
+  <div class="narrow">
+    <div class="section-head reveal"><span class="eyebrow eb-has">Affiliate FAQ</span><h2>Questions about the program.</h2></div>
+    <div class="faq reveal">
+      <details><summary>Do I need experience in web design or sales?</summary><div class="a">No. You do not build anything or manage any projects. Your job is to introduce businesses that need a website and share your link.</div></details>
+      <details><summary>Is this a full-time job?</summary><div class="a">No. It is a part-time, flexible role with no minimum hours and no schedule.</div></details>
+      <details><summary>Am I an employee of Ziman Sites?</summary><div class="a">No. Affiliates are independent. You are not an employee, partner or agent of Ziman Sites, and you are responsible for your own taxes.</div></details>
+      <details><summary>When and how do I get paid?</summary><div class="a">Commissions and payouts are handled through Whop, where you can see your earnings once you join.</div></details>
+      <details><summary>What happens if a customer gets a refund?</summary><div class="a">Commission is earned on purchases that stay paid. Refunded or charged-back purchases do not earn commission.</div></details>
+      <details><summary>Can I buy through my own link?</summary><div class="a">No. Commission is for new customers you bring to us. Purchases by the affiliate or on their behalf do not qualify.</div></details>
+    </div>
+    <p class="muted" style="margin-top:28px;font-size:.9rem">Affiliates are independent and have no authority to make commitments on our behalf. The full <a href="{{S:zs-legal}}#affiliate-terms">Affiliate Program Terms</a> apply.</p>
+    <div class="btn-row" style="margin-top:28px"><a class="btn" href="https://whop.com/kulman-ziman/affiliates/" target="_blank" rel="noopener">Become an affiliate</a><a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ryder%40zimansites.com&amp;su=Affiliate%20question" target="_blank" rel="noopener">Ask us a question</a></div>
+  </div>
+</section>
+
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const r = document.getElementById('refs'); if (!r) return; let rate = 113.6;
+  const $ = id => document.getElementById(id), money = v => '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const upd = () => { $('refs-n').textContent = r.value; $('refs-out').textContent = money(r.value * rate); };
+  document.querySelectorAll('.calc-pkgs [data-commission]').forEach(btn => btn.addEventListener('click', () => { rate = parseFloat(btn.dataset.commission);
+    document.querySelectorAll('.calc-pkgs [data-commission]').forEach(o => o.setAttribute('aria-pressed', o === btn));
+    if ($('refs-pkg')) $('refs-pkg').textContent = btn.dataset.label; if ($('refs-rate')) $('refs-rate').textContent = money(rate); upd(); }));
+  r.addEventListener('input', upd); upd();
+});
+</script>
+</main>
+<footer><div class="wrap"><span>© Ziman Sites</span><nav><a href="{{S:zs-pricing}}">Pricing</a><a href="{{S:zs-portfolio}}">Portfolio</a><a href="{{S:zs-about}}">About</a><a href="{{P:ryderziman}}">Ryder Ziman</a><a href="{{S:zs-help}}">Help</a><a href="{{S:zs-legal}}">Legal</a></nav></div></footer>
+<p class="draft">Draft · affiliates</p>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}zs-draft.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script src="{{ASSETS}}zs-draft-page.js" defer></script>
+</body>
+</html>

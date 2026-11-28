@@ -8,7 +8,7 @@ J = lambda d: json.dumps(d, separators=(',', ':'))
 def K(d, m=None, at=None):
     return f" data-k='{J(d)}'" + (f" data-km='{J(m)}'" if m else '') + (f' data-at="{at}"' if at else '')
 
-DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
+DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'start': 'zs-start'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
@@ -46,8 +46,8 @@ def page(title, desc, body, css='', name='page'):
 {('<style>' + css + '</style>') if css else ''}
 </head>
 <body>
-<script>document.documentElement.classList.add('loading');</script>
-<div class="ld" role="status" aria-live="polite"><div class="ld-in"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"><p class="ld-pct"><span class="ld-n">0</span><small>%</small></p><div class="ld-bar"><i></i></div><p class="ld-note">Loading the experience</p></div></div>
+<script>try{{if(!sessionStorage.getItem('zs-in'))document.documentElement.classList.add('loading')}}catch(e){{document.documentElement.classList.add('loading')}}</script>
+<div class="ld" role="status" aria-live="polite"><div class="ld-in"><div class="ld-logo" aria-hidden="true"><img class="ld-base" src="{{{{ASSETS}}}}kz-logo.svg" alt=""><img class="ld-fill" src="{{{{ASSETS}}}}kz-logo.svg" alt=""></div><p class="ld-row"><span>Ziman Sites</span><span><span class="ld-n">0</span>%</span></p><div class="ld-bar"><i></i></div></div></div>
 <div class="zs-bg" aria-hidden="true"></div>
 {nav(name)}
 <main>
@@ -470,6 +470,139 @@ document.addEventListener('DOMContentLoaded', () => {{
 
 (ROOT / 'src/samples/zs-about.html').write_text(about())
 print('wrote zs-about')
+
+# ---------------- Help, Affiliates, Legal: the live pages' exact wording, in the new look ----------------
+import re as _re
+def carried(page_name):
+    """The live page's main content (built output, so emails and links are filled in), minus its old header and icons,
+    with links pointing at the drafts where a draft exists."""
+    s = (ROOT / 'dist-mono' / f'{page_name}.html').read_text()
+    m = s[s.index('<main'):s.index('</main>')]; m = m[m.index('>') + 1:]
+    m = _re.sub(r'<section class="page-head".*?</section>', '', m, count=1, flags=_re.S)
+    m = _re.sub(r'<img class="(?:eb-ico|g-ico)"[^>]*>', '', m)
+    m = _re.sub(r'<div class="pfield[^"]*"[^>]*></div>', '', m)
+    m = _re.sub(r'\?v=[0-9a-f]{8}', '', m)
+    for live, key in [('/products', 'pricing'), ('/portfolio', 'portfolio'), ('/about', 'about'), ('/help', 'help'), ('/legal', 'legal'), ('/affiliates', 'affiliates'), ('/get-started', 'start')]:
+        m = _re.sub(rf'href="{live}(#[^"]*)?"', lambda mm, k=key: f'href="{link(k)}{mm.group(1) or ""}"', m)
+    m = m.replace('href="/"', f'href="{link("home")}"').replace('href="/#', f'href="{link("home")}#')
+    return m
+def live_head(page_name):
+    s = (ROOT / 'dist-mono' / f'{page_name}.html').read_text()
+    h = _re.search(r'<section class="page-head".*?</section>', s, _re.S).group(0)
+    h1 = _re.sub(r'<[^>]+>', '', _re.search(r'<h1[^>]*>(.*?)</h1>', h, _re.S).group(1)).strip()
+    lede = _re.search(r'<p class="lede"[^>]*>(.*?)</p>', h, _re.S)
+    btns = _re.findall(r'<a class="btn[^"]*"[^>]*>.*?</a>', h, _re.S)
+    return h1, (lede.group(1).strip() if lede else ''), btns
+CARRY_CSS = '''
+/* the live pages' content, restyled: sections, headings, boxes, lists, questions */
+.carry{position:relative;z-index:2}
+.carry .section{padding-block:clamp(60px,9vw,110px)}
+.carry .wrap,.carry .narrow{width:min(1240px,100%);margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left))}
+.carry .narrow{width:min(900px,100%)}
+.carry .section-head{display:grid;gap:14px;max-width:760px;margin:0 auto clamp(30px,4vw,50px);text-align:center;justify-items:center}
+.carry .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--m);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.carry .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.carry h2{font-size:clamp(2rem,4.4vw,3.8rem)}
+.carry h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:10px}
+.carry p,.carry li,.carry dd{color:rgba(255,255,255,.78)}
+.carry p + p{margin-top:12px}
+.carry a:not(.btn){color:#fff}
+.carry .muted{color:var(--mut)}
+.carry ul,.carry ol{padding-left:1.2em}
+.carry .box,.carry .stat,.carry .condition,.carry .calc,.carry .sheet{padding:clamp(20px,2.6vw,30px);border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.carry .grid-2,.carry .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.carry .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.carry .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.carry .grid-2,.carry .split,.carry .grid-3{grid-template-columns:minmax(0,1fr)}.carry .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carry .stat b,.carry .stat strong{display:block;font:800 clamp(2rem,4vw,3rem)/1 var(--d);letter-spacing:-.05em;color:#fff}
+.carry .ticks{list-style:none;padding:0;display:grid;gap:10px}
+.carry .ticks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.carry .ticks li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.carry .timeline{list-style:none;padding:0;display:grid;gap:12px;counter-reset:t}
+.carry .timeline li{padding:22px 24px;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.carry .timeline li::before{counter-increment:t;content:"0" counter(t);display:block;font:800 2.4rem/1 var(--d);color:transparent;-webkit-text-stroke:1.3px #fff;margin-bottom:10px}
+.carry .btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.carry .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px}
+.carry .tab{height:40px;padding:0 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--d);color:var(--mut);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s}
+.carry .tab[aria-selected=true],.carry .tab[aria-pressed=true]{background:#fff;color:#050506}
+.carry .search input{width:100%;height:54px;padding:0 20px;border:0;border-radius:99px;font:500 16px var(--d);color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:16px}
+.carry .search input:focus{outline:none;box-shadow:inset 0 0 0 1.5px #fff}
+.carry details{border-radius:20px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:10px;transition:box-shadow .3s}
+.carry details[open]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.carry summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:700;font-size:1.02rem}
+.carry summary::-webkit-details-marker{display:none}
+.carry summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:400;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.carry details[open] summary::after{transform:rotate(45deg);background:#fff;color:#050506}
+.carry summary .cat{display:block;font:500 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78)}
+.carry .empty{text-align:center;color:var(--mut);padding:20px}
+.carry input[type=range]{width:100%;accent-color:#fff}
+'''
+def carried_page(name, live, css_extra='', script='', ks=None):
+    h1, lede, btns = live_head(live)
+    btn_html = ''.join(btns)
+    for lv, key in [('/products', 'pricing'), ('/portfolio', 'portfolio'), ('/about', 'about'), ('/help', 'help'), ('/legal', 'legal'), ('/affiliates', 'affiliates'), ('/get-started', 'start')]:
+        btn_html = _re.sub(rf'href="{lv}(#[^"]*)?"', lambda mm, k=key: f'href="{link(k)}{mm.group(1) or ""}"', btn_html)
+    k = ks or {"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .6, "dust": .5}
+    body = f'''<section class="ch"{K(k, {"lx": 0, "ly": .3, "ls": .5})}>
+  <div class="lslot r" aria-hidden="true"></div>
+  <div class="wrap"><div class="col" style="max-width:min(620px,54%)">
+    <p class="k">{name.title()}</p>
+    <h1 data-split style="font-size:clamp(2.6rem,min(6.6vw,12vh),6.6rem)">{h1}</h1>
+    {f'<p class="lede" style="margin-top:20px">{lede}</p>' if lede else ''}
+    {f'<div class="actions" style="margin-top:24px">{btn_html}</div>' if btn_html else ''}
+  </div></div>
+</section>
+<div class="carry"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .3}, at="top")}>
+{carried(live)}
+</div>
+{script}'''
+    return body
+HELP_JS = '''<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const q = document.getElementById('faq-search'), faq = document.querySelector('.faq'); if (!q || !faq) return; let cat = 'All';
+  const run = () => { const term = q.value.trim().toLowerCase(); let shown = 0;
+    faq.querySelectorAll('details').forEach(d => { const ok = (cat === 'All' || d.dataset.cat === cat) && d.textContent.toLowerCase().includes(term); d.hidden = !ok; if (ok) shown++; });
+    document.querySelector('.empty').hidden = shown > 0; };
+  q.addEventListener('input', run);
+  document.querySelectorAll('.faq-filter .tab').forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; document.querySelectorAll('.faq-filter .tab').forEach(o => o.setAttribute('aria-selected', o === b)); run(); }));
+});
+</script>'''
+AFF_JS = '''<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const r = document.getElementById('refs'); if (!r) return; let rate = 113.6;
+  const $ = id => document.getElementById(id), money = v => '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const upd = () => { $('refs-n').textContent = r.value; $('refs-out').textContent = money(r.value * rate); };
+  document.querySelectorAll('.calc-pkgs [data-commission]').forEach(btn => btn.addEventListener('click', () => { rate = parseFloat(btn.dataset.commission);
+    document.querySelectorAll('.calc-pkgs [data-commission]').forEach(o => o.setAttribute('aria-pressed', o === btn));
+    if ($('refs-pkg')) $('refs-pkg').textContent = btn.dataset.label; if ($('refs-rate')) $('refs-rate').textContent = money(rate); upd(); }));
+  r.addEventListener('input', upd); upd();
+});
+</script>'''
+for nm, live, js in [('help', 'help', HELP_JS), ('affiliates', 'affiliates', AFF_JS), ('legal', 'legal', '')]:
+    (ROOT / f'src/samples/zs-{nm}.html').write_text(page(f'Ziman Sites — {nm.title()} Draft', f'Draft of the new Ziman Sites {nm} page.', carried_page(nm, live, script=js), CARRY_CSS, nm))
+    print('wrote zs-' + nm)
+
+# ---------------- Get started: pick a package (the pricing cards) ----------------
+def start():
+    def tier(i, k, nm, price, size, line, desc):
+        items = ''.join(f'<li>{x}</li>' for x in [line] + EVERY)
+        best = ' best' if k == 'professional' else ''
+        pop = '<span class="pop">Most popular</span>' if k == 'professional' else ''
+        return (f'<a class="tier rv{best}" style="--dl:{i * .1:.1f}s;text-decoration:none;color:inherit" href="{WHOP[k]}">{pop}<small>{size}</small><h3>{nm}</h3><p class="amt"><sup>$</sup>{price}<span>once</span></p>'
+                f'<p class="sub">{desc}</p><ul>{items}</ul><span class="{"btn" if k == "professional" else "btn ghost"}">Choose {nm} · ${price}</span></a>')
+    tiers = ''.join(tier(i, *t) for i, t in enumerate(TIERS))
+    body = f'''<section class="tiers-sec wrap" style="padding-top:calc(var(--navh) + 40px)"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .4})}>
+  <p class="k" style="display:flex;justify-content:center">Get started</p>
+  <h1 style="margin-top:14px;font-size:clamp(2.6rem,6vw,5.6rem);text-align:center" data-split>Choose your package.</h1>
+  <p class="lede" style="text-align:center;margin:16px auto 0">Pick the size that fits your business. You go straight to a secure Whop checkout for that package. Every package includes three rounds of refinement and on-time delivery, or a full refund.</p>
+  <div class="tiers">{tiers}</div>
+  <p class="fine">One-time payment, no subscription. Hosting and maintenance after delivery are not included. Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{link('legal')}">terms</a>.</p>
+  <p class="fine" style="margin-top:14px">Not sure which one? <a href="{link('about')}#contact">Send us a short brief</a> first and we will recommend a package before you pay.</p>
+</section>'''
+    return page('Ziman Sites — Get Started Draft', 'Draft of the new Ziman Sites get started page.', body, PRICING_CSS, 'start')
+(ROOT / 'src/samples/zs-start.html').write_text(start())
+print('wrote zs-start')
 
 # the home draft's menu points at the drafts that exist
 h = ROOT / 'src/samples/zs-draft.html'; s = h.read_text()
