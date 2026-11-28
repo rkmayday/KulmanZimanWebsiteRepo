@@ -71,7 +71,7 @@
   // ---------- keyframes ----------
   // lx ly: logo position (screen fractions, +y up) · ls: logo width as a share of the screen height · lrx lry lrz: turn · lo: opacity
   // ring: 0..1 how far the showroom is open · feat: 0..1 the featured panel up close · fx fy fs fry frz: where it sits
-  const D0 = { lx: 0, ly: 0, ls: .62, lrx: 0, lry: 0, lrz: 0, lo: 1, ring: 0, feat: 0, fx: .2, fy: 0, fs: 1.3, fry: -.35, frz: .04, dust: .5 };
+  const D0 = { X: 0, Y: 0, Wd: 6, lx: 0, ly: 0, ls: .62, lrx: 0, lry: 0, lrz: 0, lo: 1, ring: 0, feat: 0, fx: .2, fy: 0, fs: 1.3, fry: -.35, frz: .04, dust: .5 };
   const secs = [...document.querySelectorAll('[data-k]')], show = document.querySelector('.show');
   const narrow = () => innerWidth < 760;
   let Wc = 1, Hc = 1, WV = 1, keys = [];
@@ -80,7 +80,15 @@
     Wc = canvas.clientWidth || innerWidth; Hc = canvas.clientHeight || innerHeight; R.setSize(Wc, Hc, false); cam.aspect = Wc / Hc; cam.updateProjectionMatrix(); WV = HV * cam.aspect;
     keys = secs.map(el => { const r = el.getBoundingClientRect(), mode = el.dataset.at;
       const y = r.top + scrollY + (mode === 'top' ? 0 : mode === 'end' ? r.height - innerHeight : Math.max(0, r.height / 2 - innerHeight / 2));
-      return { y, k: { ...D0, ...parse(el) } }; }).sort((a, b) => a.y - b.y);
+      const k = { ...D0, ...parse(el) };
+      // where the logo goes, in world units: from the section's own empty slot when it has one, otherwise from lx/ly/ls
+      const slot = el.querySelector(':scope > .lslot, :scope > .wrap > .lslot');
+      if (slot && slot.offsetWidth) {
+        const s = slot.getBoundingClientRect(), top = s.top + scrollY - y, cx = s.left + s.width / 2, cy = top + s.height / 2;
+        const wpx = Math.min(s.width * .9, s.height * .9 * 600 / 335);          // the logo is 600 by 335
+        k.X = (cx / Wc - .5) * WV; k.Y = (.5 - cy / Hc) * HV; k.Wd = wpx / Hc * HV;
+      } else { k.X = k.lx * WV; k.Y = k.ly * HV; k.Wd = k.ls * HV * Math.min(1, WV / 7.2); }
+      return { y, k }; }).sort((a, b) => a.y - b.y);
   };
   const stateAt = y => {
     if (!keys.length) return D0; if (y <= keys[0].y) return keys[0].k;
@@ -103,8 +111,8 @@
     const S = stateAt(scrollY); mx += (pmx - mx) * k(.93); my += (pmy - my) * k(.93);
     const intro = reduce ? 1 : sm((now - t0) / 1600);
     // logo
-    const fit = Math.min(1, WV / 7.2), ls = S.ls * HV / 6 * fit * mix(.6, 1, intro);
-    logo.position.set(S.lx * WV, S.ly * HV + (reduce ? 0 : Math.sin(t * .9) * .08), 0); logo.scale.setScalar(ls);
+    const ls = S.Wd / 6 * mix(.6, 1, intro);                              // the extruded logo is 6 units wide at scale 1
+    logo.position.set(S.X, S.Y + (reduce ? 0 : Math.sin(t * .9) * .08 * ls), 0); logo.scale.setScalar(ls);
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (reduce ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
     const lo = S.lo * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
     logo.visible = lo > .02; chrome.opacity = lo; chrome.transparent = lo < .99;

@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--d);-webki
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
-h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
 .wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left))}
 .k{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--m);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
 .k::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
@@ -52,8 +52,9 @@ main,footer{position:relative;z-index:2}
 .draft{position:fixed;left:14px;bottom:14px;z-index:40;padding:8px 13px;border-radius:99px;font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:#050506;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 
 /* hero */
-.hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:end;padding:calc(var(--navh) + 20px) 0 clamp(34px,7vh,80px)}
-.hero h1{font-size:clamp(2.8rem,8.6vw,8.8rem);max-width:13ch}
+.hero{min-height:calc(100 * var(--vh, 1vh));display:flex;flex-direction:column;padding:calc(var(--navh) + 16px) 0 clamp(28px,6vh,80px)}
+.hero .lslot{flex:1;min-height:max(130px,20vh)}
+.hero h1{font-size:clamp(2.6rem,min(8.6vw,13vh),8.8rem);max-width:13ch}
 .hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 60px;margin-top:26px}
 .hero .k{margin-bottom:18px}
 .scrollcue{display:inline-flex;align-items:center;gap:12px;font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
@@ -63,6 +64,10 @@ main,footer{position:relative;z-index:2}
 .ch{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 60px}
 .ch .col{max-width:min(560px,47%)}
 .ch .col.r{margin-left:auto}
+/* the empty side where the 3D logo sits (zs-draft.js fits the logo inside it) */
+.ch{position:relative}
+.ch > .lslot{position:absolute;top:calc(var(--navh) + 30px);bottom:40px;width:42%;pointer-events:none}
+.ch > .lslot.r{right:3%}.ch > .lslot.l{left:3%}
 .ch h2{font-size:clamp(2.2rem,5vw,4.6rem)}
 .ch .lede{margin-top:20px}
 .ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
@@ -71,7 +76,9 @@ main,footer{position:relative;z-index:2}
 .ticks span{color:var(--mut);font-size:.94rem}
 .ticks i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:700 12px var(--m);font-style:normal}
 @media (max-width:760px){
-  .ch{align-items:end}
+  .ch{display:flex;flex-direction:column;align-items:stretch}
+  .ch > .lslot{position:static;width:auto;flex:1;min-height:max(140px,22vh)}
+  .ch > .wrap{flex:none}
   .ch .col,.ch .col.r{max-width:none;margin:0;padding:22px;border-radius:24px;background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
 }
 /* big words that fill in as you read */
@@ -163,16 +170,17 @@ main,footer{position:relative;z-index:2}
 
 
 /* the last call */
-.cta{min-height:calc(100 * var(--vh, 1vh));display:grid;place-items:end center;text-align:center;padding-bottom:clamp(60px,12vh,140px)}
-.cta h2{font-size:clamp(3rem,10vw,9.6rem)}
+.cta{min-height:calc(100 * var(--vh, 1vh));display:flex;flex-direction:column;text-align:center;padding:calc(var(--navh) + 16px) 0 clamp(40px,10vh,140px)}
+.cta .lslot{flex:1;min-height:max(130px,20vh)}
+.cta h2{font-size:clamp(2.6rem,min(10vw,15vh),9.6rem)}
 .cta .actions{justify-content:center;margin-top:28px}
 footer{border-top:1px solid var(--line);background:#050506;color:var(--mut);font-size:.9rem;padding-block:40px 70px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 
 /* letters that fly in */
-.sp{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;padding-bottom:.08em}
-.sp > i{display:inline-block;font-style:normal;transform:translateY(105%) rotate(6deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n) * 28ms)}
+.sp{display:inline-block;vertical-align:top;white-space:nowrap;padding:0 .12em .24em;margin:0 -.12em -.24em;clip-path:inset(-1em 0 0 0)}
+.sp > i{display:inline-block;font-style:normal;transform:translateY(135%) rotate(6deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n) * 28ms)}
 .in .sp > i{transform:none}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -188,6 +196,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 </div></header>
 <main>
 <section class="hero" data-k='{"lx":0.24,"ly":0.26,"ls":0.42,"lry":-0.35,"lrx":0.08,"dust":0.5}' data-km='{"lx":0,"ly":0.22,"ls":0.6,"lry":-0.2}'>
+  <div class="lslot " aria-hidden="true"></div>
   <div class="wrap">
     <p class="k">Ziman Sites</p>
     <h1 data-split>Websites people remember.</h1>
@@ -198,6 +207,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 </section>
 
 <section class="ch" data-k='{"lx":0.26,"ly":0,"ls":0.5,"lrx":0.15,"lry":-0.75,"lrz":0.08}' data-km='{"lx":0,"ly":0.26,"ls":0.5}'>
+  <div class="lslot r" aria-hidden="true"></div>
   <div class="wrap"><div class="col">
     <p class="k">No templates</p>
     <h2 class="sw" data-sw>Every site starts from a blank page.</h2>
@@ -206,6 +216,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 </section>
 
 <section class="ch" data-k='{"lx":-0.27,"ly":0,"ls":0.5,"lrx":-0.1,"lry":0.9,"lrz":-0.06}' data-km='{"lx":0,"ly":0.28,"ls":0.36}'>
+  <div class="lslot l" aria-hidden="true"></div>
   <div class="wrap"><div class="col r">
     <p class="k">What you get</p>
     <h2 class="sw" data-sw>Built to make people stop scrolling.</h2>
@@ -253,6 +264,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 </section>
 
 <section class="ch" id="process" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.2,"lry":-0.45}' data-km='{"lx":0,"ly":0.29,"ls":0.32}'>
+  <div class="lslot r" aria-hidden="true"></div>
   <div class="wrap"><div class="col">
     <p class="k">How it works</p>
     <h2 class="sw" data-sw>Three rounds, then it's yours.</h2>
@@ -279,6 +291,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 </section>
 
 <section class="cta" data-k='{"lx":0,"ly":0.16,"ls":0.62,"lry":6.28,"dust":0.6}' data-km='{"ly":0.2}'>
+  <div class="lslot " aria-hidden="true"></div>
   <div class="wrap"><h2 data-split>Let's build yours.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Tell us about your business. We'll take it from there.</p>
     <div class="actions"><a class="btn" href="{{P:get-started}}">Get started</a><a class="btn ghost" href="{{P:products}}">See pricing</a></div></div>
 </section>
@@ -301,6 +314,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const sws = $$('[data-sw]').map(el => { const ws = el.textContent.trim().split(/\s+/); el.innerHTML = ws.map(w => `<span>${w}</span>`).join(' '); return el; });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
   $$('[data-split],.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  $$('[data-split]').forEach(el => { const txt = el.getAttribute('aria-label'), n = el.querySelectorAll('.sp > i').length;
+    const settle = () => { el.textContent = txt; el.removeAttribute('aria-label'); };
+    if (reduce) return settle();
+    new MutationObserver((m, o) => { if (el.classList.contains('in')) { o.disconnect(); setTimeout(settle, 1000 + n * 28 + 80); } }).observe(el, { attributes: true, attributeFilter: ['class'] }); });
   // showroom read-out
   const items = $$('.show-list li'), N = items.length, bar = $('.si-bar'); bar.innerHTML = items.map(() => '<i></i>').join('');
   let cur = -1;
