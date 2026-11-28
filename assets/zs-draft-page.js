@@ -7,24 +7,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const burger = $('.burger');
   burger && burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', String(o)); });
   $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
-  // ---------- black / white mode and the custom cursor (remembered on this device) ----------
-  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-  const html = document.documentElement;
-  const setLight = on => { html.classList.toggle('light', on); $$('[data-tg=light]').forEach(b => b.setAttribute('aria-pressed', String(on))); store('zs-light', on ? '1' : '0'); };
-  const fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // ---------- settings (saved on this device): theme, text size, custom cursor, 3D scene, animations, smooth scrolling ----------
+  const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const DEF = { theme: 'dark', size: 'm', cursor: true, three: true, motion: !reduce, smooth: true };
+  let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
   let dot, ring;
-  const setCur = on => { on = on && fineP && !reduce; html.classList.toggle('has-cur', on); $$('[data-tg=cursor]').forEach(b => b.setAttribute('aria-pressed', String(on))); store('zs-cursor', on ? '1' : '0'); };
   if (fineP) {
     dot = document.createElement('div'); dot.className = 'cur-dot'; ring = document.createElement('div'); ring.className = 'cur-ring'; document.body.append(dot, ring);
     let x = -100, y = -100, rx = -100, ry = -100;
     addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.translate = x + 'px ' + y + 'px';
       html.classList.toggle('cur-hot', !!(e.target.closest && e.target.closest('a,button,summary,input,label,.idc,.tier,.tool'))); }, { passive: true });
     const follow = () => { rx += (x - rx) * .22; ry += (y - ry) * .22; ring.style.translate = rx + 'px ' + ry + 'px'; requestAnimationFrame(follow); }; follow();
-    document.addEventListener('mouseleave', () => html.classList.remove('has-cur-in'));
   }
-  $$('[data-tg=light]').forEach(b => b.addEventListener('click', () => setLight(!html.classList.contains('light'))));
-  $$('[data-tg=cursor]').forEach(b => b.addEventListener('click', () => setCur(!html.classList.contains('has-cur'))));
-  setLight(store('zs-light') === '1'); setCur(store('zs-cursor') !== '0');
+  // smooth scrolling off: a wheel listener that runs first and lets the browser scroll normally
+  addEventListener('wheel', e => { if (!set.smooth) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+  const apply = () => {
+    html.classList.toggle('light', set.theme === 'light');
+    html.classList.toggle('tx-l', set.size === 'l'); html.classList.toggle('tx-xl', set.size === 'xl');
+    html.classList.toggle('has-cur', set.cursor && fineP);
+    html.classList.toggle('no3d', !set.three); html.classList.toggle('zs-no3d', !set.three || html.classList.contains('webgl-missing'));
+    html.classList.toggle('calm', !set.motion);
+    $$('[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === set.theme)));
+    $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === set.size)));
+    $$('[data-set]').forEach(b => b.setAttribute('aria-checked', String(!!set[b.dataset.set])));
+    dispatchEvent(new Event('zs:remeasure'));
+  };
+  $$('[data-theme]').forEach(b => b.addEventListener('click', () => { set.theme = b.dataset.theme; save(); apply(); }));
+  $$('[data-size]').forEach(b => b.addEventListener('click', () => { set.size = b.dataset.size; save(); apply(); }));
+  $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; save(); apply(); }));
+  const panel = $('.setp');
+  const openP = () => { if (!panel) return; document.body.classList.remove('menu-open'); panel.hidden = false; requestAnimationFrame(() => panel.classList.add('open')); setTimeout(() => $('.setp-x').focus(), 60); };
+  const closeP = () => { if (!panel) return; panel.classList.remove('open'); setTimeout(() => { panel.hidden = true; }, 450); };
+  $$('[data-open-settings]').forEach(b => b.addEventListener('click', openP));
+  panel && panel.addEventListener('click', e => { if (e.target === panel) closeP(); });
+  $('.setp-x') && $('.setp-x').addEventListener('click', closeP);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden) closeP(); });
+  $('.setp-reset') && $('.setp-reset').addEventListener('click', () => { set = { ...DEF }; save(); apply(); });
+  apply();
 
   // loading screen
   const ld = $('.ld'), root = document.documentElement; let real = 0, shown = 0, finished = false; const tStart = performance.now();

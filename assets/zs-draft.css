@@ -203,21 +203,11 @@ html.loading,html.loading body{overflow:hidden}
 .drawer a{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;font:700 1.35rem var(--d);letter-spacing:-.02em}
 .drawer a::after{content:"→";color:var(--mut);font-weight:400}
 .drawer a[aria-current=page]{color:#fff}.drawer a[aria-current=page]::after{content:"•";color:#fff}
-.drawer .tg-row{display:flex;gap:10px;margin-top:18px}
 .drawer .btn{margin-top:18px;width:100%}
 @media (max-width:860px){.burger{display:grid}.nav .btn.top-cta{display:none}}
 @media (min-width:861px){.drawer{display:none}}
 .nav-r{display:flex;align-items:center;gap:8px}
 /* ===== the two switches: black or white, and the custom cursor ===== */
-.tg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 10px;border:0;border-radius:99px;cursor:pointer;color:var(--fg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font:600 12px var(--d);transition:background .25s}
-@media (hover:hover){.tg:hover{background:rgba(255,255,255,.12)}}
-.tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tg .sw{position:relative;width:28px;height:16px;border-radius:99px;background:rgba(255,255,255,.2);transition:background .25s}
-.tg .sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.tg[aria-pressed=true] .sw{background:#fff}.tg[aria-pressed=true] .sw::after{background:#050506;transform:translateX(12px)}
-.tg .lbl{display:none}
-.drawer .tg{flex:1;justify-content:space-between;height:48px;padding:0 14px}.drawer .tg .lbl{display:inline}
-@media (max-width:1100px){.nav-r .tg{display:none}}
 /* white mode: the whole page flips to white, while photos, screenshots, videos and the 3D scene keep their real colors */
 html.light{filter:invert(1) hue-rotate(180deg);background:#fafaf8}
 html.light img,html.light video,html.light .zs-3d,html.light .keep{filter:invert(1) hue-rotate(180deg)}
@@ -230,3 +220,44 @@ html{transition:filter .5s}
 .has-cur .cur-dot{opacity:1}
 .has-cur.cur-hot .cur-ring{opacity:1;transform:scale(1)}.has-cur.cur-hot .cur-dot{transform:scale(.5)}
 .has-cur,.has-cur a,.has-cur button,.has-cur input,.has-cur summary{cursor:none}
+
+/* ===== settings: a gear in the menu bar opens a panel ===== */
+.gear{width:42px;height:42px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--fg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.gear svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.gear:hover{background:rgba(255,255,255,.12);transform:rotate(60deg)}}
+.drawer-set{display:flex;justify-content:space-between;width:100%;padding:16px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;font:700 1.35rem var(--d);letter-spacing:-.02em}
+.drawer-set::after{content:"⚙";color:var(--mut);font-weight:400}
+.setp[hidden]{display:none}
+.setp{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s}
+.setp.open{opacity:1}
+.setp-in{width:min(420px,100%);height:100%;overflow:auto;padding:22px max(22px,env(safe-area-inset-right)) 30px 24px;background:#0c0c0e;box-shadow:-30px 0 80px -20px rgba(0,0,0,.8),inset 1px 0 0 var(--line);
+  transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.setp.open .setp-in{transform:none}
+.setp-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.setp-hd h2{font-size:1.6rem;letter-spacing:-.03em}
+.setp-x{width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;color:var(--fg);background:rgba(255,255,255,.06);font:300 24px/1 var(--d)}
+.set-k{margin:22px 0 4px;font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.set-row b{display:block;font-weight:600}
+.set-row small{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
+.set-sw{flex:none;position:relative;width:48px;height:28px;border:0;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.18);transition:background .25s}
+.set-sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .25s}
+.set-sw[aria-checked=true]{background:#fff}.set-sw[aria-checked=true] i{transform:translateX(20px);background:#050506}
+.seg{flex:none;display:flex;gap:3px;padding:3px;border-radius:99px;background:rgba(255,255,255,.08)}
+.seg button{padding:8px 13px;border:0;border-radius:99px;cursor:pointer;font:600 13px var(--d);color:var(--mut);background:transparent;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#fff;color:#050506}
+.setp-reset{width:100%;margin-top:24px}
+.set-note{margin-top:12px;text-align:center;color:var(--mut);font-size:.82rem}
+/* what the settings switch */
+html.tx-l{font-size:112.5%}html.tx-l body{font-size:18px}
+html.tx-xl{font-size:125%}html.tx-xl body{font-size:20px}
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:0s!important;transition-duration:0s!important}
+html.calm .sp > i,html.calm .rv{transform:none!important;opacity:1!important}
+html.no3d .zs-3d{display:none}
+html.no3d .lslot{background:url(kz-logo.svg) center/contain no-repeat;filter:invert(1);opacity:.9;margin:6% 8%}
+/* menu button: two lines that cross into an X */
+.burger{position:relative}
+.burger span{position:absolute;left:50%;top:50%;width:16px;height:1.5px;margin:-.75px 0 0 -8px}
+.burger span:first-child{transform:translateY(-3.5px)}.burger span:last-child{transform:translateY(3.5px)}
+.menu-open .burger span:first-child{transform:rotate(45deg)}.menu-open .burger span:last-child{transform:rotate(-45deg)}
+.drawer .btn{justify-content:center;border-bottom:0;color:#050506}.drawer .btn::after{content:none}
