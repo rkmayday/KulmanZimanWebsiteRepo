@@ -84,6 +84,7 @@
       const k = { ...D0, ...parse(el) };
       // where the logo goes, in world units: from the section's own empty slot when it has one, otherwise from lx/ly/ls
       const slot = el.querySelector(':scope > .lslot, :scope > .wrap > .lslot');
+      k.slotEl = slot && slot.offsetWidth ? slot : null;
       if (slot && slot.offsetWidth) {
         // only the part of the slot that is on screen at that scroll position, below the menu bar
         const s = slot.getBoundingClientRect(), navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight + 12;
@@ -128,12 +129,27 @@
   function frame(now) {
     requestAnimationFrame(frame); if (document.hidden) return;
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; const t = now / 1000, k = n => 1 - Math.pow(n, dt * 60);
-    const S = stateAt(scrollY); mx += (pmx - mx) * k(.93); my += (pmy - my) * k(.93);
+    const S = { ...stateAt(scrollY) }; mx += (pmx - mx) * k(.93); my += (pmy - my) * k(.93);
     const intro = reduce ? 1 : sm((now - t0) / 1600);
     // logo
+    // the last section: its logo is placed from what is on screen right now (phone browsers change the screen height as
+    // their address bar shows and hides, so anything worked out in advance can be off by the bar's height)
+    const LK = keys[keys.length - 1], PK = keys[keys.length - 2];
+    if (LK && PK && LK.k.slotEl) {
+      const w = sm((scrollY - PK.y) / Math.max(1, LK.y - PK.y));
+      if (w > 0) {
+        const r = LK.k.slotEl.getBoundingClientRect(), vh = (window.visualViewport ? visualViewport.height : innerHeight);
+        const navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight + 12;
+        const top = Math.max(navB, r.top), bot = Math.min(vh - 12, r.bottom), sh = bot - top;
+        if (sh > 30) {
+          const wpx = Math.min(r.width * .82, sh * .8 * 600 / 335);
+          S.X = mix(S.X, (r.left + r.width / 2) / Wc * WV - WV / 2, w); S.Y = mix(S.Y, (.5 - (top + sh / 2) / Hc) * HV, w); S.Wd = mix(S.Wd, wpx / Hc * HV, w);
+        } else S.Wd = mix(S.Wd, 0, w);
+      }
+    }
     const ls = S.Wd / 6 * mix(.6, 1, intro);                              // the extruded logo is 6 units wide at scale 1
     // past the last section's resting point (the footer coming into view) the logo scrolls up with the page, so it stays clear of the text
-    const past = keys.length ? Math.max(0, scrollY - keys[keys.length - 1].y) * HV / Hc : 0;
+    const past = 0;
     logo.position.set(S.X, S.Y + past + (reduce ? 0 : Math.sin(t * .9) * .08 * ls), 0); logo.scale.setScalar(ls);
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (reduce ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
     const lo = S.lo * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
