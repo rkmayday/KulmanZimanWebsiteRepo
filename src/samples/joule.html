@@ -138,7 +138,8 @@ main,.jl-foot{position:relative;z-index:3}
 .nc-big{margin:0;display:grid;justify-items:center;font:900 clamp(2.4rem,14vw,14rem)/.86 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:#0b0b0d;
   opacity:var(--k,0);filter:blur(calc((1 - var(--k,0)) * 16px));transform:scale(calc(1.22 - var(--k,0) * .22));will-change:filter,transform}
 @media (max-width:760px){.nc-big{font-size:11.2vw}}
-.nc-big span:last-child{-webkit-text-stroke:.03em #0b0b0d;color:transparent}
+.nc-big span:last-child{color:#fff;filter:url(#jl-ol)}
+@media (max-width:760px){.nc-big span:last-child{filter:url(#jl-ol-s)}}
 
 /* ===== the range: all six cans line up (the 3D cans stand in each slot) ===== */
 .jl-range{min-height:calc(100 * var(--vh, 1vh) - var(--navh));display:grid;grid-template-rows:auto 1fr;padding-block:clamp(22px,4vh,44px) clamp(20px,4vh,40px)}
@@ -189,13 +190,12 @@ main,.jl-foot{position:relative;z-index:3}
 .no-stage .jl-3d{position:absolute;height:100%}
 .no-stage .jl-ui{opacity:1}
 .no-stage .nc-big{opacity:1;filter:none;transform:none;color:#fff}
-.no-stage @media (max-width:760px){.nc-big{font-size:11.2vw}}
-.nc-big span:last-child{-webkit-text-stroke-color:#fff}
 .no-stage .jl-nc{height:auto;padding-block:80px}.no-stage .nc-pin{position:relative;height:auto}
 @media (prefers-reduced-motion:reduce){.jl-name.swap span{animation:none}}
 </style>
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="jl-ol" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff"/><feComposite in2="o" operator="in"/></filter><filter id="jl-ol-s" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff"/><feComposite in2="o" operator="in"/></filter></svg>
 <div class="jl-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 4-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
   <a class="brand" href="#top" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>

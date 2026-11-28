@@ -110,15 +110,25 @@
   // ---------- the can: one turned profile (base dome, body, neck, rim, lid) and a pull tab ----------
   const prof = [[0, -1.41], [.2, -1.425], [.34, -1.46], [.43, -1.52], [.47, -1.552], [.505, -1.55], [.545, -1.515], [.572, -1.45], [.58, -1.36],
     [.58, 1.18], [.577, 1.25], [.56, 1.33], [.53, 1.41], [.505, 1.47], [.497, 1.5], [.5, 1.525], [.503, 1.548], [.495, 1.562], [.478, 1.562], [.468, 1.545],
-    [.465, 1.51], [.452, 1.488], [.44, 1.48], [.2, 1.478], [0, 1.478]].map(([x, y]) => new T.Vector2(x, y));
+    [.465, 1.51]].map(([x, y]) => new T.Vector2(x, y));
   const YB = -1.36, YT = 1.18;                    // where the printed label starts and ends
   const canGeo = new T.LatheGeometry(prof, small ? 56 : 80, -Math.PI / 2, Math.PI * 2);
   { const P = canGeo.attributes.position, uv = canGeo.attributes.uv; for (let i = 0; i < P.count; i++) uv.setY(i, cl((P.getY(i) - YB) / (YT - YB))); }
-  const tabGeo = (() => { const s = new T.Shape(); const w = .17, h = .1, r = .05;
-    s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h);
-    const hole = new T.Path(); hole.absellipse(.05, 0, .075, .055, 0, Math.PI * 2, true); s.holes.push(hole);
-    const g = new T.ExtrudeGeometry(s, { depth: .014, bevelEnabled: false, curveSegments: 10 }); g.rotateX(-Math.PI / 2); g.translate(-.04, 1.481, .05); return g; })();
-  const alu = new T.MeshStandardMaterial({ color: 0xd6d9de, metalness: 1, roughness: .28 });
+  // the lid: rim wall down into the countersink, a raised bead, then the flat panel (bare, brushed aluminum)
+  const lidGeo = new T.LatheGeometry([[.465, 1.51], [.458, 1.49], [.448, 1.474], [.436, 1.468], [.424, 1.472], [.414, 1.482], [.404, 1.486], [.392, 1.482], [.37, 1.479], [.2, 1.481], [0, 1.483]].map(([x, y]) => new T.Vector2(x, y)), small ? 56 : 80, -Math.PI / 2, Math.PI * 2);
+  // the drinking opening: a scored teardrop on the front half of the lid
+  const openGeo = (() => { const tear = (k, w) => { const s = new T.Shape(); s.moveTo(0, .17 * k); s.bezierCurveTo(.15 * k, .15 * k, .16 * k, .03 * k, .1 * k, -.02 * k); s.lineTo(-.1 * k, -.02 * k); s.bezierCurveTo(-.16 * k, .03 * k, -.15 * k, .15 * k, 0, .17 * k); return s; };
+    const o = tear(1), h = new T.Path(tear(.88).getPoints(40)); o.holes.push(h);
+    const g = new T.ExtrudeGeometry(o, { depth: .006, bevelEnabled: false, curveSegments: 16 }); g.rotateX(-Math.PI / 2); g.translate(0, 1.48, .2); return g; })();
+  const rivetGeo = new T.SphereGeometry(.034, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); rivetGeo.scale(1, .45, 1); rivetGeo.translate(0, 1.483, 0);
+  const tabGeo = (() => { const s = new T.Shape();
+    s.moveTo(-.075, .1); s.bezierCurveTo(-.08, .16, .08, .16, .075, .1); s.lineTo(.1, -.13); s.bezierCurveTo(.11, -.3, -.11, -.3, -.1, -.13); s.closePath();
+    const hole = new T.Path(); hole.absellipse(0, -.17, .062, .05, 0, Math.PI * 2, true); s.holes.push(hole);
+    const slot = new T.Path(); slot.absellipse(0, .03, .035, .022, 0, Math.PI * 2, true); s.holes.push(slot);
+    const g = new T.ExtrudeGeometry(s, { depth: .012, bevelEnabled: true, bevelThickness: .004, bevelSize: .004, bevelSegments: 2, curveSegments: 14 }); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI); g.translate(0, 1.486, -.03); return g; })();
+  const alu = new T.MeshStandardMaterial({ color: 0xe4e6ea, metalness: 1, roughness: .3 });
+  const lidMat = new T.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: .42, envMapIntensity: 1.25 });
+  const scoreMat = new T.MeshStandardMaterial({ color: 0x9a9ea6, metalness: 1, roughness: .3 });
 
   // printed label: the color (map) and how shiny each part is (roughness in green, metal in blue, shared by every flavor)
   const LW = small ? 1024 : 1536, LH = Math.round(LW * .703);
@@ -272,7 +282,7 @@
     for (let i = 0; i < N; i++) {
       const g = new T.Group(), m = i < 6 ? mats[i] : mats[i % 6].clone();
       const body = new T.Mesh(canGeo, m), tab = new T.Mesh(tabGeo, alu);
-      g.add(body, tab); g.rotation.order = 'ZXY'; scene.add(g); cans.push({ g, m, f: i % 6, i });
+      g.add(body, tab, new T.Mesh(lidGeo, lidMat), new T.Mesh(openGeo, scoreMat), new T.Mesh(rivetGeo, alu)); g.rotation.order = 'ZXY'; scene.add(g); cans.push({ g, m, f: i % 6, i });
     }
     measure(); K = KF(); ready = true; t0 = performance.now(); canvas.classList.add('on');
   };
