@@ -106,7 +106,8 @@
     const fit = Math.min(1, WV / 7.2), ls = S.ls * HV / 6 * fit * mix(.6, 1, intro);
     logo.position.set(S.lx * WV, S.ly * HV + (reduce ? 0 : Math.sin(t * .9) * .08), 0); logo.scale.setScalar(ls);
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (reduce ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
-    logo.visible = S.lo > .02; chrome.opacity = S.lo; chrome.transparent = S.lo < .99;
+    const lo = S.lo * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
+    logo.visible = lo > .02; chrome.opacity = lo; chrome.transparent = lo < .99;
     // showroom ring: turns with the scroll so each demo comes to the front in turn
     showP = showProg(); const target = showP * (N - 1);
     rot += (target - rot) * (reduce ? 1 : k(.88));
@@ -127,8 +128,8 @@
         // its target, given in screen terms, converted into the ring's own (scaled, pushed back) space
         const ry = ring.position.y, tz = (1.2 + RAD * rs) / rs;
         p.mesh.position.set(mix(0, S.fx * WV / rs, f), mix(p.mesh.position.y, (S.fy * HV - ry) / rs, f), mix(RAD, tz, f));
-        p.mesh.rotation.set(0, S.fry * f, S.frz * f); p.mesh.scale.setScalar(mix(1, S.fs / rs, f)); op = Math.max(op, f);
-      } else op *= 1 - S.feat;
+        p.mesh.rotation.set(0, S.fry * f, S.frz * f); p.mesh.scale.setScalar(mix(1, S.fs / rs, f)); op = Math.max(op * (1 - f), sm(f * 1.4));
+      } else op *= cl(1 - S.feat * 3);
       p.m.opacity = op; p.mesh.visible = op > .01;
     });
     glow.position.set(S.feat * S.fx * WV, -PH * .55, -1); glow.scale.set(12, 4, 1); glow.material.opacity = .35 * Math.max(open, S.feat);

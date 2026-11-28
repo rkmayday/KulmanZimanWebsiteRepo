@@ -43,7 +43,7 @@ main,footer{position:relative;z-index:2}
 .nav{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--navh);transition:background .4s,box-shadow .4s}
 .nav.stuck{background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.nav .brand img{height:15px;width:auto;filter:invert(1)}
+.nav .brand img{height:15px;width:auto;filter:brightness(0) invert(1)}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .nav ul a{display:block;padding:9px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.93rem;color:var(--mut);transition:color .25s}
 @media (hover:hover){.nav ul a:hover{color:#fff}}
@@ -80,7 +80,7 @@ main,footer{position:relative;z-index:2}
 .sw span.on{color:#fff}
 
 /* the showroom: the page holds still while the ring of demo sites turns */
-.show{position:relative;height:calc(100 * var(--vh, 1vh) * 6)}
+.show{position:relative;height:calc(100 * var(--vh, 1vh) * 4)}
 .show-pin{position:sticky;top:0;height:calc(100 * var(--vh, 1vh));overflow:hidden}
 .show-head{position:absolute;left:0;right:0;top:calc(var(--navh) + 14px);text-align:center;z-index:2}
 .show-head h2{font-size:clamp(1.6rem,3vw,2.6rem);margin-top:10px}
@@ -161,14 +161,6 @@ main,footer{position:relative;z-index:2}
 .guar{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:.92rem}
 .guar span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;border-radius:50%;background:#fff;vertical-align:2px}
 
-/* founder */
-.founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center;padding-block:100px}
-.founder .ph{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 0 0 1px var(--line)}
-.founder .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.founder .ph:hover img{transform:scale(1.08)}}
-.founder h2{font-size:clamp(2.2rem,5vw,4.4rem)}
-.founder .sig{height:60px;width:auto;filter:invert(1);opacity:.9;margin-top:24px}
-@media (max-width:860px){.founder{grid-template-columns:1fr}.founder .ph{max-width:420px}}
 
 /* the last call */
 .cta{min-height:calc(100 * var(--vh, 1vh));display:grid;place-items:end center;text-align:center;padding-bottom:clamp(60px,12vh,140px)}
@@ -228,25 +220,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 
 <section class="show" id="showroom" data-k='{"lx":0,"ly":0.6,"ls":0.3,"lo":0,"ring":1,"dust":0.7}' data-at="top">
   <div class="show-pin">
-    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Scroll through our demo sites.</h2></div>
+    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Scroll through 4 demo sites.</h2></div>
     <div class="show-info"><div class="wrap">
-      <div><p class="si-count"><b class="si-n">01</b> / 07<span class="si-feat">Featured</span></p><p class="si-name"><span>Joule</span></p><p class="si-ind">Products &amp; E-commerce · 7 pages</p><div class="si-bar" aria-hidden="true"></div></div>
-      <div><p class="si-desc">Real 3D cans on a glowing charging dock, a shop with a cart, and five more pages.</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{HOME}}samples/joule">Open live demo →</a></div></div>
+      <div><p class="si-count"><b class="si-n">01</b> / 04<span class="si-feat">Featured</span></p><p class="si-name"><span>Joule</span></p><p class="si-ind">Products &amp; E-commerce · 7 pages</p><div class="si-bar" aria-hidden="true"></div></div>
+      <div><p class="si-desc">Real 3D cans on a glowing charging dock, a shop with a cart, and five more pages.</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{HOME}}samples/joule">Open live demo →</a><a class="btn ghost" href="{{P:portfolio}}">All demos</a></div></div>
     </div></div>
     <ul class="show-list">
       <li data-shot="joule.jpg?v=21" data-name="Joule" data-ind="Products &amp; E-commerce · 7 pages" data-href="joule" data-feat="1" data-desc="Real 3D cans on a glowing charging dock, a shop with a cart, and five more pages."><a href="{{HOME}}samples/joule"><img src="{{ASSETS}}shots/joule.jpg?v=21" alt="" loading="lazy">Joule</a></li>
       <li data-shot="aurel.jpg?v=20" data-name="Aurel" data-ind="Products &amp; E-commerce · 1 page" data-href="aurel" data-desc="A headphone launch: one scroll brings the headphones up through the name."><a href="{{HOME}}samples/aurel"><img src="{{ASSETS}}shots/aurel.jpg?v=20" alt="" loading="lazy">Aurel</a></li>
       <li data-shot="synthra.jpg?v=20" data-name="Synthra" data-ind="Technology &amp; IT · 1 page" data-href="synthra" data-desc="A slow 4K drift through space behind the page, and a live AI agent to try."><a href="{{HOME}}samples/synthra"><img src="{{ASSETS}}shots/synthra.jpg?v=20" alt="" loading="lazy">Synthra</a></li>
       <li data-shot="afterglow.jpg?v=20" data-name="Afterglow" data-ind="Service Businesses · 1 page" data-href="afterglow" data-desc="Neon buttons that glow under your cursor, a real service-area map, a booking pop-up."><a href="{{HOME}}samples/afterglow"><img src="{{ASSETS}}shots/afterglow.jpg?v=20" alt="" loading="lazy">Afterglow</a></li>
-      <li data-shot="ember-roast.jpg?v=20" data-name="Ember Roast" data-ind="Local Services · 1 page" data-href="ember-roast" data-desc="A 4K coffee film plays as you scroll, plus a drink builder."><a href="{{HOME}}samples/ember-roast"><img src="{{ASSETS}}shots/ember-roast.jpg?v=20" alt="" loading="lazy">Ember Roast</a></li>
-      <li data-shot="deduction.jpg?v=20" data-name="Facet" data-ind="Creators &amp; Education · 1 page" data-href="deduction" data-desc="4K footage of a glossy bubble all the way down, a project reel and a coding playground."><a href="{{HOME}}samples/deduction"><img src="{{ASSETS}}shots/deduction.jpg?v=20" alt="" loading="lazy">Facet</a></li>
-      <li data-shot="ironpath.jpg?v=20" data-name="Ironpath" data-ind="Fitness &amp; Wellness · 1 page" data-href="ironpath" data-desc="A 4K gym film as you scroll, and a live 12-week plan builder."><a href="{{HOME}}samples/ironpath"><img src="{{ASSETS}}shots/ironpath.jpg?v=20" alt="" loading="lazy">Ironpath</a></li>
     </ul>
   </div>
   <i class="show-end" aria-hidden="true" style="position:absolute;bottom:0;left:0;height:0;width:0" data-k='{"lx":0,"ly":0.6,"ls":0.3,"lo":0,"ring":1,"dust":0.7}' data-at="end"></i>
 </section>
 
-<section class="ch feat" data-k='{"lo":0,"ring":1,"feat":1,"fx":0.21,"fy":0,"fs":1.75,"fry":-0.38,"frz":0.04}' data-km='{"fx":0,"fy":0.22,"fs":0.85,"fry":-0.2}'>
+<section class="ch feat" style="margin-top:calc(35 * var(--vh, 1vh))" data-k='{"lo":0,"ring":1,"feat":1,"fx":0.21,"fy":0,"fs":1.75,"fry":-0.38,"frz":0.04}' data-km='{"fx":0,"fy":0.22,"fs":0.85,"fry":-0.2}'>
   <div class="wrap"><div class="col">
     <span class="tag">★ Featured build</span>
     <h2 data-split>Joule.</h2>
@@ -263,7 +252,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
   <div class="inds"><a class="idc open" style="--ac:#ff2e8a" href="{{HOME}}samples/joule"><img src="{{ASSETS}}shots/joule.jpg?v=21" alt="" loading="lazy"><span class="n">01</span><span class="side">Products &amp; E-commerce</span><span class="body"><h3>Products &amp; E-commerce</h3><p>Pages that make a product look premium and easy to buy.</p><ul><li>Product launch and pre-order pages</li><li>Online shops and product showcases</li><li>Specs, features and comparisons</li></ul><span class="go">See Joule →</span></span></a><a class="idc" style="--ac:#8f7bff" href="{{HOME}}samples/synthra"><img src="{{ASSETS}}shots/synthra.jpg?v=20" alt="" loading="lazy"><span class="n">02</span><span class="side">Technology &amp; IT</span><span class="body"><h3>Technology &amp; IT</h3><p>Clear, credible sites for software products, IT providers and startups.</p><ul><li>Product and SaaS landing pages</li><li>Feature, pricing and comparison pages</li><li>IT support and managed-service sites</li></ul><span class="go">See Synthra →</span></span></a><a class="idc" style="--ac:#ff2e63" href="{{HOME}}samples/afterglow"><img src="{{ASSETS}}shots/afterglow.jpg?v=20" alt="" loading="lazy"><span class="n">03</span><span class="side">Service Businesses</span><span class="body"><h3>Service Businesses</h3><p>Sites for detailers, cleaners, contractors and other pros that turn visitors into booked jobs.</p><ul><li>Service menus and packages</li><li>Booking and quote requests</li><li>Service-area maps</li></ul><span class="go">See Afterglow →</span></span></a><a class="idc" style="--ac:#d9884a" href="{{P:portfolio}}"><img src="{{ASSETS}}shots/ember-roast.jpg?v=20" alt="" loading="lazy"><span class="n">+</span><span class="side">More industries</span><span class="body"><h3>More industries</h3><p>Every sample site we've built, for every industry we serve, is in the portfolio.</p><ul><li>Every sample in one place</li><li>Open any one and try it yourself</li><li>Each one a complete site</li></ul><span class="go">See all samples →</span></span></a></div>
 </section>
 
-<section class="ch" id="process" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.2,"lry":5.9}' data-km='{"lx":0,"ly":0.29,"ls":0.32}'>
+<section class="ch" id="process" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.2,"lry":-0.45}' data-km='{"lx":0,"ly":0.29,"ls":0.32}'>
   <div class="wrap"><div class="col">
     <p class="k">How it works</p>
     <h2 class="sw" data-sw>Three rounds, then it's yours.</h2>
@@ -286,17 +275,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
       <div class="tier rv" style="--dl:.2s"><small>4–7 pages</small><h3>Premium</h3><p class="amt"><sup>$</sup>994<span>once</span></p><ul><li>A full business site</li><li>Services, about, gallery</li><li>Pricing and more</li></ul><a class="btn ghost" href="{{P:get-started}}">Choose Premium</a></div>
     </div>
     <p class="guar"><span>Money-back guarantee</span><span>Three rounds of refinement</span><span>Paid once, no monthly build fee</span></p>
-  </div>
-</section>
-
-<section class="wrap founder" data-k='{"lx":0,"ly":0.62,"ls":0.3,"lry":6,"lo":0,"dust":0.3}'>
-  <div class="ph rv"><img src="{{ASSETS}}ryder-ziman.jpg" alt="Ryder Ziman, founder of Ziman Sites" loading="lazy"></div>
-  <div>
-    <p class="k">The founder</p>
-    <h2 style="margin-top:14px" data-split>Built by Ryder Ziman.</h2>
-    <p class="lede" style="margin-top:20px">I started Ziman Sites to build the kind of websites I wanted to see: fast, animated and made for one business only. Every site gets my full attention, from the first sketch to launch day.</p>
-    <img class="sig" src="{{ASSETS}}ryder-signature.svg" alt="" loading="lazy">
-    <div class="actions" style="margin-top:20px"><a class="btn ghost" href="{{P:ryderziman}}">More about Ryder</a></div>
   </div>
 </section>
 
