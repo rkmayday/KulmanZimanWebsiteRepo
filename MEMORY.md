@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 28, 2026 (after v345).
+Last updated: Nov 28, 2026 (after v346).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 28, 2026 (after v345).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v345.**
+- **Latest version: v346.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -60,11 +60,12 @@ Last updated: Nov 28, 2026 (after v345).
   - Keep the Home page exactly as v260/v262; an attempt to change the intro was "laggy" and reverted.
   - The loader is the reason mobile PageSpeed isn't 100. Don't remove or shorten it unless Ryder decides to.
 - **Demos** (/samples/...): aurel, ember-roast, afterglow, synthra, deduction (Facet), ironpath, joule.
-  - Portfolio order: aurel, synthra, afterglow, ember-roast, deduction, ironpath, joule.
+  - Portfolio order: joule (featured, full width), aurel, synthra, afterglow, ember-roast, deduction, ironpath.
   - **Joule** (Nov 28, v345): fictional sparkling energy drink, "Food & Beverage". Ryder asked for "another version" of ciaoenergy.com (Ciao Energy by Samana Studios): same kind of mechanics, our own brand, flavors, copy and look.
     Files: src/samples/joule.html + assets/joule.js (three.js r128, procedural cans with canvas-drawn labels, one fixed 3D layer behind the whole page keyed to scroll).
     Scenes: charging dock + flavor carousel (arrows, dial, drag, arrow keys) → dive to the can with the headline (data-stop .78) → 4 benefits (can turns; nutrition panel shows for "2 g sugar") → "ALL BUZZ. NO CRASH." with cans flying past → all six line up in #range → FAQ → sign-up.
-    Not yet on the profile page's demo grid (asked Ryder).
+    v346: Ryder made Joule THE flagship ("the ZimanSites prized site, the one everybody clicks first"). It is a real Premium site now: 4 pages (joule, joule-shop, joule-story, joule-contact; inner pages written by clients/joule/make-pages.py), shared assets/joule.css + assets/joule-site.js (cart in localStorage, mix builder), product photos rendered from the 3D scene by clients/joule/render-cans.js into assets/joule/. Label: Products & E-commerce · 4 pages · Premium $994.
+    Featured everywhere: first + full-width card with "★ Featured build" on Portfolio (slider badge too), a Featured block on Home above the industries, Home industry card 01 is Joule (was Aurel), first full-width card on the Ryder Ziman page. Links between demo pages use {{S:name}} in build.py.
   - **Aurel:** a headphones demo. Don't modify it unless asked. Its card arrows are light gray #ececec.
 - **"Our clients" section:** Sports Culture links to our frozen, compressed copy at /work/sports-culture.
   - Made Construction and Made Properties logos wait in clients/portfolio-logos/ until Jason's deal is done.
@@ -89,7 +90,7 @@ Last updated: Nov 28, 2026 (after v345).
 
 ## To do next (Ryder, Nov 28)
 - Look at the top 10 most common industries for small-business websites and make sure there's a demo site for each one.
-- Demo industry labels must match Home: Aurel = Products & E-commerce, Synthra = Technology & IT, Afterglow = Service Businesses.
+- Demo industry labels must match Home: Joule (Home card 01) and Aurel = Products & E-commerce, Synthra = Technology & IT, Afterglow = Service Businesses.
 
 ## Clients and leads
 - **Sports Culture** (Moshe): a done, paid client. Their copy is at /work/sports-culture.

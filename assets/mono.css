@@ -1486,3 +1486,47 @@ main.rz .rz-cta h3{margin:0;max-width:36ch}
   main.rz .profile-copy .contact-row{gap:clamp(6px,1.2vh,12px)}
   main.rz .profile-copy .btn-row .btn{height:clamp(36px,6.4vh,52px)}
 }
+
+/* ===== Joule, the featured build (Nov 28): first and biggest on Home, Portfolio and the profile page ===== */
+.samples > .sample.feat{grid-column:1 / -1 !important;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:6px 34px;padding:16px;color:#f5f4f2;
+  background:radial-gradient(60% 90% at 0% 100%,rgba(255,46,138,.28),transparent 70%),radial-gradient(50% 70% at 100% 0%,rgba(107,109,255,.2),transparent 70%),#0b0b0d;box-shadow:inset 0 0 0 1px rgba(255,46,138,.35),0 30px 80px -40px rgba(255,46,138,.6)}
+.samples > .sample.feat ~ .sample{grid-column:span 2 !important}
+.samples > .sample.feat > :not(.s-shot){margin-inline:0;grid-column:2}
+.samples > .sample.feat .s-shot{grid-column:1;grid-row:1 / span 6;border-radius:14px;border:0;margin:0}
+.samples > .sample.feat .s-ind{color:#ff7ab8}
+.samples > .sample.feat b{font-size:clamp(2rem,3.6vw,3rem)}
+.samples > .sample.feat span:not(.s-ind):not(.s-feat){color:rgba(245,244,242,.75)}
+.s-feat{justify-self:start;padding:7px 12px;border-radius:99px;font:700 .72rem/1 var(--font-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;background:#ff2e8a;color:#0b0b0b;box-shadow:0 0 24px -4px #ff2e8a}
+@media (max-width:760px){.samples > .sample.feat{grid-template-columns:minmax(0,1fr);padding:12px 12px 22px}.samples > .sample.feat > :not(.s-shot){grid-column:1;margin-inline:8px}.samples > .sample.feat .s-shot{grid-row:auto;margin-bottom:12px}}
+@media (min-width:761px) and (max-width:1060px){.samples > .sample.feat{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+/* the slider: a glowing badge on the featured demo */
+.ss-pin.ss-feat .ss-count::after{content:"★ Featured build";margin-left:12px;padding:6px 11px;border-radius:99px;font:700 .7rem/1 var(--font-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;background:var(--ac);color:#0b0b0b;box-shadow:0 0 24px -4px var(--ac)}
+/* Home: the featured block */
+#featured{padding-bottom:0}
+.fb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(14px,2vw,22px);border-radius:30px;text-decoration:none;color:#f5f4f2;overflow:hidden;position:relative;
+  background:radial-gradient(60% 90% at 0% 100%,rgba(255,46,138,.32),transparent 70%),radial-gradient(50% 70% at 100% 0%,rgba(107,109,255,.22),transparent 70%),#08080a;
+  box-shadow:inset 0 0 0 1px rgba(255,46,138,.35),0 40px 100px -50px rgba(255,46,138,.7);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.fb-shots{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#000}
+.fb-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fbX 12s infinite}
+.fb-shots img:nth-child(2){animation-delay:4s}.fb-shots img:nth-child(3){animation-delay:8s}
+@keyframes fbX{0%{opacity:0;transform:scale(1.06)}6%,33%{opacity:1}40%,100%{opacity:0;transform:scale(1)}}
+.fb-body{display:grid;gap:14px;justify-items:start;padding-right:clamp(0px,2vw,24px)}
+.fb-tag{padding:8px 13px;border-radius:99px;font:700 .74rem/1 var(--font-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;background:#ff2e8a;color:#0b0b0b;box-shadow:0 0 28px -4px #ff2e8a}
+.fb-h{font:800 clamp(2.6rem,6vw,5rem)/.95 var(--font-display);letter-spacing:-.045em}
+.fb-p{color:rgba(245,244,242,.75);font-size:1.02rem;line-height:1.6;max-width:44ch}
+.fb-meta{display:flex;flex-wrap:wrap;gap:6px}
+.fb-meta span{padding:6px 11px;border-radius:99px;font:500 .72rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:rgba(245,244,242,.85)}
+.fb-go{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:14px 22px;border-radius:99px;background:#fff;color:#0b0b0b;font:700 .95rem var(--font-sans,system-ui);transition:gap .3s}
+.fb-go svg{width:18px;height:18px}
+@media (hover:hover){.fb:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,46,138,.6),0 50px 110px -50px rgba(255,46,138,.9)}.fb:hover .fb-go{gap:16px}}
+@media (max-width:860px){.fb{grid-template-columns:minmax(0,1fr)}.fb-body{padding:6px 6px 10px}}
+@media (prefers-reduced-motion:reduce){.fb-shots img{animation:none}.fb-shots img:first-child{opacity:1}}
+/* profile page: Joule spans the whole row */
+main.rz .rz-demo.rz-feat{grid-column:1 / -1;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:24px;padding:14px;
+  background:radial-gradient(60% 90% at 0% 100%,rgba(255,46,138,.26),transparent 70%),rgba(16,16,18,.8);box-shadow:inset 0 0 0 1px rgba(255,46,138,.4),0 30px 80px -40px rgba(255,46,138,.6)}
+main.rz .rz-feat .rz-meta{flex-direction:column;align-items:flex-start;gap:10px}
+main.rz .rz-feat .rz-meta b{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+main.rz .rz-feat .rz-meta span{text-align:left}
+main.rz .rz-feat .rz-ft{padding:6px 11px;border-radius:99px;background:#ff2e8a;color:#0b0b0b!important;font:700 .7rem/1 var(--font-sans,system-ui)!important;letter-spacing:.06em}
+main.rz .rz-feat .rz-fp{font:400 .98rem/1.55 var(--font-sans,system-ui)!important;letter-spacing:0!important;text-transform:none!important;color:#cfcfcf!important}
+@media (max-width:760px){main.rz .rz-demo.rz-feat{grid-template-columns:minmax(0,1fr)}}

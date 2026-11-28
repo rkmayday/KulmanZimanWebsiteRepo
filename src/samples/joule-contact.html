@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The contact page of Joule, a fictional sparkling energy drink brand: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060607'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23ff2e8a' stroke-width='7'/%3E%3Cpath d='M55 26L37 54h12l-4 20 18-29H51z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Joule Contact — Sample Energy Drink Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<link rel="stylesheet" href="{{ASSETS}}joule.css">
+<style>
+:root{--acc:#2fe3a8}
+
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,70px);align-items:start;padding-bottom:clamp(70px,9vw,120px)}
+@media (max-width:900px){.ct{grid-template-columns:1fr}}
+.ct-form{padding:clamp(22px,3vw,34px);border-radius:28px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);justify-self:start}
+.tabs button{padding:10px 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--body);color:var(--mut);background:transparent;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:#fff;color:#09090b}
+.fl{display:grid;gap:7px}
+.fl label{font:600 .85rem var(--body)}
+.fl input,.fl textarea,.fl select{width:100%;padding:14px 16px;border:0;border-radius:14px;font:500 15px var(--body);color:var(--fg);background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.fl textarea{min-height:130px;resize:vertical}
+.fl input:focus,.fl textarea:focus,.fl select:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.only{display:none}
+.ct-form[data-tab=wholesale] .only.wh,.ct-form[data-tab=press] .only.pr{display:grid}
+.ct-form .btn{justify-self:start}
+.ct-side{display:grid;gap:14px}
+.ct-card{padding:24px;border-radius:24px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.ct-card h3{font:800 1rem var(--display);text-transform:uppercase;margin-bottom:8px}
+.ct-card p{color:var(--mut);font-size:.94rem}
+.ct-can{height:clamp(240px,34vh,360px);display:flex;justify-content:center;gap:2%;align-items:end;position:relative}
+.ct-can img{height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));animation:ctF 6s ease-in-out infinite}
+.ct-can img:nth-child(2){height:88%;animation-delay:1.2s}
+@keyframes ctF{50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.ct-can img{animation:none}}
+.ct-card details{border-top:1px solid var(--line)}
+.ct-card summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.ct-card summary::after{content:"+";color:var(--acc);font-size:1.2rem}
+.ct-card details[open] summary::after{content:"−"}
+.ct-card details p{padding-bottom:14px}
+
+</style>
+</head>
+<body id="top" class="jl-page">
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 4-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}" aria-current=page>Contact</a></li></ul></nav>
+  <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-contact}}" aria-current=page>Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
+<main>
+<section class="wrap jl-hero"><p class="k">Contact</p><h1>Say hello.</h1><p class="lede">Questions about an order, stocking Joule in your store, or writing about us. A real person reads every message.</p></section>
+<section class="wrap ct">
+  <form class="ct-form" data-tab="help" novalidate>
+    <div class="tabs" role="tablist" aria-label="What is this about?"><button type="button" role="tab" aria-selected="true" data-t="help">Order help</button><button type="button" role="tab" aria-selected="false" data-t="wholesale">Wholesale</button><button type="button" role="tab" aria-selected="false" data-t="press">Press</button></div>
+    <div class="two"><div class="fl"><label for="c-name">Your name</label><input id="c-name" required autocomplete="name"></div><div class="fl"><label for="c-mail">Email</label><input id="c-mail" type="email" required autocomplete="email"></div></div>
+    <div class="fl only wh"><label for="c-store">Store or business name</label><input id="c-store"></div>
+    <div class="two only wh"><div class="fl"><label for="c-city">City</label><input id="c-city"></div><div class="fl"><label for="c-loc">Locations</label><select id="c-loc"><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></div></div>
+    <div class="fl only pr"><label for="c-out">Publication</label><input id="c-out"></div>
+    <div class="fl"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
+    <button class="btn jl-btn" type="submit">Send message</button>
+  </form>
+  <aside class="ct-side">
+    <div class="ct-can" aria-hidden="true"><img src="{{ASSETS}}joule/honeydew-mint-tilt.webp" alt="" loading="lazy"><img src="{{ASSETS}}joule/blueberry-lavender-tilt.webp" alt="" loading="lazy"></div>
+    <div class="ct-card"><h3>Reply time</h3><p>Within one business day, Monday to Friday.</p></div>
+    <div class="ct-card"><h3>Quick answers</h3>
+      <details><summary>Where's my order?</summary><p>Orders ship in 1 to 2 business days. Your tracking link comes by email as soon as it leaves.</p></details>
+      <details><summary>Can I change my subscription?</summary><p>Yes. Skip a month, swap flavors or cancel from your account, any time.</p></details>
+      <details><summary>A can arrived dented</summary><p>Send us a photo with this form and we'll ship a new pack.</p></details>
+    </div>
+  </aside>
+</section>
+</main>
+<footer class="jl-foot"><div class="wrap">
+  <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li></ul></div>
+  <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
+</div></footer>
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule-site.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+// Contact: the form changes with the topic; sending only shows a note (this is a demo)
+(() => {
+  const f = document.querySelector('.ct-form'), tabs = [...f.querySelectorAll('[role=tab]')];
+  tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); f.dataset.tab = t.dataset.t; }));
+  f.addEventListener('submit', e => { const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+    if (bad) { e.preventDefault(); bad.focus(); bad.style.boxShadow = 'inset 0 0 0 1.5px #ff6b6b'; setTimeout(() => bad.style.boxShadow = '', 1600); } });
+})();
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@
   let hoverF = -1;
   $$('.rg-slot').forEach(s => {
     const f = +s.dataset.f;
-    s.addEventListener('click', () => { const sel = wrapN(Math.round(tgt), N); go(nearest(sel % 6 === f ? sel : f)); toast(F[f].name + ' 12-pack added. This is a sample site, so nothing was bought.'); });
+    s.addEventListener('click', () => { const sel = wrapN(Math.round(tgt), N); go(nearest(sel % 6 === f ? sel : f)); if (window.jlCart) window.jlCart.add(f); else toast(F[f].name + ' 12-pack added. This is a sample site, so nothing was bought.'); });
     s.addEventListener('pointerenter', () => { hoverF = f; }); s.addEventListener('pointerleave', () => { if (hoverF === f) hoverF = -1; });
     s.addEventListener('focus', () => { hoverF = f; }); s.addEventListener('blur', () => { if (hoverF === f) hoverF = -1; });
   });
@@ -162,7 +162,7 @@
       const row = (a, v, wgt = 500, sz = 1, indent = 0) => { y += u * sz; g.font = `${wgt} ${u * sz}px Inter`; g.textAlign = 'left'; g.fillText(a, L + indent, y); if (v) { g.textAlign = 'right'; g.fillText(v, Rr, y); } y += u * .45; };
       g.textBaseline = 'alphabetic';
       row('Nutrition Facts', '', 800, 1.6); rule(H * .002);
-      row('1 serving per container'); row('Serving size', '1 can (355 mL)', 700); rule(H * .009);
+      row('1 serving per container'); row('Serving size', '355 mL', 700); rule(H * .009);
       row('Amount per serving', '', 600, .8); row('Calories', '15', 800, 1.7); row('Energy', '63 kJ', 700, 1.05); rule(H * .005);
       row('Total Fat 0g', ''); row('Sodium 90mg', ''); row('Total Carbohydrate 4g', ''); row('Total Sugars 2g', '', 500, 1, u); row('Incl. 0g Added Sugars', '', 500, 1, u * 2); row('Protein 0g', ''); rule(H * .009);
       row('Niacin', '100%'); row('Vitamin B6', '100%'); row('Vitamin B12', '100%'); row('Magnesium', '10%'); row('Potassium', '4%'); rule(H * .002);
@@ -265,7 +265,7 @@
 
   // ---------- build the cans once the fonts are ready (the label is drawn with them) ----------
   const cans = [], mats = [];
-  let ready = false, t0 = 0;
+  let ready = false, t0 = 0, shotMode = false;
   const build = () => {
     const orm = drawLabel(F[0], true);
     F.forEach(d => mats.push(new T.MeshStandardMaterial({ map: drawLabel(d, false), roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1 })));
@@ -311,7 +311,7 @@
   let last = 0, cleared = false, lastCss = '', lastPct = -1, railI = -1, railOn = false;
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!ready || document.hidden) return;
+    if (!ready || document.hidden || shotMode) return;
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
     const t = now / 1000, k = n => 1 - Math.pow(n, dt * 60);
     const y = scrollY;
@@ -404,4 +404,15 @@
     R.render(scene, cam);
   }
   requestAnimationFrame(frame);
+
+  // product photos for the shop pages: /samples/joule?render renders one can alone on a clear background (used once, offline, by clients/joule/render-cans.js)
+  if (/[?&]render\b/.test(location.search)) window.__jlRender = (f, ry = .35, rx = .04, rz = 0, w = 600, h = 1500) => {
+    shotMode = true; R.setPixelRatio(1); R.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    cam.aspect = w / h; cam.updateProjectionMatrix();
+    dock.visible = beam.visible = fizz.visible = charge.visible = false;
+    cans.forEach(c => { c.g.visible = c.i === f; });
+    const c = cans[f], s = HV * .9 / 3.2; c.g.position.set(0, 0, 0); c.g.scale.setScalar(s); c.g.rotation.set(rx, ry, rz); c.m.envMapIntensity = 1;
+    lit.set(F[f].c); rimL.color.copy(lit); rimR.color.copy(lit); key.intensity = 1.15; spot.intensity = 0;
+    R.render(scene, cam); return canvas.toDataURL('image/png');
+  };
 })();

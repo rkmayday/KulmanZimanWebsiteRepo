@@ -1,0 +1,85 @@
+/* Joule (fictional sparkling energy drink): what every page of the demo shares. The home page adds its 3D scenes on top. */
+:root{--bg:#060607;--bg2:#0d0d10;--fg:#f4f4f6;--mut:rgba(236,236,242,.64);--line:rgba(255,255,255,.12);--acc:#ff2e8a;--on-acc:#09090b;--panel:rgba(255,255,255,.04);--glass:rgba(14,14,17,.5);
+  --display:"Unbounded",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--hw:800;color-scheme:dark}
+body{background:var(--bg)}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.04}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand,.jl-brand{font:800 18px/1 var(--display);letter-spacing:.04em}
+.jl-brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;color:var(--fg)}
+.brand svg,.jl-brand svg{width:28px;height:28px;color:var(--acc)}
+.brand svg path,.jl-brand svg path{fill:#fff}
+@media (hover:hover){.stuck .nav{background:color-mix(in srgb,#060607 80%,transparent)}}
+@media (hover:none){.stuck .nav{background:#060607}}
+.links a[aria-current=page]{color:var(--fg)}
+.links a[aria-current=page]::after{content:"";display:block;height:2px;margin-top:3px;border-radius:2px;background:var(--acc)}
+.drawer a[aria-current=page]{color:var(--acc)}
+/* the cart button in the menu bar */
+.jl-cartbtn{position:relative;width:42px;height:42px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--fg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s}
+@media (hover:hover){.jl-cartbtn:hover{background:rgba(255,255,255,.12)}}
+.jl-cartbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jl-cart-n{position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;display:grid;place-items:center;font:700 11px/1 var(--body);background:var(--acc);color:var(--on-acc);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.jl-cart-n.on{transform:scale(1)}
+.jl-cart-n.bump{animation:jlBump .5s}
+@keyframes jlBump{40%{transform:scale(1.45)}}
+
+/* the cart drawer */
+.jl-cart{position:fixed;inset:0;z-index:80;pointer-events:none}
+.jl-cart::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .35s}
+.jl-cart.open{pointer-events:auto}
+.jl-cart.open::before{opacity:1}
+.jl-cart-in{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);display:grid;grid-template-rows:auto 1fr auto;background:#0d0d10;box-shadow:-30px 0 80px -20px rgba(0,0,0,.7),inset 1px 0 0 var(--line);
+  transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);padding-right:env(safe-area-inset-right,0px)}
+.jl-cart.open .jl-cart-in{transform:none}
+.jl-cart-hd{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+.jl-cart-hd h2{font-size:1.1rem;text-transform:uppercase}
+.jl-x{width:38px;height:38px;border:0;border-radius:50%;cursor:pointer;color:var(--fg);background:rgba(255,255,255,.06);font:400 22px/1 var(--body)}
+.jl-cart-list{overflow:auto;padding:8px 22px;display:grid;align-content:start}
+.jl-ship{margin:14px 0 6px;font-size:.86rem;color:var(--mut)}
+.jl-ship b{color:var(--fg)}
+.jl-ship i{display:block;height:4px;margin-top:9px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.jl-ship i::after{content:"";display:block;height:100%;width:calc(var(--sp,0) * 100%);background:var(--acc);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.jl-line{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.jl-line .th{height:76px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 70%,color-mix(in srgb,var(--c) 45%,transparent),rgba(255,255,255,.03))}
+.jl-line .th img{height:64px;width:auto}
+.jl-line b{display:block;font:700 .95rem/1.25 var(--body)}
+.jl-line small{color:var(--mut);font-size:.8rem}
+.jl-line .pr{font-weight:700;text-align:right}
+.jl-empty{padding:40px 0;color:var(--mut);text-align:center}
+.jl-cart-ft{padding:18px 22px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:14px}
+.jl-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem}
+.jl-sub small{display:block;color:var(--mut)}
+.jl-total{display:flex;justify-content:space-between;font:800 1.15rem var(--display)}
+.jl-cart-ft .btn{width:100%}
+/* steppers and toggles, shared by the cart and the shop */
+.jl-step{display:inline-flex;align-items:center;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+.jl-step button{width:34px;height:34px;border:0;border-radius:50%;cursor:pointer;background:transparent;color:var(--fg);font:500 18px/1 var(--body)}
+@media (hover:hover){.jl-step button:hover{background:rgba(255,255,255,.08)}}
+.jl-step output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.jl-tg{position:relative;flex:none;width:46px;height:26px;border:0;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);transition:background .3s}
+.jl-tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.jl-tg[aria-checked=true]{background:var(--acc)}
+.jl-tg[aria-checked=true]::after{transform:translateX(20px)}
+
+/* inner pages: a soft studio backdrop */
+.jl-page{position:relative;isolation:isolate}
+.jl-page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 85% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(50% 40% at 0% 100%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),#060607}
+.jl-hero{padding-block:clamp(50px,9vh,110px) clamp(40px,7vh,80px)}
+.jl-hero .k{margin-bottom:18px}
+.jl-hero h1{font:900 clamp(2.6rem,7.4vw,6.6rem)/.92 var(--display);letter-spacing:-.035em;text-transform:uppercase;max-width:12ch}
+.jl-hero .lede{margin-top:22px}
+.jl-sec{padding-block:clamp(70px,10vw,140px)}
+.jl-sec h2{text-transform:uppercase}
+.jl-btn{background:#fff;color:#09090b}
+.jl-foot{position:relative;z-index:3;padding-block:46px 60px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem;background:#060607}
+.jl-foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:30px}
+.jl-foot .brand{color:var(--fg);margin-bottom:14px}
+.jl-foot h3{font:600 .78rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);margin-bottom:12px}
+.jl-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jl-foot a{text-decoration:none}
+@media (hover:hover){.jl-foot a:hover{color:var(--fg)}}
+.jl-foot .fine{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:700px){.jl-foot .wrap{grid-template-columns:1fr 1fr}.jl-foot .wrap > div:first-child{grid-column:1 / -1}}
+.nav .actions{gap:8px}
+@media (max-width:860px){.nav .jl-cartbtn{display:grid}}

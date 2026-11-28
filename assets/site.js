@@ -458,7 +458,7 @@ window.kzGmail = (to, subject = '', body = '') => {
     const demos = $$('.samples .sample').map(a => {
       const st = getComputedStyle(a), vid = a.querySelector('video');
       return { name: a.querySelector('b').textContent.trim(), ind: (a.querySelector('.s-ind') || {}).textContent || '', desc: (a.querySelector('b + span') || {}).textContent || '',
-        href: a.getAttribute('href'), ac: st.getPropertyValue('--s1').trim() || '#888', bg: st.getPropertyValue('--s2').trim() || '#111',
+        href: a.getAttribute('href'), feat: a.hasAttribute('data-featured'), ac: st.getPropertyValue('--s1').trim() || '#888', bg: st.getPropertyValue('--s2').trim() || '#111',
         video: vid ? vid.getAttribute('src') : '', poster: vid ? vid.getAttribute('poster') : (a.querySelector('img.s-shot') ? a.querySelector('img.s-shot').getAttribute('src') : '') };   // a still photo when there is no clip
     });
     if (demos.length) {
@@ -482,7 +482,7 @@ window.kzGmail = (to, subject = '', body = '') => {
       addEventListener('resize', () => { if (active >= 0) fit(); });
       const setActive = i => {
         if (i === active) return; active = i; const d = demos[i], lt = light(d.bg);
-        pin.style.setProperty('--bg', d.bg); pin.style.setProperty('--ac', d.ac);
+        pin.style.setProperty('--bg', d.bg); pin.style.setProperty('--ac', d.ac); pin.classList.toggle('ss-feat', !!d.feat);
         pin.style.setProperty('--tx', lt ? '#141414' : '#f5f4f2'); pin.style.setProperty('--mu', lt ? 'rgba(20,20,20,.62)' : 'rgba(245,244,242,.7)');
         word.innerHTML = [...d.name].map((ch, k) => ch === ' ' ? '<span class="sp" style="--i:' + k + '"></span>' : `<span style="--i:${k}">${ch}</span>`).join('');
         fit();

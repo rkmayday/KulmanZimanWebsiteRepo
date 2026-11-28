@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The shop page of Joule, a fictional sparkling energy drink brand: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060607'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23ff2e8a' stroke-width='7'/%3E%3Cpath d='M55 26L37 54h12l-4 20 18-29H51z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Joule Shop — Sample Energy Drink Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<link rel="stylesheet" href="{{ASSETS}}joule.css">
+<style>
+:root{--acc:#ff2e8a}
+
+.sh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px}
+.sh-fan{position:relative;height:clamp(300px,48vh,500px)}
+.sh-fan img{position:absolute;left:50%;bottom:4%;height:86%;width:auto;filter:drop-shadow(0 40px 40px rgba(0,0,0,.65));transform:translateX(-50%) translateX(var(--x)) rotate(var(--r));transform-origin:50% 90%;animation:shF 6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes shF{50%{translate:0 -12px}}
+.sh-fan::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:16%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 40%,transparent),transparent);filter:blur(10px)}
+@media (max-width:820px){.sh-hero{grid-template-columns:1fr}.sh-fan{height:300px}}
+.sh-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}
+.sh-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sh-chips button{padding:10px 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--body);color:var(--fg);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s}
+.sh-chips button[aria-pressed=true]{background:#fff;color:#09090b}
+.sh-count{color:var(--mut);font-size:.9rem}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pcs{grid-template-columns:minmax(0,1fr)}}
+.pc{border-radius:26px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);display:grid;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pc.hide{display:none}
+@media (hover:hover){.pc:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 30px 60px -30px color-mix(in srgb,var(--c) 70%,transparent);transform:translateY(-4px)}}
+.pc-img{position:relative;--h:clamp(300px,36vw,380px);height:var(--h);overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(60% 55% at 50% 72%,color-mix(in srgb,var(--c) 55%,transparent),transparent 72%),radial-gradient(120% 80% at 50% 120%,color-mix(in srgb,var(--c) 30%,#060607),#0a0a0c 70%)}
+.pc-img img{grid-area:1/1;height:calc(var(--h) * .84);width:auto;filter:drop-shadow(0 26px 26px rgba(0,0,0,.6));transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.pc-img .b{opacity:0;transform:rotateY(90deg) scale(.96)}
+.pc.flip .pc-img .f{opacity:0;transform:rotateY(-90deg) scale(.96)}
+.pc.flip .pc-img .b{opacity:1;transform:none}
+@media (hover:hover){.pc-img:hover .f{opacity:0;transform:rotateY(-90deg) scale(.96)}.pc-img:hover .b{opacity:1;transform:none}}
+.pc-hint{position:absolute;left:14px;top:14px;padding:6px 11px;border-radius:99px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pc-body{display:grid;gap:10px;padding:20px 20px 22px}
+.pc-body h3{font:800 1.15rem var(--display);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.pc-body h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.pc-body p{color:var(--mut);font-size:.92rem}
+.pc-buy{display:flex;align-items:center;gap:10px;margin-top:6px}
+.pc-buy b{font:800 1.2rem var(--display)}
+.pc-buy small{color:var(--mut);margin-right:auto}
+/* variety pack */
+.var{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:30px;margin-top:16px;padding:clamp(24px,4vw,50px);border-radius:30px;overflow:hidden;
+  background:linear-gradient(120deg,rgba(255,46,138,.22),rgba(255,174,18,.18) 30%,rgba(182,236,31,.14) 50%,rgba(47,227,168,.16) 70%,rgba(107,109,255,.24)),#0b0b0d;box-shadow:inset 0 0 0 1px var(--line)}
+.var-fan{position:relative;height:clamp(240px,30vw,340px)}
+.var-fan img{position:absolute;bottom:0;height:92%;width:auto;left:calc(8% + var(--i) * 14%);transform:rotate(calc((var(--i) - 2.5) * 6deg));transform-origin:50% 100%;filter:drop-shadow(0 20px 20px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.var:hover .var-fan img{transform:rotate(calc((var(--i) - 2.5) * 9deg)) translateY(calc(-1 * var(--i) * 2px))}}
+.var h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+.var .lede{margin:14px 0 22px}
+@media (max-width:820px){.var{grid-template-columns:1fr}.var-fan{order:-1}}
+/* build a mix */
+.mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+@media (max-width:860px){.mix{grid-template-columns:1fr}}
+.mx-rows{display:grid;gap:8px}
+.mx-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.mx-row img{height:52px;width:auto}
+.mx-row b{flex:1;font:700 .95rem var(--body)}
+.mx-box{position:sticky;top:calc(var(--navh) + 24px);padding:24px;border-radius:26px;background:#0d0d10;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:18px}
+.mx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:16px;border-radius:18px;background:#16120e;box-shadow:inset 0 2px 12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+.mx-grid i{aspect-ratio:1/1.7;border-radius:30% / 16%;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mx-grid i.on{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.3) 35%,rgba(0,0,0,0) 50%,rgba(0,0,0,.4)),var(--c);box-shadow:0 6px 14px -6px var(--c);transform:translateY(-2px)}
+.mx-top{display:flex;justify-content:space-between;align-items:baseline}
+.mx-top b{font:800 1.6rem var(--display)}
+.mx-top span{color:var(--mut)}
+.mx-act{display:flex;flex-wrap:wrap;gap:10px}
+.mx-act .btn[disabled]{opacity:.4;pointer-events:none}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.perks{grid-template-columns:1fr}}
+.perks div{padding:22px;border-radius:20px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.perks b{display:block;font:800 1rem var(--display);text-transform:uppercase;margin-bottom:6px}
+.perks p{color:var(--mut);font-size:.92rem}
+
+</style>
+</head>
+<body id="top" class="jl-page">
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 4-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}" aria-current=page>Shop</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li></ul></nav>
+  <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}" aria-current=page>Shop</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-contact}}">Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
+<main>
+<section class="wrap jl-hero sh-hero">
+  <div><p class="k">Shop</p><h1>Pick your charge.</h1><p class="lede">Six flavors, 12 cans to a pack. Every can: 120 mg caffeine, 2 g sugar, 15 calories. Free shipping on two packs or more.</p>
+    <div class="actions" style="margin-top:26px"><a class="btn jl-btn" href="#flavors">Shop flavors</a><a class="btn ghost" href="#mix">Build a mix</a></div></div>
+  <div class="sh-fan" aria-hidden="true"><img src="{{ASSETS}}joule/blueberry-lavender-tilt.webp" alt="" style="--x:-62%;--r:-14deg;--dl:0.8s" width="300" height="700"><img src="{{ASSETS}}joule/yuzu-basil-tilt.webp" alt="" style="--x:60%;--r:12deg;--dl:1.6s" width="300" height="700"><img src="{{ASSETS}}joule/dragon-fruit-tilt.webp" alt="" style="--x:0%;--r:0deg;--dl:0s" width="300" height="700"></div>
+</section>
+<section class="wrap" id="flavors" style="padding-bottom:clamp(60px,8vw,110px);scroll-margin-top:calc(var(--navh) + 20px)">
+  <div class="sh-bar"><div class="sh-chips" role="group" aria-label="Filter flavors"><button aria-pressed="true" data-t="all">All</button><button aria-pressed="false" data-t="sweet">Sweet</button><button aria-pressed="false" data-t="zesty">Zesty</button><button aria-pressed="false" data-t="cool">Cool</button></div><span class="sh-count" aria-live="polite">6 flavors</span></div>
+  <div class="pcs">
+      <article class="pc rv" data-tags="sweet" style="--c:#ff2e8a">
+        <div class="pc-img" role="button" tabindex="0" aria-label="Turn the Dragon Fruit can around"><img class="f" src="{{ASSETS}}joule/dragon-fruit-front.webp" alt="A can of Joule Dragon Fruit" loading="lazy"><img class="b" src="{{ASSETS}}joule/dragon-fruit-back.webp" alt="The back of the Dragon Fruit can, with its nutrition facts" loading="lazy"><span class="pc-hint">Turn me</span></div>
+        <div class="pc-body"><h3>Dragon Fruit</h3><p>Pink pitaya and wild strawberry. Juicy, a little tart, gone too fast.</p>
+          <div class="pc-buy" data-qty-box><b>$34</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn sm jl-btn" data-add="0">Add</button></div></div>
+      </article>
+      <article class="pc rv" data-tags="zesty" style="--c:#ff4a1f">
+        <div class="pc-img" role="button" tabindex="0" aria-label="Turn the Blood Orange can around"><img class="f" src="{{ASSETS}}joule/blood-orange-front.webp" alt="A can of Joule Blood Orange" loading="lazy"><img class="b" src="{{ASSETS}}joule/blood-orange-back.webp" alt="The back of the Blood Orange can, with its nutrition facts" loading="lazy"><span class="pc-hint">Turn me</span></div>
+        <div class="pc-body"><h3>Blood Orange</h3><p>Blood orange with a pinch of chili. Sweet first, then a warm kick.</p>
+          <div class="pc-buy" data-qty-box><b>$34</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn sm jl-btn" data-add="1">Add</button></div></div>
+      </article>
+      <article class="pc rv" data-tags="zesty" style="--c:#ffae12">
+        <div class="pc-img" role="button" tabindex="0" aria-label="Turn the Pineapple Ginger can around"><img class="f" src="{{ASSETS}}joule/pineapple-ginger-front.webp" alt="A can of Joule Pineapple Ginger" loading="lazy"><img class="b" src="{{ASSETS}}joule/pineapple-ginger-back.webp" alt="The back of the Pineapple Ginger can, with its nutrition facts" loading="lazy"><span class="pc-hint">Turn me</span></div>
+        <div class="pc-body"><h3>Pineapple Ginger</h3><p>Ripe pineapple and fresh ginger root. Tropical, with a bite.</p>
+          <div class="pc-buy" data-qty-box><b>$34</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn sm jl-btn" data-add="2">Add</button></div></div>
+      </article>
+      <article class="pc rv" data-tags="zesty" style="--c:#b6ec1f">
+        <div class="pc-img" role="button" tabindex="0" aria-label="Turn the Yuzu Basil can around"><img class="f" src="{{ASSETS}}joule/yuzu-basil-front.webp" alt="A can of Joule Yuzu Basil" loading="lazy"><img class="b" src="{{ASSETS}}joule/yuzu-basil-back.webp" alt="The back of the Yuzu Basil can, with its nutrition facts" loading="lazy"><span class="pc-hint">Turn me</span></div>
+        <div class="pc-body"><h3>Yuzu Basil</h3><p>Japanese yuzu and garden basil. Zesty, green and wide awake.</p>
+          <div class="pc-buy" data-qty-box><b>$34</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn sm jl-btn" data-add="3">Add</button></div></div>
+      </article>
+      <article class="pc rv" data-tags="cool" style="--c:#2fe3a8">
+        <div class="pc-img" role="button" tabindex="0" aria-label="Turn the Honeydew Mint can around"><img class="f" src="{{ASSETS}}joule/honeydew-mint-front.webp" alt="A can of Joule Honeydew Mint" loading="lazy"><img class="b" src="{{ASSETS}}joule/honeydew-mint-back.webp" alt="The back of the Honeydew Mint can, with its nutrition facts" loading="lazy"><span class="pc-hint">Turn me</span></div>
+        <div class="pc-body"><h3>Honeydew Mint</h3><p>Cool honeydew melon and spearmint. A cold breeze in a can.</p>
+          <div class="pc-buy" data-qty-box><b>$34</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn sm jl-btn" data-add="4">Add</button></div></div>
+      </article>
+      <article class="pc rv" data-tags="cool sweet" style="--c:#6b6dff">
+        <div class="pc-img" role="button" tabindex="0" aria-label="Turn the Blueberry Lavender can around"><img class="f" src="{{ASSETS}}joule/blueberry-lavender-front.webp" alt="A can of Joule Blueberry Lavender" loading="lazy"><img class="b" src="{{ASSETS}}joule/blueberry-lavender-back.webp" alt="The back of the Blueberry Lavender can, with its nutrition facts" loading="lazy"><span class="pc-hint">Turn me</span></div>
+        <div class="pc-body"><h3>Blueberry Lavender</h3><p>Wild blueberry with a touch of lavender. Smooth, deep, a little floral.</p>
+          <div class="pc-buy" data-qty-box><b>$34</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn sm jl-btn" data-add="5">Add</button></div></div>
+      </article>
+  </div>
+  <div class="var rv" id="variety" style="scroll-margin-top:calc(var(--navh) + 20px)">
+    <div><p class="k">Can't choose?</p><h2>The variety 12-pack.</h2><p class="lede">Two of every flavor. The easiest way to find your favorite.</p>
+      <div class="pc-buy" data-qty-box><b>$36</b><small>12 cans</small><span class="jl-step"><button type="button" data-d="-1" aria-label="One fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="One more">+</button></span><button class="btn jl-btn" data-add="variety">Add to cart</button></div></div>
+    <div class="var-fan" aria-hidden="true"><img src="{{ASSETS}}joule/dragon-fruit-front.webp" alt="" style="--i:0" loading="lazy"><img src="{{ASSETS}}joule/blood-orange-front.webp" alt="" style="--i:1" loading="lazy"><img src="{{ASSETS}}joule/pineapple-ginger-front.webp" alt="" style="--i:2" loading="lazy"><img src="{{ASSETS}}joule/yuzu-basil-front.webp" alt="" style="--i:3" loading="lazy"><img src="{{ASSETS}}joule/honeydew-mint-front.webp" alt="" style="--i:4" loading="lazy"><img src="{{ASSETS}}joule/blueberry-lavender-front.webp" alt="" style="--i:5" loading="lazy"></div>
+  </div>
+</section>
+<section class="jl-sec" id="mix" style="border-top:1px solid var(--line);scroll-margin-top:var(--navh)">
+  <div class="wrap mix">
+    <div><p class="k">Build a mix</p><h2 style="margin-bottom:14px">Your own 12, your way.</h2><p class="lede" style="margin-bottom:26px">Choose any 12 cans. Watch the box fill up, then add it to your cart.</p><div class="mx-rows"><div class="mx-row" style="--c:#ff2e8a"><img src="{{ASSETS}}joule/dragon-fruit-front.webp" alt="" loading="lazy"><b>Dragon Fruit</b><span class="jl-step"><button type="button" data-f="0" data-d="-1" aria-label="One fewer Dragon Fruit">−</button><output data-f="0">0</output><button type="button" data-f="0" data-d="1" aria-label="One more Dragon Fruit">+</button></span></div><div class="mx-row" style="--c:#ff4a1f"><img src="{{ASSETS}}joule/blood-orange-front.webp" alt="" loading="lazy"><b>Blood Orange</b><span class="jl-step"><button type="button" data-f="1" data-d="-1" aria-label="One fewer Blood Orange">−</button><output data-f="1">0</output><button type="button" data-f="1" data-d="1" aria-label="One more Blood Orange">+</button></span></div><div class="mx-row" style="--c:#ffae12"><img src="{{ASSETS}}joule/pineapple-ginger-front.webp" alt="" loading="lazy"><b>Pineapple Ginger</b><span class="jl-step"><button type="button" data-f="2" data-d="-1" aria-label="One fewer Pineapple Ginger">−</button><output data-f="2">0</output><button type="button" data-f="2" data-d="1" aria-label="One more Pineapple Ginger">+</button></span></div><div class="mx-row" style="--c:#b6ec1f"><img src="{{ASSETS}}joule/yuzu-basil-front.webp" alt="" loading="lazy"><b>Yuzu Basil</b><span class="jl-step"><button type="button" data-f="3" data-d="-1" aria-label="One fewer Yuzu Basil">−</button><output data-f="3">0</output><button type="button" data-f="3" data-d="1" aria-label="One more Yuzu Basil">+</button></span></div><div class="mx-row" style="--c:#2fe3a8"><img src="{{ASSETS}}joule/honeydew-mint-front.webp" alt="" loading="lazy"><b>Honeydew Mint</b><span class="jl-step"><button type="button" data-f="4" data-d="-1" aria-label="One fewer Honeydew Mint">−</button><output data-f="4">0</output><button type="button" data-f="4" data-d="1" aria-label="One more Honeydew Mint">+</button></span></div><div class="mx-row" style="--c:#6b6dff"><img src="{{ASSETS}}joule/blueberry-lavender-front.webp" alt="" loading="lazy"><b>Blueberry Lavender</b><span class="jl-step"><button type="button" data-f="5" data-d="-1" aria-label="One fewer Blueberry Lavender">−</button><output data-f="5">0</output><button type="button" data-f="5" data-d="1" aria-label="One more Blueberry Lavender">+</button></span></div></div></div>
+    <div class="mx-box"><div class="mx-top"><b><span class="mx-n">0</span> / 12</b><span class="mx-left">12 to go</span></div><div class="mx-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mx-act"><button class="btn jl-btn mx-add" disabled>Add mix · $36</button><button class="btn ghost mx-rnd">Surprise me</button><button class="btn ghost mx-clr">Clear</button></div></div>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:clamp(70px,9vw,120px)">
+  <div class="perks"><div class="rv"><b>Free shipping</b><p>On two packs or more, anywhere in the US.</p></div><div class="rv"><b>Subscribe &amp; save</b><p>15% off every delivery. Skip or cancel any time.</p></div><div class="rv"><b>Endlessly recyclable</b><p>Aluminum cans can be recycled again and again.</p></div></div>
+</section>
+</main>
+<footer class="jl-foot"><div class="wrap">
+  <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li></ul></div>
+  <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
+</div></footer>
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule-site.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+// Shop: filters, turning a can around, and the mix builder
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const chips = $$('.sh-chips button'), cards = $$('.pc');
+  chips.forEach(b => b.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    const t = b.dataset.t; let n = 0; cards.forEach(c => { const on = t === 'all' || c.dataset.tags.split(' ').includes(t); c.classList.toggle('hide', !on); if (on) n++; });
+    $('.sh-count').textContent = n + ' flavor' + (n > 1 ? 's' : ''); }));
+  $$('.pc-img').forEach(el => { const flip = () => el.closest('.pc').classList.toggle('flip');
+    el.addEventListener('click', () => { if (!matchMedia('(hover: hover)').matches) flip(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } }); });
+  const C = ['#ff2e8a', '#ff4a1f', '#ffae12', '#b6ec1f', '#2fe3a8', '#6b6dff'], mix = [0, 0, 0, 0, 0, 0];
+  const draw = () => { const n = mix.reduce((a, b) => a + b, 0), slots = $$('.mx-grid i'); let k = 0;
+    slots.forEach(s => { s.classList.remove('on'); s.style.removeProperty('--c'); });
+    mix.forEach((m, f) => { for (let j = 0; j < m; j++) { slots[k].classList.add('on'); slots[k].style.setProperty('--c', C[f]); k++; } });
+    $$('.mx-rows output').forEach(o => o.textContent = mix[+o.dataset.f]);
+    $('.mx-n').textContent = n; $('.mx-left').textContent = n === 12 ? 'Box full' : (12 - n) + ' to go'; $('.mx-add').disabled = n !== 12; };
+  $$('.mx-rows button').forEach(b => b.addEventListener('click', () => { const f = +b.dataset.f, d = +b.dataset.d, n = mix.reduce((a, c) => a + c, 0);
+    if (d > 0 && n >= 12) return; mix[f] = Math.max(0, mix[f] + d); draw(); }));
+  $('.mx-rnd').addEventListener('click', () => { mix.fill(0); for (let i = 0; i < 12; i++) mix[Math.floor(Math.random() * 6)]++; draw(); });
+  $('.mx-clr').addEventListener('click', () => { mix.fill(0); draw(); });
+  $('.mx-add').addEventListener('click', () => { window.jlCart && window.jlCart.add('mix', 1, mix.slice()); mix.fill(0); draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

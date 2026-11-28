@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The story page of Joule, a fictional sparkling energy drink brand: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060607'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23ff2e8a' stroke-width='7'/%3E%3Cpath d='M55 26L37 54h12l-4 20 18-29H51z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Joule Story — Sample Energy Drink Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<link rel="stylesheet" href="{{ASSETS}}joule.css">
+<style>
+:root{--acc:#ffae12}
+
+.st-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:30px;min-height:calc(100svh - var(--navh) - 40px)}
+.st-hero h1{max-width:9ch}
+.st-can{position:relative;height:clamp(340px,62vh,640px);display:grid;place-items:center}
+.st-can img{height:clamp(300px,54vh,560px);width:auto;filter:drop-shadow(0 50px 50px rgba(0,0,0,.7));transform:rotate(calc(-8deg + var(--sy,0) * 18deg)) translateY(calc(var(--sy,0) * -40px));transition:transform .1s linear}
+.st-can::before{content:"";position:absolute;inset:12% 6%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 55%,transparent),transparent);filter:blur(30px)}
+@media (max-width:820px){.st-hero{grid-template-columns:1fr;min-height:0}.st-can{height:360px}.st-can img{height:330px}}
+.big-q{font:800 clamp(1.6rem,3.6vw,3rem)/1.18 var(--display);letter-spacing:-.025em;max-width:24ch;text-transform:none}
+.big-q em{font-style:normal;color:var(--acc)}
+.math{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;align-items:center;gap:clamp(10px,2vw,26px);margin-top:40px}
+.math div{display:grid;gap:4px}
+.math b{font:900 clamp(2.4rem,6vw,5.4rem)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.math small{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.math i{font:300 clamp(1.6rem,3vw,2.6rem) var(--body);font-style:normal;color:var(--mut)}
+.math .res b{color:var(--acc)}
+@media (max-width:620px){.math{grid-template-columns:auto auto auto}.math i:nth-of-type(2){display:none}.math .res{grid-column:1 / -1}}
+.calc{margin-top:46px;padding:26px;border-radius:24px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:18px;max-width:760px}
+.calc label{display:flex;justify-content:space-between;font-weight:600}
+.calc input{width:100%;accent-color:var(--acc)}
+.calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border-radius:16px;overflow:hidden;background:var(--line)}
+.calc-out div{padding:16px;background:#0d0d10}
+.calc-out b{display:block;font:800 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.calc-out span{font-size:.8rem;color:var(--mut)}
+.calc-note{font-size:.85rem;color:var(--mut)}
+.calc-note.warn{color:#ffb15c}
+.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+@media (max-width:980px){.ings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ings{grid-template-columns:1fr}}
+.ing{padding:26px 22px;border-radius:24px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;align-content:start}
+.ing svg{width:40px;height:40px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ing h3{font:800 1.05rem var(--display);text-transform:uppercase}
+.ing p{color:var(--mut);font-size:.92rem}
+.ing small{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;counter-reset:s}
+@media (max-width:820px){.steps3{grid-template-columns:1fr}}
+.steps3 div{position:relative;padding:28px 24px;border-top:2px solid var(--acc);background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.steps3 div::before{counter-increment:s;content:"0" counter(s);display:block;font:900 2.6rem/1 var(--display);color:var(--acc);margin-bottom:16px}
+.steps3 h3{font:800 1.1rem var(--display);text-transform:uppercase;margin-bottom:8px}
+.steps3 p{color:var(--mut)}
+.can-sec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px);align-items:center}
+.can-sec .imgs{display:flex;justify-content:center;gap:4%;height:clamp(320px,50vh,520px)}
+.can-sec .imgs img{height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+@media (max-width:820px){.can-sec{grid-template-columns:1fr}.can-sec .imgs{height:320px}}
+.can-sec ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.can-sec li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;color:var(--mut)}
+.can-sec li b{color:var(--fg);display:block}
+.can-sec li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.st-cta{text-align:center;display:grid;justify-items:center;gap:20px}
+.st-cta h2{max-width:14ch}
+
+</style>
+</head>
+<body id="top" class="jl-page">
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 4-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-story}}" aria-current=page>Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li></ul></nav>
+  <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-story}}" aria-current=page>Our story</a><a href="{{S:joule-contact}}">Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
+<main>
+<section class="wrap jl-hero st-hero">
+  <div><p class="k">Our story</p><h1>Energy, measured.</h1><p class="lede">We wanted the lift of an energy drink without the sugar crash and the mystery ingredients. So we started with the science, and named the drink after it.</p></div>
+  <div class="st-can" aria-hidden="true"><img src="{{ASSETS}}joule/dragon-fruit-tilt.webp" alt="" width="300" height="700"></div>
+</section>
+<section class="jl-sec" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="k">Why "Joule"</p>
+    <h2 class="big-q" style="margin-top:18px">The joule is how scientists measure energy. <em>So we measured ours.</em></h2>
+    <div class="math rv" aria-label="15 calories times 4.184 equals 63 kilojoules">
+      <div><b>15</b><small>Calories a can</small></div><i>×</i><div><b>4.184</b><small>kJ per calorie</small></div><i>=</i><div class="res"><b>63 kJ</b><small>Food energy a can</small></div>
+    </div>
+    <div class="calc rv">
+      <label for="cans"><span>Cans in a day</span><output id="cans-o">1 can</output></label>
+      <input id="cans" type="range" min="1" max="4" value="1">
+      <div class="calc-out"><div><b id="o-kj">63</b><span>kJ of food energy</span></div><div><b id="o-mg">120</b><span>mg of caffeine</span></div><div><b id="o-g">2</b><span>g of sugar</span></div></div>
+      <p class="calc-note" id="o-note">Most healthy adults can have up to 400 mg of caffeine a day. One can is 120 mg.</p>
+    </div>
+  </div>
+</section>
+<section class="jl-sec" style="border-top:1px solid var(--line)">
+  <div class="wrap"><p class="k">What's inside</p><h2 style="margin-top:14px;max-width:16ch">Four things doing the work.</h2><div class="ings"><div class="ing rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20C6 10 12 5 20 4c0 8-5 15-14 16z"/><path d="M6 20c3-5 7-9 11-12"/></svg><small>Caffeine</small><h3>Yerba mate</h3><p>A South American holly leaf, brewed for its caffeine. Steady, not sharp.</p></div><div class="ing rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3c0 2 2 2 2 4"/></svg><small>Caffeine + L-theanine</small><h3>Green tea</h3><p>Brings its own L-theanine, the calm half of the no-crash pair.</p></div><div class="ing rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1-3 3-3"/><path d="M9 11c1-1 2-1.5 3-1.5"/></svg><small>Sweetness</small><h3>Monk fruit</h3><p>A small melon about 200 times sweeter than sugar, so we need very little.</p></div><div class="ing rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 11v6M9 14h6"/></svg><small>Electrolytes</small><h3>Sea salt + minerals</h3><p>Magnesium, potassium and a pinch of salt, the same minerals you sweat out.</p></div></div></div>
+</section>
+<section class="jl-sec" style="border-top:1px solid var(--line)">
+  <div class="wrap"><p class="k">How it's made</p><h2 style="margin-top:14px;max-width:16ch">Brewed, not mixed from powder.</h2>
+    <div class="steps3"><div class="rv"><h3>Brew</h3><p>Yerba mate and green tea are steeped in filtered water, like a big pot of tea.</p></div><div class="rv"><h3>Blend</h3><p>Real fruit juice, botanicals, monk fruit and minerals go in. Nothing artificial.</p></div><div class="rv"><h3>Can</h3><p>Lightly carbonated and sealed cold in 355 mL aluminum cans.</p></div></div></div>
+</section>
+<section class="jl-sec" style="border-top:1px solid var(--line)">
+  <div class="wrap can-sec">
+    <div class="imgs" aria-hidden="true"><img src="{{ASSETS}}joule/blood-orange-front.webp" alt="" loading="lazy"><img src="{{ASSETS}}joule/blood-orange-back.webp" alt="" loading="lazy"></div>
+    <div><p class="k">The can</p><h2 style="margin-top:14px">Nothing to hide on the back.</h2>
+      <ul><li><span><b>A full nutrition panel</b>Printed big enough to read, on every can.</span></li><li><span><b>Caffeine on the front</b>120 mg, right next to the name. No guessing.</span></li><li><span><b>Endlessly recyclable</b>Aluminum can be melted down and made into new cans again and again.</span></li></ul></div>
+  </div>
+</section>
+<section class="jl-sec" style="border-top:1px solid var(--line)">
+  <div class="wrap st-cta"><p class="k">Ready?</p><h2>Find your flavor.</h2><div class="actions" style="justify-content:center"><a class="btn jl-btn" href="{{S:joule-shop}}">Shop all six</a><a class="btn ghost" href="{{S:joule}}">See them in 3D</a></div></div>
+</section>
+</main>
+<footer class="jl-foot"><div class="wrap">
+  <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li></ul></div>
+  <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
+</div></footer>
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule-site.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+// Our story: the can turns a little as you scroll, and the daily calculator
+(() => {
+  const img = document.querySelector('.st-can');
+  if (img && !matchMedia('(prefers-reduced-motion: reduce)').matches) { let raf = 0;
+    addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; img.style.setProperty('--sy', Math.min(1, scrollY / innerHeight).toFixed(3)); }); }, { passive: true }); }
+  const r = document.getElementById('cans'), $ = id => document.getElementById(id);
+  const upd = () => { const n = +r.value; $('cans-o').textContent = n + (n > 1 ? ' cans' : ' can'); $('o-kj').textContent = 63 * n; $('o-mg').textContent = 120 * n; $('o-g').textContent = 2 * n;
+    const note = $('o-note'); note.classList.toggle('warn', n > 3);
+    note.textContent = n > 3 ? 'That is ' + 120 * n + ' mg of caffeine, over the 400 mg a day most adults should stay under. Three cans is the most we recommend.' : 'Most healthy adults can have up to 400 mg of caffeine a day. ' + (n > 1 ? n + ' cans is ' + 120 * n + ' mg.' : 'One can is 120 mg.'); };
+  r.addEventListener('input', upd); upd();
+})();
+</script>
+</body>
+</html>

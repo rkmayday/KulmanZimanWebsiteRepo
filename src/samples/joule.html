@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<link rel="stylesheet" href="{{ASSETS}}joule.css">
 <style>
 :root{--bg:#060607;--bg2:#0d0d10;--fg:#f4f4f6;--mut:rgba(236,236,242,.64);--line:rgba(255,255,255,.12);--acc:#ff2e8a;--on-acc:#09090b;--panel:rgba(14,14,17,.7);--glass:rgba(14,14,17,.5);
   --display:"Unbounded",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--hw:800;
@@ -179,8 +180,6 @@ main,.jl-foot{position:relative;z-index:3}
 .jl-join input{height:50px;padding:0 20px;border-radius:99px;border:0;font:500 15px var(--body);color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);min-width:280px}
 .jl-join input::placeholder{color:rgba(255,255,255,.5)}
 .jl-join input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
-.jl-foot{padding-block:40px 60px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem;background:#060607}
-.jl-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .jl-faq,.jl-join{background:#060607}
 .jl-join{border-top:1px solid var(--line)}
 
@@ -198,12 +197,12 @@ main,.jl-foot{position:relative;z-index:3}
 </head>
 <body id="top">
 <div class="jl-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
-<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 4-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
   <a class="brand" href="#top" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
-  <nav aria-label="Main"><ul class="links"><li><a href="#top">Flavors</a></li><li><a href="#why">Why Joule</a></li><li><a href="#range">The range</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
-  <div class="actions"><a class="btn sm" href="#range">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}" aria-current=page>Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li></ul></nav>
+  <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
-<nav class="drawer" aria-label="Mobile"><a href="#top">Flavors</a><a href="#why">Why Joule</a><a href="#range">The range</a><a href="#faq">FAQ</a><a class="btn" href="#range">Shop</a></nav>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}" aria-current=page>Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-contact}}">Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
 <main>
 <section class="stage jl-stage" data-stop=".78" data-hold=".84" aria-label="Joule flavors">
   <div class="pin">
@@ -225,7 +224,7 @@ main,.jl-foot{position:relative;z-index:3}
       <h2 class="jl-title" data-fl="name">Dragon Fruit</h2>
       <p class="lede" data-fl="note">Pink pitaya and wild strawberry. Juicy, a little tart, gone too fast.</p>
       <ul class="jl-chips"><li><b>120 mg</b> caffeine</li><li><b>2 g</b> sugar</li><li><b>63 kJ</b> a can</li></ul>
-      <div class="actions"><a class="btn" href="#range" data-shop>Shop the 12-pack · $34</a><a class="btn ghost" href="#why">Why Joule</a></div>
+      <div class="actions"><a class="btn" href="{{S:joule-shop}}">Shop the 12-pack · $34</a><a class="btn ghost" href="#why">Why Joule</a></div>
     </div>
     <div class="cue"><i></i>Scroll to discover</div>
   </div>
@@ -267,7 +266,7 @@ main,.jl-foot{position:relative;z-index:3}
 <section class="jl-range" id="range" aria-label="The range">
   <div class="wrap rg-head">
     <div><p class="k">The range</p><h2 data-no-sw>Six flavors. Pick your charge.</h2></div>
-    <p class="lede">Every can: 120 mg caffeine, 2 g sugar, 15 calories. Free shipping on two 12-packs or more.</p>
+    <div><p class="lede">Every can: 120 mg caffeine, 2 g sugar, 15 calories. Tap a can to add its 12-pack.</p><a class="btn ghost sm" href="{{S:joule-shop}}" style="margin-top:14px">Open the shop</a></div>
   </div>
   <div class="wrap rg-row">
     <button class="rg-slot" data-f="0" style="--c:#ff2e8a"><span class="rg-can"></span><span class="rg-name">Dragon Fruit</span><span class="rg-p">12-pack · $34</span></button>
@@ -302,9 +301,15 @@ main,.jl-foot{position:relative;z-index:3}
   </div>
 </section>
 </main>
-<footer class="jl-foot"><div class="wrap"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></div></footer>
+<footer class="jl-foot"><div class="wrap">
+  <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li></ul></div>
+  <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
+</div></footer>
 <script src="{{THREE}}" defer></script>
 <script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule-site.js" defer></script>
 <script src="{{ASSETS}}joule.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 </body>
