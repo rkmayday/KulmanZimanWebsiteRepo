@@ -113,7 +113,7 @@
     for (let i = 0; i < keys.length - 1; i++) if (y < keys[i + 1].y) { const a = keys[i], b = keys[i + 1], t = sm((y - a.y) / Math.max(1, b.y - a.y)), o = {}; for (const n in D0) o[n] = mix(a.k[n], b.k[n], t); return o; }
     return keys[keys.length - 1].k;
   };
-  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  measure(); addEventListener('resize', measure); addEventListener('load', measure); addEventListener('zs:remeasure', () => requestAnimationFrame(measure));
   if (window.ResizeObserver) new ResizeObserver(measure).observe(document.querySelector('main'));
 
   // the showroom's own progress: which demo is in front (the page shows its name, see zs-draft.html)
@@ -124,7 +124,7 @@
     const top = sl.offsetTop, h = sl.offsetHeight, w = sl.offsetWidth || Wc;
     const pw = Math.min(w * .86, h * .9 * 1.6, 980);                      // the panels are 16:10
     showFit = { y: (.5 - (top + h / 2) / Hc) * HV, w: pw / Hc * HV }; };
-  measureShow(); addEventListener('resize', measureShow); addEventListener('load', measureShow);
+  measureShow(); addEventListener('resize', measureShow); addEventListener('load', measureShow); addEventListener('zs:remeasure', () => requestAnimationFrame(measureShow));
   if (window.ResizeObserver) new ResizeObserver(measureShow).observe(document.querySelector('.show-pin') || document.body);
   const showProg = () => { if (!show) return 0; const r = show.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
 

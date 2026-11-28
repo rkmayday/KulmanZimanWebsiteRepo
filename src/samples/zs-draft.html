@@ -387,7 +387,11 @@ document.addEventListener('DOMContentLoaded', () => {
       c.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg'); c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%'); });
     c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }); });
   // the --vh unit
-  const vh = () => document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px'); vh(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; vh(); } });
+  // the screen height unit: computers follow every resize (a window dragged taller or shorter); phones only follow a new
+  // width or a turn, because their address bar changes the height all the time while scrolling
+  const desk = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const vh = () => { document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px'); dispatchEvent(new Event('zs:remeasure')); };
+  vh(); let w = innerWidth, hh = innerHeight; addEventListener('resize', () => { if (innerWidth !== w || (desk && innerHeight !== hh)) { w = innerWidth; hh = innerHeight; vh(); } });
 });
 </script>
 </body>
