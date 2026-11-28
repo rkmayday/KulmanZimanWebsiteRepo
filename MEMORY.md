@@ -52,7 +52,7 @@ Last updated: Nov 27, 2026 (after v298).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v343.**
+- **Latest version: v344.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -82,6 +82,10 @@ Last updated: Nov 27, 2026 (after v298).
   - Accessibility: headings fixed in v296 (should be 100);
   - best practices 100.
 - **Caching:** the worker gives versioned /assets files (`?v=`) a one-year immutable cache.
+
+## To do next (Ryder, Nov 28)
+- Look at the top 10 most common industries for small-business websites and make sure there's a demo site for each one.
+- Demo industry labels must match Home: Aurel = Products & E-commerce, Synthra = Technology & IT, Afterglow = Service Businesses.
 
 ## Clients and leads
 - **Sports Culture** (Moshe): a done, paid client. Their copy is at /work/sports-culture.
