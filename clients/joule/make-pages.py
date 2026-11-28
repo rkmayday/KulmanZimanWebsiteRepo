@@ -12,8 +12,8 @@ F = [("Dragon Fruit", "dragon-fruit", "#ff2e8a", "sweet", "Pink pitaya and wild 
 
 LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg>'
 BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
-PAGES = [("joule", "Flavors"), ("joule-shop", "Shop"), ("joule-lab", "Flavor Lab"), ("joule-story", "Our story"), ("joule-club", "Club"), ("joule-contact", "Contact")]
-ALL = PAGES + [("joule-legal", "Legal")]   # 7 pages; Legal is in the footer only
+PAGES = [("joule", "Flavors"), ("joule-shop", "Shop"), ("joule-lab", "Flavor Lab"), ("joule-story", "Our story"), ("joule-club", "Club"), ("joule-contact", "Contact"), ("joule-legal", "Legal")]
+ALL = PAGES   # all 7 pages are in the top bar
 
 
 def head(title, desc, acc, css):
