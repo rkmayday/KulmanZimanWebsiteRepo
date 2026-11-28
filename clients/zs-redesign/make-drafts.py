@@ -28,7 +28,7 @@ def nav(cur):
 TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
            '<button class="tg" data-tg="cursor" aria-pressed="true" aria-label="Custom cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="lbl">Custom cursor</span><span class="sw"></span></button>')
 def foot():
-    links = ''.join(f'<a href="{link(k)}">{n}</a>' for k, n in [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('help', 'Help'), ('legal', 'Legal')])
+    links = ''.join(f'<a href="{link(k)}">{n}</a>' for k, n in [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('ryder', 'Ryder Ziman'), ('help', 'Help'), ('legal', 'Legal')])
     return f'<footer><div class="wrap"><span>© Ziman Sites</span><nav>{links}</nav></div></footer>'
 def page(title, desc, body, css='', name='page'):
     return f'''<!doctype html>
@@ -215,8 +215,8 @@ print('wrote zs-pricing')
 
 # the home draft's menu points at the drafts that exist
 h = ROOT / 'src/samples/zs-draft.html'; s = h.read_text()
-a = s.index('<header class="nav">'); b = s.index('</header>', a) + len('</header>')
-s = s[:a] + nav('home') + s[b:]
+a = s.index('<header class="nav">'); b = s.index('<main>', a)     # the header, the phone menu and the settings panel, all replaced in one go
+s = s[:a] + nav('home') + '\n' + s[b:]
 a = s.index('<footer>'); b = s.index('</footer>', a) + len('</footer>')
 s = s[:a] + foot() + s[b:]
 s = s.replace('<a class="btn ghost" href="{{P:products}}">See pricing</a>', f'<a class="btn ghost" href="{link("pricing")}">See pricing</a>')
