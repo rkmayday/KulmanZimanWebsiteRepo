@@ -8,7 +8,7 @@ J = lambda d: json.dumps(d, separators=(',', ':'))
 def K(d, m=None, at=None):
     return f" data-k='{J(d)}'" + (f" data-km='{J(m)}'" if m else '') + (f' data-at="{at}"' if at else '')
 
-DRAFTS = {'pricing': 'zs-pricing'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
+DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
@@ -212,6 +212,144 @@ document.addEventListener('DOMContentLoaded', () => {{
 
 (ROOT / 'src/samples/zs-pricing.html').write_text(pricing())
 print('wrote zs-pricing')
+
+# ---------------- Portfolio ----------------
+DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $994', 'Real 3D cans float on a glowing charging dock, one scroll flies the can up close, and a full shop with a cart and a build-your-own 12-pack.', 21, '#ff2e8a'),
+         ('aurel', 'Aurel', 'Products &amp; E-commerce', '1 page · Starter $284', 'A headphone launch: one scroll brings the headphones up through the name, with specs pinned to the corners and a glass pre-order bar.', 20, '#ececec'),
+         ('synthra', 'Synthra', 'Technology &amp; IT', '1 page · Starter $284', 'A slow 4K drift through space plays behind the whole page as you scroll, and a live AI agent you can give tasks to.', 20, '#8f7bff'),
+         ('afterglow', 'Afterglow', 'Service Businesses', '1 page · Starter $284', 'Neon buttons that glow under your cursor, a real map of the service area, and a booking pop-up that opens right over the page.', 20, '#ff2e63'),
+         ('ember-roast', 'Ember Roast', 'Local Services', '1 page · Starter $284', 'A 4K coffee film plays as you scroll, from the steaming cup to the espresso pull and the latte pour. Plus a drink builder.', 20, '#d9884a'),
+         ('deduction', 'Facet', 'Creators &amp; Education', '1 page · Starter $284', 'Real 4K footage of a glossy bubble plays as you scroll, all the way down the page. Plus a sideways project reel and a live-coding playground.', 20, '#67e8f9'),
+         ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'A 4K gym film plays as you scroll: the warm-up, the lift, the press. Plus a live 12-week plan builder.', 20, '#a3e635')]
+# real clients only (paid and handed over): logo, name, their website, and our copy of the site we built
+CLIENTS = [('sports-culture', 'Sports Culture', 'sportsculturehq.com', 'https://sportsculturehq.com', '/work/sports-culture', 'Sports media and culture brand')]
+PORT_CSS = '''
+.pf-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px}
+.pf-hero h1{font-size:clamp(2.6rem,min(6.8vw,12vh),6.8rem);max-width:12ch}
+.pf-hero .col{max-width:min(620px,54%)}
+.pf-note{display:flex;gap:12px;align-items:flex-start;margin-top:24px;padding:16px 18px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--mut);font-size:.92rem;max-width:520px}
+.pf-note b{color:#fff}
+.pf-note svg{flex:none;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6}
+@media (max-width:760px){.pf-hero .col{max-width:none}}
+/* every demo: a grid of cards; the featured one is wide */
+.grid-sec{padding-block:calc(var(--navh) + 30px) 80px}
+.grid-sec h2,.cl-sec h2{font-size:clamp(2.2rem,5vw,4.4rem);text-align:center}
+.grid-sec .lede,.cl-sec .lede{text-align:center;margin:16px auto 0}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media (max-width:980px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dc{--rx:0deg;--ry:0deg;position:relative;display:grid;gap:12px;align-content:start;padding:12px 12px 20px;border-radius:24px;text-decoration:none;color:#fff;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 0 0 1px var(--line);transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out,box-shadow .4s;overflow:hidden}
+.dc .shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#111}
+.dc .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),object-position 3.5s ease}
+.dc .meta{display:grid;gap:6px;padding:0 6px}
+.dc small{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.dc b{font-size:1.5rem;letter-spacing:-.03em}
+.dc p{color:var(--mut);font-size:.92rem}
+.dc .go{font-weight:700;font-size:.92rem;color:var(--ac)}
+.dc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--lx,50%) var(--ly,50%),color-mix(in srgb,var(--ac) 22%,transparent),transparent 65%)}
+@media (hover:hover){.dc:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 60%,transparent),0 30px 70px -35px var(--ac)}.dc:hover::after{opacity:1}.dc:hover .shot img{transform:scale(1.06);object-position:50% 100%}}
+.dc.wide{grid-column:1 / -1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:30px;padding:14px}
+.dc.wide b{font-size:clamp(2.2rem,4vw,3.4rem)}
+.dc.wide .meta{gap:12px}
+.dc .tag{justify-self:start;padding:6px 11px;border-radius:99px;background:var(--ac);color:#050506;font:700 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){.dc.wide{grid-template-columns:minmax(0,1fr);gap:14px}}
+/* our clients: real clients only, each a box that tilts and lights up; flips on tap/hover to show the links */
+.cl-sec{padding-block:80px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));justify-content:center;gap:16px;margin-top:40px;perspective:1200px}
+.cbox{position:relative;aspect-ratio:1/1.08;border-radius:28px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.cbox .face{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  background:radial-gradient(80% 70% at 50% 30%,rgba(255,255,255,.1),transparent 70%),var(--glass);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;padding:26px}
+.cbox .front{grid-template-rows:1fr auto auto;text-align:center}
+.cbox .front img{width:min(150px,55%);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cbox .front b{font-size:1.5rem;letter-spacing:-.03em}
+.cbox .front small{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.cbox .back{transform:rotateY(180deg);align-content:center;gap:12px;text-align:center}
+.cbox .back b{font-size:1.3rem}
+.cbox .back p{color:var(--mut);font-size:.92rem}
+.cbox .back .btn{width:100%}
+.cbox.flip{transform:rotateY(180deg)}
+@media (hover:hover){.cbox:hover .front img{transform:scale(1.08) translateY(-4px)}}
+.cbox.you .front{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);border:0;outline:1px dashed rgba(255,255,255,.25);outline-offset:-10px}
+.cbox.you .front span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:300 44px var(--d);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.cl-hint{text-align:center;color:var(--mut);font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;margin-top:18px}
+'''
+def portfolio():
+    li = ''.join(f'<li data-shot="{s}.jpg?v={v}" data-name="{n}" data-ind="{ind} · {size.split(" · ")[0]}" data-href="{s}"{" data-feat=\"1\"" if i == 0 else ""} data-desc="{d}"><a href="{{{{HOME}}}}samples/{s}"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="" loading="lazy">{n}</a></li>'
+                 for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS))
+    cards = ''
+    for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS):
+        wide = i == 0
+        tag = '<span class="tag">★ Featured build</span>' if wide else ''
+        cards += (f'<a class="dc rv{" wide" if wide else ""}" style="--ac:{ac};--dl:{(i % 3) * .08:.2f}s" href="{{{{HOME}}}}samples/{s}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="{n} sample website" loading="lazy"></span>'
+                  f'<span class="meta">{tag}<small>{ind} · {size}</small><b>{n}</b><p>{d}</p><span class="go">{"Open the flagship" if wide else "Open sample"} →</span></span></a>')
+    boxes = ''.join(f'''<div class="cbox rv" tabindex="0" role="button" aria-label="{n}: show links">
+      <div class="face front"><img src="{{{{ASSETS}}}}clients/{s}.webp" alt="{n} logo" width="500" height="512" loading="lazy"><b>{n}</b><small>{dom}</small></div>
+      <div class="face back"><b>{n}</b><p>{about}</p><a class="btn" href="{url}" target="_blank" rel="noopener">Visit {dom} ↗</a><a class="btn ghost" href="{work}">See the site we built</a></div></div>'''
+                    for s, n, dom, url, work, about in CLIENTS)
+    boxes += f'''<a class="cbox you rv" href="{link('start')}" aria-label="Start your site"><div class="face front"><span>+</span><b>Your business</b><small>Could be next</small></div></a>'''
+    body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .7, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
+  <div class="lslot r" aria-hidden="true"></div>
+  <div class="wrap"><div class="col">
+    <p class="k">Portfolio</p>
+    <h1 data-split>See the work before you pay for it.</h1>
+    <p class="lede" style="margin-top:20px">Complete sample sites, one for each industry we serve, built as our own concepts to show what's possible. Open one and judge it yourself.</p>
+    <p class="pf-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><b>Best experienced full screen.</b> The samples are built around big, moving scenes, so open them in a full-size window.</span></p>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="#showroom">Scroll the showroom</a><a class="btn ghost" href="#clients">Our clients</a></div>
+  </div></div>
+</section>
+
+<section class="show" id="showroom"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "ring": 1, "dust": .7}, at='top')} style="height:calc(100 * var(--vh, 1vh) * {len(DEMOS)})">
+  <div class="show-pin">
+    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Every demo, one scroll each.</h2></div>
+    <div class="show-slot" aria-hidden="true"></div>
+    <div class="show-info"><div class="wrap">
+      <div><p class="si-count"><b class="si-n">01</b> / {len(DEMOS):02d}<span class="si-feat">Featured</span></p><p class="si-name"><span>{DEMOS[0][1]}</span></p><p class="si-ind">{DEMOS[0][2]}</p><div class="si-bar" aria-hidden="true"></div></div>
+      <div><p class="si-desc">{DEMOS[0][4]}</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{{{HOME}}}}samples/joule">Open live demo →</a></div></div>
+    </div></div>
+    <ul class="show-list">{li}</ul>
+  </div>
+  <i class="show-end" aria-hidden="true" style="position:absolute;bottom:0;left:0;height:0;width:0"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "ring": 1, "dust": .7}, at='end')}></i>
+</section>
+
+<section class="grid-sec wrap"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
+  <p class="k" style="display:flex;justify-content:center">All demos</p>
+  <h2 style="margin-top:14px" data-split>Pick one and try it.</h2>
+  <p class="lede">Each one-page demo is exactly what you get with the Starter package. Joule shows what a full Premium site can be.</p>
+  <div class="dgrid">{cards}</div>
+</section>
+
+<section class="cl-sec wrap" id="clients"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 6.2, "lo": 0, "dust": .35})}>
+  <p class="k" style="display:flex;justify-content:center">Our clients</p>
+  <h2 style="margin-top:14px" data-split>Real businesses, live sites.</h2>
+  <p class="lede">Every site we've delivered and handed over. Tap a box to see the links.</p>
+  <div class="cgrid">{boxes}</div>
+  <p class="cl-hint">Hover or tap to flip</p>
+</section>
+
+<section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
+  <div class="lslot " aria-hidden="true"></div>
+  <div class="wrap"><h2 data-split>Like what you see?</h2><p class="lede" style="margin:20px auto 0;text-align:center">Every site is built from scratch around your business, over three rounds of refinement.</p>
+    <div class="actions"><a class="btn" href="{link('start')}">Start your site</a><a class="btn ghost" href="{link('pricing')}">See pricing</a></div></div>
+</section>
+<script>
+// portfolio: demo cards tilt toward the pointer; client boxes flip on hover (computers) or tap (phones)
+document.addEventListener('DOMContentLoaded', () => {{
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) document.querySelectorAll('.dc').forEach(c => {{
+    c.addEventListener('pointermove', e => {{ const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%'); }});
+    c.addEventListener('pointerleave', () => {{ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }}); }});
+  document.querySelectorAll('.cbox:not(.you)').forEach(b => {{
+    if (fine) {{ b.addEventListener('pointerenter', () => b.classList.add('flip')); b.addEventListener('pointerleave', () => b.classList.remove('flip')); }}
+    b.addEventListener('click', e => {{ if (e.target.closest('a')) return; b.classList.toggle('flip'); }});
+    b.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); b.classList.toggle('flip'); }} }}); }});
+}});
+</script>'''
+    return page('Ziman Sites — Portfolio Draft', 'Draft of the new Ziman Sites portfolio page.', body, PORT_CSS, 'portfolio')
+
+(ROOT / 'src/samples/zs-portfolio.html').write_text(portfolio())
+print('wrote zs-portfolio')
 
 # the home draft's menu points at the drafts that exist
 h = ROOT / 'src/samples/zs-draft.html'; s = h.read_text()
