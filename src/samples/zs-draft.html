@@ -82,7 +82,7 @@ main,footer{position:relative;z-index:2}
 /* the showroom: the page holds still while the ring of demo sites turns */
 .show{position:relative;height:calc(100 * var(--vh, 1vh) * 6)}
 .show-pin{position:sticky;top:0;height:calc(100 * var(--vh, 1vh));overflow:hidden}
-.show-head{position:absolute;left:0;right:0;top:calc(var(--navh) + 22px);text-align:center}
+.show-head{position:absolute;left:0;right:0;top:calc(var(--navh) + 14px);text-align:center;z-index:2}
 .show-head h2{font-size:clamp(1.6rem,3vw,2.6rem);margin-top:10px}
 .show-info{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px)}
 .show-info .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}
@@ -172,7 +172,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
   <a class="btn" href="{{P:get-started}}">Get started</a>
 </div></header>
 <main>
-<section class="hero" data-k='{"lx":0,"ly":0.14,"ls":0.6,"dust":0.5}' data-km='{"ly":0.2,"ls":0.62}'>
+<section class="hero" data-k='{"lx":0.22,"ly":0.2,"ls":0.48,"lry":-0.35,"lrx":0.08,"dust":0.5}' data-km='{"ly":0.2,"ls":0.62}'>
   <div class="wrap">
     <p class="k">Ziman Sites</p>
     <h1 data-split>Websites people remember.</h1>
@@ -223,7 +223,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
   <i class="show-end" aria-hidden="true" style="position:absolute;bottom:0;left:0;height:0;width:0" data-k='{"lx":0,"ly":0.6,"ls":0.3,"lo":0,"ring":1,"dust":0.7}' data-at="end"></i>
 </section>
 
-<section class="ch feat" data-k='{"lo":0,"ring":1,"feat":1,"fx":0.22,"fy":0,"fs":1.25,"fry":-0.38,"frz":0.04}' data-km='{"fx":0,"fy":0.22,"fs":0.62,"fry":-0.2}'>
+<section class="ch feat" data-k='{"lo":0,"ring":1,"feat":1,"fx":0.21,"fy":0,"fs":1.75,"fry":-0.38,"frz":0.04}' data-km='{"fx":0,"fy":0.22,"fs":0.62,"fry":-0.2}'>
   <div class="wrap"><div class="col">
     <span class="tag">★ Featured build</span>
     <h2 data-split>Joule.</h2>
@@ -233,7 +233,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
   </div></div>
 </section>
 
-<section class="ch" id="process" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.2,"lry":3.6}' data-km='{"lx":0,"ly":0.32,"ls":0.36}'>
+<section class="ch" id="process" data-k='{"lx":0.27,"ly":0,"ls":0.5,"lrx":0.2,"lry":5.9}' data-km='{"lx":0,"ly":0.32,"ls":0.36}'>
   <div class="wrap"><div class="col">
     <p class="k">How it works</p>
     <h2 class="sw" data-sw>Three rounds, then it's yours.</h2>

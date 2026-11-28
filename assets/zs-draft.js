@@ -20,7 +20,7 @@
   const pm = new T.PMREMGenerator(R), envS = new T.Scene();
   { const sky = new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.MeshBasicMaterial({ side: T.BackSide, color: 0x050506 })); envS.add(sky);
     const card = (w, h, x, y, z, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ side: T.DoubleSide })); m.material.color.setRGB(k, k, k); m.position.set(x, y, z); m.lookAt(0, 0, 0); envS.add(m); };
-    card(9, 1.2, 0, 6, 3, 6); card(1.2, 9, -7, 0, 3, 4); card(1.2, 9, 7, 1, 2, 3.2); card(6, 1, 0, -5, 5, 1.2); card(2, 6, -2, 1, -8, 1.6); card(2, 6, 3, -1, -8, 1); }
+    card(9, 1.2, 0, 6, 3, 6); card(10, 3, 0, 1.5, 8, 2.2); card(4, 1, -4, -3, 7, 3); card(1.2, 9, -7, 0, 3, 4); card(1.2, 9, 7, 1, 2, 3.2); card(6, 1, 0, -5, 5, 1.2); card(2, 6, -2, 1, -8, 1.6); card(2, 6, 3, -1, -8, 1); }
   const scene = new T.Scene(); scene.environment = pm.fromScene(envS, .02).texture;
   const HV = 10, cam = new T.PerspectiveCamera(30, 1, .1, 200), D = HV / 2 / Math.tan(T.MathUtils.degToRad(15)); cam.position.set(0, 0, D);
   const key = new T.DirectionalLight(0xffffff, 1.2); key.position.set(-3, 5, 8); scene.add(key);
@@ -28,7 +28,7 @@
 
   // ---------- the chrome ZS, from the logo file's own outline ----------
   const logo = new T.Group(); logo.rotation.order = 'YXZ'; scene.add(logo);
-  const chrome = new T.MeshStandardMaterial({ color: 0xeeeef0, metalness: 1, roughness: .14 });
+  const chrome = new T.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 1, roughness: .2, envMapIntensity: 1.35 });
   fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
     const d = (svg.match(/ d="([^"]+)"/) || [])[1]; if (!d) return;
     const shapes = d.split('M').filter(p => p.trim()).map(p => {
@@ -110,7 +110,7 @@
     // showroom ring: turns with the scroll so each demo comes to the front in turn
     showP = showProg(); const target = showP * (N - 1);
     rot += (target - rot) * (reduce ? 1 : k(.88));
-    const rs = Math.min(1, WV / (narrow() ? 5.2 : 9)), open = S.ring;
+    const rs = Math.min(1.45, WV / (narrow() ? 5 : 7.4)), open = S.ring;
     ring.visible = open > .01 || S.feat > .01;
     ring.position.set(0, mix(-HV, 0, sm(open)) * (1 - S.feat) + 0, -RAD * rs);
     ring.scale.setScalar(rs);
