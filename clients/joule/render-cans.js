@@ -11,7 +11,7 @@ const VIEWS = { front: [.3, .04, 0], back: [-3.93 + .25, .04, 0], tilt: [.2, .22
   await p.goto('http://localhost:8812/samples/joule.html?render', { waitUntil: 'networkidle' });
   await p.waitForFunction(() => window.__jlRender && document.querySelector('.jl-3d.on'), null, { timeout: 60000 });
   for (let f = 0; f < 6; f++) for (const [v, [ry, rx, rz]] of Object.entries(VIEWS)) {
-    const url = await p.evaluate(a => window.__jlRender(...a), [f, ry, rx, rz, 640, 1600]);
+    const url = await p.evaluate(a => window.__jlRender(...a), [f, ry, rx, rz, v === 'tilt' ? 1300 : 760, 1600]);   // wide enough that a tilted can is never cut off
     const png = `/tmp/jl-${f}-${v}.png`; fs.writeFileSync(png, Buffer.from(url.split(',')[1], 'base64'));
     execSync(`python3 -c "from PIL import Image;im=Image.open('${png}');im=im.crop(im.getbbox());im.save('${OUT}/${IDS[f]}-${v}.webp',quality=86,method=6)"`);
     console.log(IDS[f], v);

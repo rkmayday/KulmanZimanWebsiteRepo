@@ -66,3 +66,23 @@
   $$('[data-qty-box]').forEach(q => $$('button[data-d]', q).forEach(b => b.addEventListener('click', () => { const o = $('output', q); o.textContent = Math.max(1, Math.min(20, +o.textContent + (+b.dataset.d))); })));
   render();
 })();
+
+// titles split into letters that fly in once on screen ([data-split]), and numbers that count up ([data-count])
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-split]').forEach(el => {
+    let n = 0; const walk = node => [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; }
+        const s = document.createElement('span'); s.className = 'sp-l'; s.setAttribute('aria-hidden', 'true');
+        [...w].forEach(ch => { const i = document.createElement('i'); i.textContent = ch; i.style.setProperty('--n', n++); s.append(i); }); f.append(s); }); c.replaceWith(f); }
+      else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); });
+    el.setAttribute('aria-label', el.textContent.trim()); walk(el);
+  });
+  const count = el => { const to = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now(), d = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const items = [...document.querySelectorAll('[data-split],[data-count]')];
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('split-in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    if (e.target.dataset.count) count(e.target); else e.target.classList.add('split-in'); }), { threshold: .3 });
+  items.forEach(el => io.observe(el));
+})();

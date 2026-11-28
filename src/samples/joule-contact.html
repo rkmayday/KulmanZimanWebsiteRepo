@@ -13,87 +13,112 @@
 <link rel="stylesheet" href="{{ASSETS}}sample2.css">
 <link rel="stylesheet" href="{{ASSETS}}joule.css">
 <style>
-:root{--acc:#2fe3a8}
+:root{--acc:#ff2e8a}
 
-.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,70px);align-items:start;padding-bottom:clamp(70px,9vw,120px)}
-@media (max-width:900px){.ct{grid-template-columns:1fr}}
-.ct-form{padding:clamp(22px,3vw,34px);border-radius:28px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:16px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);justify-self:start}
-.tabs button{padding:10px 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--body);color:var(--mut);background:transparent;transition:background .25s,color .25s}
-.tabs button[aria-selected=true]{background:#fff;color:#09090b}
+.ct-hero h1{font:900 clamp(2.8rem,6.6vw,6.2rem)/.9 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+.ct-hero .lede{max-width:38ch}
+.ct-form{padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:99px;background:rgba(255,255,255,.06);justify-self:start}
+.tabs button{padding:10px 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--body);color:var(--mut);background:transparent;transition:background .3s,color .3s,box-shadow .3s}
+.tabs button[aria-selected=true]{background:var(--acc);color:#09090b;box-shadow:0 0 24px -4px var(--acc)}
 .fl{display:grid;gap:7px}
 .fl label{font:600 .85rem var(--body)}
-.fl input,.fl textarea,.fl select{width:100%;padding:14px 16px;border:0;border-radius:14px;font:500 15px var(--body);color:var(--fg);background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.fl input,.fl textarea,.fl select{width:100%;padding:14px 16px;border:0;border-radius:14px;font:500 15px var(--body);color:var(--fg);background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
 .fl textarea{min-height:130px;resize:vertical}
-.fl input:focus,.fl textarea:focus,.fl select:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.fl input:focus,.fl textarea:focus,.fl select:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc),0 0 30px -10px var(--acc)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media (max-width:560px){.two{grid-template-columns:1fr}}
 .only{display:none}
 .ct-form[data-tab=wholesale] .only.wh,.ct-form[data-tab=press] .only.pr{display:grid}
 .ct-form .btn{justify-self:start}
-.ct-side{display:grid;gap:14px}
-.ct-card{padding:24px;border-radius:24px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
-.ct-card h3{font:800 1rem var(--display);text-transform:uppercase;margin-bottom:8px}
-.ct-card p{color:var(--mut);font-size:.94rem}
-.ct-can{height:clamp(240px,34vh,360px);display:flex;justify-content:center;gap:2%;align-items:end;position:relative}
-.ct-can img{height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));animation:ctF 6s ease-in-out infinite}
-.ct-can img:nth-child(2){height:88%;animation-delay:1.2s}
-@keyframes ctF{50%{translate:0 -10px}}
-@media (prefers-reduced-motion:reduce){.ct-can img{animation:none}}
-.ct-card details{border-top:1px solid var(--line)}
-.ct-card summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
-.ct-card summary::after{content:"+";color:var(--acc);font-size:1.2rem}
-.ct-card details[open] summary::after{content:"−"}
-.ct-card details p{padding-bottom:14px}
+.ct-meter{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ct-meter i{flex:1;height:3px;margin:0 12px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.ct-meter i::after{content:"";display:block;height:100%;width:calc(var(--fill,0) * 100%);background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.sent{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.sent.on{opacity:1}
+.sent b{font:900 clamp(2.6rem,9vw,8rem)/.9 var(--display);text-transform:uppercase;text-align:center;letter-spacing:-.04em;color:#fff;text-shadow:0 0 60px var(--acc);transform:scale(.8);transition:transform .8s cubic-bezier(.2,1.4,.4,1)}
+.sent.on b{transform:none}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.ways{grid-template-columns:1fr}}
+.way{padding:26px;display:grid;gap:10px;align-content:start;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+@media (hover:hover){.way:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--wc),0 30px 60px -30px var(--wc)}}
+.way svg{width:34px;height:34px;fill:none;stroke:var(--wc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.way h3{font:800 1.05rem var(--display);text-transform:uppercase}
+.way p{color:var(--mut);font-size:.94rem}
+.qa2{margin-top:14px}
+.qa2 details{border-top:1px solid var(--line)}
+.qa2 summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.qa2 summary::-webkit-details-marker{display:none}
+.qa2 summary::after{content:"+";color:var(--acc);font-size:1.3rem;line-height:1;transition:transform .3s}
+.qa2 details[open] summary::after{transform:rotate(45deg)}
+.qa2 details p{padding-bottom:18px;color:var(--mut)}
+@media (max-width:760px){.ct-hero{align-items:end}}
 
 </style>
 </head>
-<body id="top" class="jl-page">
-<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 4-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+<body id="top" class="jl-page" data-jstage>
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 7-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
   <a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
-  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}" aria-current=page>Contact</a></li></ul></nav>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-lab}}">Flavor Lab</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-club}}">Club</a></li><li><a href="{{S:joule-contact}}" aria-current=page>Contact</a></li></ul></nav>
   <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
-<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-contact}}" aria-current=page>Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-lab}}">Flavor Lab</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-club}}">Club</a><a href="{{S:joule-contact}}" aria-current=page>Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
 <main>
-<section class="wrap jl-hero"><p class="k">Contact</p><h1>Say hello.</h1><p class="lede">Questions about an order, stocking Joule in your store, or writing about us. A real person reads every message.</p></section>
-<section class="wrap ct">
-  <form class="ct-form" data-tab="help" novalidate>
-    <div class="tabs" role="tablist" aria-label="What is this about?"><button type="button" role="tab" aria-selected="true" data-t="help">Order help</button><button type="button" role="tab" aria-selected="false" data-t="wholesale">Wholesale</button><button type="button" role="tab" aria-selected="false" data-t="press">Press</button></div>
+<section class="ch ct-hero" data-k='{"x":0.25,"y":-0.02,"s":0.68,"rx":0.12,"ry":0.3,"rz":-0.18,"glow":0.9,"spark":0.5,"f":0}' data-km='{"x":0,"y":0.2,"s":0.42,"rz":-0.15}'>
+  <div class="wrap"><div class="col-l"><p class="k">Contact</p><h1 data-split>Say hello.</h1><p class="lede">Order help, stocking Joule in your store, or writing about us. A real person reads every message, and the can is listening.</p></div></div>
+</section>
+<section class="ch" id="write" data-k='{"x":0.27,"y":-0.02,"s":0.6,"rx":0.05,"ry":0.2,"rz":-0.08,"glow":0.9,"spark":0.45}' data-km='{"x":0.3,"y":0.36,"s":0.14,"spark":0.1}'>
+  <div class="wrap"><div class="col-l" style="max-width:min(600px,52%)">
+  <form class="ct-form glass" data-tab="help" novalidate>
+    <div class="tabs" role="tablist" aria-label="What is this about?"><button type="button" role="tab" aria-selected="true" data-t="help" data-f="0">Order help</button><button type="button" role="tab" aria-selected="false" data-t="wholesale" data-f="2">Wholesale</button><button type="button" role="tab" aria-selected="false" data-t="press" data-f="4">Press</button></div>
     <div class="two"><div class="fl"><label for="c-name">Your name</label><input id="c-name" required autocomplete="name"></div><div class="fl"><label for="c-mail">Email</label><input id="c-mail" type="email" required autocomplete="email"></div></div>
     <div class="fl only wh"><label for="c-store">Store or business name</label><input id="c-store"></div>
     <div class="two only wh"><div class="fl"><label for="c-city">City</label><input id="c-city"></div><div class="fl"><label for="c-loc">Locations</label><select id="c-loc"><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></div></div>
     <div class="fl only pr"><label for="c-out">Publication</label><input id="c-out"></div>
     <div class="fl"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
+    <div class="ct-meter" aria-hidden="true"><span>Charge</span><i></i><span class="ct-pct">0%</span></div>
     <button class="btn jl-btn" type="submit">Send message</button>
-  </form>
-  <aside class="ct-side">
-    <div class="ct-can" aria-hidden="true"><img src="{{ASSETS}}joule/honeydew-mint-tilt.webp" alt="" loading="lazy"><img src="{{ASSETS}}joule/blueberry-lavender-tilt.webp" alt="" loading="lazy"></div>
-    <div class="ct-card"><h3>Reply time</h3><p>Within one business day, Monday to Friday.</p></div>
-    <div class="ct-card"><h3>Quick answers</h3>
-      <details><summary>Where's my order?</summary><p>Orders ship in 1 to 2 business days. Your tracking link comes by email as soon as it leaves.</p></details>
-      <details><summary>Can I change my subscription?</summary><p>Yes. Skip a month, swap flavors or cancel from your account, any time.</p></details>
-      <details><summary>A can arrived dented</summary><p>Send us a photo with this form and we'll ship a new pack.</p></details>
+  </form></div></div>
+</section>
+<section class="jl-sec" data-k='{"x":0,"y":0.7,"s":0.3,"ry":3,"glow":0.2,"spark":0,"o":0}'>
+  <div class="wrap"><p class="k">Other ways to reach us</p><h2 style="margin:12px 0 30px;max-width:16ch">Whatever you need, it's a short trip.</h2>
+    <div class="ways">
+      <div class="way glass" style="--wc:#ff2e8a"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><h3>Orders</h3><p>Orders ship in 1 to 2 business days. Tracking comes by email the moment your box leaves.</p></div>
+      <div class="way glass" style="--wc:#ffae12"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg><h3>Wholesale</h3><p>Cafés, gyms and shops: ask for case pricing and a free sample pack for your team.</p></div>
+      <div class="way glass" style="--wc:#2fe3a8"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg><h3>Press</h3><p>Photos, can renders and the story behind the name, ready for your piece.</p></div>
     </div>
-  </aside>
+    <div class="qa2"><details><summary>Where's my order?</summary><p>Orders ship in 1 to 2 business days. Your tracking link arrives by email as soon as it leaves.</p></details>
+      <details><summary>Can I change my subscription?</summary><p>Yes. Skip a month, swap flavors or cancel from your account, any time.</p></details>
+      <details><summary>A can arrived dented</summary><p>Send us a photo with the form above and we'll ship a new pack.</p></details></div>
+  </div>
 </section>
 </main>
+<div class="sent" aria-hidden="true"><b>Message<br>received.</b></div>
 <footer class="jl-foot"><div class="wrap">
   <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
-  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li></ul></div>
-  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li></ul></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li><li><a href="{{S:joule-lab}}">Flavor Lab</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-club}}">Joule Club</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li><li><a href="{{S:joule-legal}}">Legal</a></li></ul></div>
   <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
 </div></footer>
+<script src="{{THREE}}" defer></script>
 <script src="{{ASSETS}}sample2.js" defer></script>
 <script src="{{ASSETS}}joule-site.js" defer></script>
+<script src="{{ASSETS}}joule-stage.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 <script>
-// Contact: the form changes with the topic; sending only shows a note (this is a demo)
+// Contact: the tabs change the form (and the can's flavor), the can turns toward the field you're in, and the charge meter fills as you type
 (() => {
-  const f = document.querySelector('.ct-form'), tabs = [...f.querySelectorAll('[role=tab]')];
-  tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); f.dataset.tab = t.dataset.t; }));
+  const f = document.querySelector('.ct-form'), tabs = [...f.querySelectorAll('[role=tab]')], J = () => window.JStage;
+  tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); f.dataset.tab = t.dataset.t; J() && J().setFlavor(+t.dataset.f); }));
+  const fields = [...f.querySelectorAll('input,textarea,select')];
+  fields.forEach(el => { el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); J() && J().look(-.45, ((r.top + r.height / 2) / innerHeight - .5) * .6); });
+    el.addEventListener('blur', () => J() && J().look(0, 0)); });
+  const meter = () => { const req = [...f.querySelectorAll('[required]')], done = req.filter(i => i.value.trim()).length + Math.min(1, f.querySelector('#c-msg').value.length / 80);
+    const p = Math.min(1, done / (req.length + 1)); f.querySelector('.ct-meter').style.setProperty('--fill', p); f.querySelector('.ct-pct').textContent = Math.round(p * 100) + '%'; };
+  f.addEventListener('input', meter); meter();
   f.addEventListener('submit', e => { const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
-    if (bad) { e.preventDefault(); bad.focus(); bad.style.boxShadow = 'inset 0 0 0 1.5px #ff6b6b'; setTimeout(() => bad.style.boxShadow = '', 1600); } });
+    if (bad) { e.preventDefault(); bad.focus(); bad.style.boxShadow = 'inset 0 0 0 1.5px #ff6b6b'; setTimeout(() => bad.style.boxShadow = '', 1600); return; }
+    J() && (J().spin(2), J().burst()); const s = document.querySelector('.sent'); s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 1900); setTimeout(meter, 50); });
 })();
 </script>
 </body>

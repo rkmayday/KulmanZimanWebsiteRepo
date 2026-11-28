@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Flavor Lab of Joule, a fictional sparkling energy drink brand: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060607'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23ff2e8a' stroke-width='7'/%3E%3Cpath d='M55 26L37 54h12l-4 20 18-29H51z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Joule Flavor Lab — Sample Energy Drink Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<link rel="stylesheet" href="{{ASSETS}}joule.css">
+<style>
+:root{--acc:#ff2e8a}
+
+.lab{min-height:calc(100 * var(--vh, 1vh) - var(--navh));display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr) minmax(260px,330px);gap:24px;align-items:center;padding-block:30px}
+.lab-list{display:grid;gap:8px}
+.lab-list h1{font:900 clamp(2rem,3.2vw,2.8rem)/.92 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:14px}
+.lab-list button{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:16px;cursor:pointer;text-align:left;font:700 .95rem var(--body);color:var(--mut);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.lab-list button i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.4);transition:box-shadow .3s}
+.lab-list button[aria-pressed=true]{color:#fff;background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1.5px var(--c),0 10px 30px -14px var(--c);transform:translateX(6px)}
+.lab-list button[aria-pressed=true] i{box-shadow:0 0 16px var(--c)}
+.lab-mid{align-self:stretch;position:relative;min-height:50vh;display:grid;align-items:end;justify-items:center}
+.lab-hint{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border-radius:99px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none}
+.lab-hint svg{width:22px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
+.lab-card{padding:24px;display:grid;gap:16px}
+.lab-card h2{font:900 1.7rem/1 var(--display);text-transform:uppercase;font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.lab-card .note{color:rgba(255,255,255,.78);font-size:.95rem}
+.radar{width:100%;height:auto;overflow:visible}
+.radar .grid{fill:none;stroke:rgba(255,255,255,.12)}
+.radar .shape{fill:color-mix(in srgb,var(--acc) 35%,transparent);stroke:var(--acc);stroke-width:2;filter:drop-shadow(0 0 10px var(--acc));transition:d .6s cubic-bezier(.2,.8,.2,1)}
+.radar text{font:600 10px var(--mono);letter-spacing:.12em;fill:rgba(255,255,255,.7);text-transform:uppercase}
+.pair{display:flex;flex-wrap:wrap;gap:6px}
+.pair span{padding:6px 11px;border-radius:99px;font-size:.8rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.lab-card .row{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--mut)}
+.lab-card .row b{color:#fff;text-align:right}
+@media (max-width:1000px){.lab{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:10px}.lab-mid{min-height:min(52vh,440px);order:-1}.lab-list{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-22px;padding:4px 22px}.lab-list::-webkit-scrollbar{display:none}.lab-list h1{display:none}.lab-list button{flex:none}.lab-list button[aria-pressed=true]{transform:none}}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+@media (max-width:860px){.quiz{grid-template-columns:1fr}}
+.q{padding:clamp(22px,3vw,34px);display:grid;gap:18px}
+.q-step{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.q h3{font:800 clamp(1.3rem,2.4vw,1.8rem)/1.15 var(--display);text-transform:uppercase}
+.q-opts{display:grid;gap:8px}
+.q-opts button{padding:16px 18px;border:0;border-radius:16px;cursor:pointer;text-align:left;font:600 1rem var(--body);color:#fff;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,box-shadow .25s,transform .25s}
+@media (hover:hover){.q-opts button:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--acc);transform:translateX(4px)}}
+.q-dots{display:flex;gap:6px}.q-dots i{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);transition:background .3s}.q-dots i.on{background:var(--acc)}
+.q-res{display:grid;gap:12px;justify-items:start}
+.q-res b{font:900 clamp(2rem,4vw,3.2rem)/.95 var(--display);text-transform:uppercase;color:var(--acc)}
+
+</style>
+</head>
+<body id="top" class="jl-page" data-jstage>
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 7-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-lab}}" aria-current=page>Flavor Lab</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-club}}">Club</a></li><li><a href="{{S:joule-contact}}">Contact</a></li></ul></nav>
+  <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-lab}}" aria-current=page>Flavor Lab</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-club}}">Club</a><a href="{{S:joule-contact}}">Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
+<main>
+<section class="wrap lab" data-at="top" data-k='{"x":-0.02,"y":0.02,"s":0.64,"rx":0.06,"ry":0.3,"rz":0,"glow":0.9,"spark":0.55}' data-km='{"x":0,"y":0.15,"s":0.38}'>
+  <div class="lab-list" role="group" aria-label="Flavors"><h1 data-split>Flavor Lab</h1><button aria-pressed="true" data-f="0" style="--c:#ff2e8a"><i></i>Dragon Fruit</button><button aria-pressed="false" data-f="1" style="--c:#ff4a1f"><i></i>Blood Orange</button><button aria-pressed="false" data-f="2" style="--c:#ffae12"><i></i>Pineapple Ginger</button><button aria-pressed="false" data-f="3" style="--c:#b6ec1f"><i></i>Yuzu Basil</button><button aria-pressed="false" data-f="4" style="--c:#2fe3a8"><i></i>Honeydew Mint</button><button aria-pressed="false" data-f="5" style="--c:#6b6dff"><i></i>Blueberry Lavender</button></div>
+  <div class="lab-mid" id="spin-zone"><span class="lab-hint"><svg viewBox="0 0 22 12"><path d="M1 6h20M5 2L1 6l4 4M17 2l4 4-4 4"/></svg>Drag to spin</span></div>
+  <aside class="lab-card glass" aria-live="polite">
+    <h2 id="l-name">Dragon Fruit</h2><p class="note" id="l-note"></p>
+    <svg class="radar" viewBox="-130 -120 260 240" role="img" aria-label="Taste profile"><g class="grid"></g><path class="shape" d=""/><g class="lbl"></g></svg>
+    <div class="row"><span>Best for</span><b id="l-best"></b></div>
+    <div class="pair" id="l-pair"></div>
+    <button class="btn jl-btn" id="l-add">Add 12-pack · $34</button>
+  </aside>
+</section>
+<section class="jl-sec" id="quiz" data-k='{"x":0.28,"y":0,"s":0.56,"rx":0.1,"ry":-2.4,"rz":-0.22,"glow":1,"spark":0.8}' data-km='{"x":0,"y":0.3,"s":0.24}'>
+  <div class="wrap quiz"><div class="q glass">
+    <div class="q-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="q-body"></div>
+  </div><div></div></div>
+</section>
+</main>
+<footer class="jl-foot"><div class="wrap">
+  <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li><li><a href="{{S:joule-lab}}">Flavor Lab</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-club}}">Joule Club</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li><li><a href="{{S:joule-legal}}">Legal</a></li></ul></div>
+  <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
+</div></footer>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule-site.js" defer></script>
+<script src="{{ASSETS}}joule-stage.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+// Flavor Lab: pick a flavor (the can swaps its label mid-turn), drag the can to spin it, the taste chart reshapes, and a three-question quiz picks one for you
+(() => {
+  const D = [{"name": "Dragon Fruit", "note": "Pink pitaya and wild strawberry. Juicy, a little tart, gone too fast.", "t": [8, 5, 4, 3, 6], "best": "Afternoon slumps and beach days", "pair": ["Spicy tacos", "Fruit salad"]}, {"name": "Blood Orange", "note": "Blood orange with a pinch of chili. Sweet first, then a warm kick.", "t": [6, 6, 8, 2, 6], "best": "Game day and late-night study", "pair": ["Pizza", "Dark chocolate"]}, {"name": "Pineapple Ginger", "note": "Ripe pineapple and fresh ginger root. Tropical, with a bite.", "t": [7, 4, 9, 2, 5], "best": "Before a workout", "pair": ["Grilled anything", "Coconut"]}, {"name": "Yuzu Basil", "note": "Japanese yuzu and garden basil. Zesty, green and wide awake.", "t": [3, 9, 6, 5, 7], "best": "First thing in the morning", "pair": ["Sushi", "Salads"]}, {"name": "Honeydew Mint", "note": "Cool honeydew melon and spearmint. A cold breeze in a can.", "t": [5, 2, 3, 10, 6], "best": "Hot days and long drives", "pair": ["Watermelon", "Spicy chips"]}, {"name": "Blueberry Lavender", "note": "Wild blueberry with a touch of lavender. Smooth, deep, a little floral.", "t": [7, 3, 3, 5, 5], "best": "Slow evenings and creative work", "pair": ["Pancakes", "Vanilla ice cream"]}], AX = ['Sweet', 'Tart', 'Kick', 'Cool', 'Fizz'], $ = s => document.querySelector(s);
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5, r = v / 10 * 100; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  const grid = $('.radar .grid'), lbl = $('.radar .lbl');
+  grid.innerHTML = [2, 4, 6, 8, 10].map(v => `<polygon points="${AX.map((_, i) => pt(i, v).join(',')).join(' ')}"/>`).join('') + AX.map((_, i) => `<line x1="0" y1="0" x2="${pt(i, 10)[0]}" y2="${pt(i, 10)[1]}"/>`).join('');
+  lbl.innerHTML = AX.map((a, i) => { const [x, y] = pt(i, 12.2); return `<text x="${x}" y="${y + 3}" text-anchor="middle">${a}</text>`; }).join('');
+  let cur = 0;
+  const show = f => { cur = f; const d = D[f];
+    document.querySelectorAll('.lab-list button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.f === f)));
+    $('#l-name').textContent = d.name; $('#l-note').textContent = d.note; $('#l-best').textContent = d.best;
+    $('#l-pair').innerHTML = d.pair.map(p => `<span>Pairs with ${p}</span>`).join('');
+    $('.radar .shape').setAttribute('d', 'M' + d.t.map((v, i) => pt(i, v).join(',')).join('L') + 'Z');
+    window.JStage && window.JStage.setFlavor(f); };
+  document.querySelectorAll('.lab-list button').forEach(b => b.addEventListener('click', () => show(+b.dataset.f)));
+  $('#l-add').addEventListener('click', () => window.jlCart && window.jlCart.add(cur));
+  const ready = () => { if (!window.JStage) return setTimeout(ready, 200); window.JStage.drag($('#spin-zone')); show(cur); }; ready();
+  // the quiz: each answer scores the flavors; the top score wins
+  const Q = [['When do you need it most?', [['Morning, to wake up', [0, 0, 1, 3, 1, 0]], ['Afternoon slump', [3, 1, 0, 0, 2, 1]], ['Before a workout', [0, 2, 3, 1, 0, 0]], ['Late at night', [1, 3, 0, 0, 0, 2]]]],
+             ['Pick a vibe.', [['Sweet and juicy', [3, 1, 2, 0, 0, 2]], ['Zesty and sharp', [0, 2, 1, 3, 0, 0]], ['Cool and fresh', [0, 0, 0, 1, 3, 1]], ['A little spicy', [0, 3, 2, 0, 0, 0]]]],
+             ['Your snack of choice?', [['Fruit', [2, 0, 1, 1, 2, 1]], ['Chips', [0, 2, 1, 0, 2, 0]], ['Something sweet', [1, 0, 0, 0, 0, 3]], ['Sushi or salad', [0, 0, 0, 3, 1, 0]]]]];
+  let step = 0, score = [0, 0, 0, 0, 0, 0]; const body = $('.q-body'), dots = [...document.querySelectorAll('.q-dots i')];
+  const ask = () => { dots.forEach((d, i) => d.classList.toggle('on', i <= step));
+    if (step >= Q.length) { const w = score.indexOf(Math.max(...score)); show(w);
+      body.innerHTML = `<div class="q-res"><span class="q-step">Your match</span><b>${D[w].name}</b><p class="lede" style="margin:0">${D[w].note}</p><div class="actions"><button class="btn jl-btn" id="q-add">Add 12-pack · $34</button><button class="btn ghost" id="q-again">Take it again</button></div></div>`;
+      window.JStage && (window.JStage.spin(2), window.JStage.burst());
+      $('#q-add').onclick = () => window.jlCart && window.jlCart.add(w); $('#q-again').onclick = () => { step = 0; score = [0, 0, 0, 0, 0, 0]; ask(); }; return; }
+    const [q, opts] = Q[step];
+    body.innerHTML = `<span class="q-step">Question ${step + 1} of 3</span><h3>${q}</h3><div class="q-opts">${opts.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+    body.querySelectorAll('.q-opts button').forEach(b => b.addEventListener('click', () => { opts[+b.dataset.i][1].forEach((v, i) => score[i] += v); step++; window.JStage && window.JStage.spin(.5); ask(); })); };
+  ask();
+})();
+</script>
+</body>
+</html>

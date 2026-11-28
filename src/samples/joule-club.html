@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The rewards club of Joule, a fictional sparkling energy drink brand: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060607'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23ff2e8a' stroke-width='7'/%3E%3Cpath d='M55 26L37 54h12l-4 20 18-29H51z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Joule Club — Sample Energy Drink Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<link rel="stylesheet" href="{{ASSETS}}joule.css">
+<style>
+:root{--acc:#ff2e8a}
+
+.club-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;min-height:calc(100 * var(--vh, 1vh) - var(--navh));padding-block:40px}
+.club-hero h1{font:900 clamp(2.3rem,4.4vw,4.4rem)/.92 var(--display);text-transform:uppercase;letter-spacing:-.04em}
+.club-hero .fl{display:grid;gap:8px;margin-top:26px;max-width:360px}
+.club-hero .fl label{font:600 .85rem var(--body)}
+.club-hero input{padding:15px 18px;border:0;border-radius:14px;font:600 16px var(--body);color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+.club-hero input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cardz{perspective:1100px;display:grid;place-items:center}
+.mcard{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;width:min(460px,88vw);aspect-ratio:1.586;border-radius:24px;padding:26px;display:grid;grid-template-rows:auto 1fr auto;color:#fff;overflow:hidden;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .2s ease-out;
+  background:radial-gradient(120% 120% at 0% 0%,#2a0a1f,#0b0b10 60%),#0b0b10;box-shadow:0 40px 90px -30px rgba(255,46,138,.6),inset 0 0 0 1px rgba(255,255,255,.18)}
+.mcard::before{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:color-dodge;opacity:.55;pointer-events:none;
+  background:conic-gradient(from calc(var(--ry) * 4) at var(--gx) var(--gy),#ff2e8a,#ffae12,#b6ec1f,#2fe3a8,#6b6dff,#ff2e8a);filter:blur(18px)}
+.mcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(40% 50% at var(--gx) var(--gy),rgba(255,255,255,.35),transparent 70%);mix-blend-mode:overlay}
+.mcard > *{position:relative;z-index:1}
+.mc-top{display:flex;justify-content:space-between;align-items:center;font:800 18px var(--display);letter-spacing:.04em}
+.mc-top svg{width:30px;height:30px;color:#ff2e8a}.mc-top svg path{fill:#fff}
+.mc-tier{padding:6px 11px;border-radius:99px;font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.14)}
+.mc-chip{width:46px;height:34px;border-radius:8px;align-self:center;background:linear-gradient(135deg,#e9e3c9,#a9a07a 50%,#f4eed3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.mc-bot{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.mc-name{font:800 clamp(1rem,2.2vw,1.35rem) var(--display);text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}
+.mc-pts{text-align:right;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.mc-pts b{display:block;font:900 1.5rem var(--display);color:#fff;letter-spacing:-.02em}
+@media (max-width:860px){.club-hero{grid-template-columns:1fr}.cardz{order:-1}}
+.tiers3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media (max-width:860px){.tiers3{grid-template-columns:1fr}}
+.tr{padding:28px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tr::before{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,var(--tc),transparent);opacity:.35;filter:blur(10px)}
+@media (hover:hover){.tr:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px var(--tc),0 40px 70px -40px var(--tc)}}
+.tr small{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tc)}
+.tr h3{font:900 1.9rem/1 var(--display);text-transform:uppercase}
+.tr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:rgba(255,255,255,.8)}
+.tr li{display:flex;gap:10px}.tr li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--tc);box-shadow:0 0 10px var(--tc)}
+.c2-col{max-width:min(560px,50%)!important}
+@media (max-width:760px){.c2-col{max-width:none!important;padding:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+.calc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+@media (max-width:860px){.calc2{grid-template-columns:1fr}}
+.c2{padding:clamp(22px,3vw,34px);display:grid;gap:18px}
+.c2 input{width:100%;accent-color:var(--acc)}
+.track{position:relative;height:10px;border-radius:10px;background:rgba(255,255,255,.08);margin:26px 0 30px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;width:var(--tp,0%);background:linear-gradient(90deg,#ff2e8a,#ffae12,#6b6dff);box-shadow:0 0 20px rgba(255,46,138,.5);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.track span{position:absolute;top:-24px;transform:translateX(-50%);font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.track span::after{content:"";position:absolute;left:50%;top:22px;width:2px;height:14px;background:rgba(255,255,255,.4)}
+.c2-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border-radius:16px;overflow:hidden;background:var(--line)}
+.c2-out div{padding:16px;background:#0d0d10}.c2-out b{display:block;font:900 1.6rem var(--display)}.c2-out span{font-size:.8rem;color:var(--mut)}
+
+</style>
+</head>
+<body id="top" class="jl-page" data-jstage>
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a 7-page website, built </i>by Ziman Sites for <b>$994</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="{{S:joule}}">Flavors</a></li><li><a href="{{S:joule-shop}}">Shop</a></li><li><a href="{{S:joule-lab}}">Flavor Lab</a></li><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-club}}" aria-current=page>Club</a></li><li><a href="{{S:joule-contact}}">Contact</a></li></ul></nav>
+  <div class="actions"><button class="jl-cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="jl-cart-n">0</span></button><a class="btn sm" href="{{S:joule-shop}}">Shop</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}">Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-lab}}">Flavor Lab</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-club}}" aria-current=page>Club</a><a href="{{S:joule-contact}}">Contact</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
+<main>
+<section class="wrap club-hero" data-k='{"x":0.3,"y":-0.7,"s":0.4,"o":0,"glow":0,"spark":0}'>
+  <div><p class="k">Joule Club</p><h1 data-split>Every can charges you back.</h1><p class="lede" style="margin-top:20px">Earn points on every can, unlock free packs and early flavors. Type your name and watch your card come to life.</p>
+    <div class="fl"><label for="m-name">Name on your card</label><input id="m-name" maxlength="22" placeholder="Your name" autocomplete="name"></div>
+    <div class="actions" style="margin-top:20px"><button class="btn jl-btn" id="m-join">Join free</button><a class="btn ghost" href="#tiers">See the tiers</a></div></div>
+  <div class="cardz"><div class="mcard" id="mcard"><div class="mc-top"><span style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg>JOULE CLUB</span><span class="mc-tier" id="mc-tier">Spark</span></div><span class="mc-chip"></span>
+    <div class="mc-bot"><span class="mc-name" id="mc-name">Your name</span><span class="mc-pts">Points<b id="mc-pts">0</b></span></div></div></div>
+</section>
+<section class="jl-sec" id="tiers" data-k='{"x":0,"y":0.62,"s":0.34,"ry":2,"o":0,"glow":0,"spark":0}'>
+  <div class="wrap"><p class="k">Three tiers</p><h2 style="margin-top:12px;max-width:14ch" data-split>The more you sip, the more you get.</h2>
+    <div class="tiers3">
+      <div class="tr glass" style="--tc:#ff2e8a"><small>0+ points</small><h3>Spark</h3><ul><li>10 points for every can</li><li>A free can on your birthday</li><li>Members-only flavor polls</li></ul></div>
+      <div class="tr glass" style="--tc:#ffae12"><small>500+ points</small><h3>Surge</h3><ul><li>Everything in Spark</li><li>Free shipping on every order</li><li>New flavors a week early</li></ul></div>
+      <div class="tr glass" style="--tc:#6b6dff"><small>1,500+ points</small><h3>Overcharge</h3><ul><li>Everything in Surge</li><li>A free 12-pack every season</li><li>Your name on a limited can</li></ul></div>
+    </div></div>
+</section>
+<section class="ch" data-k='{"x":0.27,"y":0,"s":0.58,"rx":0.1,"ry":-2.6,"rz":-0.2,"glow":1,"spark":1,"f":2}' data-km='{"x":0,"y":0.26,"s":0.3}'>
+  <div class="wrap"><div class="col-l c2-col"><div class="c2 glass"><p class="k">Points calculator</p><h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">How fast you level up.</h2>
+    <label for="per" style="font-weight:600">Cans a month: <output id="per-o">20</output></label><input id="per" type="range" min="4" max="60" step="2" value="20">
+    <div class="track"><i></i><span style="left:0%">Spark</span><span style="left:33.3%">Surge</span><span style="left:100%">Overcharge</span></div>
+    <div class="c2-out"><div><b id="o-pts">200</b><span>points a month</span></div><div><b id="o-time">3 months</b><span>to Overcharge</span></div></div></div></div></div>
+</section>
+</main>
+<footer class="jl-foot"><div class="wrap">
+  <div><a class="jl-brand" href="{{S:joule}}" aria-label="Joule home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="9"/><path d="M56 22L35 55h14l-5 23 22-34H52z"/></svg><span>JOULE</span></a><p>Sparkling energy in six flavors.<br>120 mg caffeine, 2 g sugar, no crash.</p></div>
+  <div><h3>Shop</h3><ul><li><a href="{{S:joule-shop}}">All flavors</a></li><li><a href="{{S:joule-shop}}#variety">Variety pack</a></li><li><a href="{{S:joule-shop}}#mix">Build a mix</a></li><li><a href="{{S:joule-lab}}">Flavor Lab</a></li></ul></div>
+  <div><h3>Joule</h3><ul><li><a href="{{S:joule-story}}">Our story</a></li><li><a href="{{S:joule-club}}">Joule Club</a></li><li><a href="{{S:joule-contact}}">Contact</a></li><li><a href="{{S:joule}}#faq">FAQ</a></li><li><a href="{{S:joule-legal}}">Legal</a></li></ul></div>
+  <p class="fine"><span>© Joule Drinks · a fictional brand</span><span>Demo website by Ziman Sites</span></p>
+</div></footer>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}joule-site.js" defer></script>
+<script src="{{ASSETS}}joule-stage.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+// Joule Club: the card tilts and shines under the pointer, takes your name and your tier; the calculator fills the tier track
+(() => {
+  const c = document.getElementById('mcard'), $ = id => document.getElementById(id);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const k = Math.max(0, 1 - Math.hypot(x - .5, y - .5) / 1.6);
+      c.style.setProperty('--ry', ((x - .5) * 26 * k).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 20 * k).toFixed(2) + 'deg');
+      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); }, { passive: true });
+  } else { let t = 0; const loop = () => { t += .02; c.style.setProperty('--ry', (Math.sin(t) * 10).toFixed(2) + 'deg'); c.style.setProperty('--gx', (50 + Math.sin(t) * 40) + '%'); requestAnimationFrame(loop); }; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) loop(); }
+  $('m-name').addEventListener('input', e => { $('mc-name').textContent = e.target.value.trim() || 'Your name'; });
+  $('m-join').addEventListener('click', () => { const n = $('m-name').value.trim(); if (!n) { $('m-name').focus(); return; }
+    $('mc-pts').textContent = '50'; const t = document.querySelector('.toast') || Object.assign(document.createElement('div'), { className: 'toast' }); document.body.append(t);
+    t.textContent = 'Welcome, ' + n + '! 50 bonus points added. (Sample site: nothing was saved.)'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); });
+  const per = $('per');
+  const upd = () => { const n = +per.value, pts = n * 10, m = Math.ceil(1500 / pts); $('per-o').textContent = n; $('o-pts').textContent = pts.toLocaleString();
+    $('o-time').textContent = m + (m === 1 ? ' month' : ' months'); document.querySelector('.track').style.setProperty('--tp', Math.min(100, pts * 6 / 1500 * 100 / 1) .toFixed(1) + '%'); };
+  per.addEventListener('input', upd); upd();
+})();
+</script>
+</body>
+</html>
