@@ -34,7 +34,8 @@
   const logo = new T.Group(); logo.rotation.order = 'YXZ'; scene.add(logo);
   const chrome = new T.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 1, roughness: .2, envMapIntensity: 1.35 });
   setTimeout(() => done('logo'), 6000);
-  fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
+  const SCENE = document.body.dataset.scene || 'home';
+  if (SCENE === 'home') fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
     const d = (svg.match(/ d="([^"]+)"/) || [])[1]; if (!d) return;
     const shapes = d.split('M').filter(p => p.trim()).map(p => {
       const pts = p.replace(/Z/g, '').split('L').map(q => q.trim().split(',').map(Number)).filter(q => q.length === 2 && !isNaN(q[0]));
@@ -61,6 +62,95 @@
     loader.load(ASSETS + 'shots/' + d.shot, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; m.map = t; m.needsUpdate = true; done('tex' + i); }, undefined, () => done('tex' + i));
     const mesh = new T.Mesh(geo, m), hold = new T.Group(); hold.add(mesh); ring.add(hold); return { hold, mesh, m };
   });
+
+  // ================= each page's own centerpiece (every page but Home) =================
+  // All are about 6 units wide, like the logo, so the slot system sizes and places them the same way.
+  let sceneTick = () => {};
+  const sceneMats = [];
+  const cvTex = (w, h, draw) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const roundAlpha = (r = 22) => cvTex(512, 320, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; rr(g, 0, 0, w, h, r); g.fill(); });
+  const panelMat = map => { const m = new T.MeshBasicMaterial({ map, alphaMap: roundAlpha(), transparent: true, side: T.DoubleSide, toneMapped: false }); sceneMats.push(m); return m; };
+  const metal = (o = {}) => { const m = new T.MeshStandardMaterial({ color: 0xeeeef0, metalness: 1, roughness: .22, envMapIntensity: 1.3, ...o }); sceneMats.push(m); return m; };
+  const loadTex = url => { const t = loader.load(url); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
+  const L = (a, b, k) => a + (b - a) * k;
+
+  if (SCENE === 'pages') {
+    // a stack of website pages: one for each page you need (the pricing slider sets how many)
+    const win = i => cvTex(512, 320, (g, w, h) => {
+      g.fillStyle = '#101012'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c1c20'; g.fillRect(0, 0, w, 30);
+      ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => { g.fillStyle = c; g.beginPath(); g.arc(20 + k * 18, 15, 5.5, 0, 7); g.fill(); });
+      g.fillStyle = '#2a2a30'; rr(g, 140, 9, 230, 12, 6); g.fill();
+      g.fillStyle = '#fff'; g.font = '800 34px Inter Tight, sans-serif'; g.fillText(['Home', 'Services', 'Contact', 'About', 'Gallery', 'Pricing', 'Book'][i], 30, 92);
+      g.fillStyle = 'rgba(255,255,255,.28)'; for (let k = 0; k < 3; k++) { rr(g, 30, 112 + k * 18, 260 - k * 50, 8, 4); g.fill(); }
+      g.fillStyle = '#fff'; rr(g, 30, 178, 96, 28, 14); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.1)'; rr(g, 310, 60, 172, 150, 12); g.fill();
+      for (let k = 0; k < 3; k++) { g.fillStyle = 'rgba(255,255,255,.08)'; rr(g, 30 + k * 154, 232, 140, 70, 10); g.fill(); }
+      g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '600 14px JetBrains Mono, monospace'; g.fillText('PAGE ' + String(i + 1).padStart(2, '0'), 400, 300);
+    });
+    const ps = [...Array(7)].map((_, i) => { const m = new T.Mesh(new T.PlaneGeometry(4.6, 2.875), panelMat(win(i))); m.userData.on = i === 0 ? 1 : 0; logo.add(m); return m; });
+    let count = +(document.body.dataset.count || 1); addEventListener('zs:count', e => { count = e.detail; });
+    sceneTick = (t, k) => { ps.forEach((m, i) => { const want = i < count ? 1 : 0; m.userData.on += (want - m.userData.on) * k(.86); const o = m.userData.on, c = (count - 1) / 2;
+      m.position.set((i - c) * .38 * o, (i - c) * .16 * o + (1 - o) * -2.2, -i * .42); m.rotation.set(0, -.18, 0); m.scale.setScalar(.2 + .8 * o); m.material.opacity = o * sceneA; m.visible = o > .01; }); };
+  }
+
+  if (SCENE === 'coins') {
+    // a stack of chrome coins: one for every customer you refer (the affiliates slider)
+    const face = cvTex(256, 256, (g, w) => { g.fillStyle = '#d8d8dc'; g.fillRect(0, 0, w, w); g.strokeStyle = '#9a9aa2'; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke();
+      g.fillStyle = '#7a7a82'; g.font = '800 150px Inter Tight, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 128, 138); });
+    const geo = new T.CylinderGeometry(1.05, 1.05, .17, 64);
+    const side = metal({ roughness: .18 }), cap = metal({ map: face, roughness: .3, metalness: .85 });
+    const MAX = 24, cs = [...Array(MAX)].map((_, i) => { const m = new T.Mesh(geo, [side, cap, cap]); m.userData = { y: 6, r: Math.random() * 6, dx: (Math.random() - .5) * .14, dz: (Math.random() - .5) * .14 }; logo.add(m); return m; });
+    let want = 8, n = 0; const r = document.getElementById('refs'); if (r) { want = Math.max(1, +r.value); r.addEventListener('input', () => { want = +r.value; n = want; }); }
+    const drip = setInterval(() => { if (n < want) n++; else clearInterval(drip); }, 260);   // the coins drop in one by one
+    sceneTick = (t, k) => { const shown = Math.min(MAX, n), h = .19;
+      cs.forEach((m, i) => { const on = i < shown, ty = on ? -1.6 + i * h - (shown - 1) * h * .25 : 6; m.userData.y += (ty - m.userData.y) * k(on ? .84 : .9);
+        m.position.set(m.userData.dx, m.userData.y, m.userData.dz); m.rotation.set(.0, m.userData.r + t * .15, 0); m.visible = m.userData.y < 5.5; });
+      logo.children.forEach(() => {}); };
+    logo.rotation.order = 'YXZ';
+  }
+
+  if (SCENE === 'docs') {
+    // a fan of document pages that turns as you scroll
+    const sheet = i => cvTex(400, 520, (g, w, h) => { g.fillStyle = '#ecebe6'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#111'; g.font = '800 30px Inter Tight, sans-serif'; g.fillText(['Terms', 'Refunds', 'Privacy', 'Copyright', 'Affiliates', 'Disclaimer'][i], 34, 62);
+      g.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < 15; k++) { const lw = (k % 5 === 4 ? .55 : .9) * (w - 68); g.fillRect(34, 96 + k * 25, lw, 7); }
+      g.fillStyle = '#111'; g.font = '600 13px JetBrains Mono, monospace'; g.fillText('ZIMAN SITES · ' + String(i + 1).padStart(2, '0'), 34, h - 28); });
+    const ds = [...Array(6)].map((_, i) => { const m = new T.Mesh(new T.PlaneGeometry(2.3, 3), new T.MeshBasicMaterial({ map: sheet(i), side: T.DoubleSide, transparent: true, toneMapped: false })); sceneMats.push(m.material); logo.add(m); return m; });
+    sceneTick = (t, k, sp) => { const spread = .35 + .3 * Math.sin(t * .4) * (still() ? 0 : 1) + sp * 1.2;
+      ds.forEach((m, i) => { const c = i - 2.5; m.position.set(c * .55 * (1 + spread * .3), Math.abs(c) * -.08, -Math.abs(c) * .1 + i * .01); m.rotation.set(0, 0, -c * .1 * (1 + spread)); }); };
+  }
+
+  if (SCENE === 'cloud') {
+    // the demo sites floating in a slow swirl
+    const shots = [...document.querySelectorAll('.show-list li')].map(li => li.dataset.shot);
+    const ps = shots.map((sh, i) => { const m = new T.Mesh(new T.PlaneGeometry(2.6, 1.625), panelMat(loadTex(ASSETS + 'shots/' + sh))); logo.add(m); return m; });
+    sceneTick = t => { const n = ps.length; ps.forEach((m, i) => { const a = i / n * Math.PI * 2 + t * (still() ? 0 : .12);
+      m.position.set(Math.sin(a) * 2.3, Math.sin(a * 2 + i) * .55, Math.cos(a) * 1.4); m.rotation.set(0, a * .35, 0); m.renderOrder = Math.round(m.position.z * 10); }); };
+  }
+
+  if (SCENE === 'about') {
+    // the founder's photo as a floating card, with three facts orbiting it
+    const photo = new T.Mesh(new T.PlaneGeometry(2.4, 3), (() => { const m = new T.MeshBasicMaterial({ map: loadTex(ASSETS + 'ryder-ziman.jpg'), alphaMap: cvTex(240, 300, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; rr(g, 0, 0, w, h, 18); g.fill(); }), transparent: true, side: T.DoubleSide, toneMapped: false }); sceneMats.push(m); return m; })());
+    logo.add(photo);
+    const chip = (big, small) => cvTex(360, 160, (g, w, h) => { g.fillStyle = 'rgba(18,18,22,.92)'; rr(g, 0, 0, w, h, 30); g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 3; rr(g, 2, 2, w - 4, h - 4, 28); g.stroke();
+      g.fillStyle = '#fff'; g.font = '800 58px Inter Tight, sans-serif'; g.fillText(big, 26, 84); g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '600 22px Inter Tight, sans-serif'; g.fillText(small, 28, 128); });
+    const chips = [['Nov 12', 'Founded, 2026'], ['3', 'Rounds of refinement'], ['$284', 'Packages from']].map(([b, sm2]) => { const m = new T.Mesh(new T.PlaneGeometry(1.8, .8), new T.MeshBasicMaterial({ map: chip(b, sm2), transparent: true, side: T.DoubleSide, toneMapped: false })); sceneMats.push(m.material); logo.add(m); return m; });
+    sceneTick = t => { const sp = still() ? 0 : t * .5; photo.rotation.set(0, Math.sin(sp * .6) * .18, 0);
+      chips.forEach((m, i) => { const a = sp + i * 2.094; m.position.set(Math.cos(a) * 2.5, -.9 + i * .9, Math.sin(a) * 1.2 + .2); m.rotation.set(0, -logo.rotation.y, 0); m.renderOrder = Math.round(m.position.z * 10) + 20; }); };
+  }
+
+  if (SCENE === 'help') {
+    // chat bubbles drifting in a loose cluster
+    const bub = (txt, light) => cvTex(320, 220, (g, w, h) => { g.fillStyle = light ? '#f2f2f0' : '#1a1a1e'; rr(g, 0, 0, w, h - 30, 44); g.fill();
+      g.beginPath(); g.moveTo(light ? 60 : w - 60, h - 31); g.lineTo(light ? 40 : w - 40, h); g.lineTo(light ? 100 : w - 100, h - 31); g.fill();
+      g.fillStyle = light ? '#111' : '#fff'; g.font = '800 96px Inter Tight, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, (h - 30) / 2 + 6); });
+    const defs = [['?', 1, -1.5, .6, 1.25], ['…', 0, 1.3, .95, 1], ['✓', 1, 1.5, -.85, .9], ['?', 0, -1.2, -.95, .85], ['$', 1, 0, -.1, .75], ['!', 0, -.1, 1.45, .65]];
+    const bs = defs.map(([tx, li, x, y, sc]) => { const m = new T.Mesh(new T.PlaneGeometry(1.6 * sc, 1.1 * sc), new T.MeshBasicMaterial({ map: bub(tx, li), transparent: true, side: T.DoubleSide, toneMapped: false })); sceneMats.push(m.material); m.userData = { x, y }; logo.add(m); return m; });
+    sceneTick = t => { const s2 = still() ? 0 : 1; bs.forEach((m, i) => { m.position.set(m.userData.x + Math.sin(t * .6 + i) * .12 * s2, m.userData.y + Math.sin(t * .9 + i * 1.7) * .14 * s2, Math.cos(t * .5 + i) * .4 * s2); m.rotation.set(0, Math.sin(t * .4 + i) * .25 * s2, Math.sin(t * .5 + i) * .05 * s2); }); };
+  }
+  if (SCENE !== 'home') setTimeout(() => done('logo'), 50);
+  let sceneA = 1;
   // a soft white glow under the front panel
   const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     r.addColorStop(0, 'rgba(255,255,255,.9)'); r.addColorStop(.35, 'rgba(255,255,255,.25)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(cv); })();
@@ -187,6 +277,8 @@
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (still() ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
     const lo = S.lo * phoneA * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
     logo.visible = lo > .02; chrome.opacity = lo; chrome.transparent = lo < .99;
+    sceneA = lo; sceneMats.forEach(m => { m.transparent = true; if (SCENE !== 'pages') m.opacity = lo; });
+    { const sp = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); sceneTick(t, k, sp); }
     // showroom ring: turns with the scroll so each demo comes to the front in turn
     showP = showProg(); const target = showP * (N - 1);
     rot += (target - rot) * (reduce ? 1 : k(.88));

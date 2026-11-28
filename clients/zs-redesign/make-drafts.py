@@ -30,6 +30,7 @@ TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="
 def foot():
     links = ''.join(f'<a href="{link(k)}">{n}</a>' for k, n in [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('ryder', 'Ryder Ziman'), ('help', 'Help'), ('legal', 'Legal')])
     return f'<footer><div class="wrap"><span>© Ziman Sites</span><nav>{links}</nav></div></footer>'
+SCENES = {'pricing': 'pages', 'start': 'pages', 'portfolio': 'cloud', 'about': 'about', 'help': 'help', 'affiliates': 'coins', 'legal': 'docs'}   # each page's own 3D centerpiece (the ZS is Home only)
 def page(title, desc, body, css='', name='page'):
     return f'''<!doctype html>
 <html lang="en">
@@ -45,7 +46,7 @@ def page(title, desc, body, css='', name='page'):
 <link rel="stylesheet" href="{{{{ASSETS}}}}zs-draft.css">
 {('<style>' + css + '</style>') if css else ''}
 </head>
-<body>
+<body data-scene="{SCENES.get(name, 'home')}"{' data-count="3"' if name == 'start' else ''}>
 <script>try{{if(!sessionStorage.getItem('zs-in'))document.documentElement.classList.add('loading')}}catch(e){{document.documentElement.classList.add('loading')}}</script>
 <div class="ld" role="status" aria-live="polite"><div class="ld-in"><div class="ld-logo" aria-hidden="true"><img class="ld-base" src="{{{{ASSETS}}}}kz-logo.svg" alt=""><img class="ld-fill" src="{{{{ASSETS}}}}kz-logo.svg" alt=""></div><p class="ld-row"><span>Ziman Sites</span><span><span class="ld-n">0</span>%</span></p><div class="ld-bar"><i></i></div></div></div>
 <div class="zs-bg" aria-hidden="true"></div>
@@ -201,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {{
   const T = {J([[n, p, WHOP[k]] for k, n, p, *_ in TIERS])}, r = document.getElementById('pages'), $ = id => document.getElementById(id);
   let shown = 284;
   const upd = () => {{ const n = +r.value, t = n === 1 ? T[0] : n <= 3 ? T[1] : T[2]; $('pages-o').textContent = n + (n > 1 ? ' pages' : ' page');
-    $('pick-name').textContent = t[0]; $('pick-go').textContent = 'Choose ' + t[0]; $('pick-go').href = t[2];
+    dispatchEvent(new CustomEvent('zs:count', {{ detail: n }})); $('pick-name').textContent = t[0]; $('pick-go').textContent = 'Choose ' + t[0]; $('pick-go').href = t[2];
     const from = shown, to = t[1], t0 = performance.now(); shown = to;
     const step = now => {{ const k = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - k, 3); $('pick-price').textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }}; requestAnimationFrame(step); }};
   r.addEventListener('input', upd); upd();
@@ -592,11 +593,12 @@ def start():
         return (f'<a class="tier rv{best}" style="--dl:{i * .1:.1f}s;text-decoration:none;color:inherit" href="{WHOP[k]}">{pop}<small>{size}</small><h3>{nm}</h3><p class="amt"><sup>$</sup>{price}<span>once</span></p>'
                 f'<p class="sub">{desc}</p><ul>{items}</ul><span class="{"btn" if k == "professional" else "btn ghost"}">Choose {nm} · ${price}</span></a>')
     tiers = ''.join(tier(i, *t) for i, t in enumerate(TIERS))
-    body = f'''<section class="tiers-sec wrap" style="padding-top:calc(var(--navh) + 40px)"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .4})}>
+    body = f'''<section class="tiers-sec wrap" style="padding-top:calc(var(--navh) + 20px)"{K({"lx": 0, "ly": .2, "ls": .5, "lry": -.3, "lrx": .1, "dust": .4}, at="top")}>
+  <div class="lslot" aria-hidden="true" style="height:min(34vh,300px)"></div>
   <p class="k" style="display:flex;justify-content:center">Get started</p>
   <h1 style="margin-top:14px;font-size:clamp(2.6rem,6vw,5.6rem);text-align:center" data-split>Choose your package.</h1>
   <p class="lede" style="text-align:center;margin:16px auto 0">Pick the size that fits your business. You go straight to a secure Whop checkout for that package. Every package includes three rounds of refinement and on-time delivery, or a full refund.</p>
-  <div class="tiers">{tiers}</div>
+  <div class="tiers"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .4})}>{tiers}</div>
   <p class="fine">One-time payment, no subscription. Hosting and maintenance after delivery are not included. Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{link('legal')}">terms</a>.</p>
   <p class="fine" style="margin-top:14px">Not sure which one? <a href="{link('about')}#contact">Send us a short brief</a> first and we will recommend a package before you pay.</p>
 </section>'''

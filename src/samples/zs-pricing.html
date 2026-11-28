@@ -60,7 +60,7 @@
 .tools .note{max-width:820px;margin:24px auto 0}
 </style>
 </head>
-<body>
+<body data-scene="pages">
 <script>try{if(!sessionStorage.getItem('zs-in'))document.documentElement.classList.add('loading')}catch(e){document.documentElement.classList.add('loading')}</script>
 <div class="ld" role="status" aria-live="polite"><div class="ld-in"><div class="ld-logo" aria-hidden="true"><img class="ld-base" src="{{ASSETS}}kz-logo.svg" alt=""><img class="ld-fill" src="{{ASSETS}}kz-logo.svg" alt=""></div><p class="ld-row"><span>Ziman Sites</span><span><span class="ld-n">0</span>%</span></p><div class="ld-bar"><i></i></div></div></div>
 <div class="zs-bg" aria-hidden="true"></div>
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const T = [["Starter",284,"https://whop.com/checkout/plan_PI6FfWmjEqWBP/"],["Professional",568,"https://whop.com/checkout/plan_nhAPjhAm2Hdoo/"],["Premium",994,"https://whop.com/checkout/plan_kayas42uF3j2w/"]], r = document.getElementById('pages'), $ = id => document.getElementById(id);
   let shown = 284;
   const upd = () => { const n = +r.value, t = n === 1 ? T[0] : n <= 3 ? T[1] : T[2]; $('pages-o').textContent = n + (n > 1 ? ' pages' : ' page');
-    $('pick-name').textContent = t[0]; $('pick-go').textContent = 'Choose ' + t[0]; $('pick-go').href = t[2];
+    dispatchEvent(new CustomEvent('zs:count', { detail: n })); $('pick-name').textContent = t[0]; $('pick-go').textContent = 'Choose ' + t[0]; $('pick-go').href = t[2];
     const from = shown, to = t[1], t0 = performance.now(); shown = to;
     const step = now => { const k = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - k, 3); $('pick-price').textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
   r.addEventListener('input', upd); upd();
