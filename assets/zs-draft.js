@@ -1,0 +1,142 @@
+// Ziman Sites home page, v2 DRAFT: one 3D scene behind the whole page, carried by the scroll (like the Joule demo).
+//   A chrome "ZS" (the real logo outline, extruded) opens the page; it turns and moves aside for each section;
+//   in the showroom the seven demo sites stand in a ring that the scroll turns, one at a time; then Joule flies
+//   up close as the featured build. Sections set the scene with data-k (see KEYS below); data-km overrides on phones.
+(() => {
+  const T = window.THREE, root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = v => { v = cl(v); return v * v * (3 - 2 * v); }, mix = (a, b, t) => a + (b - a) * t;
+  const ASSETS = (document.querySelector('script[src*="zs-draft.js"]') || {}).src.replace(/zs-draft\.js.*$/, '');
+  const DEMOS = [...document.querySelectorAll('.show-list li')].map(li => ({ shot: li.dataset.shot }));
+  if (!T) { root.classList.add('zs-no3d'); return; }
+  const canvas = document.createElement('canvas'); canvas.className = 'zs-3d'; canvas.setAttribute('aria-hidden', 'true');
+  let R; try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
+  if (!R || !R.getContext()) { root.classList.add('zs-no3d'); return; }
+  document.body.prepend(canvas);
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, fine ? 1.5 : 2)); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.setClearColor(0, 0);
+  const small = !fine || Math.min(screen.width, screen.height) < 700;
+
+  // ---------- a dark studio with long softboxes: what the chrome reflects ----------
+  const pm = new T.PMREMGenerator(R), envS = new T.Scene();
+  { const sky = new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.MeshBasicMaterial({ side: T.BackSide, color: 0x050506 })); envS.add(sky);
+    const card = (w, h, x, y, z, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ side: T.DoubleSide })); m.material.color.setRGB(k, k, k); m.position.set(x, y, z); m.lookAt(0, 0, 0); envS.add(m); };
+    card(9, 1.2, 0, 6, 3, 6); card(1.2, 9, -7, 0, 3, 4); card(1.2, 9, 7, 1, 2, 3.2); card(6, 1, 0, -5, 5, 1.2); card(2, 6, -2, 1, -8, 1.6); card(2, 6, 3, -1, -8, 1); }
+  const scene = new T.Scene(); scene.environment = pm.fromScene(envS, .02).texture;
+  const HV = 10, cam = new T.PerspectiveCamera(30, 1, .1, 200), D = HV / 2 / Math.tan(T.MathUtils.degToRad(15)); cam.position.set(0, 0, D);
+  const key = new T.DirectionalLight(0xffffff, 1.2); key.position.set(-3, 5, 8); scene.add(key);
+  scene.add(new T.HemisphereLight(0xffffff, 0x111111, .25));
+
+  // ---------- the chrome ZS, from the logo file's own outline ----------
+  const logo = new T.Group(); logo.rotation.order = 'YXZ'; scene.add(logo);
+  const chrome = new T.MeshStandardMaterial({ color: 0xeeeef0, metalness: 1, roughness: .14 });
+  fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
+    const d = (svg.match(/ d="([^"]+)"/) || [])[1]; if (!d) return;
+    const shapes = d.split('M').filter(p => p.trim()).map(p => {
+      const pts = p.replace(/Z/g, '').split('L').map(q => q.trim().split(',').map(Number)).filter(q => q.length === 2 && !isNaN(q[0]));
+      const v = pts.map(([x, y]) => new T.Vector2((x - 300) / 100, (167.5 - y) / 100));
+      if (T.ShapeUtils.isClockWise(v)) v.reverse();
+      return new T.Shape(v);
+    });
+    const g = new T.ExtrudeGeometry(shapes, { depth: .5, bevelEnabled: true, bevelThickness: .09, bevelSize: .06, bevelSegments: small ? 3 : 6, curveSegments: 4 });
+    g.translate(0, 0, -.25); g.computeVertexNormals();
+    logo.add(new T.Mesh(g, chrome));
+  });
+
+  // ---------- the showroom: the demo sites on curved glass panels, standing in a ring ----------
+  const ring = new T.Group(); scene.add(ring);
+  const N = DEMOS.length, PW = 4.3, PH = PW * .625, RAD = Math.max(5.2, N * PW / (2 * Math.PI) * 1.25);
+  const rounded = (() => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const g = cv.getContext('2d'); g.fillStyle = '#fff';
+    g.beginPath(); g.roundRect ? g.roundRect(0, 0, 512, 320, 22) : g.rect(0, 0, 512, 320); g.fill(); return new T.CanvasTexture(cv); })();
+  const loader = new T.TextureLoader();
+  const panels = DEMOS.map((d, i) => {
+    const geo = new T.PlaneGeometry(PW, PH, 24, 1), P = geo.attributes.position;
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), a = x / RAD; P.setX(k, Math.sin(a) * RAD); P.setZ(k, Math.cos(a) * RAD - RAD); }   // curved to the ring
+    geo.computeVertexNormals();
+    const m = new T.MeshBasicMaterial({ color: 0xffffff, alphaMap: rounded, transparent: true, side: T.DoubleSide, toneMapped: false });
+    loader.load(ASSETS + 'shots/' + d.shot, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; m.map = t; m.needsUpdate = true; });
+    const mesh = new T.Mesh(geo, m), hold = new T.Group(); hold.add(mesh); ring.add(hold); return { hold, mesh, m };
+  });
+  // a soft white glow under the front panel
+  const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, 'rgba(255,255,255,.9)'); r.addColorStop(.35, 'rgba(255,255,255,.25)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(cv); })();
+  const glow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .0 }));
+  glow.position.z = -3; scene.add(glow);
+  // dust in the light
+  const ND = small ? 140 : 260, dp = new Float32Array(ND * 3), dS = [];
+  for (let i = 0; i < ND; i++) dS.push([(Math.random() - .5) * 26, (Math.random() - .5) * 14, (Math.random() - .5) * 12 - 2, .1 + Math.random() * .3]);
+  const dG = new T.BufferGeometry(); dG.setAttribute('position', new T.BufferAttribute(dp, 3));
+  const dust = new T.Points(dG, new T.PointsMaterial({ size: .045, color: 0xffffff, transparent: true, opacity: .5, depthWrite: false, blending: T.AdditiveBlending, map: glowTex }));
+  scene.add(dust);
+
+  // ---------- keyframes ----------
+  // lx ly: logo position (screen fractions, +y up) · ls: logo width as a share of the screen height · lrx lry lrz: turn · lo: opacity
+  // ring: 0..1 how far the showroom is open · feat: 0..1 the featured panel up close · fx fy fs fry frz: where it sits
+  const D0 = { lx: 0, ly: 0, ls: .62, lrx: 0, lry: 0, lrz: 0, lo: 1, ring: 0, feat: 0, fx: .2, fy: 0, fs: 1.3, fry: -.35, frz: .04, dust: .5 };
+  const secs = [...document.querySelectorAll('[data-k]')], show = document.querySelector('.show');
+  const narrow = () => innerWidth < 760;
+  let Wc = 1, Hc = 1, WV = 1, keys = [];
+  const parse = el => { try { const k = JSON.parse(el.dataset.k); if (narrow() && el.dataset.km) Object.assign(k, JSON.parse(el.dataset.km)); return k; } catch (e) { return {}; } };
+  const measure = () => {
+    Wc = canvas.clientWidth || innerWidth; Hc = canvas.clientHeight || innerHeight; R.setSize(Wc, Hc, false); cam.aspect = Wc / Hc; cam.updateProjectionMatrix(); WV = HV * cam.aspect;
+    keys = secs.map(el => { const r = el.getBoundingClientRect(), mode = el.dataset.at;
+      const y = r.top + scrollY + (mode === 'top' ? 0 : mode === 'end' ? r.height - innerHeight : Math.max(0, r.height / 2 - innerHeight / 2));
+      return { y, k: { ...D0, ...parse(el) } }; }).sort((a, b) => a.y - b.y);
+  };
+  const stateAt = y => {
+    if (!keys.length) return D0; if (y <= keys[0].y) return keys[0].k;
+    for (let i = 0; i < keys.length - 1; i++) if (y < keys[i + 1].y) { const a = keys[i], b = keys[i + 1], t = sm((y - a.y) / Math.max(1, b.y - a.y)), o = {}; for (const n in D0) o[n] = mix(a.k[n], b.k[n], t); return o; }
+    return keys[keys.length - 1].k;
+  };
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.querySelector('main'));
+
+  // the showroom's own progress: which demo is in front (the page shows its name, see zs-draft.html)
+  let showP = 0;
+  const showProg = () => { if (!show) return 0; const r = show.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
+
+  let pmx = 0, pmy = 0, mx = 0, my = 0, last = 0, rot = 0;
+  if (fine && !reduce) addEventListener('pointermove', e => { pmx = e.clientX / innerWidth - .5; pmy = e.clientY / innerHeight - .5; }, { passive: true });
+  const t0 = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame); if (document.hidden) return;
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; const t = now / 1000, k = n => 1 - Math.pow(n, dt * 60);
+    const S = stateAt(scrollY); mx += (pmx - mx) * k(.93); my += (pmy - my) * k(.93);
+    const intro = reduce ? 1 : sm((now - t0) / 1600);
+    // logo
+    const fit = Math.min(1, WV / 7.2), ls = S.ls * HV / 6 * fit * mix(.6, 1, intro);
+    logo.position.set(S.lx * WV, S.ly * HV + (reduce ? 0 : Math.sin(t * .9) * .08), 0); logo.scale.setScalar(ls);
+    logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (reduce ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
+    logo.visible = S.lo > .02; chrome.opacity = S.lo; chrome.transparent = S.lo < .99;
+    // showroom ring: turns with the scroll so each demo comes to the front in turn
+    showP = showProg(); const target = showP * (N - 1);
+    rot += (target - rot) * (reduce ? 1 : k(.88));
+    const rs = Math.min(1, WV / (narrow() ? 5.2 : 9)), open = S.ring;
+    ring.visible = open > .01 || S.feat > .01;
+    ring.position.set(0, mix(-HV, 0, sm(open)) * (1 - S.feat) + 0, -RAD * rs);
+    ring.scale.setScalar(rs);
+    panels.forEach((p, i) => {
+      let a = (i - rot) / N * Math.PI * 2; a = Math.atan2(Math.sin(a), Math.cos(a));
+      const front = Math.max(0, 1 - Math.abs(a) / (Math.PI * 2 / N));
+      p.hold.rotation.set(0, a, 0); p.hold.position.set(0, 0, 0);
+      p.mesh.position.set(0, (1 - front) * -.15, RAD);
+      p.mesh.rotation.set(0, 0, 0); p.mesh.scale.setScalar(1 + front * .08);
+      let op = cl(1 - Math.abs(a) / 2.2) * open;
+      // the featured panel (the first one, Joule) leaves the ring and comes up close
+      if (i === 0 && S.feat > 0) {
+        const f = sm(S.feat); p.hold.rotation.y = mix(a, 0, f);
+        // its target, given in screen terms, converted into the ring's own (scaled, pushed back) space
+        const ry = ring.position.y, tz = (1.2 + RAD * rs) / rs;
+        p.mesh.position.set(mix(0, S.fx * WV / rs, f), mix(p.mesh.position.y, (S.fy * HV - ry) / rs, f), mix(RAD, tz, f));
+        p.mesh.rotation.set(0, S.fry * f, S.frz * f); p.mesh.scale.setScalar(mix(1, S.fs / rs, f)); op = Math.max(op, f);
+      } else op *= 1 - S.feat;
+      p.m.opacity = op; p.mesh.visible = op > .01;
+    });
+    glow.position.set(S.feat * S.fx * WV, -PH * .55, -1); glow.scale.set(12, 4, 1); glow.material.opacity = .35 * Math.max(open, S.feat);
+    // dust drifting up through the light
+    for (let i = 0; i < ND; i++) { const q = dS[i]; if (!reduce) { q[1] += q[3] * dt * .4; if (q[1] > 7) q[1] = -7; } dp[i * 3] = q[0] + Math.sin(t * .3 + i) * .2; dp[i * 3 + 1] = q[1]; dp[i * 3 + 2] = q[2]; }
+    dG.attributes.position.needsUpdate = true; dust.material.opacity = S.dust;
+    R.render(scene, cam);
+  }
+  canvas.classList.add('on'); requestAnimationFrame(frame);
+  window.__zsShow = () => showP;
+})();
