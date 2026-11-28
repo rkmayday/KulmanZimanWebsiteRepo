@@ -146,7 +146,7 @@
       } else op *= cl(1 - S.feat * 3);
       p.m.opacity = op; p.mesh.visible = op > .01;
     });
-    glow.position.set(S.feat * S.fx * WV, -PH * .55, -1); glow.scale.set(12, 4, 1); glow.material.opacity = .35 * Math.max(open, S.feat);
+    glow.visible = false;   // the floor glow under the showroom showed rings (banding): the panels float on black instead
     // dust drifting up through the light
     for (let i = 0; i < ND; i++) { const q = dS[i]; if (!reduce) { q[1] += q[3] * dt * .4; if (q[1] > 7) q[1] = -7; } dp[i * 3] = q[0] + Math.sin(t * .3 + i) * .2; dp[i * 3 + 1] = q[1]; dp[i * 3 + 2] = q[2]; }
     dG.attributes.position.needsUpdate = true; dust.material.opacity = S.dust;
