@@ -68,6 +68,7 @@ main,footer{position:relative;z-index:2}
 .ch{position:relative}
 .ch > .lslot{position:absolute;top:calc(var(--navh) + 30px);bottom:40px;width:42%;pointer-events:none}
 .ch > .lslot.r{right:3%}.ch > .lslot.l{left:3%}
+.fslot{display:none}
 .ch h2{font-size:clamp(2.2rem,5vw,4.6rem)}
 .ch .lede{margin-top:20px}
 .ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
@@ -79,6 +80,7 @@ main,footer{position:relative;z-index:2}
   .ch{display:flex;flex-direction:column;align-items:stretch}
   .ch > .lslot{position:static;width:auto;flex:1;min-height:max(140px,22vh)}
   .ch > .wrap{flex:none}
+  .ch > .fslot{display:block;flex:1;min-height:38vh}
   .ch .col,.ch .col.r{max-width:none;margin:0;padding:22px;border-radius:24px;background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
 }
 /* big words that fill in as you read */
@@ -88,10 +90,12 @@ main,footer{position:relative;z-index:2}
 
 /* the showroom: the page holds still while the ring of demo sites turns */
 .show{position:relative;height:calc(100 * var(--vh, 1vh) * 4)}
-.show-pin{position:sticky;top:0;height:calc(100 * var(--vh, 1vh));overflow:hidden}
-.show-head{position:absolute;left:0;right:0;top:calc(var(--navh) + 14px);text-align:center;z-index:2}
+.show-pin{position:sticky;top:0;height:calc(100 * var(--vh, 1vh));overflow:hidden;display:flex;flex-direction:column}
+.show-slot{flex:1;min-height:110px}
+.show-head{position:relative;padding-top:calc(var(--navh) + 14px);text-align:center;z-index:2}
 .show-head h2{font-size:clamp(1.6rem,3vw,2.6rem);margin-top:10px}
-.show-info{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px)}
+.show-info{position:relative;padding-bottom:clamp(20px,4vh,56px)}
+@media (max-width:760px){.show-info .si-name{font-size:clamp(2rem,10vw,2.8rem)}.show-info .si-desc{margin-top:0}.show-info .btn{height:46px;padding:0 18px;font-size:14px}}
 .show-info .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}
 .si-count{font:500 12px var(--m);letter-spacing:.2em;color:var(--mut)}
 .si-count b{color:#fff}
@@ -232,6 +236,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 <section class="show" id="showroom" data-k='{"lx":0,"ly":0.6,"ls":0.3,"lo":0,"ring":1,"dust":0.7}' data-at="top">
   <div class="show-pin">
     <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Scroll through 4 demo sites.</h2></div>
+    <div class="show-slot" aria-hidden="true"></div>
     <div class="show-info"><div class="wrap">
       <div><p class="si-count"><b class="si-n">01</b> / 04<span class="si-feat">Featured</span></p><p class="si-name"><span>Joule</span></p><p class="si-ind">Products &amp; E-commerce · 7 pages</p><div class="si-bar" aria-hidden="true"></div></div>
       <div><p class="si-desc">Real 3D cans on a glowing charging dock, a shop with a cart, and five more pages.</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{HOME}}samples/joule">Open live demo →</a><a class="btn ghost" href="{{P:portfolio}}">All demos</a></div></div>
@@ -247,6 +252,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}
 </section>
 
 <section class="ch feat" style="margin-top:calc(35 * var(--vh, 1vh))" data-k='{"lo":0,"ring":1,"feat":1,"fx":0.21,"fy":0,"fs":1.75,"fry":-0.38,"frz":0.04}' data-km='{"fx":0,"fy":0.22,"fs":0.85,"fry":-0.2}'>
+  <div class="fslot" aria-hidden="true"></div>
   <div class="wrap"><div class="col">
     <span class="tag">★ Featured build</span>
     <h2 data-split>Joule.</h2>

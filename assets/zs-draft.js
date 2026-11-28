@@ -92,6 +92,14 @@
         const wpx = Math.min(s.width * .82, sh * .8 * 600 / 335);          // the logo is 600 by 335
         k.X = (cx / Wc - .5) * WV; k.Y = (.5 - cy / Hc) * HV; k.Wd = wpx / Hc * HV;
       } else { k.X = k.lx * WV; k.Y = k.ly * HV; k.Wd = k.ls * HV * Math.min(1, WV / 7.2); }
+      // the featured panel: fills its own empty space when the section has one (phones)
+      const fsl = el.querySelector(':scope > .fslot');
+      if (fsl && fsl.offsetHeight) {
+        const f = fsl.getBoundingClientRect(), navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight + 10;
+        const top = Math.max(navB, f.top + scrollY - y), bot = Math.min(Hc, f.bottom + scrollY - y), fh = Math.max(60, bot - top);
+        const pw = Math.min(f.width * .9, fh * .88 * 1.6);
+        k.fx = (f.left + f.width / 2) / Wc - .5; k.fy = .5 - (top + fh / 2) / Hc; k.fs = pw / Hc * HV / PW;
+      }
       return { y, k }; }).sort((a, b) => a.y - b.y);
   };
   const stateAt = y => {
@@ -104,6 +112,14 @@
 
   // the showroom's own progress: which demo is in front (the page shows its name, see zs-draft.html)
   let showP = 0;
+  // the showroom's empty middle (between its heading and the demo's name): the front panel is sized and placed to fill it
+  let showFit = null;
+  const measureShow = () => { const sl = document.querySelector('.show-slot'); if (!sl || !sl.offsetHeight) { showFit = null; return; }
+    const top = sl.offsetTop, h = sl.offsetHeight, w = sl.offsetWidth || Wc;
+    const pw = Math.min(w * .86, h * .9 * 1.6, 980);                      // the panels are 16:10
+    showFit = { y: (.5 - (top + h / 2) / Hc) * HV, w: pw / Hc * HV }; };
+  measureShow(); addEventListener('resize', measureShow); addEventListener('load', measureShow);
+  if (window.ResizeObserver) new ResizeObserver(measureShow).observe(document.querySelector('.show-pin') || document.body);
   const showProg = () => { if (!show) return 0; const r = show.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
 
   let pmx = 0, pmy = 0, mx = 0, my = 0, last = 0, rot = 0;
@@ -125,9 +141,9 @@
     // showroom ring: turns with the scroll so each demo comes to the front in turn
     showP = showProg(); const target = showP * (N - 1);
     rot += (target - rot) * (reduce ? 1 : k(.88));
-    const rs = Math.min(1.45, WV / (narrow() ? 5 : 7.4)), open = S.ring;
+    const rs = showFit ? showFit.w / (PW * 1.08) : Math.min(1.45, WV / (narrow() ? 5 : 7.4)), open = S.ring;
     ring.visible = open > .01 || S.feat > .01;
-    ring.position.set(0, mix(-HV, 0, sm(open)) * (1 - S.feat) + 0, -RAD * rs);
+    ring.position.set(0, (showFit ? showFit.y : 0) + mix(-HV, 0, sm(open)) * (1 - S.feat), -RAD * rs);
     ring.scale.setScalar(rs);
     panels.forEach((p, i) => {
       let a = (i - rot) / N * Math.PI * 2; a = Math.atan2(Math.sin(a), Math.cos(a));
