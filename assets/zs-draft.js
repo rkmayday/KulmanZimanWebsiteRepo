@@ -9,6 +9,10 @@
   const ASSETS = (document.querySelector('script[src*="zs-draft.js"]') || {}).src.replace(/zs-draft\.js.*$/, '');
   const DEMOS = [...document.querySelectorAll('.show-list li')].map(li => ({ shot: li.dataset.shot }));
   if (!T) { root.classList.add('zs-no3d'); return; }
+  // loading: each piece reports in (fonts, the logo, every demo screenshot, the first frame); the page's loader shows the share done
+  const need = new Set(['fonts', 'logo', 'frame', ...DEMOS.map((d, i) => 'tex' + i)]), total = need.size;
+  const done = key => { if (!need.delete(key)) return; dispatchEvent(new CustomEvent('zs:progress', { detail: (total - need.size) / total })); };
+  document.fonts && document.fonts.ready.then(() => done('fonts')); setTimeout(() => done('fonts'), 2500);
   const canvas = document.createElement('canvas'); canvas.className = 'zs-3d'; canvas.setAttribute('aria-hidden', 'true');
   let R; try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
   if (!R || !R.getContext()) { root.classList.add('zs-no3d'); return; }
@@ -29,6 +33,7 @@
   // ---------- the chrome ZS, from the logo file's own outline ----------
   const logo = new T.Group(); logo.rotation.order = 'YXZ'; scene.add(logo);
   const chrome = new T.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 1, roughness: .2, envMapIntensity: 1.35 });
+  setTimeout(() => done('logo'), 6000);
   fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
     const d = (svg.match(/ d="([^"]+)"/) || [])[1]; if (!d) return;
     const shapes = d.split('M').filter(p => p.trim()).map(p => {
@@ -39,7 +44,7 @@
     });
     const g = new T.ExtrudeGeometry(shapes, { depth: .5, bevelEnabled: true, bevelThickness: .09, bevelSize: .06, bevelSegments: small ? 3 : 6, curveSegments: 4 });
     g.translate(0, 0, -.25); g.computeVertexNormals();
-    logo.add(new T.Mesh(g, chrome));
+    logo.add(new T.Mesh(g, chrome)); done('logo');
   });
 
   // ---------- the showroom: the demo sites on curved glass panels, standing in a ring ----------
@@ -53,7 +58,7 @@
     for (let k = 0; k < P.count; k++) { const x = P.getX(k), a = x / RAD; P.setX(k, Math.sin(a) * RAD); P.setZ(k, Math.cos(a) * RAD - RAD); }   // curved to the ring
     geo.computeVertexNormals();
     const m = new T.MeshBasicMaterial({ color: 0xffffff, alphaMap: rounded, transparent: true, side: T.DoubleSide, toneMapped: false });
-    loader.load(ASSETS + 'shots/' + d.shot, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; m.map = t; m.needsUpdate = true; });
+    loader.load(ASSETS + 'shots/' + d.shot, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; m.map = t; m.needsUpdate = true; done('tex' + i); }, undefined, () => done('tex' + i));
     const mesh = new T.Mesh(geo, m), hold = new T.Group(); hold.add(mesh); ring.add(hold); return { hold, mesh, m };
   });
   // a soft white glow under the front panel
@@ -125,7 +130,8 @@
 
   let pmx = 0, pmy = 0, mx = 0, my = 0, last = 0, rot = 0;
   if (fine && !reduce) addEventListener('pointermove', e => { pmx = e.clientX / innerWidth - .5; pmy = e.clientY / innerHeight - .5; }, { passive: true });
-  const t0 = performance.now();
+  let t0 = performance.now();
+  addEventListener('zs:shown', () => { t0 = performance.now(); });   // the logo's entrance plays when the loader lifts
   function frame(now) {
     requestAnimationFrame(frame); if (document.hidden) return;
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; const t = now / 1000, k = n => 1 - Math.pow(n, dt * 60);
@@ -182,7 +188,7 @@
     // dust drifting up through the light
     for (let i = 0; i < ND; i++) { const q = dS[i]; if (!reduce) { q[1] += q[3] * dt * .4; if (q[1] > 7) q[1] = -7; } dp[i * 3] = q[0] + Math.sin(t * .3 + i) * .2; dp[i * 3 + 1] = q[1]; dp[i * 3 + 2] = q[2]; }
     dG.attributes.position.needsUpdate = true; dust.material.opacity = S.dust;
-    R.render(scene, cam);
+    R.render(scene, cam); if (need.has('frame') && logo.children.length) done('frame');
   }
   canvas.classList.add('on'); requestAnimationFrame(frame);
   window.__zsShow = () => showP;
