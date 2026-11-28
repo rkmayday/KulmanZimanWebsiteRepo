@@ -79,13 +79,17 @@
   const measure = () => {
     Wc = canvas.clientWidth || innerWidth; Hc = canvas.clientHeight || innerHeight; R.setSize(Wc, Hc, false); cam.aspect = Wc / Hc; cam.updateProjectionMatrix(); WV = HV * cam.aspect;
     keys = secs.map(el => { const r = el.getBoundingClientRect(), mode = el.dataset.at;
-      const y = r.top + scrollY + (mode === 'top' ? 0 : mode === 'end' ? r.height - innerHeight : Math.max(0, r.height / 2 - innerHeight / 2));
+      const y = mode === 'last' ? document.documentElement.scrollHeight - innerHeight   // the very bottom of the page, where a visitor ends up
+        : r.top + scrollY + (mode === 'top' ? 0 : mode === 'end' ? r.height - innerHeight : Math.max(0, r.height / 2 - innerHeight / 2));
       const k = { ...D0, ...parse(el) };
       // where the logo goes, in world units: from the section's own empty slot when it has one, otherwise from lx/ly/ls
       const slot = el.querySelector(':scope > .lslot, :scope > .wrap > .lslot');
       if (slot && slot.offsetWidth) {
-        const s = slot.getBoundingClientRect(), top = s.top + scrollY - y, cx = s.left + s.width / 2, cy = top + s.height / 2;
-        const wpx = Math.min(s.width * .9, s.height * .9 * 600 / 335);          // the logo is 600 by 335
+        // only the part of the slot that is on screen at that scroll position, below the menu bar
+        const s = slot.getBoundingClientRect(), navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight + 12;
+        const top = Math.max(navB, s.top + scrollY - y), bot = Math.min(Hc - 12, s.bottom + scrollY - y), sh = Math.max(40, bot - top);
+        const cx = s.left + s.width / 2, cy = top + sh / 2;
+        const wpx = Math.min(s.width * .82, sh * .8 * 600 / 335);          // the logo is 600 by 335
         k.X = (cx / Wc - .5) * WV; k.Y = (.5 - cy / Hc) * HV; k.Wd = wpx / Hc * HV;
       } else { k.X = k.lx * WV; k.Y = k.ly * HV; k.Wd = k.ls * HV * Math.min(1, WV / 7.2); }
       return { y, k }; }).sort((a, b) => a.y - b.y);
@@ -112,7 +116,9 @@
     const intro = reduce ? 1 : sm((now - t0) / 1600);
     // logo
     const ls = S.Wd / 6 * mix(.6, 1, intro);                              // the extruded logo is 6 units wide at scale 1
-    logo.position.set(S.X, S.Y + (reduce ? 0 : Math.sin(t * .9) * .08 * ls), 0); logo.scale.setScalar(ls);
+    // past the last section's resting point (the footer coming into view) the logo scrolls up with the page, so it stays clear of the text
+    const past = keys.length ? Math.max(0, scrollY - keys[keys.length - 1].y) * HV / Hc : 0;
+    logo.position.set(S.X, S.Y + past + (reduce ? 0 : Math.sin(t * .9) * .08 * ls), 0); logo.scale.setScalar(ls);
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (reduce ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
     const lo = S.lo * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
     logo.visible = lo > .02; chrome.opacity = lo; chrome.transparent = lo < .99;
