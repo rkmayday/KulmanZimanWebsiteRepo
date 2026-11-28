@@ -45,7 +45,8 @@
 .tr::before{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,var(--tc),transparent);opacity:.35;filter:blur(10px)}
 @media (hover:hover){.tr:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px var(--tc),0 40px 70px -40px var(--tc)}}
 .tr small{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tc)}
-.tr h3{font:900 1.9rem/1 var(--display);text-transform:uppercase}
+.tr{container-type:inline-size}
+.tr h3{font:900 1.9rem/1 var(--display);font-size:min(1.9rem,9.4cqi);text-transform:uppercase;white-space:nowrap}
 .tr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:rgba(255,255,255,.8)}
 .tr li{display:flex;gap:10px}.tr li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--tc);box-shadow:0 0 10px var(--tc)}
 .c2-col{max-width:min(560px,50%)!important}

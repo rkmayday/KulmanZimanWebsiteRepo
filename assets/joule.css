@@ -88,7 +88,7 @@ h2{font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.04}
 .js-stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s}
 .js-stage.on{opacity:1}
 .jl-page main,.jl-page .jl-foot{position:relative;z-index:2}
-.jl-page .jl-foot{background:transparent}
+.jl-page .jl-foot{background:#060607;z-index:3}   /* solid, so the 3D can never shows over the footer */
 /* chapters: one screen each, text on one side, the can on the other */
 .ch{position:relative;min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:clamp(60px,10vh,110px)}
 .ch .col-l{max-width:min(540px,46%)}
