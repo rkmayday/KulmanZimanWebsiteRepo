@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 28, 2026 (after v362).
+Last updated: Nov 28, 2026 (after v363).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 28, 2026 (after v362).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v362.**
+- **Latest version: v363.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -91,6 +91,7 @@ Last updated: Nov 28, 2026 (after v362).
 ## New home page draft (Nov 28, in progress)
 - Ryder said Joule is "5x better than our current site", so we're redesigning Ziman Sites itself, page by page, starting with Home. Draft: /samples/zs-draft (src/samples/zs-draft.html + assets/zs-draft.js, noindex, not linked). The live Home is unchanged until he approves.
 - One fixed 3D scene: a chrome ZS extruded from assets/kz-logo.svg; each section has an empty .lslot the logo is fitted into (works at every screen size); a showroom ring of 4 demos (Joule, Aurel, Synthra, Afterglow); Joule as the featured build; industries panels; process; pricing; final call. No founder section on Home (Ryder's call).
+- The Ryder Ziman page (/ryderziman) is NOT a listed page: never put it in a menu (Ryder, Nov 28).
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - Done so far: Home (/samples/zs-draft), Pricing (/samples/zs-pricing).

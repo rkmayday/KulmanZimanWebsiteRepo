@@ -16,7 +16,7 @@ def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 
 def nav(cur):
     items = [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('help', 'Help')]
     lis = ''.join(f'<li><a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a></li>' for k, n in items)
-    every = [('home', 'Home'), ('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('ryder', 'Ryder Ziman'), ('affiliates', 'Affiliates'), ('help', 'Help'), ('legal', 'Legal')]
+    every = [('home', 'Home'), ('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('affiliates', 'Affiliates'), ('help', 'Help'), ('legal', 'Legal')]
     drawer = ''.join(f'<a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in every)
     return f'''<header class="nav"><div class="wrap">
   <a class="brand" href="{link('home')}" aria-label="Ziman Sites home"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a>
