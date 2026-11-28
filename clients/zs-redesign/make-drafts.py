@@ -8,7 +8,7 @@ J = lambda d: json.dumps(d, separators=(',', ':'))
 def K(d, m=None, at=None):
     return f" data-k='{J(d)}'" + (f" data-km='{J(m)}'" if m else '') + (f' data-at="{at}"' if at else '')
 
-DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
+DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
@@ -350,6 +350,126 @@ document.addEventListener('DOMContentLoaded', () => {{
 
 (ROOT / 'src/samples/zs-portfolio.html').write_text(portfolio())
 print('wrote zs-portfolio')
+
+# ---------------- About ----------------
+ABOUT_CSS = '''
+.ab-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px}
+.ab-hero h1{font-size:clamp(2.6rem,min(6.8vw,12vh),6.8rem);max-width:11ch}
+.ab-hero .col{max-width:min(600px,52%)}
+@media (max-width:760px){.ab-hero .col{max-width:none}}
+.fd{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,90px);align-items:center;padding-block:calc(var(--navh) + 30px) 90px}
+.fd .ph{--rx:0deg;--ry:0deg;position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),inset 0 0 0 1px var(--line);transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
+.fd .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.fd .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.18),transparent 70%);mix-blend-mode:overlay}
+.fd .ph .badge{position:absolute;left:16px;bottom:16px;padding:8px 13px;border-radius:99px;font:600 12px var(--d);color:#fff;background:rgba(5,5,6,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.fd h2{font-size:clamp(2.2rem,5vw,4.4rem)}
+.fd .role{display:block;margin-top:12px;font:500 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.fd .lede{margin-top:20px}
+.fd .sig{height:58px;width:auto;filter:invert(1);opacity:.9;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:26px;border-radius:18px;overflow:hidden;background:var(--line)}
+.facts div{padding:16px;background:#0b0b0d}
+.facts b{display:block;font:800 1.5rem/1 var(--d);letter-spacing:-.04em}
+.facts span{font-size:.8rem;color:var(--mut)}
+@media (max-width:860px){.fd{grid-template-columns:minmax(0,1fr)}.fd .ph{max-width:420px}}
+.ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:start;padding-block:calc(var(--navh) + 30px) 90px}
+.ct h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+.ct .lede{margin-top:18px}
+.mailbox{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 14px 14px 18px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.mailbox a{font-weight:700;text-decoration:none;flex:1;min-width:0;overflow-wrap:anywhere}
+.mailbox .btn{height:40px;padding:0 16px;font-size:13px}
+.brief{padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px}
+.brief .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:560px){.brief .two{grid-template-columns:minmax(0,1fr)}}
+.brief label{display:grid;gap:7px;font:600 .85rem var(--d)}
+.brief input,.brief select,.brief textarea{width:100%;padding:14px 16px;border:0;border-radius:14px;font:500 15px var(--d);color:#fff;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
+.brief select option{color:#000}
+.brief textarea{min-height:120px;resize:vertical}
+.brief input:focus,.brief select:focus,.brief textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px #fff,0 0 30px -10px #fff}
+.brief .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brief small{color:var(--mut);font-size:.82rem}
+.brief .msg{display:none;padding:14px 16px;border-radius:14px;font-size:.92rem;box-shadow:inset 0 0 0 1px var(--line)}
+.brief .msg a{color:#fff;font-weight:700}
+.brief.ok .msg.ok,.brief.fail .msg.fail{display:block}
+@media (max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+'''
+INDUSTRIES = ['Products &amp; E-commerce', 'Technology &amp; IT', 'Service Businesses', 'Local Services', 'Creators &amp; Education', 'Fitness &amp; Wellness', 'Something else']
+def about():
+    opts = ''.join(f'<option>{x}</option>' for x in INDUSTRIES)
+    body = f'''<section class="ch ab-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": -.5, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
+  <div class="lslot r" aria-hidden="true"></div>
+  <div class="wrap"><div class="col">
+    <p class="k">About us</p>
+    <h1 data-split>One founder. One clear process.</h1>
+    <p class="lede" style="margin-top:20px">Ziman Sites was founded on November 12, 2026 by Ryder Ziman to build custom websites for businesses. Every website follows the same three-step refinement process, so you know what to expect from the first draft to final delivery.</p>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="#founder">Meet the founder</a><a class="btn ghost" href="#contact">Contact us</a></div>
+  </div></div>
+</section>
+
+<section class="wrap fd" id="founder"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
+  <a class="ph rv" href="{link('ryder')}" aria-label="Meet Ryder Ziman"><img src="{{{{ASSETS}}}}ryder-ziman.jpg" alt="Ryder Ziman, founder of Ziman Sites" loading="lazy"><span class="badge">Meet Ryder →</span></a>
+  <div>
+    <p class="k">Meet the founder</p>
+    <h2 style="margin-top:14px" data-split>The person behind Ziman Sites.</h2>
+    <span class="role">Tech entrepreneur · CEO &amp; Founder of Ziman Sites</span>
+    <p class="lede">Ryder Ziman works directly with business owners to understand what their website needs to do: make a strong first impression, explain what they offer and turn visitors into customers. Every project gets his personal attention, a clear three-round process and an honest, one-time price.</p>
+    <div class="facts rv"><div><b>Nov 12</b><span>Founded, 2026</span></div><div><b>3</b><span>Rounds of refinement</span></div><div><b>$284</b><span>Packages from</span></div></div>
+    <img class="sig" src="{{{{ASSETS}}}}ryder-signature.svg" alt="" loading="lazy">
+    <div class="actions" style="margin-top:18px"><a class="btn" href="{link('ryder')}">Meet Ryder</a><a class="btn ghost" href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></div>
+  </div>
+</section>
+
+<section class="wrap ct" id="contact"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 6.2, "lo": 0, "dust": .35})}>
+  <div>
+    <p class="k">Contact</p>
+    <h2 style="margin-top:14px" data-split>Questions or a custom request? Write to us.</h2>
+    <p class="lede">Please contact us before you pay, or immediately after, so we can confirm your specifications and domain.</p>
+    <div class="mailbox"><a href="mailto:ryder@zimansites.com" id="mail">ryder@zimansites.com</a><button class="btn ghost" type="button" id="copy">Copy email</button></div>
+    <div class="actions" style="margin-top:14px"><a class="btn ghost" href="{link('pricing')}">Packages from $284</a></div>
+  </div>
+  <form class="brief rv" id="brief" novalidate>
+    <div class="two"><label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label></div>
+    <div class="two"><label>Business name<input name="business"></label><label>Industry<select name="industry">{opts}</select></label></div>
+    <label>Domain you'd like<input name="domain" placeholder="yourbusiness.com"></label>
+    <label>What should the site do?<textarea name="message" required></textarea></label>
+    <div class="row"><button class="btn" type="submit">Send my brief</button><small>Goes straight to our inbox. Nothing is stored on this site.</small></div>
+    <p class="msg ok">Brief sent. Thank you! We will reply soon.</p>
+    <p class="msg fail">It didn't go through automatically. Your brief is ready to send in one click: <a id="gm" href="#">Send with Gmail</a> or <a id="ma" href="#">use your email app</a>.</p>
+  </form>
+</section>
+
+<section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
+  <div class="lslot " aria-hidden="true"></div>
+  <div class="wrap"><h2 data-split>Let's build yours.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Tell us about your business. We'll take it from there.</p>
+    <div class="actions"><a class="btn" href="{link('start')}">Get started</a><a class="btn ghost" href="{link('portfolio')}">See our work</a></div></div>
+</section>
+<script>
+// about: the founder photo tilts toward the pointer; copy the email; the brief goes to the inbox (FormSubmit), with Gmail / email-app fallbacks
+document.addEventListener('DOMContentLoaded', () => {{
+  const ph = document.querySelector('.fd .ph');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {{
+    ph.addEventListener('pointermove', e => {{ const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      ph.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg'); ph.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg'); ph.style.setProperty('--lx', x * 100 + '%'); ph.style.setProperty('--ly', y * 100 + '%'); }});
+    ph.addEventListener('pointerleave', () => {{ ph.style.setProperty('--rx', '0deg'); ph.style.setProperty('--ry', '0deg'); }}); }}
+  const mail = document.getElementById('mail').textContent.trim(), cp = document.getElementById('copy');
+  cp.addEventListener('click', async () => {{ try {{ await navigator.clipboard.writeText(mail); cp.textContent = 'Copied'; }} catch (e) {{ getSelection().selectAllChildren(document.getElementById('mail')); cp.textContent = 'Selected'; }} setTimeout(() => cp.textContent = 'Copy email', 1600); }});
+  const f = document.getElementById('brief');
+  f.addEventListener('submit', async e => {{ e.preventDefault(); f.classList.remove('ok', 'fail');
+    const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\\S+@\\S+\\.\\S+$/.test(i.value)));
+    if (bad) {{ bad.focus(); bad.style.boxShadow = 'inset 0 0 0 1.5px #ff6b6b'; setTimeout(() => bad.style.boxShadow = '', 1600); return; }}
+    const d = Object.fromEntries(new FormData(f)), btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+    const text = `Name: ${{d.name}}\\nEmail: ${{d.email}}\\nBusiness: ${{d.business}}\\nIndustry: ${{d.industry}}\\nDomain: ${{d.domain}}\\n\\n${{d.message}}`;
+    try {{ const r = await fetch('https://formsubmit.co/ajax/' + mail, {{ method: 'POST', headers: {{ 'Content-Type': 'application/json', Accept: 'application/json' }}, body: JSON.stringify({{ _subject: 'Website brief: ' + (d.business || d.name), ...d }}) }});
+      if (!r.ok) throw 0; f.classList.add('ok'); f.reset(); }}
+    catch (err) {{ const s = encodeURIComponent('Website brief: ' + (d.business || d.name)), b = encodeURIComponent(text);
+      document.getElementById('gm').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(mail) + '&su=' + s + '&body=' + b;
+      document.getElementById('ma').href = 'mailto:' + mail + '?subject=' + s + '&body=' + b; f.classList.add('fail'); }}
+    btn.disabled = false; btn.textContent = 'Send my brief'; }});
+}});
+</script>'''
+    return page('Ziman Sites — About Draft', 'Draft of the new Ziman Sites about page.', body, ABOUT_CSS, 'about')
+
+(ROOT / 'src/samples/zs-about.html').write_text(about())
+print('wrote zs-about')
 
 # the home draft's menu points at the drafts that exist
 h = ROOT / 'src/samples/zs-draft.html'; s = h.read_text()

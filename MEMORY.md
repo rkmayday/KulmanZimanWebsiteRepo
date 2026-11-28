@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 28, 2026 (after v364).
+Last updated: Nov 28, 2026 (after v365).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 28, 2026 (after v364).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v364.**
+- **Latest version: v365.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -94,7 +94,7 @@ Last updated: Nov 28, 2026 (after v364).
 - The Ryder Ziman page (/ryderziman) is NOT a listed page: never put it in a menu (Ryder, Nov 28).
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
-- Done so far: Home (/samples/zs-draft), Pricing (/samples/zs-pricing), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
+- Done so far: Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
 - Ryder's notes (Nov 28): black/white mode switch (done: html.light flips the page, images keep colors), custom cursor switch (done), phone menu with every page (done), phone ZS glitch (fixed v362 from his 3 screen recordings: on phones the logo is pinned to the live slot of the section on screen and fades, so it never crosses text), Settings panel (v362: gear in the menu bar + Settings in the phone menu; theme Black default/White, text size, custom cursor default on, 3D scene, animations, smooth scrolling, reset; saved per device in localStorage zs-settings), Portfolio "Our clients" as interactive boxes with logo, name, site link, the Ryder Ziman page must be "the coolest shit of all time", and he asked about other ways to get his photos on Google (besides TikTok, Insta, FB, YouTube, zimansites). Next: Portfolio, About, Help, Get started, Affiliates, Legal, Ryder Ziman page.
 
 ## To do next (Ryder, Nov 28)
