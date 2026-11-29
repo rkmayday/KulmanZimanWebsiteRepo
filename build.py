@@ -175,7 +175,7 @@ NAV = [("home", "/", "Home"), ("products", "/products", "Pricing"), ("about", "/
 ORG = {
     "@context": "https://schema.org", "@type": "Organization", "name": "Ziman Sites", "url": SITE,
     "logo": f"{SITE}/logo-512.png", "email": EMAIL, "foundingDate": "2026-11-12",
-    "founder": [{"@type": "Person", "name": "Ryder Ziman"}],
+    "@id": f"{SITE}/#org", "founder": [{"@type": "Person", "@id": f"{SITE}/ryderziman#person", "name": "Ryder Ziman", "url": f"{SITE}/ryderziman"}],
 }
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' "
         "fill='%23071648'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23d4af37' text-anchor='middle'%3EKZ%3C/text%3E%3C/svg%3E")
