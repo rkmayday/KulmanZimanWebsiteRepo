@@ -63,14 +63,12 @@ const ART = {
   vortex: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
     threads(x,p,PH?10000:13000,(px,py)=>Math.atan2(py-cy,px-W/2)+1.85+noise(px/W*2.5,py/H*2.5)*.35,fade(W/2,cy,.05,.24),110);edge(x,p);`,
   // 7 RIDGES: stacked lines like a sound wave or a mountain range, lifted by the ZS, which is cut out of them
-  ridges: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();const f=blurMap(p,L*.08),A=L*.16,rows=PH?150:110,st=3*K;
-    for(let r=0;r<rows;r++){const y0=H*.04+r*(H*.92/rows);x.beginPath();let first=true;
-      for(let px=0;px<=W;px+=st){const q=(Math.min(H-1,Math.max(0,y0|0))*W+(px|0))*4+3,lift=(f[q]||0)/255*A+Math.max(0,noise(px/W*5,r*.11))*A*.18*Math.max(0,1-Math.abs(px-W/2)/W*1.6);const y=y0-lift;
+  ridges: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();const f=blurMap(p,L*.1),A=L*.3,rows=PH?120:85,st=3*K;
+    for(let r=0;r<rows;r++){const y0=H*.03+r*(H*.94/rows),row=Math.min(H-1,y0|0);x.beginPath();let first=true;
+      for(let px=0;px<=W;px+=st){const y=y0-(f[(row*W+Math.min(W-1,px|0))*4+3]/255)*A-noise(px/W*4,r*.13)*A*.04;
         if(x.isPointInPath(p,px,y)){first=true;continue}first?x.moveTo(px,y):x.lineTo(px,y);first=false}
-      x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fillStyle='#050506';x.fill();x.lineWidth=1.3*K;x.strokeStyle='rgba(255,255,255,'+(.25+.55*Math.max(0,1-Math.abs(y0-cy)/H*2.2))+')';
-      x.beginPath();first=true;for(let px=0;px<=W;px+=st){const q=(Math.min(H-1,Math.max(0,y0|0))*W+(px|0))*4+3,lift=(f[q]||0)/255*A+Math.max(0,noise(px/W*5,r*.11))*A*.18*Math.max(0,1-Math.abs(px-W/2)/W*1.6);const y=y0-lift;
-        if(x.isPointInPath(p,px,y)){first=true;continue}first?x.moveTo(px,y):x.lineTo(px,y);first=false}x.stroke()}
-    x.fillStyle='#050506';x.fill(p);edge(x,p);`,
+      x.lineWidth=1.4*K;x.strokeStyle='rgba(255,255,255,'+(.18+.6*Math.max(0,1-Math.abs(y0-cy)/H*2))+')';x.stroke()}
+    edge(x,p);`,
   // 8 BURST: light speed. Threads shoot outward from the ZS
   burst: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
     threads(x,p,PH?11000:14000,(px,py)=>Math.atan2(py-cy,px-W/2)+noise(px/W*3,py/H*3)*.12,fade(W/2,cy,.04,.4),70);
@@ -79,7 +77,7 @@ const ART = {
   // 9 FIELD: magnetic field lines that wrap around the letters like the ZS is pulling on them
   field: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();const f=blurMap(p,L*.12),F=(px,py)=>f[((py|0)*W+(px|0))*4+3]||0;
     threads(x,p,PH?10000:13000,(px,py)=>{const gx=F(px+4*K,py)-F(px-4*K,py),gy=F(px,py+4*K)-F(px,py-4*K),m=Math.hypot(gx,gy),n=noise(px/W*2,py/H*2)*1.6;
-      return m>1.5?Math.atan2(gy,gx)+Math.PI/2+n*.08:n},(px,py)=>.06+F(px,py)/255*.5+fade(W/2,cy,0,.12)(px,py),120);edge(x,p);`,
+      const w=Math.min(1,m/25)*2.2,vx=Math.cos(n)+(m?-gy/m*w:0),vy=Math.sin(n)+(m?gx/m*w:0);return Math.atan2(vy,vx)},fade(W/2,cy,.05,.24),110);edge(x,p);`,
   // 10 STORM: tighter, wilder currents with a few bright streaks
   storm: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
     threads(x,p,PH?12000:16000,(px,py)=>noise(px/W*6,py/H*6)*2.2+noise(py/H*2,px/W*2)*1.2,(px,py)=>rnd()<.03?.7:fade(W/2,cy,.04,.2)(px,py),80);
