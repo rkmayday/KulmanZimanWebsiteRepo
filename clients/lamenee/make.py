@@ -94,6 +94,18 @@ h2 em,h1 em{{font-style:italic}}
 .marq span{{font:300 clamp(1.6rem,3vw,2.4rem) var(--serif);font-style:italic}}
 .marq i{{width:7px;height:7px;border-radius:50%;background:var(--cream);opacity:.5}}
 @keyframes mq{{to{{transform:translateX(-100%)}}}}
+/* numbers: true facts about LAMENEE (no invented results), counted up as they arrive; then "Trusted by" with Novig */
+.nums{{background:var(--ink);color:var(--cream);padding:110px 0 100px}}
+.nums .k{{color:rgba(246,239,232,.55)}}
+.ng{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:50px;border-top:1px solid rgba(246,239,232,.14)}}
+.nb{{padding:34px 26px 10px 0;border-right:1px solid rgba(246,239,232,.1)}}
+.nb:last-child{{border-right:0}}
+.nb b{{display:block;font:300 clamp(4rem,9vw,7.5rem)/.9 var(--serif);letter-spacing:-.03em}}
+.nb span{{display:block;margin-top:14px;font:400 15px/1.4 var(--sans);color:rgba(246,239,232,.68);max-width:18ch}}
+.trust{{display:flex;align-items:center;gap:28px;margin-top:70px;padding-top:34px;border-top:1px solid rgba(246,239,232,.14);flex-wrap:wrap}}
+.trust .k{{margin:0}}
+.trust .logo{{font:500 clamp(1.6rem,3vw,2.2rem)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.9}}
+@media (max-width:860px){{.ng{{grid-template-columns:repeat(2,minmax(0,1fr))}}.nb:nth-child(2){{border-right:0}}}}
 /* philosophy */
 .phil{{padding:150px 0 120px}}
 .phil .big{{font:300 clamp(2.2rem,5vw,4.4rem)/1.08 var(--serif);max-width:20ch;margin:22px 0 0}}
@@ -179,6 +191,17 @@ footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-siz
 
 <div class="marq" aria-hidden="true"><div class="tr">{marq}</div><div class="tr">{marq}</div></div>
 
+<section class="nums" aria-label="LAMENEE in numbers"><div class="wrap">
+  <p class="k rv">LAMENEE in numbers</p>
+  <div class="ng">
+    <div class="nb rv"><b data-n="16">16</b><span>types of creative talent under one roof</span></div>
+    <div class="nb rv"><b data-n="1">1</b><span>point of contact for everything</span></div>
+    <div class="nb rv"><b data-n="1">1</b><span>in-house podcast studio, ours</span></div>
+    <div class="nb rv"><b data-n="8">8</b><span>steps, from strategy to analytics</span></div>
+  </div>
+  <div class="trust rv"><p class="k">Trusted by</p><span class="logo">Novig</span></div>
+</div></section>
+
 <section class="phil"><div class="wrap">
   <p class="k rv">Our philosophy</p>
   <p class="big" id="big">You focus on what you do best, and we take care of the rest.</p>
@@ -259,6 +282,10 @@ footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-siz
   function onS(){{var r=big.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.4)));ws.forEach(function(s,i){{s.classList.toggle('on',reduce||i<p*ws.length*1.15)}});
     var q=steps.getBoundingClientRect(),pp=Math.max(0,Math.min(1,(innerHeight*.75-q.top)/q.height));steps.style.setProperty('--p',pp.toFixed(3));st.forEach(function(s,i){{s.classList.toggle('on',reduce||pp>=i/st.length)}})}}
   onS();addEventListener('scroll',onS,{{passive:true}});addEventListener('resize',onS);
+  /* numbers count up when they come into view */
+  var cio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(!e.isIntersecting)return;cio.unobserve(e.target);var to=+e.target.dataset.n,t0=performance.now();if(reduce)return;
+    (function st(n){{var k=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}})(t0)}})}},{{threshold:.5}});
+  $$('[data-n]').forEach(function(b){{b.textContent=reduce?b.dataset.n:'0';cio.observe(b)}});
   /* build your crew */
   var cn=$('#cn'),cl=$('#cl'),cul=$('#cul'),one=$('#one');
   function crew(){{var on=$$('.chip.on');cn.textContent=on.length;cl.textContent=on.length===1?'role on your team':'roles on your team';
