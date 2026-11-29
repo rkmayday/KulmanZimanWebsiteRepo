@@ -529,6 +529,9 @@ def bust(html):
     return re.sub(r'(/assets/[\w./-]+\.(?:css|js|jpg|jpeg|png|webp|svg))"', fix, html)
 
 
+SWAP = {'index': 'zs-draft', 'products': 'zs-pricing', 'about': 'zs-about', 'portfolio': 'zs-portfolio', 'affiliates': 'zs-affiliates', 'help': 'zs-help', 'legal': 'zs-legal', 'ryderziman': 'zs-ryder'}
+
+
 def build(preview=False, theme="royal"):
     th = THEMES[theme]
     if "base" in th:   # a variant of another theme: its settings, plus these extra replacements applied after the base's
@@ -585,6 +588,24 @@ def build(preview=False, theme="royal"):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(lock_vh(html))
         print("built", out.relative_to(ROOT))
+    # THE REDESIGN IS THE SITE: each new page (built above as /samples/zs-*) replaces the old page at its real address,
+    # with that page's search title, description, link preview and structured data, and links between the new pages
+    if not preview:
+        for live, draft in SWAP.items():
+            m = re.match(r"---\n(.*?)\n---\n", (SRC / "pages" / f"{live}.html").read_text(), re.S)
+            meta = dict(line.split(": ", 1) for line in m.group(1).splitlines())
+            ht = head_tags(meta)
+            seo = ht[:ht.index('<link rel="icon"')] + re.search(r'<script type="application/ld\+json">.*?</script>\n', ht, re.S).group(0)
+            html = (out_dir / "samples" / f"{draft}.html").read_text()
+            html = re.sub(r"<title>.*?</title>\n?", "", html, count=1, flags=re.S)
+            html = re.sub(r'<meta name="(description|robots)"[^>]*>\n?', "", html)
+            html = re.sub(r'<p class="draft">.*?</p>\n?', "", html, flags=re.S)
+            vp = re.search(r'<meta name="viewport"[^>]*>\n?', html)
+            html = html[:vp.end()] + seo + html[vp.end():] if vp else html.replace("<head>", "<head>" + seo, 1)   # after charset and viewport
+            for l2, d2 in SWAP.items():
+                html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + ("" if mm.group(2) == '"' else "") + mm.group(2) if mm.group(2) == '#' else 'href="' + ("/" if l2 == "index" else "/" + l2) + '"', html)
+            (out_dir / f"{live}.html").write_text(html)
+            print("live", live, "<-", draft)
     # photo pages: one page per photo of Ryder, the photo filling the screen, so they can show up in Google Images
     # when someone searches "Ryder Ziman". Not in any menu; they are in the sitemap (with their images).
     if not preview:
