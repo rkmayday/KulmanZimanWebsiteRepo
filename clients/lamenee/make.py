@@ -36,7 +36,7 @@ HTML = f'''<!doctype html>
 <style>
 :root{{--cream:#f6efe8;--rose:#b4233c;--rose2:#e8607a;--cream2:#efe5da;--ink:#0b0b0b;--mut:#6d655e;--line:rgba(11,11,11,.12);--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,-apple-system,sans-serif}}
 *{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}
-body{{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}}
+body{{margin:0;background:var(--cream);color:var(--ink);font:500 20px/1.55 var(--serif);overflow-x:clip}}
 img{{max-width:100%;display:block}}a{{color:inherit}}
 .wrap{{width:min(1180px,100%);margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right))}}
 .k{{font:500 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}}
@@ -270,6 +270,35 @@ h2 em{{color:var(--rose)}}.studio h2 em,.nums h2 em{{color:var(--rose2)}}
 .btn:hover{{box-shadow:0 18px 40px -18px rgba(180,35,60,.55)}}
 .phil .big span.on:last-child,.phil .big span.on:nth-last-child(2){{color:var(--rose)}}
 ::selection{{background:var(--rose);color:#fff}}
+
+/* fancy type: paragraphs in the serif, labels stay in the thin caps; headings rise in letter by letter */
+p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{{font-family:var(--serif);font-weight:500;font-size:1.12em}}
+.cta input,.cta textarea{{font-family:var(--serif);font-size:19px}}
+h2{{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}}
+h2 .ch2{{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}}
+h2.in .ch2,h2.rv.in .ch2{{opacity:1;transform:none;filter:none}}
+h2 .wd{{display:inline-block;white-space:nowrap}}
+/* cursor: a rose dot, a glass ring that trails it, and a glow that lights what it passes over */
+@media (hover:hover) and (pointer:fine){{
+  html.cur,html.cur *{{cursor:none!important}}
+  .c-dot,.c-ring,.c-glow{{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;will-change:transform}}
+  .c-dot{{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--rose)}}
+  .c-ring{{width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;
+    transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s;
+    font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}}
+  .c-ring span{{opacity:0;transition:opacity .25s}}
+  .c-ring.big{{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(180,35,60,.12);border-color:var(--rose)}}
+  .c-ring.say{{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--rose);border-color:var(--rose)}}.c-ring.say span{{opacity:1}}
+  .c-ring.dark{{border-color:var(--cream)}}
+  .c-glow{{width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;z-index:1;mix-blend-mode:soft-light;
+    background:radial-gradient(closest-side,rgba(232,96,122,.55),rgba(232,96,122,.18) 45%,transparent 72%);transition:opacity .4s}}
+  /* dark panels get their own spotlight that follows the cursor */
+  .nums,.studio,.card,.opt.main,.marq{{position:relative;isolation:isolate}}
+  .nums::before,.studio::before,.card::before,.opt.main::before{{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:var(--sv,0);transition:opacity .4s;
+    background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(232,96,122,.22),transparent 60%)}}
+  .chip,.btn,.ft,.opt{{transition-property:transform,background,color,border-color,box-shadow}}
+}}
+@media (prefers-reduced-motion:reduce){{h2 .ch2{{opacity:1;transform:none;filter:none;transition:none}}}}
 </style>
 </head>
 <body>
@@ -417,6 +446,36 @@ h2 em{{color:var(--rose)}}.studio h2 em,.nums h2 em{{color:var(--rose2)}}
   /* contact (preview) */
   $('#form').addEventListener('submit',function(e){{e.preventDefault();var f=e.target;for(var i=0;i<f.elements.length;i++){{var el=f.elements[i];if((el.required&&!el.value.trim())||(el.type==='email'&&el.value&&!el.checkValidity())){{el.focus();el.reportValidity&&el.reportValidity();return}}}}
     f.querySelector('.sent').textContent='Thank you. This is a preview, so nothing was sent yet.';}});
+}})();
+</script>
+<script>
+(function(){{
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* headings: split into letters (kept as words so lines wrap cleanly) */
+  [].forEach.call(document.querySelectorAll('h2'),function(h){{var n=0;h.setAttribute('aria-label',h.textContent.replace(/\\s+/g,' ').trim());
+    (function walk(el){{[].slice.call(el.childNodes).forEach(function(nd){{if(nd.nodeType===3){{var f=document.createDocumentFragment();nd.textContent.split(/(\\s+)/).forEach(function(w){{if(!w)return;if(/^\\s+$/.test(w)){{f.appendChild(document.createTextNode(' '));return}}
+      var wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');[].forEach.call(w,function(c){{var s=document.createElement('span');s.className='ch2';s.style.setProperty('--c',n++);s.textContent=c;wd.appendChild(s)}});f.appendChild(wd)}});nd.replaceWith(f)}}
+      else if(nd.nodeType===1)walk(nd)}})}})(h);
+    if(!h.classList.contains('rv')){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.2}});io.observe(h)}}}});
+  if(!fine||reduce)return;
+  document.documentElement.classList.add('cur');
+  var dot=document.createElement('div'),ring=document.createElement('div'),glow=document.createElement('div');dot.className='c-dot';ring.className='c-ring';glow.className='c-glow';ring.innerHTML='<span></span>';
+  document.body.append(glow,ring,dot);var lab=ring.firstChild;
+  var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,gx=x,gy=y,moved=false;
+  addEventListener('pointermove',function(e){{x=e.clientX;y=e.clientY;moved=true;
+    var t=e.target,hot=t.closest('a,button,.chip,.ft,.opt,input,textarea'),say=t.closest('.wall,.reel')?'Watch':t.closest('.chip')?'Add':t.closest('.phone')?'Scroll':'';
+    ring.classList.toggle('say',!!say);lab.textContent=say;ring.classList.toggle('big',!!hot&&!say);
+    ring.classList.toggle('dark',!!t.closest('.nums,.studio,.card,.opt.main,.marq,.sc.dk,footer'));
+    var sp=t.closest('.nums,.studio,.card,.opt.main');[].forEach.call(document.querySelectorAll('.nums,.studio,.card,.opt.main'),function(el){{el.style.setProperty('--sv',el===sp?1:0)}});
+    if(sp){{var r=sp.getBoundingClientRect();sp.style.setProperty('--sx',(x-r.left)+'px');sp.style.setProperty('--sy',(y-r.top)+'px')}}
+  }},{{passive:true}});
+  document.addEventListener('mouseleave',function(){{dot.style.opacity=ring.style.opacity=glow.style.opacity=0}});
+  document.addEventListener('mouseenter',function(){{dot.style.opacity=ring.style.opacity=glow.style.opacity=1}});
+  /* magnetic buttons */
+  [].forEach.call(document.querySelectorAll('.btn'),function(b){{b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
+    b.addEventListener('pointerleave',function(){{b.style.transform=''}})}});
+  (function loop(){{requestAnimationFrame(loop);rx+=(x-rx)*.18;ry+=(y-ry)*.18;gx+=(x-gx)*.08;gy+=(y-gy)*.08;
+    dot.style.transform='translate('+x+'px,'+y+'px)';ring.style.transform='translate('+rx+'px,'+ry+'px)';glow.style.transform='translate('+gx+'px,'+gy+'px)';glow.style.opacity=moved?1:0}})();
 }})();
 </script>
 </body>
