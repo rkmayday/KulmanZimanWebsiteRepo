@@ -70,7 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => { real = 1; }, 4000);   // never hold anyone on the loader longer than this
   const finish = () => { if (finished) return; finished = true; try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} root.classList.remove('loading'); ld.classList.add('out'); scrollTo(0, 0);
     dispatchEvent(new Event('zs:shown')); setTimeout(() => ld.remove(), 1100); };
-  const tickL = now => { const minT = Math.min(1, (now - tStart) / 900); shown += (Math.min(real, minT) - shown) * .12; if (real >= 1 && minT >= 1 && shown > .995) shown = 1;
+  let lastL = 0; const tickL = now => { const minT = Math.min(1, (now - tStart) / 900), dt = Math.min(.1, lastL ? (now - lastL) / 1000 : .016); lastL = now;
+    shown += (Math.min(real, minT) - shown) * (1 - Math.pow(.88, dt * 60)); if (real >= 1 && minT >= 1 && shown > .96) shown = 1;   // eases by time, not frames, so a busy page can't stall it
     $('.ld-n').textContent = Math.round(shown * 100); ld.style.setProperty('--lp', shown.toFixed(3));
     if (shown >= 1) setTimeout(finish, 180); else requestAnimationFrame(tickL); };
   if (reduce) { real = 1; } if (!finished) requestAnimationFrame(tickL);
