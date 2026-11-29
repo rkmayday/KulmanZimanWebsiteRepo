@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v378).
+Last updated: Nov 29, 2026 (after v379).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v378).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v378.**
+- **Latest version: v379.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -100,6 +100,7 @@ Last updated: Nov 29, 2026 (after v378).
 - Ironpath rebuilt from scratch (v375; Ryder: the old one was terrible): chrome 3D kettlebell opening (three.js in the page), counting stats, 3-phase method rail, live week builder, memberships, free-week form. No film any more.
 - v376: affiliates 3D = referral network (chrome core, a node per referral linked with light pulses); client card flip swaps faces at the exact halfway point of an even turn; white mode keeps logos, previews and 3D in their real colors (Ryder: exactly the same as dark mode).
 - v377: home industry cards use the row list (like the old site) on any window under 1024px (full screen keeps the wide hover cards), not only phones; the wide hover cards only where they fit. Joule's row is tall with its demo showing. 5 extra wallpaper sets in branding/wallpapers/sets (make-sets.js).
+- v379: Ironpath opening is now a barbell that scroll loads plate by plate (25/20/15 kg a side, 'On the bar' readout 20 to 140 kg), then it stands upright on the right (desktop) or lifts to the top (phone). The outlined Ironpath word is centered and always fits. Wallpapers: branding/wallpapers/make-art.js (25 pieces, 2x res; phone ZS lower middle, laptop ZS centered). Ryder liked Flow and Fog best.
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
