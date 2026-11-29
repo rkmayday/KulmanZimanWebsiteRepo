@@ -102,16 +102,91 @@ h2 em,h1 em{font-style:italic}
 @keyframes li{from{opacity:0;transform:translateX(-10px)}}
 .card .one{margin-top:22px;font:300 1.3rem/1.3 var(--serif);font-style:italic}
 @media (max-width:860px){.crew .g{grid-template-columns:1fr}.card{position:relative;top:0}}
-/* process: a rail fills as you scroll and each step lights up */
-.proc{padding:130px 0}
-.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
-.steps::after{content:"";position:absolute;left:0;top:0;height:1px;background:var(--ink);width:calc(var(--p,0) * 100%);transition:width .2s linear}
-.st{padding:30px 26px 34px 0;opacity:.28;transition:opacity .6s}.st.on{opacity:1}
-.st .sn{font:500 11px var(--sans);letter-spacing:.24em;color:var(--mut)}
-.st h3{font-size:2rem;margin:10px 0 8px}.st p{margin:0;color:var(--mut);font-size:15px}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
+/* process: pinned. Scroll walks a takeover through 8 steps; the phone shows each one happening */
+.proc{height:560svh;position:relative}
+.pp{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,110px);align-items:center}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:4px;counter-reset:s}
+.st{display:grid;grid-template-columns:44px 1fr;column-gap:10px;padding:10px 0;opacity:.25;transition:opacity .5s}
+.st .sn{font:500 11px var(--sans);letter-spacing:.24em;color:var(--mut);padding-top:12px}
+.st h3{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+.st p{grid-column:2;margin:0;color:var(--mut);font-size:15px;max-width:40ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .5s,margin .5s}
+.st.on{opacity:1}.st.on h3{transform:scale(1.06)}.st.on p{max-height:80px;opacity:1;margin-top:6px}
+.bar8{height:2px;background:var(--line);margin-top:26px;position:relative;max-width:420px}.bar8 i{position:absolute;inset:0 auto 0 0;background:var(--ink);width:calc(var(--q,0) * 100%)}
+/* the phone */
+.phone{position:relative;width:clamp(250px,24vw,330px);aspect-ratio:9/19.3;border-radius:52px;background:#0b0b0b;padding:11px;box-shadow:0 60px 120px -50px rgba(0,0,0,.65),inset 0 0 0 1.5px #2a2a2a;
+  transform:perspective(1400px) rotateY(calc(-12deg + var(--q,0) * 24deg)) rotateX(4deg)}
+.phone::before{content:"";position:absolute;left:50%;top:22px;width:30%;height:26px;border-radius:20px;background:#000;translate:-50% 0;z-index:5}
+.scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--cream)}
+.sc{position:absolute;inset:0;padding:64px 20px 24px;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);font:400 13px/1.35 var(--sans);color:var(--ink)}
+.sc.on{opacity:1;transform:none}
+.sc .hd{font:500 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.sc .tt{font:300 1.7rem/1.05 var(--serif);margin:8px 0 16px}
+.sc.dk{background:#0b0b0b;color:var(--cream)}.sc.dk .hd{color:rgba(246,239,232,.5)}
+/* 1 strategy: a plan whose boxes tick */
+.ck{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ck b{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--ink);flex:none;display:grid;place-items:center}
+.ck b::after{content:"";width:8px;height:4px;border:solid var(--cream);border-width:0 0 2px 2px;rotate:-45deg;translate:0 -1px;opacity:0}
+.sc.on .ck b{animation:tick .3s forwards;animation-delay:calc(.35s + var(--d) * .45s)}
+.sc.on .ck b::after{animation:fi .2s forwards;animation-delay:calc(.45s + var(--d) * .45s)}
+@keyframes tick{to{background:var(--ink)}}@keyframes fi{to{opacity:1}}
+/* 2 brainstorm: notes stick on */
+.notes{position:relative;height:72%}
+.nt{position:absolute;width:56%;padding:14px 12px;border-radius:6px;font:400 1.15rem/1.1 var(--serif);font-style:italic;box-shadow:0 12px 24px -14px rgba(0,0,0,.5);opacity:0;transform:scale(.6) rotate(var(--r))}
+.sc.on .nt{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.2s + var(--d) * .3s)}
+@keyframes pop{to{opacity:1;transform:scale(1) rotate(var(--r))}}
+/* 3 scripting: lines type in */
+.scrip p{margin:0 0 10px;font:400 12px/1.45 "Courier New",monospace;white-space:nowrap;overflow:hidden;width:0}
+.sc.on .scrip p{animation:type .9s steps(26) forwards;animation-delay:calc(.2s + var(--d) * .8s)}
+@keyframes type{to{width:100%}}
+.scrip .sl{font-weight:700}.scrip .ch{padding-left:30%}
+/* 4 talent: casting cards deal out */
+.cards{position:relative;height:66%;margin-top:6px}
+.cd{position:absolute;inset:0 6% 6% 6%;border-radius:22px;background:var(--bg);color:var(--fg);padding:18px;display:grid;align-content:end;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transform:translateX(130%) rotate(12deg)}
+.cd::before{content:"";position:absolute;left:50%;top:18%;width:38%;aspect-ratio:1;border-radius:50%;translate:-50% 0;background:var(--fg);opacity:.16;box-shadow:0 80px 0 30px var(--fg)}
+.cd b{font:300 1.6rem var(--serif);position:relative}.cd span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;position:relative}
+.sc.on .cd{animation:deal .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--d) * .5s)}
+@keyframes deal{to{transform:translate(calc(var(--d) * 7px),calc(var(--d) * -7px)) rotate(calc(var(--d) * -3deg))}}
+/* 5 filming: a viewfinder */
+.vf{position:absolute;inset:52px 14px 20px;border-radius:24px;background:radial-gradient(80% 60% at 50% 45%,#3a332c,#0b0b0b)}
+.vf i{position:absolute;width:22px;height:22px;border-color:var(--cream);border-style:solid;opacity:.8}
+.vf .a{left:12px;top:12px;border-width:2px 0 0 2px}.vf .b{right:12px;top:12px;border-width:2px 2px 0 0}.vf .c{left:12px;bottom:12px;border-width:0 0 2px 2px}.vf .d{right:12px;bottom:12px;border-width:0 2px 2px 0}
+.vf .fo{left:50%;top:46%;width:64px;height:64px;translate:-50% -50%;border:1.5px solid #ffd66b;border-radius:6px;animation:fo 1.6s ease-in-out infinite}
+@keyframes fo{50%{transform:scale(.82)}}
+.vf .rec{position:absolute;left:16px;top:44px;font:500 11px var(--sans);letter-spacing:.14em;display:flex;gap:7px;align-items:center}
+.vf .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:blink 1s infinite}
+.vf .tc{position:absolute;right:16px;top:44px;font:500 11px "Courier New",monospace}
+.vf .gr{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33%,rgba(255,255,255,.12) 33%,rgba(255,255,255,.12) calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,rgba(255,255,255,.12) 66%,rgba(255,255,255,.12) calc(66% + 1px),transparent calc(66% + 1px)),linear-gradient(transparent 33%,rgba(255,255,255,.12) 33%,rgba(255,255,255,.12) calc(33% + 1px),transparent calc(33% + 1px),transparent 66%,rgba(255,255,255,.12) 66%,rgba(255,255,255,.12) calc(66% + 1px),transparent calc(66% + 1px))}
+.vf .sp{position:absolute;left:16px;bottom:16px;font:500 10px var(--sans);letter-spacing:.18em;opacity:.7}
+/* 6 editing: a timeline with a moving playhead */
+.pv{height:42%;border-radius:16px;background:linear-gradient(135deg,#2b2622,#0b0b0b);position:relative;overflow:hidden}
+.pv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%) -100% 0/200% 100%;animation:sh 2.4s linear infinite}
+@keyframes sh{to{background-position:100% 0}}
+.tl{position:relative;margin-top:16px;display:grid;gap:7px}
+.tr2{display:flex;gap:4px;height:22px}.tr2 i{border-radius:5px;background:var(--c);flex:var(--f)}
+.ph{position:absolute;top:-6px;bottom:-6px;width:2px;background:#ff3b30;left:0}
+.sc.on .ph{animation:ph 3s linear infinite}
+@keyframes ph{to{left:100%}}
+/* 7 publishing: a month fills with posts */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal i{aspect-ratio:1;border-radius:7px;border:1px solid var(--line);position:relative}
+.cal i.p::after{content:"";position:absolute;inset:3px;border-radius:5px;background:var(--ink);transform:scale(0)}
+.sc.on .cal i.p::after{animation:drop .35s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.2s + var(--d) * .12s)}
+@keyframes drop{to{transform:scale(1)}}
+.toast{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--cream);font-size:12px;opacity:0;transform:translateY(10px)}
+.sc.on .toast{animation:up .5s 1.8s forwards}
+/* 8 analytics: a line draws, bars grow */
+.ch svg{width:100%;height:auto;overflow:visible}
+.ch path{fill:none;stroke:var(--cream);stroke-width:3;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400}
+.sc.on .ch path{animation:draw 1.6s .3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:20px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:rgba(246,239,232,.85);height:var(--h);transform:scaleY(0);transform-origin:bottom}
+.sc.on .bars i{animation:grow .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.5s + var(--d) * .1s)}
+@keyframes grow{to{transform:scaleY(1)}}
+@media (max-width:860px){.proc{height:520svh}.pp{padding-top:86px;align-items:start}.pg{grid-template-columns:1fr;justify-items:center;gap:18px}.pl{width:100%}
+  .pl h2{font-size:2rem}.pl .k{display:none}.steps{margin-top:10px;display:block;position:relative;height:110px}.st{position:absolute;inset:0;opacity:0;padding:0}.st.on{opacity:1}
+  .phone{width:min(56vw,260px);order:-1}.bar8{margin-top:0}}
 /* studio */
 .studio{background:var(--ink);color:var(--cream);padding:130px 0;overflow:hidden}
 .studio .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
@@ -206,11 +281,22 @@ footer img{height:14px;width:auto;filter:invert(1)}footer p{margin:0;font-size:1
   </div>
 </div></section>
 
-<section class="proc" id="process"><div class="wrap">
-  <p class="k rv">From concept to execution</p>
-  <h2 class="rv">Start to <em>finish.</em></h2>
-  <ol class="steps" id="steps"><li class="st" style="--i:0"><span class="sn">01</span><h3>Strategy</h3><p>We learn your business and map out what your social media should do for it.</p></li><li class="st" style="--i:1"><span class="sn">02</span><h3>Brainstorm</h3><p>Ideas, formats and series built around your brand and your audience.</p></li><li class="st" style="--i:2"><span class="sn">03</span><h3>Scripting</h3><p>Our scriptwriters turn the ideas into shoots that are ready to film.</p></li><li class="st" style="--i:3"><span class="sn">04</span><h3>Talent</h3><p>Creators, comedians, models, actors or interviewers, matched to the brief.</p></li><li class="st" style="--i:4"><span class="sn">05</span><h3>Filming</h3><p>Photo, video, drone and podcast production with our own equipment.</p></li><li class="st" style="--i:5"><span class="sn">06</span><h3>Editing</h3><p>Our editors cut every piece for the platform it is going to.</p></li><li class="st" style="--i:6"><span class="sn">07</span><h3>Publishing</h3><p>Posted, scheduled and managed on your accounts.</p></li><li class="st" style="--i:7"><span class="sn">08</span><h3>Analytics</h3><p>We track what performs and feed it back into the next round.</p></li></ol>
-</div></section>
+<section class="proc" id="process"><div class="pp"><div class="wrap pg">
+  <div class="pl"><p class="k">A full takeover, start to finish</p><h2>Watch us <em>take it over.</em></h2>
+    <ol class="steps" id="steps"><li class="st" style="--i:0"><span class="sn">01</span><h3>Strategy</h3><p>We learn your business and map out what your social media should do for it.</p></li><li class="st" style="--i:1"><span class="sn">02</span><h3>Brainstorm</h3><p>Ideas, formats and series built around your brand and your audience.</p></li><li class="st" style="--i:2"><span class="sn">03</span><h3>Scripting</h3><p>Our scriptwriters turn the ideas into shoots that are ready to film.</p></li><li class="st" style="--i:3"><span class="sn">04</span><h3>Talent</h3><p>Creators, comedians, models, actors or interviewers, matched to the brief.</p></li><li class="st" style="--i:4"><span class="sn">05</span><h3>Filming</h3><p>Photo, video, drone and podcast production with our own equipment.</p></li><li class="st" style="--i:5"><span class="sn">06</span><h3>Editing</h3><p>Our editors cut every piece for the platform it is going to.</p></li><li class="st" style="--i:6"><span class="sn">07</span><h3>Publishing</h3><p>Posted, scheduled and managed on your accounts.</p></li><li class="st" style="--i:7"><span class="sn">08</span><h3>Analytics</h3><p>We track what performs and feed it back into the next round.</p></li></ol><div class="bar8"><i></i></div></div>
+  <div class="phone" aria-hidden="true"><div class="scr">
+    <div class="sc on"><p class="hd">01 · Strategy</p><p class="tt">Your social plan</p>
+      <div class="ck" style="--d:0"><b></b>Who you are talking to</div><div class="ck" style="--d:1"><b></b>What to post, and where</div>
+      <div class="ck" style="--d:2"><b></b>How often</div><div class="ck" style="--d:3"><b></b>What success looks like</div></div>
+    <div class="sc"><p class="hd">02 · Brainstorm</p><p class="tt">Ideas on the wall</p><div class="notes"><div class="nt" style="--d:0;--r:-6deg;background:#0b0b0b;color:#f6efe8;left:4%;top:2%">Street series</div><div class="nt" style="--d:1;--r:5deg;background:#ffffff;color:#0b0b0b;left:40%;top:14%">Founder POV</div><div class="nt" style="--d:2;--r:-3deg;background:#e8ddd1;color:#0b0b0b;left:8%;top:36%">Comedy skit</div><div class="nt" style="--d:3;--r:7deg;background:#1c1916;color:#efe5da;left:38%;top:52%">Behind the scenes</div><div class="nt" style="--d:4;--r:-8deg;background:#ffffff;color:#0b0b0b;left:10%;top:70%">LIVE Q&A</div></div></div>
+    <div class="sc"><p class="hd">03 · Scripting</p><p class="tt">Ready to shoot</p><div class="scrip"><p class="sl" style="--d:0">EXT. CITY SIDEWALK - DAY</p><p class="" style="--d:1">HOST stops a stranger.</p><p class="ch" style="--d:2">HOST</p><p class="" style="--d:3">What's the one app you</p><p class="" style="--d:4">can't live without?</p><p class="ch" style="--d:5">STRANGER</p><p class="" style="--d:6">Honestly? ...</p></div></div>
+    <div class="sc"><p class="hd">04 · Talent</p><p class="tt">Casting the crew</p><div class="cards"><div class="cd" style="--d:0;--bg:#0b0b0b;--fg:#f6efe8;z-index:0"><span>On camera</span><b>Host</b></div><div class="cd" style="--d:1;--bg:#e8ddd1;--fg:#0b0b0b;z-index:1"><span>Sketch</span><b>Comedian</b></div><div class="cd" style="--d:2;--bg:#ffffff;--fg:#0b0b0b;z-index:2"><span>Campaign</span><b>Model</b></div></div></div>
+    <div class="sc dk"><p class="hd">05 · Filming</p><div class="vf"><span class="gr"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="fo"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="sp">4K · 60 FPS</span></div></div>
+    <div class="sc dk"><p class="hd">06 · Editing</p><p class="tt">The cut</p><div class="pv"></div><div class="tl"><div class="tr2"><i style="--c:#f6efe8;--f:3"></i><i style="--c:#cbbfae;--f:2"></i><i style="--c:#f6efe8;--f:4"></i></div><div class="tr2"><i style="--c:#8f8172;--f:2"></i><i style="--c:#5a5047;--f:3"></i><i style="--c:#8f8172;--f:3"></i></div><div class="tr2"><i style="--c:#3a332c;--f:5"></i><i style="--c:#3a332c;--f:3"></i></div><span class="ph"></span></div></div>
+    <div class="sc"><p class="hd">07 · Publishing</p><p class="tt">This month</p><div class="cal"><i></i><i class="p" style="--d:0"></i><i></i><i class="p" style="--d:1"></i><i class="p" style="--d:2"></i><i></i><i></i><i></i><i class="p" style="--d:3"></i><i></i><i class="p" style="--d:4"></i><i></i><i class="p" style="--d:5"></i><i></i><i></i><i class="p" style="--d:6"></i><i></i><i class="p" style="--d:7"></i><i></i><i class="p" style="--d:8"></i><i></i><i></i><i class="p" style="--d:9"></i><i></i><i class="p" style="--d:10"></i><i></i><i class="p" style="--d:11"></i><i></i></div><div class="toast">Posts scheduled across your accounts</div></div>
+    <div class="sc dk"><p class="hd">08 · Analytics</p><p class="tt">What's working</p><div class="ch"><svg viewBox="0 0 260 120"><path d="M2 110 C40 100 60 96 90 82 S140 70 165 52 S215 30 258 8"/></svg></div><div class="bars"><i style="--d:0;--h:28%"></i><i style="--d:1;--h:36%"></i><i style="--d:2;--h:33%"></i><i style="--d:3;--h:48%"></i><i style="--d:4;--h:52%"></i><i style="--d:5;--h:61%"></i><i style="--d:6;--h:70%"></i><i style="--d:7;--h:84%"></i></div></div>
+  </div></div>
+</div></div></section>
 
 <section class="studio" id="studio"><div class="wrap g">
   <div><p class="k rv">Our own studio</p><h2 class="rv">The podcast studio is <em>ours.</em></h2>
@@ -271,9 +357,10 @@ footer img{height:14px;width:auto;filter:invert(1)}footer p{margin:0;font-size:1
   /* the philosophy lights up word by word as you scroll */
   var big=$('#big');big.innerHTML=big.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');var ws=$$('#big span');
   /* the process rail fills as you scroll */
-  var steps=$('#steps'),st=$$('.st');
+  var steps=$('#steps'),st=$$('.st'),scs=$$('.sc'),proc=$('#process'),lastAi=-1;
+  var tc=$('#tc'),tcs=0;setInterval(function(){if(!$('.sc.dk.on .vf'))return;tcs++;var f=tcs%30,sec=Math.floor(tcs/30);tc.textContent='00:'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+':'+String(f).padStart(2,'0')},1000/30);
   function onS(){var r=big.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.4)));ws.forEach(function(s,i){s.classList.toggle('on',reduce||i<p*ws.length*1.15)});
-    var q=steps.getBoundingClientRect(),pp=Math.max(0,Math.min(1,(innerHeight*.75-q.top)/q.height));steps.style.setProperty('--p',pp.toFixed(3));st.forEach(function(s,i){s.classList.toggle('on',reduce||pp>=i/st.length)})}
+    var pr=document.getElementById('process').getBoundingClientRect(),q=Math.max(0,Math.min(1,-pr.top/(pr.height-innerHeight))),ai=Math.min(7,Math.floor(q*8));proc.style.setProperty('--q',q.toFixed(3));if(ai!==lastAi){lastAi=ai;st.forEach(function(x,i){x.classList.toggle('on',i===ai)});scs.forEach(function(x,i){x.classList.toggle('on',i===ai)})}}
   onS();addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
   /* numbers count up when they come into view */
   var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var to=+e.target.dataset.n,t0=performance.now();if(reduce)return;
