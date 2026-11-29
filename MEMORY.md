@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v374).
+Last updated: Nov 29, 2026 (after v375).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v374).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v374.**
+- **Latest version: v375.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -97,6 +97,7 @@ Last updated: Nov 29, 2026 (after v374).
 - Ryder's round of draft feedback (Nov 29, v369): menu = main site order (Home, Pricing, About, Portfolio, Affiliates, Help, Legal); Get started = a popup with the 3 packages (data-start), not a page; footer = the live footer in black on every page; Settings has no 3D/Animations switches (always on); white mode shows demo previews light; PHONES: the 3D canvas lives inside the section's own slot and scrolls natively (no fixed layer); showroom = "our top 4 demos" (Home + Portfolio), then all demos; client boxes flip from a still wrapper (no flicker); centerpieces: pricing = page stack, portfolio = chrome laptop cycling demos, about = 3 interlocking rings, help = chrome question mark, affiliates = coins, legal = chrome shield; no 3D repeat at the bottom of non-Home pages; About has NO photo and NO founder bio, just big RYDER (filled) / ZIMAN (outlined via SVG filter, never text-stroke) linking to the profile; /ryderziman draft = ONE screen, no scroll, no 3D/previews/timeline, normal-size name (he did NOT want the big lettering there) and his description paragraph under it (v370; he wants the description there); round outlines drawn as SVG circles (inset shadows render uneven).
 - Phones, Home (v373: ONE ZS that glides from the hero into the backdrop, never swapped; fades out slowly before the showroom and back in after Joule, nothing in between; Joule panel turns as you scroll): the ZS is a huge backdrop on a fixed layer (sized once, never follows the address bar) turning one full revolution top to bottom behind glass cards; the showroom/Joule still draw into their own slots.
 - v374 (Ryder's Nov 29 list): Ember Roast replaced Afterglow in the top-4 showroom (Home + Portfolio); pricing 3D = three chrome pillars (Starter/Professional/Premium, the picked one rises with a ring); About rings follow the whole page (backdrop on phones); client cards: faces swap at mid-flip, 'See the site we built' is the big glowing button, their live site a small link; loader = ZS outline draws, fills, camera flies through it; settings/popup X drawn as SVG; wallpapers in branding/wallpapers (make.js). USAGE: Ryder asked to keep usage low: batch edits, one combined check, few screenshots.
+- Ironpath rebuilt from scratch (v375; Ryder: the old one was terrible): chrome 3D kettlebell opening (three.js in the page), counting stats, 3-phase method rail, live week builder, memberships, free-week form. No film any more.
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
