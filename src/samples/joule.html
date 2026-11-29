@@ -136,9 +136,12 @@ main,.jl-foot{position:relative;z-index:3}
 .jl-nc{position:relative;z-index:1;height:calc(190 * var(--vh, 1vh))}
 .nc-pin{position:sticky;top:var(--navh);height:calc(100 * var(--vh, 1vh) - var(--navh));display:grid;place-items:center;overflow:hidden}
 .nc-big{margin:0;display:grid;justify-items:center;font:900 clamp(2.4rem,14vw,14rem)/.86 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:#0b0b0d;
-  opacity:var(--k,0);filter:blur(calc((1 - var(--k,0)) * 16px));transform:scale(calc(1.22 - var(--k,0) * .22));will-change:filter,transform}
+  opacity:var(--k,0);transform:scale(calc(1.22 - var(--k,0) * .22)) translateZ(0);will-change:opacity,transform;backface-visibility:hidden}
 @media (max-width:760px){.nc-big{font-size:11.2vw}}
-.nc-big span:last-child{color:#fff;filter:url(#jl-ol)}
+.nc-big span:last-child{position:relative;color:#fff;filter:url(#jl-ol)}
+/* the outline is drawn ONCE into an image (a live SVG outline on text this big re-ran every frame: ~1 fps on laptops) */
+.nc-big span.ol-img{filter:none!important;color:transparent}
+.nc-big span.ol-img::after{content:"";position:absolute;left:calc(var(--olp) * -1);top:calc(var(--olp) * -1);width:calc(100% + var(--olp) * 2);height:calc(100% + var(--olp) * 2);background:var(--olimg) 0 0/100% 100% no-repeat;pointer-events:none}
 @media (max-width:760px){.nc-big span:last-child{filter:url(#jl-ol-s)}}
 
 /* ===== the range: all six cans line up (the 3D cans stand in each slot) ===== */
@@ -312,5 +315,27 @@ main,.jl-foot{position:relative;z-index:3}
 <script src="{{ASSETS}}joule-site.js" defer></script>
 <script src="{{ASSETS}}joule.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+/* "No crash.": draw its outline once into an image instead of running the SVG outline filter on every frame */
+(function () {
+  var sp = document.querySelector('.nc-big span:last-child'); if (!sp) return; var lastW = 0;
+  function draw() {
+    if (innerWidth === lastW && sp.classList.contains('ol-img')) return; lastW = innerWidth;
+    sp.classList.remove('ol-img');
+    var cs = getComputedStyle(sp), r = innerWidth <= 760 ? 1.6 : 5, d = Math.min(devicePixelRatio || 1, 2), b = sp.getBoundingClientRect();
+    var sc = b.width / (sp.offsetWidth || b.width) || 1, w = sp.offsetWidth, h = sp.offsetHeight; if (!w || !h) return;
+    var txt = cs.textTransform === 'uppercase' ? sp.textContent.toUpperCase() : sp.textContent;
+    var c = document.createElement('canvas'); c.width = Math.ceil((w + r * 2) * d); c.height = Math.ceil((h + r * 2) * d);
+    var x = c.getContext('2d'); x.scale(d, d); x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    try { if ('letterSpacing' in x) x.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing; } catch (e) {}
+    var m = x.measureText(txt), asc = m.fontBoundingBoxAscent || m.actualBoundingBoxAscent, des = m.fontBoundingBoxDescent || m.actualBoundingBoxDescent;
+    var ox = r + (w - m.width) / 2, oy = r + (h - (asc + des)) / 2 + asc;
+    x.lineJoin = 'round'; x.lineWidth = r * 2; x.strokeStyle = '#fff'; x.strokeText(txt, ox, oy);
+    x.globalCompositeOperation = 'destination-out'; x.fillText(txt, ox, oy);
+    sp.style.setProperty('--olimg', 'url(' + c.toDataURL('image/png') + ')'); sp.style.setProperty('--olp', r + 'px'); sp.classList.add('ol-img');
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { draw(); addEventListener('resize', function () { clearTimeout(draw.t); draw.t = setTimeout(draw, 200); }); });
+})();
+</script>
 </body>
 </html>
