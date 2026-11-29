@@ -413,3 +413,12 @@ html.light .inds{filter:invert(1) hue-rotate(180deg)}
 html.light .inds img{filter:grayscale(1)}
 html.light .inds .idc.open img{filter:none}
 @media (max-width:1024px) and (hover:hover) and (pointer:fine){html.light .inds img{filter:none}}
+/* small desktop window: hovering a row makes that row pop out 15% bigger on every side (nothing else changes color) */
+@media (max-width:1024px) and (hover:hover) and (pointer:fine){
+  .inds{overflow:visible;width:min(100%, calc((100vw - 40px) / 1.15));margin-inline:auto}   /* narrow enough that a row grown 15% still fits the window */
+  .idc,.idc.open{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-radius .45s;transform-origin:50% 50%;overflow:hidden}
+  .idc:first-child{border-radius:24px 24px 0 0}.idc:last-child{border-radius:0 0 24px 24px}
+  .idc:hover{transform:scale(1.15);z-index:3;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 40px 90px -20px rgba(0,0,0,.9)}
+  .idc.open img{opacity:.4}.idc:first-child.open img{opacity:.7}
+}
+@media (max-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.idc:hover{transform:none}}
