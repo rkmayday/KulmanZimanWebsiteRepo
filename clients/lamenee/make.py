@@ -32,9 +32,9 @@ HTML = f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="LAMENEE is a full service social media marketing, creative production and talent agency. You run your business. We handle your social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
 <style>
-:root{{--cream:#f6efe8;--cream2:#efe5da;--ink:#0b0b0b;--mut:#6d655e;--line:rgba(11,11,11,.12);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}}
+:root{{--cream:#f6efe8;--cream2:#efe5da;--ink:#0b0b0b;--mut:#6d655e;--line:rgba(11,11,11,.12);--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,-apple-system,sans-serif}}
 *{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}
 body{{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}}
 img{{max-width:100%;display:block}}a{{color:inherit}}
@@ -48,26 +48,46 @@ h2 em,h1 em{{font-style:italic}}
 .btn.ghost{{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}}
 .rv{{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}}.rv.in{{opacity:1;transform:none}}
 /* nav */
-.nav{{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);transition:background .4s,backdrop-filter .4s}}
+.nav{{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(246,239,232,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s}}
 .nav .wrap{{display:flex;align-items:center;justify-content:space-between;height:78px}}
 .nav img{{height:15px;width:auto}}
 .nav ul{{display:flex;gap:30px;list-style:none;margin:0;padding:0;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}}
 .nav ul a{{text-decoration:none;opacity:.7;transition:opacity .2s}}.nav ul a:hover{{opacity:1}}
 .nav.solid{{background:rgba(246,239,232,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
 @media (max-width:760px){{.nav ul{{display:none}}}}
-/* hero: the wordmark draws open like a curtain, then the line types the part of social media we take off your plate */
-.hero{{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:120px 0 90px}}
-.hero .mark{{width:min(760px,86vw);height:auto;margin:0 auto;clip-path:inset(0 50% 0 50%);animation:open 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}}
+/* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
+   Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
+.hero{{height:230svh;position:relative}}
+.hero .pin{{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}}
+.wall{{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
+  transform:rotateX(calc(28deg * (1 - var(--p,0)))) rotateZ(calc(-11deg * (1 - var(--p,0)))) scale(calc(1.05 + var(--p,0) * 1.6));transform-origin:50% 45%}}
+.col{{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);width:clamp(120px,13vw,190px);flex:none;animation:col 38s linear infinite}}
+.col:nth-child(even){{animation-direction:reverse;margin-top:-12%}}
+@keyframes col{{to{{transform:translateY(-50%)}}}}
+.reel{{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;flex:none;background:var(--bg);color:var(--fg);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}}
+.reel::before{{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,rgba(255,255,255,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}}
+.reel .w{{position:absolute;left:12px;right:12px;top:42%;font:300 clamp(1.15rem,1.9vw,1.7rem)/1 var(--serif);font-style:italic}}
+.reel .t{{position:absolute;left:12px;top:12px;font:500 9px var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.75;display:flex;gap:6px;align-items:center}}
+.reel .t.rec::before{{content:"";width:6px;height:6px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px #ff3b30;animation:blink 1.4s infinite}}
+.reel .ic{{position:absolute;right:10px;bottom:14px;display:grid;gap:12px}}
+.reel .ic svg{{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.85}}
+.reel .bar{{position:absolute;left:12px;right:40px;bottom:16px;height:2px;background:currentColor;opacity:.25;border-radius:2px}}
+.reel .bar i{{display:block;height:100%;width:40%;background:currentColor;animation:pl 6s linear infinite}}
+@keyframes pl{{from{{width:0}}to{{width:100%}}}}
+.veil{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 40% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 52%,rgba(246,239,232,.55) 76%,rgba(246,239,232,0) 100%);opacity:calc(1 - var(--p,0) * 1.6)}}
+@media (max-width:760px){{.veil{{background:radial-gradient(95% 34% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 60%,rgba(246,239,232,.5) 84%,rgba(246,239,232,0) 100%)}}}}
+.hero .front{{position:relative;z-index:2;text-align:center;opacity:calc(1 - var(--p,0) * 2.2);transform:translateY(calc(var(--p,0) * -60px))}}
+.hero .mark{{width:min(720px,84vw);height:auto;margin:0 auto;clip-path:inset(0 50% 0 50%);animation:open 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}}
 @keyframes open{{to{{clip-path:inset(0 0 0 0)}}}}
-.hero .tag{{margin:34px 0 0;font:300 clamp(1.5rem,3.2vw,2.4rem)/1.25 var(--serif);font-style:italic;opacity:0;animation:up 1s 1.6s forwards}}
-.hero .line{{margin:28px auto 0;font:400 clamp(1rem,1.6vw,1.2rem) var(--sans);color:var(--mut);opacity:0;animation:up 1s 1.9s forwards}}
-.hero .line b{{color:var(--ink);font-weight:500;display:inline-block;min-width:7.5ch;text-align:left;border-bottom:1px solid var(--ink)}}
-.hero .acts{{margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up 1s 2.1s forwards}}
+.hero .tag{{margin:26px 0 0;font:300 clamp(1.7rem,3.6vw,2.8rem)/1.15 var(--serif);font-style:italic;opacity:0;animation:up 1s 1.5s forwards}}
+.hero .line{{margin:16px auto 0;font:400 clamp(1rem,1.7vw,1.25rem)/1.4 var(--sans);letter-spacing:.01em;color:var(--mut);opacity:0;animation:up 1s 1.8s forwards}}
+.hero .line b{{color:var(--ink);font:400 1.35em var(--serif);font-style:italic;display:inline-block;transition:opacity .3s,transform .3s}}
+.hero .line b.swap{{opacity:0;transform:translateY(8px)}}
+.hero .acts{{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up 1s 2.05s forwards}}
 @keyframes up{{from{{opacity:0;transform:translateY(16px)}}to{{opacity:1;transform:none}}}}
-.hero .orb{{position:absolute;width:70vmax;aspect-ratio:1;border-radius:50%;left:50%;top:50%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none;transform:translate(var(--ox,0),var(--oy,0));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}}
-.hero .wrap{{position:relative}}
-.cue{{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));translate:-50% 0;width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite}}
+.cue{{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));translate:-50% 0;width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite;z-index:2;opacity:calc(1 - var(--p,0) * 3)}}
 @keyframes drip{{0%{{transform:scaleY(0);transform-origin:top}}50%{{transform:scaleY(1);transform-origin:top}}51%{{transform-origin:bottom}}100%{{transform:scaleY(0);transform-origin:bottom}}}}
+@media (max-width:760px){{.col{{width:30vw}}.wall{{inset:-20% -60%}}.hero .acts .btn{{padding:14px 22px}}}}
 /* talent marquee */
 .marq{{background:var(--ink);color:var(--cream);overflow:hidden;padding:26px 0;white-space:nowrap}}
 .marq .tr{{display:inline-flex;align-items:center;gap:34px;animation:mq 42s linear infinite;padding-right:34px}}
@@ -136,23 +156,25 @@ h2 em,h1 em{{font-style:italic}}
 footer{{background:var(--ink);color:var(--cream);padding:60px 0 calc(40px + env(safe-area-inset-bottom))}}
 footer .wrap{{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}}
 footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-size:13px;opacity:.6}}
-@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}.hero .mark{{clip-path:none}}.hero .tag,.hero .line,.hero .acts{{opacity:1}}.rv{{opacity:1;transform:none}}.marq .tr{{animation:none}}}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}.hero .mark{{clip-path:none}}.hero .tag,.hero .line,.hero .acts{{opacity:1}}.col{{animation:none!important}}.rv{{opacity:1;transform:none}}.marq .tr{{animation:none}}}}
 </style>
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap"><a href="#top" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.png" alt="LAMENEE" width="556" height="78"></a>
 <nav aria-label="Main"><ul><li><a href="#crew">Services</a></li><li><a href="#process">Process</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
 <main id="top">
-<section class="hero" aria-label="LAMENEE">
-  <div class="orb" id="orb" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="k" style="opacity:0;animation:up 1s 1.4s forwards">Social media · Creative production · Talent</p>
-    <h1 style="margin-top:26px"><img class="mark" src="/preview/lamenee-img/wordmark.png" alt="LAMENEE" width="1112" height="156"></h1>
-    <p class="tag">We Bring Your Brand To Life.</p>
-    <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
-    <div class="acts"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#crew">Build your crew</a></div>
+<section class="hero" id="hero" aria-label="LAMENEE">
+  <div class="pin">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="front">
+      <h1><img class="mark" src="/preview/lamenee-img/wordmark.png" alt="LAMENEE" width="1112" height="156"></h1>
+      <p class="tag">We Bring Your Brand To Life.</p>
+      <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
+      <div class="acts"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#crew">Build your crew</a></div>
+    </div>
+    <i class="cue" aria-hidden="true"></i>
   </div>
-  <i class="cue" aria-hidden="true"></i>
 </section>
 
 <div class="marq" aria-hidden="true"><div class="tr">{marq}</div><div class="tr">{marq}</div></div>
@@ -217,9 +239,19 @@ footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-siz
   var nav=$('#nav');function ns(){{nav.classList.toggle('solid',scrollY>30)}}ns();addEventListener('scroll',ns,{{passive:true}});
   var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.18}});$$('.rv').forEach(function(el){{io.observe(el)}});
   /* the hero line cycles through everything they take off your plate */
-  var W={ROT!r},wi=0,rot=$('#rot');if(!reduce)setInterval(function(){{wi=(wi+1)%W.length;rot.style.opacity=0;setTimeout(function(){{rot.textContent=W[wi];rot.style.opacity=1}},250)}},1900);rot.style.transition='opacity .25s';
+  var W={ROT!r},wi=0,rot=$('#rot');if(!reduce)setInterval(function(){{rot.classList.add('swap');setTimeout(function(){{wi=(wi+1)%W.length;rot.textContent=W[wi];rot.classList.remove('swap')}},300)}},2000);
+  /* the wall of reels: their kinds of work, black, cream and white screens */
+  var R=[['Comedy sketch','Comedians'],['Street interview','On the street'],['Drone shot','Aerial'],['Podcast clip','Our studio'],['Product shoot','Photography'],['Behind the scenes','Production'],['TikTok LIVE','Live now'],['Brand film','Videography'],['Model campaign','Talent'],['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production']],
+      C=[['#0b0b0b','#f6efe8'],['#f6efe8','#0b0b0b'],['#ffffff','#0b0b0b'],['#1c1916','#efe5da'],['#e8ddd1','#0b0b0b'],['#2b2622','#f6efe8']],
+      IC='<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></span>',
+      wall=$('#wall'),cols=innerWidth<760?5:9,html='';
+  for(var c=0;c<cols;c++){{var col='';for(var k=0;k<8;k++){{var n=(c*5+k*3)%R.length,cc=C[(c+k*2)%C.length],rec=(c+k)%4===0;
+      col+='<div class="reel" style="--bg:'+cc[0]+';--fg:'+cc[1]+'"><span class="t'+(rec?' rec':'')+'">'+(rec?'Rec':R[n][1])+'</span><span class="w">'+R[n][0]+'</span><span class="bar"><i style="animation-delay:-'+(k*1.3)+'s"></i></span>'+IC+'</div>'}}
+    html+='<div class="col" style="animation-duration:'+(34+(c%3)*8)+'s">'+col+col+'</div>'}}
+  wall.innerHTML=html;
+  var hero=$('#hero');function hp(){{var r=hero.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));hero.style.setProperty('--p',(reduce?0:p).toFixed(3))}}
+  hp();addEventListener('scroll',hp,{{passive:true}});addEventListener('resize',hp);
   /* the light follows the pointer */
-  var orb=$('#orb');if(!reduce&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',function(e){{orb.style.setProperty('--ox',(e.clientX/innerWidth-.5)*18+'vw');orb.style.setProperty('--oy',(e.clientY/innerHeight-.5)*18+'vh')}},{{passive:true}});
   /* the philosophy lights up word by word as you scroll */
   var big=$('#big');big.innerHTML=big.textContent.split(' ').map(function(w){{return '<span>'+w+'</span>'}}).join(' ');var ws=$$('#big span');
   /* the process rail fills as you scroll */
