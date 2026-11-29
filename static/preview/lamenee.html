@@ -276,6 +276,17 @@ h2 .wd{display:inline-block;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){h2 .ch2{opacity:1;transform:none;filter:none;transition:none}}
 /* numbers: thin modern figures (the serif has old-style numbers where 1 looks like I) */
 .nb b,.card .n{font-family:var(--sans)!important;font-weight:200!important;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+/* the pinned takeover section always fits the window height (short laptop windows too) */
+@media (min-width:861px){
+  .pp{padding-top:70px;box-sizing:border-box}
+  .pl h2{font-size:min(clamp(2.8rem,6.4vw,5.6rem),8.5svh)!important}
+  .steps{margin-top:min(34px,2.5svh)}
+  .st{padding:min(10px,.55svh) 0}
+  .st h3{font-size:min(clamp(1.6rem,2.6vw,2.4rem),3.9svh)}
+  .st.on p{max-height:min(90px,14svh);font-size:min(1.12em,2.6svh)}
+  .bar8{margin-top:min(26px,2svh)}
+  .phone{width:min(clamp(250px,24vw,330px),38svh)}
+}
 </style>
 </head>
 <body>
