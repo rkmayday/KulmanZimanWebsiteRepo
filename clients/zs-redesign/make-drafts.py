@@ -1,37 +1,62 @@
 """Ziman Sites redesign: writes the draft pages (src/samples/zs-*.html) with one shared frame (head, loader, menu, footer).
 The home draft (src/samples/zs-draft.html) is hand-written; this script also keeps its menu pointing at the other drafts.
 Run: python3 clients/zs-redesign/make-drafts.py, then build.py. Drafts live at /samples/zs-<page> (noindex, unlinked)."""
-import json
+import json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 J = lambda d: json.dumps(d, separators=(',', ':'))
 def K(d, m=None, at=None):
     return f" data-k='{J(d)}'" + (f" data-km='{J(m)}'" if m else '') + (f' data-at="{at}"' if at else '')
 
-DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'start': 'zs-start', 'ryder': 'zs-ryder'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
+DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'ryder': 'zs-ryder'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
     return '{{P:' + {'pricing': 'products', 'start': 'get-started', 'ryder': 'ryderziman'}.get(page, page) + '}}'
+# links to 'start' carry data-start, so they open the popup
+ORDER = [('home', 'Home'), ('pricing', 'Pricing'), ('about', 'About'), ('portfolio', 'Portfolio'), ('affiliates', 'Affiliates'), ('help', 'Help'), ('legal', 'Legal')]   # the main site's order
+GEAR = '''<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'''
 def nav(cur):
-    items = [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('help', 'Help')]
-    lis = ''.join(f'<li><a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a></li>' for k, n in items)
-    every = [('home', 'Home'), ('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('affiliates', 'Affiliates'), ('help', 'Help'), ('legal', 'Legal')]
-    drawer = ''.join(f'<a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in every)
+    lis = ''.join(f'<li><a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a></li>' for k, n in ORDER)
+    drawer = ''.join(f'<a href="{link(k)}"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, n in ORDER)
     return f'''<header class="nav"><div class="wrap">
   <a class="brand" href="{link('home')}" aria-label="Ziman Sites home"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a>
   <nav aria-label="Main"><ul>{lis}</ul></nav>
-  <div class="nav-r"><button class="gear" data-open-settings aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a class="btn top-cta" href="{link('start')}">Get started</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+  <div class="nav-r"><button class="gear" data-open-settings aria-label="Settings">{GEAR}</button><a class="btn top-cta" href="{{{{P:get-started}}}}" data-start>Get started</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
-<nav class="drawer" aria-label="All pages">{drawer}<button class="drawer-set" data-open-settings>Settings</button><a class="btn" href="{link('start')}">Get started</a></nav>
-<div class="setp" role="dialog" aria-modal="true" aria-label="Settings" hidden><div class="setp-in"><div class="setp-hd"><h2>Settings</h2><button class="setp-x" aria-label="Close settings">×</button></div><p class="set-k">Look</p><div class="set-row"><span><b>Theme</b><small>Black is the default</small></span><div class="seg" role="group" aria-label="Theme"><button data-theme="dark">Black</button><button data-theme="light">White</button></div></div><div class="set-row"><span><b>Text size</b><small>Bigger text on every page</small></span><div class="seg" role="group" aria-label="Text size"><button data-size="m">A</button><button data-size="l">A+</button><button data-size="xl">A++</button></div></div><p class="set-k">Motion</p><div class="set-row"><span><b>Custom cursor</b><small>A dot that inverts what it passes over</small></span><button class="set-sw" data-set="cursor" role="switch" aria-checked="false" aria-label="Custom cursor"><i></i></button></div><div class="set-row"><span><b>3D scene</b><small>The chrome logo and the showroom. Off saves battery</small></span><button class="set-sw" data-set="three" role="switch" aria-checked="false" aria-label="3D scene"><i></i></button></div><div class="set-row"><span><b>Animations</b><small>Titles flying in, floating, reveals</small></span><button class="set-sw" data-set="motion" role="switch" aria-checked="false" aria-label="Animations"><i></i></button></div><div class="set-row"><span><b>Smooth scrolling</b><small>Gentle glide on a mouse wheel or trackpad</small></span><button class="set-sw" data-set="smooth" role="switch" aria-checked="false" aria-label="Smooth scrolling"><i></i></button></div><button class="btn ghost setp-reset">Reset to defaults</button><p class="set-note">Saved on this device.</p></div></div>'''
+<nav class="drawer" aria-label="All pages">{drawer}<button class="drawer-set" data-open-settings>Settings</button><a class="btn" href="{{{{P:get-started}}}}" data-start>Get started</a></nav>
+{SETTINGS}
+{START}'''
+SETTINGS = '''<div class="setp" role="dialog" aria-modal="true" aria-label="Settings" hidden><div class="setp-in"><div class="setp-hd"><h2>Settings</h2><button class="setp-x" aria-label="Close settings">×</button></div><p class="set-k">Look</p><div class="set-row"><span><b>Theme</b><small>Black is the default</small></span><div class="seg" role="group" aria-label="Theme"><button data-theme="dark">Black</button><button data-theme="light">White</button></div></div><div class="set-row"><span><b>Text size</b><small>Bigger text on every page</small></span><div class="seg" role="group" aria-label="Text size"><button data-size="m">A</button><button data-size="l">A+</button><button data-size="xl">A++</button></div></div><p class="set-k">Feel</p><div class="set-row"><span><b>Custom cursor</b><small>A dot that inverts what it passes over</small></span><button class="set-sw" data-set="cursor" role="switch" aria-checked="false" aria-label="Custom cursor"><i></i></button></div><div class="set-row"><span><b>Smooth scrolling</b><small>Gentle glide on a mouse wheel or trackpad</small></span><button class="set-sw" data-set="smooth" role="switch" aria-checked="false" aria-label="Smooth scrolling"><i></i></button></div><button class="btn ghost setp-reset">Reset to defaults</button><p class="set-note">Saved on this device.</p></div></div>'''
+START = '''<div class="stp" role="dialog" aria-modal="true" aria-label="Choose your package" hidden><div class="stp-in">
+  <button class="stp-x" aria-label="Close">×</button>
+  <p class="k" style="justify-content:center;display:flex">Get started</p>
+  <h2>Choose your package.</h2>
+  <p class="stp-sub">Pay once on a secure Whop checkout. Every package includes three rounds of refinement and on-time delivery, or a full refund.</p>
+  <div class="stp-row">
+    <a class="stp-card" href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/" style="--d:0s"><small>1 page</small><b>Starter</b><span class="pr"><sup>$</sup>284</span><span class="ln">A single page that introduces your business and gets people in touch.</span><span class="go">Choose Starter →</span></a>
+    <a class="stp-card best" href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/" style="--d:.06s"><em>Most popular</em><small>2–3 pages</small><b>Professional</b><span class="pr"><sup>$</sup>568</span><span class="ln">A home page plus your services and a contact or booking page.</span><span class="go">Choose Professional →</span></a>
+    <a class="stp-card" href="https://whop.com/checkout/plan_kayas42uF3j2w/" style="--d:.12s"><small>4–7 pages</small><b>Premium</b><span class="pr"><sup>$</sup>994</span><span class="ln">A full business site: services, about, gallery, pricing and more.</span><span class="go">Choose Premium →</span></a>
+  </div>
+  <p class="stp-sub" style="margin-top:18px">Not sure which one? <a href="' + '{{S:zs-about}}' + '#contact">Send us a short brief</a> and we will recommend one before you pay.</p>
+</div></div>'''
 TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
            '<button class="tg" data-tg="cursor" aria-pressed="true" aria-label="Custom cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="lbl">Custom cursor</span><span class="sw"></span></button>')
 def foot():
-    links = ''.join(f'<a href="{link(k)}">{n}</a>' for k, n in [('pricing', 'Pricing'), ('portfolio', 'Portfolio'), ('about', 'About'), ('ryder', 'Ryder Ziman'), ('help', 'Help'), ('legal', 'Legal')])
-    return f'<footer><div class="wrap"><span>© Ziman Sites</span><nav>{links}</nav></div></footer>'
-SCENES = {'ryder': 'founder', 'pricing': 'pages', 'start': 'pages', 'portfolio': 'cloud', 'about': 'about', 'help': 'help', 'affiliates': 'coins', 'legal': 'docs'}   # each page's own 3D centerpiece (the ZS is Home only)
+    site = ''.join(f'<li><a href="{link(k)}">{n}</a></li>' for k, n in [('home', 'Home'), ('pricing', 'Products &amp; Pricing'), ('about', 'About &amp; Contact'), ('portfolio', 'Portfolio'), ('affiliates', 'Affiliate Program'), ('help', 'Help'), ('legal', 'Legal')])
+    return f'''<footer class="zf"><div class="wrap">
+  <div class="zf-grid">
+    <div><a class="zf-brand" href="{link('home')}"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a><p>Custom websites, built to order.</p><p style="margin-top:14px"><a href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></p></div>
+    <div><h3>Site</h3><ul>{site}</ul></div>
+    <div><h3>Founder</h3><ul><li><a href="{link('ryder')}">Ryder Ziman</a></li></ul></div>
+    <div><h3>Order</h3><ul><li><a href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/">Starter Website (1 page)</a></li><li><a href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/">Professional Website (2–3 pages)</a></li><li><a href="https://whop.com/checkout/plan_kayas42uF3j2w/">Premium Website (4–7 pages)</a></li><li><a href="{link('legal')}#refund">Refund policy</a></li><li><a href="{link('legal')}">Legal</a></li></ul></div>
+  </div>
+  <div class="zf-base"><span>© 2026 Ziman Sites. All rights reserved.</span><span>Payments processed securely by Whop.</span></div>
+</div></footer>'''
+SCENES = {'ryder': 'none', 'pricing': 'pages', 'portfolio': 'laptop', 'about': 'rings', 'help': 'question', 'affiliates': 'coins', 'legal': 'shield'}   # each page's own 3D centerpiece (the ZS is Home only)
 def page(title, desc, body, css='', name='page'):
+    body = body.replace('<div class="lslot " aria-hidden="true"></div>', '<div class="cta-space" aria-hidden="true"></div>')
+    body = re.sub(r'(<section class="cta" data-k=\'\{)', r'\1"lo":0,', body)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -194,7 +219,7 @@ def pricing():
 <section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
   <div class="lslot " aria-hidden="true"></div>
   <div class="wrap"><p class="k" style="display:flex;justify-content:center;margin-bottom:16px">Need something else?</p><h2 data-split>Bigger projects, scoped to you.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Need more than seven pages, or something that is not on our list? Tell us what you need and we will let you know if we can build it, and quote it.</p>
-    <div class="actions"><a class="btn" href="{link('start')}">Get a custom quote</a><a class="btn ghost" href="{{{{P:}}}}#start">Send a website brief</a></div></div>
+    <div class="actions"><a class="btn" href="{link('about')}#contact">Get a custom quote</a><a class="btn ghost" href="{{{{P:}}}}#start">Send a website brief</a></div></div>
 </section>
 <script>
 // pricing: the page slider picks the package and its price; tool cards light up under the pointer
@@ -277,16 +302,16 @@ PORT_CSS = '''
 '''
 def portfolio():
     li = ''.join(f'<li data-shot="{s}.jpg?v={v}" data-name="{n}" data-ind="{ind} · {size.split(" · ")[0]}" data-href="{s}"{" data-feat=\"1\"" if i == 0 else ""} data-desc="{d}"><a href="{{{{HOME}}}}samples/{s}"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="" loading="lazy">{n}</a></li>'
-                 for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS))
+                 for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS[:4]))
     cards = ''
     for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS):
         wide = i == 0
         tag = '<span class="tag">★ Featured build</span>' if wide else ''
         cards += (f'<a class="dc rv{" wide" if wide else ""}" style="--ac:{ac};--dl:{(i % 3) * .08:.2f}s" href="{{{{HOME}}}}samples/{s}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="{n} sample website" loading="lazy"></span>'
                   f'<span class="meta">{tag}<small>{ind} · {size}</small><b>{n}</b><p>{d}</p><span class="go">{"Open the flagship" if wide else "Open sample"} →</span></span></a>')
-    boxes = ''.join(f'''<div class="cbox rv" tabindex="0" role="button" aria-label="{n}: show links">
+    boxes = ''.join(f'''<div class="cwrap rv"><div class="cbox" tabindex="0" role="button" aria-label="{n}: show links">
       <div class="face front"><img src="{{{{ASSETS}}}}clients/{s}.webp" alt="{n} logo" width="500" height="512" loading="lazy"><b>{n}</b><small>{dom}</small></div>
-      <div class="face back"><b>{n}</b><p>{about}</p><a class="btn" href="{url}" target="_blank" rel="noopener">Visit {dom} ↗</a><a class="btn ghost" href="{work}">See the site we built</a></div></div>'''
+      <div class="face back"><b>{n}</b><p>{about}</p><a class="btn" href="{url}" target="_blank" rel="noopener">Visit {dom} ↗</a><a class="btn ghost" href="{work}">See the site we built</a></div></div></div>'''
                     for s, n, dom, url, work, about in CLIENTS)
     boxes += f'''<a class="cbox you rv" href="{link('start')}" aria-label="Start your site"><div class="face front"><span>+</span><b>Your business</b><small>Could be next</small></div></a>'''
     body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .7, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
@@ -300,12 +325,12 @@ def portfolio():
   </div></div>
 </section>
 
-<section class="show" id="showroom"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "ring": 1, "dust": .7}, at='top')} style="height:calc(100 * var(--vh, 1vh) * {len(DEMOS)})">
+<section class="show" id="showroom"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "ring": 1, "dust": .7}, at='top')} style="height:calc(100 * var(--vh, 1vh) * 4)">
   <div class="show-pin">
-    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Every demo, one scroll each.</h2></div>
+    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Scroll through our top 4 demos.</h2></div>
     <div class="show-slot" aria-hidden="true"></div>
     <div class="show-info"><div class="wrap">
-      <div><p class="si-count"><b class="si-n">01</b> / {len(DEMOS):02d}<span class="si-feat">Featured</span></p><p class="si-name"><span>{DEMOS[0][1]}</span></p><p class="si-ind">{DEMOS[0][2]}</p><div class="si-bar" aria-hidden="true"></div></div>
+      <div><p class="si-count"><b class="si-n">01</b> / 04<span class="si-feat">Featured</span></p><p class="si-name"><span>{DEMOS[0][1]}</span></p><p class="si-ind">{DEMOS[0][2]}</p><div class="si-bar" aria-hidden="true"></div></div>
       <div><p class="si-desc">{DEMOS[0][4]}</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{{{HOME}}}}samples/joule">Open live demo →</a></div></div>
     </div></div>
     <ul class="show-list">{li}</ul>
@@ -315,7 +340,7 @@ def portfolio():
 
 <section class="grid-sec wrap"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
   <p class="k" style="display:flex;justify-content:center">All demos</p>
-  <h2 style="margin-top:14px" data-split>Pick one and try it.</h2>
+  <h2 style="margin-top:14px" data-split>Now see all of them.</h2>
   <p class="lede">Each one-page demo is exactly what you get with the Starter package. Joule shows what a full Premium site can be.</p>
   <div class="dgrid">{cards}</div>
 </section>
@@ -331,7 +356,7 @@ def portfolio():
 <section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
   <div class="lslot " aria-hidden="true"></div>
   <div class="wrap"><h2 data-split>Like what you see?</h2><p class="lede" style="margin:20px auto 0;text-align:center">Every site is built from scratch around your business, over three rounds of refinement.</p>
-    <div class="actions"><a class="btn" href="{link('start')}">Start your site</a><a class="btn ghost" href="{link('pricing')}">See pricing</a></div></div>
+    <div class="actions"><a class="btn" href="{link('start')}" data-start>Start your site</a><a class="btn ghost" href="{link('pricing')}">See pricing</a></div></div>
 </section>
 <script>
 // portfolio: demo cards tilt toward the pointer; client boxes flip on hover (computers) or tap (phones)
@@ -342,7 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {{
       c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%'); }});
     c.addEventListener('pointerleave', () => {{ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }}); }});
   document.querySelectorAll('.cbox:not(.you)').forEach(b => {{
-    if (fine) {{ b.addEventListener('pointerenter', () => b.classList.add('flip')); b.addEventListener('pointerleave', () => b.classList.remove('flip')); }}
+    const w = b.parentElement;   // hover is read on the still wrapper, not the turning box (the turning box made it flicker)
+    if (fine) {{ w.addEventListener('pointerenter', () => b.classList.add('flip')); w.addEventListener('pointerleave', () => b.classList.remove('flip')); }}
     b.addEventListener('click', e => {{ if (e.target.closest('a')) return; b.classList.toggle('flip'); }});
     b.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); b.classList.toggle('flip'); }} }}); }});
 }});
@@ -358,6 +384,12 @@ ABOUT_CSS = '''
 .ab-hero h1{font-size:clamp(2.6rem,min(6.8vw,12vh),6.8rem);max-width:11ch}
 .ab-hero .col{max-width:min(600px,52%)}
 @media (max-width:760px){.ab-hero .col{max-width:none}}
+.fd2{padding-block:calc(var(--navh) + 30px) 80px;text-align:center}
+.bigname{display:block;text-decoration:none;color:#fff;margin-top:18px}
+.bn-fill{display:block;font:900 clamp(4rem,min(19vw,26vh),17rem)/.84 var(--d);letter-spacing:-.06em;text-transform:uppercase}
+.bn-line{display:block;width:min(100%,calc(min(19vw,26vh) * 5.2));height:auto;margin:0 auto;overflow:visible}
+.bn-line text{font:900 190px var(--d);letter-spacing:4px;fill:#fff}
+
 .fd{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,90px);align-items:center;padding-block:calc(var(--navh) + 30px) 90px}
 .fd .ph{--rx:0deg;--ry:0deg;position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),inset 0 0 0 1px var(--line);transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
 .fd .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
@@ -402,21 +434,17 @@ def about():
     <p class="k">About us</p>
     <h1 data-split>One founder. One clear process.</h1>
     <p class="lede" style="margin-top:20px">Ziman Sites was founded on November 12, 2026 by Ryder Ziman to build custom websites for businesses. Every website follows the same three-step refinement process, so you know what to expect from the first draft to final delivery.</p>
-    <div class="actions" style="margin-top:24px"><a class="btn" href="#founder">Meet the founder</a><a class="btn ghost" href="#contact">Contact us</a></div>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="#contact">Contact us</a><a class="btn ghost" href="#founder">Our founder</a></div>
   </div></div>
 </section>
 
-<section class="wrap fd" id="founder"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
-  <a class="ph rv" href="{link('ryder')}" aria-label="Meet Ryder Ziman"><img src="{{{{ASSETS}}}}ryder-ziman.jpg" alt="Ryder Ziman, founder of Ziman Sites" loading="lazy"><span class="badge">Meet Ryder →</span></a>
-  <div>
-    <p class="k">Meet the founder</p>
-    <h2 style="margin-top:14px" data-split>The person behind Ziman Sites.</h2>
-    <span class="role">Tech entrepreneur · CEO &amp; Founder of Ziman Sites</span>
-    <p class="lede">Ryder Ziman works directly with business owners to understand what their website needs to do: make a strong first impression, explain what they offer and turn visitors into customers. Every project gets his personal attention, a clear three-round process and an honest, one-time price.</p>
-    <div class="facts rv"><div><b>Nov 12</b><span>Founded, 2026</span></div><div><b>3</b><span>Rounds of refinement</span></div><div><b>$284</b><span>Packages from</span></div></div>
-    <img class="sig" src="{{{{ASSETS}}}}ryder-signature.svg" alt="" loading="lazy">
-    <div class="actions" style="margin-top:18px"><a class="btn" href="{link('ryder')}">Meet Ryder</a><a class="btn ghost" href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></div>
-  </div>
+<section class="wrap fd2" id="founder"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
+  <p class="k" style="display:flex;justify-content:center">Founded by</p>
+  <a class="bigname" href="{link('ryder')}" aria-label="Ryder Ziman: meet the founder">
+    <span class="bn-fill">Ryder</span>
+    <svg class="bn-line" viewBox="0 0 1000 200" aria-hidden="true"><defs><filter id="bnol" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="o" operator="in"/></filter></defs><text x="500" y="168" text-anchor="middle" filter="url(#bnol)">ZIMAN</text></svg>
+  </a>
+  <a class="btn ghost" href="{link('ryder')}" style="margin:26px auto 0;display:flex;width:max-content">Meet the founder →</a>
 </section>
 
 <section class="wrap ct" id="contact"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 6.2, "lo": 0, "dust": .35})}>
@@ -441,13 +469,13 @@ def about():
 <section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
   <div class="lslot " aria-hidden="true"></div>
   <div class="wrap"><h2 data-split>Let's build yours.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Tell us about your business. We'll take it from there.</p>
-    <div class="actions"><a class="btn" href="{link('start')}">Get started</a><a class="btn ghost" href="{link('portfolio')}">See our work</a></div></div>
+    <div class="actions"><a class="btn" href="{link('start')}" data-start>Get started</a><a class="btn ghost" href="{link('portfolio')}">See our work</a></div></div>
 </section>
 <script>
 // about: the founder photo tilts toward the pointer; copy the email; the brief goes to the inbox (FormSubmit), with Gmail / email-app fallbacks
 document.addEventListener('DOMContentLoaded', () => {{
   const ph = document.querySelector('.fd .ph');
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {{
+  if (ph && matchMedia('(hover: hover) and (pointer: fine)').matches) {{
     ph.addEventListener('pointermove', e => {{ const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       ph.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg'); ph.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg'); ph.style.setProperty('--lx', x * 100 + '%'); ph.style.setProperty('--ly', y * 100 + '%'); }});
     ph.addEventListener('pointerleave', () => {{ ph.style.setProperty('--rx', '0deg'); ph.style.setProperty('--ry', '0deg'); }}); }}
@@ -535,7 +563,8 @@ CARRY_CSS = '''
 .carry summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:400;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
 .carry details[open] summary::after{transform:rotate(45deg);background:#fff;color:#050506}
 .carry summary .cat{display:block;font:500 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78)}
+.carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78);overflow:hidden}
+.carry .search{max-width:900px;margin:0 auto 6px}
 .carry .empty{text-align:center;color:var(--mut);padding:20px}
 .carry input[type=range]{width:100%;accent-color:#fff}
 '''
@@ -561,6 +590,12 @@ def carried_page(name, live, css_extra='', script='', ks=None):
     return body
 HELP_JS = '''<script>
 document.addEventListener('DOMContentLoaded', () => {
+  const box = document.querySelector('.faq-filter'); if (box && !document.getElementById('faq-search')) { const s = document.createElement('div'); s.className = 'search'; s.innerHTML = '<input id="faq-search" type="search" placeholder="Search questions" aria-label="Search questions">'; box.before(s); }
+  // answers glide open and closed instead of jumping
+  document.querySelectorAll('.faq details').forEach(d => { const sm = d.querySelector('summary'), a = d.querySelector('.a'); if (!a) return;
+    sm.addEventListener('click', e => { e.preventDefault(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { d.open = !d.open; return; }
+      if (d.open) { const h = a.offsetHeight; a.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => { d.open = false; }; }
+      else { d.open = true; const h = a.offsetHeight; a.animate([{ height: '0px', opacity: 0, transform: 'translateY(-6px)' }, { height: h + 'px', opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); } }); });
   const q = document.getElementById('faq-search'), faq = document.querySelector('.faq'); if (!q || !faq) return; let cat = 'All';
   const run = () => { const term = q.value.trim().toLowerCase(); let shown = 0;
     faq.querySelectorAll('details').forEach(d => { const ok = (cat === 'All' || d.dataset.cat === cat) && d.textContent.toLowerCase().includes(term); d.hidden = !ok; if (ok) shown++; });
@@ -584,62 +619,79 @@ for nm, live, js in [('help', 'help', HELP_JS), ('affiliates', 'affiliates', AFF
     (ROOT / f'src/samples/zs-{nm}.html').write_text(page(f'Ziman Sites — {nm.title()} Draft', f'Draft of the new Ziman Sites {nm} page.', carried_page(nm, live, script=js), CARRY_CSS, nm))
     print('wrote zs-' + nm)
 
-# ---------------- Get started: pick a package (the pricing cards) ----------------
-def start():
-    def tier(i, k, nm, price, size, line, desc):
-        items = ''.join(f'<li>{x}</li>' for x in [line] + EVERY)
-        best = ' best' if k == 'professional' else ''
-        pop = '<span class="pop">Most popular</span>' if k == 'professional' else ''
-        return (f'<a class="tier rv{best}" style="--dl:{i * .1:.1f}s;text-decoration:none;color:inherit" href="{WHOP[k]}">{pop}<small>{size}</small><h3>{nm}</h3><p class="amt"><sup>$</sup>{price}<span>once</span></p>'
-                f'<p class="sub">{desc}</p><ul>{items}</ul><span class="{"btn" if k == "professional" else "btn ghost"}">Choose {nm} · ${price}</span></a>')
-    tiers = ''.join(tier(i, *t) for i, t in enumerate(TIERS))
-    body = f'''<section class="tiers-sec wrap" style="padding-top:calc(var(--navh) + 20px)"{K({"lx": 0, "ly": .2, "ls": .5, "lry": -.3, "lrx": .1, "dust": .4}, at="top")}>
-  <div class="lslot" aria-hidden="true" style="height:min(34vh,300px)"></div>
-  <p class="k" style="display:flex;justify-content:center">Get started</p>
-  <h1 style="margin-top:14px;font-size:clamp(2.6rem,6vw,5.6rem);text-align:center" data-split>Choose your package.</h1>
-  <p class="lede" style="text-align:center;margin:16px auto 0">Pick the size that fits your business. You go straight to a secure Whop checkout for that package. Every package includes three rounds of refinement and on-time delivery, or a full refund.</p>
-  <div class="tiers"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .4})}>{tiers}</div>
-  <p class="fine">One-time payment, no subscription. Hosting and maintenance after delivery are not included. Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{link('legal')}">terms</a>.</p>
-  <p class="fine" style="margin-top:14px">Not sure which one? <a href="{link('about')}#contact">Send us a short brief</a> first and we will recommend a package before you pay.</p>
-</section>'''
-    return page('Ziman Sites — Get Started Draft', 'Draft of the new Ziman Sites get started page.', body, PRICING_CSS, 'start')
-(ROOT / 'src/samples/zs-start.html').write_text(start())
-print('wrote zs-start')
 
-# ---------------- Ryder Ziman (unlisted: linked from About and every footer) ----------------
+# ---------------- Ryder Ziman (unlisted: linked from About and every footer): ONE screen, nothing to scroll ----------------
+_live = (ROOT / 'dist-mono/ryderziman.html').read_text()
+def _element(html, start):
+    """The whole element that starts at `start`, counting nested divs."""
+    i, depth = start, 0
+    for m in re.finditer(r'<div\b|</div>', html[start:]):
+        depth += 1 if m.group(0) == '<div' else -1
+        if depth == 0: return html[start:start + m.end()]
+    return html[start:]
+_card = _element(_live, _live.index('<div class="rzf" id="flip">'))
+_flipbtn = re.search(r'<button class="rzf-btn".*?</button>', _live, re.S).group(0)
+_sign = _element(_live, _live.index('<div class="rz-sign">'))
+_li = re.search(r'<a class="btn btn-linkedin".*?</a>', _live, re.S).group(0)
+for _x in ('_card', '_flipbtn', '_li'): globals()[_x] = _re.sub(r'\?v=[0-9a-f]{8}', '', globals()[_x])
 RYDER_CSS = '''
-.rz-hero{position:relative;min-height:calc(100 * var(--vh, 1vh));display:flex;flex-direction:column;padding:calc(var(--navh) + 10px) 0 clamp(26px,5vh,60px)}
-.rz-hero .lslot{flex:1;min-height:200px}
-.rz-name{font:900 clamp(3.4rem,min(15vw,21vh),15rem)/.82 var(--d);letter-spacing:-.06em;text-align:center;text-transform:uppercase}
-.rz-name span:last-child{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7)}
-.rz-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:20px;font:500 12px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.rz-sub b{color:#fff;font-weight:500}
-.carry.rz{--paper:#0b0b0b;--paper-2:#161616;--paper-3:#202020;--ink:#fff;--ink-2:#d2d2d2;--ink-3:#9c9c9c;--ink-4:#6e6e6e;--line:#262626;--line-2:#343434;--font-display:var(--d);--font-sans:var(--d);--font-mono:var(--m);--r:22px;color:#fff}
-.carry.rz .page-head{padding-block:clamp(40px,8vh,90px)}
-.carry.rz .back{display:none}
-.carry.rz .eb-ico{display:none}
+html,body{height:100%}
+body.one{overflow:hidden}
+.one main{height:100dvh;display:grid;place-items:safe center;overflow:hidden;padding:calc(var(--navh) + 10px) max(22px,env(safe-area-inset-left)) 20px}
+.one .zf,.one .draft{display:none}
+.rz1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:min(1100px,100%);max-height:100%}
+.rz1 .cardcol{display:grid;gap:12px;justify-items:center}
+.rz1 .rzf{width:min(300px,30vh);aspect-ratio:4/5}
+.rz1 .kick{font:500 12px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.rz1 h1{font:800 clamp(2.4rem,min(5vw,9vh),4.4rem)/1 var(--d);letter-spacing:-.045em;margin-top:10px}
+.rz1 h1 span{display:block}
+.rz1 h1 span:last-child{color:transparent;-webkit-text-stroke:0;}
+.rz1 .rz-sign{margin-top:clamp(10px,2vh,20px);max-width:260px}
+.rz1 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(12px,2.4vh,24px)}
+.rz1 .mail{font-weight:700;color:#fff;text-decoration:none;margin-right:6px}
+.rz1 .btn-linkedin{height:46px}
+.rz1{background:none!important;box-shadow:none!important}
+.rz1 .rzf{width:min(320px,38vh)!important;height:auto!important;aspect-ratio:4/5}
+.rz1 .rzf > *{width:100%!important;height:100%!important}
+.rz1 .rzf img{width:100%;height:100%;object-fit:cover}
+.rz1 h1 svg{margin-top:6px}
+@media (max-width:760px){.rz1 h1 svg{margin-inline:auto}.rz1 .rzf{width:min(230px,30vh)!important}}
+@media (max-width:760px){.rz1{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center;justify-items:center}.rz1 .rzf{width:min(200px,26vh)}.rz1 .row{justify-content:center}.rz1 .rz-sign{margin-inline:auto;max-width:200px}.rz1 h1{font-size:clamp(2.4rem,13vw,4rem)}}
 '''
 def ryder():
-    body = f'''<section class="rz-hero"{K({"lx": 0, "ly": .12, "ls": .6, "lry": 0, "dust": .6}, {"ly": .16})}>
-  <div class="lslot" aria-hidden="true"></div>
-  <div class="wrap"><h1 class="rz-name" aria-label="Ryder Ziman"><span data-split>Ryder</span><span>Ziman</span></h1>
-    <p class="rz-sub"><span>CEO &amp; Founder, <b>Ziman Sites</b></span><span>Tech entrepreneur</span><span>Founded <b>Nov 12, 2026</b></span></p></div>
+    body = f'''<section class="rz1 rz">
+  <div class="cardcol">{_card}<div class="rzf-row">{_flipbtn}</div></div>
+  <div class="txt">
+    <p class="kick">CEO &amp; Founder · Ziman Sites</p>
+    <h1>Ryder Ziman</h1>
+    {_sign}
+    <div class="row"><a class="mail" href="mailto:ryder@zimansites.com">ryder@zimansites.com</a><button class="btn ghost" type="button" data-copy="ryder@zimansites.com">Copy email</button></div>
+    <div class="row">{_li}<a class="btn ghost" href="/ryder-ziman.vcf" download="Ryder Ziman.vcf">Save contact</a></div>
+  </div>
 </section>
-<div class="carry rz"{K({"lx": 0, "ly": .66, "ls": .3, "lry": 6.2, "lo": 0, "dust": .3}, at="top")}>
-{carried('ryderziman', keep_head=True)}
-</div>
-<script>__RZJS__
-document.addEventListener('click', e => {{ const b = e.target.closest('[data-copy]'); if (!b) return; navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(() => {{ const o = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = o, 1500); }}).catch(() => {{}}); }});
+<script>
+document.body.classList.add('one');
+(function () {{ var sec = document.querySelector('.rz1'), nav = document.querySelector('.nav');
+  function fit() {{ sec.style.scale = ''; var m = document.querySelector('main'), cs = getComputedStyle(m), avail = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8, h = sec.getBoundingClientRect().height; var s = h > avail ? avail / h : 1; sec.style.scale = s < 1 ? s.toFixed(3) : ''; sec.style.transformOrigin = '50% 0'; sec.style.marginBottom = s < 1 ? (-(h - avail)) + 'px' : ''; }}
+  fit(); addEventListener('resize', fit); addEventListener('load', fit); document.fonts && document.fonts.ready.then(fit); sec.querySelectorAll('img').forEach(function (i) {{ i.addEventListener('load', fit); }}); }})();
+(function () {{
+  var f = document.getElementById('flip'), b = document.getElementById('flip-btn');
+  function flip() {{ var on = !f.classList.contains('on'); f.classList.toggle('on', on); b.setAttribute('aria-pressed', on); var s = b.querySelector('span'); if (s) s.textContent = on ? 'Show photo' : 'Flip card';
+    f.querySelector('.rzf-back').setAttribute('aria-hidden', !on); f.querySelectorAll('.rzf-back a').forEach(function (a) {{ a.tabIndex = on ? 0 : -1; }}); }}
+  b && b.addEventListener('click', flip); f && f.querySelector('.rzf-front').addEventListener('click', flip);
+  var sg = document.querySelector('.rz-sign'); if (sg) setTimeout(function () {{ sg.classList.add('go'); }}, 600);
+  document.addEventListener('click', function (e) {{ var c = e.target.closest('[data-copy]'); if (!c || !navigator.clipboard) return; navigator.clipboard.writeText(c.dataset.copy).then(function () {{ var o = c.textContent; c.textContent = 'Copied'; setTimeout(function () {{ c.textContent = o; }}, 1500); }}).catch(function () {{}}); }});
+}})();
 </script>'''
     return page('Ryder Ziman — Draft', 'Draft of the new Ryder Ziman page.', body, RYDER_CSS, 'ryder').replace('</head>', '<link rel="stylesheet" href="{{ASSETS}}zs-ryder.css">\n</head>', 1)
-(ROOT / 'src/samples/zs-ryder.html').write_text(ryder().replace('__RZJS__', (ROOT / 'clients/zs-redesign/ryder-live.js').read_text()))
+(ROOT / 'src/samples/zs-ryder.html').write_text(ryder())
 print('wrote zs-ryder')
 
 # the home draft's menu points at the drafts that exist
 h = ROOT / 'src/samples/zs-draft.html'; s = h.read_text()
 a = s.index('<header class="nav">'); b = s.index('<main>', a)     # the header, the phone menu and the settings panel, all replaced in one go
 s = s[:a] + nav('home') + '\n' + s[b:]
-a = s.index('<footer>'); b = s.index('</footer>', a) + len('</footer>')
+a = s.index('<footer'); b = s.index('</footer>', a) + len('</footer>')
 s = s[:a] + foot() + s[b:]
 s = s.replace('<a class="btn ghost" href="{{P:products}}">See pricing</a>', f'<a class="btn ghost" href="{link("pricing")}">See pricing</a>')
 h.write_text(s)

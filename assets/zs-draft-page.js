@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   // ---------- settings (saved on this device): theme, text size, custom cursor, 3D scene, animations, smooth scrolling ----------
   const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const DEF = { theme: 'dark', size: 'm', cursor: true, three: true, motion: !reduce, smooth: true };
+  const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
   // the custom cursor: the live site's blend cursor (a dot that inverts what it is over, a hollow ring over anything clickable)
@@ -34,8 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     html.classList.toggle('light', set.theme === 'light');
     html.classList.toggle('tx-l', set.size === 'l'); html.classList.toggle('tx-xl', set.size === 'xl');
     html.classList.toggle('has-cur', set.cursor && fineP);
-    html.classList.toggle('no3d', !set.three); html.classList.toggle('zs-no3d', !set.three || html.classList.contains('webgl-missing'));
-    html.classList.toggle('calm', !set.motion);
     $$('[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === set.theme)));
     $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === set.size)));
     $$('[data-set]').forEach(b => b.setAttribute('aria-checked', String(!!set[b.dataset.set])));
@@ -53,6 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden) closeP(); });
   $('.setp-reset') && $('.setp-reset').addEventListener('click', () => { set = { ...DEF }; save(); apply(); });
   apply();
+  // ---------- the Get started popup ----------
+  const stp = $('.stp');
+  const openS = e => { if (!stp) return; e && e.preventDefault(); document.body.classList.remove('menu-open'); stp.hidden = false; requestAnimationFrame(() => stp.classList.add('open')); setTimeout(() => $('.stp-x').focus(), 60); };
+  const closeS = () => { if (!stp) return; stp.classList.remove('open'); setTimeout(() => { stp.hidden = true; }, 380); };
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-start]'); if (a) openS(e); });
+  stp && stp.addEventListener('click', e => { if (e.target === stp) closeS(); });
+  $('.stp-x') && $('.stp-x').addEventListener('click', closeS);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && stp && !stp.hidden) closeS(); });
 
   // loading screen
   // only on entering the site (once per visit) or after clicking the Ziman Sites logo; other pages open straight away

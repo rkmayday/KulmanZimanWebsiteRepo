@@ -110,56 +110,55 @@
     logo.rotation.order = 'YXZ';
   }
 
-  if (SCENE === 'docs') {
-    // a fan of document pages that turns as you scroll
-    const sheet = i => cvTex(400, 520, (g, w, h) => { g.fillStyle = '#ecebe6'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#111'; g.font = '800 30px Inter Tight, sans-serif'; g.fillText(['Terms', 'Refunds', 'Privacy', 'Copyright', 'Affiliates', 'Disclaimer'][i], 34, 62);
-      g.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < 15; k++) { const lw = (k % 5 === 4 ? .55 : .9) * (w - 68); g.fillRect(34, 96 + k * 25, lw, 7); }
-      g.fillStyle = '#111'; g.font = '600 13px JetBrains Mono, monospace'; g.fillText('ZIMAN SITES · ' + String(i + 1).padStart(2, '0'), 34, h - 28); });
-    const ds = [...Array(6)].map((_, i) => { const m = new T.Mesh(new T.PlaneGeometry(2.3, 3), new T.MeshBasicMaterial({ map: sheet(i), side: T.DoubleSide, transparent: true, toneMapped: false })); sceneMats.push(m.material); logo.add(m); return m; });
-    sceneTick = (t, k, sp) => { const spread = .35 + .3 * Math.sin(t * .4) * (still() ? 0 : 1) + sp * 1.2;
-      ds.forEach((m, i) => { const c = i - 2.5; m.position.set(c * .55 * (1 + spread * .3), Math.abs(c) * -.08, -Math.abs(c) * .1 + i * .01); m.rotation.set(0, 0, -c * .1 * (1 + spread)); }); };
+
+  if (SCENE === 'laptop') {
+    // Portfolio: a chrome laptop; its screen cycles through the demo sites
+    const shell = metal({ color: 0xcfd1d6, roughness: .28 }), dark = metal({ color: 0x1a1a1e, metalness: .6, roughness: .5 });
+    const base = new T.Mesh(new T.BoxGeometry(4.8, .14, 3.1), shell); base.position.set(0, -1.25, .9); logo.add(base);
+    const keys = new T.Mesh(new T.PlaneGeometry(4.2, 1.7), new T.MeshBasicMaterial({ map: cvTex(512, 208, (g, w, h) => { g.fillStyle = '#16161a'; g.fillRect(0, 0, w, h);
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) { g.fillStyle = '#2a2a30'; rr(g, 8 + c * 35.5, 8 + r * 32, 30, 26, 4); g.fill(); } }), toneMapped: false }));
+    keys.rotation.x = -Math.PI / 2; keys.position.set(0, -1.175, .55); sceneMats.push(keys.material); logo.add(keys);
+    const lid = new T.Group(); lid.position.set(0, -1.2, -.6); lid.rotation.x = -.12; logo.add(lid);
+    const back = new T.Mesh(new T.BoxGeometry(4.8, 3.05, .1), shell); back.position.set(0, 1.52, -.05); lid.add(back);
+    const bez = new T.Mesh(new T.PlaneGeometry(4.66, 2.92), new T.MeshBasicMaterial({ color: 0x050506, toneMapped: false })); bez.position.set(0, 1.52, .01); sceneMats.push(bez.material); lid.add(bez);
+    const shots = ['joule.jpg?v=21', 'aurel.jpg?v=20', 'synthra.jpg?v=20', 'afterglow.jpg?v=20', 'ember-roast.jpg?v=20', 'deduction.jpg?v=20', 'ironpath.jpg?v=20'].map(sh => loadTex(ASSETS + 'shots/' + sh));
+    const scr = [0, 1].map(i => { const m = new T.Mesh(new T.PlaneGeometry(4.44, 2.775), new T.MeshBasicMaterial({ map: shots[i], transparent: true, toneMapped: false })); m.position.set(0, 1.55, .02 + i * .002); sceneMats.push(m.material); lid.add(m); return m; });
+    let cur = 0, swapT = 0;
+    sceneTick = (t, k, sp) => { if (t - swapT > 2.6) { swapT = t; cur = (cur + 1) % shots.length; scr[1].material.map = shots[cur]; scr[1].material.needsUpdate = true; scr[1].userData.f = 0; }
+      const f = scr[1].userData.f = Math.min(1, (scr[1].userData.f || 0) + .04); scr[1].material.opacity = f * sceneA; if (f >= 1) { scr[0].material.map = scr[1].material.map; scr[0].material.needsUpdate = true; }
+      scr[0].material.opacity = sceneA; lid.rotation.x = -.12 - sp * .4; };
   }
 
-  if (SCENE === 'cloud') {
-    // the demo sites floating in a slow swirl
-    const shots = [...document.querySelectorAll('.show-list li')].map(li => li.dataset.shot);
-    const ps = shots.map((sh, i) => { const m = new T.Mesh(new T.PlaneGeometry(2.6, 1.625), panelMat(loadTex(ASSETS + 'shots/' + sh))); logo.add(m); return m; });
-    sceneTick = t => { const n = ps.length; ps.forEach((m, i) => { const a = i / n * Math.PI * 2 + t * (still() ? 0 : .12);
-      m.position.set(Math.sin(a) * 2.3, Math.sin(a * 2 + i) * .55, Math.cos(a) * 1.4); m.rotation.set(0, a * .35, 0); m.renderOrder = Math.round(m.position.z * 10); }); };
+  if (SCENE === 'rings') {
+    // About: three interlocking chrome rings, one for each round of refinement
+    const mat = metal({ roughness: .16 });
+    const rs = [0, 1, 2].map(i => { const m = new T.Mesh(new T.TorusGeometry(1.25, .16, 32, 120), mat); logo.add(m); return m; });
+    sceneTick = t => { const s2 = still() ? 0 : 1;
+      rs.forEach((m, i) => { const a = i / 3 * Math.PI * 2; m.position.set(Math.cos(a) * .8, Math.sin(a) * .8 - .1, 0);
+        m.rotation.set(Math.PI / 2 * .6 + Math.sin(t * .5 + i) * .25 * s2, a + t * .35 * s2, i * .6); }); };
   }
 
-  if (SCENE === 'about') {
-    // the founder's photo as a floating card, with three facts orbiting it
-    const photo = new T.Mesh(new T.PlaneGeometry(2.4, 3), (() => { const m = new T.MeshBasicMaterial({ map: loadTex(ASSETS + 'ryder-ziman.jpg'), alphaMap: cvTex(240, 300, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; rr(g, 0, 0, w, h, 18); g.fill(); }), transparent: true, side: T.DoubleSide, toneMapped: false }); sceneMats.push(m); return m; })());
-    logo.add(photo);
-    const chip = (big, small) => cvTex(360, 160, (g, w, h) => { g.fillStyle = 'rgba(18,18,22,.92)'; rr(g, 0, 0, w, h, 30); g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 3; rr(g, 2, 2, w - 4, h - 4, 28); g.stroke();
-      g.fillStyle = '#fff'; g.font = '800 58px Inter Tight, sans-serif'; g.fillText(big, 26, 84); g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '600 22px Inter Tight, sans-serif'; g.fillText(small, 28, 128); });
-    const chips = [['Nov 12', 'Founded, 2026'], ['3', 'Rounds of refinement'], ['$284', 'Packages from']].map(([b, sm2]) => { const m = new T.Mesh(new T.PlaneGeometry(1.8, .8), new T.MeshBasicMaterial({ map: chip(b, sm2), transparent: true, side: T.DoubleSide, toneMapped: false })); sceneMats.push(m.material); logo.add(m); return m; });
-    sceneTick = t => { const sp = still() ? 0 : t * .5; photo.rotation.set(0, Math.sin(sp * .6) * .18, 0);
-      chips.forEach((m, i) => { const a = sp + i * 2.094; m.position.set(Math.cos(a) * 2.5, -.9 + i * .9, Math.sin(a) * 1.2 + .2); m.rotation.set(0, -logo.rotation.y, 0); m.renderOrder = Math.round(m.position.z * 10) + 20; }); };
+  if (SCENE === 'question') {
+    // Help: a chrome question mark that turns slowly
+    const pts = [[-.95, .9], [-.85, 1.45], [-.4, 1.85], [.25, 1.88], [.78, 1.55], [.92, 1.02], [.62, .52], [.12, .18], [0, -.2], [0, -.55]].map(([x, y]) => new T.Vector3(x, y, 0));
+    const tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 160, .27, 28, false), metal({ roughness: .14 }));
+    const capA = new T.Mesh(new T.SphereGeometry(.27, 28, 18), tube.material); capA.position.copy(pts[0]);
+    const capB = new T.Mesh(new T.SphereGeometry(.27, 28, 18), tube.material); capB.position.copy(pts[pts.length - 1]);
+    const dot = new T.Mesh(new T.SphereGeometry(.34, 32, 20), tube.material); dot.position.set(0, -1.3, 0);
+    const q = new T.Group(); q.add(tube, capA, capB, dot); q.position.y = -.25; q.scale.setScalar(1.2); logo.add(q);
+    sceneTick = t => { q.rotation.y = still() ? 0 : Math.sin(t * .6) * .9; dot.position.y = -1.3 + (still() ? 0 : Math.abs(Math.sin(t * 1.6)) * .12); };
   }
 
-  if (SCENE === 'help') {
-    // chat bubbles drifting in a loose cluster
-    const bub = (txt, light) => cvTex(320, 220, (g, w, h) => { g.fillStyle = light ? '#f2f2f0' : '#1a1a1e'; rr(g, 0, 0, w, h - 30, 44); g.fill();
-      g.beginPath(); g.moveTo(light ? 60 : w - 60, h - 31); g.lineTo(light ? 40 : w - 40, h); g.lineTo(light ? 100 : w - 100, h - 31); g.fill();
-      g.fillStyle = light ? '#111' : '#fff'; g.font = '800 96px Inter Tight, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, (h - 30) / 2 + 6); });
-    const defs = [['?', 1, -1.5, .6, 1.25], ['…', 0, 1.3, .95, 1], ['✓', 1, 1.5, -.85, .9], ['?', 0, -1.2, -.95, .85], ['$', 1, 0, -.1, .75], ['!', 0, -.1, 1.45, .65]];
-    const bs = defs.map(([tx, li, x, y, sc]) => { const m = new T.Mesh(new T.PlaneGeometry(1.6 * sc, 1.1 * sc), new T.MeshBasicMaterial({ map: bub(tx, li), transparent: true, side: T.DoubleSide, toneMapped: false })); sceneMats.push(m.material); m.userData = { x, y }; logo.add(m); return m; });
-    sceneTick = t => { const s2 = still() ? 0 : 1; bs.forEach((m, i) => { m.position.set(m.userData.x + Math.sin(t * .6 + i) * .12 * s2, m.userData.y + Math.sin(t * .9 + i * 1.7) * .14 * s2, Math.cos(t * .5 + i) * .4 * s2); m.rotation.set(0, Math.sin(t * .4 + i) * .25 * s2, Math.sin(t * .5 + i) * .05 * s2); }); };
-  }
-
-  if (SCENE === 'founder') {
-    // Ryder's photo at the center; every demo site he built orbits around him (tilted ring), turning with time and the scroll
-    const ph = new T.Mesh(new T.PlaneGeometry(2.2, 2.75), (() => { const m = new T.MeshBasicMaterial({ map: loadTex(ASSETS + 'ryder-ziman.jpg'), alphaMap: cvTex(220, 275, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; rr(g, 0, 0, w, h, 16); g.fill(); }), transparent: true, side: T.DoubleSide, toneMapped: false }); sceneMats.push(m); return m; })());
-    logo.add(ph);
-    const shots = ['joule.jpg?v=21', 'aurel.jpg?v=20', 'synthra.jpg?v=20', 'afterglow.jpg?v=20', 'ember-roast.jpg?v=20', 'deduction.jpg?v=20', 'ironpath.jpg?v=20'];
-    const ring = new T.Group(); ring.rotation.set(.32, 0, -.1); logo.add(ring);
-    const ps = shots.map(sh => { const m = new T.Mesh(new T.PlaneGeometry(1.5, .94), panelMat(loadTex(ASSETS + 'shots/' + sh))); ring.add(m); return m; });
-    sceneTick = (t, k, sp) => { const a0 = (still() ? 0 : t * .22) + sp * 6; ph.rotation.set(0, Math.sin(t * .5) * (still() ? 0 : .12), 0);
-      ps.forEach((m, i) => { const a = a0 + i / ps.length * Math.PI * 2; m.position.set(Math.sin(a) * 2.9, 0, Math.cos(a) * 1.7); m.rotation.set(0, a, 0); m.renderOrder = Math.round(Math.cos(a) * 10) + 10; });
-      ph.renderOrder = 10; };
+  if (SCENE === 'shield') {
+    // Legal: a chrome shield with a check mark
+    const sh = new T.Shape(); sh.moveTo(0, 1.9); sh.bezierCurveTo(.7, 1.55, 1.25, 1.5, 1.6, 1.5); sh.bezierCurveTo(1.6, .3, 1.35, -1.1, 0, -1.95); sh.bezierCurveTo(-1.35, -1.1, -1.6, .3, -1.6, 1.5); sh.bezierCurveTo(-1.25, 1.5, -.7, 1.55, 0, 1.9);
+    const body = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: .35, bevelEnabled: true, bevelThickness: .12, bevelSize: .1, bevelSegments: 6, curveSegments: 40 }), metal({ roughness: .18 }));
+    body.geometry.translate(0, 0, -.175);
+    const ck = new T.Shape(); ck.moveTo(-.85, .05); ck.lineTo(-.25, -.6); ck.lineTo(.9, .75); ck.lineTo(.62, 1.0); ck.lineTo(-.25, -.05); ck.lineTo(-.58, -.32 + .05); ck.closePath();
+    const check = new T.Mesh(new T.ExtrudeGeometry(ck, { depth: .22, bevelEnabled: true, bevelThickness: .05, bevelSize: .04, bevelSegments: 3 }), metal({ color: 0x1a1a1e, metalness: .7, roughness: .35 }));
+    check.position.set(0, -.15, .2);
+    const g = new T.Group(); g.add(body, check); logo.add(g);
+    sceneTick = t => { g.rotation.y = still() ? 0 : Math.sin(t * .5) * .6; };
   }
   if (SCENE !== 'home') setTimeout(() => done('logo'), 50);
   let sceneA = 1;
@@ -180,11 +179,16 @@
   // ring: 0..1 how far the showroom is open · feat: 0..1 the featured panel up close · fx fy fs fry frz: where it sits
   const D0 = { X: 0, Y: 0, Wd: 6, lx: 0, ly: 0, ls: .62, lrx: 0, lry: 0, lrz: 0, lo: 1, ring: 0, feat: 0, fx: .2, fy: 0, fs: 1.3, fry: -.35, frz: .04, dust: .5 };
   const lslots = [...document.querySelectorAll('.lslot')];
+  const PHONE = !matchMedia('(hover: hover) and (pointer: fine)').matches;      // phones and tablets
+  const regions = [...lslots, ...document.querySelectorAll('.show-slot, .fslot')];
+  regions.forEach(el => { el.dataset.kind = el.classList.contains('show-slot') ? 'show' : el.classList.contains('fslot') ? 'feat' : 'logo'; });
+  let host = null, hw = 0, hh = 0;
+  if (PHONE) { canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none'; }
   const secs = [...document.querySelectorAll('[data-k]')], show = document.querySelector('.show');
   const narrow = () => innerWidth < 760;
   let Wc = 1, Hc = 1, WV = 1, keys = [];
   const parse = el => { try { const k = JSON.parse(el.dataset.k); if (narrow() && el.dataset.km) Object.assign(k, JSON.parse(el.dataset.km)); return k; } catch (e) { return {}; } };
-  const measure = () => {
+  const measure = () => { if (PHONE && host) return;
     Wc = canvas.clientWidth || innerWidth; Hc = canvas.clientHeight || innerHeight; R.setSize(Wc, Hc, false); cam.aspect = Wc / Hc; cam.updateProjectionMatrix(); WV = HV * cam.aspect;
     keys = secs.map(el => { const r = el.getBoundingClientRect(), mode = el.dataset.at;
       const y = mode === 'last' ? document.documentElement.scrollHeight - innerHeight   // the very bottom of the page, where a visitor ends up
@@ -234,7 +238,6 @@
     const pw = Math.min(w * .86, h * .9 * 1.6, 980);                      // the panels are 16:10
     showFit = { y: (.5 - (top + h / 2) / Hc) * HV, w: pw / Hc * HV }; };
   measureShow(); addEventListener('resize', onResize(measureShow)); addEventListener('load', measureShow); addEventListener('zs:remeasure', () => requestAnimationFrame(measureShow));
-  if (window.ResizeObserver) new ResizeObserver(measureShow).observe(document.querySelector('.show-pin') || document.body);
   const showProg = () => { if (!show) return 0; const r = show.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
 
   let pmx = 0, pmy = 0, mx = 0, my = 0, last = 0, rot = 0;
@@ -248,29 +251,21 @@
     const S = { ...stateAt(scrollY) }; mx += (pmx - mx) * k(.93); my += (pmy - my) * k(.93);
     const intro = reduce ? 1 : sm((now - t0) / 1600);
     // logo
-    // the last section: its logo is placed from what is on screen right now (phone browsers change the screen height as
-    // their address bar shows and hides, so anything worked out in advance can be off by the bar's height)
-    // PHONES: the logo is pinned to the empty slot of whichever section is on screen, read live every frame, so it scrolls
-    // with the page like a picture and fades as its section leaves. It never travels across text between sections.
     let phoneA = 1;
-    if (narrow()) {
-      const vh = window.visualViewport ? visualViewport.height : innerHeight, navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
-      let best = null, bestV = 0;
-      for (const el of lslots) { const r = el.getBoundingClientRect(); if (!r.height) continue;
-        const v = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, navB)) / Math.min(r.height, vh - navB);
-        if (v > bestV) { bestV = v; best = r; } }
-      if (best) {
-        const top = best.top, h = best.height, wpx = Math.min(best.width * .82, h * .8 * 600 / 335);
-        S.X = (best.left + best.width / 2) / Wc * WV - WV / 2; S.Y = (.5 - (top + h / 2) / Hc) * HV; S.Wd = wpx / Hc * HV;
-        phoneA = sm(bestV * 1.6); S.lo = 1;
-      } else phoneA = 0;
-      // the featured panel follows its own slot the same way
-      const fs = document.querySelector('.fslot');
-      if (fs && fs.offsetHeight) { const f = fs.getBoundingClientRect(), pw = Math.min(f.width * .9, f.height * .88 * 1.6);
-        S.fx = (f.left + f.width / 2) / Wc - .5; S.fy = .5 - (f.top + f.height / 2) / Hc; S.fs = pw / Hc * HV / PW; }
+    if (PHONE) {
+      const vh = innerHeight; let best = null, bestV = 0;
+      for (const el of regions) { const r = el.getBoundingClientRect(); if (!r.height || !el.offsetParent) continue;
+        const v = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh); if (v > bestV) { bestV = v; best = el; } }
+      if (!best || bestV <= 0) return;                                   // nothing on screen to draw into
+      if (best !== host) { host = best; if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(canvas); hw = 0; }
+      if (host.clientWidth !== hw || host.clientHeight !== hh) { hw = host.clientWidth; hh = host.clientHeight; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
+      const kind = host.dataset.kind;
+      if (kind === 'show') { S.lo = 0; S.ring = 1; S.feat = 0; showFit = { y: 0, w: Math.min(WV * .9, HV * .86 * 1.6) }; }
+      else if (kind === 'feat') { S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW; }
+      else { S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0; S.Y = 0; S.Wd = Math.min(WV * .84, HV * .8 * 600 / 335); }
     }
     const LK = keys[keys.length - 1], PK = keys[keys.length - 2];
-    if (!narrow() && LK && PK && LK.k.slotEl) {
+    if (!PHONE && LK && PK && LK.k.slotEl) {
       const w = sm((scrollY - PK.y) / Math.max(1, LK.y - PK.y));
       if (w > 0) {
         const r = LK.k.slotEl.getBoundingClientRect(), vh = (window.visualViewport ? visualViewport.height : innerHeight);

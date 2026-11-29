@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 28, 2026 (after v368).
+Last updated: Nov 29, 2026 (after v369).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 28, 2026 (after v368).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v368.**
+- **Latest version: v369.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -94,6 +94,7 @@ Last updated: Nov 28, 2026 (after v368).
 - The Ryder Ziman page (/ryderziman) is NOT a listed page: never put it in a menu (Ryder, Nov 28).
 - Loader: only on entering the site (sessionStorage zs-in) or after clicking the Ziman Sites logo; design = the ZS filling with white. Custom cursor = the live site's blend cursor (copied from mono.css/site.js).
 - The chrome ZS is for Home ONLY (Ryder). Every other draft page has its own 3D centerpiece in the same slot system (zs-draft.js SCENE from <body data-scene>): pricing/start = stacking website pages (pricing slider sets the count), portfolio = demo swirl, about = photo card + orbiting facts, help = chat bubbles, affiliates = coins dropping onto a stack (referrals slider), legal = fan of documents.
+- Ryder's round of draft feedback (Nov 29, v369): menu = main site order (Home, Pricing, About, Portfolio, Affiliates, Help, Legal); Get started = a popup with the 3 packages (data-start), not a page; footer = the live footer in black on every page; Settings has no 3D/Animations switches (always on); white mode shows demo previews light; PHONES: the 3D canvas lives inside the section's own slot and scrolls natively (no fixed layer); showroom = "our top 4 demos" (Home + Portfolio), then all demos; client boxes flip from a still wrapper (no flicker); centerpieces: pricing = page stack, portfolio = chrome laptop cycling demos, about = 3 interlocking rings, help = chrome question mark, affiliates = coins, legal = chrome shield; no 3D repeat at the bottom of non-Home pages; About has NO photo and NO founder bio, just big RYDER (filled) / ZIMAN (outlined via SVG filter, never text-stroke) linking to the profile; /ryderziman draft = ONE screen, no scroll, no 3D/previews/timeline, normal-size name (he did NOT want the big lettering there); round outlines drawn as SVG circles (inset shadows render uneven).
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
