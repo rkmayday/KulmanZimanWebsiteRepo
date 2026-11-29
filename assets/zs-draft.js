@@ -154,7 +154,13 @@
     const sh = new T.Shape(); sh.moveTo(0, 1.9); sh.bezierCurveTo(.7, 1.55, 1.25, 1.5, 1.6, 1.5); sh.bezierCurveTo(1.6, .3, 1.35, -1.1, 0, -1.95); sh.bezierCurveTo(-1.35, -1.1, -1.6, .3, -1.6, 1.5); sh.bezierCurveTo(-1.25, 1.5, -.7, 1.55, 0, 1.9);
     const body = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: .35, bevelEnabled: true, bevelThickness: .12, bevelSize: .1, bevelSegments: 6, curveSegments: 40 }), metal({ roughness: .18 }));
     body.geometry.translate(0, 0, -.175);
-    const ck = new T.Shape(); ck.moveTo(-.85, .05); ck.lineTo(-.25, -.6); ck.lineTo(.9, .75); ck.lineTo(.62, 1.0); ck.lineTo(-.25, -.05); ck.lineTo(-.58, -.32 + .05); ck.closePath();
+    // the check: a stroke of even thickness along two lines, with a clean mitred corner
+    const ckP = [[-.8, .1], [-.24, -.5], [.86, .8]], hw = .16, ckL = [], ckR = [];
+    const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [-dy / l, dx / l]; };
+    const n1 = nrm(ckP[0], ckP[1]), n2 = nrm(ckP[1], ckP[2]), mn = [n1[0] + n2[0], n1[1] + n2[1]], ml = Math.hypot(...mn), md = hw / ((mn[0] * n1[0] + mn[1] * n1[1]) / ml);
+    const off = (p, n, d) => [p[0] + n[0] * d, p[1] + n[1] * d], mid = (d) => [ckP[1][0] + mn[0] / ml * md * d, ckP[1][1] + mn[1] / ml * md * d];
+    const outline = [off(ckP[0], n1, hw), mid(1), off(ckP[2], n2, hw), off(ckP[2], n2, -hw), mid(-1), off(ckP[0], n1, -hw)];
+    const ck = new T.Shape(); outline.forEach(([x, y], i) => i ? ck.lineTo(x, y) : ck.moveTo(x, y)); ck.closePath();
     const check = new T.Mesh(new T.ExtrudeGeometry(ck, { depth: .22, bevelEnabled: true, bevelThickness: .05, bevelSize: .04, bevelSegments: 3 }), metal({ color: 0x1a1a1e, metalness: .7, roughness: .35 }));
     check.position.set(0, -.15, .2);
     const g = new T.Group(); g.add(body, check); logo.add(g);

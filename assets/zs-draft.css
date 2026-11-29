@@ -343,3 +343,6 @@ html.light .idc img,html.light .dc img,html.light .rz-shot img{filter:none}
 /* phones: the 3D space sits exactly in its place in the column (no leftover offsets from the computer layout) */
 @media (max-width:760px),(hover:none),(pointer:coarse){.ch > .lslot{inset:auto!important}}
 @media (max-width:760px){.ch > .lslot{width:auto!important}}
+
+/* phones: the text box always takes the full width (an inline max-width was squeezing it, so headings spilled out) */
+@media (max-width:760px){.ch .col,.ch .col.r{max-width:none!important;width:auto}.ch h1{overflow-wrap:break-word}}

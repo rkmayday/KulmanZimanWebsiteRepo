@@ -639,7 +639,7 @@ html,body{height:100%}
 body.one{overflow:hidden}
 .one main{height:100dvh;display:grid;place-items:safe center;overflow:hidden;padding:calc(var(--navh) + 10px) max(22px,env(safe-area-inset-left)) 20px}
 .one .zf,.one .draft{display:none}
-.rz1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:min(1100px,100%);max-height:100%}
+.rz1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:min(1100px,100%)}
 .rz1 .cardcol{display:grid;gap:12px;justify-items:center}
 .rz1 .rzf{width:min(300px,30vh);aspect-ratio:4/5}
 .rz1 .kick{font:500 12px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
@@ -653,7 +653,10 @@ body.one{overflow:hidden}
 .rz1{background:none!important;box-shadow:none!important}
 .rz1 .rzf{width:min(320px,38vh)!important;height:auto!important;aspect-ratio:4/5}
 .rz1 .rzf > *{width:100%!important;height:100%!important}
-.rz1 .rzf img{width:100%;height:100%;object-fit:cover}
+.rz1 .rzf-front img{width:100%;height:100%;object-fit:cover}
+.rz1 .rzf-back .fb-logo{width:62%!important;height:auto!important}
+.rz1 .desc{color:rgba(255,255,255,.75);max-width:52ch;margin-top:clamp(10px,2vh,18px);font-size:clamp(.92rem,1.1vw,1.05rem);line-height:1.6}
+@media (max-width:760px){.rz1 .desc{margin-inline:auto;font-size:.9rem}}
 .rz1 h1 svg{margin-top:6px}
 @media (max-width:760px){.rz1 h1 svg{margin-inline:auto}.rz1 .rzf{width:min(230px,30vh)!important}}
 @media (max-width:760px){.rz1{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center;justify-items:center}.rz1 .rzf{width:min(200px,26vh)}.rz1 .row{justify-content:center}.rz1 .rz-sign{margin-inline:auto;max-width:200px}.rz1 h1{font-size:clamp(2.4rem,13vw,4rem)}}
@@ -664,6 +667,7 @@ def ryder():
   <div class="txt">
     <p class="kick">CEO &amp; Founder · Ziman Sites</p>
     <h1>Ryder Ziman</h1>
+    <p class="desc">Ryder Ziman is a tech entrepreneur and the CEO &amp; founder of Ziman Sites. He works directly with business owners to understand what their website needs to do: make a strong first impression, explain what they offer and turn visitors into customers. Every project gets his personal attention, a clear three-round process and an honest, one-time price.</p>
     {_sign}
     <div class="row"><a class="mail" href="mailto:ryder@zimansites.com">ryder@zimansites.com</a><button class="btn ghost" type="button" data-copy="ryder@zimansites.com">Copy email</button></div>
     <div class="row">{_li}<a class="btn ghost" href="/ryder-ziman.vcf" download="Ryder Ziman.vcf">Save contact</a></div>
@@ -672,7 +676,7 @@ def ryder():
 <script>
 document.body.classList.add('one');
 (function () {{ var sec = document.querySelector('.rz1'), nav = document.querySelector('.nav');
-  function fit() {{ sec.style.scale = ''; var m = document.querySelector('main'), cs = getComputedStyle(m), avail = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8, h = sec.getBoundingClientRect().height; var s = h > avail ? avail / h : 1; sec.style.scale = s < 1 ? s.toFixed(3) : ''; sec.style.transformOrigin = '50% 0'; sec.style.marginBottom = s < 1 ? (-(h - avail)) + 'px' : ''; }}
+  function fit() {{ sec.style.scale = ''; var m = document.querySelector('main'), cs = getComputedStyle(m), avail = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8, h = sec.scrollHeight; var s = h > avail ? avail / h : 1; sec.style.scale = s < 1 ? s.toFixed(3) : ''; sec.style.transformOrigin = '50% 0'; sec.style.marginBottom = s < 1 ? (-(h - avail)) + 'px' : ''; }}
   fit(); addEventListener('resize', fit); addEventListener('load', fit); document.fonts && document.fonts.ready.then(fit); sec.querySelectorAll('img').forEach(function (i) {{ i.addEventListener('load', fit); }}); }})();
 (function () {{
   var f = document.getElementById('flip'), b = document.getElementById('flip-btn');
