@@ -187,7 +187,7 @@
   const PHONE = !matchMedia('(hover: hover) and (pointer: fine)').matches;      // phones and tablets
   const regions = [...lslots, ...document.querySelectorAll('.show-slot, .fslot')];
   regions.forEach(el => { el.dataset.kind = el.classList.contains('show-slot') ? 'show' : el.classList.contains('fslot') ? 'feat' : 'logo'; });
-  let host = null, hw = 0, hh = 0, bdH = 0;
+  let host = null, hw = 0, hh = 0, bdH = 0, bdVH = 800, heroBox = null, sy = scrollY;
   if (PHONE) { canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none'; }
   const secs = [...document.querySelectorAll('[data-k]')], show = document.querySelector('.show');
   const narrow = () => innerWidth < 760;
@@ -274,14 +274,15 @@
       const homeBd = (SCENE === 'home' || SCENE === 'rings') && !inZone;
       if (homeBd) {
         if (host !== 'bd') { host = 'bd'; document.body.prepend(canvas); canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none'; hw = 0; bdH = 0; }
-        const H2 = Math.max(bdH, innerHeight, (window.screen && screen.height) ? Math.min(screen.height, innerHeight * 1.25) : 0);
+        const H2 = innerWidth !== hw ? Math.max(innerHeight, (window.screen && screen.height) ? Math.min(screen.height, innerHeight * 1.3) : 0) : hh;
+        if (innerWidth !== hw) { bdVH = H2; const hs0 = lslots[0] && lslots[0].getBoundingClientRect(); heroBox = hs0 && hs0.height ? { top: hs0.top + scrollY, h: hs0.height, w: hs0.width } : null; }
         if (innerWidth !== hw || H2 !== hh) { bdH = H2; hw = innerWidth; hh = H2; canvas.style.height = H2 + 'px'; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
         const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight), pr = Math.min(1, scrollY / docH);
         // ONE ZS the whole way: it starts in the hero's empty space (above "Ziman Sites") and glides from there into the
         // big backdrop as you scroll; it is never swapped for another one.
-        const hs = lslots[0] && lslots[0].getBoundingClientRect(), navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
-        const heroY = hs && hs.height ? (.5 - (hs.top + hs.height / 2) / Hc) * HV : HV * .16, heroW = hs && hs.height ? Math.min(hs.width * .84, hs.height * .82 * 600 / 335) / Hc * HV : WV * .84;
-        const g = sm(scrollY / (vh * .85));                                  // 0 at the top, 1 once you've scrolled most of a screen
+        sy += (scrollY - sy) * k(.55); if (Math.abs(scrollY - sy) < .3) sy = scrollY;
+        const hb = heroBox, heroY = hb ? (.5 - (hb.top - sy + hb.h / 2) / Hc) * HV : HV * .16, heroW = hb ? Math.min(hb.w * .84, hb.h * .82 * 600 / 335) / Hc * HV : WV * .84;
+        const g = sm(sy / (bdVH * .85));                                  // 0 at the top, 1 once you've scrolled most of a screen
         const bigW = WV * (.86 + .1 * Math.sin(pr * Math.PI * 6)) * 1.25;
         S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0;
         S.Y = mix(heroY, HV * -.02, g); S.Wd = mix(heroW, bigW, g);
@@ -299,6 +300,7 @@
       else if (kind === 'feat') { const fr = host.getBoundingClientRect(), fp = Math.max(-1, Math.min(1, (fr.top + fr.height / 2 - vh / 2) / (vh * .6)));
         S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW * (1 - Math.abs(fp) * .12); S.fry = fp * -.55; S.frz = fp * .05; }
       else { S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0; S.Y = 0; S.Wd = Math.min(WV * .84, HV * .8 * 600 / 335); }
+      if (SCENE === 'pages') { const ls = Math.min(WV * .9 / 4.3, HV * .82 / 4.9); S.Wd = ls * 6; S.Y = -.5 * ls; S.X = 0; S.lrx = .06; S.lry = -.12; S.lrz = 0; }
       if (host.style) canvas.style.cssText = `position:absolute;left:0;top:0;width:${hw}px;height:${hh}px;z-index:0;pointer-events:none`;
       }
     }
