@@ -265,7 +265,10 @@
       // HOME on phones: the chrome ZS is a huge backdrop behind the whole page, turning one full revolution from top to
       // bottom while the text cards glide over it. It is drawn on a fixed layer whose size never follows the address bar,
       // and only its turn follows the scroll, so it cannot jump or land on text. (The showroom still uses its own space.)
-      const homeBd = SCENE === 'home' && !(best && (best.dataset.kind === 'show' || best.dataset.kind === 'feat') && bestV > .25);
+      // how much of the showroom / featured panel is on screen: the backdrop fades out before they arrive, and back in after
+      let vShow = 0; for (const el of regions) { if (el.dataset.kind !== 'show' && el.dataset.kind !== 'feat') continue; const r = el.getBoundingClientRect(); if (!r.height) continue;
+        vShow = Math.max(vShow, Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh)); }
+      const homeBd = SCENE === 'home' && vShow < .55;
       if (homeBd) {
         if (host !== 'bd') { host = 'bd'; document.body.prepend(canvas); canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none'; hw = 0; bdH = 0; }
         const H2 = Math.max(bdH, innerHeight, (window.screen && screen.height) ? Math.min(screen.height, innerHeight * 1.25) : 0);
@@ -273,20 +276,26 @@
         const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight), pr = Math.min(1, scrollY / docH);
         const hero = Math.max(0, 1 - scrollY / (innerHeight * .9));
         S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0;
-        S.Y = HV * (.16 * hero - .02);
-        S.Wd = WV * ((.86 + .1 * Math.sin(pr * Math.PI * 6)) * (1 - hero) * 1.25 + .84 * hero);   // whole ZS on screen at the top, bigger behind the cards
-        S.lry = -.35 * hero + pr * Math.PI * 2; S.lrx = .18 + .12 * Math.sin(pr * Math.PI * 4); S.lrz = -.06 * Math.sin(pr * Math.PI * 3);
-        phoneA = .75 + .25 * hero;                                           // full brightness up top, dimmer behind the text cards
+        S.Y = HV * -.02;
+        // at the top it sits in the hero's own empty space (above "Ziman Sites" and the headline) and scrolls up with it
+        const hs = lslots[0] && lslots[0].getBoundingClientRect();
+        const heroY = hs && hs.height ? (.5 - (hs.top + hs.height / 2) / Hc) * HV : HV * .16, heroW = hs && hs.height ? Math.min(hs.width * .84, hs.height * .82 * 600 / 335) / Hc * HV : WV * .84;
+        const hsV = hs && hs.height ? Math.max(0, Math.min(hs.bottom, vh) - Math.max(hs.top, 0)) / hs.height : 0;
+        let bdA = 1;
+        S.lry = pr * Math.PI * 2; S.lrx = .18 + .12 * Math.sin(pr * Math.PI * 4); S.lrz = -.06 * Math.sin(pr * Math.PI * 3);
+        if (hsV > .02) { S.Y = heroY; S.Wd = heroW; S.lry = -.35 + (1 - hsV) * .8; S.lrx = .12; S.lrz = 0; bdA = sm(hsV); }
+        else { S.Wd = WV * (.86 + .1 * Math.sin(pr * Math.PI * 6)) * 1.25; const away = Math.max(0, -(hs ? hs.bottom : 0)); bdA = sm(away / (vh * .45)); }
+        phoneA = (hsV > .02 ? bdA : .75 * bdA) * (1 - sm(vShow / .5));       // fades in after the top, and away before the showroom                                           // full brightness up top, dimmer behind the text cards
       } else {
       if (!best || bestV <= 0) return;                                   // nothing on screen to draw into
       if (host === 'bd') host = null;
-      if (best !== host) { host = best; if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(canvas); hw = 0; }
+      if (best !== host) { host = best; host.style.position = 'relative'; host.style.overflow = 'hidden'; host.appendChild(canvas); hw = 0; }
       if (host.clientWidth !== hw || host.clientHeight !== hh) { hw = host.clientWidth; hh = host.clientHeight; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
       const kind = host.dataset.kind;
-      if (kind === 'show') { S.lo = 0; S.ring = 1; S.feat = 0; showFit = { y: 0, w: Math.min(WV * .9, HV * .86 * 1.6) }; }
+      if (kind === 'show') { S.lo = 0; S.ring = 1; S.feat = 0; showFit = { y: 0, w: Math.min(WV * .88, HV * .8 * 1.6) }; }
       else if (kind === 'feat') { S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW; }
       else { S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0; S.Y = 0; S.Wd = Math.min(WV * .84, HV * .8 * 600 / 335); }
-      if (host.style) canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none';
+      if (host.style) canvas.style.cssText = `position:absolute;left:0;top:0;width:${hw}px;height:${hh}px;z-index:0;pointer-events:none`;
       }
     }
     const LK = keys[keys.length - 1], PK = keys[keys.length - 2];
