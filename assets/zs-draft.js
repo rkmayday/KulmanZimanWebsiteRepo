@@ -76,22 +76,18 @@
   const L = (a, b, k) => a + (b - a) * k;
 
   if (SCENE === 'pages') {
-    // a stack of website pages: one for each page you need (the pricing slider sets how many)
-    const win = i => cvTex(512, 320, (g, w, h) => {
-      g.fillStyle = '#101012'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c1c20'; g.fillRect(0, 0, w, 30);
-      ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => { g.fillStyle = c; g.beginPath(); g.arc(20 + k * 18, 15, 5.5, 0, 7); g.fill(); });
-      g.fillStyle = '#2a2a30'; rr(g, 140, 9, 230, 12, 6); g.fill();
-      g.fillStyle = '#fff'; g.font = '800 34px Inter Tight, sans-serif'; g.fillText(['Home', 'Services', 'Contact', 'About', 'Gallery', 'Pricing', 'Book'][i], 30, 92);
-      g.fillStyle = 'rgba(255,255,255,.28)'; for (let k = 0; k < 3; k++) { rr(g, 30, 112 + k * 18, 260 - k * 50, 8, 4); g.fill(); }
-      g.fillStyle = '#fff'; rr(g, 30, 178, 96, 28, 14); g.fill();
-      g.fillStyle = 'rgba(255,255,255,.1)'; rr(g, 310, 60, 172, 150, 12); g.fill();
-      for (let k = 0; k < 3; k++) { g.fillStyle = 'rgba(255,255,255,.08)'; rr(g, 30 + k * 154, 232, 140, 70, 10); g.fill(); }
-      g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '600 14px JetBrains Mono, monospace'; g.fillText('PAGE ' + String(i + 1).padStart(2, '0'), 400, 300);
-    });
-    const ps = [...Array(7)].map((_, i) => { const m = new T.Mesh(new T.PlaneGeometry(4.6, 2.875), panelMat(win(i))); m.userData.on = i === 0 ? 1 : 0; logo.add(m); return m; });
-    let count = +(document.body.dataset.count || 1); addEventListener('zs:count', e => { count = e.detail; });
-    sceneTick = (t, k) => { ps.forEach((m, i) => { const want = i < count ? 1 : 0; m.userData.on += (want - m.userData.on) * k(.86); const o = m.userData.on, c = (count - 1) / 2;
-      m.position.set((i - c) * .38 * o, (i - c) * .16 * o + (1 - o) * -2.2, -i * .42); m.rotation.set(0, -.18, 0); m.scale.setScalar(.2 + .8 * o); m.material.opacity = o * sceneA; m.visible = o > .01; }); };
+    // Pricing: three chrome pillars, one per package. The package you pick (the page slider) rises, lights up and gets the ring.
+    const H = [1.1, 2.1, 3.3], NM = ['Starter', 'Professional', 'Premium'], PR = ['$284', '$568', '$994'];
+    const cols = H.map((h, i) => {
+      const g = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(.5, .5, 1, 64), metal({ roughness: .16 }));
+      const lbl = new T.Mesh(new T.PlaneGeometry(1.5, .75), new T.MeshBasicMaterial({ map: cvTex(320, 160, (c, w) => { c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = '800 58px Inter Tight, sans-serif'; c.fillText(PR[i], w / 2, 66); c.fillStyle = 'rgba(255,255,255,.62)'; c.font = '600 26px Inter Tight, sans-serif'; c.fillText(NM[i], w / 2, 118); }), transparent: true, toneMapped: false }));
+      sceneMats.push(lbl.material); g.add(m, lbl); g.position.x = (i - 1) * 1.55; logo.add(g); g.userData = { h, cur: .1, m, lbl }; return g; });
+    const halo = new T.Mesh(new T.TorusGeometry(.72, .03, 12, 80), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false })); halo.rotation.x = Math.PI / 2; sceneMats.push(halo.material); logo.add(halo);
+    const tierOf = n => n > 3 ? 2 : n > 1 ? 1 : 0; let tier = tierOf(+(document.body.dataset.count || 1));
+    addEventListener('zs:count', e => { tier = tierOf(e.detail); });
+    sceneTick = (t, k) => { cols.forEach((g, i) => { const on = i === tier, u = g.userData; u.cur += (u.h * (on ? 1.2 : .75) - u.cur) * k(.88);
+        u.m.scale.set(on ? 1.1 : 1, u.cur, on ? 1.1 : 1); u.m.position.y = -1.7 + u.cur / 2; u.lbl.position.set(0, -1.7 + u.cur + .55, .2); u.lbl.material.opacity = (on ? 1 : .4) * sceneA; });
+      halo.position.x += (cols[tier].position.x - halo.position.x) * k(.85); halo.position.y = -1.68; halo.material.opacity = sceneA * (.6 + .4 * Math.sin(t * 3)); };
   }
 
   if (SCENE === 'coins') {
@@ -272,7 +268,7 @@
       // between those two the demo panels have the screen; outside them the ZS backdrop does. The backdrop fades out slowly
       // on the way in (fully gone exactly when the panels take over) and back in slowly after Joule, so it never blinks.
       const inZone = SCENE === 'home' && showTop < vh * .35 && featBot > vh * .65;
-      const homeBd = SCENE === 'home' && !inZone;
+      const homeBd = (SCENE === 'home' || SCENE === 'rings') && !inZone;
       if (homeBd) {
         if (host !== 'bd') { host = 'bd'; document.body.prepend(canvas); canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none'; hw = 0; bdH = 0; }
         const H2 = Math.max(bdH, innerHeight, (window.screen && screen.height) ? Math.min(screen.height, innerHeight * 1.25) : 0);
@@ -323,7 +319,7 @@
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (still() ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
     const lo = S.lo * phoneA * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
     logo.visible = lo > .02; chrome.opacity = lo; chrome.transparent = lo < .99;
-    sceneA = lo; sceneMats.forEach(m => { m.transparent = true; if (SCENE !== 'pages') m.opacity = lo; });
+    sceneA = lo; sceneMats.forEach(m => { m.transparent = true; m.opacity = lo; });
     { const sp = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); sceneTick(t, k, sp); }
     // showroom ring: turns with the scroll so each demo comes to the front in turn
     showP = showProg(); const target = showP * (N - 1);

@@ -353,3 +353,25 @@ html.light .idc img,html.light .dc img,html.light .rz-shot img{filter:none}
   body[data-scene=home] .hero .lslot{min-height:max(220px,38vh)}
   body[data-scene=home] .ch .col{background:rgba(5,5,6,.6)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
 }
+
+/* close buttons: a drawn X, centered */
+.setp-x,.stp-x{display:grid!important;place-items:center;padding:0;line-height:0}
+/* client boxes: the faces swap at the halfway point of the turn, so the logo never lingers on the back */
+.cbox .front{transition:opacity 0s .32s}.cbox.flip .front{opacity:0}
+.cbox .back{opacity:0;transition:opacity 0s .32s}.cbox.flip .back{opacity:1}
+.cbox .back .btn.built{width:100%;height:58px;font-size:1rem;background:#fff;color:#050506;box-shadow:0 0 0 1px #fff,0 18px 40px -12px rgba(255,255,255,.55);animation:builtGlow 2.4s ease-in-out infinite}
+@keyframes builtGlow{50%{box-shadow:0 0 0 1px #fff,0 18px 50px -8px rgba(255,255,255,.85)}}
+.cbox .back .live{font-size:.82rem;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+/* loading screen: the ZS draws its outline, fills with light, then the camera flies through it into the site */
+.ld-svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:42% 55%}
+.ld-o{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--lp,0) * 1.6);filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+.ld-f{fill:#fff;opacity:calc(var(--lp,0) * var(--lp,0));filter:drop-shadow(0 0 30px rgba(255,255,255,.35))}
+.ld{transition:opacity .6s .45s}
+.ld.out{clip-path:none!important;opacity:0}
+.ld.out .ld-svg{transform:scale(26);transition:transform 1.05s cubic-bezier(.7,0,.25,1)}
+.ld.out .ld-row,.ld.out .ld-bar{opacity:0;transition:opacity .2s}
+/* phones, About: the rings are a backdrop behind glass cards, like the ZS on Home */
+@media (hover:none),(pointer:coarse){
+  body[data-scene=rings] .ch > .lslot{min-height:max(120px,20vh)}
+  body[data-scene=rings] .ch .col,body[data-scene=rings] .ct > *,body[data-scene=rings] .fd2{background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px}
+}
