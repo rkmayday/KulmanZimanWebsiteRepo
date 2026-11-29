@@ -12,7 +12,7 @@ const noise=(x,y)=>Math.sin(x*1.7+Math.sin(y*1.3))*.5+Math.sin(y*2.1+Math.cos(x*
 const ART = {
   // 1 FLOW: thousands of light threads stream around the ZS, which is left as dark negative space
   flow: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#050506';x.fillRect(0,0,W,H);
-    const L=PH?W*.72:W*.42,cy=PH?H*.62:H*.6,p=zsPath(W/2,cy,L);x.lineCap='round';
+    const L=PH?W*.72:W*.42,cy=PH?H*.62:H*.47,p=zsPath(W/2,cy,L);x.lineCap='round';
     const N=PH?9000:12000;for(let i=0;i<N;i++){let px=rnd()*W,py=rnd()*H;if(x.isPointInPath(p,px,py))continue;
       x.beginPath();x.moveTo(px,py);let n=0;for(;n<90;n++){const a=noise(px/W*3,py/H*3)*2.4+(py-cy)/H*1.2;
         px+=Math.cos(a)*6;py+=Math.sin(a)*6;if(x.isPointInPath(p,px,py)||px<0||px>W||py<0||py>H)break;x.lineTo(px,py)}
@@ -20,12 +20,12 @@ const ART = {
     x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.stroke(p);`,
   // 2 HALFTONE: the whole screen is a dot screen; the ZS rises out of it like a print under a spotlight
   halftone: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);
-    const L=PH?W*.8:W*.5,cy=PH?H*.62:H*.6,o=cv(),ox=o.getContext('2d');ox.filter='blur('+L*.09+'px)';ox.fillStyle='rgba(255,255,255,.45)';ox.fill(zsPath(W/2,cy,L));
+    const L=PH?W*.8:W*.5,cy=PH?H*.62:H*.46,o=cv(),ox=o.getContext('2d');ox.filter='blur('+L*.09+'px)';ox.fillStyle='rgba(255,255,255,.45)';ox.fill(zsPath(W/2,cy,L));
     ox.filter='none';ox.fillStyle='#fff';ox.fill(zsPath(W/2,cy,L));const im=ox.getImageData(0,0,W,H).data,s=Math.round(W/(PH?95:170));
     for(let j=0;j<H;j+=s)for(let i=(j/s%2)*s/2;i<W;i+=s){const v=im[(j*W+Math.round(i))*4+3]/255,d=Math.hypot(i-W/2,j-cy)/Math.max(W,H);
       const g=v>.99?1:Math.max(0,.14-d*.18)+v*.55;if(g<.015)continue;x.fillStyle='rgba(255,255,255,'+(v>.99?1:.3+g)+')';x.beginPath();x.arc(i,j,s*.48*Math.sqrt(g),0,7);x.fill()}`,
   // 3 TOPOGRAPHY: the ZS as a summit on a contour map, the lines rippling out across the screen
-  contour: `const c=cv();document.body.append(c);const x=c.getContext('2d');const L=PH?W*.7:W*.42,cy=PH?H*.62:H*.6,o=cv(),ox=o.getContext('2d');
+  contour: `const c=cv();document.body.append(c);const x=c.getContext('2d');const L=PH?W*.7:W*.42,cy=PH?H*.62:H*.47,o=cv(),ox=o.getContext('2d');
     ox.fillStyle='#000';ox.fillRect(0,0,W,H);ox.globalCompositeOperation='lighter';
     for(const [b,a] of [[L*.35,.5],[L*.15,.35],[L*.04,.3]]){ox.filter='blur('+b+'px)';ox.fillStyle='rgba(255,255,255,'+a+')';ox.fill(zsPath(W/2,cy,L))}
     ox.filter='blur('+W*.08+'px)';for(let k=0;k<7;k++){ox.fillStyle='rgba(255,255,255,'+(.08+rnd()*.12)+')';ox.beginPath();ox.arc(rnd()*W,rnd()*H,W*(.1+rnd()*.25),0,7);ox.fill()}
