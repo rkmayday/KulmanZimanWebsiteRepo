@@ -266,26 +266,30 @@
       // bottom while the text cards glide over it. It is drawn on a fixed layer whose size never follows the address bar,
       // and only its turn follows the scroll, so it cannot jump or land on text. (The showroom still uses its own space.)
       // how much of the showroom / featured panel is on screen: the backdrop fades out before they arrive, and back in after
-      let vShow = 0; for (const el of regions) { if (el.dataset.kind !== 'show' && el.dataset.kind !== 'feat') continue; const r = el.getBoundingClientRect(); if (!r.height) continue;
-        vShow = Math.max(vShow, Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh)); }
-      const homeBd = SCENE === 'home' && vShow < .55;
+      // where the showroom starts and where the featured (Joule) section ends, live
+      const showEl = document.querySelector('.show'), featEl = document.querySelector('.ch.feat');
+      const showTop = showEl ? showEl.getBoundingClientRect().top : 1e9, featBot = featEl ? featEl.getBoundingClientRect().bottom : -1e9;
+      // between those two the demo panels have the screen; outside them the ZS backdrop does. The backdrop fades out slowly
+      // on the way in (fully gone exactly when the panels take over) and back in slowly after Joule, so it never blinks.
+      const inZone = SCENE === 'home' && showTop < vh * .35 && featBot > vh * .65;
+      const homeBd = SCENE === 'home' && !inZone;
       if (homeBd) {
         if (host !== 'bd') { host = 'bd'; document.body.prepend(canvas); canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none'; hw = 0; bdH = 0; }
         const H2 = Math.max(bdH, innerHeight, (window.screen && screen.height) ? Math.min(screen.height, innerHeight * 1.25) : 0);
         if (innerWidth !== hw || H2 !== hh) { bdH = H2; hw = innerWidth; hh = H2; canvas.style.height = H2 + 'px'; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
         const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight), pr = Math.min(1, scrollY / docH);
-        const hero = Math.max(0, 1 - scrollY / (innerHeight * .9));
-        S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0;
-        S.Y = HV * -.02;
-        // at the top it sits in the hero's own empty space (above "Ziman Sites" and the headline) and scrolls up with it
-        const hs = lslots[0] && lslots[0].getBoundingClientRect();
+        // ONE ZS the whole way: it starts in the hero's empty space (above "Ziman Sites") and glides from there into the
+        // big backdrop as you scroll; it is never swapped for another one.
+        const hs = lslots[0] && lslots[0].getBoundingClientRect(), navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
         const heroY = hs && hs.height ? (.5 - (hs.top + hs.height / 2) / Hc) * HV : HV * .16, heroW = hs && hs.height ? Math.min(hs.width * .84, hs.height * .82 * 600 / 335) / Hc * HV : WV * .84;
-        const hsV = hs && hs.height ? Math.max(0, Math.min(hs.bottom, vh) - Math.max(hs.top, 0)) / hs.height : 0;
-        let bdA = 1;
-        S.lry = pr * Math.PI * 2; S.lrx = .18 + .12 * Math.sin(pr * Math.PI * 4); S.lrz = -.06 * Math.sin(pr * Math.PI * 3);
-        if (hsV > .02) { S.Y = heroY; S.Wd = heroW; S.lry = -.35 + (1 - hsV) * .8; S.lrx = .12; S.lrz = 0; bdA = sm(hsV); }
-        else { S.Wd = WV * (.86 + .1 * Math.sin(pr * Math.PI * 6)) * 1.25; const away = Math.max(0, -(hs ? hs.bottom : 0)); bdA = sm(away / (vh * .45)); }
-        phoneA = (hsV > .02 ? bdA : .75 * bdA) * (1 - sm(vShow / .5));       // fades in after the top, and away before the showroom                                           // full brightness up top, dimmer behind the text cards
+        const g = sm(scrollY / (vh * .85));                                  // 0 at the top, 1 once you've scrolled most of a screen
+        const bigW = WV * (.86 + .1 * Math.sin(pr * Math.PI * 6)) * 1.25;
+        S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0;
+        S.Y = mix(heroY, HV * -.02, g); S.Wd = mix(heroW, bigW, g);
+        S.lry = mix(-.35, pr * Math.PI * 2, g); S.lrx = mix(.12, .18 + .12 * Math.sin(pr * Math.PI * 4), g); S.lrz = mix(0, -.06 * Math.sin(pr * Math.PI * 3), g);
+        const outA = sm((showTop - vh * .35) / (vh * 1.1)), backA = featBot < vh * .65 ? sm((vh * .65 - featBot) / (vh * 1.1)) : 0;
+        const zoneA = showTop > vh * .35 ? outA : backA;                    // before the showroom: fading out; after Joule: fading in
+        phoneA = mix(1, .6, g) * zoneA;
       } else {
       if (!best || bestV <= 0) return;                                   // nothing on screen to draw into
       if (host === 'bd') host = null;
@@ -293,7 +297,8 @@
       if (host.clientWidth !== hw || host.clientHeight !== hh) { hw = host.clientWidth; hh = host.clientHeight; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
       const kind = host.dataset.kind;
       if (kind === 'show') { S.lo = 0; S.ring = 1; S.feat = 0; showFit = { y: 0, w: Math.min(WV * .88, HV * .8 * 1.6) }; }
-      else if (kind === 'feat') { S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW; }
+      else if (kind === 'feat') { const fr = host.getBoundingClientRect(), fp = Math.max(-1, Math.min(1, (fr.top + fr.height / 2 - vh / 2) / (vh * .6)));
+        S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW * (1 - Math.abs(fp) * .12); S.fry = fp * -.55; S.frz = fp * .05; }
       else { S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0; S.Y = 0; S.Wd = Math.min(WV * .84, HV * .8 * 600 / 335); }
       if (host.style) canvas.style.cssText = `position:absolute;left:0;top:0;width:${hw}px;height:${hh}px;z-index:0;pointer-events:none`;
       }
