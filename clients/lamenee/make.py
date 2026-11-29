@@ -97,12 +97,17 @@ h2 em,h1 em{{font-style:italic}}
 /* numbers: one huge lead number on the left, three rows on the right, "Trusted by" underneath */
 .nums{{background:var(--ink);color:var(--cream);padding:120px 0 100px;overflow:hidden}}
 .nums .k{{color:rgba(246,239,232,.55)}}
-.ng{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px}}
+.ng{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px;position:relative}}
+/* a soft warm light that breathes behind the big number (the rose cursor spotlight is off here) */
+.lead{{position:relative}}.lead::before{{content:"";position:absolute;left:-12%;top:-30%;width:120%;aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,226,200,.16),rgba(246,226,200,.05) 55%,transparent 75%);animation:breathe 6s ease-in-out infinite alternate}}
+@keyframes breathe{{from{{transform:scale(.92);opacity:.7}}to{{transform:scale(1.06);opacity:1}}}}
+.lead b{{background:linear-gradient(180deg,#fff 0%,#f6efe8 55%,#cdbfae 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.nums::before{{display:none!important}}
 .lead b{{display:block;font-size:clamp(9rem,22vw,19rem);line-height:.78;margin-left:-.06em}}
 .lead span{{display:block;margin-top:22px;font:300 clamp(1.5rem,2.4vw,2.1rem)/1.15 var(--serif);font-style:italic;color:rgba(246,239,232,.85);max-width:16ch}}
 .rows{{display:grid}}
-.row{{display:grid;grid-template-columns:clamp(54px,5vw,76px) 1fr;align-items:center;gap:22px;padding:26px 0;border-top:1px solid rgba(246,239,232,.14)}}
-.row:last-child{{border-bottom:1px solid rgba(246,239,232,.14)}}
+.row{{display:grid;grid-template-columns:clamp(54px,5vw,76px) 1fr;align-items:center;gap:22px;padding:24px 0}}
+.row + .row{{border-top:1px solid rgba(246,239,232,.12)}}
 .row b{{font-size:clamp(3.4rem,6vw,5.2rem);line-height:.9}}
 .row span{{font:400 clamp(1.15rem,1.6vw,1.4rem)/1.3 var(--serif);color:rgba(246,239,232,.78)}}
 .row span::before{{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-right:12px;vertical-align:.18em}}
@@ -481,7 +486,7 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
   var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,gx=x,gy=y,moved=false;
   addEventListener('pointermove',function(e){{x=e.clientX;y=e.clientY;moved=true;
     var t=e.target;
-    var sp=t.closest('.nums,.studio,.card,.opt.main');[].forEach.call(document.querySelectorAll('.nums,.studio,.card,.opt.main'),function(el){{el.style.setProperty('--sv',el===sp?1:0)}});
+    var sp=t.closest('.studio,.card,.opt.main');[].forEach.call(document.querySelectorAll('.studio,.card,.opt.main'),function(el){{el.style.setProperty('--sv',el===sp?1:0)}});
     if(sp){{var r=sp.getBoundingClientRect();sp.style.setProperty('--sx',(x-r.left)+'px');sp.style.setProperty('--sy',(y-r.top)+'px')}}
   }},{{passive:true}});
   document.addEventListener('mouseleave',function(){{glow.style.opacity=0}});
