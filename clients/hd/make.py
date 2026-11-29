@@ -110,7 +110,7 @@ ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width
 NE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>'
 
 def nav(cur, dark=False):
-    items = [("hd", "Home"), ("hd-company", "Company"), ("hd-contact", "Contact")]
+    items = [("hd", "Home"), ("hd-company", "Company"), ("hd-projects", "Projects"), ("hd-contact", "Contact")]
     li = "".join(f'<li><a href="/preview/{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a></li>' for h, t in items)
     return (f'<header class="nav{" dark" if dark else ""}" id="nav"><div class="wrap"><a class="brand" href="/preview/hd" aria-label="HD Development home">'
             f'{LOGO_SVG.replace("{id}", "n")}</a><nav aria-label="Main"><ul>{li}</ul></nav></div></header>')
@@ -429,6 +429,56 @@ document.getElementById('form').addEventListener('submit',function(e){{e.prevent
 </script>'''
     return (HEAD.replace("{title}", "Contact | HD Development") + CONTACT_CSS + "</style>\n</head>\n<body>\n" + body + COMMON_JS + "\n</body>\n</html>\n")
 
-for name, fn in [("hd", home), ("hd-company", company), ("hd-contact", contact)]:
+
+# Past Projects (Derek, Nov 29 2026: "very simple"): his two projects, each with its approved site plan
+PROJECTS = [("Haddonbrook", "19 Single Family Homes", "Voorhees, NJ", "haddonbrook-site-plan.webp"),
+            ("Enclave at Moorestown", "51 Townhomes", "Moorestown, NJ", "enclave-site-plan.webp")]
+PROJ_CSS = """
+.pp{padding:150px 0 90px}
+.pp h1{font:600 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.03em;color:var(--navy);margin:14px 0 18px}
+.pp .lede{color:var(--mut);max-width:560px;font-size:1.05rem;line-height:1.6;margin:0 0 70px}
+.proj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,70px);align-items:center;padding:56px 0;border-top:1px solid var(--line2)}
+.proj .n{font:500 12px var(--mono);letter-spacing:.22em;color:var(--mut)}
+.proj h2{font:600 clamp(1.8rem,3.4vw,2.6rem)/1.05 var(--display);letter-spacing:-.025em;color:var(--navy);margin:12px 0 16px}
+.proj dl{margin:0;display:grid;gap:12px}
+.proj dt{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.proj dd{margin:2px 0 0;font-size:1.08rem;color:var(--ink)}
+.plan{position:relative;display:block;background:#fff;border:1px solid var(--line2);border-radius:6px;padding:12px;box-shadow:0 30px 60px -40px rgba(15,41,62,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.plan img{display:block;width:100%;height:auto}
+.plan .open{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:var(--navy);color:#fff;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.plan .open svg{width:14px;height:14px}
+@media (hover:hover){.plan:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(15,41,62,.55)}}
+@media (max-width:860px){.proj{grid-template-columns:1fr}.pp{padding-top:120px}}
+"""
+
+def projects():
+    rows = "".join(f"""
+    <article class="proj">
+      <div class="rv">
+        <span class="n">{i + 1:02d}</span>
+        <h2>{name}</h2>
+        <dl><div><dt>Project</dt><dd>{what}</dd></div><div><dt>Location</dt><dd>{where}</dd></div></dl>
+      </div>
+      <a class="plan rv" href="/preview/hd-img/{img}" target="_blank" rel="noopener" aria-label="Open the {name} site plan full size">
+        <img src="/preview/hd-img/{img}" alt="{name} site plan" width="2000" height="1440" loading="lazy" decoding="async">
+        <span class="open">Site plan {NE}</span>
+      </a>
+    </article>""" for i, (name, what, where, img) in enumerate(PROJECTS))
+    body = f"""{nav("hd-projects")}
+<main>
+<section class="pp grid-bg">
+  <div class="wrap">
+    <span class="mono k rv">Projects</span>
+    <h1 class="rv">Past Projects</h1>
+    <p class="lede rv">A look at some of the communities HD Development has worked on.</p>
+    {rows}
+  </div>
+</section>
+{band()}
+</main>
+{WIPE}"""
+    return (HEAD.replace("{title}", "Past Projects | HD Development") + PROJ_CSS + "</style>\n</head>\n<body>\n" + body + COMMON_JS + "\n</body>\n</html>\n")
+
+for name, fn in [("hd", home), ("hd-company", company), ("hd-projects", projects), ("hd-contact", contact)]:
     (OUT / f"{name}.html").write_text(fn())
     print("wrote", OUT / f"{name}.html")
