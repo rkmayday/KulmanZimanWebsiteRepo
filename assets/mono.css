@@ -856,7 +856,7 @@ html.intro-hold #kz-load,html.intro-hold #kz-load *{animation-play-state:running
 @media (hover:hover){.xc:hover .xc-go svg{transform:translateX(3px)}}
 .xc:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* phones, touch screens and any window too narrow for the wide cards: all four industries in one box, one row each */
-@media (max-width:1180px),(hover:none){
+@media (max-width:1024px),(hover:none){
   .xcards{flex-direction:column;gap:0;height:auto;border-radius:22px;overflow:hidden;background:#0c0c0c;box-shadow:0 24px 50px -30px rgba(0,0,0,.55)}
   .xc,.xc.on{flex:none;border-radius:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"n h g" "n p g";
     column-gap:14px;row-gap:4px;align-items:center;padding:20px 18px;min-height:0}
@@ -876,7 +876,7 @@ html.intro-hold #kz-load,html.intro-hold #kz-load *{animation-play-state:running
 }
 .xc-demo{display:none}
 /* the row list: Joule (the flagship) gets a tall row with its demo showing, so it stands out */
-@media (max-width:1180px),(hover:none){
+@media (max-width:1024px),(hover:none){
   .xc:first-child{min-height:clamp(230px,34vw,340px);align-content:end;padding-bottom:26px}
   .xc:first-child img{width:100%;left:0;opacity:.6;object-position:center 30%}
   .xc:first-child::after{background:linear-gradient(180deg,transparent 15%,color-mix(in srgb,var(--bg) 70%,transparent) 55%,var(--bg) 92%)}
