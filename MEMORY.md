@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v387).
+Last updated: Nov 29, 2026 (after v388).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v387).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v387.**
+- **Latest version: v388.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -107,6 +107,7 @@ Last updated: Nov 29, 2026 (after v387).
 - v383: client backlink rule (CLAUDE.md, clients/credit.py; takes the client footer's colors; on one-screen sites it replaces the 'Draft by Ziman Sites' label). Home industry cards are the top 4: Joule, Aurel (Product Launches), Synthra, Ember Roast, plus a 'See every sample' button. Ironpath card uses the new shot (DEMOS v=22). make-drafts.py now reads the OLD live pages from clients/zs-redesign/live/ (frozen; dist-mono now holds the new pages). The preview build swaps the new pages in too (main artifact TwfWuG6g8ErFbHTccXTPXA shows the new site).
 - v384: Joule 'All buzz. No crash.' was ~1 fps on Ryder's MacBook: the giant outlined line ran a live SVG feMorphology filter plus an animated blur every frame. Now the blur is gone (opacity + scale only) and the outline is drawn once into an image by a small script (span.ol-img). Never put SVG filters or animated blur on big scroll-animated text.
 - v385 (name search push, Ryder: 'make me look the most famous possible, NOT through fake press on our own link'): /ryderziman is a schema.org ProfilePage whose Person (@id zimansites.com/ryderziman#person) is the Organization's founder. Its sameAs list is where every real profile he makes goes (LinkedIn, Instagram @ryzims, about.me/ryderziman). Plan given: real profiles, real client backlinks, real press pitches, Google Knowledge Panel claim. No fake press, no Wikipedia/Wikidata self-entries.
+- v388: loader stuck at 67% on /ryderziman (no 3D scene, so the 3D never reported its first frame; only the 7 s safety timer let people in). Scene 'none' now reports the frame right away, and the safety timer is 4 s.
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).

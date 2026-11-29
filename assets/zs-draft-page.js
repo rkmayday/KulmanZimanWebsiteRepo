@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.nav .brand').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('zs-in'); } catch (e) {} }));
   addEventListener('zs:progress', e => { real = Math.max(real, e.detail); });
   addEventListener('load', () => { if (root.classList.contains('zs-no3d')) real = 1; });
-  setTimeout(() => { real = 1; }, 7000);
+  setTimeout(() => { real = 1; }, 4000);   // never hold anyone on the loader longer than this
   const finish = () => { if (finished) return; finished = true; try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} root.classList.remove('loading'); ld.classList.add('out'); scrollTo(0, 0);
     dispatchEvent(new Event('zs:shown')); setTimeout(() => ld.remove(), 1100); };
   const tickL = now => { const minT = Math.min(1, (now - tStart) / 900); shown += (Math.min(real, minT) - shown) * .12; if (real >= 1 && minT >= 1 && shown > .995) shown = 1;

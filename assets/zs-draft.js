@@ -166,6 +166,7 @@
     sceneTick = t => { g.rotation.y = still() ? 0 : Math.sin(t * .5) * .6; };
   }
   if (SCENE !== 'home') setTimeout(() => done('logo'), 50);
+  if (SCENE === 'none') setTimeout(() => done('frame'), 60);       // pages with no 3D (the Ryder Ziman page) have no first frame to wait for
   let sceneA = 1;
   // a soft white glow under the front panel
   const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
