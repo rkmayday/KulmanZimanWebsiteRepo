@@ -16,3 +16,7 @@
   shows at (about 900 px wide) and compressed, only the best few photos per project, the Google Sheet switched off
   (frozen as built), kept out of search (noindex). Target: under 0.5 MB per client site. Only list a client once the
   deal is complete (paid and handed over); their logos wait in clients/portfolio-logos/ until then.
+- Every client website we build carries the backlink "Built by Ryder Ziman, Ziman Sites" (Ryder Ziman links to
+  https://zimansites.com/ryderziman, Ziman Sites to https://zimansites.com). Use `add_credit()` from clients/credit.py
+  on any client page or handoff before writing it; build.py already adds it to /preview/* and /work/* pages.
+  Sports Culture is the one exception (handed over before this rule).

@@ -606,6 +606,33 @@ def build(preview=False, theme="royal"):
                 html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + ("" if mm.group(2) == '"' else "") + mm.group(2) if mm.group(2) == '#' else 'href="' + ("/" if l2 == "index" else "/" + l2) + '"', html)
             (out_dir / f"{live}.html").write_text(html)
             print("live", live, "<-", draft)
+    # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
+    # with links between pages, to the demos and to the assets rewritten for the root folder
+    if preview:
+        demos = {sp.stem for sp in (SRC / "samples").glob("*.html")}
+        for live, draft in SWAP.items():
+            html = (out_dir / "samples" / f"{draft}.html").read_text()
+            html = re.sub(r'<meta name="robots"[^>]*>\n?', "", html)
+            html = re.sub(r'<p class="draft">.*?</p>\n?', "", html, flags=re.S)
+            html = html.replace("../assets/", "assets/").replace("../ryder-ziman.vcf", "ryder-ziman.vcf").replace("../images/", "images/").replace('"/assets/', '"assets/').replace("'/assets/", "'assets/").replace('"/ryder-ziman.vcf', '"ryder-ziman.vcf')
+            for l2, d2 in SWAP.items():
+                html = html.replace(d2 + ".html", l2 + ".html")
+            html = html.replace('href="../get-started.html', 'href="products.html').replace('href="../', 'href="')
+            html = html.replace('href="/work/sports-culture"', 'href="https://sportsculturehq.com" target="_blank" rel="noopener"')
+            html = re.sub(r'href="([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="samples/{m.group(1)}.html{m.group(2) or ""}"' if m.group(1) in demos else m.group(0), html)
+            if live == "index":   # the preview host adds the document skeleton around its main page; it gets a short name
+                head = re.search(r"<head>(.*?)</head>", html, re.S).group(1); body = re.search(r"<body([^>]*)>(.*)</body>", html, re.S)
+                head = re.sub(r"<title>.*?</title>", "<title>" + th.get("preview_title", "Ziman Sites Preview") + "</title>", head, flags=re.S)
+                head = re.sub(r'<meta (charset|name="viewport")[^>]*>\n?', "", head)
+                ba = body.group(1); inner = body.group(2)
+                cls = re.search(r'class="([^"]*)"', ba); ds = dict(re.findall(r'(data-[\w-]+)="([^"]*)"', ba))
+                setter = "<script>" + "".join(f"document.body.setAttribute({json.dumps(k)},{json.dumps(v)});" for k, v in ds.items()) + (f"document.body.className+={json.dumps(' ' + cls.group(1))};" if cls else "") + "</script>\n"
+                html = head.strip() + "\n" + setter + inner
+            (out_dir / f"{live}.html").write_text(html)
+    # client websites (previews; portfolio copies from now on) all carry the "Built by Ryder Ziman, Ziman Sites" backlink
+    sys.path.insert(0, str(ROOT / "clients")); from credit import add_credit
+    for f in list((out_dir / "preview").glob("*.html")) + [w for w in (out_dir / "work").glob("*.html") if w.stem != "sports-culture"]:   # Sports Culture was handed over before this rule
+        f.write_text(add_credit(f.read_text()))
     # photo pages: one page per photo of Ryder, the photo filling the screen, so they can show up in Google Images
     # when someone searches "Ryder Ziman". Not in any menu; they are in the sitemap (with their images).
     if not preview:

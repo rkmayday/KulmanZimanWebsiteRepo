@@ -246,7 +246,7 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
          ('ember-roast', 'Ember Roast', 'Local Services', '1 page · Starter $284', 'A 4K coffee film plays as you scroll, from the steaming cup to the espresso pull and the latte pour. Plus a drink builder.', 20, '#d9884a'),
          ('afterglow', 'Afterglow', 'Service Businesses', '1 page · Starter $284', 'Neon buttons that glow under your cursor, a real map of the service area, and a booking pop-up that opens right over the page.', 20, '#ff2e63'),
          ('deduction', 'Facet', 'Creators &amp; Education', '1 page · Starter $284', 'Real 4K footage of a glossy bubble plays as you scroll, all the way down the page. Plus a sideways project reel and a live-coding playground.', 20, '#67e8f9'),
-         ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'A chrome kettlebell swings in as you scroll, a 12-week method, and a live week builder.', 20, '#a3e635')]
+         ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'A barbell loads plate by plate as you scroll, a 12-week method, and a live week builder.', 22, '#a3e635')]
 # real clients only (paid and handed over): logo, name, their website, and our copy of the site we built
 CLIENTS = [('sports-culture', 'Sports Culture', 'sportsculturehq.com', 'https://sportsculturehq.com', '/work/sports-culture', 'Sports media and culture brand')]
 PORT_CSS = '''
@@ -505,7 +505,7 @@ import re as _re
 def carried(page_name, keep_head=False):
     """The live page's main content (built output, so emails and links are filled in), minus its old header and icons,
     with links pointing at the drafts where a draft exists."""
-    s = (ROOT / 'dist-mono' / f'{page_name}.html').read_text()
+    s = (ROOT / 'clients/zs-redesign/live' / f'{page_name}.html').read_text()
     m = s[s.index('<main'):s.index('</main>')]; m = m[m.index('>') + 1:]
     if not keep_head: m = _re.sub(r'<section class="page-head".*?</section>', '', m, count=1, flags=_re.S)
     m = _re.sub(r'<img class="(?:eb-ico|g-ico)"[^>]*>', '', m)
@@ -516,7 +516,7 @@ def carried(page_name, keep_head=False):
     m = m.replace('href="/"', f'href="{link("home")}"').replace('href="/#', f'href="{link("home")}#')
     return m
 def live_head(page_name):
-    s = (ROOT / 'dist-mono' / f'{page_name}.html').read_text()
+    s = (ROOT / 'clients/zs-redesign/live' / f'{page_name}.html').read_text()
     h = _re.search(r'<section class="page-head".*?</section>', s, _re.S).group(0)
     h1 = _re.sub(r'<[^>]+>', '', _re.search(r'<h1[^>]*>(.*?)</h1>', h, _re.S).group(1)).strip()
     lede = _re.search(r'<p class="lede"[^>]*>(.*?)</p>', h, _re.S)
@@ -621,7 +621,7 @@ for nm, live, js in [('help', 'help', HELP_JS), ('affiliates', 'affiliates', AFF
 
 
 # ---------------- Ryder Ziman (unlisted: linked from About and every footer): ONE screen, nothing to scroll ----------------
-_live = (ROOT / 'dist-mono/ryderziman.html').read_text()
+_live = (ROOT / 'clients/zs-redesign/live/ryderziman.html').read_text()
 def _element(html, start):
     """The whole element that starts at `start`, counting nested divs."""
     i, depth = start, 0
