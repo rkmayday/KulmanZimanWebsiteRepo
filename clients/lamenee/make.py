@@ -148,9 +148,21 @@ h2 em,h1 em{{font-style:italic}}
 .onair::before{{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 14px #ff3b30;animation:blink 1.6s infinite}}
 @keyframes blink{{50%{{opacity:.3}}}}
 @media (max-width:860px){{.studio .g{{grid-template-columns:1fr}}.wave{{height:140px}}}}
+/* every format: tiles light up one at a time, round and round */
+.formats{{padding:130px 0 120px}}
+.formats .g{{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(30px,5vw,80px);align-items:center}}
+.formats p.s{{color:var(--mut);max-width:440px;margin:24px 0 0}}
+.fg{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.ft{{aspect-ratio:1;border:1px solid var(--line);border-radius:18px;display:grid;align-content:end;padding:14px;font:400 15px/1.2 var(--sans);transition:background .5s,color .5s,transform .5s cubic-bezier(.2,.8,.2,1)}}
+.ft i{{font:300 1.9rem var(--serif);font-style:italic;line-height:1;margin-bottom:auto}}
+.ft.lit{{background:var(--ink);color:var(--cream);transform:translateY(-4px)}}
+@media (max-width:860px){{.formats .g{{grid-template-columns:1fr}}.fg{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
+@media (max-width:480px){{.fg{{grid-template-columns:repeat(2,minmax(0,1fr))}}.ft{{aspect-ratio:auto;min-height:92px}}}}
 /* flexibility */
 .flex{{padding:130px 0}}
-.flex .two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:50px}}
+.flex .two{{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:50px}}
+.opt.main{{background:var(--ink);color:var(--cream);border-color:var(--ink);padding:48px}}.opt.main h3{{font-size:clamp(2.4rem,4vw,3.4rem);line-height:1.02}}
+.opt.main .k{{color:rgba(246,239,232,.55)}}.opt.main .btn{{margin-top:26px;background:var(--cream);color:var(--ink)}}
 .opt{{border:1px solid var(--line);border-radius:26px;padding:38px;transition:background .5s,color .5s,transform .5s cubic-bezier(.2,.8,.2,1)}}
 .opt:hover{{background:var(--ink);color:var(--cream);transform:translateY(-6px)}}
 .opt h3{{font-size:2.4rem;margin:14px 0 12px}}.opt p{{margin:0;opacity:.75}}
@@ -183,7 +195,7 @@ footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-siz
       <h1><img class="mark" src="/preview/lamenee-img/wordmark.png" alt="LAMENEE" width="1112" height="156"></h1>
       <p class="tag">We Bring Your Brand To Life.</p>
       <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
-      <div class="acts"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#crew">Build your crew</a></div>
+      <div class="acts"><a class="btn" href="#contact">Hand us your social media</a><a class="btn ghost" href="#crew">Build your crew</a></div>
     </div>
     <i class="cue" aria-hidden="true"></i>
   </div>
@@ -232,11 +244,17 @@ footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-siz
   <div class="wave rv" aria-hidden="true">{"".join(f'<i style="--h:{h};--d:{d}"></i>' for h, d in [(40,.1),(72,.5),(55,.9),(90,.3),(66,1.1),(100,.7),(48,.2),(80,1.3),(60,.6),(95,.4),(52,1.0),(76,.8),(44,1.2),(68,.15),(86,.55),(50,.95)])}</div>
 </div></section>
 
+<section class="formats"><div class="wrap g">
+  <div><p class="k rv">Not one format</p><h2 class="rv">Every format, <em>one team.</em></h2>
+    <p class="s rv">Some agencies are built around a single kind of video. LAMENEE runs your entire social media, so you get the right format for every goal, all made and managed in one place.</p></div>
+  <div class="fg rv" id="fg"><div class="ft"><i>01</i>Street interviews</div><div class="ft"><i>02</i>Comedy sketches</div><div class="ft"><i>03</i>Podcasts</div><div class="ft"><i>04</i>Drone footage</div><div class="ft"><i>05</i>Model campaigns</div><div class="ft"><i>06</i>Creator collabs</div><div class="ft"><i>07</i>Brand films</div><div class="ft"><i>08</i>Product shoots</div><div class="ft"><i>09</i>TikTok LIVE</div><div class="ft"><i>10</i>Photography</div><div class="ft"><i>11</i>Behind the scenes</div><div class="ft"><i>12</i>Ads</div></div>
+</div></section>
+
 <section class="flex"><div class="wrap">
   <p class="k rv">Complete flexibility</p>
   <h2 class="rv">All of it, or <em>just one piece.</em></h2>
   <div class="two">
-    <div class="opt rv"><p class="k">Full takeover</p><h3>Your whole social media department</h3><p>Strategy, scripting, talent, filming, editing, publishing, account management and analytics, without the overhead of building a team in house.</p></div>
+    <div class="opt main rv"><p class="k">Our core service · Full takeover</p><h3>Your whole social media department</h3><p>Strategy, scripting, talent, filming, editing, publishing, account management and analytics, without the overhead of building a team in house.</p><a class="btn" href="#contact">Hand it over</a></div>
     <div class="opt rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, photography, drone footage or a podcast. We fit around your business.</p></div>
   </div>
 </div></section>
@@ -286,6 +304,9 @@ footer img{{height:14px;width:auto;filter:invert(1)}}footer p{{margin:0;font-siz
   var cio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(!e.isIntersecting)return;cio.unobserve(e.target);var to=+e.target.dataset.n,t0=performance.now();if(reduce)return;
     (function st(n){{var k=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}})(t0)}})}},{{threshold:.5}});
   $$('[data-n]').forEach(function(b){{b.textContent=reduce?b.dataset.n:'0';cio.observe(b)}});
+  /* the formats light up in turn */
+  var ft=$$('.ft'),fi=0;function lit(){{ft.forEach(function(t,i){{t.classList.toggle('lit',i===fi||i===(fi+5)%ft.length)}});fi=(fi+1)%ft.length}}
+  lit();if(!reduce)setInterval(lit,900);
   /* build your crew */
   var cn=$('#cn'),cl=$('#cl'),cul=$('#cul'),one=$('#one');
   function crew(){{var on=$$('.chip.on');cn.textContent=on.length;cl.textContent=on.length===1?'role on your team':'roles on your team';
