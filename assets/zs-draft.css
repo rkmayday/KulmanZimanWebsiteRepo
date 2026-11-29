@@ -400,7 +400,7 @@ html.light .zs-3d{filter:invert(1) hue-rotate(180deg)}
   .idc p{grid-area:p;z-index:1;font-size:.88rem;align-self:start;color:rgba(255,255,255,.7)}
   .idc ul{display:none}
   .idc .go{grid-area:g;z-index:1;font-size:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#0b0b0c}
-  .idc .go::after{content:"→";font-size:18px;font-weight:700}
+  .idc .go::after{content:"";display:block;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat}   /* a drawn arrow, exactly centered (a text arrow sat low) */
   .idc:first-child{min-height:clamp(240px,36vw,340px);align-content:end;padding-bottom:24px}
   .idc:first-child img{width:100%;left:0;opacity:.7;object-position:center 30%}
   .idc:first-child::after{background:linear-gradient(180deg,transparent 10%,rgba(11,11,12,.7) 55%,#0b0b0c 92%)}
