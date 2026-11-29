@@ -82,6 +82,28 @@ const ART = {
   storm: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
     threads(x,p,PH?12000:16000,(px,py)=>noise(px/W*6,py/H*6)*2.2+noise(py/H*2,px/W*2)*1.2,(px,py)=>rnd()<.03?.7:fade(W/2,cy,.04,.2)(px,py),80);
     x.save();x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=30*K;edge(x,p,1);x.restore();`,
+
+  // 11 ECLIPSE: a black ZS in front of a soft ring of light
+  eclipse: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);const {L,cy,p}=geo();
+    x.save();x.filter='blur('+L*.06+'px)';x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=L*.02;x.stroke(p);x.restore();
+    x.save();x.filter='blur('+L*.012+'px)';x.strokeStyle='#fff';x.lineWidth=L*.008;x.stroke(p);x.restore();x.fillStyle='#000';x.fill(p);`,
+  // 12 SPLIT: half white, half black on a slant; the ZS flips color where it crosses
+  split: `const c=cv();document.body.append(c);const x=c.getContext('2d');const {L,cy,p}=geo();x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);
+    x.fillStyle='#ecebe7';x.beginPath();x.moveTo(W*.5+H*.18,0);x.lineTo(W,0);x.lineTo(W,H);x.lineTo(W*.5-H*.18,H);x.fill();
+    x.globalCompositeOperation='difference';x.fillStyle='#e6e5e1';x.fill(p);`,
+  // 13 FOG: soft gray light drifting across black, with a small chrome ZS
+  fog: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#060607';x.fillRect(0,0,W,H);const {cy}=geo(),L=PH?W*.34:W*.16,p=zsPath(W/2,cy,L);
+    x.filter='blur('+Math.max(W,H)*.06+'px)';for(const [a,b,r,o] of [[.2,.25,.45,.22],[.8,.7,.5,.16],[.55,.4,.3,.12],[.3,.85,.35,.1]]){x.fillStyle='rgba(255,255,255,'+o+')';x.beginPath();x.ellipse(W*a,H*b,Math.max(W,H)*r,Math.max(W,H)*r*.45,-.4,0,7);x.fill()}
+    x.filter='none';const g=x.createLinearGradient(W/2-L/2,cy-L*.28,W/2+L/2,cy+L*.28);[[0,'#fafafa'],[.35,'#9c9ca2'],[.5,'#e9e9ec'],[.62,'#6b6b72'],[1,'#d4d4d8']].forEach(([o,c])=>g.addColorStop(o,c));
+    x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=L*.08;x.shadowOffsetY=L*.03;x.fillStyle=g;x.fill(p);`,
+  // 14 LINES: plain vertical lines; they turn bright where they pass through the ZS
+  lines: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#050506';x.fillRect(0,0,W,H);const {L,cy,p}=geo(),g=W/(PH?90:170);
+    for(let px=g/2;px<W;px+=g){x.fillStyle='rgba(255,255,255,.1)';x.fillRect(px-K*.6,0,K*1.2,H)}
+    x.save();x.clip(p);for(let px=g/2;px<W;px+=g){x.fillStyle='#fff';x.fillRect(px-g*.22,0,g*.44,H)}x.restore();`,
+  // 15 CROP: a giant ZS that runs off the edges, gray on black, very quiet
+  crop: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#070708';x.fillRect(0,0,W,H);const L=PH?W*2.1:W*1.25,p=zsPath(PH?W*.62:W*.58,PH?H*.6:H*.62,L);
+    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1c1c1f');g.addColorStop(1,'#0e0e10');x.fillStyle=g;x.fill(p);x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=1.5*K;x.stroke(p);
+    x.font='500 '+(PH?W*.026:W*.008)+'px "IBM Plex Mono"';x.fillStyle='rgba(255,255,255,.5)';x.fillText('ZIMAN SITES',W*.06,H*(PH?.06:.08));`,
 };
 const CSS = {
   poster: (w, h, ph) => `body{background:#0a0a0a;color:#f2f2f0;font-family:"Inter Tight",sans-serif}
