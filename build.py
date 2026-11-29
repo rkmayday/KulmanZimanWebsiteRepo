@@ -576,7 +576,7 @@ def build(preview=False, theme="royal"):
         print("built", out.relative_to(ROOT))
     # the four sample sites: standalone pages with their own branding
     for sp in sorted((SRC / "samples").glob("*.html")):
-        html = gmail_links(sp.read_text().replace("{{HOME}}portfolio", "../portfolio.html" if preview else "/portfolio").replace("{{HOME}}", "../index.html" if preview else "/").replace("{{THREE}}", "{{ASSETS}}three.min.js").replace("{{ASSETS}}", "../assets/" if preview else "/assets/"))
+        html = gmail_links(sp.read_text().replace("{{HOME}}samples/", "" if preview else "/samples/").replace("{{HOME}}portfolio", "../portfolio.html" if preview else "/portfolio").replace("{{HOME}}", "../index.html" if preview else "/").replace("{{THREE}}", "{{ASSETS}}three.min.js").replace("{{ASSETS}}", "../assets/" if preview else "/assets/"))
         html = re.sub(r"\{\{P:([\w-]*)\}\}", lambda m: ("../" + (m.group(1) or "index") + ".html") if preview else "/" + m.group(1), html)   # links to the main site's pages
         html = re.sub(r"\{\{S:([\w-]+)\}\}", lambda m: m.group(1) + ".html" if preview else "/samples/" + m.group(1), html)   # links between the pages of a multi-page demo
         html = bust(html)

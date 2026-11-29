@@ -91,22 +91,25 @@
   }
 
   if (SCENE === 'coins') {
-    // a stack of chrome coins: one for every customer you refer (the affiliates slider)
-    const face = cvTex(256, 256, (g, w) => { g.fillStyle = '#d8d8dc'; g.fillRect(0, 0, w, w); g.strokeStyle = '#9a9aa2'; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke();
-      g.fillStyle = '#7a7a82'; g.font = '800 150px Inter Tight, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 128, 138); });
-    const geo = new T.CylinderGeometry(1.05, 1.05, .17, 64);
-    const side = metal({ roughness: .18 }), cap = metal({ map: face, roughness: .3, metalness: .85 });
-    const MAX = 24, cs = [...Array(MAX)].map((_, i) => { const m = new T.Mesh(geo, [side, cap, cap]); m.userData = { y: 6, r: Math.random() * 6, dx: (Math.random() - .5) * .14, dz: (Math.random() - .5) * .14 }; logo.add(m); return m; });
-    let want = 8, n = 0; const r = document.getElementById('refs'); if (r) { want = Math.max(1, +r.value); r.addEventListener('input', () => { want = +r.value; n = want; }); }
-    const drip = setInterval(() => { if (n < want) n++; else clearInterval(drip); }, 260);   // the coins drop in one by one
-    sceneTick = (t, k) => { const shown = Math.min(MAX, n), h = .19;
-      cs.forEach((m, i) => { const on = i < shown, ty = on ? -1.6 + i * h - (shown - 1) * h * .25 : 6; m.userData.y += (ty - m.userData.y) * k(on ? .84 : .9);
-        m.position.set(m.userData.dx, m.userData.y, m.userData.dz); m.rotation.set(.0, m.userData.r + t * .15, 0); m.visible = m.userData.y < 5.5; });
-      logo.children.forEach(() => {}); };
-    logo.rotation.order = 'YXZ';
+    // Affiliates: you are the chrome node in the middle; every customer you refer is a node that links to you, and each
+    // link sends a pulse of light back to the center (your 20%). The referrals slider sets how many nodes are linked.
+    const chromeM = metal({ roughness: .14 }), dimM = metal({ color: 0x55575c, roughness: .4 });
+    const core = new T.Mesh(new T.SphereGeometry(.62, 48, 32), chromeM); logo.add(core);
+    const coreRing = new T.Mesh(new T.TorusGeometry(.9, .025, 12, 96), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false })); sceneMats.push(coreRing.material); logo.add(coreRing);
+    const MAX = 14, nodes = [], pulses = [];
+    for (let i = 0; i < MAX; i++) { const a = i * 2.39996, r = 1.6 + (i % 3) * .45, m = new T.Mesh(new T.SphereGeometry(.2, 24, 16), dimM.clone()); sceneMats.push(m.material);
+      m.userData = { a, r, y: Math.sin(i * 1.7) * .9, on: 0 }; logo.add(m); nodes.push(m);
+      const lg = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]), line = new T.Line(lg, new T.LineBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false })); sceneMats.push(line.material); logo.add(line); m.userData.line = line;
+      const pu = new T.Mesh(new T.SphereGeometry(.06, 12, 8), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false })); sceneMats.push(pu.material); logo.add(pu); pulses.push(pu); }
+    let want = 5; const rf = document.getElementById('refs'); if (rf) { want = +rf.value; rf.addEventListener('input', () => { want = +rf.value; }); }
+    sceneTick = (t, k) => { const n = Math.min(MAX, Math.round(want * MAX / Math.max(10, +(rf && rf.max) || 10)) || want);
+      coreRing.rotation.set(Math.PI / 2 + Math.sin(t * .6) * .3, t * .4, 0); coreRing.material.opacity = sceneA * .8;
+      nodes.forEach((m, i) => { const u = m.userData, on = i < Math.min(MAX, want) ? 1 : 0; u.on += (on - u.on) * k(.9);
+        const a = u.a + t * (still() ? 0 : .12), x = Math.cos(a) * u.r, z = Math.sin(a) * u.r * .6;
+        m.position.set(x, u.y, z); m.scale.setScalar(.6 + .5 * u.on); m.material.color.setHex(u.on > .5 ? 0xeeeef0 : 0x55575c); m.material.opacity = sceneA * (.35 + .65 * u.on);
+        const P = u.line.geometry.attributes.position; P.setXYZ(1, x, u.y, z); P.needsUpdate = true; u.line.material.opacity = sceneA * .5 * u.on;
+        const f = (t * .6 + i * .37) % 1; pulses[i].position.set(x * (1 - f), u.y * (1 - f), z * (1 - f)); pulses[i].material.opacity = sceneA * u.on * Math.sin(f * Math.PI); }); };
   }
-
-
   if (SCENE === 'laptop') {
     // Portfolio: a chrome laptop; its screen cycles through the demo sites
     const shell = metal({ color: 0xcfd1d6, roughness: .28 }), dark = metal({ color: 0x1a1a1e, metalness: .6, roughness: .5 });

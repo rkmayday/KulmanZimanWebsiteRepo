@@ -326,7 +326,7 @@ footer.zf a{color:rgba(255,255,255,.72);text-decoration:none}
 .zf-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem}
 @media (max-width:640px){footer.zf a{display:inline-block;padding-block:7px}}
 /* ===== white mode: demo previews take the light look (like the white live site) instead of keeping their dark colors ===== */
-html.light .idc img,html.light .dc img,html.light .rz-shot img{filter:none}
+
 
 /* phones and tablets: the 3D sits inside each section's space */
 @media (hover:none),(pointer:coarse){.lslot,.show-slot,.fslot{position:relative;overflow:hidden}.ch > .lslot{min-height:max(150px,24vh)}}
@@ -375,3 +375,12 @@ html.light .idc img,html.light .dc img,html.light .rz-shot img{filter:none}
   body[data-scene=rings] .ch > .lslot{min-height:max(120px,20vh)}
   body[data-scene=rings] .ch .col,body[data-scene=rings] .ct > *,body[data-scene=rings] .fd2{background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px}
 }
+
+/* client boxes: an even turn, and the sides swap exactly at the halfway point (no blank moment) */
+.cbox{transition:transform .7s cubic-bezier(.65,0,.35,1)!important}
+.cbox .front{transition:opacity 0s .35s}.cbox .back{transition:opacity 0s .35s}
+.cbox .face{backface-visibility:visible;-webkit-backface-visibility:visible}
+/* white mode: photos, logos, previews and the 3D keep their real colors */
+html.light .cbox .front img{filter:invert(1) hue-rotate(180deg) drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+html.light canvas{filter:invert(1) hue-rotate(180deg)}
+html.light .zs-3d{filter:invert(1) hue-rotate(180deg)}
