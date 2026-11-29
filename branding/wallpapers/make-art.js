@@ -18,6 +18,11 @@ const edge=(x,p,a=.9)=>{x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=2*K;
 const blurMap=(p,b)=>{const o=cv(),ox=o.getContext('2d');ox.filter='blur('+b+'px)';ox.fill(p);return ox.getImageData(0,0,W,H).data};
 const geo=()=>{const L=PH?W*.72:W*.42,cy=PH?H*.62:H*.5;return {L,cy,p:zsPath(W/2,cy,L)}};
 const fade=(cx,cy,b,m)=>(px,py)=>b+m*Math.max(0,1-Math.hypot(px-cx,py-cy)/Math.max(W,H)*1.6);
+const chromeZS=(x,cy,L,dark)=>{const p=zsPath(W/2,cy,L),g=x.createLinearGradient(W/2-L/2,cy-L*.28,W/2+L/2,cy+L*.28);
+  (dark?[[0,'#3a3a3e'],[.35,'#0d0d0f'],[.5,'#4a4a50'],[.62,'#121214'],[1,'#2a2a2e']]:[[0,'#fafafa'],[.35,'#9c9ca2'],[.5,'#e9e9ec'],[.62,'#6b6b72'],[1,'#d4d4d8']]).forEach(([o,c])=>g.addColorStop(o,c));
+  x.save();x.filter='none';x.shadowColor='rgba(0,0,0,'+(dark?.25:.6)+')';x.shadowBlur=L*.08;x.shadowOffsetY=L*.03;x.fillStyle=g;x.fill(p);x.restore()};
+const fogL=()=>PH?W*.34:W*.16;
+const blobs=(x,list,col='255,255,255')=>{x.save();x.filter='blur('+Math.max(W,H)*.06+'px)';for(const [a,b,r,o,rot=-.4,sq=.45] of list){x.fillStyle='rgba('+col+','+o+')';x.beginPath();x.ellipse(W*a,H*b,Math.max(W,H)*r,Math.max(W,H)*r*sq,rot,0,7);x.fill()}x.restore()};
 const noise=(x,y)=>Math.sin(x*1.7+Math.sin(y*1.3))*.5+Math.sin(y*2.1+Math.cos(x*.9))*.5+Math.sin((x+y)*.7)*.3;`;
 const ART = {
   // 1 FLOW: thousands of light threads stream around the ZS, which is left as dark negative space
@@ -104,6 +109,20 @@ const ART = {
   crop: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#070708';x.fillRect(0,0,W,H);const L=PH?W*2.1:W*1.25,p=zsPath(PH?W*.62:W*.58,PH?H*.6:H*.62,L);
     const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1c1c1f');g.addColorStop(1,'#0e0e10');x.fillStyle=g;x.fill(p);x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=1.5*K;x.stroke(p);
     x.font='500 '+(PH?W*.026:W*.008)+'px "IBM Plex Mono"';x.fillStyle='rgba(255,255,255,.5)';x.fillText('ZIMAN SITES',W*.06,H*(PH?.06:.08));`,
+
+  // 16-20: more in the Fog family. Soft light, small chrome ZS
+  dawn: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#050506';x.fillRect(0,0,W,H);const {cy}=geo();
+    blobs(x,[[.5,1.05,.55,.38,0,.35],[.5,.95,.3,.25,0,.3],[.15,.1,.25,.06,.3,.6]]);chromeZS(x,cy,fogL());`,
+  beam: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#050506';x.fillRect(0,0,W,H);const {cy}=geo();
+    blobs(x,[[.5,cy/H,.75,.24,PH?-1.15:-.55,.12],[.5,cy/H,.45,.14,PH?-1.15:-.55,.08],[.85,.15,.2,.05]]);chromeZS(x,cy,fogL());`,
+  orb: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#040405';x.fillRect(0,0,W,H);const {cy}=geo(),L=fogL();
+    x.save();x.filter='blur('+L*.35+'px)';x.fillStyle='rgba(255,255,255,.32)';x.beginPath();x.arc(W/2,cy,L*.75,0,7);x.fill();x.restore();
+    blobs(x,[[.2,.2,.3,.05],[.8,.85,.3,.05]]);chromeZS(x,cy,L);`,
+  silk: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#060607';x.fillRect(0,0,W,H);const {cy}=geo();
+    x.save();x.filter='blur('+Math.max(W,H)*.025+'px)';for(let k=0;k<4;k++){x.beginPath();for(let i=0;i<=60;i++){const t=i/60,px=t*W*1.2-W*.1,py=H*(.18+k*.2)+Math.sin(t*5+k*1.7)*H*.07;i?x.lineTo(px,py):x.moveTo(px,py)}
+      x.strokeStyle='rgba(255,255,255,'+(.1+k%2*.07)+')';x.lineWidth=Math.max(W,H)*(.04+k*.012);x.stroke()}x.restore();chromeZS(x,cy,fogL());`,
+  pearl: `const c=cv();document.body.append(c);const x=c.getContext('2d');x.fillStyle='#d9d8d4';x.fillRect(0,0,W,H);const {cy}=geo();
+    blobs(x,[[.25,.25,.45,.7],[.8,.7,.5,.5],[.6,.4,.3,.4]]);blobs(x,[[.85,.15,.3,.12],[.15,.85,.3,.1]],'0,0,0');chromeZS(x,cy,fogL(),true);`,
 };
 const CSS = {
   poster: (w, h, ph) => `body{background:#0a0a0a;color:#f2f2f0;font-family:"Inter Tight",sans-serif}
