@@ -278,7 +278,7 @@ h2{{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}}
 h2 .ch2{{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}}
 h2.in .ch2,h2.rv.in .ch2{{opacity:1;transform:none;filter:none}}
 h2 .wd{{display:inline-block;white-space:nowrap}}
-/* cursor: a rose dot, a glass ring that trails it, and a glow that lights what it passes over */
+/* a rose glow follows the (normal) pointer and lights what it passes over */
 @media (hover:hover) and (pointer:fine){{
   html.cur,html.cur *{{cursor:none!important}}
   .c-dot,.c-ring,.c-glow{{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;will-change:transform}}
@@ -458,24 +458,21 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
       else if(nd.nodeType===1)walk(nd)}})}})(h);
     if(!h.classList.contains('rv')){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.2}});io.observe(h)}}}});
   if(!fine||reduce)return;
-  document.documentElement.classList.add('cur');
-  var dot=document.createElement('div'),ring=document.createElement('div'),glow=document.createElement('div');dot.className='c-dot';ring.className='c-ring';glow.className='c-glow';ring.innerHTML='<span></span>';
-  document.body.append(glow,ring,dot);var lab=ring.firstChild;
+  var glow=document.createElement('div');glow.className='c-glow';
+  document.body.append(glow);
   var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,gx=x,gy=y,moved=false;
   addEventListener('pointermove',function(e){{x=e.clientX;y=e.clientY;moved=true;
-    var t=e.target,hot=t.closest('a,button,.chip,.ft,.opt,input,textarea'),say=t.closest('.wall,.reel')?'Watch':t.closest('.chip')?'Add':t.closest('.phone')?'Scroll':'';
-    ring.classList.toggle('say',!!say);lab.textContent=say;ring.classList.toggle('big',!!hot&&!say);
-    ring.classList.toggle('dark',!!t.closest('.nums,.studio,.card,.opt.main,.marq,.sc.dk,footer'));
+    var t=e.target;
     var sp=t.closest('.nums,.studio,.card,.opt.main');[].forEach.call(document.querySelectorAll('.nums,.studio,.card,.opt.main'),function(el){{el.style.setProperty('--sv',el===sp?1:0)}});
     if(sp){{var r=sp.getBoundingClientRect();sp.style.setProperty('--sx',(x-r.left)+'px');sp.style.setProperty('--sy',(y-r.top)+'px')}}
   }},{{passive:true}});
-  document.addEventListener('mouseleave',function(){{dot.style.opacity=ring.style.opacity=glow.style.opacity=0}});
-  document.addEventListener('mouseenter',function(){{dot.style.opacity=ring.style.opacity=glow.style.opacity=1}});
+  document.addEventListener('mouseleave',function(){{glow.style.opacity=0}});
+  document.addEventListener('mouseenter',function(){{glow.style.opacity=1}});
   /* magnetic buttons */
   [].forEach.call(document.querySelectorAll('.btn'),function(b){{b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
     b.addEventListener('pointerleave',function(){{b.style.transform=''}})}});
-  (function loop(){{requestAnimationFrame(loop);rx+=(x-rx)*.18;ry+=(y-ry)*.18;gx+=(x-gx)*.08;gy+=(y-gy)*.08;
-    dot.style.transform='translate('+x+'px,'+y+'px)';ring.style.transform='translate('+rx+'px,'+ry+'px)';glow.style.transform='translate('+gx+'px,'+gy+'px)';glow.style.opacity=moved?1:0}})();
+  (function loop(){{requestAnimationFrame(loop);gx+=(x-gx)*.08;gy+=(y-gy)*.08;
+    glow.style.transform='translate('+gx+'px,'+gy+'px)';glow.style.opacity=moved?1:0}})();
 }})();
 </script>
 </body>
