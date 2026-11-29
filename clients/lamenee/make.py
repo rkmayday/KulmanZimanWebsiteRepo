@@ -237,9 +237,20 @@ h2 em,h1 em{{font-style:italic}}
 .formats .g{{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(30px,5vw,80px);align-items:center}}
 .formats p.s{{color:var(--mut);max-width:440px;margin:24px 0 0}}
 .fg{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-.ft{{aspect-ratio:1;border:1px solid var(--line);border-radius:18px;display:grid;align-content:end;padding:14px;font:400 15px/1.2 var(--sans);transition:background .5s,color .5s,transform .5s cubic-bezier(.2,.8,.2,1)}}
-.ft i{{font:300 1.9rem var(--serif);font-style:italic;line-height:1;margin-bottom:auto}}
-.ft.lit{{background:var(--ink);color:var(--cream);transform:translateY(-4px)}}
+.ft{{aspect-ratio:1;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;
+  display:grid;align-content:end;padding:14px;font:400 15px/1.2 var(--sans);opacity:0;transform:translateY(22px) scale(.96);
+  transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),background .45s,color .45s,border-color .45s;transition-delay:calc(var(--i) * 55ms),calc(var(--i) * 55ms),0s,0s,0s}}
+.fg.in .ft{{opacity:1;transform:none}}
+.ft i{{position:absolute;left:14px;top:12px;font:300 1.5rem var(--serif);font-style:italic;line-height:1;color:var(--mut);transition:color .4s}}
+.ft b{{font-weight:400;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1)}}
+.ft svg{{position:absolute;right:14px;top:14px;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}}
+.ft .ds{{position:absolute;left:14px;right:14px;bottom:14px;font:400 13px/1.35 var(--serif);font-style:italic;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}}
+.ft:hover,.ft.open,.ft:focus-visible{{background:var(--ink);color:var(--cream);border-color:var(--ink);transition-delay:0s}}
+.ft:hover i,.ft.open i{{color:var(--rose2)}}
+.ft:hover svg,.ft.open svg{{opacity:1;transform:scale(1.35) rotate(-6deg)}}
+.ft:hover b,.ft.open b{{transform:translateY(-42px)}}
+.ft:hover .ds,.ft.open .ds{{opacity:.8;transform:none}}
+.ft:focus-visible{{outline:2px solid var(--rose);outline-offset:3px}}
 @media (max-width:860px){{.formats .g{{grid-template-columns:1fr}}.fg{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
 @media (max-width:480px){{.fg{{grid-template-columns:repeat(2,minmax(0,1fr))}}.ft{{aspect-ratio:auto;min-height:92px}}}}
 /* flexibility */
@@ -271,7 +282,6 @@ h2 em{{color:var(--rose)}}.studio h2 em,.nums h2 em{{color:var(--rose2)}}
 .marq i{{background:var(--rose2)!important;opacity:1!important}}
 .card .n{{color:var(--rose2)}}
 .chip.on{{box-shadow:inset 0 -3px 0 var(--rose2)}}
-.ft.lit i{{color:var(--rose2)}}
 .bar8 i{{background:var(--rose)!important}}
 .st.on .sn{{color:var(--rose)}}
 .opt.main .k{{color:var(--rose2)!important}}
@@ -399,7 +409,7 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
 <section class="formats"><div class="wrap g">
   <div><p class="k rv">Not one format</p><h2 class="rv">Every format, <em>one team.</em></h2>
     <p class="s rv">Some agencies are built around a single kind of video. LAMENEE runs your entire social media, so you get the right format for every goal, all made and managed in one place.</p></div>
-  <div class="fg rv" id="fg"><div class="ft"><i>01</i>Street interviews</div><div class="ft"><i>02</i>Comedy sketches</div><div class="ft"><i>03</i>Podcasts</div><div class="ft"><i>04</i>Drone footage</div><div class="ft"><i>05</i>Model campaigns</div><div class="ft"><i>06</i>Creator collabs</div><div class="ft"><i>07</i>Brand films</div><div class="ft"><i>08</i>Product shoots</div><div class="ft"><i>09</i>TikTok LIVE</div><div class="ft"><i>10</i>Photography</div><div class="ft"><i>11</i>Behind the scenes</div><div class="ft"><i>12</i>Ads</div></div>
+  <div class="fg rv" id="fg"><button type="button" class="ft" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i>01</i><b>Street interviews</b><span class="ds">Real people, real answers, on camera.</span></button><button type="button" class="ft" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><i>02</i><b>Comedy sketches</b><span class="ds">Scripted bits that people share.</span></button><button type="button" class="ft" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><i>03</i><b>Podcasts</b><span class="ds">Recorded in our own studio.</span></button><button type="button" class="ft" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 7l3 3h4l3-3M10 10v4h4v-4"/></svg><i>04</i><b>Drone footage</b><span class="ds">Big aerial shots of your brand.</span></button><button type="button" class="ft" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><i>05</i><b>Model campaigns</b><span class="ds">Faces that fit your look.</span></button><button type="button" class="ft" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14 15c3 0 5.2 1.5 6 5"/></svg><i>06</i><b>Creator collabs</b><span class="ds">Influencers who speak to your audience.</span></button><button type="button" class="ft" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><i>07</i><b>Brand films</b><span class="ds">Cinematic stories about you.</span></button><button type="button" class="ft" style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>08</i><b>Product shoots</b><span class="ds">Photos that make it look premium.</span></button><button type="button" class="ft" style="--i:8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg><i>09</i><b>TikTok LIVE</b><span class="ds">Hosts who sell in real time.</span></button><button type="button" class="ft" style="--i:9"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 5 5 3-3 5 5"/></svg><i>10</i><b>Photography</b><span class="ds">Lifestyle and event photos.</span></button><button type="button" class="ft" style="--i:10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10H4zM4 9l2-4h12l2 4M9 5l-1 4M15 5l-1 4"/></svg><i>11</i><b>Behind the scenes</b><span class="ds">The making-of people love.</span></button><button type="button" class="ft" style="--i:11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 5V6zM16 9c2 1 2 5 0 6M7 13l1 6h3l-1-5"/></svg><i>12</i><b>Ads</b><span class="ds">Paid creative built to convert.</span></button></div></div>
 </div></section>
 
 <section class="flex"><div class="wrap">
@@ -457,9 +467,9 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
   var cio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(!e.isIntersecting)return;cio.unobserve(e.target);var to=+e.target.dataset.n,t0=performance.now();if(reduce)return;
     (function st(n){{var k=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}})(t0)}})}},{{threshold:.5}});
   $$('[data-n]').forEach(function(b){{b.textContent=reduce?b.dataset.n:'0';cio.observe(b)}});
-  /* the formats light up in turn */
-  var ft=$$('.ft'),fi=0;function lit(){{ft.forEach(function(t,i){{t.classList.toggle('lit',i===fi||i===(fi+5)%ft.length)}});fi=(fi+1)%ft.length}}
-  lit();if(!reduce)setInterval(lit,900);
+  /* the format tiles: appear in order when you reach them; tap opens one on touch screens */
+  var fg=$('#fg'),fio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{fg.classList.add('in');fio.disconnect()}}}})}},{{threshold:.25}});fio.observe(fg);
+  $$('.ft').forEach(function(t){{t.addEventListener('click',function(){{var o=!t.classList.contains('open');$$('.ft').forEach(function(x){{x.classList.remove('open')}});t.classList.toggle('open',o)}})}});
   /* build your crew */
   var cn=$('#cn'),cl=$('#cl'),cul=$('#cul'),one=$('#one');
   function crew(){{var on=$$('.chip.on');cn.textContent=on.length;cl.textContent=on.length===1?'role on your team':'roles on your team';
