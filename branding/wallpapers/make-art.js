@@ -9,6 +9,15 @@ const LIB = `const K=2;const D=${JSON.stringify(D)};const W=innerWidth,H=innerHe
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const zsPath=(cx,cy,w)=>{const m=new DOMMatrix().translate(cx-w/2,cy-w*335/1200).scale(w/600);const p=new Path2D();p.addPath(new Path2D(D),m);return p};
 const cv=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+const bg=x=>{x.fillStyle='#050506';x.fillRect(0,0,W,H)};
+const threads=(x,p,N,af,al,len=90)=>{x.lineCap='round';for(let i=0;i<N;i++){let px=rnd()*W,py=rnd()*H;if(x.isPointInPath(p,px,py))continue;
+  x.beginPath();x.moveTo(px,py);for(let n=0;n<len;n++){const a=af(px,py);px+=Math.cos(a)*6*K;py+=Math.sin(a)*6*K;if(x.isPointInPath(p,px,py)||px<0||px>W||py<0||py>H)break;x.lineTo(px,py)}
+  x.strokeStyle='rgba(255,255,255,'+al(px,py)+')';x.lineWidth=(rnd()<.06?2.2:1)*K;x.stroke()}};
+const edge=(x,p,a=.9)=>{x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=2*K;x.stroke(p)};
+const blurMap=(p,b)=>{const o=cv(),ox=o.getContext('2d');ox.filter='blur('+b+'px)';ox.fill(p);return ox.getImageData(0,0,W,H).data};
+const geo=()=>{const L=PH?W*.72:W*.42,cy=PH?H*.62:H*.5;return {L,cy,p:zsPath(W/2,cy,L)}};
+const fade=(cx,cy,b,m)=>(px,py)=>b+m*Math.max(0,1-Math.hypot(px-cx,py-cy)/Math.max(W,H)*1.6);
 const noise=(x,y)=>Math.sin(x*1.7+Math.sin(y*1.3))*.5+Math.sin(y*2.1+Math.cos(x*.9))*.5+Math.sin((x+y)*.7)*.3;`;
 const ART = {
   // 1 FLOW: thousands of light threads stream around the ZS, which is left as dark negative space
@@ -49,6 +58,32 @@ const ART = {
       x.beginPath();x.moveTo(-bw/2,-bh/2+54*K);x.lineTo(bw/2,-bh/2+54*K);x.strokeStyle='rgba(255,255,255,'+a*.45+')';x.stroke();
       for(let k=0;k<3;k++){x.beginPath();x.arc(-bw/2+(28+k*24)*K,-bh/2+27*K,7*K,0,7);x.strokeStyle='rgba(255,255,255,'+a*.7+')';x.stroke()}x.restore()}
     x.save();x.shadowColor='rgba(255,255,255,.5)';x.shadowBlur=40*K;x.fillStyle='#fff';x.fill(zsPath(cx,cy+bh*.06,bw*.55));x.restore();`,
+
+  // 6 VORTEX: threads spiral in a slow whirlpool around the ZS
+  vortex: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
+    threads(x,p,PH?10000:13000,(px,py)=>Math.atan2(py-cy,px-W/2)+1.85+noise(px/W*2.5,py/H*2.5)*.35,fade(W/2,cy,.05,.24),110);edge(x,p);`,
+  // 7 RIDGES: stacked lines like a sound wave or a mountain range, lifted by the ZS, which is cut out of them
+  ridges: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();const f=blurMap(p,L*.08),A=L*.16,rows=PH?150:110,st=3*K;
+    for(let r=0;r<rows;r++){const y0=H*.04+r*(H*.92/rows);x.beginPath();let first=true;
+      for(let px=0;px<=W;px+=st){const q=(Math.min(H-1,Math.max(0,y0|0))*W+(px|0))*4+3,lift=(f[q]||0)/255*A+Math.max(0,noise(px/W*5,r*.11))*A*.18*Math.max(0,1-Math.abs(px-W/2)/W*1.6);const y=y0-lift;
+        if(x.isPointInPath(p,px,y)){first=true;continue}first?x.moveTo(px,y):x.lineTo(px,y);first=false}
+      x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fillStyle='#050506';x.fill();x.lineWidth=1.3*K;x.strokeStyle='rgba(255,255,255,'+(.25+.55*Math.max(0,1-Math.abs(y0-cy)/H*2.2))+')';
+      x.beginPath();first=true;for(let px=0;px<=W;px+=st){const q=(Math.min(H-1,Math.max(0,y0|0))*W+(px|0))*4+3,lift=(f[q]||0)/255*A+Math.max(0,noise(px/W*5,r*.11))*A*.18*Math.max(0,1-Math.abs(px-W/2)/W*1.6);const y=y0-lift;
+        if(x.isPointInPath(p,px,y)){first=true;continue}first?x.moveTo(px,y):x.lineTo(px,y);first=false}x.stroke()}
+    x.fillStyle='#050506';x.fill(p);edge(x,p);`,
+  // 8 BURST: light speed. Threads shoot outward from the ZS
+  burst: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
+    threads(x,p,PH?11000:14000,(px,py)=>Math.atan2(py-cy,px-W/2)+noise(px/W*3,py/H*3)*.12,fade(W/2,cy,.04,.4),70);
+    const g=x.createRadialGradient(W/2,cy,0,W/2,cy,L*.8);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle='#050506';x.fill(p);edge(x,p,1);`,
+  // 9 FIELD: magnetic field lines that wrap around the letters like the ZS is pulling on them
+  field: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();const f=blurMap(p,L*.12),F=(px,py)=>f[((py|0)*W+(px|0))*4+3]||0;
+    threads(x,p,PH?10000:13000,(px,py)=>{const gx=F(px+4*K,py)-F(px-4*K,py),gy=F(px,py+4*K)-F(px,py-4*K),m=Math.hypot(gx,gy),n=noise(px/W*2,py/H*2)*1.6;
+      return m>1.5?Math.atan2(gy,gx)+Math.PI/2+n*.08:n},(px,py)=>.06+F(px,py)/255*.5+fade(W/2,cy,0,.12)(px,py),120);edge(x,p);`,
+  // 10 STORM: tighter, wilder currents with a few bright streaks
+  storm: `const c=cv();document.body.append(c);const x=c.getContext('2d');bg(x);const {L,cy,p}=geo();
+    threads(x,p,PH?12000:16000,(px,py)=>noise(px/W*6,py/H*6)*2.2+noise(py/H*2,px/W*2)*1.2,(px,py)=>rnd()<.03?.7:fade(W/2,cy,.04,.2)(px,py),80);
+    x.save();x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=30*K;edge(x,p,1);x.restore();`,
 };
 const CSS = {
   poster: (w, h, ph) => `body{background:#0a0a0a;color:#f2f2f0;font-family:"Inter Tight",sans-serif}
@@ -72,10 +107,11 @@ const page = (n, w, h) => `<!doctype html><meta charset="utf-8">${FONTS}<style>*
 canvas{position:absolute;inset:0}.g{position:absolute;inset:0;opacity:.05;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 ${CSS[n] ? CSS[n](w, h, h > w) : ''}</style><body><script>document.fonts.ready.then(()=>{${LIB}${ART[n]};document.body.insertAdjacentHTML('beforeend','<div class="g"></div>');document.title='ok'})</script>`;
 (async () => { const b = await chromium.launch(); fs.mkdirSync(O, { recursive: true });
-  for (const n of Object.keys(ART)) for (const [dev, w, h] of [['iphone-17-pro', 1206*K, 2622*K], ['macbook-air', 2560*K, 1664*K]]) {
+  const ONLY = process.argv[3] ? process.argv[3].split(',') : Object.keys(ART);
+  for (const n of ONLY) for (const [dev, w, h] of [['iphone-17-pro', 1206*K, 2622*K], ['macbook-air', 2560*K, 1664*K]]) {
     fs.writeFileSync(TMP, page(n, w, h)); const p = await b.newPage({ viewport: { width: w, height: h } });
     p.on('pageerror', e => console.log(n, e.message)); await p.goto('file://' + TMP); await p.waitForFunction(() => document.title == 'ok', null, { timeout: 120000 }); await p.waitForTimeout(300);
     await p.screenshot({ path: `${O}/ziman-sites-${n}-${dev}.png` }); await p.close(); }
-  const rows = Object.keys(ART).map(n => `<div>${['iphone-17-pro', 'macbook-air'].map(dv => `<img src="file://${O}/ziman-sites-${n}-${dv}.png" style="height:330px;margin:6px;border-radius:8px">`).join('')}</div>`).join('');
+  const rows = ONLY.map(n => `<div>${['iphone-17-pro', 'macbook-air'].map(dv => `<img src="file://${O}/ziman-sites-${n}-${dv}.png" style="height:330px;margin:6px;border-radius:8px">`).join('')}</div>`).join('');
   fs.writeFileSync(TMP, `<body style="margin:0;background:#333">${rows}</body>`); const p = await b.newPage({ viewport: { width: 700, height: 400 } });
   await p.goto('file://' + TMP); await p.waitForTimeout(800); await p.screenshot({ path: process.argv[2], fullPage: true }); await b.close(); })();
