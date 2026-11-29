@@ -69,18 +69,22 @@ h2 em,h1 em{font-style:italic}
 .marq span{font:300 clamp(1.6rem,3vw,2.4rem) var(--serif);font-style:italic}
 .marq i{width:7px;height:7px;border-radius:50%;background:var(--cream);opacity:.5}
 @keyframes mq{to{transform:translateX(-100%)}}
-/* numbers: true facts about LAMENEE (no invented results), counted up as they arrive; then "Trusted by" with Novig */
-.nums{background:var(--ink);color:var(--cream);padding:110px 0 100px}
+/* numbers: one huge lead number on the left, three rows on the right, "Trusted by" underneath */
+.nums{background:var(--ink);color:var(--cream);padding:120px 0 100px;overflow:hidden}
 .nums .k{color:rgba(246,239,232,.55)}
-.ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:50px;border-top:1px solid rgba(246,239,232,.14)}
-.nb{padding:34px 26px 10px 0;border-right:1px solid rgba(246,239,232,.1)}
-.nb:last-child{border-right:0}
-.nb b{display:block;font:300 clamp(4rem,9vw,7.5rem)/.9 var(--serif);letter-spacing:-.03em}
-.nb span{display:block;margin-top:14px;font:400 15px/1.4 var(--sans);color:rgba(246,239,232,.68);max-width:18ch}
+.ng{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px}
+.lead b{display:block;font-size:clamp(9rem,22vw,19rem);line-height:.78;margin-left:-.06em}
+.lead span{display:block;margin-top:22px;font:300 clamp(1.5rem,2.4vw,2.1rem)/1.15 var(--serif);font-style:italic;color:rgba(246,239,232,.85);max-width:16ch}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:clamp(54px,5vw,76px) 1fr;align-items:center;gap:22px;padding:26px 0;border-top:1px solid rgba(246,239,232,.14)}
+.row:last-child{border-bottom:1px solid rgba(246,239,232,.14)}
+.row b{font-size:clamp(3.4rem,6vw,5.2rem);line-height:.9}
+.row span{font:400 clamp(1.15rem,1.6vw,1.4rem)/1.3 var(--serif);color:rgba(246,239,232,.78)}
+.row span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-right:12px;vertical-align:.18em}
 .trust{display:flex;align-items:center;gap:28px;margin-top:70px;padding-top:34px;border-top:1px solid rgba(246,239,232,.14);flex-wrap:wrap}
 .trust .k{margin:0}
 .trust .logo{font:500 clamp(1.6rem,3vw,2.2rem)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.9}
-@media (max-width:860px){.ng{grid-template-columns:repeat(2,minmax(0,1fr))}.nb:nth-child(2){border-right:0}}
+@media (max-width:860px){.ng{grid-template-columns:1fr}.lead b{font-size:clamp(8rem,40vw,12rem)}}
 /* philosophy */
 .phil{padding:150px 0 120px}
 .phil .big{font:300 clamp(2.2rem,5vw,4.4rem)/1.08 var(--serif);max-width:20ch;margin:22px 0 0}
@@ -237,7 +241,6 @@ h2 em{color:var(--rose)}.studio h2 em,.nums h2 em{color:var(--rose2)}
 .marq i{background:var(--rose2)!important;opacity:1!important}
 .card .n{color:var(--rose2)}
 .chip.on{box-shadow:inset 0 -3px 0 var(--rose2)}
-.nb b::after{content:"";display:block;width:34px;height:2px;background:var(--rose2);margin-top:16px}
 .ft.lit i{color:var(--rose2)}
 .bar8 i{background:var(--rose)!important}
 .st.on .sn{color:var(--rose)}
@@ -275,7 +278,7 @@ h2 .wd{display:inline-block;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){h2 .ch2{opacity:1;transform:none;filter:none;transition:none}}
 /* numbers: thin modern figures (the serif has old-style numbers where 1 looks like I) */
-.nb b,.card .n{font-family:var(--sans)!important;font-weight:200!important;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.lead b,.row b,.card .n{font-family:var(--sans)!important;font-weight:200!important;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
 /* the pinned takeover section always fits the window height (short laptop windows too) */
 @media (min-width:861px){
   .pp{padding-top:70px;box-sizing:border-box}
@@ -312,10 +315,12 @@ h2 .wd{display:inline-block;white-space:nowrap}
 <section class="nums" aria-label="LAMENEE in numbers"><div class="wrap">
   <p class="k rv">LAMENEE in numbers</p>
   <div class="ng">
-    <div class="nb rv"><b data-n="16">16</b><span>types of creative talent under one roof</span></div>
-    <div class="nb rv"><b data-n="1">1</b><span>point of contact for everything</span></div>
-    <div class="nb rv"><b data-n="1">1</b><span>in-house podcast studio, ours</span></div>
-    <div class="nb rv"><b data-n="8">8</b><span>steps, from strategy to analytics</span></div>
+    <div class="lead rv"><b data-n="16">16</b><span>types of creative talent, all under one roof.</span></div>
+    <div class="rows">
+      <div class="row rv"><b data-n="1">1</b><span>point of contact for everything</span></div>
+      <div class="row rv"><b data-n="1">1</b><span>in-house podcast studio, ours</span></div>
+      <div class="row rv"><b data-n="8">8</b><span>steps, from strategy to analytics</span></div>
+    </div>
   </div>
   <div class="trust rv"><p class="k">Trusted by</p><span class="logo">Novig</span></div>
 </div></section>
