@@ -346,3 +346,10 @@ html.light .idc img,html.light .dc img,html.light .rz-shot img{filter:none}
 
 /* phones: the text box always takes the full width (an inline max-width was squeezing it, so headings spilled out) */
 @media (max-width:760px){.ch .col,.ch .col.r{max-width:none!important;width:auto}.ch h1{overflow-wrap:break-word}}
+
+/* phones, Home: the ZS is a backdrop behind everything, so the empty logo spaces shrink to breathing room and the cards are glass over it */
+@media (hover:none),(pointer:coarse){
+  body[data-scene=home] .ch > .lslot{min-height:max(120px,20vh)}
+  body[data-scene=home] .hero .lslot{min-height:max(220px,38vh)}
+  body[data-scene=home] .ch .col{background:rgba(5,5,6,.6)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
+}

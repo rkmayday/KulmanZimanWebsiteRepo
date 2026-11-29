@@ -188,7 +188,7 @@
   const PHONE = !matchMedia('(hover: hover) and (pointer: fine)').matches;      // phones and tablets
   const regions = [...lslots, ...document.querySelectorAll('.show-slot, .fslot')];
   regions.forEach(el => { el.dataset.kind = el.classList.contains('show-slot') ? 'show' : el.classList.contains('fslot') ? 'feat' : 'logo'; });
-  let host = null, hw = 0, hh = 0;
+  let host = null, hw = 0, hh = 0, bdH = 0;
   if (PHONE) { canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none'; }
   const secs = [...document.querySelectorAll('[data-k]')], show = document.querySelector('.show');
   const narrow = () => innerWidth < 760;
@@ -262,13 +262,32 @@
       const vh = innerHeight; let best = null, bestV = 0;
       for (const el of regions) { const r = el.getBoundingClientRect(); if (!r.height || !el.offsetParent) continue;
         const v = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh); if (v > bestV) { bestV = v; best = el; } }
+      // HOME on phones: the chrome ZS is a huge backdrop behind the whole page, turning one full revolution from top to
+      // bottom while the text cards glide over it. It is drawn on a fixed layer whose size never follows the address bar,
+      // and only its turn follows the scroll, so it cannot jump or land on text. (The showroom still uses its own space.)
+      const homeBd = SCENE === 'home' && !(best && (best.dataset.kind === 'show' || best.dataset.kind === 'feat') && bestV > .25);
+      if (homeBd) {
+        if (host !== 'bd') { host = 'bd'; document.body.prepend(canvas); canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none'; hw = 0; bdH = 0; }
+        const H2 = Math.max(bdH, innerHeight, (window.screen && screen.height) ? Math.min(screen.height, innerHeight * 1.25) : 0);
+        if (innerWidth !== hw || H2 !== hh) { bdH = H2; hw = innerWidth; hh = H2; canvas.style.height = H2 + 'px'; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
+        const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight), pr = Math.min(1, scrollY / docH);
+        const hero = Math.max(0, 1 - scrollY / (innerHeight * .9));
+        S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0;
+        S.Y = HV * (.16 * hero - .02);
+        S.Wd = WV * ((.86 + .1 * Math.sin(pr * Math.PI * 6)) * (1 - hero) * 1.25 + .84 * hero);   // whole ZS on screen at the top, bigger behind the cards
+        S.lry = -.35 * hero + pr * Math.PI * 2; S.lrx = .18 + .12 * Math.sin(pr * Math.PI * 4); S.lrz = -.06 * Math.sin(pr * Math.PI * 3);
+        phoneA = .75 + .25 * hero;                                           // full brightness up top, dimmer behind the text cards
+      } else {
       if (!best || bestV <= 0) return;                                   // nothing on screen to draw into
+      if (host === 'bd') host = null;
       if (best !== host) { host = best; if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(canvas); hw = 0; }
       if (host.clientWidth !== hw || host.clientHeight !== hh) { hw = host.clientWidth; hh = host.clientHeight; R.setSize(hw, hh, false); Wc = hw; Hc = hh; cam.aspect = hw / hh; cam.updateProjectionMatrix(); WV = HV * cam.aspect; }
       const kind = host.dataset.kind;
       if (kind === 'show') { S.lo = 0; S.ring = 1; S.feat = 0; showFit = { y: 0, w: Math.min(WV * .9, HV * .86 * 1.6) }; }
       else if (kind === 'feat') { S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW; }
       else { S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0; S.Y = 0; S.Wd = Math.min(WV * .84, HV * .8 * 600 / 335); }
+      if (host.style) canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none';
+      }
     }
     const LK = keys[keys.length - 1], PK = keys[keys.length - 2];
     if (!PHONE && LK && PK && LK.k.slotEl) {
