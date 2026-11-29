@@ -600,6 +600,8 @@ def build(preview=False, theme="royal"):
             html = re.sub(r"<title>.*?</title>\n?", "", html, count=1, flags=re.S)
             html = re.sub(r'<meta name="(description|robots)"[^>]*>\n?', "", html)
             html = re.sub(r'<p class="draft">.*?</p>\n?', "", html, flags=re.S)
+            # the drafts rename the tab to their "Draft" title once loaded (Google runs it too): use the real title instead
+            html = re.sub(r'<script>document\.title=.*?</script>', lambda _: "<script>document.title=" + json.dumps(meta["title"]) + ";</script>", html)
             vp = re.search(r'<meta name="viewport"[^>]*>\n?', html)
             html = html[:vp.end()] + seo + html[vp.end():] if vp else html.replace("<head>", "<head>" + seo, 1)   # after charset and viewport
             for l2, d2 in SWAP.items():
@@ -614,6 +616,10 @@ def build(preview=False, theme="royal"):
             html = (out_dir / "samples" / f"{draft}.html").read_text()
             html = re.sub(r'<meta name="robots"[^>]*>\n?', "", html)
             html = re.sub(r'<p class="draft">.*?</p>\n?', "", html, flags=re.S)
+            lm = re.match(r"---\n(.*?)\n---\n", (SRC / "pages" / f"{live}.html").read_text(), re.S)
+            ltitle = dict(line.split(": ", 1) for line in lm.group(1).splitlines())["title"]
+            html = re.sub(r'<script>document\.title=.*?</script>', lambda _: "<script>document.title=" + json.dumps(ltitle) + ";</script>", html)
+            html = re.sub(r"<title>.*?</title>", lambda _: "<title>" + ltitle.replace("&", "&amp;") + "</title>", html, count=1, flags=re.S)
             html = html.replace("../assets/", "assets/").replace("../ryder-ziman.vcf", "ryder-ziman.vcf").replace("../images/", "images/").replace('"/assets/', '"assets/').replace("'/assets/", "'assets/").replace('"/ryder-ziman.vcf', '"ryder-ziman.vcf')
             for l2, d2 in SWAP.items():
                 html = html.replace(d2 + ".html", l2 + ".html")
