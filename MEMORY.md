@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v393).
+Last updated: Nov 29, 2026 (after v394).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v393).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v393.**
+- **Latest version: v394.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -112,6 +112,7 @@ Last updated: Nov 29, 2026 (after v393).
 - v390: the NEW site's Home industry cards (.inds/.idc in zs-draft.css) got the same rule as the old site: under 1024px on a DESKTOP window only (phones keep the stacked cards, Ryder v391) they are one box with a row per demo (number pill, name, one line, arrow), Joule a tall row with its demo; the wide hover cards only on a full-size window.
 - Aurel's accent is light grey #ececec everywhere (Ryder: not brown).
 - v393: Google showed 'Ryder Ziman — Draft', 'Pricing Draft' etc.: keep_title() adds a script that sets document.title to the page's own title, and the drafts' script carried the Draft title onto the live pages. The swap now rewrites that script (and the preview's <title>) to the real title. After deploying, Ryder requests indexing again for each page.
+- v394: white mode keeps the Home industry cards exactly as dark mode (html.light .inds re-inverted; Joule stays black). Row arrows are absolutely centered icons.
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
