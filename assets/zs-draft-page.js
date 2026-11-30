@@ -76,6 +76,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shown >= 1) setTimeout(finish, 180); else requestAnimationFrame(tickL); };
   if (reduce) { real = 1; } if (!finished) requestAnimationFrame(tickL);
 
+
+  // reviews: shown live from Whop (the server asks Whop every 15 minutes); the copy built into the page stays if that fails
+  const RVL = $('[data-reviews]');
+  if (RVL && location.protocol.indexOf('http') === 0) {
+    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe', 'Sports Culture'] };   // reviewers we know by name (Whop only shows a username)
+    const STAR = RVL.querySelector('.rstars') ? RVL.querySelector('.rstars').outerHTML : '';
+    fetch('/api/reviews').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !d.reviews || !d.reviews.length) return;
+      const sc = $('[data-rv="rating"]'), ct = $('[data-rv="count"]');
+      if (sc) sc.textContent = (Math.round(d.rating * 10) / 10).toFixed(1);
+      if (ct) ct.textContent = d.count + (d.count === 1 ? ' verified review' : ' verified reviews') + ' on Whop ↗';
+      RVL.innerHTML = '';
+      d.reviews.forEach(rv => {
+        const f = document.createElement('figure'); f.className = 'rcard rv in';
+        const who = NAMES[rv.id] || [rv.name ? '@' + rv.name : 'Verified buyer', ''];
+        f.innerHTML = STAR.replace('5 out of 5', rv.stars + ' out of 5') + '<blockquote></blockquote><figcaption><b></b><span></span></figcaption>';
+        f.querySelectorAll('.rstars svg').forEach((s, i) => { if (i >= rv.stars) s.style.opacity = '.25'; });
+        f.querySelector('blockquote').textContent = '“' + rv.text + '”';
+        f.querySelector('figcaption b').textContent = who[0];
+        f.querySelector('figcaption span').textContent = (who[1] ? who[1] + ' · ' : '') + 'Verified purchase on Whop';
+        RVL.appendChild(f);
+      });
+    }).catch(() => {});
+  }
   // letters
   $$('[data-split]').forEach(el => { let n = 0; el.setAttribute('aria-label', el.textContent.trim());
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sp" aria-hidden="true">${[...w].map(c => `<i style="--n:${n++}">${c}</i>`).join('')}</span>`).join(' '); });

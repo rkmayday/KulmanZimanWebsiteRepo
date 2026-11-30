@@ -422,3 +422,18 @@ html.light .inds .idc.open img{filter:none}
   .idc.open img{opacity:.4}.idc:first-child.open img{opacity:.7}
 }
 @media (max-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.idc:hover{transform:none}}
+
+/* Reviews (Home): live from Whop; the score, then one card per review */
+.rvw{padding:clamp(80px,13vh,140px) 0 clamp(40px,8vh,80px);text-align:center;position:relative;z-index:2}
+.rv-score{display:grid;justify-items:center;gap:12px;margin-top:16px}
+.rv-score b{font:800 clamp(4.4rem,12vw,8rem)/.9 var(--d);letter-spacing:-.05em}
+.rv-score a{font-size:.95rem;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
+.rv-score a:hover{color:var(--fg);border-color:var(--fg)}
+.rstars{display:inline-flex;gap:4px}.rstars svg{width:20px;height:20px;fill:#f5f5f3}
+.rv-list{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px}
+.rcard{margin:0;flex:0 1 560px;text-align:left;padding:30px 32px;border-radius:26px;background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;gap:18px;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.rcard .rstars svg{width:16px;height:16px}
+.rcard blockquote{margin:0;font:600 clamp(1.4rem,2.6vw,2rem)/1.2 var(--d);letter-spacing:-.02em}
+.rcard figcaption{display:grid;gap:3px}.rcard figcaption b{font-weight:700}.rcard figcaption span{font-size:.88rem;color:var(--mut)}
+@media (hover:hover){.rcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}}

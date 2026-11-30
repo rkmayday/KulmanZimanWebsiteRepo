@@ -29,6 +29,7 @@ export default {
     // Google Search Console ownership check (HTML-file method): answer /google<id>.html with the content Google expects
     const g = path.match(/^\/(google[0-9a-f]{8,32}\.html)$/);
     if (g) return new Response('google-site-verification: ' + g[1], { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    if (path === '/api/reviews') return reviews(request);
     if (path.endsWith('.html')) {                                   // /about.html -> /about
       const clean = path === '/index.html' ? '/' : path.slice(0, -5);
       return Response.redirect(new URL(clean + url.search, url), 301);
@@ -54,3 +55,24 @@ export default {
     return res;
   }
 };
+
+// Reviews: the site shows Ziman Sites' public Whop reviews live. They come from the same public query Whop's own store
+// page uses (no login); the answer is cached for 15 minutes. If Whop does not answer, the page keeps the copy built into it.
+const WHOP_COMPANY = 'biz_jn6NIJFck0n2cB';
+const REVIEWS_Q = 'query fetchCompanyReviews($id: ID!) { publicCompany(id: $id) { reviews(first: 20) { nodes { id description stars createdAt userAccount { name username } } totalCount } } }';
+async function reviews(request) {
+  const cache = typeof caches !== 'undefined' && caches.default, key = new Request(new URL('/api/reviews', request.url).toString());
+  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  let body = { reviews: [], count: 0, rating: 0 }, status = 200;
+  try {
+    const r = await fetch('https://whop.com/api/graphql/fetchCompanyReviews', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ operationName: 'fetchCompanyReviews', query: REVIEWS_Q, variables: { id: WHOP_COMPANY } }) });
+    const rv = (await r.json()).data.publicCompany.reviews;
+    const list = rv.nodes.filter(n => n.description).map(n => ({ id: n.id, text: n.description, stars: n.stars, date: n.createdAt,
+      name: (n.userAccount && (n.userAccount.name || n.userAccount.username)) || '' }));
+    body = { reviews: list, count: rv.totalCount, rating: rv.nodes.length ? rv.nodes.reduce((t, n) => t + n.stars, 0) / rv.nodes.length : 0 };
+  } catch (e) { status = 502; }
+  const res = new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=900' } });
+  if (cache && status === 200) await cache.put(key, res.clone());
+  return res;
+}
