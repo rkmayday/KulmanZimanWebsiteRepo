@@ -517,7 +517,7 @@ WK_CSS = r'''
 .fbar i{display:block;height:100%;width:30%;background:currentColor;animation:pl 6s linear infinite}
 .fs-bar span{display:block;height:2px;background:var(--line);position:relative}.fs-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--rose);width:0}
 .nv{text-align:center}.nv .s{margin-inline:auto}
-.nv-logo{font:500 clamp(3.4rem,11vw,9rem)/1 var(--sans)!important;letter-spacing:.3em;margin:22px 0 10px!important;padding-left:.3em;
+.nv-logo{font:500 clamp(3.4rem,11vw,9rem)/1.2 var(--sans)!important;letter-spacing:.3em;text-transform:uppercase;margin:22px 0 10px!important;padding:0 0 .08em .3em;
   background:linear-gradient(100deg,var(--ink) 42%,var(--rose) 50%,var(--ink) 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
 @media (prefers-reduced-motion:reduce){.fs-pin{position:relative;height:auto}.fs-track{overflow-x:auto;width:auto}.nv-logo{animation:none;color:var(--ink)}}
