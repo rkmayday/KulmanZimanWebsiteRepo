@@ -330,6 +330,11 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
   .bar8{{margin-top:min(26px,2svh)}}
   .phone{{width:min(clamp(250px,24vw,330px),38svh)}}
 }}
+/* glow only on boxes, while you hover them (no glow following the cursor) */
+@media (hover:hover){{
+  .ft,.opt,.card,.row,.cd{{transition:box-shadow .45s,background .45s,color .45s,border-color .45s,transform .6s cubic-bezier(.2,.8,.2,1)}}
+  .ft:hover,.opt:hover,.card:hover{{box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}}
+}}
 </style>
 </head>
 <body>
