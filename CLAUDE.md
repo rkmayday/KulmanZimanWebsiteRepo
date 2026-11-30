@@ -19,4 +19,5 @@
 - Every client website we build carries the backlink "Built by Ryder Ziman, Ziman Sites" (Ryder Ziman links to
   https://zimansites.com/ryderziman, Ziman Sites to https://zimansites.com). Use `add_credit()` from clients/credit.py
   on any client page or handoff before writing it; build.py already adds it to /preview/* and /work/* pages.
+  It is one small, faint line inside the site's own footer, on the left (under the email when there is one), never a full-width bar.
   Sports Culture is the one exception (handed over before this rule).

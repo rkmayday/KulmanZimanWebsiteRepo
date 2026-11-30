@@ -1,12 +1,22 @@
-"""Every client website we build carries this credit at the very bottom: a real (followed) backlink to Ryder and Ziman Sites.
+"""Every client website we build carries this credit: a real (followed) backlink to Ryder and Ziman Sites.
 Ryder's rule (Nov 29, 2026): "every client's website should have a backlink that says Built by Ryder Ziman, Ziman Sites".
+Ryder (Nov 30): it must be subtle, one small line inside the site's own footer, on the left (under the email when
+there is one), never a full-width bar.
 Use add_credit(html) on any client page before writing it (build.py already does it for /preview/* and /work/* pages)."""
 import re
 
-CREDIT = ('<p class="zs-credit" style="margin:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;'
-          'font:500 12px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:inherit;opacity:.72;position:relative;z-index:5">'
-          'Built by <a href="https://zimansites.com/ryderziman" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Ryder Ziman</a>, '
-          '<a href="https://zimansites.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Ziman Sites</a></p>')
+LINK = 'color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px'
+CREDIT = ('<p class="zs-credit" style="margin:14px 0 0;padding:0;background:none;text-align:left;font-size:12px;line-height:1.5;'
+          'letter-spacing:.01em;color:inherit;opacity:.55;flex-basis:100%">'
+          f'Built by <a href="https://zimansites.com/ryderziman" style="{LINK}">Ryder Ziman</a>, '
+          f'<a href="https://zimansites.com" style="{LINK}">Ziman Sites</a></p>')
+# puts the line under the footer's email (or phone) link, in that column; otherwise it stays as the footer's last line
+PLACE = ("<script>(function(c){if(!c)return;var f=c.closest('footer');if(!f)return;"
+         "var a=f.querySelector('a[href^=\"mailto:\"],a[href^=\"tel:\"]');if(!a)return;"
+         "var b=a;while(b.parentElement&&b.parentElement!==f&&getComputedStyle(b).display.indexOf('inline')===0)b=b.parentElement;"
+         "b.insertAdjacentElement('afterend',c)})(document.currentScript.previousElementSibling)</script>")
+# no footer: a small left-aligned line at the very end of the page, not a bar
+LOOSE = CREDIT.replace('margin:14px 0 0;padding:0;', 'margin:0;padding:18px max(22px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px));')
 
 
 def add_credit(html):
@@ -15,12 +25,15 @@ def add_credit(html):
     if 'Draft by Ziman Sites' in html:   # one-screen sites already have a small label in their bottom bar: it becomes the credit
         links = CREDIT[CREDIT.index('Built by'):CREDIT.rindex('</p>')]
         return html.replace('Draft by Ziman Sites', '<span class="zs-credit">' + links + '</span>')
+    i = html.lower().rfind('</footer>')
+    if i >= 0:
+        head = html[:i].rstrip()
+        if head.endswith('</div>'):   # inside the footer's own container, so it lines up with the footer's content
+            i = len(head) - len('</div>')
+        return html[:i] + CREDIT + PLACE + html[i:]
+    # no <footer>: the page's last footer-like block (class with "foot") takes it, else a small line at the very end
+    move = ("<script>(function(c){var f=[].slice.call(document.querySelectorAll('[class*=\"foot\"]')).pop();if(!f)return;"
+            "c.style.padding='0';c.style.margin='14px 0 0';c.style.flexBasis='100%';"
+            "if(getComputedStyle(f).display.indexOf('flex')>-1)f.style.flexWrap='wrap';f.appendChild(c)})(document.currentScript.previousElementSibling)</script>")
     i = html.lower().rfind('</body>')
-    # it takes the colors of the site's own footer, so it reads as part of it
-    # it takes the colors of the site's own footer (the last block above it), so it reads as part of it
-    fit = ("<script>(function(c){var p=c.previousElementSibling;while(p&&(/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)||!p.offsetHeight||getComputedStyle(p).position==='fixed'))p=p.previousElementSibling;"
-           "var pick=null,e=p;while(e){var s=getComputedStyle(e);if(e.offsetHeight>=40&&(s.backgroundImage.indexOf('gradient')>-1||/^rgb\\(/.test(s.backgroundColor)))pick=e;"
-           "var k=e.lastElementChild;while(k&&(/^(SCRIPT|STYLE)$/.test(k.tagName)||!k.offsetHeight||/fixed|absolute/.test(getComputedStyle(k).position)))k=k.previousElementSibling;e=k;}"
-           "if(!pick){c.style.backgroundColor='#0b0b0b';c.style.color='#d8d8d8';return;}var t=getComputedStyle(pick);c.style.backgroundColor=t.backgroundColor;if(t.backgroundImage.indexOf('gradient')>-1)c.style.backgroundImage=t.backgroundImage;c.style.color=t.color;})"
-           "(document.currentScript.previousElementSibling)</script>")
-    return html[:i] + CREDIT + fit + '\n' + html[i:] if i >= 0 else html + CREDIT + fit
+    return html[:i] + LOOSE + move + '\n' + html[i:] if i >= 0 else html + LOOSE + move
