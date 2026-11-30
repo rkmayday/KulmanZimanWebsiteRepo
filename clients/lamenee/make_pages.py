@@ -207,11 +207,11 @@ SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
     <h2 class="rv">One piece, or <em>everything.</em></h2>
     <p class="s rv" id="hoText"></p>
     <div class="ho-ctl rv">
-      <div class="ho-top"><span class="ho-name" id="hoName">Full takeover</span><span class="ho-cnt"><b id="hoN">8</b> of 8 handled by LAMENEE</span></div>
-      <input type="range" id="ho" min="1" max="8" step="1" value="8" aria-label="How many of the 8 steps LAMENEE handles">
+      <div class="ho-top"><span class="ho-name" id="hoName">Just one piece</span><span class="ho-cnt"><b id="hoN">1</b> of 8 handled by LAMENEE</span></div>
+      <input type="range" id="ho" min="1" max="8" step="1" value="1" aria-label="How many of the 8 steps LAMENEE handles">
       <div class="ho-scale"><span>Just one piece</span><span>Full takeover</span></div>
     </div>
-    <a class="btn rv" href="{CONTACT}" id="hoBtn">Start with a full takeover</a>
+    <a class="btn rv" href="{CONTACT}" id="hoBtn">Start with your crew</a>
   </div>
   <ol class="ho-stack" id="hoStack">{depts}</ol>
 </div></section>

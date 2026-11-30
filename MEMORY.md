@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v412).
+Last updated: Nov 29, 2026 (after v413).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v412).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v412.**
+- **Latest version: v413.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -118,7 +118,7 @@ Last updated: Nov 29, 2026 (after v412).
 - LAMENEE (Brandon Goldberg, LinkedIn lead, social media marketing / creative production / talent agency, colors black + white + logo cream): free landing page preview at /preview/lamenee (clients/lamenee/make.py; wordmark is a crisp vector traced from his logo by clients/lamenee/trace.py (wordmark.svg; the old png was blurry)). Copy only from his About text; no stats/clients; contact form is marked as a preview. Pricing sent: Starter 284, Professional 568, Premium 994. Nov 29: Brandon is leaning Premium (4-7 pages); payment through zimansites.com/products. He liked Moshe's (Sports Culture) site: modern, clear, the numbers. No case studies yet: use true facts (16 talent types, 1 point of contact, own podcast studio, 8 steps). Novig is a client and gave permission to show their logo. Ryder offered a connected Google Sheet (they edit content). Competitor: streetpoller.com (orange, loud, one format: street interview ads, big stats, 3-month minimum). LAMENEE stands apart by: calm premium cream/serif look, every format with one team (formats grid), full takeover as the core service (big dark card, 'Hand us your social media'). Never name the competitor on the page. Accent color: deep rose #b4233c / #e8607a on dark (from the rose emoji in their LinkedIn tagline; NOT orange, that is StreetPoller's), used only as a small accent. NO custom cursor and NO cursor-following glow (Ryder): normal pointer; boxes (format tiles, option cards, crew card) glow rose only while hovered; buttons are magnetic, spotlight on dark panels, magnetic buttons; touch and reduced motion get none. Type: body copy in Cormorant serif, headings rise letter by letter. WhatsApp group 'Lamenee Website' with Brandon and Yhonatan Goldberg.
 - v399 LAMENEE: Ryder called the first hero 'AI slop' (bad wrapping kicker, weak font, rotating word with a fixed-width underline). New hero: a tilted 3D wall of vertical reels (their kinds of work) streaming in alternating columns; scrolling flattens it and flies in; wordmark on a cream glow; Jost sans; rotating word in serif italic, no underline.
 - NO VIDEOS (Ryder, Nov 29): recording page videos uses too much usage. Only send screenshots.
-- v411 LAMENEE full Premium site, 7 pages (run python3 clients/lamenee/make_pages.py, which runs make.py first): Home /preview/lamenee; Services (hand-over slider 1-8 steps, hover list with a floating reel preview, scroll-skewed marquee); Talent (3D ring of 14 talent types you can drag, filterable roster with tilt); Studio (working mixing board: faders, meters, oscilloscope, On air + timecode; one recording flies into 6 vertical clips on scroll); Work (pinned horizontal film-strip reel, Trusted by Novig); About (Without/With LAMENEE diagram, vision lit word by word, sliding lines); Contact (4-step brief with live summary). Shared nav with phone menu and full footer on every page. Page names are guesses (Ryder asked): confirm with Brandon.
+- v411 LAMENEE full Premium site, 7 pages (run python3 clients/lamenee/make_pages.py, which runs make.py first): Home /preview/lamenee; Services (hand-over slider 1-8 steps, starts at 1, hover list with a floating reel preview, scroll-skewed marquee); Talent (3D ring of 14 talent types you can drag, filterable roster with tilt); Studio (working mixing board: faders, meters, oscilloscope, On air + timecode; one recording flies into 6 vertical clips on scroll); Work (pinned horizontal film-strip reel, Trusted by Novig); About (Without/With LAMENEE diagram, vision lit word by word, sliding lines); Contact (4-step brief with live summary). Shared nav with phone menu and full footer on every page. Page names are guesses (Ryder asked): confirm with Brandon.
 - v412 LAMENEE opening: the 7 letters (split from the traced vector by make.py _letters()) rise one by one and close up, a rose line draws then shrinks to a short rule, a cream curtain lifts off the reel wall as it zooms out, the tagline rises word by word, then the buttons and nav. A repeat visit in the same session plays a short version (html.seen). The two hero buttons are calm (no magnet, just a color change). Home is a tab in the nav on every page.
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
