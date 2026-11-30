@@ -311,10 +311,60 @@ h2 .wd{display:inline-block;white-space:nowrap}
   .ft:hover,.opt:hover,.card:hover{box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}
 }
 </style>
+<style>
+[hidden]{display:none!important}
+/* nav with every page, a CTA and a phone menu */
+.nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:26px}
+.nav ul a[aria-current="page"]{opacity:1;color:var(--rose)}
+.nav .nav-cta{padding:11px 18px;font-size:11px;letter-spacing:.16em}
+.menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;position:relative;cursor:pointer;padding:0}
+.menu-btn i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1)}
+.menu-btn i:first-child{top:17px}.menu-btn i:last-child{top:25px}
+.menu-open .menu-btn i:first-child{top:21px;transform:rotate(45deg)}.menu-open .menu-btn i:last-child{top:21px;transform:rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:49;background:var(--cream);display:grid;align-content:center;padding:100px max(22px,env(safe-area-inset-left)) 40px;opacity:0;transition:opacity .4s}
+.mmenu.on{opacity:1}
+.mmenu a{display:block;font:300 clamp(2.6rem,11vw,4.2rem)/1.14 var(--serif);text-decoration:none;color:var(--ink);transform:translateY(22px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i) * 45ms)}
+.mmenu.on a{transform:none;opacity:1}
+.mmenu a[aria-current="page"]{color:var(--rose);font-style:italic}
+@media (max-width:1000px){.nav ul{display:none}.menu-btn{display:block}}
+@media (max-width:560px){.nav .nav-cta{display:none}}
+/* full footer */
+footer{padding:84px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{align-items:flex-start;gap:44px 70px}
+footer .fb{display:grid;gap:16px;max-width:300px;margin-right:auto}
+footer .fb p{font:300 1.5rem/1.2 var(--serif)!important;font-style:italic!important;opacity:.85}
+footer .fl{display:grid;grid-template-columns:repeat(2,auto);gap:10px 44px;align-content:start}
+footer .fl .k,footer .fc .k{grid-column:1/-1;margin:0 0 6px;color:rgba(246,239,232,.5)!important;opacity:1;font-size:11px!important}
+footer .fl a{color:var(--cream);text-decoration:none;font:400 1.2rem var(--serif);opacity:.8;transition:opacity .2s,color .2s}
+footer .fl a:hover{opacity:1;color:var(--rose2)}
+footer .fc{display:grid;gap:12px;align-content:start}
+footer .fc .btn{background:var(--cream);color:var(--ink)}
+/* page openings, sections, the closing band */
+.pgh{padding:clamp(130px,17vh,180px) 0 clamp(60px,9vh,100px);position:relative;overflow:hidden}
+.ph-t{font:300 clamp(3.8rem,10vw,9rem)/.95 var(--serif);letter-spacing:-.03em;margin:16px 0 0}
+.ph-t em{color:var(--rose);font-style:italic}
+.lede{max-width:44ch;margin:24px 0 0!important;color:var(--mut);font-size:1.28em!important;line-height:1.45}
+.pgh .btn{margin-top:30px}
+.dark{background:var(--ink);color:var(--cream)}
+.dark .k{color:rgba(246,239,232,.55)}.dark .lede{color:rgba(246,239,232,.7)}
+.dark .ph-t em,.dark h2 em{color:var(--rose2)}
+h1 .ch2{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 26ms)}
+h1.in .ch2{opacity:1;transform:none;filter:none}
+h1 .wd{display:inline-block;white-space:nowrap}
+.sec{padding:120px 0}
+.sec .s{color:var(--mut);max-width:520px;margin:22px 0 0}
+.lit span{opacity:.16;transition:opacity .4s}.lit span.on{opacity:1}
+.cta2{background:var(--ink);color:var(--cream);text-align:center;padding:130px 0}
+.cta2 .k{color:rgba(246,239,232,.55)}
+.cta2 h2{max-width:15ch;margin:18px auto 34px}
+.cta2 h2 em{color:var(--rose2)}
+.cta2 .btn{background:var(--cream);color:var(--ink)}
+@media (hover:hover){.rc:hover,.mk:hover,.opt2:hover{box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}}
+@media (prefers-reduced-motion:reduce){h1 .ch2{opacity:1;transform:none;filter:none;transition:none}}
+</style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap"><a href="#top" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a>
-<nav aria-label="Main"><ul><li><a href="#crew">Services</a></li><li><a href="#process">Process</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-studio">Studio</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0" aria-current="page">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-studio" style="--i:3">Studio</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-about" style="--i:5">About</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
 <main id="top">
 <section class="hero" id="hero" aria-label="LAMENEE">
   <div class="pin">
@@ -324,7 +374,7 @@ h2 .wd{display:inline-block;white-space:nowrap}
       <h1><img class="mark" src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="1112" height="156"></h1>
       <p class="tag">We Bring Your Brand To Life.</p>
       <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
-      <div class="acts"><a class="btn" href="#contact">Hand us your social media</a><a class="btn ghost" href="#crew">Build your crew</a></div>
+      <div class="acts"><a class="btn" href="/preview/lamenee-contact">Hand us your social media</a><a class="btn ghost" href="#crew">Build your crew</a></div>
     </div>
     <i class="cue" aria-hidden="true"></i>
   </div>
@@ -396,7 +446,7 @@ h2 .wd{display:inline-block;white-space:nowrap}
   <p class="k rv">Complete flexibility</p>
   <h2 class="rv">All of it, or <em>just one piece.</em></h2>
   <div class="two">
-    <div class="opt main rv"><p class="k">Our core service · Full takeover</p><h3>Your whole social media department</h3><p>Strategy, scripting, talent, filming, editing, publishing, account management and analytics, without the overhead of building a team in house.</p><a class="btn" href="#contact">Hand it over</a></div>
+    <div class="opt main rv"><p class="k">Our core service · Full takeover</p><h3>Your whole social media department</h3><p>Strategy, scripting, talent, filming, editing, publishing, account management and analytics, without the overhead of building a team in house.</p><a class="btn" href="/preview/lamenee-contact">Hand it over</a></div>
     <div class="opt rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, photography, drone footage or a podcast. We fit around your business.</p></div>
   </div>
 </div></section>
@@ -415,7 +465,7 @@ h2 .wd{display:inline-block;white-space:nowrap}
   </form>
 </div></section>
 </main>
-<footer><div class="wrap"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div></footer>
+<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-studio">Studio</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn" href="/preview/lamenee-contact">Start a project</a></div></div></footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
@@ -475,6 +525,14 @@ h2 .wd{display:inline-block;white-space:nowrap}
   [].forEach.call(document.querySelectorAll('.btn'),function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
     b.addEventListener('pointerleave',function(){b.style.transform=''})});
 })();
+</script>
+<script>
+(function(){var mb=document.querySelector('.menu-btn'),mm=document.getElementById('mmenu'),root=document.documentElement;if(!mb||!mm)return;
+ function set(o){mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Close menu':'Open menu');root.classList.toggle('menu-open',o);
+  if(o){mm.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){mm.classList.add('on')})});document.body.style.overflow='hidden'}
+  else{mm.classList.remove('on');document.body.style.overflow='';setTimeout(function(){if(!root.classList.contains('menu-open'))mm.hidden=true},450)}}
+ mb.addEventListener('click',function(){set(!root.classList.contains('menu-open'))});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('menu-open'))set(false)});})();
 </script>
 </body>
 </html>
