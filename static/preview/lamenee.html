@@ -466,21 +466,9 @@ h2 .wd{display:inline-block;white-space:nowrap}
       else if(nd.nodeType===1)walk(nd)})})(h);
     if(!h.classList.contains('rv')){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});io.observe(h)}});
   if(!fine||reduce)return;
-  var glow=document.createElement('div');glow.className='c-glow';
-  document.body.append(glow);
-  var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,gx=x,gy=y,moved=false;
-  addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;moved=true;
-    var t=e.target;
-    var sp=t.closest('.studio,.card,.opt.main');[].forEach.call(document.querySelectorAll('.studio,.card,.opt.main'),function(el){el.style.setProperty('--sv',el===sp?1:0)});
-    if(sp){var r=sp.getBoundingClientRect();sp.style.setProperty('--sx',(x-r.left)+'px');sp.style.setProperty('--sy',(y-r.top)+'px')}
-  },{passive:true});
-  document.addEventListener('mouseleave',function(){glow.style.opacity=0});
-  document.addEventListener('mouseenter',function(){glow.style.opacity=1});
   /* magnetic buttons */
   [].forEach.call(document.querySelectorAll('.btn'),function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
     b.addEventListener('pointerleave',function(){b.style.transform=''})});
-  (function loop(){requestAnimationFrame(loop);gx+=(x-gx)*.08;gy+=(y-gy)*.08;
-    glow.style.transform='translate('+gx+'px,'+gy+'px)';glow.style.opacity=moved?1:0})();
 })();
 </script>
 </body>
