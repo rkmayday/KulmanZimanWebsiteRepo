@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v411).
+Last updated: Nov 29, 2026 (after v412).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v411).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v411.**
+- **Latest version: v412.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -119,6 +119,7 @@ Last updated: Nov 29, 2026 (after v411).
 - v399 LAMENEE: Ryder called the first hero 'AI slop' (bad wrapping kicker, weak font, rotating word with a fixed-width underline). New hero: a tilted 3D wall of vertical reels (their kinds of work) streaming in alternating columns; scrolling flattens it and flies in; wordmark on a cream glow; Jost sans; rotating word in serif italic, no underline.
 - NO VIDEOS (Ryder, Nov 29): recording page videos uses too much usage. Only send screenshots.
 - v411 LAMENEE full Premium site, 7 pages (run python3 clients/lamenee/make_pages.py, which runs make.py first): Home /preview/lamenee; Services (hand-over slider 1-8 steps, hover list with a floating reel preview, scroll-skewed marquee); Talent (3D ring of 14 talent types you can drag, filterable roster with tilt); Studio (working mixing board: faders, meters, oscilloscope, On air + timecode; one recording flies into 6 vertical clips on scroll); Work (pinned horizontal film-strip reel, Trusted by Novig); About (Without/With LAMENEE diagram, vision lit word by word, sliding lines); Contact (4-step brief with live summary). Shared nav with phone menu and full footer on every page. Page names are guesses (Ryder asked): confirm with Brandon.
+- v412 LAMENEE opening: the 7 letters (split from the traced vector by make.py _letters()) rise one by one and close up, a rose line draws then shrinks to a short rule, a cream curtain lifts off the reel wall as it zooms out, the tagline rises word by word, then the buttons and nav. A repeat visit in the same session plays a short version (html.seen). The two hero buttons are calm (no magnet, just a color change). Home is a tab in the nav on every page.
 - He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
 - All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
 - ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).

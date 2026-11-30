@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAMENEE | We Bring Your Brand To Life</title>
 <meta name="robots" content="noindex, nofollow">
+<script>try{if(sessionStorage.getItem('lam-in'))document.documentElement.classList.add('seen');sessionStorage.setItem('lam-in','1')}catch(e){}</script>
 <meta name="description" content="LAMENEE is a full service social media marketing, creative production and talent agency. You run your business. We handle your social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap">
@@ -52,8 +53,6 @@ h2 em,h1 em{font-style:italic}
 .veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 40% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 52%,rgba(246,239,232,.55) 76%,rgba(246,239,232,0) 100%);opacity:calc(1 - var(--p,0) * 1.6)}
 @media (max-width:760px){.veil{background:radial-gradient(95% 34% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 60%,rgba(246,239,232,.5) 84%,rgba(246,239,232,0) 100%)}}
 .hero .front{position:relative;z-index:2;text-align:center;opacity:calc(1 - var(--p,0) * 2.2);transform:translateY(calc(var(--p,0) * -60px))}
-.hero .mark{width:min(720px,84vw);height:auto;margin:0 auto;clip-path:inset(0 50% 0 50%);animation:open 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}
-@keyframes open{to{clip-path:inset(0 0 0 0)}}
 .hero .tag{margin:26px 0 0;font:300 clamp(1.7rem,3.6vw,2.8rem)/1.15 var(--serif);font-style:italic;opacity:0;animation:up 1s 1.5s forwards}
 .hero .line{margin:16px auto 0;font:400 clamp(1rem,1.7vw,1.25rem)/1.4 var(--sans);letter-spacing:.01em;color:var(--mut);opacity:0;animation:up 1s 1.8s forwards}
 .hero .line b{color:var(--ink);font:400 1.35em var(--serif);font-style:italic;display:inline-block;transition:opacity .3s,transform .3s}
@@ -310,11 +309,41 @@ h2 .wd{display:inline-block;white-space:nowrap}
   .ft,.opt,.card,.row,.cd{transition:box-shadow .45s,background .45s,color .45s,border-color .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
   .ft:hover,.opt:hover,.card:hover{box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}
 }
+
+/* opening: the 7 letters rise one by one and close up, a rose line draws under them, then a cream curtain
+   lifts off the reel wall while it zooms out into place; the tagline rises word by word, then the buttons and the nav */
+.hero .mark{display:block;width:min(720px,84vw);height:auto;margin:0 auto;overflow:hidden}
+.hero .mark .lt{fill:#0b0b0b;transform-box:fill-box;transform:translate(calc((var(--i) - 3) * 26px),118%);animation:lt 1.15s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.3s + var(--i) * 90ms)}
+@keyframes lt{to{transform:none}}
+.uline{display:block;width:min(720px,84vw);height:1.5px;margin:20px auto 0;background:var(--rose);transform:scaleX(0);animation:ul 1.5s 1s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ul{55%{transform:scaleX(1)}100%{transform:scaleX(.07)}}
+.wall-z{position:absolute;inset:0;animation:wz 2.4s 1.55s cubic-bezier(.16,1,.3,1) both}
+@keyframes wz{from{opacity:0;transform:scale(1.32) rotate(-3deg)}to{opacity:1;transform:none}}
+.cover{position:absolute;inset:0;z-index:1;background:var(--cream);clip-path:inset(0 0 0 0);pointer-events:none;animation:cv 1.25s 1.55s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes cv{to{clip-path:inset(0 0 100% 0)}}
+.hero .tag{opacity:1;animation:none}
+.tw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .16em;margin-bottom:-.16em}
+.tw i{display:inline-block;font-style:inherit;transform:translateY(112%);animation:tw 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(2.1s + var(--w) * 75ms)}
+@keyframes tw{to{transform:none}}
+.hero .line{animation-delay:2.5s}.hero .acts{animation-delay:2.7s}
+html:has(.hero) .nav{animation:navin 1s 2.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes navin{from{opacity:0;transform:translateY(-100%)}}
+.seen .hero .mark .lt{animation-delay:calc(var(--i) * 40ms);animation-duration:.8s}
+.seen .uline{animation-delay:.2s;animation-duration:.9s}
+.seen .wall-z,.seen .cover{animation-delay:.15s}.seen .cover{animation-duration:.8s}
+.seen .tw i{animation-delay:calc(.45s + var(--w) * 40ms)}
+.seen .hero .line{animation-delay:.6s}.seen .hero .acts{animation-delay:.7s}
+html.seen:has(.hero) .nav{animation-delay:.3s}
+/* the two buttons at the top: calm, just a color change on hover */
+.hero .btn{transition:background .3s,color .3s}
+.hero .btn:hover{transform:none;box-shadow:none;background:#2b2622}
+.hero .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+@media (prefers-reduced-motion:reduce){.hero .mark .lt,.tw i{transform:none}.cover{display:none}.uline{transform:scaleX(.07)}.wall-z{opacity:1;transform:none}}
 </style>
 <style>
 [hidden]{display:none!important}
 /* nav with every page, a CTA and a phone menu */
-.nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:26px}
+.nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:22px}
 .nav ul a[aria-current="page"]{opacity:1;color:var(--rose)}
 .nav .nav-cta{padding:11px 18px;font-size:11px;letter-spacing:.16em}
 .menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;position:relative;cursor:pointer;padding:0}
@@ -364,15 +393,16 @@ h1 .wd{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-studio">Studio</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0" aria-current="page">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-studio" style="--i:3">Studio</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-about" style="--i:5">About</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee" aria-current="page">Home</a></li><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-studio">Studio</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0" aria-current="page">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-studio" style="--i:3">Studio</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-about" style="--i:5">About</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
 <main id="top">
 <section class="hero" id="hero" aria-label="LAMENEE">
   <div class="pin">
-    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="wall-z" aria-hidden="true"><div class="wall" id="wall"></div></div>
     <div class="veil" aria-hidden="true"></div>
+    <div class="cover" aria-hidden="true"></div>
     <div class="front">
-      <h1><img class="mark" src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="1112" height="156"></h1>
-      <p class="tag">We Bring Your Brand To Life.</p>
+      <h1 class="hmark"><svg class="mark" viewBox="0 0 556 78" width="556" height="78" role="img" aria-label="LAMENEE"><path class="lt" style="--i:0" fill-rule="evenodd" d="M7.33,6.33 L13.83,6.29 L14.87,7.50 L15.05,66.67 L16.17,67.12 L47.17,67.15 L48.06,68.33 L47.67,71.00 L8.00,71.21 L6.29,70.67 L6.14,9.50 L6.29,7.17Z"/><path class="lt" style="--i:1" fill-rule="evenodd" d="M103.29,6.33 L106.33,6.27 L107.67,7.64 L134.50,69.83 L134.17,70.98 L126.67,71.29 L125.21,70.67 L116.67,50.03 L115.70,48.33 L114.83,48.02 L88.90,48.33 L88.11,49.17 L79.07,70.50 L77.50,71.32 L75.33,71.23 L74.67,70.67 L101.17,9.26 L102.30,7.00ZM102.17,17.17 L103.00,17.69 L113.58,42.83 L113.17,44.17 L91.83,44.31 L90.88,43.83Z"/><path class="lt" style="--i:2" fill-rule="evenodd" d="M163.60,6.33 L171.00,6.23 L172.25,7.17 L193.17,50.97 L196.26,57.17 L197.33,58.10 L222.33,7.17 L223.83,6.26 L231.00,6.57 L231.49,11.00 L231.17,70.83 L223.83,71.20 L222.67,70.21 L222.50,16.72 L221.17,18.40 L196.56,69.33 L195.65,70.83 L194.50,71.18 L193.17,70.76 L192.08,68.83 L167.17,16.77 L166.77,18.83 L166.84,70.17 L166.00,71.19 L163.17,70.94 L162.80,9.83 L162.87,7.33Z"/><path class="lt" style="--i:3" fill-rule="evenodd" d="M271.46,6.33 L311.17,6.24 L312.67,6.81 L312.81,9.33 L311.83,10.09 L279.83,10.08 L279.10,10.83 L278.99,15.50 L279.38,35.33 L302.33,35.70 L303.48,36.00 L303.80,36.83 L303.57,38.83 L302.50,39.39 L279.33,39.74 L279.17,66.57 L280.83,67.10 L311.50,67.15 L312.62,68.17 L312.69,70.17 L312.17,70.94 L272.00,71.23 L270.33,70.53 L270.22,8.17 L270.50,6.89Z"/><path class="lt" style="--i:4" fill-rule="evenodd" d="M344.35,6.33 L349.67,6.31 L351.50,7.58 L387.13,50.67 L391.83,55.74 L392.33,54.83 L392.48,49.50 L392.42,7.67 L393.33,6.33 L395.92,6.67 L396.34,8.67 L396.38,67.00 L396.33,70.17 L395.83,70.98 L393.17,71.16 L391.83,70.50 L348.67,17.75 L347.67,17.17 L347.23,18.00 L347.26,70.00 L346.33,71.26 L343.72,70.83 L343.49,8.17Z"/><path class="lt" style="--i:5" fill-rule="evenodd" d="M432.87,6.33 L472.67,6.22 L474.57,6.83 L474.69,9.33 L473.50,10.10 L441.67,10.13 L441.00,11.28 L440.92,17.17 L440.97,34.00 L441.37,35.33 L464.00,35.71 L465.17,36.03 L465.55,37.00 L465.39,38.67 L464.17,39.39 L444.33,39.37 L441.21,39.83 L441.17,66.67 L442.67,67.17 L473.50,67.20 L474.67,68.30 L474.32,70.83 L446.33,71.28 L433.33,71.14 L432.12,70.67 L431.98,7.67Z"/><path class="lt" style="--i:6" fill-rule="evenodd" d="M508.23,6.33 L547.50,6.24 L549.67,6.71 L549.89,9.33 L549.00,10.10 L517.83,9.99 L516.50,10.35 L516.16,11.67 L516.50,35.32 L539.50,35.65 L540.50,35.92 L540.93,36.83 L540.80,38.67 L539.67,39.44 L517.83,39.41 L516.49,39.83 L516.33,66.61 L517.67,67.19 L548.67,67.19 L549.74,68.17 L549.33,70.91 L508.83,71.24 L507.62,70.67 L507.33,10.83 L507.41,7.33Z"/></svg><span class="uline" aria-hidden="true"></span></h1>
+      <p class="tag" aria-label="We Bring Your Brand To Life."><span class="tw" aria-hidden="true"><i style="--w:0">We</i></span> <span class="tw" aria-hidden="true"><i style="--w:1">Bring</i></span> <span class="tw" aria-hidden="true"><i style="--w:2">Your</i></span> <span class="tw" aria-hidden="true"><i style="--w:3">Brand</i></span> <span class="tw" aria-hidden="true"><i style="--w:4">To</i></span> <span class="tw" aria-hidden="true"><i style="--w:5">Life.</i></span></p>
       <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
       <div class="acts"><a class="btn" href="/preview/lamenee-contact">Hand us your social media</a><a class="btn ghost" href="#crew">Build your crew</a></div>
     </div>
@@ -522,7 +552,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
     if(!h.classList.contains('rv')){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});io.observe(h)}});
   if(!fine||reduce)return;
   /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
+  [].forEach.call(document.querySelectorAll('.btn'),function(b){if(b.closest('.hero'))return;b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
     b.addEventListener('pointerleave',function(){b.style.transform=''})});
 })();
 </script>

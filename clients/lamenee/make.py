@@ -23,6 +23,28 @@ chips = "".join(f'<button type="button" class="chip{" on" if i in (0, 6, 8) else
 steps = "".join(f'<li class="st" style="--i:{i}"><span class="sn">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS))
 marq = "".join(f"<span>{t}</span><i></i>" for t in TALENT[:14])
 
+
+import re as _re
+def _letters():
+    svg = (ROOT / "static/preview/lamenee-img/wordmark.svg").read_text()
+    d = _re.search(r' d="([^"]+)"', svg).group(1)
+    vb = _re.search(r'viewBox="([^"]+)"', svg).group(1)
+    boxes = []
+    for sp in _re.findall(r'M[^M]*', d):
+        xs = [float(v) for v in _re.findall(r'-?\d+(?:\.\d+)?', sp)][0::2]
+        boxes.append((min(xs), max(xs), sp))
+    boxes.sort()
+    groups = []   # a shape inside another letter's width (the hole in the A) belongs to that letter
+    for x0, x1, sp in boxes:
+        if groups and x0 >= groups[-1][0] - .5 and x1 <= groups[-1][1] + .5:
+            groups[-1][2].append(sp)
+        else:
+            groups.append([x0, x1, [sp]])
+    paths = "".join(f'<path class="lt" style="--i:{k}" fill-rule="evenodd" d="{"".join(g[2])}"/>' for k, g in enumerate(groups))
+    return f'<svg class="mark" viewBox="{vb}" width="556" height="78" role="img" aria-label="LAMENEE">{paths}</svg>'
+LETTERS_SVG = _letters()
+TAG_HTML = "".join(f'<span class="tw" aria-hidden="true"><i style="--w:{k}">{w}</i></span> ' for k, w in enumerate("We Bring Your Brand To Life.".split())).strip()
+
 HTML = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -30,6 +52,7 @@ HTML = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAMENEE | We Bring Your Brand To Life</title>
 <meta name="robots" content="noindex, nofollow">
+<script>try{{if(sessionStorage.getItem('lam-in'))document.documentElement.classList.add('seen');sessionStorage.setItem('lam-in','1')}}catch(e){{}}</script>
 <meta name="description" content="LAMENEE is a full service social media marketing, creative production and talent agency. You run your business. We handle your social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap">
@@ -77,8 +100,6 @@ h2 em,h1 em{{font-style:italic}}
 .veil{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 40% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 52%,rgba(246,239,232,.55) 76%,rgba(246,239,232,0) 100%);opacity:calc(1 - var(--p,0) * 1.6)}}
 @media (max-width:760px){{.veil{{background:radial-gradient(95% 34% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 60%,rgba(246,239,232,.5) 84%,rgba(246,239,232,0) 100%)}}}}
 .hero .front{{position:relative;z-index:2;text-align:center;opacity:calc(1 - var(--p,0) * 2.2);transform:translateY(calc(var(--p,0) * -60px))}}
-.hero .mark{{width:min(720px,84vw);height:auto;margin:0 auto;clip-path:inset(0 50% 0 50%);animation:open 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}}
-@keyframes open{{to{{clip-path:inset(0 0 0 0)}}}}
 .hero .tag{{margin:26px 0 0;font:300 clamp(1.7rem,3.6vw,2.8rem)/1.15 var(--serif);font-style:italic;opacity:0;animation:up 1s 1.5s forwards}}
 .hero .line{{margin:16px auto 0;font:400 clamp(1rem,1.7vw,1.25rem)/1.4 var(--sans);letter-spacing:.01em;color:var(--mut);opacity:0;animation:up 1s 1.8s forwards}}
 .hero .line b{{color:var(--ink);font:400 1.35em var(--serif);font-style:italic;display:inline-block;transition:opacity .3s,transform .3s}}
@@ -335,6 +356,36 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
   .ft,.opt,.card,.row,.cd{{transition:box-shadow .45s,background .45s,color .45s,border-color .45s,transform .6s cubic-bezier(.2,.8,.2,1)}}
   .ft:hover,.opt:hover,.card:hover{{box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}}
 }}
+
+/* opening: the 7 letters rise one by one and close up, a rose line draws under them, then a cream curtain
+   lifts off the reel wall while it zooms out into place; the tagline rises word by word, then the buttons and the nav */
+.hero .mark{{display:block;width:min(720px,84vw);height:auto;margin:0 auto;overflow:hidden}}
+.hero .mark .lt{{fill:#0b0b0b;transform-box:fill-box;transform:translate(calc((var(--i) - 3) * 26px),118%);animation:lt 1.15s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.3s + var(--i) * 90ms)}}
+@keyframes lt{{to{{transform:none}}}}
+.uline{{display:block;width:min(720px,84vw);height:1.5px;margin:20px auto 0;background:var(--rose);transform:scaleX(0);animation:ul 1.5s 1s cubic-bezier(.65,0,.35,1) forwards}}
+@keyframes ul{{55%{{transform:scaleX(1)}}100%{{transform:scaleX(.07)}}}}
+.wall-z{{position:absolute;inset:0;animation:wz 2.4s 1.55s cubic-bezier(.16,1,.3,1) both}}
+@keyframes wz{{from{{opacity:0;transform:scale(1.32) rotate(-3deg)}}to{{opacity:1;transform:none}}}}
+.cover{{position:absolute;inset:0;z-index:1;background:var(--cream);clip-path:inset(0 0 0 0);pointer-events:none;animation:cv 1.25s 1.55s cubic-bezier(.76,0,.24,1) forwards}}
+@keyframes cv{{to{{clip-path:inset(0 0 100% 0)}}}}
+.hero .tag{{opacity:1;animation:none}}
+.tw{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .16em;margin-bottom:-.16em}}
+.tw i{{display:inline-block;font-style:inherit;transform:translateY(112%);animation:tw 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(2.1s + var(--w) * 75ms)}}
+@keyframes tw{{to{{transform:none}}}}
+.hero .line{{animation-delay:2.5s}}.hero .acts{{animation-delay:2.7s}}
+html:has(.hero) .nav{{animation:navin 1s 2.3s cubic-bezier(.16,1,.3,1) both}}
+@keyframes navin{{from{{opacity:0;transform:translateY(-100%)}}}}
+.seen .hero .mark .lt{{animation-delay:calc(var(--i) * 40ms);animation-duration:.8s}}
+.seen .uline{{animation-delay:.2s;animation-duration:.9s}}
+.seen .wall-z,.seen .cover{{animation-delay:.15s}}.seen .cover{{animation-duration:.8s}}
+.seen .tw i{{animation-delay:calc(.45s + var(--w) * 40ms)}}
+.seen .hero .line{{animation-delay:.6s}}.seen .hero .acts{{animation-delay:.7s}}
+html.seen:has(.hero) .nav{{animation-delay:.3s}}
+/* the two buttons at the top: calm, just a color change on hover */
+.hero .btn{{transition:background .3s,color .3s}}
+.hero .btn:hover{{transform:none;box-shadow:none;background:#2b2622}}
+.hero .btn.ghost:hover{{background:var(--ink);color:var(--cream)}}
+@media (prefers-reduced-motion:reduce){{.hero .mark .lt,.tw i{{transform:none}}.cover{{display:none}}.uline{{transform:scaleX(.07)}}.wall-z{{opacity:1;transform:none}}}}
 </style>
 </head>
 <body>
@@ -343,11 +394,12 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
 <main id="top">
 <section class="hero" id="hero" aria-label="LAMENEE">
   <div class="pin">
-    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="wall-z" aria-hidden="true"><div class="wall" id="wall"></div></div>
     <div class="veil" aria-hidden="true"></div>
+    <div class="cover" aria-hidden="true"></div>
     <div class="front">
-      <h1><img class="mark" src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="1112" height="156"></h1>
-      <p class="tag">We Bring Your Brand To Life.</p>
+      <h1 class="hmark">{LETTERS_SVG}<span class="uline" aria-hidden="true"></span></h1>
+      <p class="tag" aria-label="We Bring Your Brand To Life.">{TAG_HTML}</p>
       <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
       <div class="acts"><a class="btn" href="#contact">Hand us your social media</a><a class="btn ghost" href="#crew">Build your crew</a></div>
     </div>
@@ -497,7 +549,7 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
     if(!h.classList.contains('rv')){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.2}});io.observe(h)}}}});
   if(!fine||reduce)return;
   /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){{b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
+  [].forEach.call(document.querySelectorAll('.btn'),function(b){{if(b.closest('.hero'))return;b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
     b.addEventListener('pointerleave',function(){{b.style.transform=''}})}});
 }})();
 </script>

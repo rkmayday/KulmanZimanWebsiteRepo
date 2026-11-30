@@ -76,7 +76,7 @@ DEPTS = [("Strategy", "What to post, where and why"), ("Brainstorm", "Ideas buil
 
 # ---------------------------------------------------------------- shared pieces
 def nav(cur):
-    lis = "".join(f'<li><a href="/preview/{s}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a></li>' for s, n in PAGES[1:])
+    lis = "".join(f'<li><a href="/preview/{s}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a></li>' for s, n in PAGES)
     ms = "".join(f'<a href="/preview/{s}" style="--i:{i}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a>' for i, (s, n) in enumerate(PAGES))
     return (f'<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home">{WORDMARK}</a>'
             f'<nav aria-label="Main"><ul>{lis}</ul></nav><a class="btn nav-cta" href="{CONTACT}">Start a project</a>'
@@ -93,7 +93,7 @@ def cta(kicker, title):
 SHARED_CSS = r'''
 [hidden]{display:none!important}
 /* nav with every page, a CTA and a phone menu */
-.nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:26px}
+.nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:22px}
 .nav ul a[aria-current="page"]{opacity:1;color:var(--rose)}
 .nav .nav-cta{padding:11px 18px;font-size:11px;letter-spacing:.16em}
 .menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;position:relative;cursor:pointer;padding:0}
