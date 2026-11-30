@@ -1,7 +1,7 @@
 """Every client website we build carries this credit: a real (followed) backlink to Ryder and Ziman Sites.
 Ryder's rule (Nov 29, 2026): "every client's website should have a backlink that says Built by Ryder Ziman, Ziman Sites".
 Ryder (Nov 30): it must be subtle, one small line inside the site's own footer, on the left (under the email when
-there is one), never a full-width bar.
+there is one), never a full-width bar. Sites with no footer get no credit.
 Use add_credit(html) on any client page before writing it (build.py already does it for /preview/* and /work/* pages)."""
 import re
 
@@ -22,9 +22,10 @@ LOOSE = CREDIT.replace('margin:14px 0 0;padding:0;', 'margin:0;padding:18px max(
 def add_credit(html):
     if 'class="zs-credit"' in html:
         return html
-    if 'Draft by Ziman Sites' in html:   # one-screen sites already have a small label in their bottom bar: it becomes the credit
-        links = CREDIT[CREDIT.index('Built by'):CREDIT.rindex('</p>')]
-        return html.replace('Draft by Ziman Sites', '<span class="zs-credit">' + links + '</span>')
+    if 'Draft by Ziman Sites' in html:
+        # sites with no footer (Made Construction, Made Properties, Jason Cutaiar) get NO credit (Ryder, Nov 30):
+        # the old corner label is removed entirely
+        return re.sub(r'<div class="draft-tag">Draft by Ziman Sites</div>|<span[^>]*>Draft by Ziman Sites</span>|Draft by Ziman Sites', '', html)
     i = html.lower().rfind('</footer>')
     if i >= 0:
         head = html[:i].rstrip()
@@ -35,5 +36,7 @@ def add_credit(html):
     move = ("<script>(function(c){var f=[].slice.call(document.querySelectorAll('[class*=\"foot\"]')).pop();if(!f)return;"
             "c.style.padding='0';c.style.margin='14px 0 0';c.style.flexBasis='100%';"
             "if(getComputedStyle(f).display.indexOf('flex')>-1)f.style.flexWrap='wrap';f.appendChild(c)})(document.currentScript.previousElementSibling)</script>")
+    if not re.search(r'class="[^"]*\bfoot', html):   # no footer at all: no credit (it only ever goes in a footer)
+        return html
     i = html.lower().rfind('</body>')
     return html[:i] + LOOSE + move + '\n' + html[i:] if i >= 0 else html + LOOSE + move
