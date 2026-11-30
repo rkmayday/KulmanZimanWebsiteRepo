@@ -79,16 +79,16 @@ def nav(cur):
     lis = "".join(f'<li><a href="/preview/{s}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a></li>' for s, n in PAGES)
     ms = "".join(f'<a href="/preview/{s}" style="--i:{i}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a>' for i, (s, n) in enumerate(PAGES))
     return (f'<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home">{WORDMARK}</a>'
-            f'<nav aria-label="Main"><ul>{lis}</ul></nav><a class="btn nav-cta" href="{CONTACT}">Start a project</a>'
+            f'<nav aria-label="Main"><ul>{lis}</ul></nav><a class="btn nav-cta calm" href="{CONTACT}">Start a project</a>'
             '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header>'
             f'<div class="mmenu" id="mmenu" hidden><nav aria-label="Menu">{ms}</nav></div>')
 
 FOOT = ('<footer><div class="wrap"><div class="fb">' + WORDMARK + '<p>We Bring Your Brand To Life.</p></div>'
         '<nav class="fl" aria-label="Footer"><p class="k">Pages</p>' + "".join(f'<a href="/preview/{s}">{n}</a>' for s, n in PAGES) + '</nav>'
-        f'<div class="fc"><p class="k">Start</p><a class="btn" href="{CONTACT}">Start a project</a></div></div></footer>')
+        f'<div class="fc"><p class="k">Start</p><a class="btn calm" href="{CONTACT}">Start a project</a></div></div></footer>')
 
 def cta(kicker, title):
-    return f'<section class="cta2"><div class="wrap"><p class="k rv">{kicker}</p><h2 class="rv">{title}</h2><a class="btn rv" href="{CONTACT}">Start a project</a></div></section>'
+    return f'<section class="cta2"><div class="wrap"><p class="k rv">{kicker}</p><h2 class="rv">{title}</h2><a class="btn rv calm" href="{CONTACT}">Start a project</a></div></section>'
 
 SHARED_CSS = r'''
 [hidden]{display:none!important}
@@ -138,6 +138,10 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
 .cta2 h2 em{color:var(--rose2)}
 .cta2 .btn{background:var(--cream);color:var(--ink)}
+/* "Start a project" buttons: calm, no movement, just a color change on hover */
+.btn.calm{transition:background .3s,color .3s}
+.btn.calm:hover{transform:none!important;box-shadow:none!important;background:#2b2622}
+.cta2 .btn.calm:hover,footer .btn.calm:hover{background:#fff;color:var(--ink)}
 @media (hover:hover){.rc:hover,.mk:hover,.opt2:hover{box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}}
 @media (prefers-reduced-motion:reduce){h1 .ch2{opacity:1;transform:none;filter:none;transition:none}}
 '''

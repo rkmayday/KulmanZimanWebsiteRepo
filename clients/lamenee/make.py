@@ -549,7 +549,7 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
     if(!h.classList.contains('rv')){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.2}});io.observe(h)}}}});
   if(!fine||reduce)return;
   /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){{if(b.closest('.hero'))return;b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
+  [].forEach.call(document.querySelectorAll('.btn'),function(b){{if(b.closest('.hero')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
     b.addEventListener('pointerleave',function(){{b.style.transform=''}})}});
 }})();
 </script>
