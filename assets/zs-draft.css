@@ -437,3 +437,7 @@ html.light .inds .idc.open img{filter:none}
 .rcard blockquote{margin:0;font:600 clamp(1.4rem,2.6vw,2rem)/1.2 var(--d);letter-spacing:-.02em}
 .rcard figcaption{display:grid;gap:3px}.rcard figcaption b{font-weight:700}.rcard figcaption span{font-size:.88rem;color:var(--mut)}
 @media (hover:hover){.rcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}}
+
+/* the same live reviews on Portfolio, under Our clients */
+.rv-port{margin-top:clamp(60px,10vh,100px);text-align:center}
+.rv-score.sm b{font-size:clamp(3rem,7vw,5rem)}
