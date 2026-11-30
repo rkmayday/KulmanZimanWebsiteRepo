@@ -83,8 +83,8 @@ h2 em,h1 em{{font-style:italic}}
 .hero{{height:230svh;position:relative}}
 .hero .pin{{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}}
 .wall{{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
-  transform:rotateX(calc(28deg * (1 - var(--p,0)))) rotateZ(calc(-11deg * (1 - var(--p,0)))) scale(calc(1.05 + var(--p,0) * 1.6));transform-origin:50% 45%}}
-.col{{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);width:clamp(120px,13vw,190px);flex:none;animation:col 38s linear infinite}}
+  transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;will-change:transform;contain:layout style}}
+.col{{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);width:clamp(120px,13vw,190px);flex:none;animation:col 38s linear infinite;will-change:transform;backface-visibility:hidden}}
 .col:nth-child(even){{animation-direction:reverse;margin-top:-12%}}
 @keyframes col{{to{{transform:translateY(-50%)}}}}
 .reel{{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;flex:none;background:var(--bg);color:var(--fg);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}}
@@ -95,11 +95,11 @@ h2 em,h1 em{{font-style:italic}}
 .reel .ic{{position:absolute;right:10px;bottom:14px;display:grid;gap:12px}}
 .reel .ic svg{{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.85}}
 .reel .bar{{position:absolute;left:12px;right:40px;bottom:16px;height:2px;background:currentColor;opacity:.25;border-radius:2px}}
-.reel .bar i{{display:block;height:100%;width:40%;background:currentColor;animation:pl 6s linear infinite}}
-@keyframes pl{{from{{width:0}}to{{width:100%}}}}
-.veil{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 40% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 52%,rgba(246,239,232,.55) 76%,rgba(246,239,232,0) 100%);opacity:calc(1 - var(--p,0) * 1.6)}}
+.reel .bar i{{display:block;height:100%;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0);animation:pl 6s linear infinite}}
+@keyframes pl{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+.veil{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 40% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 52%,rgba(246,239,232,.55) 76%,rgba(246,239,232,0) 100%);}}
 @media (max-width:760px){{.veil{{background:radial-gradient(95% 34% at 50% 50%,var(--cream) 0%,rgba(246,239,232,.97) 60%,rgba(246,239,232,.5) 84%,rgba(246,239,232,0) 100%)}}}}
-.hero .front{{position:relative;z-index:2;text-align:center;opacity:calc(1 - var(--p,0) * 2.2);transform:translateY(calc(var(--p,0) * -60px))}}
+.hero .front{{position:relative;z-index:2;text-align:center;will-change:opacity,transform}}
 .hero .tag{{margin:26px 0 0;font:300 clamp(1.7rem,3.6vw,2.8rem)/1.15 var(--serif);font-style:italic;opacity:0;animation:up 1s 1.5s forwards}}
 .hero .line{{margin:16px auto 0;font:400 clamp(1rem,1.7vw,1.25rem)/1.4 var(--sans);letter-spacing:.01em;color:var(--mut);opacity:0;animation:up 1s 1.8s forwards}}
 .hero .line b{{color:var(--ink);font:400 1.35em var(--serif);font-style:italic;display:inline-block;transition:opacity .3s,transform .3s}}
@@ -167,10 +167,10 @@ h2 em,h1 em{{font-style:italic}}
 .st h3{{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:left}}
 .st p{{grid-column:2;margin:0;color:var(--mut);font-size:15px;max-width:40ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .5s,margin .5s}}
 .st.on{{opacity:1}}.st.on h3{{transform:scale(1.06)}}.st.on p{{max-height:80px;opacity:1;margin-top:6px}}
-.bar8{{height:2px;background:var(--line);margin-top:26px;position:relative;max-width:420px}}.bar8 i{{position:absolute;inset:0 auto 0 0;background:var(--ink);width:calc(var(--q,0) * 100%)}}
+.bar8{{height:2px;background:var(--line);margin-top:26px;position:relative;max-width:420px}}.bar8 i{{position:absolute;inset:0 auto 0 0;background:var(--ink);width:100%;transform-origin:left;transform:scaleX(0)}}
 /* the phone */
 .phone{{position:relative;width:clamp(250px,24vw,330px);aspect-ratio:9/19.3;border-radius:52px;background:#0b0b0b;padding:11px;box-shadow:0 60px 120px -50px rgba(0,0,0,.65),inset 0 0 0 1.5px #2a2a2a;
-  transform:perspective(1400px) rotateY(calc(-12deg + var(--q,0) * 24deg)) rotateX(4deg)}}
+  transform:perspective(1400px) rotateY(-12deg) rotateX(4deg)}}
 .phone::before{{content:"";position:absolute;left:50%;top:22px;width:30%;height:26px;border-radius:20px;background:#000;translate:-50% 0;z-index:5}}
 .scr{{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--cream)}}
 .sc{{position:absolute;inset:0;padding:64px 20px 24px;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);font:400 13px/1.35 var(--sans);color:var(--ink)}}
@@ -386,6 +386,21 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
 .hero .btn:hover{{transform:none;box-shadow:none;background:#2b2622}}
 .hero .btn.ghost:hover{{background:var(--ink);color:var(--cream)}}
 @media (prefers-reduced-motion:reduce){{.hero .mark .lt,.tw i{{transform:none}}.cover{{display:none}}.uline{{transform:scaleX(.07)}}.wall-z{{opacity:1;transform:none}}}}
+
+/* performance: the hero is the busiest part of the site */
+.hero .pin{{contain:layout paint}}
+.reel{{box-shadow:0 18px 34px -24px rgba(0,0,0,.5)}}
+.reel::before{{background:radial-gradient(120% 70% at 30% 20%,rgba(255,255,255,.18),transparent 60%)}}
+.hero.off .col,.hero.off .reel .bar i{{animation-play-state:paused}}
+/* phones: lighter wall (no shadows, no blur behind the nav) */
+@media (max-width:760px),(hover:none){{
+  .reel{{box-shadow:none}}
+  .nav,.nav.solid{{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(246,239,232,.96)}}
+}}
+
+/* phones: no heavy shadows or blur-in letters; an opened format tile hides its number so the title can't sit on it */
+@media (max-width:760px),(hover:none){{.phone,.card,.cd,.nt{{box-shadow:none}}h2 .ch2{{filter:none!important}}}}
+@media (max-width:860px){{.ft:hover i,.ft.open i{{opacity:0}}.ft i{{transition:color .4s,opacity .3s}}}}
 </style>
 </head>
 <body>
@@ -504,13 +519,19 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
   var R=[['Comedy sketch','Comedians'],['Street interview','On the street'],['Drone shot','Aerial'],['Podcast clip','Our studio'],['Product shoot','Photography'],['Behind the scenes','Production'],['TikTok LIVE','Live now'],['Brand film','Videography'],['Model campaign','Talent'],['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production']],
       C=[['#0b0b0b','#f6efe8'],['#f6efe8','#0b0b0b'],['#ffffff','#0b0b0b'],['#1c1916','#efe5da'],['#e8ddd1','#0b0b0b'],['#2b2622','#f6efe8']],
       IC='<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></span>',
-      wall=$('#wall'),cols=innerWidth<760?5:9,html='';
-  for(var c=0;c<cols;c++){{var col='';for(var k=0;k<8;k++){{var n=(c*5+k*3)%R.length,cc=C[(c+k*2)%C.length],rec=(c+k)%4===0;
+      wall=$('#wall'),small=innerWidth<760,cols=small?4:7,per=small?6:7,html='';
+  for(var c=0;c<cols;c++){{var col='';for(var k=0;k<per;k++){{var n=(c*5+k*3)%R.length,cc=C[(c+k*2)%C.length],rec=(c+k)%4===0;
       col+='<div class="reel" style="--bg:'+cc[0]+';--fg:'+cc[1]+'"><span class="t'+(rec?' rec':'')+'">'+(rec?'Rec':R[n][1])+'</span><span class="w">'+R[n][0]+'</span><span class="bar"><i style="animation-delay:-'+(k*1.3)+'s"></i></span>'+IC+'</div>'}}
     html+='<div class="col" style="animation-duration:'+(34+(c%3)*8)+'s">'+col+col+'</div>'}}
   wall.innerHTML=html;
-  var hero=$('#hero');function hp(){{var r=hero.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));hero.style.setProperty('--p',(reduce?0:p).toFixed(3))}}
-  hp();addEventListener('scroll',hp,{{passive:true}});addEventListener('resize',hp);
+  var hero=$('#hero'),veil=$('.veil'),front=$('.hero .front'),cue=$('.cue'),hpq=false,lastP=-1;
+  function hp(){{hpq=false;var r=hero.getBoundingClientRect(),p=reduce?0:Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+    hero.classList.toggle('off',r.bottom<0);if(Math.abs(p-lastP)<.001)return;lastP=p;var q=1-p;
+    wall.style.transform='rotateX('+(28*q).toFixed(2)+'deg) rotateZ('+(-11*q).toFixed(2)+'deg) scale('+(1.05+p*1.6).toFixed(3)+')';
+    veil.style.opacity=Math.max(0,1-p*1.6).toFixed(3);front.style.opacity=Math.max(0,1-p*2.2).toFixed(3);front.style.transform='translateY('+(-60*p).toFixed(1)+'px)';
+    if(cue)cue.style.opacity=Math.max(0,1-p*3).toFixed(3)}}
+  function hpr(){{if(!hpq){{hpq=true;requestAnimationFrame(hp)}}}}
+  hp();addEventListener('scroll',hpr,{{passive:true}});addEventListener('resize',hpr);
   /* the light follows the pointer */
   /* the philosophy lights up word by word as you scroll */
   var big=$('#big');big.innerHTML=big.textContent.split(' ').map(function(w){{return '<span>'+w+'</span>'}}).join(' ');var ws=$$('#big span');
@@ -518,8 +539,9 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
   var steps=$('#steps'),st=$$('.st'),scs=$$('.sc'),proc=$('#process'),lastAi=-1;
   var tc=$('#tc'),tcs=0;setInterval(function(){{if(!$('.sc.dk.on .vf'))return;tcs++;var f=tcs%30,sec=Math.floor(tcs/30);tc.textContent='00:'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+':'+String(f).padStart(2,'0')}},1000/30);
   function onS(){{var r=big.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.4)));ws.forEach(function(s,i){{s.classList.toggle('on',reduce||i<p*ws.length*1.15)}});
-    var pr=document.getElementById('process').getBoundingClientRect(),q=Math.max(0,Math.min(1,-pr.top/(pr.height-innerHeight))),ai=Math.min(7,Math.floor(q*8));proc.style.setProperty('--q',q.toFixed(3));if(ai!==lastAi){{lastAi=ai;st.forEach(function(x,i){{x.classList.toggle('on',i===ai)}});scs.forEach(function(x,i){{x.classList.toggle('on',i===ai)}})}}}}
-  onS();addEventListener('scroll',onS,{{passive:true}});addEventListener('resize',onS);
+    var pr=document.getElementById('process').getBoundingClientRect(),q=Math.max(0,Math.min(1,-pr.top/(pr.height-innerHeight))),ai=Math.min(7,Math.floor(q*8));var ph=proc._ph||(proc._ph=document.querySelector('.phone')),b8=proc._b8||(proc._b8=document.querySelector('.bar8 i'));if(ph)ph.style.transform='perspective(1400px) rotateY('+(-12+q*24).toFixed(2)+'deg) rotateX(4deg)';if(b8)b8.style.transform='scaleX('+q.toFixed(4)+')';if(ai!==lastAi){{lastAi=ai;st.forEach(function(x,i){{x.classList.toggle('on',i===ai)}});scs.forEach(function(x,i){{x.classList.toggle('on',i===ai)}})}}}}
+  var onQ=false;function onR(){{if(!onQ){{onQ=true;requestAnimationFrame(function(){{onQ=false;onS()}})}}}}
+  onS();addEventListener('scroll',onR,{{passive:true}});addEventListener('resize',onR);
   /* numbers count up when they come into view */
   var cio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(!e.isIntersecting)return;cio.unobserve(e.target);var to=+e.target.dataset.n,t0=performance.now();if(reduce)return;
     (function st(n){{var k=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}})(t0)}})}},{{threshold:.5}});
