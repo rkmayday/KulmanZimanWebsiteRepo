@@ -17,15 +17,16 @@ body{background:var(--bg);color:var(--silver);font:500 16px/1.6 Montserrat,syste
 .inner{position:relative;z-index:1;width:min(100%,440px)}
 h1{margin:0}
 h1 svg{display:block;width:100%;height:auto;overflow:visible}
+h1[aria-label^="Made"] svg{width:78%}
 .tr path{fill:none;stroke:#4e4e51;stroke-linejoin:round;fill-rule:evenodd}
 .tr.fill path{fill:#4e4e51;stroke:none}
 .neg path{fill:none;stroke:#4e4e51;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
-.neg.sm path{stroke:#707074}
+.neg.sm path{stroke:#8a8a8e}
 .cut path{fill:none;stroke:#151517;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .solid path{fill:none;stroke:var(--silver);stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .lines{margin:clamp(54px,10.5vh,86px) 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .lines li{font:600 clamp(10px,1.1vw,12px)/1.4 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
-.lines li.big{font-size:clamp(11px,1.3vw,14px);color:#fff}
+.lines li.big{font-size:clamp(11px,1.3vw,14px);color:#bebec1}
 .lines li.in{padding-left:1.1em;font-size:clamp(9px,.95vw,10.5px)}
 .lines.tc li{text-transform:none;letter-spacing:.14em;font-weight:500;font-size:clamp(11px,1.2vw,13px)}
 .foot{display:flex;align-items:center;gap:22px;margin-top:clamp(30px,6vh,46px);font:600 clamp(9px,1vw,11px)/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}

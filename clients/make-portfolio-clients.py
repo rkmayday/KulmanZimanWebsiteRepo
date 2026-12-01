@@ -158,7 +158,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
     # Jason's logos exactly as his sites draw them: 34-unit strokes, hollowed by the page's own masks, every open end closed
     ink = ("svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .shine,.edge{display:none}"
            " .neg path,.solid path{fill:none;stroke:#4e4e51;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}"
-           " .neg.sm path{stroke:#707074} .cut path{fill:none;stroke:#151517;stroke-linejoin:miter;stroke-linecap:butt}")
+           " .neg.sm path{stroke:#8a8a8e} .cut path{fill:none;stroke:#151517;stroke-linejoin:miter;stroke-linecap:butt}")
     trim = ("document.querySelectorAll('[data-trim]').forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll('path').forEach(q=>{"
             "if(/z\\s*$/i.test(q.getAttribute('d')))return;const L=q.getTotalLength(),f=Math.min(.45,t/L);"
             "q.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;q.style.strokeDashoffset=0})})")
