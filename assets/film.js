@@ -12,6 +12,7 @@
   let set = '', dur = 0, want = 0, cur = 0, raf = 0;
   // half a frame: the smallest move worth a seek. Films with more frames per second say so with data-fps (Facet: 48)
   const STEP = 1 / (2 * (parseFloat(el.dataset.fps) || 24));
+  const TAIL = parseFloat(el.dataset.tail) || 0;
   // the video follows the shape of the film's own box (full screen, a side panel or a band)
   const pick = () => { const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; return h > w * 1.05 ? el.dataset.tall : el.dataset.wide; };
   const load = s => {
@@ -29,7 +30,8 @@
   const read = () => { const [y0, y1] = range(); want = reduce ? 0 : Math.min(1, Math.max(0, (scrollY - y0) / (y1 - y0)));
     document.documentElement.style.setProperty('--film', want.toFixed(4)); if (!raf) raf = requestAnimationFrame(tick); };
   function seek(force) {
-    if (!dur) return; const t = Math.min(dur - .05, cur * dur);
+    // films with a held last frame (data-tail, in seconds) never seek into it: some browsers glitch when asked for the very end of a file
+    if (!dur) return; const t = Math.min(dur - .05, cur * Math.max(.1, dur - TAIL));
     if (force || (!v.seeking && Math.abs(v.currentTime - t) > STEP)) { try { v.currentTime = t; } catch (e) {} }
   }
   const tick = () => { raf = 0; const d = want - cur; cur += Math.abs(d) < .0005 ? d : d * .18; seek(); if (Math.abs(want - cur) > .0005 || v.seeking) raf = requestAnimationFrame(tick); };
