@@ -262,6 +262,9 @@
   const showProg = () => { if (!show) return 0; const r = show.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
 
   let pmx = 0, pmy = 0, mx = 0, my = 0, last = 0, rot = 0;
+  // the words the ZS must never touch (Home, computers)
+  const avoidEls = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,.chips span,.tag,.btn,form)')].filter(el => !el.closest('.show, .lslot, .fslot, .show-list'));
+  let avX = 0, avY = 0, avW = 1, avoidInit = false; const avoidRange = document.createRange();
   if (fine && !reduce) addEventListener('pointermove', e => { pmx = e.clientX / innerWidth - .5; pmy = e.clientY / innerHeight - .5; }, { passive: true });
   let t0 = performance.now();
   addEventListener('zs:shown', () => { t0 = performance.now(); });   // the logo's entrance plays when the loader lifts
@@ -332,6 +335,35 @@
           S.X = mix(S.X, (r.left + r.width / 2) / Wc * WV - WV / 2, w); S.Y = mix(S.Y, (.5 - (top + sh / 2) / Hc) * HV, w); S.Wd = mix(S.Wd, wpx / Hc * HV, w);
         } else S.Wd = mix(S.Wd, 0, w);
       }
+    }
+    // computers (Home): the ZS never touches the words. Each frame, the text on screen in the ZS's band is found; if the ZS would
+    // overlap it, it moves into the free space beside the text and shrinks only as much as that space needs. Smoothed, so it glides.
+    window.__zsBox = null;
+    if (!PHONE && SCENE === 'home' && S.lo > .02) {
+      const PAD = 22, f = Hc / HV, wpx = S.Wd * f, AR = 335 / 600 * 1.18, hpx = wpx * AR, cx = (S.X / WV + .5) * Wc, cy = (.5 - S.Y / HV) * Hc;
+      const navB = (document.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight + 8;
+      const rects = [];
+      for (const el of avoidEls) { let r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > Hc) continue;
+        if (/^(H1|H2|H3|P)$/.test(el.tagName)) { avoidRange.selectNodeContents(el); const t = avoidRange.getBoundingClientRect(); if (t.width) r = t; }
+        rects.push(r); }
+      const hits = (x, y, w, h) => rects.some(r => r.right + PAD > x - w / 2 && r.left - PAD < x + w / 2 && r.bottom + PAD > y - h / 2 && r.top - PAD < y + h / 2);
+      // free stretches along one axis, given the blocks in the ZS's band
+      const gaps = (spans, lo, hi) => { spans.sort((p, q) => p[0] - q[0]); const out = []; let x = lo; for (const [l, r] of spans) { if (l > x) out.push([x, l]); x = Math.max(x, r); } if (hi > x) out.push([x, hi]); return out; };
+      let nx = cx, ny = cy, nw = wpx;
+      if (hits(cx, cy, wpx, hpx)) {
+        let best = null, bs = -1e9;
+        // beside the words: same height, slide left or right
+        for (const [l, r] of gaps(rects.filter(r => r.bottom + PAD > cy - hpx / 2 && r.top - PAD < cy + hpx / 2).map(r => [r.left - PAD, r.right + PAD]), 16, Wc - 16)) {
+          const w = Math.min(wpx, (r - l) * .96), x = cl(cx, l + w / 2, r - w / 2), sc = w - Math.abs(x - cx) * .3; if (sc > bs) { bs = sc; best = [x, cy, w]; } }
+        // above or below the words: same column, slide up or down
+        for (const [t, bo] of gaps(rects.filter(r => r.right + PAD > cx - wpx / 2 && r.left - PAD < cx + wpx / 2).map(r => [r.top - PAD, r.bottom + PAD]), navB, Hc - 12)) {
+          const w = Math.min(wpx, (bo - t) * .96 / AR), y = cl(cy, t + w * AR / 2, bo - w * AR / 2), sc = w - Math.abs(y - cy) * .3; if (sc > bs) { bs = sc; best = [cx, y, w]; } }
+        if (best) [nx, ny, nw] = best;
+      }
+      const kk = avoidInit ? k(.8) : 1; avoidInit = true; avX += (nx - cx - avX) * kk; avY += (ny - cy - avY) * kk; avW += (nw / Math.max(1, wpx) - avW) * kk;
+      S.X = ((cx + avX) / Wc - .5) * WV; S.Y = (.5 - (cy + avY) / Hc) * HV; S.Wd *= Math.min(1, avW);
+      S.lo *= cl((wpx * Math.min(1, avW) - 60) / 110);   // squeezed into almost no room: it fades out instead of shrinking to a dot
+      window.__zsBox = [cx + avX, cy + avY, wpx * Math.min(1, avW), hpx * Math.min(1, avW)];
     }
     const ls = S.Wd / 6 * mix(.6, 1, intro);                              // the extruded logo is 6 units wide at scale 1
     // past the last section's resting point (the footer coming into view) the logo scrolls up with the page, so it stays clear of the text
