@@ -53,8 +53,9 @@ def _drawn(ch):
                 f"M{f(W-C)} {f(YM)}H{f(C+r2)}A{f(r2)} {f(r2)} 0 0 0 {f(C)} {f(YM+r2)}V{f(H-C-r2)}A{f(r2)} {f(r2)} 0 0 0 {f(C+r2)} {f(H-C)}H{f(W-C)}"], W
     if ch == 'd':
         return [f"M{f(C)} 0V{H}", f"M{f(C)} {f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{f(H-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C-R)} {f(H-C)}H{f(C)}"], W
-    if ch == 'p':     # Tachyon's p: a full-height rounded bowl with the stem dropping below the line
-        return [f"M{f(C)} {f(H + 78)}V0", f"M{f(C)} {f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{f(H-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C-R)} {f(H-C)}H{f(C)}"], W
+    if ch == 'p':     # Ryder, Dec 1: same height as every other letter (no drop below the line): stem, bowl over the top
+        yb = 170
+        return [f"M{f(C)} {H}V0", f"M{f(C)} {f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{f(yb-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C-R)} {f(yb-C)}H{f(C)}"], W
     if ch in 'ec':
         d = [f"M{W} {f(C)}H{f(C+R)}A{f(R)} {f(R)} 0 0 0 {f(C)} {f(C+R)}V{f(H-C-R)}A{f(R)} {f(R)} 0 0 0 {f(C+R)} {f(H-C)}H{W}"]
         if ch == 'e':

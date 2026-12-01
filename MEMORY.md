@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v448).
+Last updated: Dec 1, 2026 (after v449).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v448).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v448.**
+- **Latest version: v449.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -133,6 +133,7 @@ Last updated: Dec 1, 2026 (after v448).
 - v427 Jason's Instagram is @madecnstruction (https://www.instagram.com/madecnstruction/), linked on the last Made Construction screen. Don't ask Jason for it again.
 - v447 (Dec 1) Jason's notes: his lettering is LOWERCASE with only T and R capital (consTRucTion, pRopeRTies, cuTaiaR); "made" and "jason" stay lowercase in negative (outline). Lowercase glyphs are traced from rows 3-4 of his sample (trace_tachyon.py, tachyon-glyphs.json). Background: minimal stars like his mockup (stars.svg, 16 faint specks). Jason: "let me give you the ok before you do everything": send him screenshots and wait for his OK before anything of his goes live.
 - v448 (Dec 1) Ryder: v447's traced letters were 'completely wrong'. Jason's logos are back to the DRAWN thin lowercase letters from before the uppercase change (lettering.py _drawn, TRACED = False; the trace is unused). Only T and R are capitals, drawn in the same style (_caps). Keep it this way.
+- v449 (Dec 1) the p in properties is the same height as every other letter (no drop below the line; Ryder said it looked bigger).
 - v428 LAMENEE: real Novig logo (Ryder sent clients/lamenee/novig-original.png), traced to a crisp black vector with a transparent background by clients/lamenee/trace_novig.py -> static/preview/lamenee-img/novig.svg; white on the dark Home numbers section, black on Work. Ryder: look things up yourself first; when a site blocks bots, say so in one line and ask him once.
 - v430 (chrome restyle) and v431 (ZS dodges the words) were REVERTED at Ryder's request ("GO BACK TO v429, AND THEN JUST FIX THE BOUNCE IN SHOWROOM"). He hated the horizon / "sun reflection" chrome. Never restyle the ZS again unless he asks for it.
 - v432 ZS Home: assets/zs-draft.js is v429's plus ONLY the showroom bounce fix: on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins (before, they rose on their own across the heading). Phones unchanged.
