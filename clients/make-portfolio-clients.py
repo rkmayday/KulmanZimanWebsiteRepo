@@ -157,7 +157,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
         s = (PREVIEW / f"{page}.html").read_text(); m = re.search(r"<h1[^>]*>\s*(<svg.*?</svg>)", s, re.S); assert m, page; return m.group(1)
     # Jason's logos exactly as his sites draw them: 34-unit strokes, hollowed by the page's own masks, every open end closed
     ink = ("svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .shine,.edge{display:none}"
-           " .neg path,.solid path{fill:none;stroke:#76777b;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}"
+           " .neg path,.solid path{fill:none;stroke:#4e4e51;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}"
            " .cut path{fill:none;stroke:#151517;stroke-linejoin:miter;stroke-linecap:butt}")
     trim = ("document.querySelectorAll('[data-trim]').forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll('path').forEach(q=>{"
             "if(/z\\s*$/i.test(q.getAttribute('d')))return;const L=q.getTotalLength(),f=Math.min(.45,t/L);"

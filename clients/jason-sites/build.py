@@ -80,7 +80,7 @@ def lockup(uid, label, rows):
         if kind == 'solid':
             parts.append(g)
         else:
-            t = 6.0 if kind == 'neg' else 9.0           # outline thickness in the letters' own units (each side)
+            t = 4.5 if kind == 'neg' else 7.0           # (Jason's sample: thinner) outline thickness in the letters' own units (each side)
             inner = L.group(letters, 'cut', tf).replace('<g class="cut"', f'<g class="cut" data-trim="{t}" stroke-width="{34 - 2 * t}"')
             parts.append(g + inner)   # Jason's sample: a dark grey outline, the inside of each letter near black
         W = max(W, w * k)
@@ -122,9 +122,9 @@ NEW_HOME_CSS = '''
 .card-home{position:relative;z-index:1;width:min(calc(100% - 56px),440px);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .ready .card-home{opacity:1;transform:none}
 .card-home svg{display:block;width:100%;height:auto;overflow:visible}
-.card-home .tr path{fill:none;stroke:#76777b;stroke-linejoin:round;fill-rule:evenodd}
-.card-home .tr.fill path{fill:#76777b;stroke:none}
-.card-home .neg path{fill:none;stroke:#76777b;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
+.card-home .tr path{fill:none;stroke:#4e4e51;stroke-linejoin:round;fill-rule:evenodd}
+.card-home .tr.fill path{fill:#4e4e51;stroke:none}
+.card-home .neg path{fill:none;stroke:#4e4e51;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .card-home .cut path{fill:none;stroke:#151517;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .card-home .solid path{fill:none;stroke:#d9d9df;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .card-home .tag{margin:clamp(54px,10.5vh,86px) 0 0;font:600 clamp(11px,1.3vw,14px)/1.4 Montserrat,Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff}
