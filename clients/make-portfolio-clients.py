@@ -21,19 +21,18 @@ PREVIEW = ROOT / "static/preview"
 READY = R / "portfolio-ready"
 LIST = R / "portfolio-clients.json"
 
-# price: what the client paid, shown on their row (Jason's three sites were $800 together: $266.67 each, Ryder Dec 1)
 # slug, name, the pages of the preview (first one is the address /work/<slug>), image folders, what the box says
 # the order they will be listed in, after Sports Culture (Ryder, Dec 1): LAMENEE, Made Properties, Made Construction, Jason Cutaiar; HD Development last
 CLIENTS = [
-    dict(slug="lamenee", price="$994", name="LAMENEE", pages=["lamenee", "lamenee-services", "lamenee-talent", "lamenee-about", "lamenee-work", "lamenee-careers", "lamenee-contact"],
+    dict(slug="lamenee", name="LAMENEE", pages=["lamenee", "lamenee-services", "lamenee-talent", "lamenee-about", "lamenee-work", "lamenee-careers", "lamenee-contact"],
          img=["lamenee-img"], domain="lamenee.com", url="", about="Social media content, production and talent agency", pill="bl"),
-    dict(slug="made-properties", price="$266.67", name="Made Properties", pages=["madeproperties"], img=["madeproperties-img"],
+    dict(slug="made-properties", name="Made Properties", pages=["madeproperties"], img=["madeproperties-img"],
          domain="Real estate investments", url="", about="Real estate investments", pill="tr"),
-    dict(slug="made-construction", price="$266.67", name="Made Construction", pages=["madeconstruction"], img=["madeconstruction-img"],
+    dict(slug="made-construction", name="Made Construction", pages=["madeconstruction"], img=["madeconstruction-img"],
          domain="Real estate development", url="", about="Real estate development", pill="tr", keep_photos=1, quality=34, width=840),
-    dict(slug="jason-cutaiar", price="$266.67", name="Jason Cutaiar", pages=["jasoncutaiar"], img=["jasoncutaiar-img"],
+    dict(slug="jason-cutaiar", name="Jason Cutaiar", pages=["jasoncutaiar"], img=["jasoncutaiar-img"],
          domain="Entrepreneur", url="", about="Entrepreneur, real estate, investments", pill="tr"),
-    dict(slug="hd", price="$568", name="HD Development", pages=["hd", "hd-company", "hd-projects", "hd-contact"], img=["hd-img"],
+    dict(slug="hd", name="HD Development", pages=["hd", "hd-company", "hd-projects", "hd-contact"], img=["hd-img"],
          domain="develophd.com", url="https://develophd.com", about="Real estate development in New Jersey", pill="bl"),
 ]
 
@@ -86,6 +85,8 @@ def build_copy(c):
         s = s[:i] + "\n" + FORMS_OFF + s[i:]
         j = s.rindex("</body>"); s = s[:j] + (PILL % POS[c["pill"]]) + "\n" + s[j:]
         s = add_credit(s)                                                      # the credit rule (and the old "Draft by" label goes)
+        if 'class="zs-credit"' not in s and 'name="zs-credit"' not in s:       # no footer, so no credit: say so, or build.py would add one on its own pass
+            s = s.replace('<meta name="robots"', '<meta name="zs-credit" content="off">\n<meta name="robots"', 1)
         (out / f"{names[p]}.html").write_text(s); total += len(s.encode())
     for old, new in imgmap.items():
         dst = out / new
@@ -174,11 +175,11 @@ def load_list():
 
 def save_list(keep_listed=True):
     cur = {c["slug"]: c for c in load_list()["clients"]}
-    rows = [dict(slug="sports-culture", name="Sports Culture", domain="sportsculturehq.com", url="https://sportsculturehq.com", work="/work/sports-culture", about="Sports media and culture brand", listed=True, mono=False,
-                 price=cur.get("sports-culture", {}).get("price", ""))]   # what the client paid (shown on their row); Sports Culture: set it in the json
+    rows = [dict(slug="sports-culture", name="Sports Culture", domain="sportsculturehq.com", url="https://sportsculturehq.com", work="/work/sports-culture", about="Sports media and culture brand", listed=True, mono=False, progress=False)]
     for c in CLIENTS:
         rows.append(dict(slug=c["slug"], name=c["name"], domain=c["domain"], url=c["url"], work="/work/" + c["slug"], about=c["about"],
-                         listed=bool(cur.get(c["slug"], {}).get("listed")) if keep_listed else False, mono=True, price=c.get("price", "")))   # mono: a one-color logo (turns black in white mode)
+                         listed=bool(cur.get(c["slug"], {}).get("listed")) if keep_listed else False, mono=True,
+                         progress=cur.get(c["slug"], {}).get("progress", True)))   # progress: built, not live at their own address yet (shows "In progress")   # mono: a one-color logo (turns black in white mode)
     LIST.write_text(json.dumps({"clients": rows}, indent=2) + "\n")
 
 

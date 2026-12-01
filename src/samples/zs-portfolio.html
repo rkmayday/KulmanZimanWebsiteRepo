@@ -52,8 +52,6 @@
 .clogo{height:clamp(54px,6.4vw,84px);width:auto;max-width:min(260px,70%);object-fit:contain;object-position:left center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
 .cinfo h3{font:800 clamp(2rem,4.2vw,3.5rem)/.95 var(--d);letter-spacing:-.045em}
 .cinfo .cab{color:var(--mut);max-width:34ch;margin-top:-6px}
-.cprice{display:inline-flex;align-items:baseline;gap:10px;padding:9px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.04)}
-.cprice b{font:800 1.5rem/1 var(--d);letter-spacing:-.04em}.cprice span{font:500 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .cmade{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;width:100%;margin-top:8px;padding:22px 24px;border-radius:24px;text-decoration:none;color:var(--fg);overflow:hidden;
   background:radial-gradient(120% 140% at var(--mx,20%) var(--my,0%),rgba(255,255,255,.16),transparent 60%),var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.9);
   transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
@@ -63,6 +61,11 @@
 @media (hover:hover){.cmade:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 70px -30px rgba(0,0,0,1)}.cmade:hover i{transform:translateX(5px) rotate(-45deg)}}
 .clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line);transition:color .25s,box-shadow .25s}
 .clive b{font-weight:600;color:var(--fg)}
+/* a site that is built but not live at the client's own address yet */
+.cprog{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;color:var(--fg);font:600 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line)}
+.cprog i{width:8px;height:8px;border-radius:50%;background:#ffc94d;box-shadow:0 0 0 0 rgba(255,201,77,.6);animation:cprog 1.8s infinite}
+@keyframes cprog{70%{box-shadow:0 0 0 9px rgba(255,201,77,0)}100%{box-shadow:0 0 0 0 rgba(255,201,77,0)}}
+@media (prefers-reduced-motion:reduce){.cprog i{animation:none}}
 @media (hover:hover){.clive:hover{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}}
 .cshot{display:block;border-radius:20px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,1);text-decoration:none;
   transform:perspective(1400px) rotateY(var(--ry,-5deg)) rotateX(var(--rx,2deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
@@ -140,11 +143,41 @@ html.light .clogo.mono{filter:none}
   <h2 style="margin-top:14px" data-split>Real businesses, live sites.</h2>
   <p class="lede">Every site we've delivered and handed over.</p>
   <div class="clist"><article class="crow rv">
-      <div class="cinfo"><span class="cn">01 / 01</span><img class="clogo" src="{{ASSETS}}clients/sports-culture-logo.webp" alt="Sports Culture logo" loading="lazy">
+      <div class="cinfo"><span class="cn">01 / 06</span><img class="clogo" src="{{ASSETS}}clients/sports-culture-logo.webp" alt="Sports Culture logo" loading="lazy">
         <h3>Sports Culture</h3><p class="cab">Sports media and culture brand</p>
         <a class="cmade" href="/work/sports-culture"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
         <a class="clive" href="https://sportsculturehq.com" target="_blank" rel="noopener">Their live site <b>sportsculturehq.com</b> ↗</a></div>
       <a class="cshot" href="/work/sports-culture" aria-label="Sports Culture: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/sports-culture</em></span><img src="{{ASSETS}}clients/sports-culture.jpg" alt="The Sports Culture website we built" width="1200" height="750" loading="lazy"></a>
+    </article><article class="crow rv">
+      <div class="cinfo"><span class="cn">02 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/lamenee-logo.webp" alt="LAMENEE logo" loading="lazy">
+        <h3>LAMENEE</h3><p class="cab">Social media content, production and talent agency</p>
+        <a class="cmade" href="/work/lamenee"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
+      <a class="cshot" href="/work/lamenee" aria-label="LAMENEE: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/lamenee</em></span><img src="{{ASSETS}}clients/lamenee.jpg" alt="The LAMENEE website we built" width="1200" height="750" loading="lazy"></a>
+    </article><article class="crow rv">
+      <div class="cinfo"><span class="cn">03 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/made-properties-logo.webp" alt="Made Properties logo" loading="lazy">
+        <h3>Made Properties</h3><p class="cab">Real estate investments</p>
+        <a class="cmade" href="/work/made-properties"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
+      <a class="cshot" href="/work/made-properties" aria-label="Made Properties: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/made-properties</em></span><img src="{{ASSETS}}clients/made-properties.jpg" alt="The Made Properties website we built" width="1200" height="750" loading="lazy"></a>
+    </article><article class="crow rv">
+      <div class="cinfo"><span class="cn">04 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/made-construction-logo.webp" alt="Made Construction logo" loading="lazy">
+        <h3>Made Construction</h3><p class="cab">Real estate development</p>
+        <a class="cmade" href="/work/made-construction"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
+      <a class="cshot" href="/work/made-construction" aria-label="Made Construction: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/made-construction</em></span><img src="{{ASSETS}}clients/made-construction.jpg" alt="The Made Construction website we built" width="1200" height="750" loading="lazy"></a>
+    </article><article class="crow rv">
+      <div class="cinfo"><span class="cn">05 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/jason-cutaiar-logo.webp" alt="Jason Cutaiar logo" loading="lazy">
+        <h3>Jason Cutaiar</h3><p class="cab">Entrepreneur, real estate, investments</p>
+        <a class="cmade" href="/work/jason-cutaiar"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
+      <a class="cshot" href="/work/jason-cutaiar" aria-label="Jason Cutaiar: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/jason-cutaiar</em></span><img src="{{ASSETS}}clients/jason-cutaiar.jpg" alt="The Jason Cutaiar website we built" width="1200" height="750" loading="lazy"></a>
+    </article><article class="crow rv">
+      <div class="cinfo"><span class="cn">06 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/hd-logo.webp" alt="HD Development logo" loading="lazy">
+        <h3>HD Development</h3><p class="cab">Real estate development in New Jersey</p>
+        <a class="cmade" href="/work/hd"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
+      <a class="cshot" href="/work/hd" aria-label="HD Development: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/hd</em></span><img src="{{ASSETS}}clients/hd.jpg" alt="The HD Development website we built" width="1200" height="750" loading="lazy"></a>
     </article><a class="cnext rv" href="{{P:get-started}}"><b>Your business could be next.</b><span>Start your site →</span></a></div>
   <div class="rv-port"><p class="k" style="display:flex;justify-content:center">What clients say</p>
     <div class="rv-score sm"><b data-rv="rating">5.0</b><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg></span><a data-rv="count" href="https://whop.com/kulman-ziman/reviews/" target="_blank" rel="noopener">1 verified review on Whop ↗</a></div>

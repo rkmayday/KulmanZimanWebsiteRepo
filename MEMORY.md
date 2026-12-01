@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v443).
+Last updated: Dec 1, 2026 (after v444).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v443).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v443.**
+- **Latest version: v444.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -148,5 +148,5 @@ Last updated: Dec 1, 2026 (after v443).
 - v443 Portfolio "Our clients" is a LIST now, not flip cards (Ryder): each client is a row: left = number, logo (assets/clients/<slug>-logo.webp, trimmed), name, one line, a big 'What we made / See the site we built' box (to /work/<slug>) and under it a small 'Their live site <domain>' button (only when there is a url); right = a picture of the site we built in a browser frame (assets/clients/<slug>.jpg, 1200x750). Then a slim 'Your business could be next' row. make-portfolio-clients.py makes the trimmed logos and pictures too (waiting ones in clients/portfolio-ready/logos and /shots; publish copies them). One-color logos are marked "mono" in portfolio-clients.json (they turn black in white mode).
 - v443 also: the closing section ('Like what you see?' etc.) no longer has a whole empty screen above it on Portfolio, Pricing, Affiliates, Help, Legal (zs-draft.css, last rule): only Home and About show 3D there.
 - Dec 1 (after v443): Ryder's order for the clients list: Sports Culture, LAMENEE, Made Properties, Made Construction, Jason Cutaiar (HD Development was not in his list: it is last; ask if unsure). Set in clients/make-portfolio-clients.py CLIENTS.
-- The CLAUDE PREVIEW currently shows all six client rows (Ryder asked to see them there; he will say when to take them off: then republish preview-mono/portfolio.html from a normal build). zimansites.com still lists only Sports Culture. In the preview, client rows open zimansites.com (/work/sports-culture, and /preview/<site> for the waiting five): client site copies are NEVER uploaded into the Claude preview (real companies' sites). build.py no longer sends the Sports Culture row to sportsculturehq.com in the preview.
-- Clients list rows show the COST of each site (Ryder, Dec 1): 'price' in clients/portfolio-clients.json, set in make-portfolio-clients.py. LAMENEE $994, HD Development $568, Jason's three $266.67 each ($800 / 3, his words). Sports Culture's price is NOT known yet (blank, so its row shows none): ask Ryder, then set it in the json.
+- Claude preview: client rows open the copies on zimansites.com (/work/<slug>); client site copies are NEVER uploaded into the Claude preview (real companies' sites).
+- v444 ALL SIX CLIENTS ARE LISTED on Portfolio (Ryder: 'I want to publish this'), in his order, each linking to our copy at /work/<slug>. The five whose sites are not live at their own address yet show an 'In progress' pill where the live-site button goes ("progress": true in clients/portfolio-clients.json; set it false and give a url when a site goes live). The cost line was REMOVED (Ryder: it looked horrible): never show prices on client rows.

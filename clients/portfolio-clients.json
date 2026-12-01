@@ -9,7 +9,7 @@
       "about": "Sports media and culture brand",
       "listed": true,
       "mono": false,
-      "price": ""
+      "progress": false
     },
     {
       "slug": "lamenee",
@@ -18,9 +18,9 @@
       "url": "",
       "work": "/work/lamenee",
       "about": "Social media content, production and talent agency",
-      "listed": false,
+      "listed": true,
       "mono": true,
-      "price": "$994"
+      "progress": true
     },
     {
       "slug": "made-properties",
@@ -29,9 +29,9 @@
       "url": "",
       "work": "/work/made-properties",
       "about": "Real estate investments",
-      "listed": false,
+      "listed": true,
       "mono": true,
-      "price": "$266.67"
+      "progress": true
     },
     {
       "slug": "made-construction",
@@ -40,9 +40,9 @@
       "url": "",
       "work": "/work/made-construction",
       "about": "Real estate development",
-      "listed": false,
+      "listed": true,
       "mono": true,
-      "price": "$266.67"
+      "progress": true
     },
     {
       "slug": "jason-cutaiar",
@@ -51,9 +51,9 @@
       "url": "",
       "work": "/work/jason-cutaiar",
       "about": "Entrepreneur, real estate, investments",
-      "listed": false,
+      "listed": true,
       "mono": true,
-      "price": "$266.67"
+      "progress": true
     },
     {
       "slug": "hd",
@@ -62,9 +62,9 @@
       "url": "https://develophd.com",
       "work": "/work/hd",
       "about": "Real estate development in New Jersey",
-      "listed": false,
+      "listed": true,
       "mono": true,
-      "price": "$568"
+      "progress": true
     }
   ]
 }

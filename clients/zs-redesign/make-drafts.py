@@ -251,7 +251,7 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
 # The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in
 # clients/portfolio-ready/ (see clients/make-portfolio-clients.py: `publish <slug>` lists one when its deal is complete).
 import json as _json
-CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], c['work'], c['about'], bool(c.get('mono')), c.get('price', ''))
+CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], c['work'], c['about'], bool(c.get('mono')), bool(c.get('progress')))
            for c in _json.loads((ROOT / 'clients/portfolio-clients.json').read_text())['clients'] if c.get('listed')]
 PORT_CSS = '''
 .pf-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px}
@@ -295,8 +295,6 @@ PORT_CSS = '''
 .clogo{height:clamp(54px,6.4vw,84px);width:auto;max-width:min(260px,70%);object-fit:contain;object-position:left center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
 .cinfo h3{font:800 clamp(2rem,4.2vw,3.5rem)/.95 var(--d);letter-spacing:-.045em}
 .cinfo .cab{color:var(--mut);max-width:34ch;margin-top:-6px}
-.cprice{display:inline-flex;align-items:baseline;gap:10px;padding:9px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.04)}
-.cprice b{font:800 1.5rem/1 var(--d);letter-spacing:-.04em}.cprice span{font:500 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .cmade{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;width:100%;margin-top:8px;padding:22px 24px;border-radius:24px;text-decoration:none;color:var(--fg);overflow:hidden;
   background:radial-gradient(120% 140% at var(--mx,20%) var(--my,0%),rgba(255,255,255,.16),transparent 60%),var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.9);
   transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
@@ -306,6 +304,11 @@ PORT_CSS = '''
 @media (hover:hover){.cmade:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 70px -30px rgba(0,0,0,1)}.cmade:hover i{transform:translateX(5px) rotate(-45deg)}}
 .clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line);transition:color .25s,box-shadow .25s}
 .clive b{font-weight:600;color:var(--fg)}
+/* a site that is built but not live at the client's own address yet */
+.cprog{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;color:var(--fg);font:600 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line)}
+.cprog i{width:8px;height:8px;border-radius:50%;background:#ffc94d;box-shadow:0 0 0 0 rgba(255,201,77,.6);animation:cprog 1.8s infinite}
+@keyframes cprog{70%{box-shadow:0 0 0 9px rgba(255,201,77,0)}100%{box-shadow:0 0 0 0 rgba(255,201,77,0)}}
+@media (prefers-reduced-motion:reduce){.cprog i{animation:none}}
 @media (hover:hover){.clive:hover{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}}
 .cshot{display:block;border-radius:20px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,1);text-decoration:none;
   transform:perspective(1400px) rotateY(var(--ry,-5deg)) rotateX(var(--rx,2deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
@@ -333,11 +336,11 @@ def portfolio():
                   f'<span class="meta">{tag}<small>{ind} · {size}</small><b>{n}</b><p>{d}</p><span class="go">{"Open the flagship" if wide else "Open sample"} →</span></span></a>')
     rows = ''.join(f'''<article class="crow rv">
       <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.webp" alt="{n} logo" loading="lazy">
-        <h3>{n}</h3><p class="cab">{about}</p>{f'<p class="cprice"><b>{price}</b><span>Cost of this site, paid once</span></p>' if price else ''}
+        <h3>{n}</h3><p class="cab">{about}</p>
         <a class="cmade" href="{work}"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
-        {f'<a class="clive" href="{url}" target="_blank" rel="noopener">Their live site <b>{dom}</b> ↗</a>' if url else ''}</div>
+        {'<span class="cprog"><i aria-hidden="true"></i>In progress</span>' if prog else (f'<a class="clive" href="{url}" target="_blank" rel="noopener">Their live site <b>{dom}</b> ↗</a>' if url else '')}</div>
       <a class="cshot" href="{work}" aria-label="{n}: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com{work}</em></span><img src="{{{{ASSETS}}}}clients/{s}.jpg" alt="The {n} website we built" width="1200" height="750" loading="lazy"></a>
-    </article>''' for i, (s, n, dom, url, work, about, mono, price) in enumerate(CLIENTS))
+    </article>''' for i, (s, n, dom, url, work, about, mono, prog) in enumerate(CLIENTS))
     rows += f'''<a class="cnext rv" href="{link('start')}"><b>Your business could be next.</b><span>Start your site →</span></a>'''
     body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .7, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
   <div class="lslot r" aria-hidden="true"></div>

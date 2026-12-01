@@ -14,7 +14,7 @@
 - Client copies on the Portfolio "Our clients" section (static/work/<client>.html, made by a clients/make-*.py script):
   before adding one, compress it as much as possible without a visible change: every photo resized to the size it
   shows at (about 900 px wide) and compressed, only the best few photos per project, the Google Sheet switched off
-  (frozen as built), kept out of search (noindex). Target: under 0.5 MB per client site. Only list a client once the
+  (frozen as built), kept out of search (noindex). Target: under 0.5 MB per client site. (Dec 1: Ryder listed all six, the unfinished ones marked "In progress".) Normally only list a client once the
   deal is complete (paid and handed over); until then their copies and logos wait in clients/portfolio-ready/
   (`python3 clients/make-portfolio-clients.py` prepares them, `... publish <slug>` lists one).
 - Every client website we build carries the backlink "Built by Ryder Ziman, Ziman Sites" (Ryder Ziman links to
