@@ -173,6 +173,17 @@ def clean(loop, width):
         if abs(q[0] - width) < 4: q[0] = width
     return pts
 
+def raw(loop, width):
+    """Exactly the shape in Jason's sample: the outline as traced (sub-pixel, at the 50% edge), only simplified
+    by a hair (no corners squared off or rounded by guesswork). Edges sitting on the top line or the baseline are snapped to it."""
+    far = max(range(len(loop)), key=lambda n: (loop[n][0] - loop[0][0]) ** 2 + (loop[n][1] - loop[0][1]) ** 2)
+    pts = dp(loop[:far + 1], .45)[:-1] + dp(loop[far:] + [loop[0]], .45)[:-1]
+    pts = [list(q) for q in pts]
+    for q in pts:
+        for target in (0, H):
+            if abs(q[1] - target) < 2.5: q[1] = target
+    return pts
+
 def smooth_path(pts):
     """long edges stay straight and meet in sharp corners; where the outline bends in short steps, each step is rounded"""
     n = len(pts); out = []
@@ -192,7 +203,7 @@ def smooth_path(pts):
 glyphs = {}
 for ch in NEED:
     loops, w = trace(ch)
-    glyphs[ch] = {"w": round(w, 1), "d": "".join(smooth_path(clean(lp, w)) for lp in loops)}
+    glyphs[ch] = {"w": round(w, 1), "d": "".join(smooth_path(raw(lp, w)) for lp in loops)}
     print(ch, "width", round(w, 1), "shapes", len(loops))
 (HERE / "tachyon-glyphs.json").write_text(json.dumps({"H": H, "gap": round(gap_units, 1), "glyphs": glyphs}))
 print("wrote tachyon-glyphs.json")
