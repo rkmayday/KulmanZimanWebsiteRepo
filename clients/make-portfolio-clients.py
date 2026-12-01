@@ -108,6 +108,30 @@ def white_logo(png_bytes, dst):
     a = a.resize((w, h), Image.LANCZOS); tile = Image.new("RGBA", (500, 512), (255, 255, 255, 0))
     tile.paste(Image.new("RGBA", (w, h), (255, 255, 255, 255)), ((500 - w) // 2, (512 - h) // 2), a)
     dst.parent.mkdir(parents=True, exist_ok=True); tile.save(dst, "WEBP", quality=92, method=6)
+    trim_logo(dst)
+
+
+def trim_logo(tile_path):
+    """the same logo cropped tight (no empty margin), for the clients list: <slug>-logo.webp"""
+    im = Image.open(tile_path).convert("RGBA"); im = im.crop(im.getchannel("A").getbbox())
+    im.save(tile_path.with_name(tile_path.stem + "-logo.webp"), "WEBP", quality=92, method=6)
+
+
+def shots(jobs):
+    """a 1200x750 picture of each client's site copy (the top of its first page), read straight from disk"""
+    js = r"""
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const TYPES = { '.html': 'text/html', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+(async () => { const b = await chromium.launch(); const jobs = JSON.parse(process.argv[2]);
+  for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: 1200, height: 750 }, deviceScaleFactor: 1, reducedMotion: j.reduce ? 'reduce' : 'no-preference' })).newPage();
+    await p.route('http://copy.test/**', r => { let f = path.join(j.root, decodeURIComponent(new URL(r.request().url()).pathname)); if (!path.extname(f)) f += '.html';
+      fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }) : r.fulfill({ status: 404, body: '' }); });
+    await p.goto('http://copy.test/work/' + j.slug + '.html'); await p.addStyleTag({ content: '#zs-copy,#wsb,#zs-note{display:none!important}:root{--bh:0px!important}' });
+    await p.waitForTimeout(j.wait || 4500); await p.screenshot({ path: j.out, type: 'jpeg', quality: 82 }); }
+  await b.close(); })();
+"""
+    script = READY / "_shots.js"; READY.mkdir(parents=True, exist_ok=True); script.write_text(js)
+    subprocess.run(["node", str(script), json.dumps(jobs)], check=True); script.unlink()
 
 
 def logos():
@@ -133,6 +157,11 @@ const { chromium } = require('playwright'); const fs = require('fs');
     data = json.loads(tmp.read_text()); tmp.unlink(); script.unlink()
     for slug, b64 in data.items(): white_logo(base64.b64decode(b64), READY / "logos" / f"{slug}.webp")
     white_logo((PREVIEW / "hd-img/logo.png").read_bytes(), READY / "logos" / "hd.webp")
+    (READY / "shots").mkdir(exist_ok=True)
+    shots([dict(slug=c["slug"], root=str(READY), out=str(READY / "shots" / f"{c['slug']}.jpg")) for c in CLIENTS])
+    # Sports Culture is already listed: its trimmed logo and picture go straight into the site
+    trim_logo(ROOT / "assets/clients/sports-culture.webp")
+    shots([dict(slug="sports-culture", root=str(ROOT / "static"), out=str(ROOT / "assets/clients/sports-culture.jpg"))])
 
 
 def load_list():
@@ -141,10 +170,10 @@ def load_list():
 
 def save_list(keep_listed=True):
     cur = {c["slug"]: c for c in load_list()["clients"]}
-    rows = [dict(slug="sports-culture", name="Sports Culture", domain="sportsculturehq.com", url="https://sportsculturehq.com", work="/work/sports-culture", about="Sports media and culture brand", listed=True)]
+    rows = [dict(slug="sports-culture", name="Sports Culture", domain="sportsculturehq.com", url="https://sportsculturehq.com", work="/work/sports-culture", about="Sports media and culture brand", listed=True, mono=False)]
     for c in CLIENTS:
         rows.append(dict(slug=c["slug"], name=c["name"], domain=c["domain"], url=c["url"], work="/work/" + c["slug"], about=c["about"],
-                         listed=bool(cur.get(c["slug"], {}).get("listed")) if keep_listed else False))
+                         listed=bool(cur.get(c["slug"], {}).get("listed")) if keep_listed else False, mono=True))   # mono: a one-color logo (turns black in white mode)
     LIST.write_text(json.dumps({"clients": rows}, indent=2) + "\n")
 
 
@@ -158,7 +187,7 @@ def publish(slugs):
         if (src / f"{s}-img").exists():
             if (dst / f"{s}-img").exists(): shutil.rmtree(dst / f"{s}-img")
             shutil.copytree(src / f"{s}-img", dst / f"{s}-img")
-        shutil.copy(READY / "logos" / f"{s}.webp", ROOT / "assets/clients" / f"{s}.webp")
+        for f in (READY / "logos" / f"{s}.webp", READY / "logos" / f"{s}-logo.webp", READY / "shots" / f"{s}.jpg"): shutil.copy(f, ROOT / "assets/clients" / f.name)
         known[s]["listed"] = True; print("published", s)
     LIST.write_text(json.dumps(data, indent=2) + "\n")
     print("now run: python3 clients/zs-redesign/make-drafts.py && python3 build.py --theme mono")

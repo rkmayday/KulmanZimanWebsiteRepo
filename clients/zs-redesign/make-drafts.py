@@ -251,7 +251,7 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
 # The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in
 # clients/portfolio-ready/ (see clients/make-portfolio-clients.py: `publish <slug>` lists one when its deal is complete).
 import json as _json
-CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], c['work'], c['about'])
+CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], c['work'], c['about'], bool(c.get('mono')))
            for c in _json.loads((ROOT / 'clients/portfolio-clients.json').read_text())['clients'] if c.get('listed')]
 PORT_CSS = '''
 .pf-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px}
@@ -284,25 +284,41 @@ PORT_CSS = '''
 .dc.wide .meta{gap:12px}
 .dc .tag{justify-self:start;padding:6px 11px;border-radius:99px;background:var(--ac);color:#050506;font:700 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:760px){.dc.wide{grid-template-columns:minmax(0,1fr);gap:14px}}
-/* our clients: real clients only, each a box that tilts and lights up; flips on tap/hover to show the links */
+/* our clients: real clients only. A list you scroll through: on the left the logo, the name, a big "what we made" box
+   (our copy of the site) and a small button to their live site; on the right a picture of the site we built */
 .cl-sec{padding-block:80px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));justify-content:center;gap:16px;margin-top:40px;perspective:1200px}
-.cbox{position:relative;aspect-ratio:1/1.08;border-radius:28px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);cursor:pointer}
-.cbox .face{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
-  background:radial-gradient(80% 70% at 50% 30%,rgba(255,255,255,.1),transparent 70%),var(--glass);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;padding:26px}
-.cbox .front{grid-template-rows:1fr auto auto;text-align:center}
-.cbox .front img{width:min(150px,55%);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.cbox .front b{font-size:1.5rem;letter-spacing:-.03em}
-.cbox .front small{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
-.cbox .back{transform:rotateY(180deg);align-content:center;gap:12px;text-align:center}
-.cbox .back b{font-size:1.3rem}
-.cbox .back p{color:var(--mut);font-size:.92rem}
-.cbox .back .btn{width:100%}
-.cbox.flip{transform:rotateY(180deg)}
-@media (hover:hover){.cbox:hover .front img{transform:scale(1.08) translateY(-4px)}}
-.cbox.you .front{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);border:0;outline:1px dashed rgba(255,255,255,.25);outline-offset:-10px}
-.cbox.you .front span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:300 44px var(--d);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
-.cl-hint{text-align:center;color:var(--mut);font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;margin-top:18px}
+.clist{display:grid;margin-top:clamp(36px,6vh,60px)}
+.crow{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(26px,5vw,76px);align-items:center;padding:clamp(36px,7vh,76px) 0;border-top:1px solid var(--line);text-align:left}
+.crow:last-of-type{border-bottom:1px solid var(--line)}
+.cinfo{display:grid;gap:16px;justify-items:start;min-width:0}
+.cinfo .cn{font:500 11px var(--m);letter-spacing:.16em;color:var(--mut)}
+.clogo{height:clamp(54px,6.4vw,84px);width:auto;max-width:min(260px,70%);object-fit:contain;object-position:left center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
+.cinfo h3{font:800 clamp(2rem,4.2vw,3.5rem)/.95 var(--d);letter-spacing:-.045em}
+.cinfo .cab{color:var(--mut);max-width:34ch;margin-top:-6px}
+.cmade{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;width:100%;margin-top:8px;padding:22px 24px;border-radius:24px;text-decoration:none;color:var(--fg);overflow:hidden;
+  background:radial-gradient(120% 140% at var(--mx,20%) var(--my,0%),rgba(255,255,255,.16),transparent 60%),var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.9);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.cmade small{grid-column:1;font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.cmade b{grid-column:1;font:800 clamp(1.3rem,2.2vw,1.8rem)/1.05 var(--d);letter-spacing:-.035em}
+.cmade i{grid-column:2;grid-row:1 / span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:600 22px/1 var(--d);font-style:normal;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.cmade:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 70px -30px rgba(0,0,0,1)}.cmade:hover i{transform:translateX(5px) rotate(-45deg)}}
+.clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line);transition:color .25s,box-shadow .25s}
+.clive b{font-weight:600;color:var(--fg)}
+@media (hover:hover){.clive:hover{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}}
+.cshot{display:block;border-radius:20px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,1);text-decoration:none;
+  transform:perspective(1400px) rotateY(var(--ry,-5deg)) rotateX(var(--rx,2deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cshot .cbar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
+.cshot .cbar u{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+.cshot .cbar em{margin-left:10px;font:500 11px var(--m);font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cshot img{display:block;width:100%;height:auto;aspect-ratio:1200/750;object-fit:cover}
+@media (hover:hover){.cshot:hover{--ry:0deg;--rx:0deg;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 60px 100px -40px rgba(0,0,0,1)}}
+.cnext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:22px 26px;border-radius:24px;text-decoration:none;color:var(--fg);outline:1px dashed rgba(255,255,255,.28);outline-offset:-1px;text-align:left;transition:background .3s}
+.cnext b{font:800 clamp(1.2rem,2vw,1.6rem) var(--d);letter-spacing:-.03em}.cnext span{color:var(--mut)}
+@media (hover:hover){.cnext:hover{background:rgba(255,255,255,.05)}}
+@media (max-width:860px){.crow{grid-template-columns:minmax(0,1fr);gap:26px}.cshot{--ry:0deg;--rx:0deg}}
+@media (prefers-reduced-motion:reduce){.cshot{transform:none}}
+/* white mode: one-color logos turn black with the page; logos with their own colors, and the site pictures, keep them */
+html.light .clogo.mono{filter:none}
 '''
 def portfolio():
     li = ''.join(f'<li data-shot="{s}.jpg?v={v}" data-name="{n}" data-ind="{ind} · {size.split(" · ")[0]}" data-href="{s}"{" data-feat=\"1\"" if i == 0 else ""} data-desc="{d}"><a href="{{{{HOME}}}}samples/{s}"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="" loading="lazy">{n}</a></li>'
@@ -313,11 +329,14 @@ def portfolio():
         tag = '<span class="tag">★ Featured build</span>' if wide else ''
         cards += (f'<a class="dc rv{" wide" if wide else ""}" style="--ac:{ac};--dl:{(i % 3) * .08:.2f}s" href="{{{{HOME}}}}samples/{s}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="{n} sample website" loading="lazy"></span>'
                   f'<span class="meta">{tag}<small>{ind} · {size}</small><b>{n}</b><p>{d}</p><span class="go">{"Open the flagship" if wide else "Open sample"} →</span></span></a>')
-    boxes = ''.join(f'''<div class="cwrap rv"><div class="cbox" tabindex="0" role="button" aria-label="{n}: show links">
-      <div class="face front"><img src="{{{{ASSETS}}}}clients/{s}.webp" alt="{n} logo" width="500" height="512" loading="lazy"><b>{n}</b><small>{dom}</small></div>
-      <div class="face back"><b>{n}</b><p>{about}</p><a class="btn built" href="{work}">See the site we built <span aria-hidden="true">→</span></a>{f'<a class="live" href="{url}" target="_blank" rel="noopener">Their current site ↗</a>' if url else ''}</div></div></div>'''
-                    for s, n, dom, url, work, about in CLIENTS)
-    boxes += f'''<a class="cbox you rv" href="{link('start')}" aria-label="Start your site"><div class="face front"><span>+</span><b>Your business</b><small>Could be next</small></div></a>'''
+    rows = ''.join(f'''<article class="crow rv">
+      <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.webp" alt="{n} logo" loading="lazy">
+        <h3>{n}</h3><p class="cab">{about}</p>
+        <a class="cmade" href="{work}"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        {f'<a class="clive" href="{url}" target="_blank" rel="noopener">Their live site <b>{dom}</b> ↗</a>' if url else ''}</div>
+      <a class="cshot" href="{work}" aria-label="{n}: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com{work}</em></span><img src="{{{{ASSETS}}}}clients/{s}.jpg" alt="The {n} website we built" width="1200" height="750" loading="lazy"></a>
+    </article>''' for i, (s, n, dom, url, work, about, mono) in enumerate(CLIENTS))
+    rows += f'''<a class="cnext rv" href="{link('start')}"><b>Your business could be next.</b><span>Start your site →</span></a>'''
     body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .7, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
   <div class="lslot r" aria-hidden="true"></div>
   <div class="wrap"><div class="col">
@@ -352,9 +371,8 @@ def portfolio():
 <section class="cl-sec wrap" id="clients"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 6.2, "lo": 0, "dust": .35})}>
   <p class="k" style="display:flex;justify-content:center">Our clients</p>
   <h2 style="margin-top:14px" data-split>Real businesses, live sites.</h2>
-  <p class="lede">Every site we've delivered and handed over. Tap a box to see the links.</p>
-  <div class="cgrid">{boxes}</div>
-  <p class="cl-hint">Hover or tap to flip</p>
+  <p class="lede">Every site we've delivered and handed over.</p>
+  <div class="clist">{rows}</div>
   <div class="rv-port"><p class="k" style="display:flex;justify-content:center">What clients say</p>
     <div class="rv-score sm"><b data-rv="rating">5.0</b><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg></span><a data-rv="count" href="https://whop.com/kulman-ziman/reviews/" target="_blank" rel="noopener">1 verified review on Whop ↗</a></div>
     <div class="rv-list" data-reviews><figure class="rcard rv"><span class="rstars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6 4.8 17.5 6 11.7 1.6 7.7l5.9-.7z"/></svg></span><blockquote>“Very Impressive work. Awesome turnaround time!”</blockquote><figcaption><b>Moshe</b><span>Sports Culture · Verified purchase on Whop</span></figcaption></figure></div>
@@ -367,18 +385,15 @@ def portfolio():
     <div class="actions"><a class="btn" href="{link('start')}" data-start>Start your site</a><a class="btn ghost" href="{link('pricing')}">See pricing</a></div></div>
 </section>
 <script>
-// portfolio: demo cards tilt toward the pointer; client boxes flip on hover (computers) or tap (phones)
+// portfolio: demo cards tilt toward the pointer
 document.addEventListener('DOMContentLoaded', () => {{
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (fine) document.querySelectorAll('.dc').forEach(c => {{
     c.addEventListener('pointermove', e => {{ const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%'); }});
     c.addEventListener('pointerleave', () => {{ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }}); }});
-  document.querySelectorAll('.cbox:not(.you)').forEach(b => {{
-    const w = b.parentElement;   // hover is read on the still wrapper, not the turning box (the turning box made it flicker)
-    if (fine) {{ w.addEventListener('pointerenter', () => b.classList.add('flip')); w.addEventListener('pointerleave', () => b.classList.remove('flip')); }}
-    b.addEventListener('click', e => {{ if (e.target.closest('a')) return; b.classList.toggle('flip'); }});
-    b.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); b.classList.toggle('flip'); }} }}); }});
+  // clients list: the big "what we made" box is lit where the pointer is
+  if (fine) document.querySelectorAll('.cmade').forEach(c => c.addEventListener('pointermove', e => {{ const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }}));
 }});
 </script>'''
     return page('Ziman Sites — Portfolio Draft', 'Draft of the new Ziman Sites portfolio page.', body, PORT_CSS, 'portfolio')

@@ -7,7 +7,8 @@
       "url": "https://sportsculturehq.com",
       "work": "/work/sports-culture",
       "about": "Sports media and culture brand",
-      "listed": true
+      "listed": true,
+      "mono": false
     },
     {
       "slug": "hd",
@@ -16,7 +17,8 @@
       "url": "https://develophd.com",
       "work": "/work/hd",
       "about": "Real estate development in New Jersey",
-      "listed": false
+      "listed": false,
+      "mono": true
     },
     {
       "slug": "made-construction",
@@ -25,7 +27,8 @@
       "url": "",
       "work": "/work/made-construction",
       "about": "Real estate development",
-      "listed": false
+      "listed": false,
+      "mono": true
     },
     {
       "slug": "made-properties",
@@ -34,7 +37,8 @@
       "url": "",
       "work": "/work/made-properties",
       "about": "Real estate investments",
-      "listed": false
+      "listed": false,
+      "mono": true
     },
     {
       "slug": "jason-cutaiar",
@@ -43,7 +47,8 @@
       "url": "",
       "work": "/work/jason-cutaiar",
       "about": "Entrepreneur, real estate, investments",
-      "listed": false
+      "listed": false,
+      "mono": true
     },
     {
       "slug": "lamenee",
@@ -52,7 +57,8 @@
       "url": "",
       "work": "/work/lamenee",
       "about": "Social media content, production and talent agency",
-      "listed": false
+      "listed": false,
+      "mono": true
     }
   ]
 }

@@ -441,3 +441,8 @@ html.light .inds .idc.open img{filter:none}
 /* the same live reviews on Portfolio, under Our clients */
 .rv-port{margin-top:clamp(60px,10vh,100px);text-align:center}
 .rv-score.sm b{font-size:clamp(3rem,7vw,5rem)}
+
+/* the closing section: only Home and About show their 3D above the closing words. Every other page had a whole empty
+   screen there (the space kept for it); now the closing words follow the page with normal spacing */
+body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta{min-height:0;padding-top:clamp(70px,13vh,150px)}
+body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.lslot,.cta-space){display:none}
