@@ -238,6 +238,7 @@
   // the showroom's own progress: which demo is in front (the page shows its name, see zs-draft.html)
   let showP = 0;
   const hasFeat = !!document.querySelector('.ch.feat');
+  const nextHead = (() => { const sh = document.querySelector('.show'), n = sh && sh.nextElementSibling; return n ? n.querySelector('.k, h2') : null; })();   // the first words after the showroom
   // the showroom's empty middle (between its heading and the demo's name): the front panel is sized and placed to fill it
   let showFit = null;
   const measureShow = () => { const sl = document.querySelector('.show-slot'); if (!sl || !sl.offsetHeight) { showFit = null; return; }
@@ -340,7 +341,9 @@
     ring.scale.setScalar(rs);
     // pages where nothing follows the showroom's panels (Portfolio): they fade out as the showroom scrolls away, gone before the
     // next section's heading is up (they used to linger until halfway down that section). Home hands them to the Joule feature instead.
-    const leave = !PHONE && show && !hasFeat ? cl((show.getBoundingClientRect().bottom - Hc * .8) / (Hc * .2)) : 1;
+    // It lingers while the showroom scrolls off, and is timed by the next section's heading: fully there until that heading
+    // enters the screen, gone by the time the heading reaches the panel's lower edge, so it is never behind those words.
+    const leave = !PHONE && show && !hasFeat ? cl(((nextHead ? nextHead.getBoundingClientRect().top : show.getBoundingClientRect().bottom) - Hc * .76) / (Hc * .2)) : 1;
     panels.forEach((p, i) => {
       let a = (i - rot) / N * Math.PI * 2; a = Math.atan2(Math.sin(a), Math.cos(a));
       const front = Math.max(0, 1 - Math.abs(a) / (Math.PI * 2 / N));
