@@ -237,6 +237,7 @@
 
   // the showroom's own progress: which demo is in front (the page shows its name, see zs-draft.html)
   let showP = 0;
+  const hasFeat = !!document.querySelector('.ch.feat');
   // the showroom's empty middle (between its heading and the demo's name): the front panel is sized and placed to fill it
   let showFit = null;
   const measureShow = () => { const sl = document.querySelector('.show-slot'); if (!sl || !sl.offsetHeight) { showFit = null; return; }
@@ -337,13 +338,16 @@
     const enterY = !PHONE && show ? Math.max(0, show.getBoundingClientRect().top) / Hc * HV : 0;
     ring.position.set(0, (showFit ? showFit.y : 0) + (PHONE ? mix(-HV, 0, sm(open)) : -enterY) * (1 - S.feat), -RAD * rs);
     ring.scale.setScalar(rs);
+    // pages where nothing follows the showroom's panels (Portfolio): they fade out as the showroom scrolls away, gone before the
+    // next section's heading is up (they used to linger until halfway down that section). Home hands them to the Joule feature instead.
+    const leave = !PHONE && show && !hasFeat ? cl((show.getBoundingClientRect().bottom - Hc * .8) / (Hc * .2)) : 1;
     panels.forEach((p, i) => {
       let a = (i - rot) / N * Math.PI * 2; a = Math.atan2(Math.sin(a), Math.cos(a));
       const front = Math.max(0, 1 - Math.abs(a) / (Math.PI * 2 / N));
       p.hold.rotation.set(0, a, 0); p.hold.position.set(0, 0, 0);
       p.mesh.position.set(0, (1 - front) * -.15, RAD);
       p.mesh.rotation.set(0, 0, 0); p.mesh.scale.setScalar(1 + front * .08);
-      let op = cl(1 - Math.abs(a) / 2.2) * (PHONE ? open : cl(open * 2.5));
+      let op = cl(1 - Math.abs(a) / 2.2) * (PHONE ? open : cl(open * 2.5)); op *= leave;
       // the featured panel (the first one, Joule) leaves the ring and comes up close
       if (i === 0 && S.feat > 0) {
         const f = sm(S.feat); p.hold.rotation.y = mix(a, 0, f);
