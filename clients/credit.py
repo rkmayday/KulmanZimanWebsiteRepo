@@ -22,6 +22,8 @@ LOOSE = CREDIT.replace('margin:14px 0 0;padding:0;', 'margin:0;padding:18px max(
 def add_credit(html):
     if 'class="zs-credit"' in html:
         return html
+    if 'name="zs-credit" content="off"' in html:   # the client asked for no credit (LAMENEE, Dec 1, Brandon's call)
+        return html
     if 'Draft by Ziman Sites' in html:
         # sites with no footer (Made Construction, Made Properties, Jason Cutaiar) get NO credit (Ryder, Nov 30):
         # the old corner label is removed entirely

@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v422).
+Last updated: Dec 1, 2026 (after v423).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v422).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v422.**
+- **Latest version: v423.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -122,58 +122,4 @@ Last updated: Nov 29, 2026 (after v422).
 - v412 LAMENEE opening: the 7 letters (split from the traced vector by make.py _letters()) rise one by one and close up, a rose line draws then shrinks to a short rule, a cream curtain lifts off the reel wall as it zooms out, the tagline rises word by word, then the buttons and nav. A repeat visit in the same session plays a short version (html.seen). The two hero buttons and every "Start a project" button (nav, closing band, footer: class calm) are calm: no magnet, no lift, just a color change. Home is a tab in the nav on every page.
 - v416 Reviews on Home (between Pricing and the closing CTA), v417 also on Portfolio under Our clients ("What clients say", in make-drafts.py portfolio()): live from Whop. whop-site/server/index.js answers /api/reviews from Whop's public GraphQL (whop.com/api/graphql/fetchCompanyReviews, company biz_jn6NIJFck0n2cB, store whop.com/kulman-ziman), cached 15 min; assets/zs-draft-page.js redraws the section; the copy built into src/samples/zs-draft.html stays if Whop fails. First review: Moshe (Whop user shadyocean12, Sports Culture), 5 stars, 'Very Impressive work. Awesome turnaround time!'. Reviewers known by name go in NAMES in zs-draft-page.js (Whop only gives usernames).
 - v418 LAMENEE phone lag (Ryder's 4 recordings: Home hero, Talent ring, Studio clips, Work reel). Rules that fixed it, keep them: scroll handlers run once per frame (rAF) and set transforms directly on the few moving elements, never a CSS variable on a big parent (that restyles the whole subtree) and never width/height (layout); loops pause off screen; progress bars use scaleX; phones get no box-shadows, no backdrop blur on the nav, no blur-in letters; the Home wall is 4 columns x 6 reels on phones (7x7 desktop). REAL VIDEOS later: never autoplay a wall of videos; use poster images and play at most 1-2 visible clips, muted, small files. Format tiles hide their number when opened on phones (it overlapped the title).
-- He wants photo updates constantly while designing, and the 4 deploy commands at the top whenever there's a new zip.
-- All draft pages share assets/zs-draft.css + assets/zs-draft-page.js; the drafts other than Home are written by clients/zs-redesign/make-drafts.py (shared header, loader, footer; its DRAFTS map decides which menu links go to drafts).
-- ALL DRAFT PAGES DONE (v368): Ryder Ziman (zs-ryder: live profile parts carried over with assets/zs-ryder.css + clients/zs-redesign/ryder-live.js, 3D hero of his photo with every demo orbiting), Help, Affiliates, Legal (zs-help/-affiliates/-legal: the live pages' exact wording carried over from dist-mono by carried() in make-drafts.py, restyled), Get started (zs-start), Home (/samples/zs-draft), Pricing (/samples/zs-pricing), About (/samples/zs-about: founder card linking to /ryderziman, contact + working brief form via FormSubmit), Portfolio (/samples/zs-portfolio: 7-demo showroom, demo grid, flip-box "Our clients" from CLIENTS in make-drafts.py; real clients only).
-- Ryder's notes (Nov 28): black/white mode switch (done: html.light flips the page, images keep colors), custom cursor switch (done), phone menu with every page (done), phone ZS glitch (fixed v362 from his 3 screen recordings: on phones the logo is pinned to the live slot of the section on screen and fades, so it never crosses text), Settings panel (v362: gear in the menu bar + Settings in the phone menu; theme Black default/White, text size, custom cursor default on, 3D scene, animations, smooth scrolling, reset; saved per device in localStorage zs-settings), Portfolio "Our clients" as interactive boxes with logo, name, site link, the Ryder Ziman page must be "the coolest shit of all time", and he asked about other ways to get his photos on Google (besides TikTok, Insta, FB, YouTube, zimansites). Next: Portfolio, About, Help, Get started, Affiliates, Legal, Ryder Ziman page.
-
-## To do next (Ryder, Nov 28)
-- Look at the top 10 most common industries for small-business websites and make sure there's a demo site for each one.
-- Demo industry labels must match Home: Joule (Home card 01) and Aurel = Products & E-commerce, Synthra = Technology & IT, Afterglow = Service Businesses.
-
-## Clients and leads
-- **Sports Culture** (Moshe): a done, paid client. Their copy is at /work/sports-culture.
-- **Jason Cutaiar** (Made Construction, Made Properties):
-  - previews at /preview/jasoncutaiar, /preview/madeconstruction, /preview/madeproperties;
-  - Nov 27 feedback (his own mockup cards): simplify layouts, light gradient background, "made" in negative (outlined).
-    Done: Made Properties and Jason Cutaiar are one screen (clients/jason-sites/card-page.html). Made Construction KEEPS all projects (M13, M17, M20, M14), Methods and bio; only its first screen and background match his card. Never remove the projects.
-  - Still need his contact email (for forms, if wanted).
-  - Dec 1 call notes, done in v419: lettering grey (#8d8d94) with the tagline white; more space under the logo; NO letter draw-in animation on any of the 3; backdrop a hair lighter on all 3; project screens show the photo first (slim strip + a Details button for the description); M17 has no 'Residential Method M17' title; a last screen after M14 with his name small + LinkedIn (clients/jason-sites/build.py SIGN).
-  - STILL NEEDED from Ryder/Jason: (1) the real Tachyon font file (the lettering is hand-drawn in lettering.py, not the font); (2) Jason's exact background image, full size (we only have thumbnails in a text screenshot); (3) Jason's Instagram link (set INSTAGRAM in build.py; until then the icon on the last screen shows but is not a link). Tachyon is a paid font by Fonthead (Fontspring / YouWorkForThem / Adobe Fonts): needs a bought web license, never a free-download site.
-  - v421: Jason confirmed the font is Tachyon (Fonthead) and said he bought it; Ryder said don't buy, replicate it. lettering.py now follows Tachyon's shapes from the Identifont sample: tight spacing (GAP 66), r = stem + rounded top-left + flat arm, p = full-height bowl with a descender. If Jason ever sends the font file, swap it in.
-  - v422: logos are Tachyon CAPITALS traced from the Identifont sample Ryder sent (clients/jason-sites/tachyon-sample.png -> trace_tachyon.py -> tachyon-glyphs.json; lettering.py uses them, any case maps to capitals). Background on all 3 = Jason's last-page mockup (jason-last-page-mockup.jpg): dark radial grey, no specks. Last Made Construction screen = his mockup: JASON CUTAIAR on one line, CEO, Instagram + LinkedIn stacked, left side.
-  - madeconstruction.com's domain is on Cloudflare (for launch).
-  - When the deal completes: re-add the logos, build compressed (<0.5 MB) work copies, remove the big previews.
-- **HD Development** (uncle Derek; develophd.com is currently on Wix):
-  - redesign built at **zimansites.com/preview/hd** (+ /preview/hd-company, /preview/hd-contact), made by `clients/hd/make.py`;
-  - the HD logo is traced to vector (`clients/hd/src/contours.json`), draws itself, then the camera flies through the hole in the D; blueprint page wipe; same 3 pages and copy as the Wix site;
-  - **contact form:** uses FormSubmit (`formsubmit.co/ajax/Derek@DevelopHD.com`). Ryder sends one test after deploy; Derek clicks "Activate Form" once. Probably needs re-activating after moving to develophd.com.
-  - Ryder loves this site. Next steps: Derek's change requests, then moving the domain off Wix.
-- **Nicholas Leone** (CEO, Vulcaris Energy, Houston):
-  - concept page at /preview/vulcaris (3D fuel pin that explodes into labeled parts). Ryder liked the explode effect; maybe a future demo.
-  - Awaiting his reply.
-- **William Murray** (Co-Founder/CTO, Murray Computing Group, Asheville NC; murraycomputing.com):
-  - said "Tell me a little more". The pitch is a partnership: Ryder designs and builds front ends for William's clients (white-label or referral). Realistically a few projects a year.
-- **Joe Tomasulo** (ERCHAM, **ercham.com**: the MK1, a one-handed gaming keypad with a built-in optical mouse, Kickstarter pre-launch, $169 early bird):
-  - Ryder reviewed his site: 25 MB page, a 3D model that crashes the page if its lighting fails to load, and the "check your email" note showing before sign-up.
-  - Joe asked "What would you have instead?" First-screen mockup at **zimansites.com/preview/ercham** (static/preview/ercham.html, noindex): his dark gold rune style, one line on what MK1 is, one "Join the waitlist" button.
-  - He has no in-hand clip yet, so the mockup uses his product render.
-  - Nov 27: Joe said "take everything from ercham.com". Price agreed by Ryder: $284 one-time, paid only if Joe is happy.
-    Full page built at /preview/ercham (every section from his site; all media 2.8 MB instead of 25 MB; no 3D model).
-    v308: Ryder said it was a downgrade, so it got the big upgrade: scroll-driven 360 spin of the MK1 (101 cut-out frames in ercham-img/spin), live ember/rune background, glow cursor, rune-decode headings, card spotlight + tilt, magnetic buttons, counters, press marquee.
-- **Walters Homes** (LBI, NJ builder, Ed Walters Jr., Ship Bottom HQ): just research; Ryder is NOT pitching them (a competitor of his dad's company).
-
-## Brand files
-- **LinkedIn:**
-  - single banner: `linkedin-banners/ziman-sites-linkedin-banner.png` (logo + "Custom websites, built to order." + Aurel desktop and Synthra phone);
-  - the older slideshow set (1-zs, 2-work, 3-offer, 4-founder) is also in `linkedin-banners/`;
-  - founder photo crop: `linkedin-banners/ryder-founder.jpg`.
-- **Whop:**
-  - banner: `linkedin-banners/ziman-sites-whop-banner.png` (4500×1500);
-  - logo: `branding/ziman-sites-whop-logo-2048.png`;
-  - profile picture: `linkedin-banners/ryder-ziman-profile-picture.jpg`.
-
-## Things not to do (session rules that came up)
-- Don't install packages that were refused before (rembg, esbuild, an old OpenCV). Use what's installed: OpenCV 5, PIL, ffmpeg, Playwright.
-- Don't bypass bot checks, logins or age verification (Whop or bank).
-- Keep private info (emails, etc.) out of requests to outside services.
+- v423 LAMENEE (Brandon + partners' call, Dec 1, and Grace's WhatsApp notes): pages now Home, Services, Talent, About, Work, Careers, Contact (Studio page and Home studio section REMOVED). Opening says it plainly: viral AND sales skyrocket (Grace: very important). Home 'What we do' right after the hero. Formats = Gracie's list (street interviews, UGC skits, cinematic videos, podcasts, lifestyle, company culture, entertainment, product, drone, photo shoots, creator collabs, exotic boats and cars); never 'brand films'. Don't advertise managing their accounts; no talent roster (they don't show who their talent is); no 'hand it over' buttons. 'Trusted by Novig and ten other brands' (11 brands); real Novig logo: drop it in static/preview/lamenee-img/novig.svg or .png and make.py uses it (novig.us has a bot check, so Gracie must send it). Forbes link (Grace Grasseth, 'Grace' not 'Gracie'): https://www.forbes.com/sites/ianshepherd/2026/09/22/creators-changed-how-we-work-snag-thinks-housing-is-next/ on Home and About. Contact = packages from their PDF (LAMENEE 1 $26,000/mo, 2 $12,500 most popular, 3 $5,000, custom; 16 items included in every package) + brief. Forms (brief, Home, Careers) go to partnerships@lamenee.com via FormSubmit (first message sends them an activation email they must click). Ryder's notes now WANT a custom cursor (rose dot + ring) and hover glows that follow the pointer inside boxes, plus smooth wheel scrolling on computers (all in Home's last script, shared by every page). Home scroll intro 25% shorter (hero 204svh). NO Ziman Sites credit on LAMENEE (client asked): pages carry <meta name="zs-credit" content="off">. Real videos later: keep the Home header wall as is, replace only previews on other pages. Updates pricing (Ryder): they edit the site themselves (Google Sheet, to build), a new page is $200. Domain lamenee.com stays on their GoDaddy.

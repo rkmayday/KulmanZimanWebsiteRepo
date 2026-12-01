@@ -6,18 +6,62 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "static/preview/lamenee.html"
 
-TALENT = ["Content creators", "Influencers", "Comedians", "Models", "Actors", "Photographers", "Videographers", "Drone operators",
-          "Video editors", "Street interviewers", "Scriptwriters", "TikTok LIVE hosts", "Creative directors", "Social media managers",
-          "Podcast studio", "Production equipment"]
+TALENT = ["Models", "Actors", "Comedians", "Influencers", "Content creators", "Street interviewers", "Photographers", "Videographers",
+          "Video editors", "Drone operators", "Producers", "Copywriters", "Creative directors", "Content strategists",
+          "Social media managers", "Scriptwriters"]
 STEPS = [("Strategy", "We learn your business and map out what your social media should do for it."),
          ("Brainstorm", "Ideas, formats and series built around your brand and your audience."),
          ("Scripting", "Our scriptwriters turn the ideas into shoots that are ready to film."),
          ("Talent", "Creators, comedians, models, actors or interviewers, matched to the brief."),
          ("Filming", "Photo, video, drone and podcast production with our own equipment."),
          ("Editing", "Our editors cut every piece for the platform it is going to."),
-         ("Publishing", "Posted, scheduled and managed on your accounts."),
-         ("Analytics", "We track what performs and feed it back into the next round.")]
-ROT = ["strategy", "scripts", "talent", "filming", "editing", "posting", "analytics"]
+         ("Delivery", "Ready to post, with hooks, captions and thumbnails, fast."),
+         ("Analytics", "We track what sells, optimize for SEO and feed it into the next round.")]
+ICONS = {
+    "mic": '<path d="M9 3h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    "smile": '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+    "pod": '<rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+    "drone": '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 7l3 3h4l3-3M10 10v4h4v-4"/>',
+    "person": '<circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+    "people": '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14 15c3 0 5.2 1.5 6 5"/>',
+    "film": '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+    "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    "live": '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',
+    "photo": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 5 5 3-3 5 5"/>',
+    "bts": '<path d="M4 9h16v10H4zM4 9l2-4h12l2 4M9 5l-1 4M15 5l-1 4"/>',
+    "ads": '<path d="M3 11v2l13 5V6zM16 9c2 1 2 5 0 6M7 13l1 6h3l-1-5"/>',
+    "cut": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>',
+    "pen": '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    "eye": '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+    "wave": '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',
+    "phone": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    "box": '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    "car": '<path d="M3 16v-3l2.2-5h13.6L21 13v3z"/><path d="M4 16v2.5h3V16M17 16v2.5h3V16"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>',
+    "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+}
+def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+# every format (Gracie's list, Nov 30): (name, short line, longer line, icon)
+FORMATS = [
+    ("Street interviews", "Real people, real answers, on camera.", "We take a mic to the street and ask the questions your customers are already asking. Real answers, filmed and cut for every platform.", "mic"),
+    ("UGC skits", "Skits that feel native to the feed.", "User generated style skits written around your brand and performed by creators and comedians, made to feel native to the feed.", "phone"),
+    ("Cinematic videos", "Cinematic stories about your brand.", "Cinematic videos about who you are, what you make and why it matters, filmed on high end camera systems.", "film"),
+    ("Podcasts", "Full episodes, cut into clips.", "Full podcasts filmed with professional cameras and sound, then cut into clips for every platform.", "pod"),
+    ("Lifestyle brand content", "Your brand, in your customer's life.", "Content that shows your brand the way your customers live with it, shot with talent that fits your look.", "spark"),
+    ("Company culture content", "The people behind your brand.", "Your team, your space and your day to day, turned into content people want to follow.", "people"),
+    ("Entertainment content", "Made to be watched to the end.", "Trends, comedy and series built to entertain first, so people stay, share and come back.", "smile"),
+    ("Product content", "Make your product look premium.", "Photos and video that make your product look as good in a feed as it does in person.", "box"),
+    ("Drone footage", "Big aerial shots of your brand.", "Aerial shots of your location, events and products that make your brand look bigger than life.", "drone"),
+    ("Photo shoots", "Lifestyle, product and event photos.", "Lifestyle, product, event and team photography for your feeds, your site and the press.", "camera"),
+    ("Creator collabs", "Influencer and celebrity collabs.", "Influencer and celebrity collaboration concepts and contacts, matched to your audience.", "person"),
+    ("Exotic boats and cars", "Content that looks bigger than life.", "Exotic boats and cars content for brands that want to stand out and look bigger than life.", "car"),
+]
+TILES = "".join(f'<button type="button" class="ft" style="--i:{k}">{icon(ic)}<i>{k + 1:02d}</i><b>{n}</b><span class="ds">{sh}</span></button>' for k, (n, sh, _, ic) in enumerate(FORMATS))
+# Novig gave permission to show their logo: drop their logo file in as static/preview/lamenee-img/novig.svg (or .png) and it is used
+_nv = next((p for p in (ROOT / "static/preview/lamenee-img").glob("novig.*")), None)
+NOVIG = f'<img class="nvimg" src="/preview/lamenee-img/{_nv.name}" alt="Novig">' if _nv else '<span class="logo">Novig</span>'
+FORBES = "https://www.forbes.com/sites/ianshepherd/2026/09/22/creators-changed-how-we-work-snag-thinks-housing-is-next/"
 
 chips = "".join(f'<button type="button" class="chip{" on" if i in (0, 6, 8) else ""}" aria-pressed="{"true" if i in (0, 6, 8) else "false"}">{t}</button>' for i, t in enumerate(TALENT))
 steps = "".join(f'<li class="st" style="--i:{i}"><span class="sn">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS))
@@ -52,6 +96,7 @@ HTML = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAMENEE | We Bring Your Brand To Life</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="zs-credit" content="off">
 <script>try{{if(sessionStorage.getItem('lam-in'))document.documentElement.classList.add('seen');sessionStorage.setItem('lam-in','1')}}catch(e){{}}</script>
 <meta name="description" content="LAMENEE is a full service social media marketing, creative production and talent agency. You run your business. We handle your social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +125,7 @@ h2 em,h1 em{{font-style:italic}}
 @media (max-width:760px){{.nav ul{{display:none}}}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{{height:230svh;position:relative}}
+.hero{{height:204svh;position:relative}}
 .hero .pin{{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}}
 .wall{{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;will-change:transform;contain:layout style}}
@@ -401,6 +446,37 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
 /* phones: no heavy shadows or blur-in letters; an opened format tile hides its number so the title can't sit on it */
 @media (max-width:760px),(hover:none){{.phone,.card,.cd,.nt{{box-shadow:none}}h2 .ch2{{filter:none!important}}}}
 @media (max-width:860px){{.ft:hover i,.ft.open i{{opacity:0}}.ft i{{transition:color .4s,opacity .3s}}}}
+/* what we do: three plain columns right after the opening */
+.phil{{padding:130px 0 110px}}
+.phil .big{{max-width:22ch}}
+.wwd{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}}
+.wd2{{border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:12px;align-content:start}}
+.wd2 svg{{width:30px;height:30px;fill:none;stroke:var(--rose);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}}
+.wd2 h3{{font:400 2rem/1 var(--serif)}}.wd2 p{{margin:0;color:var(--mut)}}
+@media (max-width:760px){{.wwd{{grid-template-columns:1fr}}}}
+.trust .tb{{margin:0;color:rgba(246,239,232,.55)}}
+.nvimg{{height:clamp(26px,3vw,36px);width:auto;filter:brightness(0) invert(1);opacity:.92}}
+.press{{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 24px;border-radius:18px;border:1px solid rgba(246,239,232,.14);text-decoration:none;color:var(--cream);transition:border-color .3s,background .3s}}
+.press:hover{{border-color:var(--rose2);background:rgba(246,239,232,.04)}}
+.press .pf{{font:600 1.9rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}}
+.press .pt{{flex:1;font:400 1.2rem/1.3 var(--serif);color:rgba(246,239,232,.8)}}
+.press .pa{{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose2)}}
+@media (max-width:560px){{.press{{flex-wrap:wrap;gap:10px 16px}}.press .pt{{flex-basis:100%;order:3}}}}
+/* phones: the pinned "take it over" phone fits under the nav, with the step text under it, on any phone height */
+@media (max-width:860px){{
+  .proc{{height:440svh}}
+  .pp{{padding-top:calc(92px + env(safe-area-inset-top))}}
+  .pl h2{{font-size:clamp(1.7rem,7vw,2.1rem)!important}}
+  .phone{{width:min(52vw,250px,calc((100svh - 330px - env(safe-area-inset-top)) * .46));border-radius:40px;padding:8px}}
+  .scr{{border-radius:33px}}.phone::before{{top:15px;height:20px}}
+  .st p{{font-size:15px!important;line-height:1.35!important}}.st.on p{{max-height:62px}}.st h3{{font-size:1.5rem}}
+  .sc{{padding:48px 14px 16px}}.sc .tt{{font-size:1.35rem;margin:6px 0 10px}}.bars{{height:80px}}
+}}
+/* the custom cursor: a rose dot and a ring that grows over anything you can click */
+@media (hover:hover) and (pointer:fine){{.c-dot,.c-ring{{transform:translate(-100px,-100px)}}.c-ring.dark{{border-color:var(--cream)}}.c-ring.big.dark{{background:rgba(232,96,122,.2)}}
+  .gl::after{{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0;
+    background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(232,96,122,.26),transparent 70%)}}
+  .gl:hover::after{{opacity:1}}}}
 </style>
 </head>
 <body>
@@ -415,8 +491,8 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
     <div class="front">
       <h1 class="hmark">{LETTERS_SVG}<span class="uline" aria-hidden="true"></span></h1>
       <p class="tag" aria-label="We Bring Your Brand To Life.">{TAG_HTML}</p>
-      <p class="line">You run your business. We handle your <b id="rot">strategy</b>.</p>
-      <div class="acts"><a class="btn" href="#contact">Hand us your social media</a><a class="btn ghost" href="#crew">Build your crew</a></div>
+      <p class="line">Social media content that goes viral, <b>and makes your sales skyrocket.</b></p>
+      <div class="acts"><a class="btn" href="/preview/lamenee-contact#packages">See our packages</a><a class="btn ghost" href="#what">What we do</a></div>
     </div>
     <i class="cue" aria-hidden="true"></i>
   </div>
@@ -424,30 +500,36 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
 
 <div class="marq" aria-hidden="true"><div class="tr">{marq}</div><div class="tr">{marq}</div></div>
 
+<section class="phil" id="what"><div class="wrap">
+  <p class="k rv">What we do</p>
+  <p class="big" id="big">We don't just make your brand go viral. We make your sales skyrocket.</p>
+  <p class="s rv">LAMENEE is a full service social media content agency. We plan, film, edit and deliver your content with our own team and talent. Our goal isn't simply to create content. It's to capture attention, build an audience, and turn that attention into customers.</p>
+  <div class="wwd">
+    <div class="wd2 rv">{icon("film")}<h3>We create</h3><p>Short form videos, cinematic videos, podcasts and photo shoots, every month.</p></div>
+    <div class="wd2 rv">{icon("people")}<h3>We cast</h3><p>Models, creators, actors, comedians and influencers, matched to your brand.</p></div>
+    <div class="wd2 rv">{icon("chart")}<h3>We grow</h3><p>Strategy, hooks, captions, SEO and analytics, built to turn views into sales.</p></div>
+  </div>
+</div></section>
+
 <section class="nums" aria-label="LAMENEE in numbers"><div class="wrap">
   <p class="k rv">LAMENEE in numbers</p>
   <div class="ng">
     <div class="lead rv"><b data-n="16">16</b><span>types of creative talent, all under one roof.</span></div>
     <div class="rows">
       <div class="row rv"><b data-n="1">1</b><span>point of contact for everything</span></div>
-      <div class="row rv"><b data-n="1">1</b><span>in-house podcast studio, ours</span></div>
+      <div class="row rv"><b data-n="11">11</b><span>brands that trust us with their content</span></div>
       <div class="row rv"><b data-n="8">8</b><span>steps, from strategy to analytics</span></div>
     </div>
   </div>
-  <div class="trust rv"><p class="k">Trusted by</p><span class="logo">Novig</span></div>
-</div></section>
-
-<section class="phil"><div class="wrap">
-  <p class="k rv">Our philosophy</p>
-  <p class="big" id="big">You focus on what you do best, and we take care of the rest.</p>
-  <p class="s rv">A full service, end to end social media marketing, creative production and talent agency. From the first idea to the last analytics report, we manage the entire process, so you can focus on running and growing your company.</p>
+  <div class="trust rv"><p class="k">Trusted by</p>{NOVIG}<p class="k tb">and ten other brands</p></div>
+  <a class="press rv" href="{FORBES}" target="_blank" rel="noopener"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes</span><span class="pa" aria-hidden="true">Read</span></a>
 </div></section>
 
 <section class="crew" id="crew"><div class="wrap">
   <p class="k rv">Everything under one roof</p>
   <h2 class="rv">Build your <em>crew.</em></h2>
   <div class="g">
-    <div class="rv"><p style="margin:0 0 22px;color:var(--mut);max-width:520px">Tap what your brand needs. Take one piece, or hand us the whole department. We shape the team around you, never a set package.</p>
+    <div class="rv"><p style="margin:0 0 22px;color:var(--mut);max-width:520px">Every client gets a dedicated team. Tap the roles your brand needs and we shape the team around you.</p>
       <div class="chips" id="chips">{chips}</div></div>
     <aside class="card rv" aria-live="polite"><p class="k">Your LAMENEE crew</p><p class="n" id="cn">3</p><p style="margin:0;opacity:.7" id="cl">roles on your team</p><ul id="cul"></ul>
       <p class="one" id="one">One point of contact for all of it.</p></aside>
@@ -466,30 +548,23 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
     <div class="sc"><p class="hd">04 · Talent</p><p class="tt">Casting the crew</p><div class="cards"><div class="cd" style="--d:0;--bg:#0b0b0b;--fg:#f6efe8;z-index:0"><span>On camera</span><b>Host</b></div><div class="cd" style="--d:1;--bg:#e8ddd1;--fg:#0b0b0b;z-index:1"><span>Sketch</span><b>Comedian</b></div><div class="cd" style="--d:2;--bg:#ffffff;--fg:#0b0b0b;z-index:2"><span>Campaign</span><b>Model</b></div></div></div>
     <div class="sc dk"><p class="hd">05 · Filming</p><div class="vf"><span class="gr"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="fo"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="sp">4K · 60 FPS</span></div></div>
     <div class="sc dk"><p class="hd">06 · Editing</p><p class="tt">The cut</p><div class="pv"></div><div class="tl"><div class="tr2"><i style="--c:#f6efe8;--f:3"></i><i style="--c:#cbbfae;--f:2"></i><i style="--c:#f6efe8;--f:4"></i></div><div class="tr2"><i style="--c:#8f8172;--f:2"></i><i style="--c:#5a5047;--f:3"></i><i style="--c:#8f8172;--f:3"></i></div><div class="tr2"><i style="--c:#3a332c;--f:5"></i><i style="--c:#3a332c;--f:3"></i></div><span class="ph"></span></div></div>
-    <div class="sc"><p class="hd">07 · Publishing</p><p class="tt">This month</p><div class="cal"><i></i><i class="p" style="--d:0"></i><i></i><i class="p" style="--d:1"></i><i class="p" style="--d:2"></i><i></i><i></i><i></i><i class="p" style="--d:3"></i><i></i><i class="p" style="--d:4"></i><i></i><i class="p" style="--d:5"></i><i></i><i></i><i class="p" style="--d:6"></i><i></i><i class="p" style="--d:7"></i><i></i><i class="p" style="--d:8"></i><i></i><i></i><i class="p" style="--d:9"></i><i></i><i class="p" style="--d:10"></i><i></i><i class="p" style="--d:11"></i><i></i></div><div class="toast">Posts scheduled across your accounts</div></div>
+    <div class="sc"><p class="hd">07 · Delivery</p><p class="tt">This month</p><div class="cal"><i></i><i class="p" style="--d:0"></i><i></i><i class="p" style="--d:1"></i><i class="p" style="--d:2"></i><i></i><i></i><i></i><i class="p" style="--d:3"></i><i></i><i class="p" style="--d:4"></i><i></i><i class="p" style="--d:5"></i><i></i><i></i><i class="p" style="--d:6"></i><i></i><i class="p" style="--d:7"></i><i></i><i class="p" style="--d:8"></i><i></i><i></i><i class="p" style="--d:9"></i><i></i><i class="p" style="--d:10"></i><i></i><i class="p" style="--d:11"></i><i></i></div><div class="toast">Ready to post, every day</div></div>
     <div class="sc dk"><p class="hd">08 · Analytics</p><p class="tt">What's working</p><div class="ch"><svg viewBox="0 0 260 120"><path d="M2 110 C40 100 60 96 90 82 S140 70 165 52 S215 30 258 8"/></svg></div><div class="bars"><i style="--d:0;--h:28%"></i><i style="--d:1;--h:36%"></i><i style="--d:2;--h:33%"></i><i style="--d:3;--h:48%"></i><i style="--d:4;--h:52%"></i><i style="--d:5;--h:61%"></i><i style="--d:6;--h:70%"></i><i style="--d:7;--h:84%"></i></div></div>
   </div></div>
 </div></div></section>
 
-<section class="studio" id="studio"><div class="wrap g">
-  <div><p class="k rv">Our own studio</p><h2 class="rv">The podcast studio is <em>ours.</em></h2>
-    <p class="rv">Professional filming and production equipment, in house. Podcasts, interviews and shoots happen in our own space, on our own schedule.</p>
-    <span class="onair rv">On air</span></div>
-  <div class="wave rv" aria-hidden="true">{"".join(f'<i style="--h:{h};--d:{d}"></i>' for h, d in [(40,.1),(72,.5),(55,.9),(90,.3),(66,1.1),(100,.7),(48,.2),(80,1.3),(60,.6),(95,.4),(52,1.0),(76,.8),(44,1.2),(68,.15),(86,.55),(50,.95)])}</div>
-</div></section>
-
 <section class="formats"><div class="wrap g">
   <div><p class="k rv">Not one format</p><h2 class="rv">Every format, <em>one team.</em></h2>
-    <p class="s rv">Some agencies are built around a single kind of video. LAMENEE runs your entire social media, so you get the right format for every goal, all made and managed in one place.</p></div>
-  <div class="fg rv" id="fg"><button type="button" class="ft" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i>01</i><b>Street interviews</b><span class="ds">Real people, real answers, on camera.</span></button><button type="button" class="ft" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><i>02</i><b>Comedy sketches</b><span class="ds">Scripted bits that people share.</span></button><button type="button" class="ft" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><i>03</i><b>Podcasts</b><span class="ds">Recorded in our own studio.</span></button><button type="button" class="ft" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 7l3 3h4l3-3M10 10v4h4v-4"/></svg><i>04</i><b>Drone footage</b><span class="ds">Big aerial shots of your brand.</span></button><button type="button" class="ft" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><i>05</i><b>Model campaigns</b><span class="ds">Faces that fit your look.</span></button><button type="button" class="ft" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14 15c3 0 5.2 1.5 6 5"/></svg><i>06</i><b>Creator collabs</b><span class="ds">Influencers who speak to your audience.</span></button><button type="button" class="ft" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><i>07</i><b>Brand films</b><span class="ds">Cinematic stories about you.</span></button><button type="button" class="ft" style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><i>08</i><b>Product shoots</b><span class="ds">Photos that make it look premium.</span></button><button type="button" class="ft" style="--i:8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg><i>09</i><b>TikTok LIVE</b><span class="ds">Hosts who sell in real time.</span></button><button type="button" class="ft" style="--i:9"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 5 5 3-3 5 5"/></svg><i>10</i><b>Photography</b><span class="ds">Lifestyle and event photos.</span></button><button type="button" class="ft" style="--i:10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10H4zM4 9l2-4h12l2 4M9 5l-1 4M15 5l-1 4"/></svg><i>11</i><b>Behind the scenes</b><span class="ds">The making-of people love.</span></button><button type="button" class="ft" style="--i:11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 5V6zM16 9c2 1 2 5 0 6M7 13l1 6h3l-1-5"/></svg><i>12</i><b>Ads</b><span class="ds">Paid creative built to convert.</span></button></div></div>
+    <p class="s rv">LAMENEE isn't just street content. It's the whole package: the right format for every goal, all made by one team.</p></div>
+  <div class="fg rv" id="fg">{TILES}</div></div>
 </div></section>
 
 <section class="flex"><div class="wrap">
   <p class="k rv">Complete flexibility</p>
   <h2 class="rv">All of it, or <em>just one piece.</em></h2>
   <div class="two">
-    <div class="opt main rv"><p class="k">Our core service · Full takeover</p><h3>Your whole social media department</h3><p>Strategy, scripting, talent, filming, editing, publishing, account management and analytics, without the overhead of building a team in house.</p><a class="btn" href="#contact">Hand it over</a></div>
-    <div class="opt rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, photography, drone footage or a podcast. We fit around your business.</p></div>
+    <div class="opt main rv"><p class="k">Our core service · Monthly packages</p><h3>Your whole content team</h3><p>Strategy, scripting, talent, filming, editing, hooks, captions and thumbnails, SEO optimization and analytics, without the overhead of building a team in house.</p><a class="btn" href="/preview/lamenee-contact#packages">Compare packages</a></div>
+    <div class="opt rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, a photo shoot, SEO optimization, or hooks, captions and thumbnails. We fit around your business.</p></div>
   </div>
 </div></section>
 
@@ -503,7 +578,7 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
     <label class="full">What does your brand need?<textarea name="msg"></textarea></label>
     <button class="btn" type="submit">Send</button>
     <p class="sent" role="status" aria-live="polite"></p>
-    <p class="note">Preview: this form will be connected to LAMENEE's inbox when the site goes live.</p>
+    <p class="note">Goes straight to partnerships@lamenee.com</p>
   </form>
 </div></section>
 </main>
@@ -514,9 +589,8 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
   var nav=$('#nav');function ns(){{nav.classList.toggle('solid',scrollY>30)}}ns();addEventListener('scroll',ns,{{passive:true}});
   var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.18}});$$('.rv').forEach(function(el){{io.observe(el)}});
   /* the hero line cycles through everything they take off your plate */
-  var W={ROT!r},wi=0,rot=$('#rot');if(!reduce)setInterval(function(){{rot.classList.add('swap');setTimeout(function(){{wi=(wi+1)%W.length;rot.textContent=W[wi];rot.classList.remove('swap')}},300)}},2000);
   /* the wall of reels: their kinds of work, black, cream and white screens */
-  var R=[['Comedy sketch','Comedians'],['Street interview','On the street'],['Drone shot','Aerial'],['Podcast clip','Our studio'],['Product shoot','Photography'],['Behind the scenes','Production'],['TikTok LIVE','Live now'],['Brand film','Videography'],['Model campaign','Talent'],['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production']],
+  var R=[['Comedy sketch','Comedians'],['Street interview','On the street'],['Drone shot','Aerial'],['Podcast clip','Our studio'],['Product shoot','Photography'],['Behind the scenes','Production'],['TikTok LIVE','Live now'],['Cinematic video','Videography'],['Model campaign','Talent'],['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production']],
       C=[['#0b0b0b','#f6efe8'],['#f6efe8','#0b0b0b'],['#ffffff','#0b0b0b'],['#1c1916','#efe5da'],['#e8ddd1','#0b0b0b'],['#2b2622','#f6efe8']],
       IC='<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></span>',
       wall=$('#wall'),small=innerWidth<760,cols=small?4:7,per=small?6:7,html='';
@@ -557,7 +631,8 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
   $$('.chip').forEach(function(c){{c.addEventListener('click',function(){{var o=!c.classList.contains('on');c.classList.toggle('on',o);c.setAttribute('aria-pressed',String(o));crew()}})}});crew();
   /* contact (preview) */
   $('#form').addEventListener('submit',function(e){{e.preventDefault();var f=e.target;for(var i=0;i<f.elements.length;i++){{var el=f.elements[i];if((el.required&&!el.value.trim())||(el.type==='email'&&el.value&&!el.checkValidity())){{el.focus();el.reportValidity&&el.reportValidity();return}}}}
-    f.querySelector('.sent').textContent='Thank you. This is a preview, so nothing was sent yet.';}});
+    var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v}});var o=f.querySelector('.sent');o.textContent='Sending...';
+    window.lamSend('Website enquiry: '+(d.company||d.name),d).then(function(ok){{o.textContent=ok?'Thank you. We will be in touch soon.':'That did not go through. Please email partnerships@lamenee.com.';if(ok)f.reset()}});}});
 }})();
 </script>
 <script>
@@ -569,9 +644,32 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
       var wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');[].forEach.call(w,function(c){{var s=document.createElement('span');s.className='ch2';s.style.setProperty('--c',n++);s.textContent=c;wd.appendChild(s)}});f.appendChild(wd)}});nd.replaceWith(f)}}
       else if(nd.nodeType===1)walk(nd)}})}})(h);
     if(!h.classList.contains('rv')){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.2}});io.observe(h)}}}});
+  /* forms go to partnerships@lamenee.com (FormSubmit: the first message sends them a one-time "activate" email) */
+  window.lamSend=function(subject,data){{var b={{_subject:subject,_template:'table',_captcha:'false'}};for(var k in data)b[k]=data[k];
+    return fetch('https://formsubmit.co/ajax/partnerships@lamenee.com',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(b)}})
+      .then(function(r){{return r.ok}}).catch(function(){{return false}})}};
   if(!fine||reduce)return;
+  /* custom cursor */
+  var dot=document.createElement('div'),cr=document.createElement('div'),mx=-100,my=-100,rx=-100,ry=-100,cmov=false;dot.className='c-dot';cr.className='c-ring';
+  document.body.appendChild(dot);document.body.appendChild(cr);document.documentElement.classList.add('cur');
+  function cl(){{rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cr.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';if(Math.abs(mx-rx)+Math.abs(my-ry)>.2)requestAnimationFrame(cl);else cmov=false}}
+  addEventListener('pointermove',function(e){{mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';dot.style.opacity=cr.style.opacity='1';
+    var t=e.target.closest?e.target:document.body;cr.classList.toggle('big',!!t.closest('a,button,label,input,textarea,select,.ft,.tcd,.ring-wrap,.pk'));
+    cr.classList.toggle('dark',!!t.closest('.dark,.nums,.marq,.cta2,footer,.card,.opt.main,.brief,.pk.pop'));if(!cmov){{cmov=true;requestAnimationFrame(cl)}}}},{{passive:true}});
+  document.addEventListener('mouseleave',function(){{dot.style.opacity=cr.style.opacity='0'}});
+  /* hover glow: a soft rose light follows the pointer inside a box */
+  [].forEach.call(document.querySelectorAll('.ft,.opt,.card,.rc,.opt2,.pk,.role,.wd2,.dp,.press,.inc li'),function(b){{b.classList.add('gl');if(getComputedStyle(b).position==='static')b.style.position='relative';
+    b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)+'px');b.style.setProperty('--gy',(e.clientY-r.top)+'px')}})}});
+  /* smooth scrolling for mouse wheels and trackpads (computers only) */
+  var ty=scrollY,cy=scrollY,srun=false,mine=false;
+  function sstep(){{cy+=(ty-cy)*.11;if(Math.abs(ty-cy)<.6){{cy=ty;srun=false}}mine=true;scrollTo(0,cy);if(srun)requestAnimationFrame(sstep)}}
+  addEventListener('wheel',function(e){{if(e.ctrlKey||document.documentElement.classList.contains('menu-open'))return;
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){{var oy=getComputedStyle(n).overflowY;if((oy==='auto'||oy==='scroll')&&n.scrollHeight>n.clientHeight+1)return}}
+    e.preventDefault();if(!srun){{ty=cy=scrollY}}var d=e.deltaY*(e.deltaMode===1?36:e.deltaMode===2?innerHeight:1);
+    ty=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,ty+d));if(!srun){{srun=true;requestAnimationFrame(sstep)}}}},{{passive:false}});
+  addEventListener('scroll',function(){{if(mine){{mine=false;return}}if(!srun){{ty=cy=scrollY}}}},{{passive:true}});
   /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){{if(b.closest('.hero')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
+  [].forEach.call(document.querySelectorAll('.btn'),function(b){{if(b.closest('.hero,.wz-nav')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){{var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'}});
     b.addEventListener('pointerleave',function(){{b.style.transform=''}})}});
 }})();
 </script>

@@ -1,6 +1,7 @@
 # LAMENEE: the full 7-page site (Premium). Run this (it runs make.py first for the Home page):
 #   python3 clients/lamenee/make_pages.py
-# Writes static/preview/lamenee.html (Home, re-navved) plus lamenee-services, -talent, -studio, -work, -about, -contact.
+# Writes static/preview/lamenee.html (Home, re-navved) plus lamenee-services, -talent, -about, -work, -careers, -contact.
+# (Dec 1: the Studio page was removed and Careers added, per Brandon's call; Contact carries the packages from their PDF.)
 # Every page shares the Home page's CSS and type, a new nav with a phone menu, and a full footer.
 # Copy comes from Brandon's own "About LAMENEE" text; no invented stats, clients or testimonials (Novig is real, with permission).
 import pathlib, re, runpy
@@ -8,71 +9,38 @@ import pathlib, re, runpy
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "static/preview"
-runpy.run_path(str(HERE / "make.py"))
+M = runpy.run_path(str(HERE / "make.py"))
+FORMATS, ICONS, icon, NOVIG, FORBES = M["FORMATS"], M["ICONS"], M["icon"], M["NOVIG"], M["FORBES"]
 home = (OUT / "lamenee.html").read_text()
 
-PAGES = [("lamenee", "Home"), ("lamenee-services", "Services"), ("lamenee-talent", "Talent"), ("lamenee-studio", "Studio"),
-         ("lamenee-work", "Work"), ("lamenee-about", "About"), ("lamenee-contact", "Contact")]
+PAGES = [("lamenee", "Home"), ("lamenee-services", "Services"), ("lamenee-talent", "Talent"), ("lamenee-about", "About"),
+         ("lamenee-work", "Work"), ("lamenee-careers", "Careers"), ("lamenee-contact", "Contact")]
 WORDMARK = '<img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78">'
 CONTACT = "/preview/lamenee-contact"
 
-ICONS = {
-    "mic": '<path d="M9 3h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
-    "smile": '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
-    "pod": '<rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
-    "drone": '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 7l3 3h4l3-3M10 10v4h4v-4"/>',
-    "person": '<circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
-    "people": '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M14 15c3 0 5.2 1.5 6 5"/>',
-    "film": '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
-    "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-    "live": '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',
-    "photo": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 5 5 3-3 5 5"/>',
-    "bts": '<path d="M4 9h16v10H4zM4 9l2-4h12l2 4M9 5l-1 4M15 5l-1 4"/>',
-    "ads": '<path d="M3 11v2l13 5V6zM16 9c2 1 2 5 0 6M7 13l1 6h3l-1-5"/>',
-    "cut": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>',
-    "pen": '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
-    "eye": '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-    "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
-    "wave": '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',
-}
-def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
-
-FORMATS = [
-    ("Street interviews", "Real people, real answers, on camera.", "We take a mic to the street and ask the questions your customers are already asking. Real answers, filmed and cut for every platform.", "mic"),
-    ("Comedy sketches", "Scripted bits that people share.", "Short, scripted bits written around your brand and performed by comedians, made to be watched to the end and shared.", "smile"),
-    ("Podcasts", "Recorded in our own studio.", "Recorded in our own studio with professional cameras and sound, then cut into clips for every platform.", "pod"),
-    ("Drone footage", "Big aerial shots of your brand.", "Aerial shots of your location, events and products that make your brand look bigger than life.", "drone"),
-    ("Model campaigns", "Faces that fit your look.", "Models cast to fit your look, styled and shot for campaigns, launches and product pages.", "person"),
-    ("Creator collabs", "Influencers who speak to your audience.", "Content creators and influencers who already speak to your audience, matched to your brand.", "people"),
-    ("Brand films", "Cinematic stories about you.", "Cinematic short films about who you are, what you make and why it matters.", "film"),
-    ("Product shoots", "Photos that make it look premium.", "Photos and video that make your product look as good in a feed as it does in person.", "camera"),
-    ("TikTok LIVE", "Hosts who sell in real time.", "Hosts who go live for your brand, answer questions in real time and sell while they do it.", "live"),
-    ("Photography", "Lifestyle and event photos.", "Lifestyle, event and team photography for your feeds, your site and the press.", "photo"),
-    ("Behind the scenes", "The making-of people love.", "The making-of content people love: how it is made, who makes it and the day it happened.", "bts"),
-    ("Ads", "Paid creative built to convert.", "Paid social creative built from your best ideas and shaped for each platform.", "ads"),
-]
 COLORS = [("#0b0b0b", "#f6efe8"), ("#f6efe8", "#0b0b0b"), ("#b4233c", "#f6efe8"), ("#ffffff", "#0b0b0b"), ("#2b2622", "#efe5da"), ("#e8ddd1", "#0b0b0b")]
 TALENT = [
+    ("Sports stars", "on", "star", "Athletes who bring their fans with them."),
+    ("Dancers", "on", "spark", "Movement that stops the scroll."),
     ("Influencers", "on", "people", "Voices your audience already follows."),
     ("Comedians", "on", "smile", "Sketches and commercials people actually watch."),
     ("Models", "on", "person", "Faces cast to fit your look."),
     ("Actors", "on", "person", "On-camera talent for scripted spots."),
     ("Street interviewers", "on", "mic", "Hosts who get real answers from real people."),
-    ("TikTok LIVE hosts", "on", "live", "Live selling and Q&A, in real time."),
     ("Photographers", "be", "camera", "Lifestyle, product and event photography."),
     ("Videographers", "be", "film", "Shoots of every size, from phones to cinema cameras."),
     ("Drone operators", "be", "drone", "Aerial footage that makes your brand look bigger."),
-    ("Video editors", "be", "cut", "Every piece cut for the platform it is going to."),
-    ("Scriptwriters", "be", "pen", "Ideas turned into shoots that are ready to film."),
-    ("Content creators", "mg", "spark", "Everyday content made for your feed."),
+    ("Editors", "be", "cut", "Every piece cut for the platform it is going to."),
+    ("Producers", "be", "film", "Shoots planned and run start to finish."),
+    ("Copywriters", "mg", "pen", "Scripts, hooks and captions that sell."),
+    ("Content strategists", "mg", "spark", "What to make, and why it will work."),
     ("Creative directors", "mg", "eye", "One vision across everything you post."),
     ("Social media managers", "mg", "chart", "Posting, community and performance, handled."),
 ]
 CAT = {"on": "On camera", "be": "Behind the camera", "mg": "Running it"}
 DEPTS = [("Strategy", "What to post, where and why"), ("Brainstorm", "Ideas built around your brand"), ("Scripting", "Shoots ready to film"),
          ("Talent", "The right faces for each idea"), ("Filming", "Photo, video, drone and podcast"), ("Editing", "Cut for every platform"),
-         ("Publishing", "Posted and managed on your accounts"), ("Analytics", "What works, fed into the next round")]
+         ("Delivery", "Ready to post, with hooks, captions and thumbnails"), ("Analytics", "What sells, plus SEO, fed into the next round")]
 
 # ---------------------------------------------------------------- shared pieces
 def nav(cur):
@@ -205,14 +173,14 @@ rows = "".join(f'<li class="sr" data-bg="{COLORS[k % 6][0]}" data-fg="{COLORS[k 
 SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
   <p class="k">Services</p>
   <h1 class="split ph-t">Everything <em>social.</em></h1>
-  <p class="lede">Strategy, talent, filming, editing, publishing and analytics. Hand us the whole department, or just the piece you need.</p>
+  <p class="lede">Strategy, talent, filming, editing, hooks and captions, SEO and analytics. Take the full team, or just the piece you need.</p>
   <a class="btn" href="#handover">See how it works</a>
 </div>
 <div class="sv-marq" id="svm" aria-hidden="true"><div class="mrow"><div class="tr">{w1}</div><div class="tr">{w1}</div></div><div class="mrow r"><div class="tr">{w2}</div><div class="tr">{w2}</div></div></div>
 </section>
 <section class="sec ho" id="handover"><div class="wrap ho-g">
   <div class="ho-l">
-    <p class="k rv">How much do you hand over?</p>
+    <p class="k rv">How much do you need?</p>
     <h2 class="rv">One piece, or <em>everything.</em></h2>
     <p class="s rv" id="hoText"></p>
     <div class="ho-ctl rv">
@@ -294,8 +262,8 @@ SV_JS = r'''
   function hset(){var v=+ho.value;ho.style.setProperty('--f',((v-1)/7*100)+'%');hoN.textContent=v;
     dps.forEach(function(d,i){d.classList.toggle('on',i<v);d.style.setProperty('--d',Math.abs(i-v))});
     hoName.textContent=v===8?'Full takeover':v===1?'Just one piece':'Your custom crew';
-    hoText.textContent=v===8?'Your entire social media department, run by LAMENEE from strategy to analytics. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
-    hoBtn.textContent=v===8?'Start with a full takeover':'Start with your crew'}
+    hoText.textContent=v===8?'Your full content team, from strategy to analytics, built to grow your sales. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
+    hoBtn.textContent=v===8?'See the packages':'Start with your crew'}
   ho.addEventListener('input',hset);hset();
   var sp=$('#sprev'),spc=$('.spc',sp),px=0,py=0,cx=0,cy=0;
   $$('.sr').forEach(function(r,i){var b=$('.sr-b',r);
@@ -318,13 +286,20 @@ TL_BODY = f'''<section class="pgh tl-hero"><div class="wrap">
 </div>
 <div class="ring-wrap" id="ringWrap" aria-label="Talent types" role="img"><div class="ring" id="ring">{ring}</div></div>
 </section>
-<section class="sec ro" id="roster"><div class="wrap">
-  <p class="k rv">The roster</p><h2 class="rv">Who's on <em>the team.</em></h2>
-  <div class="filters rv" role="group" aria-label="Filter talent"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="on" aria-pressed="false">On camera</button><button type="button" data-f="be" aria-pressed="false">Behind the camera</button><button type="button" data-f="mg" aria-pressed="false">Running it</button></div>
-  <div class="rgrid" id="rgrid">{cards}</div>
+<section class="sec tm"><div class="wrap">
+  <p class="k rv">Your dedicated team</p><h2 class="rv">Every client gets <em>a team.</em></h2>
+  <div class="tm-g">
+    <div class="role rv">{icon('people')}<p class="k">Behind the camera</p><h3>Your team</h3><p>Every team has social media managers, copywriters, creative directors, content strategists, editors, videographers, photographers and producers, all invested in your growth.</p></div>
+    <div class="role rv">{icon('person')}<p class="k">On camera</p><h3>Your talent</h3><p>Models, actors, comedians, influencers, sports stars, dancers and more, depending on what fits your brand.</p></div>
+  </div>
 </div></section>
 ''' + cta("One point of contact", "Your whole crew, <em>one call away.</em>")
 TL_CSS = r'''
+.tm-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:46px}
+.role{border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;gap:10px;align-content:start}
+.role svg{width:32px;height:32px;fill:none;stroke:var(--rose);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.role .k{margin:0}.role h3{font:400 2.4rem/1 var(--serif)}.role p:not(.k){margin:0;color:var(--mut)}
+@media (max-width:760px){.tm-g{grid-template-columns:1fr}}
 .tl-hero{padding-bottom:40px}
 .ring-wrap{position:relative;height:clamp(330px,46vh,460px);margin-top:20px;perspective:1500px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ring-wrap:active{cursor:grabbing}
@@ -367,124 +342,8 @@ TL_JS = r'''
     c.addEventListener('pointerleave',function(){c.style.setProperty('--tx','0deg');c.style.setProperty('--ty','0deg')})});
 '''
 
-# ================================================================ STUDIO
-def meter():
-    return '<div class="meter" aria-hidden="true">' + "".join(f'<i class="{"r" if k < 2 else "y" if k < 5 else ""}"></i>' for k in range(14)) + '</div>'
-faders = "".join(f'<div class="fd"><span class="lbl">{n}</span><div class="row2"><div class="fslot"><input type="range" min="0" max="100" value="{v}" aria-label="{n} level"></div>{meter()}</div><span class="val">{v}</span></div>'
-                 for n, v in [("Host", 80), ("Guest", 64), ("Music", 38), ("Room", 22)])
-MK = [("Video podcasts", "Multi-camera shows, lit and mic'd like a broadcast.", "film"), ("Audio podcasts", "Clean, professional sound for every episode.", "pod"),
-      ("Interviews", "Founders, guests and experts, filmed in a set built for talking.", "mic"), ("Clips for social", "Every recording cut into vertical clips for every platform.", "cut")]
-mks = "".join(f'<article class="mk rv">{icon(ic)}<div><h3>{t}</h3><p>{d}</p></div></article>' for t, d, ic in MK)
-CLIPS = ["Best moment", "Hot take", "Guest story", "The big laugh", "Quick tip", "Behind the mic"]
-segs = "".join('<i class="seg"></i>' for _ in CLIPS)
-slots = "".join('<i class="slot"></i>' for _ in CLIPS)
-clips = "".join(f'<div class="clip" style="--bg:{COLORS[k % 6][0]};--fg:{COLORS[k % 6][1]}"><b>CLIP {k + 1:02d}</b><span>{c}</span></div>' for k, c in enumerate(CLIPS))
-ST_BODY = f'''<section class="pgh st-hero dark"><div class="wrap st-g">
-  <div>
-    <p class="k">The studio</p>
-    <h1 class="split ph-t">The studio is <em>ours.</em></h1>
-    <p class="lede">A professional podcast and production studio, in house. Cameras, lights and sound, ready when you are. Try the board.</p>
-    <button type="button" class="onair-btn" id="onair" aria-pressed="false"><i></i><span>Go on air</span></button>
-  </div>
-  <div class="console">
-    <div class="scope"><canvas id="scope" aria-hidden="true"></canvas><span class="sign">ON AIR</span><span class="tc2" id="tc2">00:00:00:00</span></div>
-    <div class="faders">{faders}</div>
-  </div>
-</div></section>
-<section class="sec mkk"><div class="wrap">
-  <p class="k rv">Made in the studio</p><h2 class="rv">Press record, <em>we do the rest.</em></h2>
-  <div class="mkg">{mks}</div>
-</div></section>
-<section class="cut" id="cut"><div class="cut-pin"><div class="wrap">
-  <p class="k">One session</p><h2>One recording. <em>A month of posts.</em></h2>
-  <div class="cut-stage" id="cutStage"><div class="ep" id="ep"><span class="epl">Full episode</span>{segs}</div><div class="slots" id="slots">{slots}</div>{clips}</div>
-</div></div></section>
-''' + cta("The studio is ours", "Book a session. <em>Leave with a month of content.</em>")
-ST_CSS = r'''
-.st-hero{padding-bottom:110px}
-.st-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
-.onair-btn{margin-top:30px;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;border:1px solid rgba(246,239,232,.3);background:transparent;color:var(--cream);
-  font:500 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .4s}
-.onair-btn i{width:10px;height:10px;border-radius:50%;background:#5a3a3a;transition:background .3s,box-shadow .3s}
-.live .onair-btn{background:#b4233c;border-color:#b4233c;box-shadow:0 0 40px -6px rgba(255,59,48,.7)}
-.live .onair-btn i{background:#ff3b30;box-shadow:0 0 12px #ff3b30;animation:blink 1.2s infinite}
-.console{position:relative;border-radius:28px;background:linear-gradient(180deg,#1c1916,#121110);border:1px solid rgba(246,239,232,.12);padding:22px;
-  box-shadow:0 50px 100px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
-.scope{position:relative;height:170px;border-radius:16px;background:#0b0a09;overflow:hidden;border:1px solid rgba(246,239,232,.08)}
-.scope canvas{position:absolute;inset:0;width:100%;height:100%}
-.sign{position:absolute;left:14px;top:12px;font:500 10px var(--sans);letter-spacing:.26em;color:rgba(246,239,232,.35);padding:5px 8px;border:1px solid rgba(246,239,232,.2);border-radius:6px;transition:color .3s,border-color .3s,box-shadow .3s,background .3s}
-.live .sign{color:#fff;background:#b4233c;border-color:#ff6b7f;box-shadow:0 0 24px rgba(255,59,48,.6)}
-.tc2{position:absolute;right:14px;top:12px;font:500 11px "Courier New",monospace;color:rgba(246,239,232,.6)}
-.faders{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.fd{display:grid;justify-items:center;gap:10px;padding:14px 0 12px;border-radius:16px;background:rgba(246,239,232,.03);border:1px solid rgba(246,239,232,.06)}
-.fd .lbl{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,232,.55)}
-.fd .row2{display:flex;gap:10px;align-items:center;height:170px}
-.fslot{position:relative;width:34px;height:170px}
-.fslot::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:4px;margin-left:-2px;border-radius:4px;background:#050505;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
-.fslot input{position:absolute;left:50%;top:50%;width:170px;height:34px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:ns-resize;touch-action:none}
-.fslot input::-webkit-slider-runnable-track{height:34px;background:transparent}
-.fslot input::-moz-range-track{height:34px;background:transparent}
-.fslot input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:34px;border-radius:6px;background:linear-gradient(90deg,#d9d2c8,#f6efe8 45%,#bdb5aa);box-shadow:0 6px 14px rgba(0,0,0,.6),inset -2px 0 0 #8f8172}
-.fslot input::-moz-range-thumb{width:22px;height:34px;border-radius:6px;border:0;background:linear-gradient(90deg,#d9d2c8,#f6efe8 45%,#bdb5aa)}
-.meter{display:grid;gap:3px;width:8px;height:150px;grid-template-rows:repeat(14,1fr)}
-.meter i{border-radius:2px;background:rgba(246,239,232,.08)}
-.meter i.l{background:#8fbf8a}.meter i.l.y{background:#e6c35c}.meter i.l.r{background:#ff4d5e}
-.fd .val{font:500 11px "Courier New",monospace;color:rgba(246,239,232,.6)}
-.mkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:46px}
-.mk{border:1px solid var(--line);border-radius:22px;padding:26px;min-height:240px;display:grid;align-content:space-between;gap:20px;transition:box-shadow .45s,background .45s,color .45s,opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
-.mk svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.mk h3{font:400 1.75rem/1.05 var(--serif);margin:0}.mk p{color:var(--mut);margin:10px 0 0!important;font-size:1.02em!important}
-@media (hover:hover){.mk:hover{background:var(--ink);color:var(--cream)}.mk:hover p{color:rgba(246,239,232,.65)}.mk:hover svg{color:var(--rose2)}}
-.cut{height:260svh;position:relative;background:var(--cream2)}
-.cut-pin{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding-top:60px;box-sizing:border-box;overflow:hidden}
-.cut h2{margin-top:10px}
-.cut-stage{position:relative;margin-top:clamp(20px,4vh,40px)}
-.ep{position:relative;display:flex;gap:4px;height:64px;border-radius:14px;padding:6px;background:var(--cream);border:1px solid var(--line)}
-.ep .seg{flex:1;border-radius:9px;background:repeating-linear-gradient(90deg,rgba(11,11,11,.2) 0 2px,transparent 2px 6px);opacity:.6}
-.epl{position:absolute;left:14px;top:-22px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:clamp(24px,5vh,44px) auto 0;width:min(100%,calc((100svh - 330px) * 9 / 16 * 6 + 60px))}
-.slot{aspect-ratio:9/16;border-radius:16px;border:1px dashed rgba(11,11,11,.18)}
-.clip{position:absolute;left:0;top:0;border-radius:12px;background:var(--bg);color:var(--fg);overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);will-change:transform}
-.clip::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,rgba(255,255,255,.18),transparent 60%)}
-.clip b{position:absolute;left:10px;top:10px;font:500 9px var(--sans);letter-spacing:.2em;opacity:var(--o,0)}
-.clip span{position:absolute;left:10px;right:10px;bottom:12px;font:300 clamp(.9rem,1.4vw,1.2rem)/1.1 var(--serif);font-style:italic;opacity:var(--o,0)}
-@media (max-width:860px){.st-g{grid-template-columns:1fr}.mkg{grid-template-columns:repeat(2,minmax(0,1fr))}.fd .row2,.fslot{height:130px}.fslot input{width:130px}.meter{height:118px}
-  .slots{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,calc((100svh - 380px) * 9 / 16 * 3 / 2 + 30px))}}
-@media (max-width:520px){.mkg{grid-template-columns:1fr}.faders{gap:6px}.console{padding:14px}}
-'''
-ST_JS = r'''
-  var cv=$('#scope'),g=cv.getContext('2d'),fds=$$('.fslot input'),mts=$$('.meter'),live=false,t0=performance.now(),tc=$('#tc2'),recStart=0,dpr=Math.min(devicePixelRatio||1,2);
-  function cs(){var r=cv.getBoundingClientRect();cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr)}cs();addEventListener('resize',cs);
-  $('#onair').addEventListener('click',function(){live=!live;document.documentElement.classList.toggle('live',live);this.setAttribute('aria-pressed',String(live));
-    $('span',this).textContent=live?'On air':'Go on air';if(live)recStart=performance.now()});
-  fds.forEach(function(f){f.addEventListener('input',function(){f.closest('.fd').querySelector('.val').textContent=f.value})});
-  var svis=true,fc=0;new IntersectionObserver(function(es){svis=es[0].isIntersecting}).observe(cv);
-  function draw(now){requestAnimationFrame(draw);if(!svis)return;var t=reduce?1:(now-t0)/1000,W=cv.width,H=cv.height,v=fds.map(function(f){return f.value/100});
-    g.clearRect(0,0,W,H);g.strokeStyle='rgba(246,239,232,.06)';g.lineWidth=1;
-    for(var gx=0;gx<W;gx+=W/12){g.beginPath();g.moveTo(gx,0);g.lineTo(gx,H);g.stroke()}g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
-    var amp=(live?1:.5)*H*.36,col=live?'255,96,116':'246,239,232';
-    [[0,1,2],[1,.5,1],[2,.25,1]].forEach(function(L){g.beginPath();for(var x=0;x<=W;x+=3*dpr){var u=x/W*Math.PI*2,lag=L[0]*.35,
-      y=H/2+amp*(v[0]*Math.sin(u*3+t*4.1-lag)*.5*Math.sin(t*1.7+u)+v[1]*Math.sin(u*5-t*3.3-lag)*.35*Math.cos(t*.9)+v[2]*Math.sin(u*1.5+t*1.2-lag)*.4+v[3]*Math.sin(u*23+t*9)*.12)*Math.sin(Math.PI*x/W)*(1-L[0]*.2);
-      if(x===0)g.moveTo(x,y);else g.lineTo(x,y)}g.strokeStyle='rgba('+col+','+L[1]+')';g.lineWidth=L[2]*dpr;g.stroke()});
-    if((fc++)%3===0)mts.forEach(function(m,i){var lv=Math.round(v[i]*(live?1:.62)*14*(.72+.28*Math.abs(Math.sin(t*(5+i)+i)))),s=m.children;for(var k=0;k<s.length;k++)s[k].classList.toggle('l',(s.length-1-k)<lv)});
-    if(live){var ms=now-recStart,sec=Math.floor(ms/1000),fr=Math.floor(ms/1000*30)%30,pad=function(x){return String(x).padStart(2,'0')};
-      tc.textContent=pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60)+':'+pad(fr)}}
-  requestAnimationFrame(draw);
-  var cut=$('#cut'),stage=$('#cutStage'),sg=$$('.seg'),sl=$$('.slot'),cl=$$('.clip'),A=[],B=[];
-  function cm(){var o=stage.getBoundingClientRect();A=sg.map(function(e){var r=e.getBoundingClientRect();return [r.left-o.left,r.top-o.top,r.width,r.height]});
-    B=sl.map(function(e){var r=e.getBoundingClientRect();return [r.left-o.left,r.top-o.top,r.width,r.height]});
-    cl.forEach(function(c,i){if(B[i]){c.style.width=B[i][2]+'px';c.style.height=B[i][3]+'px'}})}
-  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
-  function cp(){if(!A.length)cm();var r=cut.getBoundingClientRect(),p=reduce?1:Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));
-    cl.forEach(function(c,i){var t=ease(Math.max(0,Math.min(1,(p-.08-i*.07)/.4))),a=A[i],b=B[i];if(!a||!b)return;
-      var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t-Math.sin(Math.PI*t)*80,w=a[2]+(b[2]-a[2])*t,h=a[3]+(b[3]-a[3])*t;
-      c.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+(Math.sin(Math.PI*t)*(i%2?6:-6)).toFixed(2)+'deg) scale('+(w/b[2]).toFixed(4)+','+(h/b[3]).toFixed(4)+')';c.style.setProperty('--o',Math.max(0,t*1.6-.6).toFixed(2))})}
-  addEventListener('resize',function(){cm();cp()});var cq=false;addEventListener('scroll',function(){if(!cq){cq=true;requestAnimationFrame(function(){cq=false;cp()})}},{passive:true});addEventListener('load',function(){cm();cp()});
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){cm();cp()});cm();cp();
-'''
-
 # ================================================================ WORK
-FS = [(FORMATS[i], tag) for i, tag in [(0, "On the street"), (1, "Comedy"), (2, "Our studio"), (3, "Aerial"), (4, "Campaign"), (6, "Film"), (8, "Live now"), (10, "Production")]]
+FS = [(FORMATS[i], tag) for i, tag in [(0, "On the street"), (1, "UGC"), (2, "Film"), (3, "Podcast"), (4, "Lifestyle"), (6, "Entertainment"), (7, "Product"), (11, "Exotic")]]
 frames = "".join(f'''<article class="fr" style="--bg:{COLORS[k % 6][0]};--fg:{COLORS[k % 6][1]}"><div class="film"><div class="fi">
   <span class="fn">{k + 1:02d}</span><span class="ftag">{tag}</span><div class="ft2"><h3>{f[0]}</h3><p>{f[1]}</p></div><span class="play" aria-hidden="true"></span><span class="fbar"><i></i></span>
 </div></div></article>''' for k, (f, tag) in enumerate(FS))
@@ -495,11 +354,11 @@ WK_BODY = f'''<section class="pgh wk-hero"><div class="wrap">
 </div></section>
 <section class="fs" id="fs"><div class="fs-pin">
   <div class="fs-top wrap"><p class="k">The reel</p><p class="fs-c"><b id="fsN">01</b> / {len(FS):02d}</p></div>
-  <div class="fs-track" id="fsTrack"><div class="fs-intro"><h2>Every format, <em>made here.</em></h2><p>Street interviews to brand films, made by one team and run on your accounts.</p></div>{frames}</div>
+  <div class="fs-track" id="fsTrack"><div class="fs-intro"><h2>Every format, <em>made here.</em></h2><p>Street interviews to cinematic videos, made by one team.</p></div>{frames}</div>
   <div class="fs-bar wrap"><span><i id="fsBar"></i></span></div>
 </div></section>
 <section class="sec nv"><div class="wrap">
-  <p class="k rv">Trusted by</p><p class="nv-logo rv">Novig</p><p class="s rv">Proud to create with Novig. Your brand could be next.</p>
+  <p class="k rv">Trusted by</p><div class="nv-logo rv">{NOVIG}</div><p class="s rv">Novig and ten other brands trust us with their content. Your brand could be next.</p>
 </div></section>
 ''' + cta("Your brand next", "Let's make something <em>worth watching.</em>")
 WK_CSS = r'''
@@ -528,6 +387,7 @@ WK_CSS = r'''
 .fbar i{display:block;height:100%;width:30%;background:currentColor;animation:pl 6s linear infinite}
 .fs-bar span{display:block;height:2px;background:var(--line);position:relative}.fs-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--rose);width:100%;transform-origin:left;transform:scaleX(0)}
 .nv{text-align:center}.nv .s{margin-inline:auto}
+.nv-logo img{height:clamp(50px,8vw,90px);width:auto;margin:0 auto;display:block}.nv-logo .logo{font:inherit}
 .nv-logo{font:500 clamp(3.4rem,11vw,9rem)/1.2 var(--sans)!important;letter-spacing:.3em;text-transform:uppercase;margin:22px 0 10px!important;padding:0 0 .08em .3em;
   background:linear-gradient(100deg,var(--ink) 42%,var(--rose) 50%,var(--ink) 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
@@ -560,6 +420,15 @@ AB_BODY = f'''<section class="pgh ab-hero"><div class="wrap">
   </div>
   <div class="dgv"><svg id="dsvg" viewBox="0 0 640 560" role="img" aria-label="Without LAMENEE, your business deals with eight separate vendors. With LAMENEE, one line connects you to all of them."></svg></div>
 </div></section>
+<section class="sec pa2 dark"><div class="wrap pa-g">
+  <div><p class="k rv">A personalized approach</p><h2 class="rv">No one-size-fits-<em>all.</em></h2></div>
+  <div><p class="s rv">At LAMENEE we don't believe in one-size-fits-all content. Every client has their own dedicated team, invested in their growth, taking the time to understand your brand, find the opportunities and create content that feels authentic while serving a bigger business goal.</p>
+  <p class="s rv">We aren't simply promising a set number of videos per month. We are here to understand your customers and what makes them buy.</p></div>
+</div></section>
+<section class="sec pr"><div class="wrap">
+  <p class="k rv">In the press</p>
+  <a class="press2 rv" href="{FORBES}" target="_blank" rel="noopener"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes.</span><span class="pa">Read the article</span></a>
+</div></section>
 <section class="sec vs"><div class="wrap">
   <p class="k rv">Our vision</p>
   <p class="lit vis">To become the go-to creative partner for businesses of all sizes, providing everything they need to create, entertain, market and grow.</p>
@@ -569,6 +438,14 @@ AB_BODY = f'''<section class="pgh ab-hero"><div class="wrap">
 </section>
 ''' + cta("You run your business", "We handle <em>your social media.</em>")
 AB_CSS = r'''
+.pa-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.pa2 .s{color:rgba(246,239,232,.75);max-width:560px}
+.press2{display:flex;align-items:center;gap:26px;margin-top:26px;padding:30px 34px;border-radius:24px;border:1px solid var(--line);text-decoration:none;transition:border-color .3s,background .3s}
+.press2:hover{border-color:var(--rose);background:rgba(255,255,255,.4)}
+.press2 .pf{font:600 clamp(2.2rem,4vw,3rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.press2 .pt{flex:1;font:400 clamp(1.3rem,2vw,1.7rem)/1.25 var(--serif)}
+.press2 .pa{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+@media (max-width:760px){.pa-g{grid-template-columns:1fr}.press2{flex-wrap:wrap;gap:12px 18px}.press2 .pt{flex-basis:100%;order:3}}
 .dg-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
 .tog{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin-top:32px;padding:5px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.45)}
 .tog button{position:relative;z-index:1;border:0;background:none;padding:13px 20px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:color .4s;white-space:nowrap}
@@ -615,33 +492,95 @@ AB_JS = r'''
     lns.forEach(function(l){l.style.setProperty('--x',(reduce?0:(+l.dataset.d)*(p-.5)*innerWidth*.35).toFixed(1)+'px')})}lx();addEventListener('scroll',lx,{passive:true});
 '''
 
-# ================================================================ CONTACT
-chips = "".join(f'<label class="fc"><input type="checkbox" name="fmt" value="{f[0]}"><span>{f[0]}</span></label>' for f in FORMATS)
+# ================================================================ CONTACT (packages from LAMENEE's PDF, then the brief)
+SHARED = ['Models, creators, actors, comedians, talent provided', 'Content ideation and strategy', 'Professional filming using multiple high end camera systems and drone footage capabilities', 'Full video editing', 'Hooks, captions and thumbnails', 'Trend based and viral content concepts', 'Street interviews and on site activations', 'Script and hook development', 'Experience focused content', 'Fast content turnaround', 'Ready to post deliverables', 'Ongoing creative support', 'Exotic boats and cars content capabilities', 'Custom UGC and skit content', 'Influencer and celebrity collaboration concepts and contacts', 'End to end production']
+PKGS = [("LAMENEE 1", "$26,000", "", [("180+", "short form videos (6+ posts a day)"), ("2", "cinematic videos"), ("3", "full podcasts, 30+ podcast clips"), ("4", "photo shoots")]),
+        ("LAMENEE 2", "$12,500", "Most popular", [("90+", "short form videos (3+ posts a day)"), ("1", "cinematic video"), ("1", "full podcast, 10+ podcast clips"), ("2", "photo shoots")]),
+        ("LAMENEE 3", "$5,000", "", [("60+", "short form videos (2+ posts a day)")])]
+pk_cards = "".join(f'''<article class="pk{' pop' if tag else ''}"><div class="pk-top"><h3>{n}</h3>{f'<span class="pk-tag">{tag}</span>' if tag else ''}</div>
+  <p class="pk-p"><b>{price}</b><span>per month</span></p><ul class="pk-l">{"".join(f'<li><b>{q}</b> {t}</li>' for q, t in items)}<li class="pk-all">Plus everything included in every package</li></ul>
+  <button type="button" class="btn{'' if tag else ' ghost'}" data-pk="{n}">Choose {n}</button></article>''' for n, price, tag, items in PKGS)
+inc = "".join(f'<li>{t}</li>' for t in SHARED)
 whens = "".join(f'<label class="opt2"><input type="radio" name="when" value="{w}"><span class="ot">{w}</span></label>' for w in ["As soon as possible", "This month", "Next month", "Just exploring"])
-CT_BODY = f'''<section class="pgh ct"><div class="wrap ct-g">
+pk_opts = "".join(f'<label class="opt2"><input type="radio" name="need" value="{n}"><span class="ot">{n}</span><span class="od">{d}</span></label>'
+                  for n, d in [("LAMENEE 1", "$26,000 per month"), ("LAMENEE 2", "$12,500 per month · Most popular"), ("LAMENEE 3", "$5,000 per month"), ("Custom package", "Built around your goals")])
+chips = "".join(f'<label class="fc"><input type="checkbox" name="fmt" value="{f[0]}"><span>{f[0]}</span></label>' for f in FORMATS)
+CT_BODY = f'''<section class="pgh pkh" id="packages"><div class="wrap">
+  <p class="k">Packages</p>
+  <h1 class="split ph-t">Pick your <em>package.</em></h1>
+  <p class="lede">All packages are based on monthly pricing and execution. Every one is a starting point, tailored to your brand, your audience and your goals.</p>
+  <div class="pk-g">{pk_cards}</div>
+  <div class="pk-c rv"><div><p class="k">Custom packages</p><h3>Built around <em>your goals.</em></h3><p>Tell us what you're looking for, and we'll create a strategy that will reach your goals. Services, production frequency, deliverables and creative direction can all be adjusted.</p></div>
+    <button type="button" class="btn" data-pk="Custom package">Build a custom package</button></div>
+</div></section>
+<section class="sec incs"><div class="wrap">
+  <p class="k rv">Included in every package</p><h2 class="rv">Everything, <em>end to end.</em></h2>
+  <ul class="inc rv">{inc}</ul>
+</div></section>
+<section class="sec dark mp"><div class="wrap mp-g">
+  <div><p class="k rv">More than a package</p><h2 class="rv">A <em>partnership.</em></h2></div>
+  <div>
+    <p class="s rv">Our most popular packages are designed for brands looking to build a consistent presence, increase visibility, and turn viral videos into a substantial number of new customers.</p>
+    <p class="s rv">Every client gets an approach tailored to their brand, audience, industry and goals. Every team includes social media managers, copywriters, creative directors, content strategists, editors, videographers, photographers and producers, and handles all creative concepts, production, editing, distribution and performance analysis, working closely with you the whole way.</p>
+    <p class="s rv">Our goal isn't simply to create content. It's to build a recognizable brand, capture attention, cultivate an audience, and turn that attention into measurable growth.</p>
+  </div>
+</div></section>
+<section class="sec ct" id="brief"><div class="wrap ct-g">
   <div class="ct-l">
     <p class="k">Contact</p>
-    <h1 class="split ph-t">Let's <em>talk.</em></h1>
-    <p class="lede">Tell us what your brand needs. It takes about a minute.</p>
-    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Need</dt><dd data-b="need">Not chosen yet</dd></div><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
+    <h2 class="ph-t ct-t">Let's <em>talk.</em></h2>
+    <p class="lede">Tell us what your brand needs. It takes about a minute, and it goes straight to our team.</p>
+    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Package</dt><dd data-b="need">Not chosen yet</dd></div><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
   </div>
   <form class="wiz" id="wiz" novalidate>
     <div class="wz-head"><p class="wz-n" id="wzn">Step 1 of 4</p><div class="wz-bar"><i id="wzbar"></i></div></div>
-    <fieldset class="wz" data-s="0"><legend>What do you need?</legend><div class="opts2">
-      <label class="opt2"><input type="radio" name="need" value="Full takeover"><span class="ot">Full takeover</span><span class="od">Your whole social media department, run by LAMENEE.</span></label>
-      <label class="opt2"><input type="radio" name="need" value="À la carte"><span class="ot">À la carte</span><span class="od">Just the pieces you need, from one editor to a full shoot.</span></label></div></fieldset>
-    <fieldset class="wz" data-s="1"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like.</p><div class="fchips">{chips}</div></fieldset>
+    <fieldset class="wz" data-s="0"><legend>Which package interests you?</legend><div class="opts2">{pk_opts}</div></fieldset>
+    <fieldset class="wz" data-s="1"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips">{chips}</div></fieldset>
     <fieldset class="wz" data-s="2"><legend>When do you want to start?</legend><div class="opts2">{whens}</div></fieldset>
     <fieldset class="wz" data-s="3"><legend>Your details</legend><div class="fgrid">
       <label>Name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
       <label class="full">Email<input type="email" name="email" required autocomplete="email"></label>
       <label class="full">Anything else?<textarea name="msg" rows="4"></textarea></label></div></fieldset>
     <div class="wz-nav"><button type="button" class="btn ghost" id="wzb">Back</button><button type="button" class="btn" id="wzf">Next</button></div>
-    <div class="wz-done" id="wzdone" hidden><p class="dn-t">Thank you.</p><p>Your brief is ready. This is a preview, so nothing was sent yet: the form gets connected to LAMENEE's inbox when the site goes live.</p></div>
+    <p class="wz-err" id="wzerr" role="alert" hidden>That did not go through. Please try again, or email partnerships@lamenee.com.</p>
+    <div class="wz-done" id="wzdone" hidden><p class="dn-t">Thank you.</p><p>Your brief is on its way to the LAMENEE team. We will be in touch soon.</p></div>
   </form>
 </div></section>
+<section class="band"><p>Built to capture attention. <em>Designed to drive growth.</em></p></section>
 '''
 CT_CSS = r'''
+.pk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;align-items:stretch}
+.pk{border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;gap:18px;background:rgba(255,255,255,.35);transition:box-shadow .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pk.pop{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pk-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pk h3{font:400 2rem/1 var(--serif)}
+.pk-tag{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--rose);color:#fff}
+.pk-p{margin:0!important;display:flex;align-items:baseline;gap:10px}
+.pk-p b{font:200 clamp(2.6rem,4vw,3.4rem)/1 var(--sans);letter-spacing:-.03em}
+.pk-p span{font:500 11px var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.pk-l{list-style:none;margin:0;padding:0;display:grid;gap:0;flex:1}
+.pk-l li{padding:12px 0;border-top:1px solid var(--line);font-size:1.05em!important}
+.pk.pop .pk-l li{border-color:rgba(246,239,232,.14)}
+.pk-l li b{font:400 1.25em var(--sans);color:var(--rose)}.pk.pop .pk-l li b{color:var(--rose2)}
+.pk-l .pk-all{font-style:italic;opacity:.7}
+.pk .btn{justify-content:center}.pk.pop .btn{background:var(--cream);color:var(--ink)}
+.pk-c{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:14px;padding:32px;border-radius:26px;border:1px solid var(--line)}
+.pk-c .k{margin:0}.pk-c h3{font:400 clamp(2rem,3.4vw,2.8rem)/1.05 var(--serif);margin:10px 0}.pk-c h3 em{color:var(--rose)}.pk-c p:not(.k){margin:0;color:var(--mut);max-width:60ch}
+.pk-c .btn{flex:none}
+.incs{background:var(--cream2)}
+.inc{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.inc li{border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;background:var(--cream);font-size:1.05em!important;line-height:1.3}
+.inc li::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-bottom:14px}
+.mp-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
+.mp .s{color:rgba(246,239,232,.75);max-width:600px}
+.ct{padding-top:120px}.ct-t{font-size:clamp(3.4rem,8vw,7rem)!important}
+.wz-err{margin:14px 0 0!important;color:var(--rose)}
+.band{background:var(--ink);color:var(--cream);text-align:center;padding:90px max(22px,env(safe-area-inset-left))}
+.band p{margin:0 auto!important;max-width:20ch;font:300 clamp(2.2rem,5vw,4.4rem)/1.05 var(--serif)!important}.band em{color:var(--rose2)}
+@media (hover:hover){.pk:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(232,96,122,.55),0 0 34px -4px rgba(232,96,122,.45),0 24px 60px -24px rgba(180,35,60,.55)}}
+@media (max-width:1000px){.pk-g{grid-template-columns:1fr}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-c{flex-direction:column;align-items:flex-start}}
+@media (max-width:860px){.mp-g{grid-template-columns:1fr}}
+@media (max-width:480px){.inc{grid-template-columns:1fr}}
 .ct-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,90px);align-items:start}
 .brief{margin-top:40px;padding:24px 26px;border-radius:22px;background:var(--ink);color:var(--cream)}
 .brief .k{color:rgba(246,239,232,.55);margin:0 0 12px}
@@ -691,29 +630,92 @@ CT_JS = r'''
   var wiz=$('#wiz'),steps=$$('.wz',wiz),cur=0,bar=$('#wzbar'),wn=$('#wzn'),bk=$('#wzb'),fw=$('#wzf'),bs={need:$('[data-b="need"]'),fmt:$('[data-b="fmt"]'),when:$('[data-b="when"]')};
   function val(n){var c=wiz.querySelector('input[name="'+n+'"]:checked');return c?c.value:''}
   function fmts(){return $$('input[name="fmt"]:checked',wiz).map(function(i){return i.value})}
-  function ok(){if(cur===0)return !!val('need');if(cur===1)return val('need')==='Full takeover'||fmts().length>0;if(cur===2)return !!val('when');
+  function ok(){if(cur===0)return !!val('need');if(cur===1)return true;if(cur===2)return !!val('when');
     var e=wiz.elements;return !!(e.name.value.trim()&&e.email.value.trim()&&e.email.checkValidity())}
   function sum(){var n=val('need'),f=fmts(),w=val('when');
     bs.need.textContent=n||'Not chosen yet';bs.need.classList.toggle('set',!!n);
-    bs.fmt.textContent=f.length?f.join(', '):(n==='Full takeover'?'All of them':'Not chosen yet');bs.fmt.classList.toggle('set',!!f.length||n==='Full takeover');
+    bs.fmt.textContent=f.length?f.join(', '):'Not chosen yet';bs.fmt.classList.toggle('set',!!f.length);
     bs.when.textContent=w||'Not chosen yet';bs.when.classList.toggle('set',!!w);
     $$('.opt2',wiz).forEach(function(l){l.classList.toggle('sel',$('input',l).checked)});fw.disabled=!ok()}
   function go(i,back){steps.forEach(function(s){s.classList.remove('on','back')});cur=i;if(back)steps[cur].classList.add('back');steps[cur].classList.add('on');
     bar.style.width=((cur+1)/steps.length*100)+'%';wn.textContent='Step '+(cur+1)+' of '+steps.length;bk.style.visibility=cur?'visible':'hidden';
     fw.textContent=cur===steps.length-1?'Send brief':'Next';
-    if(cur===1)$('.hint',wiz).textContent=val('need')==='Full takeover'?'A full takeover covers all of them. Pick any you want to start with, or skip.':'Pick as many as you like.';
     sum();var f=$('input[type="text"],input:not([type]),input[type="email"]',steps[cur]);if(f&&fine)setTimeout(function(){f.focus({preventScroll:true})},300)}
   wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===0||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
-  fw.addEventListener('click',function(){if(!ok())return;if(cur<steps.length-1){go(cur+1);return}
-    steps.forEach(function(s){s.classList.remove('on')});$('.wz-nav',wiz).hidden=true;$('.wz-head',wiz).hidden=true;$('#wzdone').hidden=false});
+  var sending=false;
+  fw.addEventListener('click',function(){if(!ok()||sending)return;if(cur<steps.length-1){go(cur+1);return}
+    var e=wiz.elements,d={package:val('need'),formats:fmts().join(', ')||'-',start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
+    sending=true;fw.textContent='Sending...';$('#wzerr').hidden=true;
+    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.package+')',d).then(function(sent){sending=false;
+      if(!sent){fw.textContent='Send brief';$('#wzerr').hidden=false;return}
+      steps.forEach(function(s){s.classList.remove('on')});$('.wz-nav',wiz).hidden=true;$('.wz-head',wiz).hidden=true;$('#wzdone').hidden=false})});
+  /* "Choose" on a package card picks it in the brief and goes there */
+  $$('[data-pk]').forEach(function(b){b.addEventListener('click',function(){var r=wiz.querySelector('input[name="need"][value="'+b.dataset.pk+'"]');if(r)r.checked=true;go(1);
+    $('#brief').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})});
   bk.addEventListener('click',function(){if(cur>0)go(cur-1,true)});
   wiz.addEventListener('submit',function(e){e.preventDefault();fw.click()});
   go(0);
 '''
 
-page("lamenee-services", "Services | LAMENEE", "Full social media takeovers or just the piece you need: street interviews, comedy, podcasts, drone, campaigns, creators and more.", SV_BODY, SV_CSS, SV_JS)
+# ================================================================ CAREERS
+ROLES = [("Street interviewer", "On camera", "mic", "Host our street interviews and on site activations. You're quick, funny and easy to talk to, and you can get real answers out of strangers."),
+         ("Cinematic photographer", "Behind the camera", "camera", "Shoot cinematic photos and video for brands on high end camera systems. You have an eye for light, framing and a premium look."),
+         ("Short form video editor", "Post production", "cut", "Cut short form videos for TikTok, Reels and Shorts. You know hooks, pacing, captions and trends, and you work fast."),
+         ("Long form video editor", "Post production", "film", "Edit full podcasts, cinematic videos and long form content into finished pieces that hold attention from start to finish.")]
+role_cards = "".join(f'''<article class="jr rv">{icon(ic)}<div class="jr-t"><p class="k">{cat}</p><h3>{n}</h3><p>{d}</p></div><a class="btn ghost" href="#apply" data-role="{n}">Apply</a></article>''' for n, cat, ic, d in ROLES)
+role_opts = "".join(f'<option>{n}</option>' for n, *_ in ROLES)
+CR_BODY = f'''<section class="pgh"><div class="wrap">
+  <p class="k">Careers</p>
+  <h1 class="split ph-t">Join the <em>team.</em></h1>
+  <p class="lede">We're looking for creative people who want to make content that goes viral and sells. Pick a role and send us your work.</p>
+</div></section>
+<section class="sec jobs"><div class="wrap">
+  <p class="k rv">Open roles</p><h2 class="rv">Now <em>hiring.</em></h2>
+  <div class="jl">{role_cards}</div>
+</div></section>
+<section class="sec apply dark" id="apply"><div class="wrap ap-g">
+  <div><p class="k rv">Apply</p><h2 class="rv">Show us <em>your work.</em></h2><p class="s rv">Tell us a little about yourself and send a link to your portfolio, reel or social media. We read every application.</p></div>
+  <form class="apf" id="apf" novalidate>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label class="full">Role<select name="role" required>{role_opts}</select></label>
+    <label class="full">Portfolio, reel or social media link<input name="link" type="url" placeholder="https://"></label>
+    <label class="full">About you<textarea name="about" rows="4"></textarea></label>
+    <button class="btn" type="submit">Send application</button>
+    <p class="ap-out" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+'''
+CR_CSS = r'''
+.jl{display:grid;gap:12px;margin-top:46px}
+.jr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:28px 30px;border:1px solid var(--line);border-radius:24px;transition:box-shadow .45s,background .45s,color .45s}
+.jr>svg{width:34px;height:34px;fill:none;stroke:var(--rose);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.jr .k{margin:0}.jr h3{font:400 clamp(1.8rem,3vw,2.4rem)/1.05 var(--serif);margin:6px 0 8px}.jr-t p:not(.k){margin:0;color:var(--mut);max-width:62ch}
+@media (hover:hover){.jr:hover{background:var(--ink);color:var(--cream)}.jr:hover .jr-t p:not(.k){color:rgba(246,239,232,.7)}.jr:hover .btn.ghost{color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}}
+.ap-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.apply .s{color:rgba(246,239,232,.75)}
+.apf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.apf label{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,232,.55)}
+.apf .full{grid-column:1/-1}
+.apf input,.apf textarea,.apf select{font:400 18px var(--serif);padding:14px 16px;border-radius:14px;border:1px solid rgba(246,239,232,.18);background:rgba(246,239,232,.06);color:var(--cream)}
+.apf select option{color:#0b0b0b}
+.apf .btn{justify-self:start;background:var(--cream);color:var(--ink)}
+.ap-out{grid-column:1/-1;margin:0!important;font:300 1.3rem var(--serif)!important;font-style:italic;color:var(--rose2)}
+@media (max-width:860px){.ap-g{grid-template-columns:1fr}}
+@media (max-width:640px){.jr{grid-template-columns:1fr;gap:14px}.jr .btn{justify-self:start}.apf{grid-template-columns:1fr}}
+'''
+CR_JS = r'''
+  var apf=$('#apf'),out=$('.ap-out',apf);
+  $$('[data-role]').forEach(function(a){a.addEventListener('click',function(){apf.elements.role.value=a.dataset.role})});
+  apf.addEventListener('submit',function(e){e.preventDefault();var el=apf.elements;
+    for(var i=0;i<el.length;i++){var x=el[i];if((x.required&&!x.value.trim())||(x.type==='email'&&x.value&&!x.checkValidity())){x.focus();x.reportValidity&&x.reportValidity();return}}
+    var d={};new FormData(apf).forEach(function(v,k){d[k]=v});out.textContent='Sending...';
+    window.lamSend('Careers application: '+d.role+' ('+d.name+')',d).then(function(ok){out.textContent=ok?'Thank you. Your application is in, we will be in touch.':'That did not go through. Please email partnerships@lamenee.com.';if(ok)apf.reset()})});
+'''
+
+page("lamenee-services", "Services | LAMENEE", "A full content team or just the piece you need: street interviews, UGC skits, cinematic videos, podcasts, drone and more.", SV_BODY, SV_CSS, SV_JS)
 page("lamenee-talent", "Talent | LAMENEE", "Creators, comedians, models, hosts and the crew behind the camera, matched to your brand.", TL_BODY, TL_CSS, TL_JS)
-page("lamenee-studio", "Studio | LAMENEE", "LAMENEE's own podcast and production studio. One session, a month of posts.", ST_BODY, ST_CSS, ST_JS)
 page("lamenee-work", "Work | LAMENEE", "Every format, made and managed in one place. Trusted by Novig.", WK_BODY, WK_CSS, WK_JS)
 page("lamenee-about", "About | LAMENEE", "A full service social media marketing, creative production and talent agency. One point of contact for everything creative.", AB_BODY, AB_CSS, AB_JS)
-page("lamenee-contact", "Contact | LAMENEE", "Tell LAMENEE what your brand needs.", CT_BODY, CT_CSS, CT_JS)
+page("lamenee-careers", "Careers | LAMENEE", "Join LAMENEE: street interviewers, cinematic photographers, short form and long form video editors.", CR_BODY, CR_CSS, CR_JS)
+page("lamenee-contact", "Packages and Contact | LAMENEE", "LAMENEE packages, from 60+ to 180+ short form videos a month, and custom packages. Tell us what your brand needs.", CT_BODY, CT_CSS, CT_JS)

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Studio | LAMENEE</title>
+<title>Careers | LAMENEE</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="zs-credit" content="off">
 <script>try{if(sessionStorage.getItem('lam-in'))document.documentElement.classList.add('seen');sessionStorage.setItem('lam-in','1')}catch(e){}</script>
-<meta name="description" content="LAMENEE's own podcast and production studio. One session, a month of posts.">
+<meta name="description" content="Join LAMENEE: street interviewers, cinematic photographers, short form and long form video editors.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap">
 <style>
@@ -33,7 +34,7 @@ h2 em,h1 em{font-style:italic}
 @media (max-width:760px){.nav ul{display:none}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{height:230svh;position:relative}
+.hero{height:204svh;position:relative}
 .hero .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .wall{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;will-change:transform;contain:layout style}
@@ -354,6 +355,37 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 /* phones: no heavy shadows or blur-in letters; an opened format tile hides its number so the title can't sit on it */
 @media (max-width:760px),(hover:none){.phone,.card,.cd,.nt{box-shadow:none}h2 .ch2{filter:none!important}}
 @media (max-width:860px){.ft:hover i,.ft.open i{opacity:0}.ft i{transition:color .4s,opacity .3s}}
+/* what we do: three plain columns right after the opening */
+.phil{padding:130px 0 110px}
+.phil .big{max-width:22ch}
+.wwd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+.wd2{border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:12px;align-content:start}
+.wd2 svg{width:30px;height:30px;fill:none;stroke:var(--rose);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.wd2 h3{font:400 2rem/1 var(--serif)}.wd2 p{margin:0;color:var(--mut)}
+@media (max-width:760px){.wwd{grid-template-columns:1fr}}
+.trust .tb{margin:0;color:rgba(246,239,232,.55)}
+.nvimg{height:clamp(26px,3vw,36px);width:auto;filter:brightness(0) invert(1);opacity:.92}
+.press{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 24px;border-radius:18px;border:1px solid rgba(246,239,232,.14);text-decoration:none;color:var(--cream);transition:border-color .3s,background .3s}
+.press:hover{border-color:var(--rose2);background:rgba(246,239,232,.04)}
+.press .pf{font:600 1.9rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.press .pt{flex:1;font:400 1.2rem/1.3 var(--serif);color:rgba(246,239,232,.8)}
+.press .pa{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose2)}
+@media (max-width:560px){.press{flex-wrap:wrap;gap:10px 16px}.press .pt{flex-basis:100%;order:3}}
+/* phones: the pinned "take it over" phone fits under the nav, with the step text under it, on any phone height */
+@media (max-width:860px){
+  .proc{height:440svh}
+  .pp{padding-top:calc(92px + env(safe-area-inset-top))}
+  .pl h2{font-size:clamp(1.7rem,7vw,2.1rem)!important}
+  .phone{width:min(52vw,250px,calc((100svh - 330px - env(safe-area-inset-top)) * .46));border-radius:40px;padding:8px}
+  .scr{border-radius:33px}.phone::before{top:15px;height:20px}
+  .st p{font-size:15px!important;line-height:1.35!important}.st.on p{max-height:62px}.st h3{font-size:1.5rem}
+  .sc{padding:48px 14px 16px}.sc .tt{font-size:1.35rem;margin:6px 0 10px}.bars{height:80px}
+}
+/* the custom cursor: a rose dot and a ring that grows over anything you can click */
+@media (hover:hover) and (pointer:fine){.c-dot,.c-ring{transform:translate(-100px,-100px)}.c-ring.dark{border-color:var(--cream)}.c-ring.big.dark{background:rgba(232,96,122,.2)}
+  .gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0;
+    background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(232,96,122,.26),transparent 70%)}
+  .gl:hover::after{opacity:1}}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -415,84 +447,51 @@ h1 .wd{display:inline-block;white-space:nowrap}
 @media (max-width:760px),(hover:none){.tcd,.film,.clip,.console,.rc,.mk{box-shadow:none!important}h1 .ch2,h2 .ch2{filter:none!important}
   .fi::before{background:radial-gradient(120% 70% at 30% 18%,rgba(255,255,255,.2),transparent 60%)}}
 
-.st-hero{padding-bottom:110px}
-.st-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
-.onair-btn{margin-top:30px;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;border:1px solid rgba(246,239,232,.3);background:transparent;color:var(--cream);
-  font:500 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .4s}
-.onair-btn i{width:10px;height:10px;border-radius:50%;background:#5a3a3a;transition:background .3s,box-shadow .3s}
-.live .onair-btn{background:#b4233c;border-color:#b4233c;box-shadow:0 0 40px -6px rgba(255,59,48,.7)}
-.live .onair-btn i{background:#ff3b30;box-shadow:0 0 12px #ff3b30;animation:blink 1.2s infinite}
-.console{position:relative;border-radius:28px;background:linear-gradient(180deg,#1c1916,#121110);border:1px solid rgba(246,239,232,.12);padding:22px;
-  box-shadow:0 50px 100px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
-.scope{position:relative;height:170px;border-radius:16px;background:#0b0a09;overflow:hidden;border:1px solid rgba(246,239,232,.08)}
-.scope canvas{position:absolute;inset:0;width:100%;height:100%}
-.sign{position:absolute;left:14px;top:12px;font:500 10px var(--sans);letter-spacing:.26em;color:rgba(246,239,232,.35);padding:5px 8px;border:1px solid rgba(246,239,232,.2);border-radius:6px;transition:color .3s,border-color .3s,box-shadow .3s,background .3s}
-.live .sign{color:#fff;background:#b4233c;border-color:#ff6b7f;box-shadow:0 0 24px rgba(255,59,48,.6)}
-.tc2{position:absolute;right:14px;top:12px;font:500 11px "Courier New",monospace;color:rgba(246,239,232,.6)}
-.faders{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.fd{display:grid;justify-items:center;gap:10px;padding:14px 0 12px;border-radius:16px;background:rgba(246,239,232,.03);border:1px solid rgba(246,239,232,.06)}
-.fd .lbl{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,232,.55)}
-.fd .row2{display:flex;gap:10px;align-items:center;height:170px}
-.fslot{position:relative;width:34px;height:170px}
-.fslot::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:4px;margin-left:-2px;border-radius:4px;background:#050505;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
-.fslot input{position:absolute;left:50%;top:50%;width:170px;height:34px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:ns-resize;touch-action:none}
-.fslot input::-webkit-slider-runnable-track{height:34px;background:transparent}
-.fslot input::-moz-range-track{height:34px;background:transparent}
-.fslot input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:34px;border-radius:6px;background:linear-gradient(90deg,#d9d2c8,#f6efe8 45%,#bdb5aa);box-shadow:0 6px 14px rgba(0,0,0,.6),inset -2px 0 0 #8f8172}
-.fslot input::-moz-range-thumb{width:22px;height:34px;border-radius:6px;border:0;background:linear-gradient(90deg,#d9d2c8,#f6efe8 45%,#bdb5aa)}
-.meter{display:grid;gap:3px;width:8px;height:150px;grid-template-rows:repeat(14,1fr)}
-.meter i{border-radius:2px;background:rgba(246,239,232,.08)}
-.meter i.l{background:#8fbf8a}.meter i.l.y{background:#e6c35c}.meter i.l.r{background:#ff4d5e}
-.fd .val{font:500 11px "Courier New",monospace;color:rgba(246,239,232,.6)}
-.mkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:46px}
-.mk{border:1px solid var(--line);border-radius:22px;padding:26px;min-height:240px;display:grid;align-content:space-between;gap:20px;transition:box-shadow .45s,background .45s,color .45s,opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
-.mk svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.mk h3{font:400 1.75rem/1.05 var(--serif);margin:0}.mk p{color:var(--mut);margin:10px 0 0!important;font-size:1.02em!important}
-@media (hover:hover){.mk:hover{background:var(--ink);color:var(--cream)}.mk:hover p{color:rgba(246,239,232,.65)}.mk:hover svg{color:var(--rose2)}}
-.cut{height:260svh;position:relative;background:var(--cream2)}
-.cut-pin{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding-top:60px;box-sizing:border-box;overflow:hidden}
-.cut h2{margin-top:10px}
-.cut-stage{position:relative;margin-top:clamp(20px,4vh,40px)}
-.ep{position:relative;display:flex;gap:4px;height:64px;border-radius:14px;padding:6px;background:var(--cream);border:1px solid var(--line)}
-.ep .seg{flex:1;border-radius:9px;background:repeating-linear-gradient(90deg,rgba(11,11,11,.2) 0 2px,transparent 2px 6px);opacity:.6}
-.epl{position:absolute;left:14px;top:-22px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:clamp(24px,5vh,44px) auto 0;width:min(100%,calc((100svh - 330px) * 9 / 16 * 6 + 60px))}
-.slot{aspect-ratio:9/16;border-radius:16px;border:1px dashed rgba(11,11,11,.18)}
-.clip{position:absolute;left:0;top:0;border-radius:12px;background:var(--bg);color:var(--fg);overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);will-change:transform}
-.clip::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,rgba(255,255,255,.18),transparent 60%)}
-.clip b{position:absolute;left:10px;top:10px;font:500 9px var(--sans);letter-spacing:.2em;opacity:var(--o,0)}
-.clip span{position:absolute;left:10px;right:10px;bottom:12px;font:300 clamp(.9rem,1.4vw,1.2rem)/1.1 var(--serif);font-style:italic;opacity:var(--o,0)}
-@media (max-width:860px){.st-g{grid-template-columns:1fr}.mkg{grid-template-columns:repeat(2,minmax(0,1fr))}.fd .row2,.fslot{height:130px}.fslot input{width:130px}.meter{height:118px}
-  .slots{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,calc((100svh - 380px) * 9 / 16 * 3 / 2 + 30px))}}
-@media (max-width:520px){.mkg{grid-template-columns:1fr}.faders{gap:6px}.console{padding:14px}}
+.jl{display:grid;gap:12px;margin-top:46px}
+.jr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:28px 30px;border:1px solid var(--line);border-radius:24px;transition:box-shadow .45s,background .45s,color .45s}
+.jr>svg{width:34px;height:34px;fill:none;stroke:var(--rose);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.jr .k{margin:0}.jr h3{font:400 clamp(1.8rem,3vw,2.4rem)/1.05 var(--serif);margin:6px 0 8px}.jr-t p:not(.k){margin:0;color:var(--mut);max-width:62ch}
+@media (hover:hover){.jr:hover{background:var(--ink);color:var(--cream)}.jr:hover .jr-t p:not(.k){color:rgba(246,239,232,.7)}.jr:hover .btn.ghost{color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}}
+.ap-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.apply .s{color:rgba(246,239,232,.75)}
+.apf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.apf label{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,232,.55)}
+.apf .full{grid-column:1/-1}
+.apf input,.apf textarea,.apf select{font:400 18px var(--serif);padding:14px 16px;border-radius:14px;border:1px solid rgba(246,239,232,.18);background:rgba(246,239,232,.06);color:var(--cream)}
+.apf select option{color:#0b0b0b}
+.apf .btn{justify-self:start;background:var(--cream);color:var(--ink)}
+.ap-out{grid-column:1/-1;margin:0!important;font:300 1.3rem var(--serif)!important;font-style:italic;color:var(--rose2)}
+@media (max-width:860px){.ap-g{grid-template-columns:1fr}}
+@media (max-width:640px){.jr{grid-template-columns:1fr;gap:14px}.jr .btn{justify-self:start}.apf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee">Home</a></li><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-studio" aria-current="page">Studio</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-studio" style="--i:3" aria-current="page">Studio</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-about" style="--i:5">About</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee">Home</a></li><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-careers" aria-current="page">Careers</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-about" style="--i:3">About</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-careers" style="--i:5" aria-current="page">Careers</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
 <main id="top">
-<section class="pgh st-hero dark"><div class="wrap st-g">
-  <div>
-    <p class="k">The studio</p>
-    <h1 class="split ph-t">The studio is <em>ours.</em></h1>
-    <p class="lede">A professional podcast and production studio, in house. Cameras, lights and sound, ready when you are. Try the board.</p>
-    <button type="button" class="onair-btn" id="onair" aria-pressed="false"><i></i><span>Go on air</span></button>
-  </div>
-  <div class="console">
-    <div class="scope"><canvas id="scope" aria-hidden="true"></canvas><span class="sign">ON AIR</span><span class="tc2" id="tc2">00:00:00:00</span></div>
-    <div class="faders"><div class="fd"><span class="lbl">Host</span><div class="row2"><div class="fslot"><input type="range" min="0" max="100" value="80" aria-label="Host level"></div><div class="meter" aria-hidden="true"><i class="r"></i><i class="r"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><span class="val">80</span></div><div class="fd"><span class="lbl">Guest</span><div class="row2"><div class="fslot"><input type="range" min="0" max="100" value="64" aria-label="Guest level"></div><div class="meter" aria-hidden="true"><i class="r"></i><i class="r"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><span class="val">64</span></div><div class="fd"><span class="lbl">Music</span><div class="row2"><div class="fslot"><input type="range" min="0" max="100" value="38" aria-label="Music level"></div><div class="meter" aria-hidden="true"><i class="r"></i><i class="r"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><span class="val">38</span></div><div class="fd"><span class="lbl">Room</span><div class="row2"><div class="fslot"><input type="range" min="0" max="100" value="22" aria-label="Room level"></div><div class="meter" aria-hidden="true"><i class="r"></i><i class="r"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><span class="val">22</span></div></div>
-  </div>
+<section class="pgh"><div class="wrap">
+  <p class="k">Careers</p>
+  <h1 class="split ph-t">Join the <em>team.</em></h1>
+  <p class="lede">We're looking for creative people who want to make content that goes viral and sells. Pick a role and send us your work.</p>
 </div></section>
-<section class="sec mkk"><div class="wrap">
-  <p class="k rv">Made in the studio</p><h2 class="rv">Press record, <em>we do the rest.</em></h2>
-  <div class="mkg"><article class="mk rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><div><h3>Video podcasts</h3><p>Multi-camera shows, lit and mic'd like a broadcast.</p></div></article><article class="mk rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><div><h3>Audio podcasts</h3><p>Clean, professional sound for every episode.</p></div></article><article class="mk rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><h3>Interviews</h3><p>Founders, guests and experts, filmed in a set built for talking.</p></div></article><article class="mk rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg><div><h3>Clips for social</h3><p>Every recording cut into vertical clips for every platform.</p></div></article></div>
+<section class="sec jobs"><div class="wrap">
+  <p class="k rv">Open roles</p><h2 class="rv">Now <em>hiring.</em></h2>
+  <div class="jl"><article class="jr rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v9a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div class="jr-t"><p class="k">On camera</p><h3>Street interviewer</h3><p>Host our street interviews and on site activations. You're quick, funny and easy to talk to, and you can get real answers out of strangers.</p></div><a class="btn ghost" href="#apply" data-role="Street interviewer">Apply</a></article><article class="jr rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div class="jr-t"><p class="k">Behind the camera</p><h3>Cinematic photographer</h3><p>Shoot cinematic photos and video for brands on high end camera systems. You have an eye for light, framing and a premium look.</p></div><a class="btn ghost" href="#apply" data-role="Cinematic photographer">Apply</a></article><article class="jr rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg><div class="jr-t"><p class="k">Post production</p><h3>Short form video editor</h3><p>Cut short form videos for TikTok, Reels and Shorts. You know hooks, pacing, captions and trends, and you work fast.</p></div><a class="btn ghost" href="#apply" data-role="Short form video editor">Apply</a></article><article class="jr rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><div class="jr-t"><p class="k">Post production</p><h3>Long form video editor</h3><p>Edit full podcasts, cinematic videos and long form content into finished pieces that hold attention from start to finish.</p></div><a class="btn ghost" href="#apply" data-role="Long form video editor">Apply</a></article></div>
 </div></section>
-<section class="cut" id="cut"><div class="cut-pin"><div class="wrap">
-  <p class="k">One session</p><h2>One recording. <em>A month of posts.</em></h2>
-  <div class="cut-stage" id="cutStage"><div class="ep" id="ep"><span class="epl">Full episode</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div><div class="slots" id="slots"><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i></div><div class="clip" style="--bg:#0b0b0b;--fg:#f6efe8"><b>CLIP 01</b><span>Best moment</span></div><div class="clip" style="--bg:#f6efe8;--fg:#0b0b0b"><b>CLIP 02</b><span>Hot take</span></div><div class="clip" style="--bg:#b4233c;--fg:#f6efe8"><b>CLIP 03</b><span>Guest story</span></div><div class="clip" style="--bg:#ffffff;--fg:#0b0b0b"><b>CLIP 04</b><span>The big laugh</span></div><div class="clip" style="--bg:#2b2622;--fg:#efe5da"><b>CLIP 05</b><span>Quick tip</span></div><div class="clip" style="--bg:#e8ddd1;--fg:#0b0b0b"><b>CLIP 06</b><span>Behind the mic</span></div></div>
-</div></div></section>
-<section class="cta2"><div class="wrap"><p class="k rv">The studio is ours</p><h2 class="rv">Book a session. <em>Leave with a month of content.</em></h2><a class="btn rv calm" href="/preview/lamenee-contact">Start a project</a></div></section>
+<section class="sec apply dark" id="apply"><div class="wrap ap-g">
+  <div><p class="k rv">Apply</p><h2 class="rv">Show us <em>your work.</em></h2><p class="s rv">Tell us a little about yourself and send a link to your portfolio, reel or social media. We read every application.</p></div>
+  <form class="apf" id="apf" novalidate>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label class="full">Role<select name="role" required><option>Street interviewer</option><option>Cinematic photographer</option><option>Short form video editor</option><option>Long form video editor</option></select></label>
+    <label class="full">Portfolio, reel or social media link<input name="link" type="url" placeholder="https://"></label>
+    <label class="full">About you<textarea name="about" rows="4"></textarea></label>
+    <button class="btn" type="submit">Send application</button>
+    <p class="ap-out" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
 </main>
-<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-studio">Studio</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee-contact">Start a project</a></div></div></footer>
+<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee-contact">Start a project</a></div></div></footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
@@ -505,34 +504,12 @@ h1 .wd{display:inline-block;white-space:nowrap}
     for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',reduce||i<p*ws.length*1.15)})}
   lit();addEventListener('scroll',lit,{passive:true});
   
-  var cv=$('#scope'),g=cv.getContext('2d'),fds=$$('.fslot input'),mts=$$('.meter'),live=false,t0=performance.now(),tc=$('#tc2'),recStart=0,dpr=Math.min(devicePixelRatio||1,2);
-  function cs(){var r=cv.getBoundingClientRect();cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr)}cs();addEventListener('resize',cs);
-  $('#onair').addEventListener('click',function(){live=!live;document.documentElement.classList.toggle('live',live);this.setAttribute('aria-pressed',String(live));
-    $('span',this).textContent=live?'On air':'Go on air';if(live)recStart=performance.now()});
-  fds.forEach(function(f){f.addEventListener('input',function(){f.closest('.fd').querySelector('.val').textContent=f.value})});
-  var svis=true,fc=0;new IntersectionObserver(function(es){svis=es[0].isIntersecting}).observe(cv);
-  function draw(now){requestAnimationFrame(draw);if(!svis)return;var t=reduce?1:(now-t0)/1000,W=cv.width,H=cv.height,v=fds.map(function(f){return f.value/100});
-    g.clearRect(0,0,W,H);g.strokeStyle='rgba(246,239,232,.06)';g.lineWidth=1;
-    for(var gx=0;gx<W;gx+=W/12){g.beginPath();g.moveTo(gx,0);g.lineTo(gx,H);g.stroke()}g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
-    var amp=(live?1:.5)*H*.36,col=live?'255,96,116':'246,239,232';
-    [[0,1,2],[1,.5,1],[2,.25,1]].forEach(function(L){g.beginPath();for(var x=0;x<=W;x+=3*dpr){var u=x/W*Math.PI*2,lag=L[0]*.35,
-      y=H/2+amp*(v[0]*Math.sin(u*3+t*4.1-lag)*.5*Math.sin(t*1.7+u)+v[1]*Math.sin(u*5-t*3.3-lag)*.35*Math.cos(t*.9)+v[2]*Math.sin(u*1.5+t*1.2-lag)*.4+v[3]*Math.sin(u*23+t*9)*.12)*Math.sin(Math.PI*x/W)*(1-L[0]*.2);
-      if(x===0)g.moveTo(x,y);else g.lineTo(x,y)}g.strokeStyle='rgba('+col+','+L[1]+')';g.lineWidth=L[2]*dpr;g.stroke()});
-    if((fc++)%3===0)mts.forEach(function(m,i){var lv=Math.round(v[i]*(live?1:.62)*14*(.72+.28*Math.abs(Math.sin(t*(5+i)+i)))),s=m.children;for(var k=0;k<s.length;k++)s[k].classList.toggle('l',(s.length-1-k)<lv)});
-    if(live){var ms=now-recStart,sec=Math.floor(ms/1000),fr=Math.floor(ms/1000*30)%30,pad=function(x){return String(x).padStart(2,'0')};
-      tc.textContent=pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60)+':'+pad(fr)}}
-  requestAnimationFrame(draw);
-  var cut=$('#cut'),stage=$('#cutStage'),sg=$$('.seg'),sl=$$('.slot'),cl=$$('.clip'),A=[],B=[];
-  function cm(){var o=stage.getBoundingClientRect();A=sg.map(function(e){var r=e.getBoundingClientRect();return [r.left-o.left,r.top-o.top,r.width,r.height]});
-    B=sl.map(function(e){var r=e.getBoundingClientRect();return [r.left-o.left,r.top-o.top,r.width,r.height]});
-    cl.forEach(function(c,i){if(B[i]){c.style.width=B[i][2]+'px';c.style.height=B[i][3]+'px'}})}
-  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
-  function cp(){if(!A.length)cm();var r=cut.getBoundingClientRect(),p=reduce?1:Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));
-    cl.forEach(function(c,i){var t=ease(Math.max(0,Math.min(1,(p-.08-i*.07)/.4))),a=A[i],b=B[i];if(!a||!b)return;
-      var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t-Math.sin(Math.PI*t)*80,w=a[2]+(b[2]-a[2])*t,h=a[3]+(b[3]-a[3])*t;
-      c.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+(Math.sin(Math.PI*t)*(i%2?6:-6)).toFixed(2)+'deg) scale('+(w/b[2]).toFixed(4)+','+(h/b[3]).toFixed(4)+')';c.style.setProperty('--o',Math.max(0,t*1.6-.6).toFixed(2))})}
-  addEventListener('resize',function(){cm();cp()});var cq=false;addEventListener('scroll',function(){if(!cq){cq=true;requestAnimationFrame(function(){cq=false;cp()})}},{passive:true});addEventListener('load',function(){cm();cp()});
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){cm();cp()});cm();cp();
+  var apf=$('#apf'),out=$('.ap-out',apf);
+  $$('[data-role]').forEach(function(a){a.addEventListener('click',function(){apf.elements.role.value=a.dataset.role})});
+  apf.addEventListener('submit',function(e){e.preventDefault();var el=apf.elements;
+    for(var i=0;i<el.length;i++){var x=el[i];if((x.required&&!x.value.trim())||(x.type==='email'&&x.value&&!x.checkValidity())){x.focus();x.reportValidity&&x.reportValidity();return}}
+    var d={};new FormData(apf).forEach(function(v,k){d[k]=v});out.textContent='Sending...';
+    window.lamSend('Careers application: '+d.role+' ('+d.name+')',d).then(function(ok){out.textContent=ok?'Thank you. Your application is in, we will be in touch.':'That did not go through. Please email partnerships@lamenee.com.';if(ok)apf.reset()})});
 
 })();
 </script>
@@ -545,9 +522,32 @@ h1 .wd{display:inline-block;white-space:nowrap}
       var wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');[].forEach.call(w,function(c){var s=document.createElement('span');s.className='ch2';s.style.setProperty('--c',n++);s.textContent=c;wd.appendChild(s)});f.appendChild(wd)});nd.replaceWith(f)}
       else if(nd.nodeType===1)walk(nd)})})(h);
     if(!h.classList.contains('rv')){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});io.observe(h)}});
+  /* forms go to partnerships@lamenee.com (FormSubmit: the first message sends them a one-time "activate" email) */
+  window.lamSend=function(subject,data){var b={_subject:subject,_template:'table',_captcha:'false'};for(var k in data)b[k]=data[k];
+    return fetch('https://formsubmit.co/ajax/partnerships@lamenee.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
+      .then(function(r){return r.ok}).catch(function(){return false})};
   if(!fine||reduce)return;
+  /* custom cursor */
+  var dot=document.createElement('div'),cr=document.createElement('div'),mx=-100,my=-100,rx=-100,ry=-100,cmov=false;dot.className='c-dot';cr.className='c-ring';
+  document.body.appendChild(dot);document.body.appendChild(cr);document.documentElement.classList.add('cur');
+  function cl(){rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cr.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';if(Math.abs(mx-rx)+Math.abs(my-ry)>.2)requestAnimationFrame(cl);else cmov=false}
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';dot.style.opacity=cr.style.opacity='1';
+    var t=e.target.closest?e.target:document.body;cr.classList.toggle('big',!!t.closest('a,button,label,input,textarea,select,.ft,.tcd,.ring-wrap,.pk'));
+    cr.classList.toggle('dark',!!t.closest('.dark,.nums,.marq,.cta2,footer,.card,.opt.main,.brief,.pk.pop'));if(!cmov){cmov=true;requestAnimationFrame(cl)}},{passive:true});
+  document.addEventListener('mouseleave',function(){dot.style.opacity=cr.style.opacity='0'});
+  /* hover glow: a soft rose light follows the pointer inside a box */
+  [].forEach.call(document.querySelectorAll('.ft,.opt,.card,.rc,.opt2,.pk,.role,.wd2,.dp,.press,.inc li'),function(b){b.classList.add('gl');if(getComputedStyle(b).position==='static')b.style.position='relative';
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)+'px');b.style.setProperty('--gy',(e.clientY-r.top)+'px')})});
+  /* smooth scrolling for mouse wheels and trackpads (computers only) */
+  var ty=scrollY,cy=scrollY,srun=false,mine=false;
+  function sstep(){cy+=(ty-cy)*.11;if(Math.abs(ty-cy)<.6){cy=ty;srun=false}mine=true;scrollTo(0,cy);if(srun)requestAnimationFrame(sstep)}
+  addEventListener('wheel',function(e){if(e.ctrlKey||document.documentElement.classList.contains('menu-open'))return;
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){var oy=getComputedStyle(n).overflowY;if((oy==='auto'||oy==='scroll')&&n.scrollHeight>n.clientHeight+1)return}
+    e.preventDefault();if(!srun){ty=cy=scrollY}var d=e.deltaY*(e.deltaMode===1?36:e.deltaMode===2?innerHeight:1);
+    ty=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,ty+d));if(!srun){srun=true;requestAnimationFrame(sstep)}},{passive:false});
+  addEventListener('scroll',function(){if(mine){mine=false;return}if(!srun){ty=cy=scrollY}},{passive:true});
   /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){if(b.closest('.hero')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
+  [].forEach.call(document.querySelectorAll('.btn'),function(b){if(b.closest('.hero,.wz-nav')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
     b.addEventListener('pointerleave',function(){b.style.transform=''})});
 })();
 </script>
