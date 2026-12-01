@@ -624,8 +624,8 @@ def build(preview=False, theme="royal"):
             for l2, d2 in SWAP.items():
                 html = html.replace(d2 + ".html", l2 + ".html")
             html = html.replace('href="../get-started.html', 'href="products.html').replace('href="../', 'href="')
-            # our copies of client sites (/work/<client>) open inside the preview too (they used to be sent to the client's live site)
-            html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="work/\1.html"', html)
+            # our copies of client sites (/work/<client>): the preview links go to our copy on zimansites.com (they used to go to the client's live site)
+            html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="https://zimansites.com/work/\1" target="_blank" rel="noopener"', html)   # the copies are not put in the Claude preview (they are real companies' sites): the links open them on zimansites.com
             html = re.sub(r'href="([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="samples/{m.group(1)}.html{m.group(2) or ""}"' if m.group(1) in demos else m.group(0), html)
             if live == "index":   # the preview host adds the document skeleton around its main page; it gets a short name
                 head = re.search(r"<head>(.*?)</head>", html, re.S).group(1); body = re.search(r"<body([^>]*)>(.*)</body>", html, re.S)
