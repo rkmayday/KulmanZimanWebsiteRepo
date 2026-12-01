@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v453).
+Last updated: Dec 1, 2026 (after v454).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v453).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v453.**
+- **Latest version: v454.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -137,7 +137,7 @@ Last updated: Dec 1, 2026 (after v453).
 - v450 (Dec 1) notch in the o fixed: the end-trim (TRIM_JS in build.py and the copy in made-construction.html) now skips closed letters (paths ending in Z). Jason is very specific: zoom in on every letter before sending anything.
 - v451 (Dec 1) Portfolio client logos for Jason's three were drawn with 1px lines (broken). make-portfolio-clients.py logos() now draws them like his sites (34-unit strokes, the page's masks, ends trimmed), and every <slug>-logo.webp is kept up to 900 px wide so thin outlines stay sharp.
 - v452 (Dec 1) Jason's three list logos are grey (#8d8d94, his real logo's color, as on his sites), not white: white_logo(..., ink) in make-portfolio-clients.py.
-- v453 (Dec 1) Jason: 'lettering is cool, but darken outline like sample I sent' + 'make properties/construction/my name same color'. Outline is now #615f64 (measured from his sample), the inside of every letter near black #060608 (drawn on top, no mask), all words the same grey. The list logos keep these colors (white_logo ink=None).
+- v453 (Dec 1) Jason: 'lettering is cool, but darken outline like sample I sent' + 'make properties/construction/my name same color'. v454 Ryder: not black inside, and the outline looked brown. Outline is now a neutral mid grey #76777b, the inside of every letter a very dark grey #151517 (darker than the page around it, not black, clearly different from the outline) (drawn on top, no mask), all words the same grey. The list logos keep these colors (white_logo ink=None).
 - v428 LAMENEE: real Novig logo (Ryder sent clients/lamenee/novig-original.png), traced to a crisp black vector with a transparent background by clients/lamenee/trace_novig.py -> static/preview/lamenee-img/novig.svg; white on the dark Home numbers section, black on Work. Ryder: look things up yourself first; when a site blocks bots, say so in one line and ask him once.
 - v430 (chrome restyle) and v431 (ZS dodges the words) were REVERTED at Ryder's request ("GO BACK TO v429, AND THEN JUST FIX THE BOUNCE IN SHOWROOM"). He hated the horizon / "sun reflection" chrome. Never restyle the ZS again unless he asks for it.
 - v432 ZS Home: assets/zs-draft.js is v429's plus ONLY the showroom bounce fix: on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins (before, they rose on their own across the heading). Phones unchanged.
