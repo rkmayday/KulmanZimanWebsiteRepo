@@ -106,16 +106,16 @@ def build_copy(c):
     return total
 
 
-def white_logo(png_bytes, dst):
+def white_logo(png_bytes, dst, ink=(255, 255, 255)):
     """any logo -> white on clear, centered on the 500x512 tile the client boxes use"""
     im = Image.open(io.BytesIO(png_bytes)).convert("RGBA"); a = im.getchannel("A"); box = a.getbbox(); im = im.crop(box); a = a.crop(box)
     k = min(430 / im.width, 250 / im.height); w, h = max(1, round(im.width * k)), max(1, round(im.height * k))
     a = a.resize((w, h), Image.LANCZOS); tile = Image.new("RGBA", (500, 512), (255, 255, 255, 0))
-    tile.paste(Image.new("RGBA", (w, h), (255, 255, 255, 255)), ((500 - w) // 2, (512 - h) // 2), a)
+    tile.paste(Image.new("RGBA", (w, h), ink + (255,)), ((500 - w) // 2, (512 - h) // 2), a)
     dst.parent.mkdir(parents=True, exist_ok=True); tile.save(dst, "WEBP", quality=92, method=6)
     # the clients list logo: cropped tight and kept sharp (up to 900 px wide, so thin outlines stay crisp on retina screens)
     a2 = im.getchannel("A"); k2 = min(1.0, 900 / a2.width); a2 = a2.resize((max(1, round(a2.width * k2)), max(1, round(a2.height * k2))), Image.LANCZOS)
-    hi = Image.new("RGBA", a2.size, (255, 255, 255, 0)); hi.paste(Image.new("RGBA", a2.size, (255, 255, 255, 255)), (0, 0), a2)
+    hi = Image.new("RGBA", a2.size, (255, 255, 255, 0)); hi.paste(Image.new("RGBA", a2.size, ink + (255,)), (0, 0), a2)
     hi.save(dst.with_name(dst.stem + "-logo.webp"), "WEBP", quality=90, method=6)
 
 
@@ -169,7 +169,9 @@ const { chromium } = require('playwright'); const fs = require('fs');
     subprocess.run(["node", str(script), json.dumps(jobs), str(tmp)], check=True)
     import base64
     data = json.loads(tmp.read_text()); tmp.unlink(); script.unlink()
-    for slug, b64 in data.items(): white_logo(base64.b64decode(b64), READY / "logos" / f"{slug}.webp")
+    # Jason's logos keep the grey of his real logo (#8d8d94, as on his sites); the others are white
+    GREY = {"made-construction", "made-properties", "jason-cutaiar"}
+    for slug, b64 in data.items(): white_logo(base64.b64decode(b64), READY / "logos" / f"{slug}.webp", (141, 141, 148) if slug in GREY else (255, 255, 255))
     white_logo((PREVIEW / "hd-img/logo.png").read_bytes(), READY / "logos" / "hd.webp")
     (READY / "shots").mkdir(exist_ok=True)
     shots([dict(slug=c["slug"], root=str(READY), out=str(READY / "shots" / f"{c['slug']}.jpg")) for c in CLIENTS])
