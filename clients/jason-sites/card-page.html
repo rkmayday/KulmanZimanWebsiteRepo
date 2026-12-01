@@ -12,19 +12,17 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--silver);font:500 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-.page{position:relative;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(50% 44% at 30% 30%,rgba(255,255,255,.04),transparent 72%),radial-gradient(42% 38% at 62% 52%,rgba(255,255,255,.018),transparent 72%),radial-gradient(120% 90% at 45% 38%,#0b0b0c 0%,#070708 55%,#030304 100%);
+.page{position:relative;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(50% 44% at 30% 30%,rgba(255,255,255,.065),transparent 72%),radial-gradient(42% 38% at 62% 52%,rgba(255,255,255,.03),transparent 72%),radial-gradient(120% 90% at 45% 38%,#161618 0%,#101012 55%,#0a0a0b 100%);
   padding:40px max(28px,env(safe-area-inset-right,0px)) 40px max(28px,env(safe-area-inset-left,0px))}
 .inner{position:relative;z-index:1;width:min(100%,{{BLOCK_W}}px)}
 h1{margin:0}
 h1 svg{display:block;width:100%;height:auto;overflow:visible}
-.neg path{fill:none;stroke:#a3a3aa;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
+.neg path{fill:none;stroke:#8d8d94;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .solid path{fill:none;stroke:var(--silver);stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
-h1 path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.3s + var(--d,0) * 1s)}
-@keyframes draw{to{stroke-dashoffset:0}}
-.lines{margin:clamp(30px,6vh,48px) 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.lines{margin:clamp(54px,10.5vh,86px) 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .lines li{font:600 clamp(10px,1.1vw,12px)/1.4 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
-.lines li.big{font-size:clamp(11px,1.3vw,14px);color:var(--silver)}
+.lines li.big{font-size:clamp(11px,1.3vw,14px);color:#fff}
 .lines li.in{padding-left:1.1em;font-size:clamp(9px,.95vw,10.5px)}
 .lines.tc li{text-transform:none;letter-spacing:.14em;font-weight:500;font-size:clamp(11px,1.2vw,13px)}
 .foot{display:flex;align-items:center;gap:22px;margin-top:clamp(30px,6vh,46px);font:600 clamp(9px,1vw,11px)/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
@@ -33,9 +31,9 @@ h1 path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(
 .foot svg{width:18px;height:18px}
 .fade{opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1s ease}
 .ready .fade{opacity:1;transform:none}
-.ready .f1{transition-delay:1.4s}.ready .f2{transition-delay:1.7s}
+.ready .f1{transition-delay:.15s}.ready .f2{transition-delay:.3s}
 .draft-tag{position:fixed;left:14px;bottom:12px;z-index:60;font:500 10px/1 Montserrat,sans-serif;letter-spacing:.08em;color:rgba(220,220,226,.4);pointer-events:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 path{stroke-dashoffset:0}.fade{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
 </style>
 
 <main class="page" id="page">

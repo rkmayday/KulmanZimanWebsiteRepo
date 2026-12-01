@@ -46,6 +46,9 @@ def texture(dst):
 LI = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 '
       '1.83-2.06 3.77-2.06 4.03 0 4.77 2.6 4.77 6v5.56h-4v-4.93c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62v5.01h-4z"/></svg>')
 LINKEDIN = 'https://www.linkedin.com/in/madecon/'
+INSTAGRAM = ''   # Jason's Instagram address: the icon on the last Made Construction screen shows once this is filled in
+IG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/>'
+      '<circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>')
 
 def lockup(uid, label, rows):
     """rows: [(text, 'neg'|'neg2'|'solid', fit)] stacked, left-aligned. fit: False, True (first line's width) or a text ('mad').
@@ -100,21 +103,24 @@ mc_inner, mc_w, mc_h = L.stacked('made', 'construction')
 TRIM_JS = ('<script>document.querySelectorAll("[data-trim]").forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll("path").forEach(p=>{'
            'const L=p.getTotalLength(),f=Math.min(.45,t/L);p.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;p.style.strokeDashoffset=0})})</script>')
 NEW_HOME_CSS = '''
-.cosmic{background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(50% 44% at 30% 30%,rgba(255,255,255,.04),transparent 72%),radial-gradient(42% 38% at 62% 52%,rgba(255,255,255,.018),transparent 72%),radial-gradient(120% 90% at 45% 38%,#0b0b0c 0%,#070708 55%,#030304 100%)}
+.cosmic{background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(50% 44% at 30% 30%,rgba(255,255,255,.065),transparent 72%),radial-gradient(42% 38% at 62% 52%,rgba(255,255,255,.03),transparent 72%),radial-gradient(120% 90% at 45% 38%,#161618 0%,#101012 55%,#0a0a0b 100%)}
 .cosmic::before{display:none}
 .cosmic-old{background:radial-gradient(70% 55% at 38% 22%,rgba(150,150,170,.26),transparent 70%),radial-gradient(60% 50% at 75% 60%,rgba(120,120,140,.12),transparent 70%),linear-gradient(180deg,#2c2c33 0%,#1d1d22 45%,#121215 100%)}
 .cosmic::before{background-image:url(img/texture.webp),radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 1px,transparent 1.4px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.25) 1px,transparent 1.4px);background-size:cover,330px 290px,240px 260px;opacity:.28}
 .card-home{position:relative;z-index:1;width:min(calc(100% - 56px),440px);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .ready .card-home{opacity:1;transform:none}
 .card-home svg{display:block;width:100%;height:auto;overflow:visible}
-.card-home .neg path{fill:none;stroke:#a3a3aa;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
+.card-home .neg path{fill:none;stroke:#8d8d94;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .card-home .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .card-home .solid path{fill:none;stroke:#d9d9df;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
-.card-home svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.3s + var(--d,0) * 1s)}
-.card-home .tag{margin:clamp(28px,5.5vh,44px) 0 0;font:600 clamp(11px,1.3vw,14px)/1.4 Montserrat,Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#d9d9df}
+.card-home .tag{margin:clamp(54px,10.5vh,86px) 0 0;font:600 clamp(11px,1.3vw,14px)/1.4 Montserrat,Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff}
 .card-home .methods-btn{position:static;transform:none;margin-top:clamp(26px,5vh,40px);background:rgba(20,20,23,.5)}
 @media (min-width:640px){.card-home .methods-btn{position:static;transform:none}}
 '''
+SIGN = ('<div class="card-home"><h2 style="margin:0" aria-label="Jason Cutaiar">' + lockup('sg', 'Jason Cutaiar', [('jason', 'neg', False), ('cutaiar', 'neg', False)]) + '</h2>'
+        '<div class="sg-links">' + (f'<a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on Instagram">{IG}</a>' if INSTAGRAM else '')
+        + f'<a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on LinkedIn">{LI}</a></div></div>')
+full = full.replace('{{SIGN}}', SIGN)
 full_page = full.replace('{{LOGO}}', '')
 home_old = full_page[full_page.index('<section class="frame cosmic home"'):full_page.index('</section>', full_page.index('<section class="frame cosmic home"')) + len('</section>')]
 home_new = ('<section class="frame cosmic home" id="f-home" aria-label="Home">'

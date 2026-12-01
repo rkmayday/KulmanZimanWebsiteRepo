@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v418).
+Last updated: Nov 29, 2026 (after v419).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v418).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v418.**
+- **Latest version: v419.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -138,6 +138,9 @@ Last updated: Nov 29, 2026 (after v418).
   - Nov 27 feedback (his own mockup cards): simplify layouts, light gradient background, "made" in negative (outlined).
     Done: Made Properties and Jason Cutaiar are one screen (clients/jason-sites/card-page.html). Made Construction KEEPS all projects (M13, M17, M20, M14), Methods and bio; only its first screen and background match his card. Never remove the projects.
   - Still need his contact email (for forms, if wanted).
+  - Dec 1 call notes, done in v419: lettering grey (#8d8d94) with the tagline white; more space under the logo; NO letter draw-in animation on any of the 3; backdrop a hair lighter on all 3; project screens show the photo first (slim strip + a Details button for the description); M17 has no 'Residential Method M17' title; a last screen after M14 with his name small + LinkedIn (clients/jason-sites/build.py SIGN).
+  - STILL NEEDED from Ryder/Jason: (1) the real Tachyon font file (the lettering is hand-drawn in lettering.py, not the font); (2) Jason's exact background image, full size (we only have thumbnails in a text screenshot); (3) Jason's Instagram link (set INSTAGRAM in build.py and the icon appears on the last screen).
+  - madeconstruction.com's domain is on Cloudflare (for launch).
   - When the deal completes: re-add the logos, build compressed (<0.5 MB) work copies, remove the big previews.
 - **HD Development** (uncle Derek; develophd.com is currently on Wix):
   - redesign built at **zimansites.com/preview/hd** (+ /preview/hd-company, /preview/hd-contact), made by `clients/hd/make.py`;

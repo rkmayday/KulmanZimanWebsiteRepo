@@ -98,23 +98,30 @@ img{display:block;max-width:100%}
 .project{background:var(--background)}
 .project .shot{position:absolute;inset:0}
 .project .shot img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
-.project .dim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.project .dim{position:absolute;inset:0;background:rgba(0,0,0,.08);transition:background .4s;pointer-events:none}
+.project.open .dim{background:rgba(0,0,0,.5)}
 .project .next{position:absolute;inset:0;z-index:30;cursor:pointer;border:0;background:none;padding:0}
 .back{position:absolute;top:1.5rem;left:1.5rem;z-index:50;display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .3s;font-size:.875rem}
 .back:hover{background:rgba(0,0,0,.4)}
 .back svg{width:16px;height:16px}
-.info{position:absolute;left:0;right:0;bottom:0;z-index:40;padding:2rem;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.4),transparent);pointer-events:none}
-@media (min-width:768px){.info{padding:3rem}}
-.info .max{max-width:42rem}
-.info .row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-.info .pid{font:300 2.25rem/2.5rem Jost,system-ui,sans-serif;color:var(--accent)}
-@media (min-width:768px){.info .pid{font-size:3.75rem;line-height:1}}
+.info{position:absolute;left:0;right:0;bottom:0;z-index:40;padding:1.1rem 1.5rem 3.6rem;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 70%,transparent);pointer-events:none}
+@media (min-width:768px){.info{padding:1.4rem 3rem 3.8rem}}
+.info .max{max-width:40rem}
+.info .row{display:flex;align-items:center;gap:1rem;margin-bottom:.35rem}
+.info .pid{font:300 1.5rem/1.2 Jost,system-ui,sans-serif;color:var(--accent)}
+@media (min-width:768px){.info .pid{font-size:2rem}}
 .info .line{height:1px;flex:1;background:rgba(201,193,182,.4)}
-.info .cat{font-size:.75rem;letter-spacing:.05em;color:rgba(255,255,255,.6);text-transform:uppercase}
-.info h3{margin:0 0 1.5rem;font:300 1.875rem/2.25rem Jost,system-ui,sans-serif;color:#fff}
-@media (min-width:768px){.info h3{font-size:3rem;line-height:1}}
-.info p{margin:0 0 2rem;color:rgba(255,255,255,.8);font-size:1.125rem;line-height:1.625}
-@media (min-width:768px){.info p{font-size:1.25rem}}
+.info .cat{font-size:.75rem;letter-spacing:.05em;color:rgba(255,255,255,.7);text-transform:uppercase}
+.info .more{pointer-events:auto;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:.3rem .8rem;font:500 .7rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.info h3{margin:0 0 .6rem;font:300 1.4rem/1.2 Jost,system-ui,sans-serif;color:#fff}
+.info p{margin:0;max-height:0;opacity:0;overflow:hidden;color:rgba(255,255,255,.88);font-size:1rem;line-height:1.55;transition:max-height .5s ease,opacity .4s ease,margin .4s ease}
+.project.open .info p{max-height:16rem;opacity:1;margin:.5rem 0 .9rem}
+/* the last screen: Jason's name, small, with his links */
+.sign{display:grid;place-items:center}
+.sign .card-home{opacity:1;transform:none;width:min(52vw,220px)}
+.sg-links{display:flex;gap:20px;margin-top:26px}
+.sg-links a{display:inline-flex;color:#fff;transition:opacity .2s}.sg-links a:hover{opacity:.65}
+.sign .card-home .sg-links svg{width:20px;height:20px;display:block}
 .count{display:flex;align-items:center;gap:.5rem;color:rgba(255,255,255,.6);font-size:.875rem}
 .count i{width:2rem;height:1px;background:rgba(255,255,255,.4)}
 .pick{position:absolute;top:50%;right:2rem;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:.5rem}
@@ -157,6 +164,7 @@ img{display:block;max-width:100%}
 <div class="keys">Use ← → keys or scroll horizontally</div>
 <div class="draft-tag">Draft by Ziman Sites</div>
 
+<script type="text/html" id="sign-src">{{SIGN}}</script>
 <script>
 /* ===================== SITE DATA =====================
    The projects can be added and edited in a Google Sheet, without touching this file.
@@ -178,7 +186,7 @@ const PROJECTS = [
     summary: 'Systematic approach to residential design emphasizing geometric precision and material integrity',
     description: 'Systematic approach to residential design emphasizing geometric precision and material integrity. This methodology represents a synthesis of classical proportions with contemporary execution, creating spaces that honor both tradition and innovation.',
     cover: IMG + 'cover-m1355.webp', photos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => IMG + 'm13-' + String(n).padStart(2, '0') + '.webp') },
-  { code: 'M17', page: 'M1712', title: 'Residential Method M17', type: 'FIGURE/VOID',
+  { code: 'M17', page: 'M1712', title: '', type: 'FIGURE/VOID',
     summary: 'Contemporary brick facade combining traditional techniques with modern aesthetics',
     description: 'Contemporary brick facade combining traditional techniques with modern aesthetics. This methodology explores the interplay between solid and void, creating dynamic compositions that respond to light and shadow throughout the day.',
     cover: IMG + 'cover-m1712.webp', photos: [1, 2, 3, 4, 5].map(n => IMG + 'm17-0' + n + '.webp') },
@@ -253,12 +261,16 @@ const PROJECTS = [
       f.innerHTML = `<div class="shot"><img src="${esc(p.photos[0])}" alt="${esc(p.code)}, photo 1" loading="lazy"></div><div class="dim"></div>
         <button class="next" type="button" aria-label="Next photo"></button>
         <button class="back" type="button" data-go="1" aria-label="Back to methods">${arrow}<span>Back</span></button>
-        <div class="info"><div class="max"><div class="from-top"><div class="row"><span class="pid">${esc(p.code)}</span><div class="line"></div><span class="cat">${esc(p.type)}</span></div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}</div>
+        <div class="info"><div class="max"><div class="from-top"><div class="row"><span class="pid">${esc(p.code)}</span><div class="line"></div><span class="cat">${esc(p.type)}</span><button class="more" type="button" aria-expanded="false">Details</button></div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}</div>
           <p class="from-right" style="transition-delay:200ms">${esc(p.description)}</p>
           <div class="count"><span class="c1">01</span><i></i><span>${String(p.photos.length).padStart(2, '0')}</span></div></div></div>
         <div class="pick">${p.photos.map((_, k) => `<button type="button" class="${k ? '' : 'on'}" data-k="${k}" aria-label="Photo ${k + 1}"></button>`).join('')}</div>`;
       f._p = p; scroller.appendChild(f);
     });
+    scroller.querySelectorAll('.sign').forEach(f => f.remove());
+    const src = document.getElementById('sign-src');
+    if (src) { const sg = document.createElement('section'); sg.className = 'frame cosmic sign'; sg.setAttribute('aria-label', 'Jason Cutaiar'); sg.innerHTML = src.textContent; scroller.appendChild(sg);
+      sg.querySelectorAll('[data-trim]').forEach(g => { const t = +g.dataset.trim; g.querySelectorAll('path').forEach(q => { const L = q.getTotalLength(), f = Math.min(.45, t / L); q.style.strokeDasharray = `0 ${f} ${1 - 2 * f} ${f}`; q.style.strokeDashoffset = 0; }); }); }
     frames = [...scroller.querySelectorAll('.frame')];
     dotsEl.innerHTML = frames.map((f, i) => `<button type="button" data-go="${i}" aria-label="Go to ${esc(f.getAttribute('aria-label'))}"></button>`).join('');
     frames.forEach(f => seen.observe(f));
@@ -272,7 +284,7 @@ const PROJECTS = [
   };
 
   // ---------- moving between screens ----------
-  const names = () => ['', 'methods', ...projects.map(p => p.page)];
+  const names = () => ['', 'methods', ...projects.map(p => p.page), 'jason-cutaiar'];
   const go = i => { i = Math.max(0, Math.min(frames.length - 1, i)); scroller.scrollTo({ left: i * scroller.clientWidth, behavior: 'smooth' }); };
   const onScroll = () => {
     const i = Math.round(scroller.scrollLeft / Math.max(1, scroller.clientWidth));
@@ -303,6 +315,7 @@ const PROJECTS = [
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(+g.dataset.go); return; }
     const f = e.target.closest('.project'); if (!f) return;
+    const m = e.target.closest('.more'); if (m) { const o = f.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Details'; return; }
     const k = e.target.closest('.pick button'); if (k) { show(f, +k.dataset.k); return; }
     if (e.target.closest('.next')) show(f, +f.dataset.n + 1);
   });
