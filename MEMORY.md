@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v431).
+Last updated: Dec 1, 2026 (after v432).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v431).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v431.**
+- **Latest version: v432.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -128,5 +128,6 @@ Last updated: Dec 1, 2026 (after v431).
 - v426 LAMENEE: custom cursor is now EXACTLY zimansites.com's blend cursor (dot that inverts, hollow ring over clickables; Ryder: the rose dot+ring 'kinda sucks'). Video cards must stay sharp (they may stay for good): the Home wall freezes its column animation while zooming (a running animation keeps a small blurry copy) and has no will-change; Work frames have no will-change either.
 - v427 Jason's Instagram is @madecnstruction (https://www.instagram.com/madecnstruction/), linked on the last Made Construction screen. Don't ask Jason for it again.
 - v428 LAMENEE: real Novig logo (Ryder sent clients/lamenee/novig-original.png), traced to a crisp black vector with a transparent background by clients/lamenee/trace_novig.py -> static/preview/lamenee-img/novig.svg; white on the dark Home numbers section, black on Work. Ryder: look things up yourself first; when a site blocks bots, say so in one line and ask him once.
-- v430 ZS Home (assets/zs-draft.js): (1) the showroom no longer 'jumps': on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins; before, they rose on their own across the heading. Phones unchanged. (2) The chrome ZS is real polished chrome now: MeshPhysicalMaterial (roughness .1, clearcoat) reflecting a painted studio environment (light sky with strip lights, a white line over a dark horizon, darker floor) plus rounder bevels. Ryder: the way the ZS flows through the page is perfect, NEVER change its motion.
-- v431 ZS Home, computers: the ZS NEVER touches the words (Ryder). Each frame zs-draft.js finds the words on screen (tight text bounds via Range for h1-h3/p, plus li, buttons, chips, tags, forms; not the showroom) and, if the ZS would overlap, glides it beside them or above/below them, shrinking only as needed; with almost no room it fades out. Its planned motion is untouched. Tested with a scan of the whole page at 850, 1100 and 1280 wide.
+- v430 (chrome restyle) and v431 (ZS dodges the words) were REVERTED at Ryder's request ("GO BACK TO v429, AND THEN JUST FIX THE BOUNCE IN SHOWROOM"). He hated the horizon / "sun reflection" chrome. Never restyle the ZS again unless he asks for it.
+- v432 ZS Home: assets/zs-draft.js is v429's plus ONLY the showroom bounce fix: on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins (before, they rose on their own across the heading). Phones unchanged.
+- Claude preview artifact: when updating it, sync EVERY changed file (compare sha256 against an Artifact files listing), not just one. A stale assets/zs-draft.css there made the review stars show huge and black (Dec 1).
