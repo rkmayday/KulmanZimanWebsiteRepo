@@ -55,7 +55,20 @@ def lockup(uid, label, rows):
     'neg' letters are hollow, drawn as real vector shapes so they stay sharp at any size: the 34-unit strokes in gray,
     with a slightly thinner copy cut out of their middle through a mask (its ends trimmed on the page, so every end is
     closed). 'neg2' is the same with a thinner cut, the light negative on the small word."""
-    y, parts, masks, W = 0.0, [], [], None
+    if L.TRACED:   # the traced Tachyon outlines: 'neg' = a thin outline of the letters, 'neg2' / 'solid' = filled
+        y, parts, W = 0.0, [], None
+        for i, (text, kind, fit) in enumerate(rows):
+            letters, w = L.line(text)
+            if W is None: W = w
+            target = L.line(fit)[1] if isinstance(fit, str) else (W if fit else None)
+            k = (target / w) if target else 1.0
+            cls = 'tr' if kind == 'neg' else 'tr fill'
+            parts.append(L.group(letters, cls, f' transform="translate(0 {y:.2f}) scale({k:.5f})" stroke-width="{5.6 / k:.2f}"'))
+            W = max(W, w * k)
+            y += L.H * k + (70 if i == 0 and fit is False and len(rows) > 1 and rows[1][2] is False else 52)
+        h = y - 52
+        pad = 20
+        return (f'<svg viewBox="{-pad} {-pad} {W + 2 * pad:.2f} {h + 2 * pad:.2f}" role="img" aria-label="{label}">' + ''.join(parts) + '</svg>')
     for i, (text, kind, fit) in enumerate(rows):
         letters, w = L.line(text)
         if W is None: W = w
@@ -103,13 +116,15 @@ mc_inner, mc_w, mc_h = L.stacked('made', 'construction')
 TRIM_JS = ('<script>document.querySelectorAll("[data-trim]").forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll("path").forEach(p=>{'
            'const L=p.getTotalLength(),f=Math.min(.45,t/L);p.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;p.style.strokeDashoffset=0})})</script>')
 NEW_HOME_CSS = '''
-.cosmic{background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(50% 44% at 30% 30%,rgba(255,255,255,.065),transparent 72%),radial-gradient(42% 38% at 62% 52%,rgba(255,255,255,.03),transparent 72%),radial-gradient(120% 90% at 45% 38%,#161618 0%,#101012 55%,#0a0a0b 100%)}
+.cosmic{background:url(img/grain.svg) 0 0/240px 240px,radial-gradient(70% 55% at 34% 38%,rgba(255,255,255,.035),transparent 75%),radial-gradient(130% 95% at 38% 36%,#242426 0%,#1d1d1f 42%,#151517 78%,#0f0f11 100%)}
 .cosmic::before{display:none}
 .cosmic-old{background:radial-gradient(70% 55% at 38% 22%,rgba(150,150,170,.26),transparent 70%),radial-gradient(60% 50% at 75% 60%,rgba(120,120,140,.12),transparent 70%),linear-gradient(180deg,#2c2c33 0%,#1d1d22 45%,#121215 100%)}
 .cosmic::before{background-image:url(img/texture.webp),radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 1px,transparent 1.4px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.25) 1px,transparent 1.4px);background-size:cover,330px 290px,240px 260px;opacity:.28}
 .card-home{position:relative;z-index:1;width:min(calc(100% - 56px),440px);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .ready .card-home{opacity:1;transform:none}
 .card-home svg{display:block;width:100%;height:auto;overflow:visible}
+.card-home .tr path{fill:none;stroke:#8d8d94;stroke-linejoin:round;fill-rule:evenodd}
+.card-home .tr.fill path{fill:#8d8d94;stroke:none}
 .card-home .neg path{fill:none;stroke:#8d8d94;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .card-home .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .card-home .solid path{fill:none;stroke:#d9d9df;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
@@ -117,7 +132,7 @@ NEW_HOME_CSS = '''
 .card-home .methods-btn{position:static;transform:none;margin-top:clamp(26px,5vh,40px);background:rgba(20,20,23,.5)}
 @media (min-width:640px){.card-home .methods-btn{position:static;transform:none}}
 '''
-SIGN = ('<div class="card-home"><h2 style="margin:0" aria-label="Jason Cutaiar">' + lockup('sg', 'Jason Cutaiar', [('jason', 'neg', False), ('cutaiar', 'neg', False)]) + '</h2>'
+SIGN = ('<div class="card-home"><h2 style="margin:0" aria-label="Jason Cutaiar">' + lockup('sg', 'Jason Cutaiar', [('jason cutaiar', 'neg', False)]) + '</h2><p class="sg-role">CEO</p>'
         '<div class="sg-links">' + (f'<a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on Instagram">{IG}</a>' if INSTAGRAM else f'<a role="img" aria-label="Instagram (link to be added)" data-todo="instagram">{IG}</a>')
         + f'<a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on LinkedIn">{LI}</a></div></div>')
 full = full.replace('{{SIGN}}', SIGN)

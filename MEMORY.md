@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Nov 29, 2026 (after v421).
+Last updated: Nov 29, 2026 (after v422).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Nov 29, 2026 (after v421).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v421.**
+- **Latest version: v422.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -141,6 +141,7 @@ Last updated: Nov 29, 2026 (after v421).
   - Dec 1 call notes, done in v419: lettering grey (#8d8d94) with the tagline white; more space under the logo; NO letter draw-in animation on any of the 3; backdrop a hair lighter on all 3; project screens show the photo first (slim strip + a Details button for the description); M17 has no 'Residential Method M17' title; a last screen after M14 with his name small + LinkedIn (clients/jason-sites/build.py SIGN).
   - STILL NEEDED from Ryder/Jason: (1) the real Tachyon font file (the lettering is hand-drawn in lettering.py, not the font); (2) Jason's exact background image, full size (we only have thumbnails in a text screenshot); (3) Jason's Instagram link (set INSTAGRAM in build.py; until then the icon on the last screen shows but is not a link). Tachyon is a paid font by Fonthead (Fontspring / YouWorkForThem / Adobe Fonts): needs a bought web license, never a free-download site.
   - v421: Jason confirmed the font is Tachyon (Fonthead) and said he bought it; Ryder said don't buy, replicate it. lettering.py now follows Tachyon's shapes from the Identifont sample: tight spacing (GAP 66), r = stem + rounded top-left + flat arm, p = full-height bowl with a descender. If Jason ever sends the font file, swap it in.
+  - v422: logos are Tachyon CAPITALS traced from the Identifont sample Ryder sent (clients/jason-sites/tachyon-sample.png -> trace_tachyon.py -> tachyon-glyphs.json; lettering.py uses them, any case maps to capitals). Background on all 3 = Jason's last-page mockup (jason-last-page-mockup.jpg): dark radial grey, no specks. Last Made Construction screen = his mockup: JASON CUTAIAR on one line, CEO, Instagram + LinkedIn stacked, left side.
   - madeconstruction.com's domain is on Cloudflare (for launch).
   - When the deal completes: re-add the logos, build compressed (<0.5 MB) work copies, remove the big previews.
 - **HD Development** (uncle Derek; develophd.com is currently on Wix):

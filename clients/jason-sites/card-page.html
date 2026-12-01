@@ -12,11 +12,13 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--silver);font:500 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-.page{position:relative;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(50% 44% at 30% 30%,rgba(255,255,255,.065),transparent 72%),radial-gradient(42% 38% at 62% 52%,rgba(255,255,255,.03),transparent 72%),radial-gradient(120% 90% at 45% 38%,#161618 0%,#101012 55%,#0a0a0b 100%);
+.page{position:relative;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:url(img/grain.svg) 0 0/240px 240px,radial-gradient(70% 55% at 34% 38%,rgba(255,255,255,.035),transparent 75%),radial-gradient(130% 95% at 38% 36%,#242426 0%,#1d1d1f 42%,#151517 78%,#0f0f11 100%);
   padding:40px max(28px,env(safe-area-inset-right,0px)) 40px max(28px,env(safe-area-inset-left,0px))}
 .inner{position:relative;z-index:1;width:min(100%,{{BLOCK_W}}px)}
 h1{margin:0}
 h1 svg{display:block;width:100%;height:auto;overflow:visible}
+.tr path{fill:none;stroke:#8d8d94;stroke-linejoin:round;fill-rule:evenodd}
+.tr.fill path{fill:#8d8d94;stroke:none}
 .neg path{fill:none;stroke:#8d8d94;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .solid path{fill:none;stroke:var(--silver);stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}

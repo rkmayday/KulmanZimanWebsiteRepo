@@ -10,7 +10,22 @@ SPACE = 230
 
 def f(v): return ('%.2f' % v).rstrip('0').rstrip('.')
 
+# The real shapes: traced from the Tachyon sample Ryder sent (trace_tachyon.py -> tachyon-glyphs.json). Each letter is a
+# closed outline (outer shape + holes), not a centre line, so the page draws it as a thin outline or fills it.
+import json as _json
+_TF = pathlib.Path(__file__).resolve().parent / 'tachyon-glyphs.json'
+_T = _json.loads(_TF.read_text()) if _TF.exists() else None
+TRACED = bool(_T)
+if TRACED:
+    GAP = _T['gap']; SPACE = 200
+
 def letter(ch):
+    if TRACED and ch.upper() in _T['glyphs']:   # Jason's logos are in Tachyon capitals
+        g = _T['glyphs'][ch.upper()]
+        return [g['d']], g['w']
+    return _drawn(ch)
+
+def _drawn(ch):
     W = 300
     if ch == 'm':
         return [f"M{f(C)} {H}V{f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{H}", f"M{f(W/2)} {f(C)}V{H}"], W
