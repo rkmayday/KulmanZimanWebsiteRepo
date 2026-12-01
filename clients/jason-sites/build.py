@@ -56,7 +56,7 @@ def lockup(uid, label, rows):
     with a slightly thinner copy cut out of their middle through a mask (its ends trimmed on the page, so every end is
     closed). 'neg2' is the same with a thinner cut, the light negative on the small word."""
     if L.TRACED:   # the traced Tachyon outlines: 'neg' = a thin outline of the letters, 'neg2' / 'solid' = filled
-        y, parts, W = 0.0, [], None
+        y, parts, W, top, bot = 0.0, [], None, 0.0, 0.0
         for i, (text, kind, fit) in enumerate(rows):
             letters, w = L.line(text)
             if W is None: W = w
@@ -64,11 +64,11 @@ def lockup(uid, label, rows):
             k = (target / w) if target else 1.0
             cls = 'tr' if kind == 'neg' else 'tr fill'
             parts.append(L.group(letters, cls, f' transform="translate(0 {y:.2f}) scale({k:.5f})" stroke-width="{5.6 / k:.2f}"'))
+            e0, e1 = L.extent(text); top = min(top, y + e0 * k); bot = max(bot, y + e1 * k)
             W = max(W, w * k)
             y += L.H * k + (70 if i == 0 and fit is False and len(rows) > 1 and rows[1][2] is False else 52)
-        h = y - 52
         pad = 20
-        return (f'<svg viewBox="{-pad} {-pad} {W + 2 * pad:.2f} {h + 2 * pad:.2f}" role="img" aria-label="{label}">' + ''.join(parts) + '</svg>')
+        return (f'<svg viewBox="{-pad} {top - pad:.2f} {W + 2 * pad:.2f} {bot - top + 2 * pad:.2f}" role="img" aria-label="{label}">' + ''.join(parts) + '</svg>')
     for i, (text, kind, fit) in enumerate(rows):
         letters, w = L.line(text)
         if W is None: W = w
@@ -97,14 +97,14 @@ def lines(items, cls=''):
 card = (HERE / 'card-page.html').read_text()
 PAGES = {
     'made-construction': dict(title='Made Construction', desc='Made Construction: real estate development, led by Jason Cutaiar.', w=440,
-        lock=[('made', 'neg', False), ('construction', 'neg2', 'mad')],
+        lock=[('made', 'neg', False), ('consTRucTion', 'neg2', 'mad')],   # Jason, Dec 1: lowercase, only T and R capitals
         lines=lines([('Real Estate Development', 'big')]), foot=''),
     'made-properties': dict(title='Made Properties', desc='Made Properties, led by Jason Cutaiar: real estate investments, transformation and activation.', w=440,
-        lock=[('made', 'neg', False), ('properties', 'neg2', 'mad')],
+        lock=[('made', 'neg', False), ('pRopeRTies', 'neg2', 'mad')],
         lines=lines([('Real Estate Investments', 'big'), ('Transformation', 'in'), ('Activation', 'in')]),
         foot=f'<div class="foot fade f2"><span>Jason Cutaiar &middot; CEO</span><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on LinkedIn">{LI}</a></div>'),
     'jason-cutaiar': dict(title='Jason Cutaiar', desc='Jason Cutaiar: entrepreneur, real estate and investments.', w=500,
-        lock=[('jason', 'neg', False), ('cutaiar', 'neg', False)],
+        lock=[('jason', 'neg', False), ('cuTaiaR', 'neg', False)],
         lines=lines([('Entrepreneur', ''), ('Real Estate', ''), ('Investments', '')], 'tc'),
         foot=f'<div class="foot fade f2"><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on LinkedIn">{LI}</a></div>'),
 }
@@ -132,7 +132,7 @@ NEW_HOME_CSS = '''
 .card-home .methods-btn{position:static;transform:none;margin-top:clamp(26px,5vh,40px);background:rgba(20,20,23,.5)}
 @media (min-width:640px){.card-home .methods-btn{position:static;transform:none}}
 '''
-SIGN = ('<div class="card-home"><h2 style="margin:0" aria-label="Jason Cutaiar">' + lockup('sg', 'Jason Cutaiar', [('jason cutaiar', 'neg', False)]) + '</h2><p class="sg-role">CEO</p>'
+SIGN = ('<div class="card-home"><h2 style="margin:0" aria-label="Jason Cutaiar">' + lockup('sg', 'Jason Cutaiar', [('jason cuTaiaR', 'neg', False)]) + '</h2><p class="sg-role">CEO</p>'
         '<div class="sg-links">' + (f'<a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on Instagram">{IG}</a>' if INSTAGRAM else f'<a role="img" aria-label="Instagram (link to be added)" data-todo="instagram">{IG}</a>')
         + f'<a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on LinkedIn">{LI}</a></div></div>')
 full = full.replace('{{SIGN}}', SIGN)

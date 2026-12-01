@@ -3,7 +3,7 @@
 #   {"H": 244, "gap": <units between letters>, "glyphs": {"a": {"w": width, "d": "svg path, outer shape + holes"}, ...}}
 # Units: the letters are 244 tall (top of the letters = 0, the line they stand on = 244), like lettering.py always used.
 # Run: python3 clients/jason-sites/trace_tachyon.py
-import json, math, pathlib, statistics
+import json, math, pathlib, re, statistics
 from PIL import Image, ImageFilter
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -11,6 +11,9 @@ H = 244
 UP = 8
 ROW1, ROW2 = "ABCDEFGHIJK", "LMNOPQRSTUV"   # the capital rows of the sample (Jason wants the logos in capitals)
 NEED = "ACDEIJMNOPRSTU"
+# lowercase (Dec 1, Jason: lowercase words, only T and R in capitals): rows 4 and 5 of the sample, same size as the capitals
+LOW1, LOW2 = "abcdefghijklmnopq", "rstuvwxyz"
+NEED_LOW = "acdeijmnopsu"
 
 im = Image.open(HERE / "tachyon-sample.png").convert("L")
 W0, H0 = im.size
@@ -59,10 +62,11 @@ scale1 = H / (base1 - top1)
 gap_units = statistics.median(gaps) * scale1
 print("letter height px:", base1 - top1, base2 - top2, "gap units:", round(gap_units, 1))
 
-def trace(ch):
-    x0, y0, x1, y1 = boxes[ch]
-    top, base = (top1, base1) if ch in ROW1 else (top2, base2)
-    k = H / (base - top)
+def trace(ch, box=None, top=None, k=None):
+    x0, y0, x1, y1 = box or boxes[ch]
+    if top is None:
+        top, base = (top1, base1) if ch in ROW1 else (top2, base2)
+        k = H / (base - top)
     pad = 6
     crop = im.crop((x0 - pad, y0 - pad, x1 + pad, y1 + pad))
     from PIL import ImageDraw
@@ -200,10 +204,35 @@ def smooth_path(pts):
             out.append("L" + f(p1) + "Q" + f(b) + " " + f(p2))
     return "M" + "".join(out)[1:] + "Z"
 
+# the lowercase rows: scaled exactly like the capitals (so a lowercase letter is shorter, as in the font), standing on
+# the same line; ascenders go a little above the capitals' top (y < 0), descenders below the line (y > 244)
+lc = {}
+cap_px = base1 - top1; kcap = H / cap_px
+for ri, letters in ((3, LOW1), (4, LOW2)):
+    cs = comps(*rows[ri]); base = statistics.median(c[3] for c in cs)
+    for chx, box in zip(letters, cs): lc[chx] = (box, base - cap_px)
 glyphs = {}
 for ch in NEED:
     loops, w = trace(ch)
     glyphs[ch] = {"w": round(w, 1), "d": "".join(smooth_path(raw(lp, w)) for lp in loops)}
     print(ch, "width", round(w, 1), "shapes", len(loops))
+row_shift = {}
+for ref, row in (("a", LOW1), ("r", LOW2)):
+    _l, _w = trace(ref, lc[ref][0], lc[ref][1], kcap); _f = max(q[1] for lp in _l for q in lp); row_shift[row] = H - _f
+for ch in NEED_LOW:
+    box, top = lc[ch]
+    loops, w = trace(ch, box, top, kcap)
+    pts = [raw(lp, w) for lp in loops]
+    # stand exactly on the line: the sample's lowercase rows sit up to 3 px (in letter units) off the capitals' line
+    foot = max(q[1] for lp in pts for q in lp) if ch not in "gpqy" else None
+    dy = (H - foot) if foot is not None and abs(H - foot) < 8 else next(v for r, v in row_shift.items() if ch in r)
+    for lp in pts:
+        for q in lp: q[1] += dy
+    ys = [q[1] for lp in pts for q in lp]
+    glyphs[ch] = {"w": round(w, 1), "d": "".join(smooth_path(q) for q in pts), "y0": round(min(ys), 1), "y1": round(max(ys), 1)}
+    print(ch, "width", round(w, 1), "shapes", len(loops), "top", round(min(ys)), "bottom", round(max(ys)))
+for ch in NEED:
+    ys = [float(v) for v in re.findall(r"[\d.]+,([\d.-]+)", glyphs[ch]["d"])]
+    glyphs[ch]["y0"], glyphs[ch]["y1"] = round(min(ys), 1), round(max(ys), 1)
 (HERE / "tachyon-glyphs.json").write_text(json.dumps({"H": H, "gap": round(gap_units, 1), "glyphs": glyphs}))
 print("wrote tachyon-glyphs.json")

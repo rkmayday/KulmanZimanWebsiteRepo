@@ -20,10 +20,19 @@ if TRACED:
     GAP = _T['gap']; SPACE = 200
 
 def letter(ch):
-    if TRACED and ch.upper() in _T['glyphs']:   # Jason's logos are in Tachyon capitals
-        g = _T['glyphs'][ch.upper()]
-        return [g['d']], g['w']
+    # Jason (Dec 1): lowercase words, with only T and R as capitals ("consTRucTion", "pRopeRTies", "cuTaiaR"): a letter is
+    # drawn exactly as written; a lowercase letter the sample has no shape for falls back to its capital
+    if TRACED and ch in _T['glyphs']:
+        g = _T['glyphs'][ch]; return [g['d']], g['w']
+    if TRACED and ch.upper() in _T['glyphs']:
+        g = _T['glyphs'][ch.upper()]; return [g['d']], g['w']
     return _drawn(ch)
+
+def extent(text):
+    """how far a line's letters reach above the capitals' top (y0 < 0) and below the line (y1 > H)"""
+    gs = [_T['glyphs'].get(ch) or _T['glyphs'].get(ch.upper()) for ch in text if ch != ' '] if TRACED else []
+    gs = [g for g in gs if g and 'y0' in g]
+    return (min([0] + [g['y0'] for g in gs]), max([H] + [g['y1'] for g in gs]))
 
 def _drawn(ch):
     W = 300
