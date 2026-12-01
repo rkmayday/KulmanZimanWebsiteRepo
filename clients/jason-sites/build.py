@@ -46,7 +46,7 @@ def texture(dst):
 LI = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 '
       '1.83-2.06 3.77-2.06 4.03 0 4.77 2.6 4.77 6v5.56h-4v-4.93c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62v5.01h-4z"/></svg>')
 LINKEDIN = 'https://www.linkedin.com/in/madecon/'
-INSTAGRAM = ''   # Jason's Instagram address: the icon on the last Made Construction screen shows once this is filled in
+INSTAGRAM = 'https://www.instagram.com/madecnstruction/'   # Jason's Instagram (@madecnstruction)
 IG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/>'
       '<circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>')
 
