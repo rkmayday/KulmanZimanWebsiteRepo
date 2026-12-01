@@ -11,22 +11,12 @@
       "mono": false
     },
     {
-      "slug": "hd",
-      "name": "HD Development",
-      "domain": "develophd.com",
-      "url": "https://develophd.com",
-      "work": "/work/hd",
-      "about": "Real estate development in New Jersey",
-      "listed": false,
-      "mono": true
-    },
-    {
-      "slug": "made-construction",
-      "name": "Made Construction",
-      "domain": "Real estate development",
+      "slug": "lamenee",
+      "name": "LAMENEE",
+      "domain": "lamenee.com",
       "url": "",
-      "work": "/work/made-construction",
-      "about": "Real estate development",
+      "work": "/work/lamenee",
+      "about": "Social media content, production and talent agency",
       "listed": false,
       "mono": true
     },
@@ -41,6 +31,16 @@
       "mono": true
     },
     {
+      "slug": "made-construction",
+      "name": "Made Construction",
+      "domain": "Real estate development",
+      "url": "",
+      "work": "/work/made-construction",
+      "about": "Real estate development",
+      "listed": false,
+      "mono": true
+    },
+    {
       "slug": "jason-cutaiar",
       "name": "Jason Cutaiar",
       "domain": "Entrepreneur",
@@ -51,12 +51,12 @@
       "mono": true
     },
     {
-      "slug": "lamenee",
-      "name": "LAMENEE",
-      "domain": "lamenee.com",
-      "url": "",
-      "work": "/work/lamenee",
-      "about": "Social media content, production and talent agency",
+      "slug": "hd",
+      "name": "HD Development",
+      "domain": "develophd.com",
+      "url": "https://develophd.com",
+      "work": "/work/hd",
+      "about": "Real estate development in New Jersey",
       "listed": false,
       "mono": true
     }

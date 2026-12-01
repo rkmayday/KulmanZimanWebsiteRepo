@@ -150,7 +150,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 """
     def svg_of(page):
         s = (PREVIEW / f"{page}.html").read_text(); m = re.search(r"<h1[^>]*>\s*(<svg.*?</svg>)", s, re.S); assert m, page; return m.group(1)
-    ink = "svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .tr path{fill:none;stroke:#000;stroke-width:9px} .tr.fill path{fill:#000;stroke:none} .neg path,.solid path{fill:none;stroke:#000} .cut,.shine,.edge{display:none}"
+    ink = "svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .tr path{fill:none;stroke:#000;stroke-width:9px} .tr path{fill-rule:evenodd} .tr.fill path{fill:#000;stroke:none;fill-rule:evenodd} .neg path,.solid path{fill:none;stroke:#000} .cut,.shine,.edge{display:none}"
     jobs = [dict(slug="made-construction", html=svg_of("madeconstruction"), css=ink), dict(slug="made-properties", html=svg_of("madeproperties"), css=ink),
             dict(slug="jason-cutaiar", html=svg_of("jasoncutaiar"), css=ink),
             dict(slug="lamenee", html=(PREVIEW / "lamenee-img/wordmark.svg").read_text(), css="svg{width:1200px;height:auto}")]
