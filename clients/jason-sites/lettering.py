@@ -1,11 +1,11 @@
-# Jason's header lettering (the style of his madecon.com logo): any lowercase text -> SVG paths.
+# Jason's header lettering, redrawn to match the Tachyon font he uses (he owns it; Dec 1: 'replicate it'): any lowercase text -> SVG paths.
 # Letters 244 units tall, 34-unit strokes, rounded corners (80-unit outer radius), square ends, 120 units between letters.
 import importlib.util, pathlib
 H, S = 244, 34
 C = S / 2
 R = 80 - C
 YM = 120.5
-GAP = 120
+GAP = 66    # Tachyon's own tight spacing (Jason's mockups), not the wide tracking used before
 SPACE = 230
 
 def f(v): return ('%.2f' % v).rstrip('0').rstrip('.')
@@ -22,9 +22,8 @@ def letter(ch):
                 f"M{f(W-C)} {f(YM)}H{f(C+r2)}A{f(r2)} {f(r2)} 0 0 0 {f(C)} {f(YM+r2)}V{f(H-C-r2)}A{f(r2)} {f(r2)} 0 0 0 {f(C+r2)} {f(H-C)}H{f(W-C)}"], W
     if ch == 'd':
         return [f"M{f(C)} 0V{H}", f"M{f(C)} {f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{f(H-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C-R)} {f(H-C)}H{f(C)}"], W
-    if ch == 'p':     # stem, with the bowl in the top half (closing on the middle bar)
-        rp = min(R, (YM - C) / 2)
-        return [f"M{f(C)} {H}V0", f"M{f(C)} {f(C)}H{f(W-C-rp)}A{f(rp)} {f(rp)} 0 0 1 {f(W-C)} {f(C+rp)}V{f(YM-rp)}A{f(rp)} {f(rp)} 0 0 1 {f(W-C-rp)} {f(YM)}H{f(C)}"], W
+    if ch == 'p':     # Tachyon's p: a full-height rounded bowl with the stem dropping below the line
+        return [f"M{f(C)} {f(H + 78)}V0", f"M{f(C)} {f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{f(H-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C-R)} {f(H-C)}H{f(C)}"], W
     if ch in 'ec':
         d = [f"M{W} {f(C)}H{f(C+R)}A{f(R)} {f(R)} 0 0 0 {f(C)} {f(C+R)}V{f(H-C-R)}A{f(R)} {f(R)} 0 0 0 {f(C+R)} {f(H-C)}H{W}"]
         if ch == 'e':
@@ -40,9 +39,9 @@ def letter(ch):
     if ch == 't':
         W = 240; x = 96
         return [f"M{f(x)} 0V{f(H-C-R)}A{f(R)} {f(R)} 0 0 0 {f(x+R)} {f(H-C)}H{W}", f"M0 {f(C)}H{f(2*x)}"], W
-    if ch == 'r':
-        W = 240
-        return [f"M{f(C)} {H}V{f(C)}H{f(W-C-R)}A{f(R)} {f(R)} 0 0 1 {f(W-C)} {f(C+R)}V{f(C+R+16)}"], W
+    if ch == 'r':     # Tachyon's r: stem, rounded top-left corner, a flat arm to the right
+        W = 230
+        return [f"M{f(C)} {H}V{f(C+R)}A{f(R)} {f(R)} 0 0 1 {f(C+R)} {f(C)}H{W}"], W
     if ch == 'u':
         return [f"M{f(C)} 0V{f(H-C-R)}A{f(R)} {f(R)} 0 0 0 {f(C+R)} {f(H-C)}H{f(W-C)}", f"M{f(W-C)} 0V{H}"], W
     if ch == 'j':     # a stem on the right with a hook to the left at the foot
