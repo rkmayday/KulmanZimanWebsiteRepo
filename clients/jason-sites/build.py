@@ -82,9 +82,7 @@ def lockup(uid, label, rows):
         else:
             t = 6.0 if kind == 'neg' else 9.0           # outline thickness in the letters' own units (each side)
             inner = L.group(letters, 'cut', tf).replace('<g class="cut"', f'<g class="cut" data-trim="{t}" stroke-width="{34 - 2 * t}"')
-            masks.append(f'<mask id="m{uid}{i}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="99999" height="99999">'
-                         f'<rect x="-60" y="-60" width="99999" height="99999" fill="#fff"/>{inner}</mask>')
-            parts.append(f'<g mask="url(#m{uid}{i})">{g}</g>')
+            parts.append(g + inner)   # Jason's sample: a dark grey outline, the inside of each letter near black
         W = max(W, w * k)
         y += L.H * k + (70 if i == 0 and fit is False and len(rows) > 1 and rows[1][2] is False else 46)
     h = y - 46
@@ -124,10 +122,10 @@ NEW_HOME_CSS = '''
 .card-home{position:relative;z-index:1;width:min(calc(100% - 56px),440px);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .ready .card-home{opacity:1;transform:none}
 .card-home svg{display:block;width:100%;height:auto;overflow:visible}
-.card-home .tr path{fill:none;stroke:#8d8d94;stroke-linejoin:round;fill-rule:evenodd}
-.card-home .tr.fill path{fill:#8d8d94;stroke:none}
-.card-home .neg path{fill:none;stroke:#8d8d94;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
-.card-home .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
+.card-home .tr path{fill:none;stroke:#615f64;stroke-linejoin:round;fill-rule:evenodd}
+.card-home .tr.fill path{fill:#615f64;stroke:none}
+.card-home .neg path{fill:none;stroke:#615f64;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
+.card-home .cut path{fill:none;stroke:#060608;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .card-home .solid path{fill:none;stroke:#d9d9df;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
 .card-home .tag{margin:clamp(54px,10.5vh,86px) 0 0;font:600 clamp(11px,1.3vw,14px)/1.4 Montserrat,Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff}
 .card-home .methods-btn{position:static;transform:none;margin-top:clamp(26px,5vh,40px);background:rgba(20,20,23,.5)}

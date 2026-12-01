@@ -111,11 +111,11 @@ def white_logo(png_bytes, dst, ink=(255, 255, 255)):
     im = Image.open(io.BytesIO(png_bytes)).convert("RGBA"); a = im.getchannel("A"); box = a.getbbox(); im = im.crop(box); a = a.crop(box)
     k = min(430 / im.width, 250 / im.height); w, h = max(1, round(im.width * k)), max(1, round(im.height * k))
     a = a.resize((w, h), Image.LANCZOS); tile = Image.new("RGBA", (500, 512), (255, 255, 255, 0))
-    tile.paste(Image.new("RGBA", (w, h), ink + (255,)), ((500 - w) // 2, (512 - h) // 2), a)
+    tile.paste(im.resize((w, h), Image.LANCZOS) if ink is None else Image.new("RGBA", (w, h), ink + (255,)), ((500 - w) // 2, (512 - h) // 2), a)
     dst.parent.mkdir(parents=True, exist_ok=True); tile.save(dst, "WEBP", quality=92, method=6)
     # the clients list logo: cropped tight and kept sharp (up to 900 px wide, so thin outlines stay crisp on retina screens)
     a2 = im.getchannel("A"); k2 = min(1.0, 900 / a2.width); a2 = a2.resize((max(1, round(a2.width * k2)), max(1, round(a2.height * k2))), Image.LANCZOS)
-    hi = Image.new("RGBA", a2.size, (255, 255, 255, 0)); hi.paste(Image.new("RGBA", a2.size, ink + (255,)), (0, 0), a2)
+    hi = Image.new("RGBA", a2.size, (255, 255, 255, 0)); hi.paste(im.resize(a2.size, Image.LANCZOS) if ink is None else Image.new("RGBA", a2.size, ink + (255,)), (0, 0), a2)
     hi.save(dst.with_name(dst.stem + "-logo.webp"), "WEBP", quality=90, method=6)
 
 
@@ -157,8 +157,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
         s = (PREVIEW / f"{page}.html").read_text(); m = re.search(r"<h1[^>]*>\s*(<svg.*?</svg>)", s, re.S); assert m, page; return m.group(1)
     # Jason's logos exactly as his sites draw them: 34-unit strokes, hollowed by the page's own masks, every open end closed
     ink = ("svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .shine,.edge{display:none}"
-           " .neg path,.solid path{fill:none;stroke:#000;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}"
-           " .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt}")
+           " .neg path,.solid path{fill:none;stroke:#615f64;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}"
+           " .cut path{fill:none;stroke:#060608;stroke-linejoin:miter;stroke-linecap:butt}")
     trim = ("document.querySelectorAll('[data-trim]').forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll('path').forEach(q=>{"
             "if(/z\\s*$/i.test(q.getAttribute('d')))return;const L=q.getTotalLength(),f=Math.min(.45,t/L);"
             "q.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;q.style.strokeDashoffset=0})})")
@@ -169,9 +169,9 @@ const { chromium } = require('playwright'); const fs = require('fs');
     subprocess.run(["node", str(script), json.dumps(jobs), str(tmp)], check=True)
     import base64
     data = json.loads(tmp.read_text()); tmp.unlink(); script.unlink()
-    # Jason's logos keep the grey of his real logo (#8d8d94, as on his sites); the others are white
+    # Jason's logos keep their own colors (dark grey outline, near-black insides, as on his sites); the others are white
     GREY = {"made-construction", "made-properties", "jason-cutaiar"}
-    for slug, b64 in data.items(): white_logo(base64.b64decode(b64), READY / "logos" / f"{slug}.webp", (141, 141, 148) if slug in GREY else (255, 255, 255))
+    for slug, b64 in data.items(): white_logo(base64.b64decode(b64), READY / "logos" / f"{slug}.webp", None if slug in GREY else (255, 255, 255))
     white_logo((PREVIEW / "hd-img/logo.png").read_bytes(), READY / "logos" / "hd.webp")
     (READY / "shots").mkdir(exist_ok=True)
     shots([dict(slug=c["slug"], root=str(READY), out=str(READY / "shots" / f"{c['slug']}.jpg")) for c in CLIENTS])
