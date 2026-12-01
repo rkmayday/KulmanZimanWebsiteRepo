@@ -1,5 +1,5 @@
 // Ziman Sites home page, v2 DRAFT: one 3D scene behind the whole page, carried by the scroll (like the Joule demo).
-//   A solid "ZS" (the real logo outline, extruded; white, or black in white mode) opens the page; it turns and moves aside for each section;
+//   A chrome "ZS" (the real logo outline, extruded) opens the page; it turns and moves aside for each section;
 //   in the showroom the seven demo sites stand in a ring that the scroll turns, one at a time; then Joule flies
 //   up close as the featured build. Sections set the scene with data-k (see KEYS below); data-km overrides on phones.
 (() => {
@@ -30,27 +30,9 @@
   const key = new T.DirectionalLight(0xffffff, 1.2); key.position.set(-3, 5, 8); scene.add(key);
   scene.add(new T.HemisphereLight(0xffffff, 0x111111, .25));
 
-  // ---------- the ZS, from the logo file's own outline, in the old site's style ----------
-  // Ryder (Dec 1): "make it like it used to be": a solid white front, crisp edges, grey sides that get darker toward the back.
-  // White mode gets the black version (the 3D keeps its real colors there): a black front, sides that get lighter toward the back.
+  // ---------- the chrome ZS, from the logo file's own outline ----------
   const logo = new T.Group(); logo.rotation.order = 'YXZ'; scene.add(logo);
-  // the front and back: a solid color with a faint fade (lighter top left, a touch darker bottom right), like the old logo
-  const chrome = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
-  const zsSide = new T.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: .86, envMapIntensity: .45 });  // the sides: shaded by depth
-  let zsGeo = null;
-  const lin = v => Math.pow(v, 2.2);   // sRGB shade -> the linear value the renderer expects
-  const zsTheme = () => { const light = root.classList.contains('light'); zsSide.envMapIntensity = light ? .12 : .45;
-    if (!zsGeo) return; const P = zsGeo.attributes.position, C = zsGeo.attributes.color; let z0 = 1e9, z1 = -1e9, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); z0 = Math.min(z0, z); z1 = Math.max(z1, z); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    // front: dark mode white (sRGB .97 -> .9), white mode black (.035 -> .085); sides, front edge -> back edge: grey -> dark grey, or black -> mid grey
-    const FA = light ? .035 : .97, FB = light ? .085 : .895, SF = light ? .09 : .66, SB = light ? .52 : .16;
-    for (const g of zsGeo.groups) for (let i = g.start; i < g.start + g.count; i++) {
-      let v;
-      if (g.materialIndex === 0) { const u = ((P.getX(i) - x0) / (x1 - x0)) * .6 + ((y1 - P.getY(i)) / (y1 - y0)) * .4; v = lin(FA + (FB - FA) * u); }
-      else { const t = (P.getZ(i) - z0) / Math.max(1e-6, z1 - z0); v = SB + (SF - SB) * t; }
-      C.setXYZ(i, v, v, v * 1.01); }
-    C.needsUpdate = true; };
-  new MutationObserver(zsTheme).observe(root, { attributes: true, attributeFilter: ['class'] });
+  const chrome = new T.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 1, roughness: .2, envMapIntensity: 1.35 });
   setTimeout(() => done('logo'), 6000);
   const SCENE = document.body.dataset.scene || 'home';
   if (SCENE === 'home') fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
@@ -61,10 +43,9 @@
       if (T.ShapeUtils.isClockWise(v)) v.reverse();
       return new T.Shape(v);
     });
-    const g = new T.ExtrudeGeometry(shapes, { depth: .45, bevelEnabled: false, curveSegments: 4 });   // crisp edges, like the old logo
-    g.translate(0, 0, -.225); g.computeVertexNormals();
-    g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3)); zsGeo = g; zsTheme();
-    logo.add(new T.Mesh(g, [chrome, zsSide])); done('logo');
+    const g = new T.ExtrudeGeometry(shapes, { depth: .5, bevelEnabled: true, bevelThickness: .09, bevelSize: .06, bevelSegments: small ? 3 : 6, curveSegments: 4 });
+    g.translate(0, 0, -.25); g.computeVertexNormals();
+    logo.add(new T.Mesh(g, chrome)); done('logo');
   });
 
   // ---------- the showroom: the demo sites on curved glass panels, standing in a ring ----------
@@ -343,7 +324,7 @@
     logo.position.set(S.X, S.Y + past + (still() ? 0 : Math.sin(t * .9) * .08 * ls), 0); logo.scale.setScalar(ls);
     logo.rotation.set(S.lrx + my * .35, S.lry + mx * .6 + (still() ? 0 : Math.sin(t * .5) * .12) + (1 - intro) * -1.2, S.lrz);
     const lo = S.lo * phoneA * cl(1 - Math.max(S.ring, S.feat) * 2.2);   // never in the same frame as the demo panels
-    logo.visible = lo > .02; chrome.opacity = zsSide.opacity = lo; chrome.transparent = zsSide.transparent = lo < .99;
+    logo.visible = lo > .02; chrome.opacity = lo; chrome.transparent = lo < .99;
     sceneA = lo; sceneMats.forEach(m => { m.transparent = true; m.opacity = lo; });
     { const sp = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); sceneTick(t, k, sp); }
     // showroom ring: turns with the scroll so each demo comes to the front in turn

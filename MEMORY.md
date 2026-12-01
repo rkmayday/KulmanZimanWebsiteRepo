@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v435).
+Last updated: Dec 1, 2026 (after v436).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v435).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v435.**
+- **Latest version: v436.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -131,6 +131,7 @@ Last updated: Dec 1, 2026 (after v435).
 - v430 (chrome restyle) and v431 (ZS dodges the words) were REVERTED at Ryder's request ("GO BACK TO v429, AND THEN JUST FIX THE BOUNCE IN SHOWROOM"). He hated the horizon / "sun reflection" chrome. Never restyle the ZS again unless he asks for it.
 - v432 ZS Home: assets/zs-draft.js is v429's plus ONLY the showroom bounce fix: on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins (before, they rose on their own across the heading). Phones unchanged.
 - Claude preview artifact: when updating it, sync EVERY changed file (compare sha256 against an Artifact files listing), not just one. A stale assets/zs-draft.css there made the review stars show huge and black (Dec 1).
-- v433 ZS look (Ryder's reference image, Dec 1: 'make it like it used to be'): the old site's style. Dark mode: solid white front with a faint fade (lighter top left), crisp edges (no bevel), grey sides that get darker toward the back. White mode (the 3D keeps real colors there): solid black front, sides that get lighter toward the back. Front = MeshBasicMaterial with vertex colors, sides = matte MeshStandardMaterial with vertex colors by depth; zsTheme() recolors on the html 'light' class. NO chrome, no reflections.
+- (REVERTED in v436) v433 ZS look (Ryder's reference image, Dec 1: 'make it like it used to be'): the old site's style. Dark mode: solid white front with a faint fade (lighter top left), crisp edges (no bevel), grey sides that get darker toward the back. White mode (the 3D keeps real colors there): solid black front, sides that get lighter toward the back. Front = MeshBasicMaterial with vertex colors, sides = matte MeshStandardMaterial with vertex colors by depth; zsTheme() recolors on the html 'light' class. NO chrome, no reflections.
 - v434 ZS Home: after the showroom, the other demo panels (Ember Roast is the last one in front) fade out 25% sooner as Joule comes in (op *= cl(1 - S.feat * 4.9), was * 3). Ryder: 'a BIT quicker, 25%'.
 - v435 Theme switch fix (assets/zs-draft-page.js): the Claude preview viewer puts data-theme="light"/"dark" on the page's <html>, and the theme code used $$('[data-theme]'), so the whole page counted as a 'white mode' button and every click switched to white mode (Ryder: 'i cant click off white mode'). Now only button[data-theme]. Never select [data-theme] globally.
+- v436 The v433 ZS look (white front, grey sides) was REVERTED too (Ryder: 'fuck the new letters go back to before'). The Home ZS is the v429 one (the chrome MeshStandardMaterial with bevels, as it was). assets/zs-draft.js = v429 + ONLY (1) the showroom bounce fix and (2) the 25% quicker Ember Roast fade; zs-draft-page.js also has the v435 theme-switch fix. Ryder: 'it should be back to v429 just with the showroom bounce glitch fixed and the quicker ember roast fade'. Do NOT restyle the ZS again; he has rejected chrome restyles and the old flat style.
