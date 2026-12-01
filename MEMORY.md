@@ -68,7 +68,11 @@ Last updated: Dec 1, 2026 (after v442).
     Featured everywhere: first + full-width card with "★ Featured build" on Portfolio (slider badge too), a Featured block on Home above the industries, Home industry card 01 is Joule (was Aurel), first full-width card on the Ryder Ziman page. Links between demo pages use {{S:name}} in build.py.
   - **Aurel:** a headphones demo. Don't modify it unless asked. Its card arrows are light gray #ececec.
 - **"Our clients" section:** Sports Culture links to our frozen, compressed copy at /work/sports-culture.
-  - Made Construction and Made Properties logos wait in clients/portfolio-logos/ until Jason's deal is done.
+  - READY BUT NOT SHOWN (Dec 1): HD Development (slug hd), Made Construction, Made Properties, Jason Cutaiar, LAMENEE. Their frozen, compressed copies
+    (forms off, noindex, a small 'Portfolio copy by Ziman Sites / Back' pill, each about 0.5 MB or less) and white logos (500x512 webp) wait in
+    clients/portfolio-ready/, built by `python3 clients/make-portfolio-clients.py`. The list is clients/portfolio-clients.json (make-drafts.py shows only "listed": true).
+    To list one when its deal is complete: `python3 clients/make-portfolio-clients.py publish <slug>`, then make-drafts.py and build.py. Re-run the script (no arguments)
+    after a client's preview changes, so the waiting copy is current. Ryder: 'dont show the previews yet just get prepared'.
 - **Profile page (/ryderziman), Nov 27:** flip business card (photo front; back has email, LinkedIn, "Save contact" = /ryder-ziman.vcf),
   signature that writes itself, "The story so far" timeline (dates from git history: Aug 24 Kulman Ziman live, Nov 5 first samples (the redo with Claude),
   Nov 12 rebrand, Nov 20 Sports Culture, six demos, now, next), and the six demos as live cards. Timeline class is .rz-tl (.timeline is taken); the card is .rzf (.flip is taken by the product flip cards in site.js).

@@ -248,7 +248,11 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
          ('deduction', 'Facet', 'Creators &amp; Education', '1 page · Starter $284', 'Real 4K footage of a glossy bubble plays as you scroll, all the way down the page. Plus a sideways project reel and a live-coding playground.', 20, '#67e8f9'),
          ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'A barbell loads plate by plate as you scroll, a 12-week method, and a live week builder.', 22, '#a3e635')]
 # real clients only (paid and handed over): logo, name, their website, and our copy of the site we built
-CLIENTS = [('sports-culture', 'Sports Culture', 'sportsculturehq.com', 'https://sportsculturehq.com', '/work/sports-culture', 'Sports media and culture brand')]
+# The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in
+# clients/portfolio-ready/ (see clients/make-portfolio-clients.py: `publish <slug>` lists one when its deal is complete).
+import json as _json
+CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], c['work'], c['about'])
+           for c in _json.loads((ROOT / 'clients/portfolio-clients.json').read_text())['clients'] if c.get('listed')]
 PORT_CSS = '''
 .pf-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px}
 .pf-hero h1{font-size:clamp(2.6rem,min(6.8vw,12vh),6.8rem);max-width:12ch}
@@ -311,7 +315,7 @@ def portfolio():
                   f'<span class="meta">{tag}<small>{ind} · {size}</small><b>{n}</b><p>{d}</p><span class="go">{"Open the flagship" if wide else "Open sample"} →</span></span></a>')
     boxes = ''.join(f'''<div class="cwrap rv"><div class="cbox" tabindex="0" role="button" aria-label="{n}: show links">
       <div class="face front"><img src="{{{{ASSETS}}}}clients/{s}.webp" alt="{n} logo" width="500" height="512" loading="lazy"><b>{n}</b><small>{dom}</small></div>
-      <div class="face back"><b>{n}</b><p>{about}</p><a class="btn built" href="{work}">See the site we built <span aria-hidden="true">→</span></a><a class="live" href="{url}" target="_blank" rel="noopener">Their current site ↗</a></div></div></div>'''
+      <div class="face back"><b>{n}</b><p>{about}</p><a class="btn built" href="{work}">See the site we built <span aria-hidden="true">→</span></a>{f'<a class="live" href="{url}" target="_blank" rel="noopener">Their current site ↗</a>' if url else ''}</div></div></div>'''
                     for s, n, dom, url, work, about in CLIENTS)
     boxes += f'''<a class="cbox you rv" href="{link('start')}" aria-label="Start your site"><div class="face front"><span>+</span><b>Your business</b><small>Could be next</small></div></a>'''
     body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .7, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>

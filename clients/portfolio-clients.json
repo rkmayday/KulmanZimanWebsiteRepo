@@ -1,0 +1,58 @@
+{
+  "clients": [
+    {
+      "slug": "sports-culture",
+      "name": "Sports Culture",
+      "domain": "sportsculturehq.com",
+      "url": "https://sportsculturehq.com",
+      "work": "/work/sports-culture",
+      "about": "Sports media and culture brand",
+      "listed": true
+    },
+    {
+      "slug": "hd",
+      "name": "HD Development",
+      "domain": "develophd.com",
+      "url": "https://develophd.com",
+      "work": "/work/hd",
+      "about": "Real estate development in New Jersey",
+      "listed": false
+    },
+    {
+      "slug": "made-construction",
+      "name": "Made Construction",
+      "domain": "Real estate development",
+      "url": "",
+      "work": "/work/made-construction",
+      "about": "Real estate development",
+      "listed": false
+    },
+    {
+      "slug": "made-properties",
+      "name": "Made Properties",
+      "domain": "Real estate investments",
+      "url": "",
+      "work": "/work/made-properties",
+      "about": "Real estate investments",
+      "listed": false
+    },
+    {
+      "slug": "jason-cutaiar",
+      "name": "Jason Cutaiar",
+      "domain": "Entrepreneur",
+      "url": "",
+      "work": "/work/jason-cutaiar",
+      "about": "Entrepreneur, real estate, investments",
+      "listed": false
+    },
+    {
+      "slug": "lamenee",
+      "name": "LAMENEE",
+      "domain": "lamenee.com",
+      "url": "",
+      "work": "/work/lamenee",
+      "about": "Social media content, production and talent agency",
+      "listed": false
+    }
+  ]
+}

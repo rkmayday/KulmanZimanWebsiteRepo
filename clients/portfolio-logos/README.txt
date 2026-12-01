@@ -1,9 +1,10 @@
-Client logos ready for the Portfolio "Our clients" section, saved for when each deal is complete.
+Older note (Nov 2026): these two .svg logos were the first versions kept for later.
 
-To add Made Construction and Made Properties back:
-1. Copy both .svg files from this folder into assets/clients/
-2. Add these two lines to the <ul class="cb-logos"> list in src/pages/portfolio.html, after Sports Culture
-   (change <div>...</div> to <a href="https://their-site" target="_blank" rel="noopener">...</a> once the sites are live):
+The way it works now (Dec 1, 2026): every waiting client's logo AND frozen site copy are in clients/portfolio-ready/
+(built by clients/make-portfolio-clients.py). To list a client once its deal is complete (paid and handed over):
 
-        <li><div><span class="cb-logo"><img src="/assets/clients/made-construction.svg" alt="" width="200" height="52"></span><b>Made Construction</b></div></li>
-        <li><div><span class="cb-logo"><img src="/assets/clients/made-properties.svg" alt="" width="220" height="12"></span><b>Made Properties</b></div></li>
+    python3 clients/make-portfolio-clients.py publish <slug>      (hd, made-construction, made-properties, jason-cutaiar, lamenee)
+    python3 clients/zs-redesign/make-drafts.py
+    python3 build.py --theme mono
+
+Nothing in clients/portfolio-ready/ is part of the website until it is published.
