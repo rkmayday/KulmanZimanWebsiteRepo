@@ -15,18 +15,25 @@ def f(v): return ('%.2f' % v).rstrip('0').rstrip('.')
 import json as _json
 _TF = pathlib.Path(__file__).resolve().parent / 'tachyon-glyphs.json'
 _T = _json.loads(_TF.read_text()) if _TF.exists() else None
-TRACED = bool(_T)
-if TRACED:
-    GAP = _T['gap']; SPACE = 200
+# Ryder, Dec 1: the traced capitals were wrong; the drawn letters from before (thin lowercase lines) are the look.
+# The trace stays on disk but is not used.
+TRACED = False
 
 def letter(ch):
-    # Jason (Dec 1): lowercase words, with only T and R as capitals ("consTRucTion", "pRopeRTies", "cuTaiaR"): a letter is
-    # drawn exactly as written; a lowercase letter the sample has no shape for falls back to its capital
-    if TRACED and ch in _T['glyphs']:
-        g = _T['glyphs'][ch]; return [g['d']], g['w']
-    if TRACED and ch.upper() in _T['glyphs']:
-        g = _T['glyphs'][ch.upper()]; return [g['d']], g['w']
-    return _drawn(ch)
+    # Jason (Dec 1): lowercase words, with only T and R as capitals ("consTRucTion", "pRopeRTies", "cuTaiaR")
+    if ch in 'TR':
+        return _caps(ch)
+    return _drawn(ch.lower())
+
+def _caps(ch):
+    if ch == 'T':     # a full bar across the top, the stem down the middle
+        W = 260
+        return [f"M0 {f(C)}H{W}", f"M{f(W/2)} {f(C)}V{H}"], W
+    if ch == 'R':     # stem, a rounded bowl to the middle line, a straight leg out to the right foot
+        W = 290; r2 = 50
+        return [f"M{f(C)} {H}V{f(C)}H{f(W-C-r2)}A{f(r2)} {f(r2)} 0 0 1 {f(W-C)} {f(C+r2)}V{f(YM-r2)}A{f(r2)} {f(r2)} 0 0 1 {f(W-C-r2)} {f(YM)}H{f(C)}",
+                f"M{f(W*0.5)} {f(YM)}L{f(W-C)} {H}"], W
+    raise ValueError(ch)
 
 def extent(text):
     """how far a line's letters reach above the capitals' top (y0 < 0) and below the line (y1 > H)"""

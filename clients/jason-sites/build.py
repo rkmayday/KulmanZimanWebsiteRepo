@@ -69,6 +69,7 @@ def lockup(uid, label, rows):
             y += L.H * k + (70 if i == 0 and fit is False and len(rows) > 1 and rows[1][2] is False else 52)
         pad = 20
         return (f'<svg viewBox="{-pad} {top - pad:.2f} {W + 2 * pad:.2f} {bot - top + 2 * pad:.2f}" role="img" aria-label="{label}">' + ''.join(parts) + '</svg>')
+    y, parts, masks, W = 0.0, [], [], None
     for i, (text, kind, fit) in enumerate(rows):
         letters, w = L.line(text)
         if W is None: W = w
