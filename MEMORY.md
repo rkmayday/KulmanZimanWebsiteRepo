@@ -151,3 +151,8 @@ Last updated: Dec 1, 2026 (after v445).
 - Claude preview: client rows open the copies on zimansites.com (/work/<slug>); client site copies are NEVER uploaded into the Claude preview (real companies' sites).
 - v444 ALL SIX CLIENTS ARE LISTED on Portfolio (Ryder: 'I want to publish this'), in his order, each linking to our copy at /work/<slug>. The five whose sites are not live at their own address yet show an 'In progress' pill where the live-site button goes ("progress": true in clients/portfolio-clients.json; set it false and give a url when a site goes live). The cost line was REMOVED (Ryder: it looked horrible): never show prices on client rows.
 - v445 The client's name on our Portfolio is written 'Lamenee', not all caps (Ryder). Their own wordmark logo stays as it is.
+- **WHEN A CLIENT IS ACTUALLY DONE (Ryder, Dec 1: 'remember to publish the site we built as a /work'):** for Lamenee, Made Properties, Made Construction, Jason Cutaiar and HD Development, the /work/<slug> copy on zimansites.com must be the FINAL site we built, not the in-progress preview. Steps the day a site is finished and handed over:
+  1. `python3 clients/make-portfolio-clients.py` (rebuilds the frozen copies and pictures from the final previews), then `python3 clients/make-portfolio-clients.py publish <slug>`.
+  2. In clients/portfolio-clients.json set that client's "progress" to false and put their live address in "url" and "domain" (the row then shows 'Their live site' instead of 'In progress').
+  3. `python3 clients/zs-redesign/make-drafts.py`, build, check /work/<slug> opens and matches the final site, ship a new version, update the preview.
+  Do this without being asked again whenever he says a client's site is done or live.
