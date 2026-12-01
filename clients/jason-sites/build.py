@@ -118,7 +118,7 @@ NEW_HOME_CSS = '''
 @media (min-width:640px){.card-home .methods-btn{position:static;transform:none}}
 '''
 SIGN = ('<div class="card-home"><h2 style="margin:0" aria-label="Jason Cutaiar">' + lockup('sg', 'Jason Cutaiar', [('jason', 'neg', False), ('cutaiar', 'neg', False)]) + '</h2>'
-        '<div class="sg-links">' + (f'<a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on Instagram">{IG}</a>' if INSTAGRAM else '')
+        '<div class="sg-links">' + (f'<a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on Instagram">{IG}</a>' if INSTAGRAM else f'<a role="img" aria-label="Instagram (link to be added)" data-todo="instagram">{IG}</a>')
         + f'<a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Jason Cutaiar on LinkedIn">{LI}</a></div></div>')
 full = full.replace('{{SIGN}}', SIGN)
 full_page = full.replace('{{LOGO}}', '')
