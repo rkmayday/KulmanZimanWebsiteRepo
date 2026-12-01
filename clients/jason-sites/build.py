@@ -77,6 +77,7 @@ def lockup(uid, label, rows):
         k = (target / w) if target else 1.0
         tf = f' transform="translate(0 {y:.2f}) scale({k:.5f})"'
         g = stagger(L.group(letters, 'neg' if kind != 'solid' else 'solid', tf), start=i * .35)
+        if kind == 'neg2': g = g.replace('<g class="neg"', '<g class="neg sm"', 1)   # Jason: the small word a bit lighter
         if kind == 'solid':
             parts.append(g)
         else:
@@ -125,9 +126,10 @@ NEW_HOME_CSS = '''
 .card-home .tr path{fill:none;stroke:#4e4e51;stroke-linejoin:round;fill-rule:evenodd}
 .card-home .tr.fill path{fill:#4e4e51;stroke:none}
 .card-home .neg path{fill:none;stroke:#4e4e51;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
+.card-home .neg.sm path,.sign .card-home .neg path{stroke:#707074}
 .card-home .cut path{fill:none;stroke:#151517;stroke-linejoin:miter;stroke-linecap:butt;animation:none!important}
 .card-home .solid path{fill:none;stroke:#d9d9df;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}
-.card-home .tag{margin:clamp(54px,10.5vh,86px) 0 0;font:600 clamp(11px,1.3vw,14px)/1.4 Montserrat,Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff}
+.card-home .tag{margin:clamp(54px,10.5vh,86px) 0 0;font:600 clamp(11px,1.3vw,14px)/1.4 Montserrat,Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#d4d4d6}
 .card-home .methods-btn{position:static;transform:none;margin-top:clamp(26px,5vh,40px);background:rgba(20,20,23,.5)}
 @media (min-width:640px){.card-home .methods-btn{position:static;transform:none}}
 '''
@@ -140,12 +142,12 @@ home_old = full_page[full_page.index('<section class="frame cosmic home"'):full_
 home_new = ('<section class="frame cosmic home" id="f-home" aria-label="Home">'
             f'<div class="card-home"><h1 style="margin:0" aria-label="Made Construction">{lockup("mh", "Made Construction", PAGES["made-construction"]["lock"])}</h1>'
             '<p class="tag">Real Estate Development</p>'
-            '<button class="methods-btn" type="button" data-go="1">Methods</button></div>' + TRIM_JS
+            '</div>' + TRIM_JS
             + home_old[home_old.index('<div class="explore"'):] if '<div class="explore"' in home_old else
             '<section class="frame cosmic home" id="f-home" aria-label="Home">'
             f'<div class="card-home"><h1 style="margin:0" aria-label="Made Construction">{lockup("mh", "Made Construction", PAGES["made-construction"]["lock"])}</h1>'
             '<p class="tag">Real Estate Development</p>'
-            '<button class="methods-btn" type="button" data-go="1">Methods</button></div></section>')
+            '</div></section>')
 mc_page = full_page.replace(home_old, home_new).replace('</style>', NEW_HOME_CSS + '</style>', 1)
 mc_page = mc_page.replace('family=Jost', 'family=Montserrat:wght@500;600&family=Jost', 1)
 PAGES.pop('made-construction')
