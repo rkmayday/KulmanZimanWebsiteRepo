@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v423).
+Last updated: Dec 1, 2026 (after v424).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v423).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v423.**
+- **Latest version: v424.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -123,3 +123,4 @@ Last updated: Dec 1, 2026 (after v423).
 - v416 Reviews on Home (between Pricing and the closing CTA), v417 also on Portfolio under Our clients ("What clients say", in make-drafts.py portfolio()): live from Whop. whop-site/server/index.js answers /api/reviews from Whop's public GraphQL (whop.com/api/graphql/fetchCompanyReviews, company biz_jn6NIJFck0n2cB, store whop.com/kulman-ziman), cached 15 min; assets/zs-draft-page.js redraws the section; the copy built into src/samples/zs-draft.html stays if Whop fails. First review: Moshe (Whop user shadyocean12, Sports Culture), 5 stars, 'Very Impressive work. Awesome turnaround time!'. Reviewers known by name go in NAMES in zs-draft-page.js (Whop only gives usernames).
 - v418 LAMENEE phone lag (Ryder's 4 recordings: Home hero, Talent ring, Studio clips, Work reel). Rules that fixed it, keep them: scroll handlers run once per frame (rAF) and set transforms directly on the few moving elements, never a CSS variable on a big parent (that restyles the whole subtree) and never width/height (layout); loops pause off screen; progress bars use scaleX; phones get no box-shadows, no backdrop blur on the nav, no blur-in letters; the Home wall is 4 columns x 6 reels on phones (7x7 desktop). REAL VIDEOS later: never autoplay a wall of videos; use poster images and play at most 1-2 visible clips, muted, small files. Format tiles hide their number when opened on phones (it overlapped the title).
 - v423 LAMENEE (Brandon + partners' call, Dec 1, and Grace's WhatsApp notes): pages now Home, Services, Talent, About, Work, Careers, Contact (Studio page and Home studio section REMOVED). Opening says it plainly: viral AND sales skyrocket (Grace: very important). Home 'What we do' right after the hero. Formats = Gracie's list (street interviews, UGC skits, cinematic videos, podcasts, lifestyle, company culture, entertainment, product, drone, photo shoots, creator collabs, exotic boats and cars); never 'brand films'. Don't advertise managing their accounts; no talent roster (they don't show who their talent is); no 'hand it over' buttons. 'Trusted by Novig and ten other brands' (11 brands); real Novig logo: drop it in static/preview/lamenee-img/novig.svg or .png and make.py uses it (novig.us has a bot check, so Gracie must send it). Forbes link (Grace Grasseth, 'Grace' not 'Gracie'): https://www.forbes.com/sites/ianshepherd/2026/09/22/creators-changed-how-we-work-snag-thinks-housing-is-next/ on Home and About. Contact = packages from their PDF (LAMENEE 1 $26,000/mo, 2 $12,500 most popular, 3 $5,000, custom; 16 items included in every package) + brief. Forms (brief, Home, Careers) go to partnerships@lamenee.com via FormSubmit (first message sends them an activation email they must click). Ryder's notes now WANT a custom cursor (rose dot + ring) and hover glows that follow the pointer inside boxes, plus smooth wheel scrolling on computers (all in Home's last script, shared by every page). Home scroll intro 25% shorter (hero 204svh). NO Ziman Sites credit on LAMENEE (client asked): pages carry <meta name="zs-credit" content="off">. Real videos later: keep the Home header wall as is, replace only previews on other pages. Updates pricing (Ryder): they edit the site themselves (Google Sheet, to build), a new page is $200. Domain lamenee.com stays on their GoDaddy.
+- v424 Jason's backgrounds (all 3 sites): like his original image: near black edges, soft lighter haze top-left and center, small faint stars (clients/jason-sites/stars.svg, 125 crisp vector dots), a hair lighter than his image as his notes asked. Same CSS in build.py NEW_HOME_CSS and card-page.html.

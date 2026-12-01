@@ -116,7 +116,7 @@ mc_inner, mc_w, mc_h = L.stacked('made', 'construction')
 TRIM_JS = ('<script>document.querySelectorAll("[data-trim]").forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll("path").forEach(p=>{'
            'const L=p.getTotalLength(),f=Math.min(.45,t/L);p.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;p.style.strokeDashoffset=0})})</script>')
 NEW_HOME_CSS = '''
-.cosmic{background:url(img/grain.svg) 0 0/240px 240px,radial-gradient(70% 55% at 34% 38%,rgba(255,255,255,.035),transparent 75%),radial-gradient(130% 95% at 38% 36%,#242426 0%,#1d1d1f 42%,#151517 78%,#0f0f11 100%)}
+.cosmic{background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(34% 30% at 22% 24%,rgba(255,255,255,.05),transparent 72%),radial-gradient(42% 38% at 50% 42%,rgba(255,255,255,.04),transparent 72%),radial-gradient(30% 26% at 30% 52%,rgba(255,255,255,.025),transparent 70%),radial-gradient(95% 90% at 40% 40%,#1d1d20 0%,#151518 34%,#0c0c0e 68%,#050507 100%)}
 .cosmic::before{display:none}
 .cosmic-old{background:radial-gradient(70% 55% at 38% 22%,rgba(150,150,170,.26),transparent 70%),radial-gradient(60% 50% at 75% 60%,rgba(120,120,140,.12),transparent 70%),linear-gradient(180deg,#2c2c33 0%,#1d1d22 45%,#121215 100%)}
 .cosmic::before{background-image:url(img/texture.webp),radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 1px,transparent 1.4px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.25) 1px,transparent 1.4px);background-size:cover,330px 290px,240px 260px;opacity:.28}
