@@ -370,7 +370,7 @@ WK_CSS = r'''
 .fs-track{display:flex;align-items:center;gap:clamp(20px,3vw,40px);width:max-content;padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px));will-change:transform}
 .fs-intro{width:min(440px,78vw);flex:none}
 .fs-intro h2{font-size:clamp(2.6rem,5vw,4.4rem)!important}.fs-intro p{color:var(--mut);margin-top:18px}
-.fr{flex:none;will-change:transform}
+.fr{flex:none}
 .film{position:relative;background:#0b0b0b;padding:30px 12px;border-radius:10px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
 .film::before,.film::after{content:"";position:absolute;left:12px;right:12px;height:10px;background:repeating-linear-gradient(90deg,#f6efe8 0 10px,transparent 10px 22px);opacity:.75}
 .film::before{top:10px}.film::after{bottom:10px}

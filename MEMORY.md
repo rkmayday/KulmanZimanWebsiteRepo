@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v425).
+Last updated: Dec 1, 2026 (after v426).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v425).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v425.**
+- **Latest version: v426.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -125,3 +125,4 @@ Last updated: Dec 1, 2026 (after v425).
 - v423 LAMENEE (Brandon + partners' call, Dec 1, and Grace's WhatsApp notes): pages now Home, Services, Talent, About, Work, Careers, Contact (Studio page and Home studio section REMOVED). Opening says it plainly: viral AND sales skyrocket (Grace: very important). Home 'What we do' right after the hero. Formats = Gracie's list (street interviews, UGC skits, cinematic videos, podcasts, lifestyle, company culture, entertainment, product, drone, photo shoots, creator collabs, exotic boats and cars); never 'brand films'. Don't advertise managing their accounts; no talent roster (they don't show who their talent is); no 'hand it over' buttons. 'Trusted by Novig and ten other brands' (11 brands); real Novig logo: drop it in static/preview/lamenee-img/novig.svg or .png and make.py uses it (novig.us has a bot check, so Gracie must send it). Forbes link (Grace Grasseth, 'Grace' not 'Gracie'): https://www.forbes.com/sites/ianshepherd/2026/09/22/creators-changed-how-we-work-snag-thinks-housing-is-next/ on Home and About. Contact = packages from their PDF (LAMENEE 1 $26,000/mo, 2 $12,500 most popular, 3 $5,000, custom; 16 items included in every package) + brief. Forms (brief, Home, Careers) go to partnerships@lamenee.com via FormSubmit (first message sends them an activation email they must click). Ryder's notes now WANT a custom cursor (rose dot + ring) and hover glows that follow the pointer inside boxes, plus smooth wheel scrolling on computers (all in Home's last script, shared by every page). Home scroll intro 25% shorter (hero 204svh). NO Ziman Sites credit on LAMENEE (client asked): pages carry <meta name="zs-credit" content="off">. Real videos later: keep the Home header wall as is, replace only previews on other pages. Updates pricing (Ryder): they edit the site themselves (Google Sheet, to build), a new page is $200. Domain lamenee.com stays on their GoDaddy.
 - v424 Jason's backgrounds (all 3 sites): like his original image: near black edges, soft lighter haze top-left and center, small faint stars (clients/jason-sites/stars.svg, 125 crisp vector dots), a hair lighter than his image as his notes asked. Same CSS in build.py NEW_HOME_CSS and card-page.html.
 - v425 Jason's Tachyon letters are now the EXACT outline traced from the sample (trace_tachyon.py raw(): no squared-off or guessed corners; the old clean() is unused). Ryder: 'DO IT THE EXACT SAME SO JASON DOESNT GET MAD'. Never 'clean up' or redraw his letters; only the real font file (Jason bought it) would be more exact.
+- v426 LAMENEE: custom cursor is now EXACTLY zimansites.com's blend cursor (dot that inverts, hollow ring over clickables; Ryder: the rose dot+ring 'kinda sucks'). Video cards must stay sharp (they may stay for good): the Home wall freezes its column animation while zooming (a running animation keeps a small blurry copy) and has no will-change; Work frames have no will-change either.

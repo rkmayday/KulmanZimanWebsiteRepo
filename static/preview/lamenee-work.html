@@ -37,8 +37,8 @@ h2 em,h1 em{font-style:italic}
 .hero{height:204svh;position:relative}
 .hero .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .wall{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
-  transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;will-change:transform;contain:layout style}
-.col{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);width:clamp(120px,13vw,190px);flex:none;animation:col 38s linear infinite;will-change:transform;backface-visibility:hidden}
+  transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;contain:layout style}
+.col{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);width:clamp(120px,13vw,190px);flex:none;animation:col 38s linear infinite}
 .col:nth-child(even){animation-direction:reverse;margin-top:-12%}
 @keyframes col{to{transform:translateY(-50%)}}
 .reel{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;flex:none;background:var(--bg);color:var(--fg);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
@@ -386,6 +386,17 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
   .gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0;
     background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(232,96,122,.26),transparent 70%)}
   .gl:hover::after{opacity:1}}
+/* the custom cursor: exactly the one on zimansites.com (assets/zs-draft.css) */
+.blend-cursor{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s;mix-blend-mode:difference;will-change:transform}
+.blend-cursor::before{content:"";position:absolute;left:-5.355px;top:-5.355px;width:10.71px;height:10.71px;border-radius:50%;background:#fff;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),left .28s cubic-bezier(.2,.7,.2,1),top .28s cubic-bezier(.2,.7,.2,1),width .28s cubic-bezier(.2,.7,.2,1),height .28s cubic-bezier(.2,.7,.2,1),background .2s}
+.blend-cursor.on{opacity:1}
+.blend-cursor.big::before{left:-10.15px;top:-10.15px;width:20.3px;height:20.3px;border-radius:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.6' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.blend-cursor.down::before{transform:scale(.75)}.blend-cursor.big.down::before{transform:scale(.85)}.blend-cursor.text{opacity:0}
+html.blend-on,html.blend-on *{cursor:none!important}
+html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]){cursor:text!important}
+@media (hover:none),(pointer:coarse){.blend-cursor{display:none}}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -455,7 +466,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .fs-track{display:flex;align-items:center;gap:clamp(20px,3vw,40px);width:max-content;padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px));will-change:transform}
 .fs-intro{width:min(440px,78vw);flex:none}
 .fs-intro h2{font-size:clamp(2.6rem,5vw,4.4rem)!important}.fs-intro p{color:var(--mut);margin-top:18px}
-.fr{flex:none;will-change:transform}
+.fr{flex:none}
 .film{position:relative;background:#0b0b0b;padding:30px 12px;border-radius:10px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
 .film::before,.film::after{content:"";position:absolute;left:12px;right:12px;height:10px;background:repeating-linear-gradient(90deg,#f6efe8 0 10px,transparent 10px 22px);opacity:.75}
 .film::before{top:10px}.film::after{bottom:10px}
@@ -553,14 +564,16 @@ h1 .wd{display:inline-block;white-space:nowrap}
     return fetch('https://formsubmit.co/ajax/partnerships@lamenee.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
       .then(function(r){return r.ok}).catch(function(){return false})};
   if(!fine||reduce)return;
-  /* custom cursor */
-  var dot=document.createElement('div'),cr=document.createElement('div'),mx=-100,my=-100,rx=-100,ry=-100,cmov=false;dot.className='c-dot';cr.className='c-ring';
-  document.body.appendChild(dot);document.body.appendChild(cr);document.documentElement.classList.add('cur');
-  function cl(){rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cr.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';if(Math.abs(mx-rx)+Math.abs(my-ry)>.2)requestAnimationFrame(cl);else cmov=false}
-  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';dot.style.opacity=cr.style.opacity='1';
-    var t=e.target.closest?e.target:document.body;cr.classList.toggle('big',!!t.closest('a,button,label,input,textarea,select,.ft,.tcd,.ring-wrap,.pk'));
-    cr.classList.toggle('dark',!!t.closest('.dark,.nums,.marq,.cta2,footer,.card,.opt.main,.brief,.pk.pop'));if(!cmov){cmov=true;requestAnimationFrame(cl)}},{passive:true});
-  document.addEventListener('mouseleave',function(){dot.style.opacity=cr.style.opacity='0'});
+  /* custom cursor: the same one as zimansites.com (a dot that inverts what it is over, a hollow ring over anything clickable) */
+  var cur=document.createElement('div'),html=document.documentElement,x=0,y=0,cx=0,cy=0,raf=0,on=false;cur.className='blend-cursor';cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
+  function tick(){cx+=(x-cx)*.4;cy+=(y-cy)*.4;cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';raf=Math.abs(x-cx)+Math.abs(y-cy)>.2?requestAnimationFrame(tick):0}
+  function show(v){if(v!==on){on=v;cur.classList.toggle('on',v);html.classList.toggle('blend-on',v)}}
+  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){cx=x;cy=y;show(true)}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+  var HOT='a,button,summary,label,select,[role=button],.ft,.tcd,.ring-wrap,.pk,input[type=range],input[type=checkbox],input[type=radio]';
+  document.addEventListener('pointerover',function(e){var t=e.target instanceof Element?e.target:null;cur.classList.toggle('big',!!(t&&t.closest(HOT)));
+    cur.classList.toggle('text',!!(t&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]')))},{passive:true});
+  html.addEventListener('mouseleave',function(){show(false)});addEventListener('blur',function(){show(false)});
+  addEventListener('pointerdown',function(){cur.classList.add('down')},{passive:true});addEventListener('pointerup',function(){cur.classList.remove('down')},{passive:true});
   /* hover glow: a soft rose light follows the pointer inside a box */
   [].forEach.call(document.querySelectorAll('.ft,.opt,.card,.rc,.opt2,.pk,.role,.wd2,.dp,.press,.inc li'),function(b){b.classList.add('gl');if(getComputedStyle(b).position==='static')b.style.position='relative';
     b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)+'px');b.style.setProperty('--gy',(e.clientY-r.top)+'px')})});
