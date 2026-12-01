@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v441).
+Last updated: Dec 1, 2026 (after v442).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v441).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v441.**
+- **Latest version: v442.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -140,3 +140,4 @@ Last updated: Dec 1, 2026 (after v441).
 - v439 Portfolio showroom: the last demo panel (Ember Roast) used to linger behind 'All demos / Now see all of them.' Now, on pages with no Joule feature section after the showroom (Portfolio), the panels fade out as the showroom scrolls away (zs-draft.js `leave`: gone once its bottom is 80% up the screen). Home is unchanged. Computers only.
 - v440 Facet film glitch right before the footer (after v438): the frames at the end are clean, the browser glitched seeking to the very end of the file. Both films now end with 0.5 s of held last frame (ffmpeg tpad) and film.js never seeks into it (data-tail="0.55" on the .film).
 - v441 Portfolio showroom: Ember Roast lingers (Ryder: 'should linger a bit, it just can't be visible behind All demos'). The fade is timed by the next section's first words (nextHead): full until they enter the screen, gone when their top is at 76% of the screen height.
+- v442 Facet's REAL end-of-page glitch (Ryder's recording): the bubble POPS in the footage itself, gone in one frame near the end (it was in the original film too; the v440 tail fix was aimed at the wrong thing). Both films now dissolve the bubble slowly instead (frames 0-544 kept and held, the empty last frame fades in from frame 470 to 570; 605 frames). Lesson: when he reports a film glitch, scan the frames for jumps first (biggest frame-to-frame change: was 16.6, now 1.4).
