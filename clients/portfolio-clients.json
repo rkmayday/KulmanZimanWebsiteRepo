@@ -8,7 +8,8 @@
       "work": "/work/sports-culture",
       "about": "Sports media and culture brand",
       "listed": true,
-      "mono": false
+      "mono": false,
+      "price": ""
     },
     {
       "slug": "lamenee",
@@ -18,7 +19,8 @@
       "work": "/work/lamenee",
       "about": "Social media content, production and talent agency",
       "listed": false,
-      "mono": true
+      "mono": true,
+      "price": "$994"
     },
     {
       "slug": "made-properties",
@@ -28,7 +30,8 @@
       "work": "/work/made-properties",
       "about": "Real estate investments",
       "listed": false,
-      "mono": true
+      "mono": true,
+      "price": "$266.67"
     },
     {
       "slug": "made-construction",
@@ -38,7 +41,8 @@
       "work": "/work/made-construction",
       "about": "Real estate development",
       "listed": false,
-      "mono": true
+      "mono": true,
+      "price": "$266.67"
     },
     {
       "slug": "jason-cutaiar",
@@ -48,7 +52,8 @@
       "work": "/work/jason-cutaiar",
       "about": "Entrepreneur, real estate, investments",
       "listed": false,
-      "mono": true
+      "mono": true,
+      "price": "$266.67"
     },
     {
       "slug": "hd",
@@ -58,7 +63,8 @@
       "work": "/work/hd",
       "about": "Real estate development in New Jersey",
       "listed": false,
-      "mono": true
+      "mono": true,
+      "price": "$568"
     }
   ]
 }
