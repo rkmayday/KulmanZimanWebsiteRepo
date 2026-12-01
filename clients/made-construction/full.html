@@ -272,7 +272,7 @@ const PROJECTS = [
     scroller.querySelectorAll('.sign').forEach(f => f.remove());
     const src = document.getElementById('sign-src');
     if (src) { const sg = document.createElement('section'); sg.className = 'frame cosmic sign'; sg.setAttribute('aria-label', 'Jason Cutaiar'); sg.innerHTML = src.textContent; scroller.appendChild(sg);
-      sg.querySelectorAll('[data-trim]').forEach(g => { const t = +g.dataset.trim; g.querySelectorAll('path').forEach(q => { const L = q.getTotalLength(), f = Math.min(.45, t / L); q.style.strokeDasharray = `0 ${f} ${1 - 2 * f} ${f}`; q.style.strokeDashoffset = 0; }); }); }
+      sg.querySelectorAll('[data-trim]').forEach(g => { const t = +g.dataset.trim; g.querySelectorAll('path').forEach(q => { if (/z\s*$/i.test(q.getAttribute('d'))) return; const L = q.getTotalLength(), f = Math.min(.45, t / L); q.style.strokeDasharray = `0 ${f} ${1 - 2 * f} ${f}`; q.style.strokeDashoffset = 0; }); }); }
     frames = [...scroller.querySelectorAll('.frame')];
     dotsEl.innerHTML = frames.map((f, i) => `<button type="button" data-go="${i}" aria-label="Go to ${esc(f.getAttribute('aria-label'))}"></button>`).join('');
     frames.forEach(f => seen.observe(f));

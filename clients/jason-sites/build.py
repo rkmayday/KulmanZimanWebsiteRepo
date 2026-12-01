@@ -114,7 +114,7 @@ mc_inner, mc_w, mc_h = L.stacked('made', 'construction')
 (CL / 'made-construction' / 'full.html').write_text(full.replace('{{LOGO}}', logo_svg(mc_inner, mc_w, mc_h, 'logo', 'Made Construction', 'mc')))
 # Made Construction keeps the whole site (Methods, every project, the bio): only its first screen and the background
 # change to match Jason's card. The new first screen: "made" in negative + construction, the tagline, then Methods.
-TRIM_JS = ('<script>document.querySelectorAll("[data-trim]").forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll("path").forEach(p=>{'
+TRIM_JS = ('<script>document.querySelectorAll("[data-trim]").forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll("path").forEach(p=>{if(/z\\s*$/i.test(p.getAttribute("d")))return;'
            'const L=p.getTotalLength(),f=Math.min(.45,t/L);p.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;p.style.strokeDashoffset=0})})</script>')
 NEW_HOME_CSS = '''
 .cosmic{background:url(img/stars.svg) center/cover no-repeat,url(img/grain.svg) 0 0/240px 240px,radial-gradient(34% 30% at 22% 24%,rgba(255,255,255,.05),transparent 72%),radial-gradient(42% 38% at 50% 42%,rgba(255,255,255,.04),transparent 72%),radial-gradient(30% 26% at 30% 52%,rgba(255,255,255,.025),transparent 70%),radial-gradient(95% 90% at 40% 40%,#1d1d20 0%,#151518 34%,#0c0c0e 68%,#050507 100%)}
