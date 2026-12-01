@@ -24,7 +24,7 @@ LIST = R / "portfolio-clients.json"
 # slug, name, the pages of the preview (first one is the address /work/<slug>), image folders, what the box says
 # the order they will be listed in, after Sports Culture (Ryder, Dec 1): LAMENEE, Made Properties, Made Construction, Jason Cutaiar; HD Development last
 CLIENTS = [
-    dict(slug="lamenee", name="LAMENEE", pages=["lamenee", "lamenee-services", "lamenee-talent", "lamenee-about", "lamenee-work", "lamenee-careers", "lamenee-contact"],
+    dict(slug="lamenee", name="Lamenee", pages=["lamenee", "lamenee-services", "lamenee-talent", "lamenee-about", "lamenee-work", "lamenee-careers", "lamenee-contact"],
          img=["lamenee-img"], domain="lamenee.com", url="", about="Social media content, production and talent agency", pill="bl"),
     dict(slug="made-properties", name="Made Properties", pages=["madeproperties"], img=["madeproperties-img"],
          domain="Real estate investments", url="", about="Real estate investments", pill="tr"),

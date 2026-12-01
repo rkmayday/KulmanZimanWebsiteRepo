@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v444).
+Last updated: Dec 1, 2026 (after v445).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v444).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v444.**
+- **Latest version: v445.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -150,3 +150,4 @@ Last updated: Dec 1, 2026 (after v444).
 - Dec 1 (after v443): Ryder's order for the clients list: Sports Culture, LAMENEE, Made Properties, Made Construction, Jason Cutaiar (HD Development was not in his list: it is last; ask if unsure). Set in clients/make-portfolio-clients.py CLIENTS.
 - Claude preview: client rows open the copies on zimansites.com (/work/<slug>); client site copies are NEVER uploaded into the Claude preview (real companies' sites).
 - v444 ALL SIX CLIENTS ARE LISTED on Portfolio (Ryder: 'I want to publish this'), in his order, each linking to our copy at /work/<slug>. The five whose sites are not live at their own address yet show an 'In progress' pill where the live-site button goes ("progress": true in clients/portfolio-clients.json; set it false and give a url when a site goes live). The cost line was REMOVED (Ryder: it looked horrible): never show prices on client rows.
+- v445 The client's name on our Portfolio is written 'Lamenee', not all caps (Ryder). Their own wordmark logo stays as it is.
