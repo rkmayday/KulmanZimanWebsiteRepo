@@ -113,7 +113,10 @@ def white_logo(png_bytes, dst):
     a = a.resize((w, h), Image.LANCZOS); tile = Image.new("RGBA", (500, 512), (255, 255, 255, 0))
     tile.paste(Image.new("RGBA", (w, h), (255, 255, 255, 255)), ((500 - w) // 2, (512 - h) // 2), a)
     dst.parent.mkdir(parents=True, exist_ok=True); tile.save(dst, "WEBP", quality=92, method=6)
-    trim_logo(dst)
+    # the clients list logo: cropped tight and kept sharp (up to 900 px wide, so thin outlines stay crisp on retina screens)
+    a2 = im.getchannel("A"); k2 = min(1.0, 900 / a2.width); a2 = a2.resize((max(1, round(a2.width * k2)), max(1, round(a2.height * k2))), Image.LANCZOS)
+    hi = Image.new("RGBA", a2.size, (255, 255, 255, 0)); hi.paste(Image.new("RGBA", a2.size, (255, 255, 255, 255)), (0, 0), a2)
+    hi.save(dst.with_name(dst.stem + "-logo.webp"), "WEBP", quality=90, method=6)
 
 
 def trim_logo(tile_path):
@@ -146,15 +149,21 @@ const { chromium } = require('playwright'); const fs = require('fs');
 (async () => { const b = await chromium.launch(); const jobs = JSON.parse(process.argv[2]); const out = {};
   for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 })).newPage();
     await p.setContent('<body style="margin:0;background:transparent"><div id="x" style="display:inline-block;padding:20px">' + j.html + '</div>');
-    await p.addStyleTag({ content: j.css || '' }); await p.waitForTimeout(300);
+    await p.addStyleTag({ content: j.css || '' }); if (j.js) await p.evaluate(j.js); await p.waitForTimeout(300);
     out[j.slug] = (await p.locator('#x').screenshot({ omitBackground: true })).toString('base64'); }
   fs.writeFileSync(process.argv[3], JSON.stringify(out)); await b.close(); })();
 """
     def svg_of(page):
         s = (PREVIEW / f"{page}.html").read_text(); m = re.search(r"<h1[^>]*>\s*(<svg.*?</svg>)", s, re.S); assert m, page; return m.group(1)
-    ink = "svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .tr path{fill:none;stroke:#000;stroke-width:9px} .tr path{fill-rule:evenodd} .tr.fill path{fill:#000;stroke:none;fill-rule:evenodd} .neg path,.solid path{fill:none;stroke:#000} .cut,.shine,.edge{display:none}"
-    jobs = [dict(slug="made-construction", html=svg_of("madeconstruction"), css=ink), dict(slug="made-properties", html=svg_of("madeproperties"), css=ink),
-            dict(slug="jason-cutaiar", html=svg_of("jasoncutaiar"), css=ink),
+    # Jason's logos exactly as his sites draw them: 34-unit strokes, hollowed by the page's own masks, every open end closed
+    ink = ("svg{width:1200px;height:auto;overflow:visible} svg *{animation:none!important} .shine,.edge{display:none}"
+           " .neg path,.solid path{fill:none;stroke:#000;stroke-width:34;stroke-linejoin:miter;stroke-linecap:butt}"
+           " .cut path{fill:none;stroke:#000;stroke-linejoin:miter;stroke-linecap:butt}")
+    trim = ("document.querySelectorAll('[data-trim]').forEach(g=>{const t=+g.dataset.trim;g.querySelectorAll('path').forEach(q=>{"
+            "if(/z\\s*$/i.test(q.getAttribute('d')))return;const L=q.getTotalLength(),f=Math.min(.45,t/L);"
+            "q.style.strokeDasharray=`0 ${f} ${1-2*f} ${f}`;q.style.strokeDashoffset=0})})")
+    jobs = [dict(slug="made-construction", html=svg_of("madeconstruction"), css=ink, js=trim), dict(slug="made-properties", html=svg_of("madeproperties"), css=ink, js=trim),
+            dict(slug="jason-cutaiar", html=svg_of("jasoncutaiar"), css=ink, js=trim),
             dict(slug="lamenee", html=(PREVIEW / "lamenee-img/wordmark.svg").read_text(), css="svg{width:1200px;height:auto}")]
     tmp = READY / "_logos.json"; script = READY / "_logos.js"; READY.mkdir(parents=True, exist_ok=True); script.write_text(js)
     subprocess.run(["node", str(script), json.dumps(jobs), str(tmp)], check=True)
