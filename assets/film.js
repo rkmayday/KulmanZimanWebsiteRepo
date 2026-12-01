@@ -1,7 +1,7 @@
 // Ziman Sites demos: the "film". One continuous video plays behind the page as you scroll (scrubbed, not played),
 // from the top of its range to the bottom. Wide screens and tall (phone) screens each get their own video.
 // The browser decodes one frame at a time, so it stays light on memory and smooth on phones.
-//   <div class="film" data-wide="../x/film-w.mp4" data-tall="../x/film-p.mp4" [data-start="#id"] [data-end="#id"]></div>
+//   <div class="film" data-wide="../x/film-w.mp4" data-tall="../x/film-p.mp4" [data-fps="48"] [data-start="#id"] [data-end="#id"]></div>
 // data-start / data-end: the film runs between these elements instead of the whole page.
 (() => {
   const el = document.querySelector('.film'); if (!el) return;
@@ -10,6 +10,8 @@
   v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.disablePictureInPicture = true;
   el.append(v);
   let set = '', dur = 0, want = 0, cur = 0, raf = 0;
+  // half a frame: the smallest move worth a seek. Films with more frames per second say so with data-fps (Facet: 48)
+  const STEP = 1 / (2 * (parseFloat(el.dataset.fps) || 24));
   // the video follows the shape of the film's own box (full screen, a side panel or a band)
   const pick = () => { const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; return h > w * 1.05 ? el.dataset.tall : el.dataset.wide; };
   const load = s => {
@@ -28,7 +30,7 @@
     document.documentElement.style.setProperty('--film', want.toFixed(4)); if (!raf) raf = requestAnimationFrame(tick); };
   function seek(force) {
     if (!dur) return; const t = Math.min(dur - .05, cur * dur);
-    if (force || (!v.seeking && Math.abs(v.currentTime - t) > 1 / 48)) { try { v.currentTime = t; } catch (e) {} }
+    if (force || (!v.seeking && Math.abs(v.currentTime - t) > STEP)) { try { v.currentTime = t; } catch (e) {} }
   }
   const tick = () => { raf = 0; const d = want - cur; cur += Math.abs(d) < .0005 ? d : d * .18; seek(); if (Math.abs(want - cur) > .0005 || v.seeking) raf = requestAnimationFrame(tick); };
   v.addEventListener('seeked', () => { if (Math.abs(want - cur) > .0005 && !raf) raf = requestAnimationFrame(tick); });

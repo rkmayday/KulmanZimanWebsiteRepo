@@ -6,454 +6,786 @@
 <title>Facet — Sample Coding Course Site</title>
 <meta name="description" content="Facet is a fictional coding school for complete beginners: a sample concept site built by Ziman Sites.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f4f1ea'/%3E%3Cpath d='M32 22h36l20 22-38 38L12 44z' fill='%234b2bff'/%3E%3Cpath d='M12 44h76M32 22l-4 22 22 38 22-38-4-22' fill='none' stroke='%23f4f1ea' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#05080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308080d'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 28 L14 50 L34 72' stroke='%23c4b5fd'/%3E%3Cpath d='M57 22 L43 78' stroke='%23f472b6'/%3E%3Cpath d='M66 28 L86 50 L66 72' stroke='%23c4b5fd'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ASSETS}}sample2.css">
 <style>
-/* Facet (v2, Dec 2026): a light, editorial coding school. One idea runs the whole page: nobody starts polished.
-   A rough stone is cut into a gem as you scroll (real-time 3D, see the script at the end), one facet per skill. */
-:root{--bg:#f4f1ea;--bg2:#ebe6db;--fg:#15131c;--mut:#6b6676;--line:rgba(21,19,28,.13);--acc:#4b2bff;--acc2:#ff5a36;--ink2:#211e2b;
-  --display:"Instrument Serif",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--hw:400;color-scheme:light}
+:root{--bg:#05080a;--bg2:#0d0d15;--fg:#eef6f8;--mut:#9b99ad;--line:rgba(255,255,255,.09);--acc:#67e8f9;--acc2:#fbbf24;--on-acc:#06141a;--panel:#0f0f17;--panel2:#15151f;--glass:rgba(15,15,23,.72);
+  --display:"Inter Tight",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--hw:600;--grad:linear-gradient(100deg,#a5f3fc 0%,#67e8f9 38%,#fbbf24 100%);color-scheme:dark}
 body{background:var(--bg)}
-::selection{background:var(--acc);color:#fff}
-h1,h2{letter-spacing:-.025em;line-height:.98}
-h1 em,h2 em,.statement em{font-style:italic;color:var(--acc)}
-h3{font-family:var(--body);font-weight:600}
-.k{font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--mut)}
-.k::before{content:"//";width:auto;height:auto;border-radius:0;background:none;color:var(--acc);font-weight:500}
+::selection{background:#67e8f9;color:#06141a}
+h1,h2{letter-spacing:-.045em}
+h1 em,h2 em{font-style:normal;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.k{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:none;color:var(--mut)}
+.k::before{content:"//";width:auto;height:auto;border-radius:0;background:none;color:var(--acc);font-weight:600}
 .btn{background:var(--fg);color:var(--bg);font-weight:600}
-.btn.glow{background:var(--acc);color:#fff;box-shadow:0 14px 34px -14px rgba(75,43,255,.8)}
-.btn.ghost{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(21,19,28,.28)}
-.demo-strip{background:var(--fg);color:var(--bg)}
-.brand svg{width:24px;height:24px}
-.brand span{font:400 25px/1 var(--display);letter-spacing:-.01em}
-.wrap{position:relative;z-index:2}
-/* the gem: one canvas behind the words, in front of the page color */
-.gem-cv{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
-.gslot{position:relative;aspect-ratio:1;pointer-events:none}
-.no-gl .gslot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 20h40l22 24-42 42L8 44z' fill='%234b2bff'/%3E%3Cpath d='M8 44h84M30 20l-6 24 26 42 26-42-6-24M50 20l-26 24M50 20l26 24' fill='none' stroke='%23f4f1ea' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.btn.glow{background:var(--grad);color:#06141a;box-shadow:0 10px 40px -10px rgba(103,232,249,.7)}
+.btn.ghost{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+@media (hover:hover){.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--fg)}}
+.stuck .nav{background:rgba(5,8,10,.78)}
+.brand svg path{stroke-width:9}
+.demo-strip{background:#eef6f8;color:#05080a}
+main .sec + .sec{border-top:1px solid var(--line)}
 
-/* ===== opening: the rough stone, then one scroll cuts it ===== */
-.stage{--c:0;--a:0;--i:1}
-.pin{background:radial-gradient(60% 55% at 50% 50%,#fbf9f4 0%,rgba(251,249,244,0) 70%)}
-.open{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;padding:clamp(18px,5vh,54px) 22px clamp(20px,5vh,46px);pointer-events:none}
-.open .oh em{font-style:italic;color:var(--acc)}
-.open .oh{margin:0;font:400 clamp(3rem,9.4vw,8.6rem)/.9 var(--display);letter-spacing:-.025em;opacity:calc(var(--i) * (1 - var(--a) * 2.4));transform:translateY(calc(var(--a) * -30px))}
-.open .cutn{align-self:end;font:500 12.5px/1 var(--mono);color:var(--mut);letter-spacing:.04em;opacity:calc(var(--i) * (1 - var(--c) * 2));display:flex;gap:10px;align-items:center}
-.open .cutn::before{content:"";width:1px;height:34px;background:linear-gradient(var(--fg),transparent);animation:drip 2s infinite;transform-origin:top;opacity:calc(1 - var(--a) * 3)}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,4vw,60px);width:min(1180px,100%)}
-.copy{display:grid;gap:22px;justify-items:start;text-align:left;opacity:var(--c);transform:translateY(calc((1 - var(--c)) * 26px));pointer-events:none}
-.copy h1{font-size:clamp(2.8rem,6.3vw,6rem)}
-.copy .lede{margin:0;max-width:44ch}
-.copy .actions{justify-content:flex-start}
-.hero .gslot{width:min(100%,calc(62 * var(--vh, 1vh)));justify-self:center}
-/* the six facets, named around the finished gem */
-.tagl{position:absolute;font:500 12.5px/1 var(--mono);color:var(--fg);white-space:nowrap;padding:8px 11px;border-radius:99px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(21,19,28,.4);
-  opacity:calc(var(--c) * 1.6 - .6);left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);transform:translate(-50%,-50%) scale(calc(.8 + var(--c) * .2))}
-.tagl b{font-weight:500;color:var(--acc)}
-.no-stage .open{display:none}
-@media (max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:6px;align-content:center}
-  .hero .gslot{order:-1;width:min(58vw,calc(27 * var(--vh, 1vh)))}
-  .copy{gap:11px}.copy h1{font-size:clamp(2.2rem,10vw,3.1rem)}.copy .lede{font-size:.95rem;line-height:1.5}.copy .k{display:none}.copy .btn{height:46px;padding:0 18px;font-size:14px}
-  .tagl{display:none}
-  .open .oh{font-size:clamp(3rem,15vw,4.6rem)}
-}
+/* ===== the opening: a glowing </> draws itself, then the brackets slide out to frame the headline ===== */
+.stage{--bh:clamp(150px,calc(32 * var(--vh, 1vh)),320px);--spread:min(30vw,430px);--sp:calc(var(--a,0) * .6 + var(--b,0) * .4)}
+.dd-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dd-dots{position:absolute;inset:-20% 0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:28px 28px;
+  -webkit-mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 60% 55% at 50% 50%,#000 20%,transparent 75%);
+  transform:translateY(calc(var(--p,0) * -120px));opacity:calc(.35 + var(--i,1) * .65)}
+.dd-glow{position:absolute;left:50%;top:50%;width:min(80vw,900px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(103,232,249,.32),rgba(251,191,36,.12) 38%,transparent 68%);will-change:transform;
+  transform:translate(calc(-50% + var(--mx,0) * 60px),calc(-50% + var(--my,0) * 40px)) scale(calc(.6 + var(--i,1) * .4 + var(--a,0) * .5));opacity:calc(var(--i,1) * (1 - var(--b,0) * .45))}
+.dd-br,.dd-sl{position:relative;height:var(--bh);overflow:visible;filter:drop-shadow(0 0 16px rgba(103,232,249,.55)) drop-shadow(0 0 2px rgba(196,181,253,.8))}
+.dd-br{width:calc(var(--bh) * .5)}
+.dd-br path,.dd-sl path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--i,1))}
+.dd-br path{stroke:#a5f3fc;stroke-width:7}
+.dd-sl{width:calc(var(--bh) * .34);filter:drop-shadow(0 0 16px rgba(251,191,36,.6))}
+.dd-sl path{stroke:#fbbf24;stroke-width:7}
+.dd-l{transform:translateX(calc(var(--bh) * -.62 - var(--sp) * var(--spread) + var(--mx,0) * -10px)) scale(calc(1 + var(--sp) * .35));opacity:calc(1 - var(--b,0) * .72)}
+.dd-r{transform:translateX(calc(var(--bh) * .62 + var(--sp) * var(--spread) + var(--mx,0) * 10px)) scale(calc(1 + var(--sp) * .35));opacity:calc(1 - var(--b,0) * .72)}
+.dd-sl{transform:rotate(calc(var(--sp) * 220deg + var(--mx,0) * 8deg)) scale(calc(1 - var(--sp) * .75));opacity:calc(1 - var(--sp) * 1.4)}
+.dd-type{position:absolute;left:0;right:0;top:calc(50% + var(--bh) * .5 + clamp(22px,calc(4 * var(--vh, 1vh)),40px));text-align:center;font:500 clamp(15px,1.6vw,19px)/1 var(--mono);color:var(--mut);
+  opacity:calc(var(--i,1) - var(--a,0) * 2.2)}
+.dd-type b{font-weight:500;color:var(--fg)}
+.dd-type i{display:inline-block;width:.6em;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--acc);animation:ddblink 1s steps(1) infinite}
+@keyframes ddblink{50%{opacity:0}}
+.wordmark{color:var(--fg)}
+.wordmark b{color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.copy h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+.copy .lede{color:#b3b1c4}
+.cue{color:var(--fg)}
+.cue i{background:var(--acc)}
+@media (max-width:720px){.stage{--bh:clamp(120px,calc(24 * var(--vh, 1vh)),190px);--spread:24vw}}
+.no-stage .dd-l,.no-stage .dd-r,.no-stage .dd-sl{transform:none;opacity:1}
+/* the glowing brackets and slash get their own layer, so their glow is drawn once instead of every frame as they move */
+.dd-l,.dd-r,.dd-sl{will-change:transform,opacity}
+.no-stage .dd-type{display:none}
 
-/* ===== why ===== */
-.statement{font:400 clamp(2rem,4.4vw,3.9rem)/1.06 var(--display);letter-spacing:-.02em;max-width:22ch}
+/* ===== sections ===== */
+.statement{max-width:26ch}
 .statement span{color:var(--mut)}
-.lesson{margin-top:clamp(56px,8vw,100px);display:grid;gap:26px}
-.lesson-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
-.lesson-top p{margin:0;font:400 clamp(1.5rem,2.6vw,2.2rem)/1.1 var(--display)}
-.lbar{display:grid;grid-template-columns:2fr 4fr 2fr;gap:6px}
-.lseg{display:grid;gap:14px}
-.lseg i{display:block;height:10px;border-radius:99px;background:rgba(21,19,28,.1);overflow:hidden;position:relative}
-.lseg i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sc);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) var(--sd)}
-.lbar.in .lseg i::after{transform:none}
-.lseg b{font:500 12px var(--mono);color:var(--mut);letter-spacing:.04em}
-.lseg h3{font:400 clamp(1.5rem,2.4vw,2rem)/1 var(--display)}
-.lseg p{margin:0;color:var(--mut);max-width:30ch;font-size:.95rem}
-@media (max-width:700px){.lbar{grid-template-columns:1fr;gap:26px}}
+.feats{gap:16px}
+.feat{border-top:0;padding:28px 26px 30px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.7),transparent)}
+.feat{align-content:start}
+.feat .n{font:500 12px var(--mono);color:var(--acc)}
+.feat h3{font-size:1.2rem}
 
-/* ===== the path: six modules, the gem turns to show each facet ===== */
-.path{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,80px);align-items:start}
-.path-side{position:sticky;top:calc(var(--navh) + 3vh);height:calc(100vh - var(--navh) - 6vh);display:grid;align-content:center;justify-items:center;gap:8px}
-.path-side .gslot{width:min(100%,52vh)}
-.fcap{text-align:center;display:grid;gap:6px}
-.fcap b{font:500 12px var(--mono);color:var(--acc);letter-spacing:.06em}
-.fcap span{font:400 clamp(2rem,3.2vw,2.8rem)/1 var(--display)}
-.mods{list-style:none;margin:0;padding:0;display:grid}
-.mod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;padding:clamp(30px,5.4vh,52px) 0;border-top:1px solid var(--line);transition:opacity .5s}
-.mod:last-child{border-bottom:1px solid var(--line)}
-.mod .n{font:500 12px var(--mono);color:var(--mut);letter-spacing:.06em;padding-top:14px;transition:color .4s}
-.mod h3{font:400 clamp(2.3rem,4.6vw,3.9rem)/.95 var(--display);letter-spacing:-.02em}
-.mod h3 i{color:var(--mut);font-style:italic;transition:color .4s}
-.mod p{grid-column:2;margin:0;color:var(--mut);max-width:42ch}
-.mod .make{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.mod code{font:500 12.5px/1 var(--mono);padding:9px 12px;border-radius:10px;background:var(--fg);color:#f4f1ea;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.mod code u{text-decoration:none;color:#b7a8ff}
-.mod .chip{font:500 12px/1 var(--mono);padding:9px 12px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg)}
-@media (min-width:861px){.js .mods.live .mod{opacity:.34}.js .mods.live .mod.on{opacity:1}}
-.mod.on .n{color:var(--acc)}.mod.on h3 i{color:var(--acc)}
-@media (max-width:860px){.path{grid-template-columns:minmax(0,1fr)}.path-side{display:none}.mod{grid-template-columns:minmax(0,1fr);gap:8px}.mod p,.mod .make{grid-column:1}.mod .n{padding-top:0}}
+/* the course path: the line fills as you scroll through it */
+.path{position:relative;display:grid;gap:0;max-width:880px;--fill:0}
+.path::before,.path::after{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;border-radius:2px;background:var(--line)}
+.path::after{background:var(--grad);bottom:auto;height:calc((100% - 44px) * var(--fill));box-shadow:0 0 14px rgba(103,232,249,.6)}
+.step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:22px;align-items:center;padding:22px 0}
+.step + .step{border-top:1px solid var(--line)}
+.dot{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);color:var(--mut);background:var(--bg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:color .4s,box-shadow .4s,background .4s}
+.step.on .dot{color:#06141a;background:var(--grad);box-shadow:0 0 22px rgba(103,232,249,.55)}
+.step h3{font-size:clamp(1.1rem,1.7vw,1.35rem)}
+.step p{color:var(--mut);font-size:.94rem;margin-top:4px}
+.step small{font:500 12px var(--mono);color:var(--mut);white-space:nowrap}
+.step .tag{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:99px;font:600 11px var(--mono);color:#fde68a;background:rgba(251,191,36,.12);vertical-align:2px}
+@media (max-width:640px){.step{grid-template-columns:40px minmax(0,1fr);gap:16px}.step small{grid-column:2}}
 
-/* ===== playground: a real editor ===== */
-.play{background:var(--fg);color:#f4f1ea;border-radius:clamp(22px,3vw,40px);padding:clamp(24px,4.4vw,60px);position:relative;z-index:2;display:grid;gap:clamp(22px,3vw,36px)}
-.play .k{color:rgba(244,241,234,.6)}.play .k::before{color:#b7a8ff}
-.play h2 em{color:#b7a8ff}
-.play .lede{color:rgba(244,241,234,.66);margin:0}
-.play-top{display:grid;gap:14px}
-.tasks{display:flex;flex-wrap:wrap;gap:8px}
-.tasks button{font:500 13px/1 var(--mono);padding:11px 14px;border-radius:99px;border:0;cursor:pointer;background:rgba(244,241,234,.08);color:#f4f1ea;transition:background .25s,color .25s}
-.tasks button[aria-pressed="true"]{background:#f4f1ea;color:var(--fg)}
-.tasks button.done::after{content:" ✓";color:#39c98a}
-.tasks .reset{margin-left:auto;background:none;box-shadow:inset 0 0 0 1px rgba(244,241,234,.2)}
-.hint{margin:0;font-size:.98rem;color:rgba(244,241,234,.8);min-height:1.6em}
-.hint b{font:500 .92em var(--mono);color:#ffd166}
-.hint .ok{color:#39c98a;font-weight:600}
-.ed{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px}
-.pane{border-radius:18px;overflow:hidden;background:#0d0c12;box-shadow:inset 0 0 0 1px rgba(244,241,234,.1);display:grid;grid-template-rows:auto 1fr;min-height:400px}
-.pane-h{display:flex;align-items:center;gap:8px;padding:12px 16px;font:500 11.5px/1 var(--mono);color:rgba(244,241,234,.5);letter-spacing:.04em;border-bottom:1px solid rgba(244,241,234,.08)}
-.pane-h i{width:9px;height:9px;border-radius:50%;background:rgba(244,241,234,.16)}
-.pane-h span{margin-left:auto}
-.pane textarea{width:100%;height:100%;min-height:340px;resize:none;border:0;outline:0;background:transparent;color:#eae6ff;font:400 13.5px/1.7 var(--mono);padding:16px 18px;tab-size:2;white-space:pre;overflow:auto}
-.pane textarea:focus-visible{box-shadow:inset 0 0 0 2px #b7a8ff}
-.pane.out{background:#fff}.pane.out .pane-h{color:rgba(21,19,28,.5);border-color:rgba(21,19,28,.1)}.pane.out .pane-h i{background:rgba(21,19,28,.14)}
-.pane iframe{width:100%;height:100%;min-height:340px;border:0;display:block;background:#fff}
-@media (max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.pane,.pane textarea,.pane iframe{min-height:280px}.tasks .reset{margin-left:0}}
+/* ===== the three steps: each one is a little hands-on demo ===== */
+.feats.dxs{align-items:stretch}
+.feat.dx{display:grid;grid-template-rows:auto auto auto 1fr;gap:12px}
+.feat.dx{grid-template-columns:minmax(0,1fr)}.feat.dx > *{min-width:0}
+@media (max-width:380px){.rv-code{font-size:10px}.rv-code .ln{width:22px;padding-right:6px}}
+.dx-art{margin-top:8px;align-self:end;border-radius:14px;padding:14px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px var(--line);font:500 12.5px var(--mono)}
+/* 1: the lesson timer */
+.timer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;align-items:center}
+.timer svg{width:96px;height:96px;grid-row:span 2;transform:rotate(-90deg)}
+.tm-bg,.tm-arc{fill:none;stroke-width:9}
+.tm-bg{stroke:rgba(255,255,255,.08)}
+.tm-arc{stroke:url(#ddGrad);stroke:#67e8f9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--tp,0) * 96);filter:drop-shadow(0 0 6px rgba(103,232,249,.6))}
+.tm-read b{display:block;font:600 26px/1 var(--display);color:var(--fg);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tm-read span{color:var(--mut);font-size:11px}
+.tm-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.tm-steps li{padding:3px 8px;border-radius:99px;font-size:10.5px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);transition:all .3s}
+.tm-steps li.on{color:#06141a;background:var(--grad);box-shadow:none}
+/* 2: the playground */
+.pg-code{display:block;padding:10px 12px;border-radius:10px;background:#080b0d;color:#cfe2e8;white-space:nowrap;overflow:hidden}
+.pg-code .t{color:#67e8f9}.pg-code .a{color:#fde68a}.pg-code .v{color:var(--pc,#67e8f9);transition:color .3s}
+.pg-v.typing{border-right:2px solid #fbbf24}
+.pg-out{margin-top:10px;padding:16px 12px;border-radius:10px;background:#fff;text-align:center}
+.pg-h{font:700 22px/1 var(--body);color:var(--pc,#67e8f9);transition:color .4s,transform .4s cubic-bezier(.2,1.6,.4,1);display:inline-block}
+.pg-h.pop{transform:scale(1.12)}
+.pg-sw{display:flex;gap:8px;margin-top:10px}
+.sw{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 2px #05080a,0 0 0 3px transparent;transition:box-shadow .2s,transform .2s}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px #05080a,0 0 0 4px var(--c)}
+@media (hover:hover){.sw:hover{transform:scale(1.12)}}
+/* 3: the review */
+.rv-file{color:var(--mut);font-size:11px;margin-bottom:6px}
+.rv-code{margin:0;padding:8px 0;border-radius:8px;background:#080b0d;font:500 11.5px/1.7 var(--mono);white-space:pre;overflow:hidden}
+.rv-code .ln{display:inline-block;width:28px;text-align:right;padding-right:8px;color:#56707a}
+.rv-code .del{color:#fca5a5;background:rgba(239,68,68,.12)}.rv-code .add{color:#86efac;background:rgba(34,197,94,.12)}
+.rv-note{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;margin-top:10px;font:500 12.5px/1.4 var(--body);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.rv-note i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 9px var(--mono);font-style:normal;background:var(--grad);color:#06141a}
+.rv-note p{margin:0;padding:8px 10px;border-radius:4px 12px 12px 12px;background:rgba(255,255,255,.07);color:var(--fg)}
+.rev.go .rv-note{opacity:1;transform:none}
+.rv-ok{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:0;cursor:pointer;font:600 12px var(--body);color:#06141a;background:var(--fg);transition:background .3s,transform .15s}
+.rv-ok:active{transform:scale(.97)}
+.rev.ok .rv-ok{background:#34d399}
+@media (prefers-reduced-motion:reduce){.rv-note,.pg-h,.tm-steps li{transition:none}}
 
-/* ===== pricing, the last word ===== */
-.tier .price{font-family:var(--display)}
-.tier.best{background:linear-gradient(180deg,rgba(75,43,255,.08),transparent)}
-.cta .gslot{width:min(64vw,calc(40 * var(--vh, 1vh)))}
-.cta h2{max-width:12ch;font-size:clamp(2.8rem,8vw,7rem)}
-.cta form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.cta input{height:50px;padding:0 20px;border-radius:99px;border:0;box-shadow:inset 0 0 0 1px rgba(21,19,28,.28);background:rgba(255,255,255,.6);font:400 15px var(--body);color:var(--fg)}
-.cta input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media (max-width:860px){.cta h2{font-size:clamp(2.6rem,13vw,3.6rem)}}
+/* numbers that count and words that type keep a fixed width (nothing beside them shifts) */
+.g-pc{min-width:4.5ch;text-align:right;font-variant-numeric:tabular-nums}
+.g-m,.g-n{font-variant-numeric:tabular-nums}
+.g-b3{white-space:nowrap}.g-n{display:inline-block;min-width:2ch;text-align:center}
+.pg-v{display:inline-block;min-width:6.5ch}
+.tm-read b{min-width:4ch}
+
+/* the playground */
+.dd-lab{display:grid;gap:14px}
+.dd-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.seg button{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.dd-task{color:var(--mut);min-height:1.6em}
+.dd-task b{color:#a5f3fc;font-weight:600}
+.dd-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+@media (max-width:900px){.dd-grid{grid-template-columns:minmax(0,1fr)}}
+.dd-editor,.dd-preview{border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:400px;box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(0,0,0,.9)}
+.dd-editor{background:#080b0d}
+.dd-preview{background:#fff}
+.dd-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;background:#12121b;font:500 12px var(--mono);color:#8d8ba3;border-bottom:1px solid var(--line)}
+.dd-preview .dd-bar{background:#eef5f7;color:#5f7a84;border-bottom-color:#dceaee}
+.dd-bar i{width:10px;height:10px;border-radius:50%;background:#3a3947}.dd-preview .dd-bar i{background:#d2e2e6}
+.dd-bar span{margin-left:8px}.dd-bar em{margin-left:auto;font-style:normal;color:#34d399}
+.dd-code{position:relative;flex:1;min-height:340px}
+.dd-hl,.dd-code textarea{position:absolute;inset:0;margin:0;padding:16px 18px;font:400 13.5px/1.7 var(--mono);white-space:pre;overflow:auto;tab-size:2;border:0}
+.dd-hl{pointer-events:none;color:#cfe2e8}
+.dd-code textarea{background:transparent;color:transparent;caret-color:#fbbf24;resize:none;outline:0}
+.dd-code textarea::selection{background:rgba(103,232,249,.3);color:transparent}
+.dd-hl .t{color:#67e8f9}.dd-hl .a{color:#fde68a}.dd-hl .s{color:#86efac}.dd-hl .c{color:#56707a}.dd-hl .n{color:#fbbf24}.dd-hl .k{color:#fbbf24}
+.dd-hl .k::before{content:none}
+.dd-preview iframe{flex:1;width:100%;border:0;background:#fff;min-height:340px}
+.dd-err{margin:0;padding:10px 14px;font:500 12.5px var(--mono);color:#b3261e;background:#fdecea}
+
+/* what you'll build */
+.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.builds{grid-template-columns:minmax(0,1fr)}}
+.build{display:grid;align-content:start;gap:16px;padding:16px 16px 22px;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+@media (hover:hover){.build:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(103,232,249,.45),0 30px 60px -30px rgba(103,232,249,.35)}}
+.build h3{padding-inline:6px}
+.build p{padding-inline:6px;color:var(--mut);font-size:.94rem}
+.shot{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0f1416;box-shadow:inset 0 0 0 1px var(--line)}
+.shot > *{position:absolute}
+/* 1. a landing page */
+.s1 .bar{left:8%;right:8%;top:10%;height:6%;border-radius:4px;background:rgba(255,255,255,.08)}
+.s1 .h{left:8%;top:28%;width:58%;height:12%;border-radius:4px;background:linear-gradient(90deg,#a5f3fc,#fbbf24)}
+.s1 .l{left:8%;top:46%;width:44%;height:5%;border-radius:3px;background:rgba(255,255,255,.14)}
+.s1 .b{left:8%;top:60%;width:22%;height:10%;border-radius:99px;background:#eef6f8}
+.s1 .o{right:8%;top:28%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#0891b2)}
+/* 2. a weather app */
+.s2{background:linear-gradient(160deg,#0c2a33,#0f1416)}
+.s2 .sun{left:12%;top:18%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fde68a,#f59e0b);box-shadow:0 0 30px rgba(251,191,36,.5)}
+.s2 .deg{left:40%;top:20%;font:600 clamp(26px,3.4vw,40px)/1 var(--display);color:#fff;letter-spacing:-.04em}
+.s2 .days{left:8%;right:8%;bottom:10%;height:30%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.s2 .days i{border-radius:8px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* 3. a to-do app */
+.s3 .tdc{left:16%;right:16%;top:12%;bottom:12%;border-radius:12px;background:#eef6f8;padding:0}
+.s3 .row{left:22%;right:22%;height:9%;border-radius:6px;display:flex;align-items:center;gap:8%}
+.s3 .row::before{content:"";width:8%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px #67e8f9}
+.s3 .row::after{content:"";flex:1;height:30%;border-radius:3px;background:#d4d2e0}
+.s3 .row.d::before{background:#67e8f9}.s3 .row.d::after{background:#67e8f9;opacity:.35}
+.s3 .r1{top:22%}.s3 .r2{top:38%}.s3 .r3{top:54%}.s3 .r4{top:70%}
+
+/* ===== the path: a screen that builds a real site as you move through the modules ===== */
+.grow-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.grow-wrap .path{grid-column:1;grid-row:1}
+.grow{grid-column:2;grid-row:1;position:sticky;top:calc(var(--navh,68px) + 40px);display:grid;gap:14px}
+.g-win{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,.9);transition:box-shadow .8s}
+.g-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#eef5f7;font:500 12px var(--mono);color:#5f7a84;border-bottom:1px solid #dceaee}
+.g-bar > i{width:10px;height:10px;border-radius:50%;background:#d2e2e6}
+.g-url{position:relative;margin-left:10px;flex:1;min-width:0;height:1.4em;overflow:hidden}
+.g-url > span{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.g-url b{color:#0891b2}
+.g-url .u2,.g-url .u6{opacity:0;transform:translateY(100%)}
+.s2 .g-url .u1,.s6 .g-url .u2{opacity:0;transform:translateY(-100%)}
+.s2 .g-url .u2,.s6 .g-url .u6{opacity:1;transform:none}
+.g-live{font-style:normal;color:#10b981;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.s6 .g-live{opacity:1;transform:none}
+.g-page{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;padding:26px 24px;min-height:300px;color:#000;
+  font-family:"Times New Roman",Times,serif;background:#fff;transition:background .8s}
+.s2 .g-page{font-family:var(--body);background:radial-gradient(120% 90% at 100% 0%,#efe9ff,#fff 60%)}
+.g-main{display:grid;align-content:start;gap:12px}
+.g-h{margin:0;font:700 26px/1.1 "Times New Roman",Times,serif;color:#000;transition:color .6s}
+.s2 .g-h{font:600 28px/1.05 var(--display);letter-spacing:-.04em;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.g-p{margin:0;font-size:15px;line-height:1.45;color:#000;transition:color .6s}
+.g-p u{color:#0000ee}
+.s2 .g-p{color:#4b4a5c}.s2 .g-p u{color:#0891b2;text-decoration-thickness:2px;text-underline-offset:3px}
+.g-btn{justify-self:start;position:relative;display:inline-grid;padding:4px 10px;font:13px system-ui,sans-serif;color:#000;background:#efefef;border:1px solid #767676;border-radius:2px;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.g-btn > span{grid-area:1/1;transition:opacity .35s,transform .35s}
+.g-b3{opacity:0;transform:translateY(60%)}
+.s2 .g-btn{padding:11px 20px;border:0;border-radius:99px;color:#fff;background:#0c1a20;font:600 14px var(--body);box-shadow:0 10px 24px -10px rgba(18,20,42,.6)}
+.s3 .g-btn{background:linear-gradient(100deg,#0891b2,#db2777);animation:gTap 1.8s ease-in-out infinite}
+.s3 .g-b0{opacity:0;transform:translateY(-60%)}.s3 .g-b3{opacity:1;transform:none}
+@keyframes gTap{0%,70%,100%{transform:scale(1)}78%{transform:scale(.93)}88%{transform:scale(1.04)}}
+.g-side{position:relative;min-height:180px}
+.g-side > *{position:absolute;inset:0 0 auto 0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.g-img{height:130px;display:grid;place-items:center;border:1px dashed #9a9a9a;font:12px system-ui;color:#6b6b6b;background:#fafafa}
+.s2 .g-img{border:0;border-radius:18px;color:transparent;background:radial-gradient(circle at 35% 30%,#fde68a,#0891b2 70%);box-shadow:0 20px 40px -18px rgba(124,58,237,.6);animation:gFloat 5s ease-in-out infinite}
+@keyframes gFloat{50%{transform:translateY(-6px) rotate(2deg)}}
+.s4 .g-img{opacity:0;transform:scale(.85);animation:none}
+.g-wx{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;padding:16px;border-radius:16px;color:#fff;background:linear-gradient(150deg,#312e81,#0c2a33);
+  box-shadow:0 20px 40px -20px rgba(30,27,75,.7);opacity:0;transform:translateY(16px) scale(.94)}
+.g-wx b{font:600 34px/1 var(--display);letter-spacing:-.04em}
+.g-wx span{grid-column:2;font:500 12px/1.3 var(--body);color:#c7c3f7}
+.g-sun{grid-row:span 2;width:44px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fde68a,#f59e0b);box-shadow:0 0 24px rgba(251,191,36,.7);animation:gSpin 6s linear infinite}
+@keyframes gSpin{50%{box-shadow:0 0 36px rgba(251,191,36,.9)}}
+.s4 .g-wx{opacity:1;transform:none}
+.s5 .g-wx{transform:translateY(0) scale(.82);transform-origin:top left;opacity:.9}
+.g-todo{list-style:none;margin:0;padding:12px 14px;display:grid;gap:8px;top:auto;bottom:0;border-radius:14px;background:#f5f3ff;box-shadow:inset 0 0 0 1px #e4ddff;
+  font:500 13px var(--body);color:#1e3a44;opacity:0;transform:translateY(16px)}
+.g-todo li{display:flex;align-items:center;gap:9px}
+.g-todo li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #67e8f9;transition:background .3s}
+.s5 .g-todo{opacity:1;transform:none}
+.s5 .g-todo li{animation:gDone 4.5s infinite}
+.s5 .g-todo li::before{animation:gDot 4.5s infinite}
+.s5 .g-todo li:nth-child(2),.s5 .g-todo li:nth-child(2)::before{animation-delay:.7s}
+.s5 .g-todo li:nth-child(3),.s5 .g-todo li:nth-child(3)::before{animation-delay:1.4s}
+@keyframes gDot{0%,15%{background:transparent}25%,90%{background:#67e8f9}100%{background:transparent}}
+@keyframes gDone{0%,15%{color:#1e3a44;text-decoration:none}25%,90%{color:#9a95b8;text-decoration:line-through}}
+.g-stamp{position:absolute;right:18px;bottom:16px;padding:6px 12px;border-radius:8px;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#10b981;
+  box-shadow:inset 0 0 0 2px #10b981;transform:rotate(-8deg) scale(1.8);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.s6 .g-stamp{opacity:1;transform:rotate(-8deg) scale(1)}
+.s6 .g-win{box-shadow:0 0 0 1px rgba(103,232,249,.6),0 0 60px -10px rgba(103,232,249,.6),0 50px 90px -40px rgba(0,0,0,.9)}
+.g-meta{display:flex;align-items:center;gap:14px;font:500 12px var(--mono);color:var(--mut)}
+.g-meta b{color:var(--fg)}
+.g-prog{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.g-prog i{display:block;height:100%;width:calc(var(--gp,0) * 100%);background:var(--grad);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:900px){
+  .grow-wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+  .grow{grid-column:1;grid-row:1;top:var(--navh,68px);z-index:3;padding:14px 0 12px;background:var(--bg);box-shadow:0 18px 22px -14px var(--bg)}
+  .grow-wrap .path{grid-row:2}
+  .g-page{min-height:0;height:188px;padding:14px;gap:12px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .g-h{font-size:19px}.s2 .g-h{font-size:20px}
+  .g-p{font-size:12px}
+  .g-btn{font-size:11px}.s2 .g-btn{padding:8px 13px;font-size:11.5px}
+  .g-side{min-height:0}
+  .g-img{height:96px}
+  .g-wx{padding:10px;gap:2px 8px;border-radius:12px}.g-wx b{font-size:22px}.g-wx span{font-size:10px}.g-sun{width:28px}
+  .s5 .g-wx{transform:scale(.7)}
+  .g-todo{padding:8px 10px;gap:5px;font-size:10.5px;border-radius:10px}.g-todo li::before{width:10px;height:10px}
+  .g-stamp{right:10px;bottom:8px;font-size:10px;padding:4px 8px}
+  .g-bar{padding:8px 12px;font-size:10.5px}.g-bar > i{width:8px;height:8px}
+}
+@media (prefers-reduced-motion:reduce){.grow *{animation:none!important;transition:none!important}}
+
+/* ===== what you'll build: a 3D deck ===== */
+.builds{perspective:1400px}
+.build{position:relative;transform:translate3d(var(--fx,0px),var(--fy,0px),0) rotate(var(--fr,0deg)) perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  transition:transform .18s ease-out,box-shadow .4s;z-index:var(--z,1);will-change:transform;transform-style:preserve-3d}
+@media (hover:hover){.build:hover{transform:translate3d(var(--fx,0px),var(--fy,0px),0) rotate(var(--fr,0deg)) perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 45%)}
+.build.live .glare{opacity:1}
+.build.live{box-shadow:inset 0 0 0 1px rgba(103,232,249,.5),0 40px 80px -30px rgba(103,232,249,.45)}
+/* the projects come alive */
+.build.live .s1 .h{animation:bType 2.4s steps(14) infinite}
+@keyframes bType{0%{width:0}60%,100%{width:58%}}
+.build.live .s1 .b{animation:bPress 2.4s ease-in-out infinite}
+@keyframes bPress{0%,70%,100%{transform:scale(1)}80%{transform:scale(.88)}}
+.build.live .s1 .o{animation:bOrb 3s ease-in-out infinite}
+@keyframes bOrb{50%{transform:translateY(-10%) scale(1.06)}}
+.build.live .s2 .sun{animation:bSun 2.6s ease-in-out infinite}
+@keyframes bSun{50%{box-shadow:0 0 50px rgba(251,191,36,.9);transform:scale(1.08)}}
+.s2 .days i{transform-origin:bottom}
+.build.live .s2 .days i{animation:bDay 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.build.live .s2 .days i:nth-child(2){animation-delay:.1s}.build.live .s2 .days i:nth-child(3){animation-delay:.2s}.build.live .s2 .days i:nth-child(4){animation-delay:.3s}.build.live .s2 .days i:nth-child(5){animation-delay:.4s}
+@keyframes bDay{0%{transform:scaleY(.2);background:rgba(255,255,255,.07)}40%,80%{transform:scaleY(1);background:rgba(196,181,253,.22)}100%{transform:scaleY(.2)}}
+.build.live .s3 .r3::before,.build.live .s3 .r4::before{animation:bCheck 2.8s infinite}
+.build.live .s3 .r4::before{animation-delay:.6s}
+@keyframes bCheck{0%,25%{background:transparent}35%,90%{background:#67e8f9}100%{background:transparent}}
+/* phones: a stack you swipe through */
+.builds.deck{display:grid;grid-template-columns:minmax(0,1fr);perspective:none}
+.builds.deck .build{grid-area:1/1;transform:translate3d(calc(var(--dx,0) * 1px),calc(var(--k,0) * 16px),0) rotate(calc(var(--dx,0) * .05deg)) scale(calc(1 - var(--k,0) * .06));
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;z-index:calc(10 - var(--k,0));opacity:calc(1 - var(--k,0) * .25);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.builds.deck .build.drag{transition:none}
+.builds.deck .build{transform-style:flat;will-change:auto}
+.builds.deck .glare{display:none}
+/* the stack: solid cards, so the ones underneath never show through; the cards behind only show their edges */
+.builds.deck .build{background:#0c1114;opacity:1;filter:brightness(calc(1 - var(--k,0) * .22))}
+.builds.deck .build > *{transition:opacity .3s}
+.builds.deck .build[aria-hidden="true"] > *{opacity:0}
+.builds.deck .build.out{opacity:0}
+.deck-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px}
+.deck-nav button{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;color:var(--fg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
+.deck-nav button:active{transform:scale(.93)}
+.dk-dots{display:flex;gap:7px}.dk-dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+.dk-dots i.on{width:22px;background:var(--grad)}
+.deck-nav[hidden],.deck-hint[hidden]{display:none}
+.deck-hint{margin:12px 0 0;text-align:center;font:500 12px var(--mono);color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.build,.builds.deck .build{transition:none}.build.live *{animation:none!important}}
+
+/* pricing */
+.tiers{border:0;gap:16px}
+.tier,.tier + .tier{border:0!important;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.tier.best{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--grad) border-box;border:1px solid transparent!important;box-shadow:0 30px 70px -30px rgba(103,232,249,.45)}
+.tier li::before{content:"→ ";color:var(--acc)}
+.tier .k{color:#a5f3fc}
+
+/* sign-up */
+.cta{position:relative;overflow:hidden;padding:clamp(48px,7vw,90px) 22px;border-radius:28px;background:radial-gradient(ellipse 70% 90% at 50% 120%,rgba(103,232,249,.35),transparent 70%),var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.cta form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cta input{height:50px;min-width:min(300px,80vw);padding:0 20px;border-radius:99px;border:0;font:inherit;font-size:16px;color:var(--fg);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cta input::placeholder{color:#77758c}
+.cta input:focus{outline:0;box-shadow:inset 0 0 0 1px var(--acc),0 0 0 4px rgba(103,232,249,.2)}
+.foot{border-top:1px solid var(--line)}
+</style>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+<style>
+/* ===== Facet: glossy glass and chrome ===== */
+:root{--bg:#040607;--bg2:#080c0e;--panel:rgba(10,20,24,.55);--panel2:rgba(14,26,30,.6)}
+body{background:radial-gradient(80% 50% at 50% 0%,#0b1a20,#040607 60%) fixed,#040607}
+/* chrome lettering for headings */
+main h2,.statement{background:linear-gradient(180deg,#ffffff 0%,#e0f7ff 38%,#8fb3bf 50%,#effcff 62%,#a9cbd5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+main h2 em,.statement span{background:linear-gradient(180deg,#fef3c7 0%,#a5f3fc 45%,#0891b2 52%,#cffafe 70%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* glass cards: frosted, with a bright top edge and a soft sheen */
+.feat,.tier,.build,.card,.step{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 40%,rgba(103,232,249,.05)),var(--panel)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.8)!important}
+/* glossy buttons */
+main .btn:not(.ghost){background:linear-gradient(180deg,#e0f7ff 0%,#7dd3fc 46%,#22d3ee 54%,#a5f3fc 100%)!important;color:#05202a!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(8,51,68,.35),0 14px 30px -12px rgba(34,211,238,.7)!important}
+main .btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+
+body.has-film{--film-scrim:radial-gradient(80% 70% at 50% 50%,rgba(4,6,7,.15),rgba(4,6,7,.6)),linear-gradient(180deg,rgba(4,6,7,.55),transparent 25%,transparent 70%,rgba(4,6,7,.75))}
+body.has-film main .sec > .wrap{background:rgba(5,10,12,.62);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-radius:28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07),0 40px 80px -40px rgba(0,0,0,.9);padding-block:clamp(36px,5vw,64px);width:min(1180px,calc(100% - 28px))}
+body.has-film main .sec{padding-block:clamp(30px,5vw,60px)}
+.fl-hero h1{background:linear-gradient(180deg,#fff 0%,#e6fbff 42%,#8fb3bf 50%,#fff 64%,#c8eef7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fl-hero h1 em{background:linear-gradient(180deg,#fef3c7,#a5f3fc 45%,#0891b2 53%,#cffafe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fl-gap span{background:linear-gradient(180deg,#fff 0%,#e0f7ff 40%,#8fb3bf 50%,#fff 62%,#c8eef7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;mix-blend-mode:normal;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+
+/* type: room for descenders (g, y, p) and normal letter spacing so letters never merge */
+.fl-hero h1,.fl-gap span,main h2{letter-spacing:-.02em!important;line-height:1.08!important;padding-bottom:.12em}
+.fl-gap span{font-weight:700;font-size:clamp(3.2rem,10vw,9rem)}
+.fl-hero .lede{color:#eaf6fa;text-shadow:0 1px 2px rgba(0,0,0,.9),0 4px 24px rgba(0,0,0,.9)}
+.fl-hero .k{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.fl-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%)}
+.fl-hero{position:relative}
+@media (max-width:760px){.fl-hero::before{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6) 75%)}}
+body.has-film{--film-scrim:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 65%,rgba(0,0,0,.55))}
+
+/* computers: "Things you can actually show people" holds while the three projects slide in from the right */
+@media (min-width:901px) and (hover:hover) and (pointer:fine){
+  #builds.reel-on{padding:0!important}
+  #builds.reel-on > .wrap{background:none!important;box-shadow:none!important;padding:0!important;width:100%!important}
+  #builds .fx-run{position:relative}
+  #builds .fx-pin{position:sticky;top:var(--navh,68px);height:calc(100 * var(--vh, 1vh) - var(--navh,68px));display:flex;align-items:center;gap:clamp(36px,4vw,72px);overflow:hidden;
+    padding-left:max(22px,calc((100vw - 1180px) / 2 + 22px))}
+  #builds .fx-pin .head{flex:0 0 min(30vw,400px);margin:0;padding:clamp(28px,3vw,40px);border-radius:28px;position:relative;z-index:2;
+    background:rgba(5,10,12,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07)}
+  #builds .fx-count{display:flex;align-items:center;gap:14px;margin-top:22px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--mut)}
+  #builds .fx-count b{color:var(--fg);font-weight:500}
+  #builds .fx-count > i{position:relative;width:120px;height:1px;background:rgba(255,255,255,.15)}
+  #builds .fx-count > i > i{position:absolute;inset:0;background:var(--acc);transform:scaleX(var(--k,0));transform-origin:left}
+  #builds .builds.reel{display:flex;gap:28px;flex:none;perspective:none;will-change:transform}
+  #builds .builds.reel .build{flex:0 0 clamp(340px,32vw,480px);transform:none!important;
+    background:rgba(5,10,12,.7)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  #builds .builds.reel .build .shot{aspect-ratio:16/11}
+  #builds .builds.reel .build h3{font-size:1.4rem}
+}
 </style>
 </head>
-<body id="top">
+<body id="top" class="has-film">
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Facet home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 16h40l24 26-44 44L6 42z" fill="#4b2bff"/><path d="M6 42h88M30 16l-5 26 25 44 25-44-5-26" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-linejoin="round"/></svg><span>Facet</span></a>
-  <nav aria-label="Main"><ul class="links"><li><a href="#path">The path</a></li><li><a href="#play">Try it</a></li><li><a href="#pricing">Pricing</a></li></ul></nav>
-  <div class="actions"><a class="btn sm" href="#start">Start free</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+  <a class="brand" href="#top" aria-label="Facet home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><path d="M50 6 L88 34 L74 90 L26 90 L12 34 Z" fill="url(#fxg)"/><path d="M50 6 L62 40 L50 90 L38 40 Z" fill="#fff" fill-opacity=".55"/><path d="M12 34 L38 40 L26 90 Z M88 34 L62 40 L74 90 Z" fill="#0d1f26" fill-opacity=".55"/></svg><span>Facet</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="#path">The path</a></li><li><a href="#play">Try it</a></li><li><a href="#builds">Projects</a></li><li><a href="#pricing">Pricing</a></li></ul></nav>
+  <div class="actions"><a class="btn sm" href="#pricing">Start free</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
-<nav class="drawer" aria-label="Mobile"><a href="#path">The path</a><a href="#play">Try it</a><a href="#pricing">Pricing</a><a class="btn sm" href="#start">Start free</a></nav>
+<nav class="drawer" aria-label="Mobile"><a href="#path">The path</a><a href="#play">Try it</a><a href="#builds">Projects</a><a href="#pricing">Pricing</a><a class="btn sm" href="#pricing">Start free</a></nav>
 
 <main>
-<section class="stage" data-stop=".76" aria-label="Facet">
-  <div class="pin">
-    <div class="open" aria-hidden="true">
-      <p class="oh">Nobody starts <em>polished.</em></p><span></span>
-      <span class="cutn" id="cutn">scroll to make the first cut</span>
-    </div>
-    <div class="hero wrap">
-      <div class="copy">
-        <span class="k">Coding courses for complete beginners</span>
-        <h1>Learn to code, one <em>facet</em> at a time.</h1>
-        <p class="lede">Six skills, cut in order. Short lessons, a live editor beside every one, and something you built at the end of each. No setup, no jargon, no feeling lost.</p>
-        <div class="actions"><a class="btn glow" href="#start">Start the first module free</a><a class="btn ghost" href="#play">Write some code now</a></div>
-      </div>
-      <div class="gslot" data-gem="hero" aria-hidden="true">
-        <span class="tagl" style="--x:20;--y:7"><b>01</b> &lt;html&gt;</span>
-        <span class="tagl" style="--x:86;--y:14"><b>02</b> css { }</span>
-        <span class="tagl" style="--x:97;--y:52"><b>03</b> function()</span>
-        <span class="tagl" style="--x:80;--y:90"><b>04</b> git push</span>
-        <span class="tagl" style="--x:16;--y:88"><b>05</b> fetch()</span>
-        <span class="tagl" style="--x:1;--y:47"><b>06</b> you.dev</span>
-      </div>
-    </div>
+<div class="film" data-fps="48" data-wide="{{ASSETS}}facet/film-w.mp4" data-tall="{{ASSETS}}facet/film-p.mp4" aria-hidden="true"></div>
+<section class="fl-hero" aria-label="Facet">
+  <div class="wrap">
+    <span class="k fl-in">Coding courses for complete beginners</span>
+    <h1 class="fl-in">Learn to code by <em>building real things.</em></h1>
+    <p class="lede fl-in">Short lessons, a playground beside every one, and six projects you can actually show people. No setup, no jargon, no feeling lost.</p>
+    <div class="actions fl-in"><a class="btn glow" href="#pricing">Start the first module free <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a class="btn ghost" href="#play">Try the playground</a></div>
   </div>
+  <span class="fl-scroll" aria-hidden="true">Scroll</span>
 </section>
+<div class="fl-gap" aria-hidden="true"><span>Learn.</span></div>
 
 <section class="sec" id="about"><div class="wrap">
-  <p class="statement rv">Most people quit coding in week two. <span>Not because it's hard, but because nothing they build works yet.</span> Here, every lesson ends with <em>something that does.</em></p>
-  <div class="lesson rv">
-    <div class="lesson-top"><span class="k">One lesson</span><p>Eight minutes, start to finish.</p></div>
-    <div class="lbar" id="lbar">
-      <div class="lseg" style="--sc:#15131c;--sd:.1s"><i></i><b>0:00 — 2:00</b><h3>Watch</h3><p>One idea, shown once, with nothing skipped.</p></div>
-      <div class="lseg" style="--sc:#4b2bff;--sd:.5s"><i></i><b>2:00 — 6:00</b><h3>Type</h3><p>You write it yourself in the editor beside the video. It runs as you type.</p></div>
-      <div class="lseg" style="--sc:#ff5a36;--sd:1.1s"><i></i><b>6:00 — 8:00</b><h3>Ship</h3><p>It works, it's saved, and it's yours to show someone.</p></div>
-    </div>
+  <p class="statement rv">Most people quit coding in week two, <span>not because it is hard, but because nothing they build works yet. Here, every lesson ends with something that does.</span></p>
+  <div class="feats dxs" data-stagger style="margin-top:clamp(56px,7vw,90px)">
+    <div class="feat dx"><span class="n">01</span><h3>Lessons under 8 minutes</h3><p>Small enough for a lunch break, and each one ends with something working on screen.</p>
+      <div class="dx-art timer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="tm-bg"/><circle cx="60" cy="60" r="50" class="tm-arc" pathLength="100"/></svg>
+        <div class="tm-read"><b class="tm-t">0:00</b><span>lesson 3 of 12</span></div>
+        <ol class="tm-steps"><li>Watch</li><li>Type</li><li>Run</li><li>It works ✓</li></ol></div></div>
+    <div class="feat dx"><span class="n">02</span><h3>A playground in every lesson</h3><p>Pause, type, run. Nothing to install and nothing to configure, ever.</p>
+      <div class="dx-art play"><code class="pg-code"><span class="t">h1</span> { <span class="a">color</span>: <span class="v pg-v">violet</span>; }</code>
+        <div class="pg-out"><span class="pg-h">Hello, world</span></div>
+        <div class="pg-sw" role="group" aria-label="Try a colour"><button type="button" class="sw" style="--c:#67e8f9" data-c="#67e8f9" data-n="violet" aria-label="Make it violet"></button><button type="button" class="sw" style="--c:#fbbf24" data-c="#fbbf24" data-n="pink" aria-label="Make it pink"></button><button type="button" class="sw" style="--c:#34d399" data-c="#34d399" data-n="green" aria-label="Make it green"></button><button type="button" class="sw" style="--c:#fbbf24" data-c="#fbbf24" data-n="amber" aria-label="Make it amber"></button></div></div></div>
+    <div class="feat dx"><span class="n">03</span><h3>Real projects, reviewed</h3><p>Six builds from a landing page to your own portfolio, each reviewed by a mentor.</p>
+      <div class="dx-art rev"><div class="rv-file">portfolio/index.html</div>
+        <pre class="rv-code"><span class="ln">12</span><span class="del">  &lt;div style="margin:20px"&gt;</span>
+<span class="ln">12</span><span class="add">  &lt;div class="card"&gt;</span></pre>
+        <div class="rv-note"><i>MR</i><p>Nice move to a class. Your layout is clean now. 👏</p></div>
+        <button type="button" class="rv-ok">Approve project</button></div></div>
   </div>
 </div></section>
 
+<div class="fl-gap" aria-hidden="true"><span>Build.</span></div>
 <section class="sec" id="path"><div class="wrap">
-  <div class="head rv"><span class="k">The path</span><h2>Every skill is a <em>facet.</em></h2><p class="lede">Six modules, in order. Each one adds a side to what you can do, and ends with something you made, not something you watched.</p></div>
+  <div class="head rv"><span class="k">The path</span><h2>From zero to <em>your own portfolio.</em></h2><p class="lede">Six modules, in order. Each one builds on the last and ends with something you made.</p></div>
+  <div class="grow-wrap">
+  <div class="grow" aria-hidden="true">
+    <div class="g-win">
+      <div class="g-bar"><i></i><i></i><i></i><span class="g-url"><span class="u1">file:///my-site/index.html</span><span class="u2">localhost:5173</span><span class="u6"><b>yourname</b>.dev</span></span><em class="g-live">● Live</em></div>
+      <div class="g-page">
+        <div class="g-main">
+          <h4 class="g-h">My first page</h4>
+          <p class="g-p">Hi, I am learning to code. <u>Read more</u></p>
+          <span class="g-btn"><span class="g-b0">Click me</span><span class="g-b3">Clicked <b class="g-n">0</b> times</span></span>
+        </div>
+        <div class="g-side">
+          <div class="g-img"><span>image.png</span></div>
+          <div class="g-wx"><i class="g-sun"></i><b>21°</b><span>Sunny<br>London</span></div>
+          <ul class="g-todo"><li>Finish module 5</li><li>Deploy my site</li><li>Tell everyone</li></ul>
+        </div>
+        <span class="g-stamp">Shipped</span>
+      </div>
+    </div>
+    <div class="g-meta"><span>Module <b class="g-m">01</b> / 06</span><span class="g-prog"><i></i></span><span class="g-pc">0%</span></div>
+  </div>
   <div class="path">
-    <ol class="mods" id="mods">
-      <li class="mod"><span class="n">01</span><h3>HTML, <i>the bones.</i></h3><p>What a web page is actually made of. By the end of the first hour, yours is on screen.</p><div class="make"><code><u>&lt;h1&gt;</u>Hello, world<u>&lt;/h1&gt;</u></code><span class="chip">You build: your first page</span></div></li>
-      <li class="mod"><span class="n">02</span><h3>CSS, <i>the looks.</i></h3><p>Color, type, spacing and layout, until your page looks like you meant it.</p><div class="make"><code>.card { <u>border-radius</u>: 24px }</code><span class="chip">You build: a landing page</span></div></li>
-      <li class="mod"><span class="n">03</span><h3>JavaScript, <i>the brain.</i></h3><p>Buttons that do things. Numbers that count. Your first real "wait, I made that?"</p><div class="make"><code>score = score <u>+</u> 1</code><span class="chip">You build: a clicker game</span></div></li>
-      <li class="mod"><span class="n">04</span><h3>Git, <i>the save point.</i></h3><p>Never lose your work again, and put your code where other people can see it.</p><div class="make"><code>git commit -m <u>"it works"</u></code><span class="chip">You build: your first repo</span></div></li>
-      <li class="mod"><span class="n">05</span><h3>APIs, <i>the outside world.</i></h3><p>Pull in live data: weather, maps, music. Your pages stop being pretend.</p><div class="make"><code>await <u>fetch</u>("/weather")</code><span class="chip">You build: a weather app</span></div></li>
-      <li class="mod"><span class="n">06</span><h3>Portfolio, <i>the proof.</i></h3><p>Everything you made, on your own address, live on the internet for anyone to open.</p><div class="make"><code>https://<u>yourname</u>.dev</code><span class="chip">You build: your own site</span></div></li>
-    </ol>
-    <aside class="path-side" aria-hidden="true">
-      <div class="gslot" data-gem="path"></div>
-      <div class="fcap"><b id="fcn">FACET 01 / 06</b><span id="fct">HTML</span></div>
-    </aside>
+    <div class="step"><span class="dot">01</span><div><h3>HTML: your first page</h3><p>Headings, links, images. Your page is online by the end of lesson three.</p></div><small>12 lessons</small></div>
+    <div class="step"><span class="dot">02</span><div><h3>CSS: make it look good<span class="tag">project</span></h3><p>Colour, layout and type. You rebuild a real landing page from scratch.</p></div><small>14 lessons</small></div>
+    <div class="step"><span class="dot">03</span><div><h3>JavaScript basics</h3><p>Variables, functions and events: buttons that actually do things.</p></div><small>16 lessons</small></div>
+    <div class="step"><span class="dot">04</span><div><h3>Talking to the internet<span class="tag">project</span></h3><p>Fetch live data and turn it into a weather app.</p></div><small>12 lessons</small></div>
+    <div class="step"><span class="dot">05</span><div><h3>Building an app<span class="tag">project</span></h3><p>State, storage and structure, in a to-do app you will actually use.</p></div><small>16 lessons</small></div>
+    <div class="step"><span class="dot">06</span><div><h3>Ship your portfolio<span class="tag">project</span></h3><p>Put it all together on your own site, live at yourname.dev.</p></div><small>14 lessons</small></div>
+  </div>
   </div>
 </div></section>
 
 <section class="sec" id="play"><div class="wrap">
-  <div class="play rv">
-    <div class="play-top"><span class="k">Try it now</span><h2 data-no-sw>Don't take our word for it. <em>Write some code.</em></h2>
-      <p class="lede">This is a real editor. Change the code on the left and the page on the right changes as you type.</p></div>
-    <div class="tasks" role="group" aria-label="Challenges"><button type="button" data-t="0" aria-pressed="true">1 · Change the color</button><button type="button" data-t="1" aria-pressed="false">2 · Round the corners</button><button type="button" data-t="2" aria-pressed="false">3 · Make it yours</button><button type="button" class="reset" id="pgReset">Reset</button></div>
-    <p class="hint" id="pgHint" aria-live="polite"></p>
-    <div class="ed">
-      <div class="pane"><div class="pane-h"><i></i><i></i><i></i><span>index.html</span></div><textarea id="pgCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea></div>
-      <div class="pane out"><div class="pane-h"><i></i><i></i><i></i><span>your page, live</span></div><iframe id="pgOut" title="Live preview of your code" sandbox=""></iframe></div>
+  <div class="head rv"><span class="k">Try it now</span><h2>Write code. <em>See it move.</em></h2><p class="lede">This is a real playground. Edit the code on the left and the page on the right updates as you type. Pick a challenge to start.</p></div>
+  <div class="dd-lab">
+    <div class="dd-top"><div class="seg" id="dd-ch"><button type="button" data-c="0" aria-pressed="true">1 · Change the colour</button><button type="button" data-c="1" aria-pressed="false">2 · Make it bounce</button><button type="button" data-c="2" aria-pressed="false">3 · Count the clicks</button></div>
+      <button class="btn ghost sm" type="button" id="dd-reset">Reset</button></div>
+    <p class="dd-task" id="dd-task"></p>
+    <div class="dd-grid">
+      <div class="dd-editor"><div class="dd-bar"><i></i><i></i><i></i><span>index.html</span></div>
+        <div class="dd-code"><pre class="dd-hl" aria-hidden="true"><code id="dd-hl"></code></pre><textarea id="dd-src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div></div>
+      <div class="dd-preview"><div class="dd-bar"><i></i><i></i><i></i><span>localhost:5173</span><em id="dd-status">● live</em></div>
+        <iframe id="dd-frame" title="Live preview" sandbox="allow-scripts"></iframe><p class="dd-err" id="dd-err" hidden></p></div>
     </div>
   </div>
 </div></section>
 
+<div class="fl-gap" aria-hidden="true"><span>Show it.</span></div>
+<section class="sec" id="builds"><div class="wrap">
+  <div class="head rv"><span class="k">What you will build</span><h2>Things you can <em>actually show people.</em></h2></div>
+  <div class="builds">
+    <div class="build"><span class="glare" aria-hidden="true"></span><div class="shot s1" aria-hidden="true"><i class="bar"></i><i class="h"></i><i class="l"></i><i class="b"></i><i class="o"></i></div><h3>A landing page</h3><p>Module 2. Rebuild a real product page, pixel by pixel.</p></div>
+    <div class="build"><span class="glare" aria-hidden="true"></span><div class="shot s2" aria-hidden="true"><i class="sun"></i><span class="deg">21°</span><div class="days"><i></i><i></i><i></i><i></i><i></i></div></div><h3>A weather app</h3><p>Module 4. Live forecasts for anywhere you type.</p></div>
+    <div class="build"><span class="glare" aria-hidden="true"></span><div class="shot s3" aria-hidden="true"><i class="tdc"></i><i class="row r1 d"></i><i class="row r2 d"></i><i class="row r3"></i><i class="row r4"></i></div><h3>A to-do app</h3><p>Module 5. Saves your list, works offline.</p></div>
+  </div>
+  <div class="deck-nav" hidden><button type="button" class="dk-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="dk-dots" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="dk-next" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="deck-hint" hidden>Swipe the cards</p>
+</div></section>
+
+<div class="fl-gap" aria-hidden="true"><span>Start today.</span></div>
 <section class="sec" id="pricing"><div class="wrap">
   <div class="head rv"><span class="k">Pricing</span><h2>Start free. <em>Stay if you love it.</em></h2></div>
-  <div class="tiers rv">
-    <div class="tier"><span class="k">First facet</span><div class="price">$0</div><ul><li>All of module 01, HTML</li><li>The live editor</li><li>Your first page, online</li></ul><a class="btn ghost sm" href="#start">Start free</a></div>
-    <div class="tier best"><span class="k">Full path</span><div class="price">$29<small> / month</small></div><ul><li>All six modules</li><li>Mentor review on every project</li><li>Weekly live sessions</li></ul><a class="btn glow sm" href="#top" data-toast="Sample site: sign-up is not live.">Start learning</a></div>
-    <div class="tier"><span class="k">Lifetime</span><div class="price">$249<small> once</small></div><ul><li>Everything in Full path</li><li>Every future module</li><li>1:1 portfolio review</li></ul><a class="btn ghost sm" href="#top" data-toast="Sample site: sign-up is not live.">Get lifetime</a></div>
-  </div>
+  <div class="tiers" data-stagger><div class="tier"><span class="k">First module</span><div class="price">Free</div><ul><li>12 lessons of HTML</li><li>Playground included</li><li>Your first page online</li></ul><a class="btn ghost sm" href="#top" data-toast="Sample site: sign-up is not live.">Start learning</a></div><div class="tier best"><span class="k">Full path</span><div class="price">$19<small> /month</small></div><ul><li>All 84 lessons</li><li>6 mentor-reviewed projects</li><li>Weekly live sessions</li></ul><a class="btn glow sm" href="#top" data-toast="Sample site: sign-up is not live.">Start learning</a></div><div class="tier"><span class="k">Lifetime</span><div class="price">$249<small> once</small></div><ul><li>Everything in Full path</li><li>All future modules</li><li>1:1 portfolio review</li></ul><a class="btn ghost sm" href="#top" data-toast="Sample site: sign-up is not live.">Start learning</a></div></div>
   <p class="fine" style="margin-top:16px">Prices on this sample site are illustrative.</p>
 </div></section>
 
-<section class="sec" id="start"><div class="wrap">
+<section class="sec"><div class="wrap">
   <div class="cta rv">
-    <div class="gslot" data-gem="cta" aria-hidden="true"></div>
     <span class="k">Lesson one is free</span>
-    <h2>Make your <em>first cut.</em></h2>
+    <h2>Your first line of code is <em>ten minutes away.</em></h2>
     <form><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn glow" type="submit">Send me lesson one</button></form>
   </div>
 </div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 16h40l24 26-44 44L6 42z" fill="#4b2bff"/><path d="M6 42h88M30 16l-5 26 25 44 25-44-5-26" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-linejoin="round"/></svg><span>Facet</span></a>
-  <nav><a href="#path">The path</a><a href="#play">Try it</a><a href="#pricing">Pricing</a></nav><span>© 2026 Facet (fictional)</span></div></footer>
+<footer class="foot"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><path d="M50 6 L88 34 L74 90 L26 90 L12 34 Z" fill="url(#fxg)"/><path d="M50 6 L62 40 L50 90 L38 40 Z" fill="#fff" fill-opacity=".55"/><path d="M12 34 L38 40 L26 90 Z M88 34 L62 40 L74 90 Z" fill="#0d1f26" fill-opacity=".55"/></svg><span>Facet</span></a>
+  <nav><a href="#path">The path</a><a href="#play">Try it</a><a href="#builds">Projects</a><a href="#pricing">Pricing</a></nav><span>© 2026 Facet (fictional)</span></div></footer>
 
-<script src="{{ASSETS}}three.min.js" defer></script>
 <script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}film.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 
 <script>
-// the lesson bar fills when it comes into view; the playground
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const lb = $('#lbar'); if (lb) new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { lb.classList.add('in'); io.disconnect(); } }), { threshold: .4 }).observe(lb);
+// Facet: the three steps are hands-on. A lesson timer runs, colour swatches rewrite the code and the preview, and the mentor review can be approved.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1: the timer runs a whole lesson (7:42) in a few seconds, lighting up each step
+  const tm = document.querySelector('.timer');
+  if (tm) {
+    const t = tm.querySelector('.tm-t'), st = [...tm.querySelectorAll('.tm-steps li')]; let raf = 0, t0 = 0;
+    const tick = now => { const p = Math.min(1, (now - t0) / 5200), sec = Math.round(p * 462);
+      t.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); tm.style.setProperty('--tp', p);
+      st.forEach((l, i) => l.classList.toggle('on', p >= i / st.length + .01));
+      raf = p < 1 ? requestAnimationFrame(tick) : (setTimeout(() => { t0 = performance.now(); raf = requestAnimationFrame(tick); }, 2600), 0); };
+    const start = () => { if (reduce) { t.textContent = '7:42'; tm.style.setProperty('--tp', 1); st.forEach(l => l.classList.add('on')); return; } t0 = performance.now(); raf = requestAnimationFrame(tick); };
+    let on = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !on) { on = true; start(); } }, { threshold: .4 }).observe(tm);
+  }
+  // 2: the swatches type a new colour into the code, and the preview follows
+  const pg = document.querySelector('.play');
+  if (pg) {
+    const v = pg.querySelector('.pg-v'), h = pg.querySelector('.pg-h'), sws = [...pg.querySelectorAll('.sw')]; let typing = 0, auto = 0, touched = false;
+    const pick = (b, user) => {
+      if (user) { touched = true; clearInterval(auto); }
+      sws.forEach(x => x.setAttribute('aria-pressed', x === b)); const name = b.dataset.n; clearInterval(typing);
+      v.classList.add('typing'); let n = 0; v.textContent = '';
+      const done = () => { v.classList.remove('typing'); pg.style.setProperty('--pc', b.dataset.c); h.classList.add('pop'); setTimeout(() => h.classList.remove('pop'), 300); };
+      if (reduce) { v.textContent = name; done(); return; }
+      typing = setInterval(() => { v.textContent = name.slice(0, ++n); if (n >= name.length) { clearInterval(typing); done(); } }, 60);
+    };
+    sws.forEach(b => b.addEventListener('click', () => pick(b, true)));
+    sws[0].setAttribute('aria-pressed', 'true');
+    // until someone tries it, it shows itself off
+    let k = 0; new IntersectionObserver(es => { if (es[0].isIntersecting && !auto && !touched && !reduce) auto = setInterval(() => { if (!touched) pick(sws[k = (k + 1) % sws.length]); }, 2400); }, { threshold: .4 }).observe(pg);
+  }
+  // 3: the mentor's note arrives; Approve really approves
+  const rev = document.querySelector('.rev');
+  if (rev) {
+    const btn = rev.querySelector('.rv-ok');
+    new IntersectionObserver(es => { if (es[0].isIntersecting) setTimeout(() => rev.classList.add('go'), reduce ? 0 : 700); }, { threshold: .4 }).observe(rev);
+    btn.addEventListener('click', () => { const ok = rev.classList.toggle('ok'); btn.textContent = ok ? '✓ Approved. Project 2 of 6 done' : 'Approve project'; });
+  }
+})();
+</script>
+<script>
+// Facet: the path screen builds a real site as you move through the modules, and the projects are a 3D deck
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 
-  // ---- playground: the visitor's code runs in a locked-down frame (no scripts), re-drawn as they type ----
-  const START = `<style>
-  :root { --main: #4b2bff; }
+  // ---- the growing site ----
+  const grow = document.querySelector('.grow'), steps = [...document.querySelectorAll('.step')];
+  if (grow && steps.length) {
+    const mEl = grow.querySelector('.g-m'), pc = grow.querySelector('.g-pc'), nEl = grow.querySelector('.g-n');
+    let shown = -1, clicks = 0, timer = 0;
+    const set = n => {
+      if (n === shown) return; shown = n;
+      for (let k = 1; k <= 6; k++) grow.classList.toggle('s' + k, k <= n);
+      mEl.textContent = String(Math.max(1, n)).padStart(2, '0');
+      pc.textContent = Math.round(n / 6 * 100) + '%'; grow.style.setProperty('--gp', n / 6);
+      // module 3 and on: the button counts its own clicks
+      if (n >= 3 && !timer && !reduce) { clicks = 1; nEl.textContent = 1; } if (n >= 3 && !timer && !reduce) timer = setInterval(() => { clicks++; nEl.textContent = clicks; }, 1800);
+      if (n < 3 && timer) { clearInterval(timer); timer = 0; clicks = 0; nEl.textContent = 0; }
+      if (reduce && n >= 3) nEl.textContent = 3;
+    };
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const phone = matchMedia('(max-width: 900px)').matches;
+      const line = phone ? grow.getBoundingClientRect().bottom + 50 : innerHeight * .74;
+      let n = 0; steps.forEach(s => { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 < line) n++; });
+      set(n);
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(read); }, { passive: true });
+    addEventListener('resize', read); read();
+  }
 
-  .card   { border-radius: 4px; }
-  button  { background: var(--main); }
-  h1      { color: var(--main); }
+  // ---- the projects deck ----
+  const box = document.querySelector('.builds'); if (!box) return;
+  const cards = [...box.querySelectorAll('.build')], nav = document.querySelector('.deck-nav'), hint = document.querySelector('.deck-hint');
+  const dots = nav ? [...nav.querySelectorAll('.dk-dots i')] : [];
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let deck = null, order = cards.map((c, i) => i);
+
+  // computers and tablets: the cards start stacked and fan out into a row as the section comes up the screen
+  let fRaf = 0;
+  const fan = () => {
+    fRaf = 0; if (deck) return;
+    const r = box.getBoundingClientRect(), e = reduce ? 1 : sm((innerHeight - r.top) / (innerHeight * .6));
+    cards.forEach((c, i) => {
+      const d = i - (cards.length - 1) / 2;
+      c.style.setProperty('--fx', (-d * (1 - e) * (c.offsetWidth + 16)).toFixed(1) + 'px');
+      c.style.setProperty('--fy', ((1 - e) * (40 + Math.abs(d) * 18)).toFixed(1) + 'px');
+      c.style.setProperty('--fr', (d * (1 - e) * 9).toFixed(2) + 'deg');
+      c.style.setProperty('--z', String(5 - Math.abs(d)));
+    });
+  };
+  // tilt towards the pointer, with a soft light where it is
+  if (fine && !reduce) cards.forEach(c => {
+    c.addEventListener('pointermove', ev => { if (deck) return; const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      c.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); c.classList.add('live'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.classList.remove('live'); });
+  });
+
+  // phones: a stack you swipe through (or use the arrows)
+  const layout = () => {
+    order.forEach((ci, k) => { cards[ci].style.setProperty('--k', k); cards[ci].classList.toggle('live', k === 0); cards[ci].setAttribute('aria-hidden', k ? 'true' : 'false'); });
+    dots.forEach((d, i) => d.classList.toggle('on', i === order[0]));
+  };
+  const move = dir => {
+    const top = cards[order[0]];
+    if (dir > 0) { top.classList.add('out'); top.style.setProperty('--dx', -innerWidth); setTimeout(() => { top.classList.add('drag'); top.style.setProperty('--dx', 0); order.push(order.shift()); layout(); requestAnimationFrame(() => requestAnimationFrame(() => top.classList.remove('drag', 'out'))); }, reduce ? 0 : 260); }
+    else { order.unshift(order.pop()); layout(); }
+  };
+  const enterDeck = () => {
+    deck = true; box.classList.add('deck'); if (nav) nav.hidden = false; if (hint) hint.hidden = false;
+    cards.forEach(c => ['--fx', '--fy', '--fr', '--rx', '--ry'].forEach(v => c.style.removeProperty(v))); layout();
+  };
+  const leaveDeck = () => {
+    deck = null; box.classList.remove('deck'); if (nav) nav.hidden = true; if (hint) hint.hidden = true;
+    cards.forEach(c => { c.style.removeProperty('--k'); c.style.removeProperty('--dx'); c.classList.remove('live'); c.removeAttribute('aria-hidden'); }); fan();
+  };
+  const mq = matchMedia('(max-width: 900px)');
+  const pick = () => { mq.matches ? (deck || enterDeck()) : (deck && leaveDeck()); fan(); };
+  mq.addEventListener ? mq.addEventListener('change', pick) : mq.addListener(pick); pick();
+  if (nav) { nav.querySelector('.dk-next').addEventListener('click', () => move(1)); nav.querySelector('.dk-prev').addEventListener('click', () => move(-1)); }
+  // drag the top card sideways; up and down still scrolls the page
+  let sx = 0, sy = 0, dx = 0, dragging = false, decided = false;
+  box.addEventListener('touchstart', e => { if (!deck) return; const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; dragging = false; decided = false; }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!deck) return; const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if (!decided && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { decided = true; dragging = Math.abs(mx) > Math.abs(my); if (dragging) cards[order[0]].classList.add('drag'); }
+    if (dragging) { dx = mx; cards[order[0]].style.setProperty('--dx', dx.toFixed(1)); }
+  }, { passive: true });
+  box.addEventListener('touchend', () => {
+    if (!deck || !dragging) return; const top = cards[order[0]]; top.classList.remove('drag'); dragging = false;
+    if (Math.abs(dx) > 70) { if (dx < 0) move(1); else { top.style.setProperty('--dx', 0); move(-1); } } else top.style.setProperty('--dx', 0);
+  });
+  addEventListener('scroll', () => { if (!fRaf) fRaf = requestAnimationFrame(fan); }, { passive: true });
+  addEventListener('resize', fan); fan();
+})();
+</script>
+<script>
+// Facet: the address types itself under the logo as the page opens, and the course path fills as you scroll
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typed = document.querySelector('.dd-typed'), word = 'facet.dev';
+  if (typed) {
+    if (reduce) typed.innerHTML = '<b>deduction</b>.dev';
+    else {
+      // one letter every 70 ms, starting just after the logo begins to draw (on the animation clock)
+      const t0 = performance.now(); let shown = -1;
+      const tick = now => { const n = Math.max(0, Math.min(word.length, Math.floor((now - t0 - 380) / 70) + 1));
+        if (n !== shown) { shown = n; const t = word.slice(0, n); typed.innerHTML = '<b>' + t.slice(0, 9) + '</b>' + t.slice(9); }
+        if (n < word.length) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  }
+  const path = document.querySelector('.path'), steps = [...document.querySelectorAll('.step')];
+  if (path) {
+    let raf = 0;
+    const fill = () => {
+      raf = 0; const r = path.getBoundingClientRect(), vh = innerHeight;
+      const f = reduce ? 1 : Math.min(1, Math.max(0, (vh * .62 - r.top) / r.height));
+      path.style.setProperty('--fill', f.toFixed(4));
+      steps.forEach(s => { const sr = s.getBoundingClientRect(); s.classList.toggle('on', reduce || sr.top + sr.height / 2 < vh * .62); });
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(fill); }, { passive: true });
+    addEventListener('resize', fill); fill();
+  }
+})();
+</script>
+<script>
+// Facet sample: a real live-coding playground. The preview runs in a sandboxed frame; nothing leaves the page.
+(() => {
+  const $ = s => document.querySelector(s);
+  const CH = [
+    { task: 'Change the button colour: find <b>#0c1a20</b> in the CSS and try <b>#ffcc4d</b> or any colour you like.',
+      code: `<style>
+  body { font-family: system-ui; display: grid; place-items: center; height: 100vh; margin: 0; background: #f2f8fa; }
+  .card { padding: 32px; border-radius: 20px; background: white; box-shadow: 0 20px 40px rgba(0,0,0,.08); text-align: center; }
+  button { background: #0c1a20; color: white; border: 0; padding: 14px 26px; border-radius: 99px; font-size: 16px; }
 </style>
 
 <div class="card">
-  <h1>Hi, I'm Sam</h1>
-  <p>I'm learning to code at Facet.</p>
-  <button>Say hello</button>
-</div>`;
-  const BASE = `<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#f4f1ea;font-family:Inter,system-ui,sans-serif;color:#15131c}
-.card{background:#fff;padding:34px 36px;box-shadow:0 30px 60px -30px rgba(21,19,28,.35);max-width:78%;transition:border-radius .3s}
-h1{margin:0 0 8px;font:400 40px/1 "Instrument Serif",Georgia,serif;transition:color .3s}p{margin:0 0 20px;color:#6b6676}
-button{border:0;color:#fff;font:600 15px Inter,system-ui,sans-serif;padding:13px 20px;border-radius:99px;transition:background .3s}</style>`;
-  const TASKS = [
-    { hint: 'Find <b>--main</b> near the top and swap <b>#4b2bff</b> for <b>tomato</b>, <b>hotpink</b>, or any color you like.', ok: c => { const m = /--main\s*:\s*([^;}\n]+)/.exec(c); return !!m && m[1].trim().toLowerCase() !== '#4b2bff' && m[1].trim().length > 2; } },
-    { hint: 'The card has sharp corners. Change <b>border-radius: 4px</b> to <b>28px</b> and watch it soften.', ok: c => { const m = /\.card\s*\{[^}]*border-radius\s*:\s*(\d+)/.exec(c); return !!m && +m[1] >= 12; } },
-    { hint: 'Now make it yours: replace <b>Sam</b> with your own name.', ok: c => { const m = /<h1>([^<]*)<\/h1>/.exec(c); return !!m && m[1].trim().length > 3 && !/\bSam\b/.test(m[1]); } }
-  ];
-  const code = $('#pgCode'), out = $('#pgOut'), hint = $('#pgHint'), tabs = $$('.tasks [data-t]');
-  if (code && out) {
-    let cur = 0, timer = 0; const done = [false, false, false];
-    const draw = () => { out.srcdoc = '<!doctype html><meta charset="utf-8">' + BASE + code.value; };
-    const check = () => { TASKS.forEach((t, i) => { if (!done[i] && i === cur && t.ok(code.value)) done[i] = true; }); tabs.forEach((b, i) => b.classList.toggle('done', done[i]));
-      hint.innerHTML = done[cur] ? '<span class="ok">✓ That\'s it.</span> You just wrote real code' + (cur < 2 ? ', try the next one.' : '. That is all a website is.') : TASKS[cur].hint; };
-    const pick = i => { cur = i; tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); check(); };
-    code.value = START; draw(); pick(0);
-    code.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { draw(); check(); }, 140); });
-    code.addEventListener('keydown', e => { if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); const s = code.selectionStart; code.setRangeText('  ', s, code.selectionEnd, 'end'); code.dispatchEvent(new Event('input')); });
-    tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
-    $('#pgReset').addEventListener('click', () => { code.value = START; done.fill(false); draw(); pick(0); });
+  <h2>My first app</h2>
+  <button>Ship it</button>
+</div>` },
+    { task: 'Make it bounce: change <b>animation: none</b> to <b>animation: bounce 1s infinite</b>.',
+      code: `<style>
+  body { font-family: system-ui; display: grid; place-items: center; height: 100vh; margin: 0; background: #0c1a20; }
+  .ball { width: 90px; height: 90px; border-radius: 50%; background: #ffcc4d; animation: none; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-120px); }
   }
-});
+</style>
+
+<div class="ball"></div>` },
+    { task: 'Count the clicks: click the button in the preview, then change <b>count + 1</b> to <b>count + 10</b>.',
+      code: `<style>
+  body { font-family: system-ui; display: grid; place-items: center; height: 100vh; margin: 0; background: #f2f8fa; }
+  button { font-size: 22px; padding: 18px 30px; border-radius: 16px; border: 0; background: #ffcc4d; }
+</style>
+
+<button id="btn">Clicked 0 times</button>
+
+<script>
+  let count = 0;
+  btn.addEventListener('click', () => {
+    count = count + 1;
+    btn.textContent = 'Clicked ' + count + ' times';
+  });
+<\/script>` }
+  ];
+  const src = $('#dd-src'), hl = $('#dd-hl'), frame = $('#dd-frame'), err = $('#dd-err');
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const highlight = code => esc(code)
+    .replace(/('[^'\n]*'|"[^"\n]*")/g, '\u0001$1\u0002')
+    .replace(/(&lt;\/?)([a-z0-9]+)/gi, '$1<span class=t>$2</span>')
+    .replace(/\u0001/g, '<span class=s>').replace(/\u0002/g, '</span>')
+    .replace(/(#[0-9a-f]{3,8})\b/gi, '<span class=n>$1</span>')
+    .replace(/\b(let|const|function|return|if|else)\b/g, '<span class=k>$1</span>')
+    .replace(/(\/\/[^\n]*)/g, '<span class=c>$1</span>');
+  const BRIDGE = '<script>window.onerror=(m,s,l)=>{parent.postMessage({kzErr:String(m)+" (line "+l+")"},"*")}<\/script>';
+  let timer = 0, cur = 0;
+  const run = () => { err.hidden = true; frame.srcdoc = BRIDGE + src.value; $('#dd-status').textContent = '● live'; };
+  const sync = () => { hl.innerHTML = highlight(src.value) + '\n'; hl.parentElement.scrollTop = src.scrollTop; hl.parentElement.scrollLeft = src.scrollLeft; };
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.kzErr) { err.textContent = 'Oops: ' + e.data.kzErr; err.hidden = false; $('#dd-status').textContent = '● error'; } });
+  src.addEventListener('input', () => { sync(); $('#dd-status').textContent = '● updating'; clearTimeout(timer); timer = setTimeout(run, 280); });
+  src.addEventListener('scroll', sync);
+  src.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const a = src.selectionStart, b = src.selectionEnd; src.setRangeText('  ', a, b, 'end'); src.dispatchEvent(new Event('input')); } });
+  const load = i => { cur = i; src.value = CH[i].code; $('#dd-task').innerHTML = CH[i].task; sync(); run();
+    document.querySelectorAll('#dd-ch button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === i)); };
+  document.querySelectorAll('#dd-ch button').forEach(b => b.addEventListener('click', () => load(+b.dataset.c)));
+  $('#dd-reset').addEventListener('click', () => load(cur));
+  load(0);
+})();
 </script>
 
 <script>
-// ===== the gem =====
-// A round brilliant cut, built facet by facet (73 facets). It starts as a rough stone: every corner is pushed out to a
-// lumpy pebble shape. Scrolling through the opening "cuts" it from the table down: corners slide to their true places,
-// each new facet flashes, chips fly off. Colors are worked out per facet from its angle to two lights (no reflections),
-// so it looks the same on every device. The one canvas follows the empty .gslot boxes in the page.
-document.addEventListener('DOMContentLoaded', () => {
-  const T = window.THREE, root = document.documentElement, stage = document.querySelector('.stage'), pin = stage && stage.querySelector('.pin');
-  const slots = [...document.querySelectorAll('.gslot')];
-  const fail = () => root.classList.add('no-gl');
-  if (!T || !stage) return fail();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cv = document.createElement('canvas'); cv.className = 'gem-cv'; cv.setAttribute('aria-hidden', 'true');
-  let R; try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { R = null; }
-  if (!R || !R.getContext()) return fail();
-  document.body.prepend(cv); R.setClearColor(0, 0);
-  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = v => { v = cl(v); return v * v * (3 - 2 * v); }, mix = (a, b, t) => a + (b - a) * t;
-  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-  const TAU = Math.PI * 2;
-
-  // ---- the cut: corners ----
-  const HC = .37, HP = .9, GT = .028, V = [];
-  const add = (r, a, y) => V.push(new T.Vector3(Math.cos(a) * r, y, Math.sin(a) * r)) - 1;
-  const Tt = [], M = [], Gu = [], Gl = [], P = [];
-  for (let i = 0; i < 8; i++) Tt[i] = add(.56, i * TAU / 8, HC + GT);
-  for (let i = 0; i < 8; i++) M[i] = add(.795, (i + .5) * TAU / 8, HC * .56 + GT);
-  for (let j = 0; j < 16; j++) { Gu[j] = add(1, j * TAU / 16, GT); Gl[j] = add(1, j * TAU / 16, -GT); }
-  for (let i = 0; i < 8; i++) P[i] = add(.5, (i + .5) * TAU / 8, -GT - HP * .5);
-  const C = add(0, 0, -GT - HP), TC = add(0, 0, HC + GT);
-  // ---- facets (each a few triangles) ----
-  const tris = []; let nf = 0;
-  const facet = (...t) => { for (let k = 0; k < t.length; k += 3) tris.push([t[k], t[k + 1], t[k + 2], nf]); nf++; };
-  { const fan = []; for (let i = 0; i < 8; i++) fan.push(TC, Tt[i], Tt[(i + 1) % 8]); facet(...fan); }                       // the table
-  for (let i = 0; i < 8; i++) facet(Tt[i], Tt[(i + 1) % 8], M[i]);                                                              // star facets
-  for (let i = 0; i < 8; i++) { const m0 = M[(i + 7) % 8]; facet(Tt[i], m0, Gu[2 * i], Tt[i], Gu[2 * i], M[i]); }                // bezels (kites)
-  for (let i = 0; i < 8; i++) { facet(M[i], Gu[2 * i], Gu[2 * i + 1]); facet(M[i], Gu[2 * i + 1], Gu[(2 * i + 2) % 16]); }       // upper girdle
-  for (let j = 0; j < 16; j++) { const k = (j + 1) % 16; facet(Gu[j], Gu[k], Gl[k], Gu[j], Gl[k], Gl[j]); }                      // the girdle
-  for (let i = 0; i < 8; i++) { facet(P[i], Gl[2 * i], Gl[2 * i + 1]); facet(P[i], Gl[2 * i + 1], Gl[(2 * i + 2) % 16]); }       // lower girdle
-  for (let i = 0; i < 8; i++) { const p0 = P[(i + 7) % 8]; facet(Gl[2 * i], p0, C, Gl[2 * i], C, P[i]); }                        // pavilion mains
-  // every triangle faces outward
-  { const a = new T.Vector3(), b = new T.Vector3(), n = new T.Vector3(), c = new T.Vector3();
-    tris.forEach(t => { a.subVectors(V[t[1]], V[t[0]]); b.subVectors(V[t[2]], V[t[0]]); n.crossVectors(a, b); c.copy(V[t[0]]).add(V[t[1]]).add(V[t[2]]); c.y += .9; if (n.dot(c) < 0) { const s = t[1]; t[1] = t[2]; t[2] = s; } }); }
-  // ---- the rough stone: each corner pushed out to a lumpy pebble; and when (0..0.9) that corner gets cut, top first ----
-  const rough = V.map((v, i) => { const d = v.clone(); if (d.lengthSq() < 1e-6) d.set(0, 1, 0); d.normalize(); const r = .78 + .3 * hash(i) + .12 * hash(i * 3.1);
-    return new T.Vector3(d.x * r * 1.02 + (hash(i + 40) - .5) * .12, d.y * r * .86 + .02, d.z * r * .98 + (hash(i + 80) - .5) * .12); });
-  const yTop = HC + GT, yBot = -GT - HP, cutAt = V.map((v, i) => cl((yTop - v.y) / (yTop - yBot)) * .78 + hash(i + 7) * .12);
-  // which of the six skills a facet belongs to (by its direction around the stone); the table and culet belong to none
-  const fSector = new Int8Array(nf).fill(-1), fDone = new Float32Array(nf);
-  { const sum = Array.from({ length: nf }, () => new T.Vector3()), cnt = new Uint8Array(nf);
-    tris.forEach(t => { for (let k = 0; k < 3; k++) sum[t[3]].add(V[t[k]]); cnt[t[3]] += 3; });
-    sum.forEach((s, f) => { s.multiplyScalar(1 / cnt[f]); if (Math.hypot(s.x, s.z) > .12) { let a = Math.atan2(s.z, s.x); if (a < 0) a += TAU; fSector[f] = Math.floor(a / (TAU / 6)) % 6; } }); }
-
-  // ---- meshes: the inside (back faces), then the outside slightly see-through, so the far facets show through ----
-  const NT = tris.length, pos = new Float32Array(NT * 9), colF = new Float32Array(NT * 12), colB = new Float32Array(NT * 12);
-  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
-  const geoB = new T.BufferGeometry(); geoB.setAttribute('position', geo.attributes.position);
-  geo.setAttribute('color', new T.BufferAttribute(colF, 4)); geoB.setAttribute('color', new T.BufferAttribute(colB, 4));
-  const gem = new T.Group(); gem.rotation.order = 'YXZ';
-  const back = new T.Mesh(geoB, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, transparent: true })); back.renderOrder = 1;
-  const front = new T.Mesh(geo, new T.MeshBasicMaterial({ vertexColors: true, side: T.FrontSide, transparent: true, depthWrite: false })); front.renderOrder = 2;
-  back.frustumCulled = front.frustumCulled = false; gem.add(back, front);
-  // chips that fly off as it is cut
-  const NS = 46, sp = new Float32Array(NS * 9), sc = new Float32Array(NS * 12), sg = new T.BufferGeometry();
-  sg.setAttribute('position', new T.BufferAttribute(sp, 3)); sg.setAttribute('color', new T.BufferAttribute(sc, 4));
-  const shards = new T.Mesh(sg, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, transparent: true, depthWrite: false })); shards.frustumCulled = false; shards.renderOrder = 3; gem.add(shards);
-  const SH = Array.from({ length: NS }, (_, i) => { const a = hash(i * 2.3) * TAU, y = 1 - hash(i * 5.7) * 1.7, r = Math.sqrt(Math.max(.05, 1 - Math.min(1, y * y)));
-    return { d: new T.Vector3(Math.cos(a) * r, y * .7, Math.sin(a) * r).normalize(), at: cl((1 - y) / 2) * .8 + hash(i + 3) * .1, u: new T.Vector3(hash(i + 11) - .5, hash(i + 12) - .5, hash(i + 13) - .5).normalize(), w: new T.Vector3(hash(i + 21) - .5, hash(i + 22) - .5, hash(i + 23) - .5).normalize(), s: .05 + hash(i + 31) * .07 }; });
-  // a soft shadow on the "paper"
-  const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    r.addColorStop(0, 'rgba(40,24,120,.55)'); r.addColorStop(.5, 'rgba(40,24,120,.16)'); r.addColorStop(1, 'rgba(40,24,120,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
-  const shadow = new T.Sprite(new T.SpriteMaterial({ map: shTex, transparent: true, depthWrite: false, depthTest: false })); shadow.renderOrder = 0;
-  const scene = new T.Scene(); scene.add(shadow, gem);
-  const cam = new T.PerspectiveCamera(22, 1, 10, 20000);
-
-  // ---- color ----
-  const RAMP = [[.07, .04, .30], [.14, .09, .72], [.29, .17, 1], [.55, .30, 1], [1, .31, .64], [1, .47, .27], [1, .82, .40], [1, 1, 1]];
-  const ramp = (t, o) => { t = cl(t) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1]; o[0] = mix(a[0], b[0], f); o[1] = mix(a[1], b[1], f); o[2] = mix(a[2], b[2], f); };
-  const L1 = new T.Vector3(-.5, .78, .62).normalize(), L2 = new T.Vector3(.72, .1, .5).normalize(), HV = new T.Vector3(-.5, .78, 1.62).normalize();
-  const PAPER = [.957, .945, .918];
-
-  // ---- state ----
-  let W = 0, H = 0, last = 0, spin = .6, lastP = 0, hl = 0, active = -1, opCur = 0, key = '', tk = 1, from = { x: 0, y: 0, s: 100 }, drawn = { x: 0, y: 0, s: 100 }, cutShown = -1;
-  const mods = [...document.querySelectorAll('.mod')], modList = document.getElementById('mods'), fcn = document.getElementById('fcn'), fct = document.getElementById('fct'), cutn = document.getElementById('cutn');
-  const NAMES = ['HTML', 'CSS', 'JavaScript', 'Git', 'APIs', 'Portfolio'];
-  const resize = () => { W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
-    cam.aspect = W / H; cam.position.set(0, 0, H / 2 / Math.tan(T.MathUtils.degToRad(11))); cam.updateProjectionMatrix(); };
-  resize();
-  const cs = getComputedStyle(stage), sv = n => { const v = parseFloat(cs.getPropertyValue(n)); return isNaN(v) ? 0 : v; };
-  const cur = V.map(v => v.clone()), fN = Array.from({ length: nf }, () => new T.Vector3()), tn = new T.Vector3(), e1 = new T.Vector3(), e2 = new T.Vector3(), nv = new T.Vector3(), rot = new T.Matrix4(), col = [0, 0, 0], col2 = [0, 0, 0];
-  const vBlend = new Float32Array(V.length);
-
-  function frame(now) {
-    requestAnimationFrame(frame); if (document.hidden) return;
-    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-    if ((cv.clientWidth || innerWidth) !== W || (cv.clientHeight || innerHeight) !== H) resize();
-    const p = sv('--p'), c = sv('--c'), intro = reduce ? 1 : sv('--i'), mx = sv('--mx'), my = sv('--my');
-    // ---- where the gem sits: the opening, or whichever empty box is on screen ----
-    const pr = pin.getBoundingClientRect(); let tgt = null, k2 = '', opT = 0;
-    if (pr.bottom > H * .22) {
-      const hs = slots[0].getBoundingClientRect(), s0 = Math.min(pr.height * .5, W * .66), s1 = hs.width * .82;
-      tgt = { x: mix(pr.left + pr.width / 2, hs.left + hs.width / 2, c), y: mix(pr.top + pr.height * .5, hs.top + hs.height / 2, c), s: mix(s0, s1, c) * mix(.72, 1, intro) }; k2 = 'hero'; opT = intro * sm((pr.bottom - H * .22) / (H * .3));
-    } else {
-      let best = null, bv = 0;
-      for (let i = 1; i < slots.length; i++) { const r = slots[i].getBoundingClientRect(); if (!r.width) continue; const v = (Math.min(r.bottom, H) - Math.max(r.top, 0)) / Math.min(r.height, H); if (v > bv) { bv = v; best = slots[i]; } }
-      if (best && bv > .18) { const r = best.getBoundingClientRect(); tgt = { x: r.left + r.width / 2, y: r.top + r.height / 2, s: r.width * .74 }; k2 = best.dataset.gem; opT = sm((bv - .18) / .4); }
-    }
-    if (k2 && k2 !== key) { from = { ...drawn }; tk = opCur < .08 ? 1 : 0; key = k2; }
-    opCur += (opT - opCur) * (1 - Math.pow(.86, dt * 60)); if (reduce) opCur = opT;
-    if (tgt) { tk = Math.min(1, tk + dt / .9); const e = reduce ? 1 : 1 - Math.pow(1 - tk, 3); drawn = { x: mix(from.x, tgt.x, e), y: mix(from.y, tgt.y, e), s: mix(from.s, tgt.s, e) }; }
-    cv.style.opacity = opCur.toFixed(3);
-    if (opCur < .01) return;
-    // ---- the path section: the facet for the module being read ----
-    let act = -1;
-    if (key === 'path' && tgt) { let bd = 1e9; mods.forEach((m, i) => { const r = m.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - H * .5); if (d < bd) { bd = d; act = i; } }); }
-    if (act !== active) { active = act; mods.forEach((m, i) => m.classList.toggle('on', i === act)); modList && modList.classList.toggle('live', act >= 0);
-      if (act >= 0 && fcn) { fcn.textContent = 'FACET 0' + (act + 1) + ' / 06'; fct.textContent = NAMES[act]; } }
-    hl += ((active >= 0 ? 1 : 0) - hl) * (1 - Math.pow(.9, dt * 60));
-    // ---- turn ----
-    if (active >= 0) { let want = (active + .5) * TAU / 6 - Math.PI / 2; want += Math.round((spin - want) / TAU) * TAU; spin += (want - spin) * (1 - Math.pow(.9, dt * 60)); }
-    else if (!reduce) spin += dt * .32 + (p - lastP) * 4.2;
-    lastP = p;
-    gem.rotation.set(mix(.5, .66, hl) + my * .22, spin + mx * .5, mx * -.08);
-    const scale = drawn.s / 2; gem.scale.setScalar(scale);
-    const bob = reduce ? 0 : Math.sin(now / 1000 * 1.1) * scale * .035;
-    gem.position.set(drawn.x - W / 2, H / 2 - drawn.y + bob, 0);
-    shadow.position.set(gem.position.x, gem.position.y - scale * 1.18 - bob, -scale); shadow.scale.set(scale * 2.2, scale * .42, 1); shadow.material.opacity = .5;
-    // ---- cut: corners move from the rough stone to their true places, top first ----
-    const cutG = sm(p / .5) * 1.16; let nDone = 0;
-    for (let i = 0; i < V.length; i++) { const b = sm((cutG - cutAt[i]) / .2); vBlend[i] = b; cur[i].lerpVectors(rough[i], V[i], b); }
-    fDone.fill(1); fN.forEach(n => n.set(0, 0, 0));
-    for (let t = 0; t < NT; t++) { const tr = tris[t], a = cur[tr[0]], b = cur[tr[1]], d = cur[tr[2]];
-      pos.set([a.x, a.y, a.z, b.x, b.y, b.z, d.x, d.y, d.z], t * 9);
-      e1.subVectors(b, a); e2.subVectors(d, a); tn.crossVectors(e1, e2); fN[tr[3]].add(tn);
-      fDone[tr[3]] = Math.min(fDone[tr[3]], vBlend[tr[0]], vBlend[tr[1]], vBlend[tr[2]]); }
-    geo.attributes.position.needsUpdate = true;
-    rot.makeRotationFromEuler(gem.rotation);
-    const FC = [], BC = [];
-    for (let f = 0; f < nf; f++) {
-      nv.copy(fN[f]).normalize().applyMatrix4(rot); const done = fDone[f]; if (done > .5) nDone++;
-      const d1 = Math.max(0, nv.dot(L1)), d2 = Math.max(0, nv.dot(L2)), flash = Math.pow(Math.max(0, nv.dot(HV)), 26);
-      // the cut gem: a color from the ramp by how the facet faces the two lights
-      ramp(d1 * .78 + d2 * .5 + (hash(f) - .5) * .2, col);
-      const g = .22 + .9 * d1 + .25 * d2 + (hash(f + 9) - .5) * .1, st = [.63 * g, .60 * g, .55 * g];   // rough stone: warm grey
-      const cutFlash = done > 0 && done < 1 ? Math.pow(Math.sin(done * Math.PI), 2) : 0, w = cl(flash * done + cutFlash * .9);
-      let r = mix(mix(st[0], col[0], done), 1, w), gg = mix(mix(st[1], col[1], done), 1, w), b = mix(mix(st[2], col[2], done), 1, w);
-      if (hl > .01 && fSector[f] >= 0 && fSector[f] !== active) { const q = hl * .62; r = mix(r, PAPER[0] * .86, q); gg = mix(gg, PAPER[1] * .86, q); b = mix(b, PAPER[2] * .9, q); }
-      FC.push(r, gg, b, mix(1, .8, done));
-      // the inside faces: the far side of the ramp, lighter, so the gem glows from within
-      nv.negate(); ramp(.35 + Math.max(0, nv.dot(L2)) * .75 + (hash(f + 5) - .5) * .25, col2);
-      let r2 = mix(st[0] * .8, mix(col2[0], 1, .25), done), g2 = mix(st[1] * .8, mix(col2[1], 1, .25), done), b2 = mix(st[2] * .8, mix(col2[2], 1, .25), done);
-      if (hl > .01 && fSector[f] >= 0 && fSector[f] !== active) { const q = hl * .62; r2 = mix(r2, PAPER[0] * .92, q); g2 = mix(g2, PAPER[1] * .92, q); b2 = mix(b2, PAPER[2] * .95, q); }
-      BC.push(r2, g2, b2, 1);
-    }
-    for (let t = 0; t < NT; t++) { const f = tris[t][3] * 4; for (let k = 0; k < 3; k++) { const o = t * 12 + k * 4; colF[o] = FC[f]; colF[o + 1] = FC[f + 1]; colF[o + 2] = FC[f + 2]; colF[o + 3] = FC[f + 3]; colB[o] = BC[f]; colB[o + 1] = BC[f + 1]; colB[o + 2] = BC[f + 2]; colB[o + 3] = 1; } }
-    geo.attributes.color.needsUpdate = true; geoB.attributes.color.needsUpdate = true;
-    // chips
-    for (let i = 0; i < NS; i++) { const s = SH[i], l = (cutG - s.at) / .3, on = l > 0 && l < 1, o = i * 9, q = i * 12;
-      if (!on) { for (let k = 0; k < 9; k++) sp[o + k] = 0; for (let k = 0; k < 3; k++) sc[q + k * 4 + 3] = 0; continue; }
-      const dist = 1 + l * (1.1 + s.s * 9), cx = s.d.x * dist, cy = s.d.y * dist - l * l * .7, cz = s.d.z * dist, z = s.s * (1.2 - l * .6), ca = Math.cos(l * 7 + i), sa = Math.sin(l * 7 + i);
-      const ux = (s.u.x * ca + s.w.x * sa) * z, uy = (s.u.y * ca + s.w.y * sa) * z, uz = (s.u.z * ca + s.w.z * sa) * z, wx = (s.w.x * ca - s.u.x * sa) * z, wy = (s.w.y * ca - s.u.y * sa) * z, wz = (s.w.z * ca - s.u.z * sa) * z;
-      sp.set([cx + ux, cy + uy, cz + uz, cx - ux * .5 + wx, cy - uy * .5 + wy, cz - uz * .5 + wz, cx - ux * .5 - wx, cy - uy * .5 - wy, cz - uz * .5 - wz], o);
-      const sh = .5 + hash(i + 50) * .25; for (let k = 0; k < 3; k++) { sc[q + k * 4] = sh; sc[q + k * 4 + 1] = sh * .96; sc[q + k * 4 + 2] = sh * .9; sc[q + k * 4 + 3] = 1 - l * l; } }
-    sg.attributes.position.needsUpdate = true; sg.attributes.color.needsUpdate = true;
-    if (cutn && nDone !== cutShown) { cutShown = nDone; cutn.textContent = nDone < 1 ? 'scroll to make the first cut' : nDone >= nf ? nf + ' facets. done.' : 'cutting facet ' + nDone + ' of ' + nf; }
-    R.render(scene, cam);
-  }
-  requestAnimationFrame(frame);
-});
+// Facet (computers): the projects slide in sideways while the section holds; the last one stops where the first started
+(() => {
+  const sec = document.getElementById('builds'); if (!sec) return;
+  if (!matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = sec.querySelector('.wrap'), head = wrap.querySelector('.head'), box = wrap.querySelector('.builds'); if (!head || !box) return;
+  const cards = [...box.querySelectorAll('.build')];
+  const run = document.createElement('div'); run.className = 'fx-run'; const pin = document.createElement('div'); pin.className = 'fx-pin';
+  const count = document.createElement('div'); count.className = 'fx-count'; count.setAttribute('aria-hidden', 'true'); count.innerHTML = '<span><b>01</b> / 0' + cards.length + '</span><i><i></i></i>';
+  head.classList.remove('rv'); head.append(count); wrap.prepend(run); run.append(pin); pin.append(head, box);
+  box.classList.add('reel'); sec.classList.add('reel-on'); cards.forEach(c => c.classList.remove('rv'));
+  const b = count.querySelector('b'), bar = count.querySelector('i');
+  let travel = 0;
+  const measure = () => { travel = Math.max(0, cards[cards.length - 1].offsetLeft - cards[0].offsetLeft); run.style.height = Math.round(pin.offsetHeight + travel * 1.4) + 'px'; update(); };
+  const update = () => {
+    const r = run.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const k = Math.min(1, Math.max(0, ((top - r.top) / Math.max(1, r.height - pin.offsetHeight) - .05) / .95));
+    box.style.transform = `translate3d(${(-k * travel).toFixed(1)}px,0,0)`;
+    const f0 = box.offsetLeft + cards[0].offsetLeft + cards[0].offsetWidth / 2 + pin.getBoundingClientRect().left;
+    // a card fades out as it reaches the main box, so nothing slides behind it and out the other side
+    const hr = head.getBoundingClientRect().right + 12;
+    cards.forEach(c => { const q = c.getBoundingClientRect(), off = (q.left + q.width / 2 - f0) / innerWidth, a = Math.min(1, Math.abs(off) * 1.5),
+      gone = Math.min(1, Math.max(0, (hr - q.left) / (q.width * .4)));
+      const o = (1 - a * .45) * (1 - gone); c.style.opacity = o.toFixed(3); c.style.visibility = o < .01 ? 'hidden' : ''; c.style.pointerEvents = gone > .5 ? 'none' : ''; });
+    b.textContent = '0' + (Math.round(k * (cards.length - 1)) + 1); bar.style.setProperty('--k', k.toFixed(4));
+  };
+  addEventListener('scroll', update, { passive: true });
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; measure(); } });
+  addEventListener('load', measure); measure();
+})();
 </script>
 </body>
 </html>

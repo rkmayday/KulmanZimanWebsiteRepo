@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v437).
+Last updated: Dec 1, 2026 (after v438).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v437).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v437.**
+- **Latest version: v438.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -135,4 +135,5 @@ Last updated: Dec 1, 2026 (after v437).
 - v434 ZS Home: after the showroom, the other demo panels (Ember Roast is the last one in front) fade out 25% sooner as Joule comes in (op *= cl(1 - S.feat * 4.9), was * 3). Ryder: 'a BIT quicker, 25%'.
 - v435 Theme switch fix (assets/zs-draft-page.js): the Claude preview viewer puts data-theme="light"/"dark" on the page's <html>, and the theme code used $$('[data-theme]'), so the whole page counted as a 'white mode' button and every click switched to white mode (Ryder: 'i cant click off white mode'). Now only button[data-theme]. Never select [data-theme] globally.
 - v436 The v433 ZS look (white front, grey sides) was REVERTED too (Ryder: 'fuck the new letters go back to before'). The Home ZS is the v429 one (the chrome MeshStandardMaterial with bevels, as it was). assets/zs-draft.js = v429 + ONLY (1) the showroom bounce fix and (2) the 25% quicker Ember Roast fade; zs-draft-page.js also has the v435 theme-switch fix. Ryder: 'it should be back to v429 just with the showroom bounce glitch fixed and the quicker ember roast fade'. Do NOT restyle the ZS again; he has rejected chrome restyles and the old flat style.
-- v437 FACET REMADE from scratch (src/samples/deduction.html; Ryder: the old bubble-video one 'genuinely looks horrible'). New concept: 'Nobody starts polished.' A light, editorial coding school (paper #f4f1ea, ink, ultramarine #4b2bff, coral; Instrument Serif + Inter + JetBrains Mono). One real-time 3D gem (three.js, a 73-facet brilliant cut built in the page's last script, colors computed per facet, no reflections) starts as a rough stone and is cut as you scroll the opening (data-stop .76), with chips flying off; the one canvas follows empty .gslot boxes: hero, the sticky side of The path (it turns to light the facet of the module being read; hidden on phones), and the closing CTA. Sections: why + the 8-minute lesson bar, six modules (HTML, CSS, JavaScript, Git, APIs, Portfolio), a REAL code editor (textarea -> sandboxed iframe, 3 challenges that tick), pricing, CTA. Uses sample2.css/js + smooth.js as the base. Old assets/facet films deleted. Portfolio text and thumbnail (assets/shots/deduction.jpg?v=21) updated in make-drafts.py.
+- v437 (Facet remade as a light page with a 3D gem) was REVERTED: Ryder said it was worse. Facet is the OLD one again (bubble film behind a dark page). Don't redesign Facet unless he asks and agrees on a direction first.
+- v438 Facet's background film is smoother when you scroll: the films had 292 frames for ~10,500 px of scrolling (a new frame every 36 px) and slow seeks (B-frames). Now 581 frames (ffmpeg minterpolate to 48 fps), no B-frames, keyframe every 8 (-bf 0 -g 8, crf 29; 1.8 MB wide, 2.2 MB tall). film.js seeks every half frame (data-fps="48" on the .film; default 24).
