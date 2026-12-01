@@ -34,12 +34,13 @@ document.addEventListener('DOMContentLoaded', () => {
     html.classList.toggle('light', set.theme === 'light');
     html.classList.toggle('tx-l', set.size === 'l'); html.classList.toggle('tx-xl', set.size === 'xl');
     html.classList.toggle('has-cur', set.cursor && fineP);
-    $$('[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === set.theme)));
+    $$('button[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === set.theme)));
     $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === set.size)));
     $$('[data-set]').forEach(b => b.setAttribute('aria-checked', String(!!set[b.dataset.set])));
     dispatchEvent(new Event('zs:remeasure'));
   };
-  $$('[data-theme]').forEach(b => b.addEventListener('click', () => { set.theme = b.dataset.theme; save(); apply(); }));
+  // only the theme BUTTONS: the Claude preview puts data-theme on the page's <html> too, which made every click switch to white mode
+  $$('button[data-theme]').forEach(b => b.addEventListener('click', () => { set.theme = b.dataset.theme; save(); apply(); }));
   $$('[data-size]').forEach(b => b.addEventListener('click', () => { set.size = b.dataset.size; save(); apply(); }));
   $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; save(); apply(); }));
   const panel = $('.setp');
