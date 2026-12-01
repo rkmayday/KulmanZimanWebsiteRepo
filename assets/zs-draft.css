@@ -38,7 +38,7 @@ main,footer{position:relative;z-index:2}
 @media (hover:hover){.nav ul a:hover{color:#fff}}
 .nav .btn{height:42px;padding:0 18px;font-size:14px}
 @media (max-width:860px){.nav ul{display:none}}
-.draft{position:fixed;left:14px;bottom:14px;z-index:40;padding:8px 13px;border-radius:99px;font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:#050506;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.draft{position:fixed;left:14px;bottom:14px;z-index:40;padding:8px 13px;border-radius:99px;font:700 12px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;color:#050506;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 
 /* hero */
 .hero{min-height:calc(100 * var(--vh, 1vh));display:flex;flex-direction:column;padding:calc(var(--navh) + 16px) 0 clamp(28px,6vh,80px)}
@@ -64,7 +64,7 @@ main,footer{position:relative;z-index:2}
 .ticks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line)}
 .ticks b{display:block;font-weight:700}
 .ticks span{color:var(--mut);font-size:.94rem}
-.ticks i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:700 12px var(--m);font-style:normal}
+.ticks i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:700 13px var(--d);font-style:normal}
 @media (max-width:760px){
   .ch{display:flex;flex-direction:column;align-items:stretch}
   .ch > .lslot{position:static;width:auto;flex:1;min-height:max(140px,22vh)}
@@ -91,7 +91,7 @@ main,footer{position:relative;z-index:2}
 .si-name{font:800 clamp(2.4rem,6vw,5.4rem)/.9 var(--d);letter-spacing:-.05em;margin:8px 0 10px}
 .si-ind{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .si-desc{color:var(--mut);max-width:40ch;margin-top:10px}
-.si-feat{display:none;margin-left:10px;padding:5px 10px;border-radius:99px;background:#fff;color:#050506;font:700 10px var(--m);letter-spacing:.12em;vertical-align:3px}
+.si-feat{display:none;margin-left:10px;padding:5px 10px;border-radius:99px;background:#fff;color:#050506;font:700 11px var(--d);letter-spacing:.12em;vertical-align:3px}
 .si-feat.on{display:inline-block}
 .si-bar{display:flex;gap:6px;margin-top:16px}.si-bar i{width:24px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .3s,width .3s}.si-bar i.on{background:#fff;width:40px}
 .si-name span{display:inline-block;animation:siIn .6s cubic-bezier(.2,.8,.2,1)}
@@ -105,7 +105,7 @@ main,footer{position:relative;z-index:2}
 /* the featured build */
 .feat .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
 .feat .chips span{padding:7px 12px;border-radius:99px;font:500 11px var(--m);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.feat .tag{display:inline-block;margin-bottom:16px;padding:7px 12px;border-radius:99px;background:#ff2e8a;color:#050506;font:700 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 30px -4px #ff2e8a}
+.feat .tag{display:inline-block;margin-bottom:16px;padding:7px 12px;border-radius:99px;background:#ff2e8a;color:#050506;font:700 12px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 30px -4px #ff2e8a}
 
 
 /* industries: four panels; the one under the pointer (or tapped) opens wide */
@@ -306,7 +306,7 @@ html:not(.has-cur).blend-on :is(a,button,summary,label){cursor:pointer!important
 .stp.open .stp-card{opacity:1;transform:none}
 @media (hover:hover){.stp-card:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}}
 .stp-card.best{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.stp-card em{position:absolute;right:16px;top:16px;padding:5px 10px;border-radius:99px;background:#fff;color:#050506;font:700 10px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+.stp-card em{position:absolute;right:16px;top:16px;padding:5px 10px;border-radius:99px;background:#fff;color:#050506;font:700 11px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;font-style:normal}
 .stp-card small{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .stp-card b{font-size:1.4rem;letter-spacing:-.03em}
 .stp-card .pr{font:800 3rem/1 var(--d);letter-spacing:-.06em}
@@ -446,3 +446,9 @@ html.light .inds .idc.open img{filter:none}
    screen there (the space kept for it); now the closing words follow the page with normal spacing */
 body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta{min-height:0;padding-top:clamp(70px,13vh,150px)}
 body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.lslot,.cta-space){display:none}
+
+/* badges ("Featured", "★ Featured build", "Most popular", the 01-04 dots): the mono font is only loaded in its medium
+   weight, so bold mono was a smeared fake bold. They use the main font's real bold now, a little tighter */
+.si-feat,.feat .tag,.dc .tag,.tier .pop,.stp-card em,.draft{letter-spacing:.07em;text-transform:uppercase}
+.ticks i{letter-spacing:0}
+.si-count b{font-weight:500}   /* the "01" of "01 / 04": white, but not a faked bold */

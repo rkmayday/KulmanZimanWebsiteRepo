@@ -121,7 +121,7 @@ PRICING_CSS = '''
 .tiers-sec{padding-block:calc(var(--navh) + 30px) 80px}
 .tiers-sec h2,.inc h2,.tools h2{font-size:clamp(2.2rem,5vw,4.4rem);text-align:center}
 .tiers-sec .lede,.tools .lede{text-align:center;margin:16px auto 0}
-.tier .pop{position:absolute;right:18px;top:18px;padding:6px 11px;border-radius:99px;background:#fff;color:#050506;font:700 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
+.tier .pop{position:absolute;right:18px;top:18px;padding:6px 11px;border-radius:99px;background:#fff;color:#050506;font:700 11px/1 var(--d);letter-spacing:.14em;text-transform:uppercase}
 .tier .sub{color:var(--mut);font-size:.94rem}
 .fine{text-align:center;color:var(--mut);font-size:.86rem;max-width:72ch;margin:26px auto 0}
 .fine a,.note a{color:#fff}
@@ -282,7 +282,7 @@ PORT_CSS = '''
 .dc.wide{grid-column:1 / -1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:30px;padding:14px}
 .dc.wide b{font-size:clamp(2.2rem,4vw,3.4rem)}
 .dc.wide .meta{gap:12px}
-.dc .tag{justify-self:start;padding:6px 11px;border-radius:99px;background:var(--ac);color:#050506;font:700 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
+.dc .tag{justify-self:start;padding:6px 11px;border-radius:99px;background:var(--ac);color:#050506;font:700 11px/1 var(--d);letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:760px){.dc.wide{grid-template-columns:minmax(0,1fr);gap:14px}}
 /* our clients: real clients only. A list you scroll through: on the left the logo, the name, a big "what we made" box
    (our copy of the site) and a small button to their live site; on the right a picture of the site we built */
