@@ -13,6 +13,7 @@
 # under 0.5 MB per client. The Ziman Sites credit is added by build.py (clients/credit.py) where a site has a footer.
 import io, json, pathlib, re, shutil, subprocess, sys
 from PIL import Image
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from credit import add_credit
 
 R = pathlib.Path(__file__).resolve().parent
 ROOT = R.parent
@@ -82,6 +83,7 @@ def build_copy(c):
         i = s.index("<body"); i = s.index(">", i) + 1
         s = s[:i] + "\n" + FORMS_OFF + s[i:]
         j = s.rindex("</body>"); s = s[:j] + (PILL % POS[c["pill"]]) + "\n" + s[j:]
+        s = add_credit(s)                                                      # the credit rule (and the old "Draft by" label goes)
         (out / f"{names[p]}.html").write_text(s); total += len(s.encode())
     for old, new in imgmap.items():
         dst = out / new

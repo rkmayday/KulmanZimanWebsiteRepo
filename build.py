@@ -624,7 +624,8 @@ def build(preview=False, theme="royal"):
             for l2, d2 in SWAP.items():
                 html = html.replace(d2 + ".html", l2 + ".html")
             html = html.replace('href="../get-started.html', 'href="products.html').replace('href="../', 'href="')
-            html = html.replace('href="/work/sports-culture"', 'href="https://sportsculturehq.com" target="_blank" rel="noopener"')
+            # our copies of client sites (/work/<client>) open inside the preview too (they used to be sent to the client's live site)
+            html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="work/\1.html"', html)
             html = re.sub(r'href="([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="samples/{m.group(1)}.html{m.group(2) or ""}"' if m.group(1) in demos else m.group(0), html)
             if live == "index":   # the preview host adds the document skeleton around its main page; it gets a short name
                 head = re.search(r"<head>(.*?)</head>", html, re.S).group(1); body = re.search(r"<body([^>]*)>(.*)</body>", html, re.S)
@@ -639,6 +640,10 @@ def build(preview=False, theme="royal"):
     sys.path.insert(0, str(ROOT / "clients")); from credit import add_credit
     for f in list((out_dir / "preview").glob("*.html")) + [w for w in (out_dir / "work").glob("*.html") if w.stem != "sports-culture"]:   # Sports Culture was handed over before this rule
         f.write_text(add_credit(f.read_text()))
+    if preview:   # in the Claude preview, pages are files next to each other: links inside the client copies follow that
+        for f in (out_dir / "work").glob("*.html"):
+            t = f.read_text(); t = re.sub(r'href="/work/([a-z0-9-]+)(#[^"]*)?"', r'href="\1.html\2"', t)
+            f.write_text(t.replace('href="/portfolio#clients"', 'href="../portfolio.html#clients"').replace('href="/portfolio"', 'href="../portfolio.html"'))
     # photo pages: one page per photo of Ryder, the photo filling the screen, so they can show up in Google Images
     # when someone searches "Ryder Ziman". Not in any menu; they are in the sitemap (with their images).
     if not preview:
