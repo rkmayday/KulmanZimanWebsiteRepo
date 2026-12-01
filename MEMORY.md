@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v456).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v456.**
+- **Latest version: v457.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -134,6 +134,7 @@ Last updated: Dec 1, 2026 (after v456).
 - v447 (Dec 1) Jason's notes: his lettering is LOWERCASE with only T and R capital (consTRucTion, pRopeRTies, cuTaiaR); "made" and "jason" stay lowercase in negative (outline). Lowercase glyphs are traced from rows 3-4 of his sample (trace_tachyon.py, tachyon-glyphs.json). Background: minimal stars like his mockup (stars.svg, 16 faint specks). Jason: "let me give you the ok before you do everything": send him screenshots and wait for his OK before anything of his goes live.
 - v448 (Dec 1) Ryder: v447's traced letters were 'completely wrong'. Jason's logos are back to the DRAWN thin lowercase letters from before the uppercase change (lettering.py _drawn, TRACED = False; the trace is unused). Only T and R are capitals, drawn in the same style (_caps). Keep it this way.
 - v449 (Dec 1) the p in properties is the same height as every other letter (no drop below the line; Ryder said it looked bigger).
+- v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
 - v450 (Dec 1) notch in the o fixed: the end-trim (TRIM_JS in build.py and the copy in made-construction.html) now skips closed letters (paths ending in Z). Jason is very specific: zoom in on every letter before sending anything.
 - v451 (Dec 1) Portfolio client logos for Jason's three were drawn with 1px lines (broken). make-portfolio-clients.py logos() now draws them like his sites (34-unit strokes, the page's masks, ends trimmed), and every <slug>-logo.webp is kept up to 900 px wide so thin outlines stay sharp.
 - v452 (Dec 1) Jason's three list logos are grey (#8d8d94, his real logo's color, as on his sites), not white: white_logo(..., ink) in make-portfolio-clients.py.
