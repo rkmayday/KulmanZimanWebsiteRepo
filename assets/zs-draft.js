@@ -370,7 +370,7 @@
         const ry = ring.position.y, tz = (1.2 + RAD * rs) / rs;
         p.mesh.position.set(mix(0, S.fx * WV / rs, f), mix(p.mesh.position.y, (S.fy * HV - ry) / rs, f), mix(RAD, tz, f));
         p.mesh.rotation.set(0, S.fry * f, S.frz * f); p.mesh.scale.setScalar(mix(1, S.fs / rs, f)); op = Math.max(op * (1 - f), sm(f * 1.4));
-      } else op *= cl(1 - S.feat * 3);
+      } else op *= cl(1 - S.feat * 4.9);   // after the showroom the other demos (Ember Roast last) fade out 25% sooner than before (was * 3)
       p.m.opacity = op; p.mesh.visible = op > .01;
     });
     glow.visible = false;   // the floor glow under the showroom showed rings (banding): the panels float on black instead

@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v433).
+Last updated: Dec 1, 2026 (after v434).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v433).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v433.**
+- **Latest version: v434.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -132,3 +132,4 @@ Last updated: Dec 1, 2026 (after v433).
 - v432 ZS Home: assets/zs-draft.js is v429's plus ONLY the showroom bounce fix: on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins (before, they rose on their own across the heading). Phones unchanged.
 - Claude preview artifact: when updating it, sync EVERY changed file (compare sha256 against an Artifact files listing), not just one. A stale assets/zs-draft.css there made the review stars show huge and black (Dec 1).
 - v433 ZS look (Ryder's reference image, Dec 1: 'make it like it used to be'): the old site's style. Dark mode: solid white front with a faint fade (lighter top left), crisp edges (no bevel), grey sides that get darker toward the back. White mode (the 3D keeps real colors there): solid black front, sides that get lighter toward the back. Front = MeshBasicMaterial with vertex colors, sides = matte MeshStandardMaterial with vertex colors by depth; zsTheme() recolors on the html 'light' class. NO chrome, no reflections.
+- v434 ZS Home: after the showroom, the other demo panels (Ember Roast is the last one in front) fade out 25% sooner as Joule comes in (op *= cl(1 - S.feat * 4.9), was * 3). Ryder: 'a BIT quicker, 25%'.
