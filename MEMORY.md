@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v429).
+Last updated: Dec 1, 2026 (after v430).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v429).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v429.**
+- **Latest version: v430.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -128,3 +128,4 @@ Last updated: Dec 1, 2026 (after v429).
 - v426 LAMENEE: custom cursor is now EXACTLY zimansites.com's blend cursor (dot that inverts, hollow ring over clickables; Ryder: the rose dot+ring 'kinda sucks'). Video cards must stay sharp (they may stay for good): the Home wall freezes its column animation while zooming (a running animation keeps a small blurry copy) and has no will-change; Work frames have no will-change either.
 - v427 Jason's Instagram is @madecnstruction (https://www.instagram.com/madecnstruction/), linked on the last Made Construction screen. Don't ask Jason for it again.
 - v428 LAMENEE: real Novig logo (Ryder sent clients/lamenee/novig-original.png), traced to a crisp black vector with a transparent background by clients/lamenee/trace_novig.py -> static/preview/lamenee-img/novig.svg; white on the dark Home numbers section, black on Work. Ryder: look things up yourself first; when a site blocks bots, say so in one line and ask him once.
+- v430 ZS Home (assets/zs-draft.js): (1) the showroom no longer 'jumps': on computers the 3D demo panels ride up WITH the showroom section while it scrolls in (enterY), then hold still once it pins; before, they rose on their own across the heading. Phones unchanged. (2) The chrome ZS is real polished chrome now: MeshPhysicalMaterial (roughness .1, clearcoat) reflecting a painted studio environment (light sky with strip lights, a white line over a dark horizon, darker floor) plus rounder bevels. Ryder: the way the ZS flows through the page is perfect, NEVER change its motion.

@@ -24,15 +24,30 @@
   const pm = new T.PMREMGenerator(R), envS = new T.Scene();
   { const sky = new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.MeshBasicMaterial({ side: T.BackSide, color: 0x050506 })); envS.add(sky);
     const card = (w, h, x, y, z, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ side: T.DoubleSide })); m.material.color.setRGB(k, k, k); m.position.set(x, y, z); m.lookAt(0, 0, 0); envS.add(m); };
-    card(9, 1.2, 0, 6, 3, 6); card(10, 3, 0, 1.5, 8, 2.2); card(4, 1, -4, -3, 7, 3); card(1.2, 9, -7, 0, 3, 4); card(1.2, 9, 7, 1, 2, 3.2); card(6, 1, 0, -5, 5, 1.2); card(2, 6, -2, 1, -8, 1.6); card(2, 6, 3, -1, -8, 1); }
-  const scene = new T.Scene(); scene.environment = pm.fromScene(envS, .02).texture;
+    card(9, 1.2, 0, 6, 3, 6); card(10, 3, 0, 1.5, 8, 2.2); card(4, 1, -4, -3, 7, 3); card(1.2, 9, -7, 0, 3, 4); card(1.2, 9, 7, 1, 2, 3.2); card(6, 1, 0, -5, 5, 1.2); card(2, 6, -2, 1, -8, 1.6); card(2, 6, 3, -1, -8, 1);
+    // polished chrome needs crisp, bright lines with deep black between them: thin strip lights all around the studio
+    card(14, .22, 0, 3.2, 6, 14); card(14, .16, 0, -2.4, 7, 9); card(.2, 12, -4.5, 0, 7, 12); card(.16, 12, 5.2, 0, 6, 10);
+    card(12, .3, 0, 7, -2, 8); card(.3, 10, -8, 1, -3, 7); card(.24, 10, 8.5, -1, -2, 6); card(10, .2, 0, -6.5, -1, 5);
+    const flr = new T.Mesh(new T.CircleGeometry(9, 48), new T.MeshBasicMaterial({ color: 0x1c1c20 })); flr.rotation.x = -Math.PI / 2; flr.position.y = -7.5; envS.add(flr); }
+  // the classic chrome look: what the letters mirror is a bright studio sky, a sharp light line with a dark horizon under it,
+  // a darker floor, and tall soft strip lights all round, so every face and edge shows crisp light and dark bands
+  const envTex = (() => { const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 1024; const g = cv.getContext('2d'), W = 2048, H = 1024;
+    let gr = g.createLinearGradient(0, 0, 0, H);
+    [[0, '#9a9aa2'], [.22, '#6e6e76'], [.42, '#4a4a52'], [.465, '#d8d8de'], [.485, '#ffffff'], [.5, '#08080a'], [.56, '#121215'], [.75, '#2c2c31'], [1, '#44444a']].forEach(([o, c]) => gr.addColorStop(o, c));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    [[.04, .02, 1], [.17, .045, .9], [.3, .02, 1], [.42, .06, .75], [.55, .025, 1], [.66, .04, .9], [.78, .02, 1], [.9, .05, .8]].forEach(([x, w, a]) => { const sx = x * W, sw = w * W, l = g.createLinearGradient(sx - sw, 0, sx + sw, 0);
+      l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(.5, `rgba(255,255,255,${a})`); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(sx - sw, H * .04, sw * 2, H * .43); });
+    { const tp = g.createLinearGradient(0, 0, 0, H * .2); tp.addColorStop(0, 'rgba(255,255,255,.45)'); tp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = tp; g.fillRect(0, 0, W, H * .2); }
+    [[.18, .06], [.62, .045]].forEach(([x, w]) => { g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x * W, H * .52, w * W, H * .4); });
+    const t = new T.CanvasTexture(cv); t.mapping = T.EquirectangularReflectionMapping; t.encoding = T.sRGBEncoding; return t; })();
+  const scene = new T.Scene(); scene.environment = pm.fromEquirectangular(envTex).texture;
   const HV = 10, cam = new T.PerspectiveCamera(30, 1, .1, 200), D = HV / 2 / Math.tan(T.MathUtils.degToRad(15)); cam.position.set(0, 0, D);
   const key = new T.DirectionalLight(0xffffff, 1.2); key.position.set(-3, 5, 8); scene.add(key);
   scene.add(new T.HemisphereLight(0xffffff, 0x111111, .25));
 
   // ---------- the chrome ZS, from the logo file's own outline ----------
   const logo = new T.Group(); logo.rotation.order = 'YXZ'; scene.add(logo);
-  const chrome = new T.MeshStandardMaterial({ color: 0xf2f2f4, metalness: 1, roughness: .2, envMapIntensity: 1.35 });
+  const chrome = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.1 });   // mirror-polished chrome
   setTimeout(() => done('logo'), 6000);
   const SCENE = document.body.dataset.scene || 'home';
   if (SCENE === 'home') fetch(ASSETS + 'kz-logo.svg').then(r => r.text()).then(svg => {
@@ -43,7 +58,7 @@
       if (T.ShapeUtils.isClockWise(v)) v.reverse();
       return new T.Shape(v);
     });
-    const g = new T.ExtrudeGeometry(shapes, { depth: .5, bevelEnabled: true, bevelThickness: .09, bevelSize: .06, bevelSegments: small ? 3 : 6, curveSegments: 4 });
+    const g = new T.ExtrudeGeometry(shapes, { depth: .5, bevelEnabled: true, bevelThickness: .13, bevelSize: .075, bevelSegments: small ? 5 : 12, curveSegments: 4 });   // rounder edges catch the light
     g.translate(0, 0, -.25); g.computeVertexNormals();
     logo.add(new T.Mesh(g, chrome)); done('logo');
   });
@@ -332,7 +347,10 @@
     rot += (target - rot) * (reduce ? 1 : k(.88));
     const rs = showFit ? showFit.w / (PW * 1.08) : Math.min(1.45, WV / (narrow() ? 5 : 7.4)), open = S.ring;
     ring.visible = open > .01 || S.feat > .01;
-    ring.position.set(0, (showFit ? showFit.y : 0) + mix(-HV, 0, sm(open)) * (1 - S.feat), -RAD * rs);
+    // computers: while the showroom is still scrolling into view, the panels move up WITH it (as if they were part of the page),
+    // so they never slide across its heading; once it is pinned they hold still. Phones draw inside the section already.
+    const enterY = !PHONE && show ? Math.max(0, show.getBoundingClientRect().top) / Hc * HV : 0;
+    ring.position.set(0, (showFit ? showFit.y : 0) + (PHONE ? mix(-HV, 0, sm(open)) : -enterY) * (1 - S.feat), -RAD * rs);
     ring.scale.setScalar(rs);
     panels.forEach((p, i) => {
       let a = (i - rot) / N * Math.PI * 2; a = Math.atan2(Math.sin(a), Math.cos(a));
@@ -340,7 +358,7 @@
       p.hold.rotation.set(0, a, 0); p.hold.position.set(0, 0, 0);
       p.mesh.position.set(0, (1 - front) * -.15, RAD);
       p.mesh.rotation.set(0, 0, 0); p.mesh.scale.setScalar(1 + front * .08);
-      let op = cl(1 - Math.abs(a) / 2.2) * open;
+      let op = cl(1 - Math.abs(a) / 2.2) * (PHONE ? open : cl(open * 2.5));
       // the featured panel (the first one, Joule) leaves the ring and comes up close
       if (i === 0 && S.feat > 0) {
         const f = sm(S.feat); p.hold.rotation.y = mix(a, 0, f);
