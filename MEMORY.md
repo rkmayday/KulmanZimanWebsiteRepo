@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v427).
+Last updated: Dec 1, 2026 (after v428).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v427).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v427.**
+- **Latest version: v428.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -127,3 +127,4 @@ Last updated: Dec 1, 2026 (after v427).
 - v425 Jason's Tachyon letters are now the EXACT outline traced from the sample (trace_tachyon.py raw(): no squared-off or guessed corners; the old clean() is unused). Ryder: 'DO IT THE EXACT SAME SO JASON DOESNT GET MAD'. Never 'clean up' or redraw his letters; only the real font file (Jason bought it) would be more exact.
 - v426 LAMENEE: custom cursor is now EXACTLY zimansites.com's blend cursor (dot that inverts, hollow ring over clickables; Ryder: the rose dot+ring 'kinda sucks'). Video cards must stay sharp (they may stay for good): the Home wall freezes its column animation while zooming (a running animation keeps a small blurry copy) and has no will-change; Work frames have no will-change either.
 - v427 Jason's Instagram is @madecnstruction (https://www.instagram.com/madecnstruction/), linked on the last Made Construction screen. Don't ask Jason for it again.
+- v428 LAMENEE: real Novig logo (Ryder sent clients/lamenee/novig-original.png), traced to a crisp black vector with a transparent background by clients/lamenee/trace_novig.py -> static/preview/lamenee-img/novig.svg; white on the dark Home numbers section, black on Work. Ryder: look things up yourself first; when a site blocks bots, say so in one line and ask him once.
