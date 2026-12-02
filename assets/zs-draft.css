@@ -492,7 +492,7 @@ body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.ls
 }
 /* no button or link sits still under the mouse (Ryder, Dec 2: "make sure there are no sit still buttons on the site") */
 .nav .brand{transition:filter .3s}
-main a:not([class]),a.mail,a.link-arrow{transition:color .2s,text-decoration-color .2s}
+/* (no transition on these: a transition here replaced the demo deck's own and stopped its fan animating; Ryder, Dec 2) */
 @media (hover:hover){
   .nav .brand:hover{filter:drop-shadow(0 0 14px rgba(120,150,255,.85))}
   main a:not([class]):hover,a.mail:hover,a.link-arrow:hover{color:#b9c8ff;text-decoration-color:#b9c8ff}
