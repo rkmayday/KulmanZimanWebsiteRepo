@@ -213,3 +213,26 @@ canvas.rz-cove{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh
 canvas.rz-cove.on{opacity:1}
 body[data-page=ryder] .rz .rz-sig{filter:drop-shadow(0 0 8px rgba(110,145,255,.55))}
 @media (prefers-reduced-motion:reduce){.sf.go>.ft,.sf.go>.fb{animation-duration:.01s}.env-stage *,.rc-paper{transition:none!important;animation:none!important}}
+/* no button or link sits still under the mouse (Ryder, Dec 2): FAQ questions, tabs, text links, the receipt's packages,
+   the pages slider, the Ask button, the big RYDER ZIMAN on About and the open item of the Legal rail all react */
+body[data-page] .carry details{transition:box-shadow .3s}
+body[data-page] .carry .tab{transition:background .25s,color .25s,box-shadow .25s}
+.rc-pick button{transition:background .3s,color .3s,box-shadow .3s}
+body[data-page] input[type=range]{transition:filter .25s}
+.ask-bar button{transition:box-shadow .3s,background .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+body[data-page=about] .bigname .bn-fill,body[data-page=about] .bigname .bn-line{transition:filter .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){
+  body[data-page] .carry details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(130,160,255,.42),0 14px 40px -26px rgba(61,99,232,.7)}
+  body[data-page] .carry summary:hover::after{background-color:rgba(61,99,232,.34)}
+  body[data-page] .carry details[open] summary:hover::after{background-color:#3b62e6}
+  body[data-page] .carry a:not(.btn):not(.tab):hover{color:#b9c8ff;text-decoration-color:#b9c8ff}
+  body[data-page] .carry .tab:hover{color:#fff;background:rgba(61,99,232,.24);box-shadow:inset 0 0 0 1px rgba(130,160,255,.5)}
+  body[data-page] .carry .tab[aria-selected=true]:hover,body[data-page] .carry .tab[aria-pressed=true]:hover{color:#050506;background:#fff;box-shadow:0 0 0 4px rgba(77,111,224,.3),0 8px 26px -8px rgba(110,145,255,.85)}
+  .rc-pick button:not([aria-pressed=true]):hover{color:#fff;background:rgba(61,99,232,.26)}
+  .rc-pick button[aria-pressed=true]:hover{box-shadow:0 0 0 4px rgba(77,111,224,.3),0 8px 26px -8px rgba(110,145,255,.85)}
+  body[data-page] input[type=range]:hover{filter:drop-shadow(0 0 10px rgba(110,145,255,.75))}
+  .ask-bar button:hover{transform:scale(1.07);box-shadow:0 0 0 5px rgba(77,111,224,.3),0 0 24px rgba(90,130,255,.7)}
+  body[data-page=about] .bigname:hover .bn-fill{filter:drop-shadow(0 0 28px rgba(90,130,255,.75));transform:translateY(-4px)}
+  body[data-page=about] .bigname:hover .bn-line{filter:drop-shadow(0 0 16px rgba(90,130,255,.9))}
+  .lg-rail a.on:hover{background:rgba(40,72,190,.3)}
+}

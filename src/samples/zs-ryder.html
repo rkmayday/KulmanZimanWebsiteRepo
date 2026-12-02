@@ -36,6 +36,8 @@ body.one{overflow:hidden}
 @media (max-width:760px){.rz1 .desc{margin-inline:auto;font-size:.9rem}}
 .rz1 h1 svg{margin-top:6px}
 @media (max-width:760px){.rz1 h1 svg{margin-inline:auto}.rz1 .rzf{width:min(230px,30vh)!important}}
+/* when the card sits over the description (phones, narrow windows), Flip card / Show photo is centred under it (Ryder, Dec 2) */
+@media (max-width:760px){.rz1 .cardcol .rzf-row{justify-content:center}}
 @media (max-width:760px){.rz1{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center;justify-items:center}.rz1 .rzf{width:min(200px,26vh)}.rz1 .row{justify-content:center}.rz1 .rz-sign{margin-inline:auto;max-width:200px}.rz1 h1{font-size:clamp(2.4rem,13vw,4rem)}}
 
 /* the page's own backdrop: slow drifting light threads (the Flow wallpaper, alive), a halo behind the card, and a card that tilts toward the cursor */
@@ -49,7 +51,7 @@ html.light canvas.rzbg{filter:none}
   background:radial-gradient(closest-side,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,transparent);animation:rzhalo 6s ease-in-out infinite alternate}
 @keyframes rzhalo{to{transform:translate(-50%,-50%) scale(1.08);opacity:.75}}
 .rz1 .rzf{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:perspective(900px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg))}
-.rz1 .rzf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+.rz1 .rzf::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;z-index:3;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.18),transparent 45%);opacity:var(--go,0);transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.rz1 .cardcol::before{animation:none}.rz1 .rzf{transform:none}}
 
@@ -61,7 +63,8 @@ html.light canvas.rzbg{filter:none}
 @media (hover:hover){.rz-back:hover{background:rgba(42,79,196,.35);box-shadow:inset 0 0 0 1px rgba(170,195,255,.65)}.rz-back:hover svg{transform:translateX(-3px)}}
 /* the back of the card, new: navy-black with a navy glow, the ZS mark, the name big, contact rows with icons, Save contact and
    a QR code that opens this page; a light sweeps across it as it turns. Sizes follow the card's width (cqw). */
-.rz1 .rzf{container-type:inline-size}
+.rz1 .rzf{container-type:inline-size;border-radius:24px}
+.rz1 .rzf .rzf-front,.rz1 .rzf .rzf-front img{border-radius:24px}
 .rz1 .rzf .rzf-back{text-align:left;justify-content:flex-start;gap:0;padding:7cqw 7.4cqw 7cqw;border-radius:24px;
   background:radial-gradient(120% 80% at 100% 0%,rgba(61,99,232,.42),rgba(61,99,232,0) 58%),radial-gradient(90% 60% at 0% 100%,rgba(29,58,143,.32),rgba(29,58,143,0) 62%),linear-gradient(165deg,#0c1226,#060914 55%,#04060d);
   box-shadow:0 0 0 1px rgba(140,165,255,.3),inset 0 1px 0 rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.95),0 0 80px -30px rgba(61,99,232,.6)}
@@ -71,7 +74,7 @@ html.light canvas.rzbg{filter:none}
 .rz1 .cb-tag{display:inline-flex;align-items:center;gap:.6em;font:500 12px/1 var(--m);font-size:clamp(9px,3.2cqw,12px);letter-spacing:.1em;text-transform:uppercase;color:#9fb4ff}
 .rz1 .cb-tag i{width:.55em;height:.55em;border-radius:2px;background:#4d6fe0;box-shadow:0 0 10px #4d6fe0}
 .rz1 .cb-id{position:relative;display:grid;justify-items:start;gap:2.4cqw;margin-top:auto}
-.rz1 .cb-nm{font:800 40px/.92 var(--d);font-size:13cqw;letter-spacing:-.05em;color:#fff}
+.rz1 .cb-nm{font:800 40px/1.06 var(--d);font-size:13cqw;letter-spacing:-.05em;color:#fff}
 .rz1 .cb-role{font:500 12px/1 var(--m);font-size:clamp(9px,3.4cqw,13px);letter-spacing:.1em;text-transform:uppercase;color:#9fb4ff}
 .rz1 .rzf-back .cb-lines{position:relative;display:grid;gap:2.6cqw;margin-top:5.6cqw;padding-top:5cqw;font-size:13px;font-size:clamp(10px,3.9cqw,14px);
   background:linear-gradient(90deg,rgba(110,140,255,.65),rgba(110,140,255,0)) top left/100% 1px no-repeat}
@@ -88,6 +91,8 @@ html.light canvas.rzbg{filter:none}
 .rz1 .cb-sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%) -160% 0/260% 100% no-repeat}
 .rz1 .rzf.on .cb-sheen{animation:fbSheen 1.6s .45s cubic-bezier(.3,.6,.2,1) both}
 @keyframes fbSheen{to{background-position:160% 0}}
+.rz1 .rzf-back .cb-save{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+@media (hover:hover){.rz1 .rzf-back .cb-save:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(255,255,255,.6)}}
 @media (prefers-reduced-motion:reduce){.rz1 .rzf.on .cb-sheen{animation:none}}
 </style>
 <link rel="stylesheet" href="{{ASSETS}}zs-ryder.css">
