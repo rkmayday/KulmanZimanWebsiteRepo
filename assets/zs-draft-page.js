@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
     document.addEventListener('pointerover', e => { const t = e.target instanceof Element ? e.target : null;
       cur.classList.toggle('big', !!(t && t.closest(HOT)));
-      cur.classList.toggle('text', !!(t && t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]'))); }, { passive: true });
+      cur.classList.toggle('text', !!(t && t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]'))); }, { passive: true });
     html.addEventListener('mouseleave', () => show(false)); addEventListener('blur', () => show(false));
     addEventListener('pointerdown', () => cur.classList.add('down'), { passive: true }); addEventListener('pointerup', () => cur.classList.remove('down'), { passive: true });
   }
