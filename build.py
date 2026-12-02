@@ -529,6 +529,9 @@ def bust(html):
     return re.sub(r'(/assets/[\w./-]+\.(?:css|js|jpg|jpeg|png|webp|svg))"', fix, html)
 
 
+# The new home (samples/zs-home, Dec 2): "preview" = the Claude preview opens on it, linked to every page; "live" = it is
+# the home page on zimansites.com too (set this when Ryder says publish); "off" = not used.
+NEW_HOME = "preview"
 SWAP = {'index': 'zs-draft', 'products': 'zs-pricing', 'about': 'zs-about', 'portfolio': 'zs-portfolio', 'affiliates': 'zs-affiliates', 'help': 'zs-help', 'legal': 'zs-legal', 'ryderziman': 'zs-ryder'}
 
 
@@ -590,8 +593,11 @@ def build(preview=False, theme="royal"):
         print("built", out.relative_to(ROOT))
     # THE REDESIGN IS THE SITE: each new page (built above as /samples/zs-*) replaces the old page at its real address,
     # with that page's search title, description, link preview and structured data, and links between the new pages
+    LSWAP = dict(SWAP, index='zs-home') if NEW_HOME == 'live' else SWAP                 # what the live site's pages are made from
+    PSWAP = dict(SWAP, index='zs-home') if NEW_HOME in ('preview', 'live') else SWAP    # ... and the preview's
+    LINKS = lambda sw: list(sw.items()) + ([('index', 'zs-draft')] if sw['index'] != 'zs-draft' else [])   # the old home's links lead home too
     if not preview:
-        for live, draft in SWAP.items():
+        for live, draft in LSWAP.items():
             m = re.match(r"---\n(.*?)\n---\n", (SRC / "pages" / f"{live}.html").read_text(), re.S)
             meta = dict(line.split(": ", 1) for line in m.group(1).splitlines())
             ht = head_tags(meta)
@@ -604,7 +610,7 @@ def build(preview=False, theme="royal"):
             html = re.sub(r'<script>document\.title=.*?</script>', lambda _: "<script>document.title=" + json.dumps(meta["title"]) + ";</script>", html)
             vp = re.search(r'<meta name="viewport"[^>]*>\n?', html)
             html = html[:vp.end()] + seo + html[vp.end():] if vp else html.replace("<head>", "<head>" + seo, 1)   # after charset and viewport
-            for l2, d2 in SWAP.items():
+            for l2, d2 in LINKS(LSWAP):
                 html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + ("" if mm.group(2) == '"' else "") + mm.group(2) if mm.group(2) == '#' else 'href="' + ("/" if l2 == "index" else "/" + l2) + '"', html)
             (out_dir / f"{live}.html").write_text(html)
             print("live", live, "<-", draft)
@@ -612,7 +618,7 @@ def build(preview=False, theme="royal"):
     # with links between pages, to the demos and to the assets rewritten for the root folder
     if preview:
         demos = {sp.stem for sp in (SRC / "samples").glob("*.html")}
-        for live, draft in SWAP.items():
+        for live, draft in PSWAP.items():
             html = (out_dir / "samples" / f"{draft}.html").read_text()
             html = re.sub(r'<meta name="robots"[^>]*>\n?', "", html)
             html = re.sub(r'<p class="draft">.*?</p>\n?', "", html, flags=re.S)
@@ -621,7 +627,7 @@ def build(preview=False, theme="royal"):
             html = re.sub(r'<script>document\.title=.*?</script>', lambda _: "<script>document.title=" + json.dumps(ltitle) + ";</script>", html)
             html = re.sub(r"<title>.*?</title>", lambda _: "<title>" + ltitle.replace("&", "&amp;") + "</title>", html, count=1, flags=re.S)
             html = html.replace("../assets/", "assets/").replace("../ryder-ziman.vcf", "ryder-ziman.vcf").replace("../images/", "images/").replace('"/assets/', '"assets/').replace("'/assets/", "'assets/").replace('"/ryder-ziman.vcf', '"ryder-ziman.vcf')
-            for l2, d2 in SWAP.items():
+            for l2, d2 in LINKS(PSWAP):
                 html = html.replace(d2 + ".html", l2 + ".html")
             html = html.replace('href="../get-started.html', 'href="products.html').replace('href="../', 'href="')
             # our copies of client sites (/work/<client>): the preview links go to our copy on zimansites.com (they used to go to the client's live site)

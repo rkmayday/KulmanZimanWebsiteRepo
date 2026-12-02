@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
+  set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';   // no white theme any more; a bad saved text size is reset
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
   // the custom cursor: the live site's blend cursor (a dot that inverts what it is over, a hollow ring over anything clickable)
   if (fineP) {
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // smooth scrolling off: a wheel listener that runs first and lets the browser scroll normally
   addEventListener('wheel', e => { if (!set.smooth) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   const apply = () => {
-    html.classList.toggle('light', set.theme === 'light');
+    html.classList.remove('light');   // the site is always black (Ryder, Dec 2: the white theme is gone for good)
     html.classList.toggle('tx-l', set.size === 'l'); html.classList.toggle('tx-xl', set.size === 'xl');
     html.classList.toggle('has-cur', set.cursor && fineP);
     $$('button[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === set.theme)));

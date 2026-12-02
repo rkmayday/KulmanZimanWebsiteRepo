@@ -74,11 +74,12 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 /* ---------- About: the brief goes out in a navy envelope with a ZS wax seal ---------- */
 .brief{position:relative}
 .brief.sealing>*:not(.env-stage){opacity:0;transition:opacity .35s}
-.env-stage{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;perspective:1200px}
+.env-stage{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;perspective:1200px;visibility:hidden}
+.env-stage.s1{visibility:visible}
 .env-letter{position:absolute;width:min(300px,70%);aspect-ratio:1.45;border-radius:6px;background:#f4f2ec;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);
   background-image:repeating-linear-gradient(#f4f2ec 0 18px,rgba(29,58,143,.25) 18px 19px);background-size:76% 100%;background-position:center 26px;background-repeat:no-repeat;
   transform:translateY(0) scale(1.25);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.env{position:absolute;width:min(320px,74%);aspect-ratio:1.6;transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.env{position:absolute;width:min(320px,74%);aspect-ratio:1.6;opacity:0;transform:translateY(70%);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .env-back,.env-front,.env-flap{position:absolute;inset:0;border-radius:8px}
 .env-back{background:#13265f}
 .env-front{background:linear-gradient(160deg,#1d3a8f,#132a6e);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.9);z-index:3}
@@ -90,7 +91,7 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .env-done b{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em}
 .env-done span{color:var(--mut)}
 .env-stage.s1 .env-letter{opacity:1;transform:translateY(0) scale(1)}
-.env-stage.s2 .env{transform:translateY(18%)}
+.env-stage.s2 .env{opacity:1;transform:translateY(18%)}
 .env-stage.s2 .env-letter{transform:translateY(-36%) scale(.92)}
 .env-stage.s3 .env-letter{transform:translateY(16%) scale(.86);opacity:0;transition-delay:.15s}
 .env-stage.s3 .env-flap{transform:rotateX(0deg);transition-delay:.25s}

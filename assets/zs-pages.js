@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ================= Pricing: the receipt printer =================
   if (page === 'pricing' && $('#rc-paper')) {
     const paper = $('#rc-paper'), feed = $('.rc-feed'), pr = $('.rc-printer'), go = $('#rc-go'), btns = $$('.rc-pick button');
-    const PK = btns.map(b => ({ n: b.dataset.n, size: b.dataset.size, price: +b.dataset.price, url: b.dataset.url }));
-    let cur = 0, order = 1, busy = false, seen = false, timer = 0;
+    const PK = btns.map(b => ({ n: b.dataset.n, size: b.dataset.pg, price: +b.dataset.price, url: b.dataset.url }));
+    let cur = Math.max(0, btns.findIndex(b => b.getAttribute('aria-pressed') === 'true')), order = 1, busy = false, seen = false, timer = 0;
     const money = v => '$' + v.toFixed(2);
     const stamp = () => { const d = new Date(); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase().replace(',', '') + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
     const L = (a, b, cls) => `<div class="rc-l${cls ? ' ' + cls : ''}"><span>${a}</span>${b ? `<span>${b}</span>` : ''}</div>`, SEP = '<div class="rc-sep"></div>';
@@ -51,7 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
       go.href = PK[k].url; go.textContent = 'Choose ' + PK[k].n + ' · $' + PK[k].price;
       if (seen) rewind(print); };
     btns.forEach((b, k) => b.addEventListener('click', () => pick(k)));
-    addEventListener('zs:count', e => { const n = e.detail; pick(n === 1 ? 0 : n <= 3 ? 1 : 2); });   // the pages slider at the top
+    const pages = document.getElementById('pages');   // the pages slider at the top: only when someone moves it (it starts on 1 page)
+    pages && pages.addEventListener('input', () => { const n = +pages.value; pick(n === 1 ? 0 : n <= 3 ? 1 : 2); });
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; print(); } }), { threshold: .2 }).observe(pr);
     // tear it off: it falls away and a fresh one prints
     const tear = () => { if (busy || !seen) return; busy = true; clearTimeout(timer);
