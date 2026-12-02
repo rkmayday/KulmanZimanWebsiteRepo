@@ -531,7 +531,7 @@ def bust(html):
 
 # The new home (samples/zs-home, Dec 2): "preview" = the Claude preview opens on it, linked to every page; "live" = it is
 # the home page on zimansites.com too (set this when Ryder says publish); "off" = not used.
-NEW_HOME = "preview"
+NEW_HOME = "live"
 # The Claude preview's main page is a frame holder that shows every page inside it, so moving between pages stays in
 # Claude (it opens links on its main page outside Claude). False = the old way: the home itself is the main page.
 PREVIEW_SHELL = True
