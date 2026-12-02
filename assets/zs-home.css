@@ -191,3 +191,5 @@ html:not(.zh-fine) .zh-track{transform:none!important;will-change:auto;overflow-
   scroll-snap-type:x mandatory;scroll-padding-inline:22px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:34px;margin-bottom:-28px}
 html:not(.zh-fine) .zh-track::-webkit-scrollbar{display:none}
 html:not(.zh-fine) .zh-card{scroll-snap-align:start}
+/* phones (Ryder, Dec 2: the end ZS sat far above "Let's build yours"): the slot is only as tall as the ZS that fits its width */
+@media (max-width:760px){.zh-end-slot{height:calc(min(84vw,760px) * .6)}}

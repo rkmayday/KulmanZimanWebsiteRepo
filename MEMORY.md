@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v488).
+Last updated: Dec 2, 2026 (after v489).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 2, 2026 (after v488).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v488.**
+- **Latest version: v489.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -164,6 +164,7 @@ Last updated: Dec 2, 2026 (after v488).
 - v486 (Dec 2) New home deck: all 7 cards fan out and back AT THE SAME TIME (Ryder: '3 go first then the other 3, it should be all at the same time'); the per-card transition-delay (calc(var(--k) * 30ms)) is removed from .zh-deck a.
 - v487 (Dec 2) Phones: (1) Portfolio lens fits the space above the card (its top was cut off): phone SCENE 'iris' Wd = min(WV*.84, HV*1.0) in zs-draft.js. (2) Home ZS: the v484 half-rate idle frame skip is REMOVED (Ryder: 'the ZS moves at 10 frames'); never skip frames again. Blocks that are hidden dust in both scenes are written once then skipped (QUIET). (3) Home demo row lag: phones load 960 px card pictures and 480 px deck pictures (srcset, assets/shots/<name>-960.jpg / -480.jpg, made from the 1600 px ones), decoding async, and all row pictures load and decode 0.7 s after page load (never mid-scroll); the story/track styles are only written when they change.
 - v488 (Dec 2) Phones/tablets (html:not(.zh-fine)): the home demo row is a NATIVE sideways swipe with scroll-snap (no pin, no scripted transform); the bar follows the swipe. Desktop keeps the pinned scroll row. Ryder still saw lag after v487: never drive that row with JS on phones again.
+- v489 (Dec 2) Phones: the end ZS sat far above "Let's build yours" (the slot was 44vh tall, the ZS fits its width): at <=760px .zh-end-slot height is 84vw*.6.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
