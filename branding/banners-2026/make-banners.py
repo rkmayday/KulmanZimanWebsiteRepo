@@ -4,11 +4,11 @@
     (needs dist-mono built and served at http://localhost:8765, and node + playwright)
 
 Writes into branding/banners-2026/:
-    linkedin-ryder-ziman.png       1584 x 396 (x2)   Ryder Ziman, CEO & Founder
-    linkedin-charlie-lambrou.png   1584 x 396 (x2)   Charlie Lambrou, Head of Affiliates
-    linkedin-company.png           1128 x 191 (x2)   company page cover
-    whop-banner-3x1.png            1500 x 500 (x2)
-    whop-banner-16x9.png           1600 x 900 (x2)
+    linkedin-ryder-ziman.png       1584 x 396 (x4)   Ryder Ziman, CEO & Founder
+    linkedin-charlie-lambrou.png   1584 x 396 (x4)   Charlie Lambrou, Head of Affiliates
+    linkedin-company.png           1128 x 191 (x4)   company page cover
+    whop-banner-3x1.png            1500 x 500 (x4)
+    whop-banner-16x9.png           1600 x 900 (x4)
 LinkedIn puts the profile photo / logo over the bottom-left corner, so the content sits on the right there.
 """
 import json, random, subprocess
@@ -151,7 +151,7 @@ for name, (w, h, html) in JOBS.items():
     jobs.append({"html": str(f), "png": str(OUT / name), "w": w, "h": h})
 js = """const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const jobs = %s;
-  for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: 2 })).newPage();
+  for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: 4 })).newPage();
     await p.goto('file://' + j.html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: j.png }); console.log('wrote', j.png.split('/').pop()); }
   await b.close(); })();""" % json.dumps(jobs)
