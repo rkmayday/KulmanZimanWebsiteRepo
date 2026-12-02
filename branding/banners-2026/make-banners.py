@@ -1,4 +1,4 @@
-"""New Ziman Sites banners (Dec 2): the navy look of the new site, with the real ZS logo in white (not the block animation).
+"""New Ziman Sites banners (Dec 2): the navy look of the new site, with the real ZS logo given depth: an outline trail, a lit face, a floor reflection, and a giant faint outline mark.
 
     python3 branding/banners-2026/make-banners.py
     (needs dist-mono built and served at http://localhost:8765, and node + playwright)
@@ -17,6 +17,9 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 LOGO = OUT / "zs-logo-white.png"            # the real ZS logo, white
+LINE = OUT / "zs-logo-outline.png"          # its outline
+import base64
+LOGO_URI = "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()  # CSS masks need a data URI (file:// is blocked)
 BLOCKS = OUT / "zs-blocks.png"          # the home page's block ZS, transparent (made by zsblocks.js)
 FONTS = R / "assets" / "fonts"
 WORD = R / "assets" / "wordmark.png"
@@ -50,7 +53,18 @@ html,body{{width:{w}px;height:{h}px;overflow:hidden;background:#03050c}}
 .dust i{{position:absolute;border-radius:50%}}
 .beam{{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(120,150,255,0),rgba(120,150,255,.22),rgba(120,150,255,0))}}
 .c{{position:absolute;display:flex;align-items:center}}
-.zs{{display:block;height:var(--z);width:auto;flex:none;filter:drop-shadow(0 0 18px rgba(93,132,255,.75)) drop-shadow(0 0 60px rgba(61,99,232,.6))}}
+.lg{{position:relative;flex:none;height:var(--z);width:calc(var(--z) * 1.7236)}}
+.lg .tr{{position:absolute;inset:0;background:url(file://{LINE}) center/contain no-repeat;
+  transform:translate(calc(var(--k) * var(--z) * -.075),calc(var(--k) * var(--z) * -.05)) scale(calc(1 - var(--k) * .035));opacity:calc(.6 - var(--k) * .075)}}
+.lg .gl{{position:absolute;inset:0;filter:drop-shadow(0 0 14px rgba(93,132,255,.8)) drop-shadow(0 0 50px rgba(61,99,232,.65))}}
+.lg .fr{{position:absolute;inset:0;-webkit-mask:url({LOGO_URI}) center/contain no-repeat;
+  background:linear-gradient(118deg,#fff 0 30%,#c9d5ff 36%,#fff 41%,#fff 55%,#b4c4ff 80%,#8ea6ff)}}
+.lg .rf{{position:absolute;left:0;right:0;top:calc(100% + var(--z) * .06);height:calc(var(--z) * .7);overflow:hidden;opacity:.3;
+  -webkit-mask:linear-gradient(180deg,#000,transparent 85%)}}
+.lg .rf .fr{{height:var(--z);transform:scaleY(-1);transform-origin:50% 50%;bottom:auto}}
+.lg .fl{{position:absolute;left:-30%;right:-30%;top:calc(100% + var(--z) * .03);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(140,165,255,.55) 30%,rgba(200,215,255,.8) 50%,rgba(140,165,255,.55) 70%,transparent)}}
+.big{{position:absolute;background:url(file://{LINE}) center/contain no-repeat;opacity:.09;pointer-events:none}}
 .txt{{display:flex;flex-direction:column}}
 .wm{{display:block;filter:brightness(0) invert(1)}}
 .tag{{font:600 var(--tg) "Inter Tight",system-ui,sans-serif;color:#fff;letter-spacing:-.02em}}
@@ -65,15 +79,26 @@ html,body{{width:{w}px;height:{h}px;overflow:hidden;background:#03050c}}
 </style></head><body><div class="bg"></div><div class="dust">{dust(w, h, int(w * h / 2600), seed)}</div>{body}</body></html>"""
 
 
+def logo(z):
+    """The real ZS logo with depth: outline copies trailing back, a lit face, a floor line and a reflection."""
+    trail = "".join(f'<i class="tr" style="--k:{k}"></i>' for k in range(7, 0, -1))
+    return (f'<div class="lg" style="--z:{z}px">{trail}<div class="gl"><div class="fr"></div></div>'
+            f'<div class="fl"></div><div class="rf"><div class="fr"></div></div></div>')
+
+
+def big(left, top, hgt):
+    return f'<div class="big" style="left:{left}px;top:{top}px;height:{hgt}px;width:{round(hgt * 1.7236)}px"></div>'
+
+
 def beams(w, xs):
     return "".join(f'<div class="beam" style="left:{x * w:.0f}px;opacity:{o}"></div>' for x, o in xs)
 
 
 def person(name, title, seed):
     w, h = 1584, 396
-    body = beams(w, [(.36, .5), (.52, .8), (.97, .6)]) + f"""
+    body = big(-120, -150, 700) + beams(w, [(.36, .5), (.52, .8), (.97, .6)]) + f"""
 <div class="c" style="right:86px;top:0;bottom:0;gap:46px;--tg:30px;--wh:21px;--pl:12px">
-  <img class="zs" src="file://{LOGO}" style="--z:118px">
+  {logo(118)}
   <div class="txt" style="gap:16px">
     <img class="wm" src="file://{WORD}" style="height:31px;width:auto;align-self:flex-start">
     <div class="tag">Custom websites, <span>built by hand.</span></div>
@@ -85,9 +110,9 @@ def person(name, title, seed):
 
 def company():
     w, h = 1128, 191
-    body = beams(w, [(.4, .5), (.98, .5)]) + f"""
+    body = big(-60, -90, 360) + beams(w, [(.4, .5), (.98, .5)]) + f"""
 <div class="c" style="right:64px;top:0;bottom:0;gap:30px;--tg:19px;--wh:13.5px">
-  <img class="zs" src="file://{LOGO}" style="--z:68px">
+  {logo(68)}
   <div class="txt" style="gap:10px">
     <img class="wm" src="file://{WORD}" style="height:20px;width:auto;align-self:flex-start">
     <div class="tag">Custom websites, <span>built by hand.</span></div>
@@ -98,9 +123,9 @@ def company():
 
 
 def whop(w, h, zs_h, wm_h, tg, wh, gap, seed):
-    body = beams(w, [(.12, .45), (.88, .45)]) + f"""
+    body = big(round(w * .62), round(-h * .25), round(h * 1.5)) + beams(w, [(.12, .45), (.88, .45)]) + f"""
 <div class="c" style="inset:0;justify-content:center;gap:{gap}px;--tg:{tg}px;--wh:{wh}px;--pl:{round(wh * .6)}px">
-  <img class="zs" src="file://{LOGO}" style="--z:{round(zs_h * .56)}px">
+  {logo(round(zs_h * .56))}
   <div class="txt" style="gap:{round(gap * .4)}px">
     <span class="pill"><i></i>Web design studio</span>
     <img class="wm" src="file://{WORD}" style="height:{wm_h}px;width:auto;align-self:flex-start">
