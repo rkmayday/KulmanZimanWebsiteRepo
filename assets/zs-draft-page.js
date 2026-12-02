@@ -161,3 +161,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const vh = () => { document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px'); dispatchEvent(new Event('zs:remeasure')); };
   vh(); let w = innerWidth, hh = innerHeight; addEventListener('resize', () => { if (innerWidth !== w || (desk && innerHeight !== hh)) { w = innerWidth; hh = innerHeight; vh(); } });
 });
+
+// "Save contact" (Ryder, Dec 2: "the save contact button ain't work"): the host sends the .vcf as an unknown file type, so
+// phones did not open it as a contact. The button now hands the browser the card as a real contact file (text/vcard):
+// it is saved as "Ryder Ziman.vcf" (an iPhone then offers to add it to Contacts).
+(() => {
+  document.addEventListener('click', async e => {
+    const a = e.target.closest && e.target.closest('a[href$="ryder-ziman.vcf"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    let text = '';
+    try { const r = await fetch(a.href, { cache: 'no-store' }); if (r.ok) text = await r.text(); } catch (err) {}
+    if (!/BEGIN:VCARD/.test(text)) { location.href = a.href; return; }
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/vcard;charset=utf-8' }));
+    const d = document.createElement('a'); d.href = url; d.download = 'Ryder Ziman.vcf'; document.body.appendChild(d); d.click(); d.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }, true);
+})();
