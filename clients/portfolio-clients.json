@@ -20,7 +20,8 @@
       "about": "Social media content, production and talent agency",
       "listed": true,
       "mono": true,
-      "progress": true
+      "progress": true,
+      "preview": "/preview/lamenee"
     },
     {
       "slug": "made-properties",
@@ -31,7 +32,8 @@
       "about": "Real estate investments",
       "listed": true,
       "mono": true,
-      "progress": true
+      "progress": true,
+      "preview": "/preview/madeproperties"
     },
     {
       "slug": "made-construction",
@@ -42,7 +44,8 @@
       "about": "Real estate development",
       "listed": true,
       "mono": true,
-      "progress": true
+      "progress": true,
+      "preview": "/preview/madeconstruction"
     },
     {
       "slug": "jason-cutaiar",
@@ -53,7 +56,8 @@
       "about": "Entrepreneur, real estate, investments",
       "listed": true,
       "mono": true,
-      "progress": true
+      "progress": true,
+      "preview": "/preview/jasoncutaiar"
     },
     {
       "slug": "hd",
@@ -64,7 +68,8 @@
       "about": "Real estate development in New Jersey",
       "listed": true,
       "mono": true,
-      "progress": true
+      "progress": true,
+      "preview": "/preview/hd"
     }
   ]
 }

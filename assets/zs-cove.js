@@ -67,16 +67,19 @@ void main(){
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n), uR = U('R'), uC = U('C'), uF = U('F'), uT = U('T'), uA = U('A'), uTR = U('TR'), uDP = U('DP');
   const txt = document.querySelector('.rz1 .txt');
-  // the lanes meet right behind the card; the text's box is where the light dims
-  let dpr = 1, H = 0, cx = 0, cy = 0, foc = 800, TRv = [-1e5, -1e5, -1e5, -1e5];
+  // the lanes meet right behind the card; the light dims in one box behind the card AND the text (Ryder, Dec 2: extend
+  // the dark box left so it is behind the photo too). The box is kept in page coordinates, so it moves if the page scrolls.
+  let dpr = 1, H = 0, cx = 0, cy = 0, foc = 800, TRv = [-1e5, -1e5, -1e5, -1e5], box = null;
   const measure = () => { dpr = Math.min(devicePixelRatio || 1, fine ? 1.5 : 1.25); const W = cv.clientWidth; H = cv.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
     const prev = card.style.transform; card.style.transform = 'none'; const r = card.getBoundingClientRect(); card.style.transform = prev;
     cx = (r.left + r.width / 2) * dpr; cy = (H - (r.top + r.height * .55)) * dpr; foc = Math.max(W, H * 1.1) * .62 * dpr;
     const tr = txt ? txt.getBoundingClientRect() : null;
-    TRv = tr ? [tr.left * dpr, (H - tr.bottom) * dpr, tr.right * dpr, (H - tr.top) * dpr] : [-1e5, -1e5, -1e5, -1e5]; };
+    box = { l: Math.min(r.left, tr ? tr.left : r.left), t: Math.min(r.top, tr ? tr.top : r.top) + scrollY,
+      r: Math.max(r.right, tr ? tr.right : r.right), b: Math.max(r.bottom, tr ? tr.bottom : r.bottom) + scrollY }; };
+  const boxNow = () => { if (!box) return; const t = box.t - scrollY, b = box.b - scrollY; TRv = [box.l * dpr, (H - b) * dpr, box.r * dpr, (H - t) * dpr]; };
   let t = 0, last = 0, a = reduce ? 1 : 0, t0 = 0, started = false, raf = 0;
-  const draw = () => { gl.uniform2f(uR, cv.width, cv.height); gl.uniform2f(uC, cx, cy); gl.uniform1f(uF, foc); gl.uniform1f(uT, reduce ? 6 : t); gl.uniform1f(uA, a);
+  const draw = () => { boxNow(); gl.uniform2f(uR, cv.width, cv.height); gl.uniform2f(uC, cx, cy); gl.uniform1f(uF, foc); gl.uniform1f(uT, reduce ? 6 : t); gl.uniform1f(uA, a);
     gl.uniform4f(uTR, TRv[0], TRv[1], TRv[2], TRv[3]); gl.uniform1f(uDP, dpr); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const loop = now => { raf = 0; const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; t += dt;
     if (started) a = Math.min(1, (now - t0) / 2800); draw(); if (!document.hidden) raf = requestAnimationFrame(loop); };

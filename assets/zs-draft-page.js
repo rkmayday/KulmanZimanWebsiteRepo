@@ -42,16 +42,25 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   // only the theme BUTTONS: the Claude preview puts data-theme on the page's <html> too, which made every click switch to white mode
   $$('button[data-theme]').forEach(b => b.addEventListener('click', () => { set.theme = b.dataset.theme; save(); apply(); }));
-  $$('[data-size]').forEach(b => b.addEventListener('click', () => { set.size = b.dataset.size; save(); apply(); }));
+  // the text size: a pill slides to the picked size and the label pops (Ryder, Dec 2: it switched with no animation)
+  const seg = $('.setp .seg'), pill = seg ? document.createElement('i') : null;
+  if (pill) { pill.className = 'seg-pill'; pill.setAttribute('aria-hidden', 'true'); seg.prepend(pill); seg.classList.add('has-pill'); }
+  const placePill = slide => { if (!pill) return; const b = seg.querySelector('[aria-pressed="true"]'); if (!b || !b.offsetWidth) return;
+    if (!slide) pill.style.transition = 'none';
+    pill.style.width = b.offsetWidth + 'px'; pill.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    if (!slide) { void pill.offsetWidth; pill.style.transition = ''; } };
+  addEventListener('resize', () => placePill(false));
+  $$('[data-size]').forEach(b => b.addEventListener('click', () => { const was = set.size; set.size = b.dataset.size; save(); apply(); placePill(true);
+    if (was !== set.size) { b.classList.toggle('pop', false); void b.offsetWidth; b.classList.toggle('pop', true); } }));
   $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; save(); apply(); }));
   const panel = $('.setp');
-  const openP = () => { if (!panel) return; document.body.classList.remove('menu-open'); panel.hidden = false; requestAnimationFrame(() => panel.classList.add('open')); setTimeout(() => $('.setp-x').focus(), 60); };
+  const openP = () => { if (!panel) return; document.body.classList.remove('menu-open'); panel.hidden = false; placePill(false); requestAnimationFrame(() => panel.classList.add('open')); setTimeout(() => $('.setp-x').focus(), 60); };
   const closeP = () => { if (!panel) return; panel.classList.remove('open'); setTimeout(() => { panel.hidden = true; }, 450); };
   $$('[data-open-settings]').forEach(b => b.addEventListener('click', openP));
   panel && panel.addEventListener('click', e => { if (e.target === panel) closeP(); });
   $('.setp-x') && $('.setp-x').addEventListener('click', closeP);
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden) closeP(); });
-  $('.setp-reset') && $('.setp-reset').addEventListener('click', () => { set = { ...DEF }; save(); apply(); });
+  $('.setp-reset') && $('.setp-reset').addEventListener('click', () => { set = { ...DEF }; save(); apply(); placePill(true); });
   apply();
   // ---------- the Get started popup ----------
   const stp = $('.stp');

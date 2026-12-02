@@ -1,5 +1,9 @@
 # Portfolio "Our clients": gets the next clients READY without showing them.
 #
+# NOTE (Dec 2, v476): the Portfolio now shows each client's picture from clients/make-client-shots.py (<slug>-site.webp, the
+# CURRENT site, sharp) and logo from clients/make-client-logos.py (<slug>-logo.svg, or a sharp .webp). In-progress clients
+# link to their current preview (/preview/<page>), not to the frozen copy. The .jpg pictures this script makes are not used.
+#
 #   python3 clients/make-portfolio-clients.py                 builds every client's frozen copy + logo into clients/portfolio-ready/
 #   python3 clients/make-portfolio-clients.py publish hd      (when that deal is complete: paid and handed over) copies that client's
 #                                                             files into the site and lists it; then run make-drafts.py and build.py
@@ -188,7 +192,7 @@ def save_list(keep_listed=True):
     cur = {c["slug"]: c for c in load_list()["clients"]}
     rows = [dict(slug="sports-culture", name="Sports Culture", domain="sportsculturehq.com", url="https://sportsculturehq.com", work="/work/sports-culture", about="Sports media and culture brand", listed=True, mono=False, progress=False)]
     for c in CLIENTS:
-        rows.append(dict(slug=c["slug"], name=c["name"], domain=c["domain"], url=c["url"], work="/work/" + c["slug"], about=c["about"],
+        rows.append(dict(slug=c["slug"], name=c["name"], domain=c["domain"], url=c["url"], work="/work/" + c["slug"], preview="/preview/" + c["pages"][0], about=c["about"],
                          listed=bool(cur.get(c["slug"], {}).get("listed")) if keep_listed else False, mono=True,
                          progress=cur.get(c["slug"], {}).get("progress", True)))   # progress: built, not live at their own address yet (shows "In progress")   # mono: a one-color logo (turns black in white mode)
     LIST.write_text(json.dumps({"clients": rows}, indent=2) + "\n")

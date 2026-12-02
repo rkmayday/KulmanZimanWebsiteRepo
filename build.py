@@ -634,7 +634,8 @@ def build(preview=False, theme="royal"):
                 html = html.replace(d2 + ".html", l2 + ".html")
             html = html.replace('href="../get-started.html', 'href="products.html').replace('href="../', 'href="')
             # our copies of client sites (/work/<client>): the preview links go to our copy on zimansites.com (they used to go to the client's live site)
-            html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="https://zimansites.com/work/\1" target="_blank" rel="noopener"', html)   # the copies are not put in the Claude preview (they are real companies' sites): the links open them on zimansites.com
+            html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="https://zimansites.com/work/\1" target="_blank" rel="noopener"', html)
+            html = re.sub(r'href="/preview/([a-z0-9-]+)"', r'href="https://zimansites.com/preview/\1" target="_blank" rel="noopener"', html)   # the in-progress clients' current previews, likewise   # the copies are not put in the Claude preview (they are real companies' sites): the links open them on zimansites.com
             html = re.sub(r'href="([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="samples/{m.group(1)}.html{m.group(2) or ""}"' if m.group(1) in demos else m.group(0), html)
             if live == "index" and PREVIEW_SHELL:   # the home is home.html, a page like the others; index.html is the frame holder (below)
                 (out_dir / "home.html").write_text(html)

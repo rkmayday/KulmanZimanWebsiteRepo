@@ -110,22 +110,51 @@
         const P = u.line.geometry.attributes.position; P.setXYZ(1, x, u.y, z); P.needsUpdate = true; u.line.material.opacity = sceneA * .5 * u.on;
         const f = (t * .6 + i * .37) % 1; pulses[i].position.set(x * (1 - f), u.y * (1 - f), z * (1 - f)); pulses[i].material.opacity = sceneA * u.on * Math.sin(f * Math.PI); }); };
   }
-  if (SCENE === 'laptop') {
-    // Portfolio: a chrome laptop; its screen cycles through the demo sites
-    const shell = metal({ color: 0xcfd1d6, roughness: .28 }), dark = metal({ color: 0x1a1a1e, metalness: .6, roughness: .5 });
-    const base = new T.Mesh(new T.BoxGeometry(4.8, .14, 3.1), shell); base.position.set(0, -1.25, .9); logo.add(base);
-    const keys = new T.Mesh(new T.PlaneGeometry(4.2, 1.7), new T.MeshBasicMaterial({ map: cvTex(512, 208, (g, w, h) => { g.fillStyle = '#16161a'; g.fillRect(0, 0, w, h);
-      for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) { g.fillStyle = '#2a2a30'; rr(g, 8 + c * 35.5, 8 + r * 32, 30, 26, 4); g.fill(); } }), toneMapped: false }));
-    keys.rotation.x = -Math.PI / 2; keys.position.set(0, -1.175, .55); sceneMats.push(keys.material); logo.add(keys);
-    const lid = new T.Group(); lid.position.set(0, -1.2, -.6); lid.rotation.x = -.12; logo.add(lid);
-    const back = new T.Mesh(new T.BoxGeometry(4.8, 3.05, .1), shell); back.position.set(0, 1.52, -.05); lid.add(back);
-    const bez = new T.Mesh(new T.PlaneGeometry(4.66, 2.92), new T.MeshBasicMaterial({ color: 0x050506, toneMapped: false })); bez.position.set(0, 1.52, .01); sceneMats.push(bez.material); lid.add(bez);
-    const shots = ['joule.jpg?v=21', 'aurel.jpg?v=20', 'synthra.jpg?v=20', 'afterglow.jpg?v=20', 'ember-roast.jpg?v=20', 'ironpath.jpg?v=22', 'deduction.jpg?v=20'].map(sh => loadTex(ASSETS + 'shots/' + sh));
-    const scr = [0, 1].map(i => { const m = new T.Mesh(new T.PlaneGeometry(4.44, 2.775), new T.MeshBasicMaterial({ map: shots[i], transparent: true, toneMapped: false })); m.position.set(0, 1.55, .02 + i * .002); sceneMats.push(m.material); lid.add(m); return m; });
-    let cur = 0, swapT = 0;
-    sceneTick = (t, k, sp) => { if (t - swapT > 2.6) { swapT = t; cur = (cur + 1) % shots.length; scr[1].material.map = shots[cur]; scr[1].material.needsUpdate = true; scr[1].userData.f = 0; }
-      const f = scr[1].userData.f = Math.min(1, (scr[1].userData.f || 0) + .04); scr[1].material.opacity = f * sceneA; if (f >= 1) { scr[0].material.map = scr[1].material.map; scr[0].material.needsUpdate = true; }
-      scr[0].material.opacity = sceneA; lid.rotation.x = -.12 - sp * .4; };
+  if (SCENE === 'iris') {
+    // Portfolio (Dec 2, Ryder: "completely remove the laptop, make something new, in the same style as About's"): a chrome
+    // camera IRIS, the lens you see the work through. Eight chrome blades sit in a heavy chrome lens ring with fine ticks on
+    // its face; together they turn slowly and the opening breathes. It opens when the page arrives and wider as you scroll
+    // down into the work, and a navy light shows through the opening. Nothing follows the mouse.
+    const iris = new T.Group(); iris.scale.setScalar(.78); logo.add(iris);              // about 4.5 units across: fits every slot
+    const NB = 8, RI = 1.75, RO = 2.85, AMIN = .15, AMAX = 1.2, AMID = (AMIN + AMAX) / 2, RC = RI + (AMID - AMIN) + .03, TILT = .16;
+    // the lens: polished chrome rims (outside and around the opening) on a dark gunmetal face with crisp white ticks, and a
+    // short dark barrel behind it. The face sits in front of the tilted blades, so their outer edges always stay hidden.
+    const FACE = .62, polish = metal({ roughness: .1, envMapIntensity: 1.5 }), gun = metal({ color: 0x1d2027, metalness: .85, roughness: .32 });
+    gun.side = T.DoubleSide;
+    const rimO = new T.Mesh(new T.TorusGeometry(RO, .15, 40, 192), polish); rimO.position.z = FACE; iris.add(rimO);
+    const rimI = new T.Mesh(new T.TorusGeometry(RI, .09, 32, 160), polish); rimI.position.z = FACE; iris.add(rimI);
+    const face = new T.Mesh(new T.RingGeometry(RI, RO, 160, 1), gun); face.position.z = FACE - .02; iris.add(face);
+    const barrel = new T.Mesh(new T.CylinderGeometry(RO, RO, 1.15, 160, 1, true), gun); barrel.rotation.x = Math.PI / 2; barrel.position.z = FACE - .6; iris.add(barrel);
+    const tickM = new T.MeshBasicMaterial({ color: 0xdfe4f2, toneMapped: false }); sceneMats.push(tickM);
+    for (let i = 0; i < 60; i++) {                                                     // the markings of a lens barrel
+      const big = i % 5 === 0, a = i / 60 * Math.PI * 2, r = (RI + RO) / 2 + (big ? .02 : .08);
+      const tk = new T.Mesh(new T.PlaneGeometry(big ? .035 : .022, big ? .34 : .18), tickM); tk.position.set(Math.cos(a) * r, Math.sin(a) * r, FACE - .01); tk.rotation.z = a - Math.PI / 2; iris.add(tk);
+    }
+    // one blade: the part of a disc beyond a straight edge; the straight edges of the eight blades make the opening
+    const half = Math.sqrt(RC * RC - AMID * AMID), a0 = Math.atan2(AMID, half);
+    const bs = new T.Shape(); bs.moveTo(-half, 0); bs.lineTo(half, 0); bs.absarc(0, -AMID, RC, a0, Math.PI - a0, false); bs.closePath();
+    const bgeo = new T.ExtrudeGeometry(bs, { depth: .035, bevelEnabled: true, bevelThickness: .01, bevelSize: .01, bevelSegments: 1, curveSegments: 64 });
+    const bladeM = metal({ color: 0xe8ebf1, roughness: .2 }), blades = new T.Group(), B = [];
+    iris.add(blades);
+    for (let i = 0; i < NB; i++) {
+      const arm = new T.Group(); arm.rotation.z = i / NB * Math.PI * 2; blades.add(arm);   // each blade's edge faces the middle
+      const m = new T.Mesh(bgeo, bladeM); m.rotation.y = TILT; arm.add(m); B.push(m);  // tilted a little: each one lies over the next, like a real iris
+    }
+    // a navy light behind the lens, seen through the opening
+    const glowM = new T.SpriteMaterial({ map: cvTex(128, 128, (g, w) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      r.addColorStop(0, 'rgba(225,232,255,1)'); r.addColorStop(.18, 'rgba(120,150,255,.9)'); r.addColorStop(.5, 'rgba(61,99,232,.45)'); r.addColorStop(1, 'rgba(29,58,143,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }),
+      transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const light = new T.Sprite(glowM); light.scale.set(4.6, 4.6, 1); light.position.z = -.7; iris.add(light);
+    let born = performance.now(), open = AMIN;
+    addEventListener('zs:shown', () => { born = performance.now(); });                  // it opens when the loader lifts
+    sceneTick = (t, k) => {
+      const s2 = still() ? 0 : 1, arrive = reduce ? 1 : sm((performance.now() - born - 250) / 1900), down = sm(cl(scrollY / (innerHeight * .9)));
+      const want = cl(L(AMIN, .6, arrive) + (AMAX - .6) * down + s2 * arrive * Math.sin(t * .8) * .07, AMIN, AMAX);
+      open += (want - open) * k(.88);
+      B.forEach(m => { m.position.y = open; });
+      blades.rotation.z = s2 * t * .1 - (open - AMID) * .9;                               // turning, and swirling as it opens
+      glowM.opacity = sceneA * (.2 + .8 * (open - AMIN) / (AMAX - AMIN));
+    };
   }
 
   if (SCENE === 'rings') {

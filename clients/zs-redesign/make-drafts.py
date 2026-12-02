@@ -53,7 +53,7 @@ def foot():
   </div>
   <div class="zf-base"><span>© 2026 Ziman Sites. All rights reserved.</span><span>Payments processed securely by Whop.</span></div>
 </div></footer>'''
-SCENES = {'ryder': 'none', 'pricing': 'pages', 'portfolio': 'laptop', 'about': 'rings', 'help': 'question', 'affiliates': 'coins', 'legal': 'shield'}   # each page's own 3D centerpiece (the ZS is Home only)
+SCENES = {'ryder': 'none', 'pricing': 'pages', 'portfolio': 'iris', 'about': 'rings', 'help': 'question', 'affiliates': 'coins', 'legal': 'shield'}   # each page's own 3D centerpiece (the ZS is Home only)
 def page(title, desc, body, css='', name='page'):
     if name != 'about': body = body.replace('<div class="lslot " aria-hidden="true"></div>', '<div class="cta-space" aria-hidden="true"></div>')
     if name != 'about': body = re.sub(r'(<section class="cta" data-k=\'\{)', r'\1"lo":0,', body)
@@ -261,7 +261,8 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
 # The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in
 # clients/portfolio-ready/ (see clients/make-portfolio-clients.py: `publish <slug>` lists one when its deal is complete).
 import json as _json
-CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], c['work'], c['about'], bool(c.get('mono')), bool(c.get('progress')))
+# an in-progress client's card opens its CURRENT preview (/preview/<page>), not the frozen copy (Ryder, Dec 2: 'not some blurry version')
+CLIENTS = [(c['slug'], c['name'], c['domain'], c['url'], (c.get('preview') or c['work']) if c.get('progress') else c['work'], c['about'], bool(c.get('mono')), bool(c.get('progress')))
            for c in _json.loads((ROOT / 'clients/portfolio-clients.json').read_text())['clients'] if c.get('listed')]
 PORT_CSS = '''
 .pf-hero{min-height:calc(100 * var(--vh, 1vh));display:grid;align-items:center;padding-block:calc(var(--navh) + 30px) 50px}
@@ -302,7 +303,7 @@ PORT_CSS = '''
 .crow:last-of-type{border-bottom:1px solid var(--line)}
 .cinfo{display:grid;gap:16px;justify-items:start;min-width:0}
 .cinfo .cn{font:500 12px var(--m);letter-spacing:.1em;color:var(--mut)}
-.clogo{height:clamp(54px,6.4vw,84px);width:auto;max-width:min(260px,70%);object-fit:contain;object-position:left center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
+.clogo{height:clamp(54px,6.4vw,84px);width:auto;max-width:min(260px,70%);object-fit:contain;object-position:left center}
 .cinfo h3{font:800 clamp(2rem,4.2vw,3.5rem)/.95 var(--d);letter-spacing:-.045em}
 .cinfo .cab{color:var(--mut);max-width:34ch;margin-top:-6px}
 .cmade{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;width:100%;margin-top:8px;padding:22px 24px;border-radius:24px;text-decoration:none;color:var(--fg);overflow:hidden;
@@ -349,14 +350,14 @@ def portfolio():
               + ''.join(f'<a class="tn-p" href="{{{{HOME}}}}samples/{s}" data-name="{n}" data-ind="{ind} · {size}" data-desc="{d}"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="{n} sample website" loading="lazy"><span>{n}</span></a>' for s, n, ind, size, d, v, ac in DEMOS)
               + '</div></div><div class="tn-bar" aria-hidden="true">' + '<i></i>' * len(DEMOS) + '</div><div class="tn-cap" aria-live="polite"><div class="wrap"></div></div></div></div>')
     rows = ''.join(f'''<article class="crow rv">
-      <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.webp" alt="{n} logo" loading="lazy">
+      <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.{'svg' if (ROOT / f'assets/clients/{s}-logo.svg').exists() else 'webp'}" alt="{n} logo" loading="lazy">
         <h3>{n}</h3><p class="cab">{about}</p>
-        <a class="cmade" href="{work}"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="{work}"><small>{'What we are making' if prog else 'What we made'}</small><b>{'See the current preview' if prog else 'See the site we built'}</b><i aria-hidden="true">→</i></a>
         {'<span class="cprog"><i aria-hidden="true"></i>In progress</span>' if prog else (f'<a class="clive" href="{url}" target="_blank" rel="noopener">Their live site <b>{dom}</b> ↗</a>' if url else '')}</div>
-      <a class="cshot" href="{work}" aria-label="{n}: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com{work}</em></span><img src="{{{{ASSETS}}}}clients/{s}.jpg" alt="The {n} website we built" width="1200" height="750" loading="lazy"></a>
+      <a class="cshot" href="{work}" aria-label="{n}: {'see the current preview' if prog else 'see the site we built'}"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com{work}</em></span><img src="{{{{ASSETS}}}}clients/{s}-site.webp" alt="The {n} website{' we are building' if prog else ' we built'}" width="1600" height="1000" loading="lazy"></a>
     </article>''' for i, (s, n, dom, url, work, about, mono, prog) in enumerate(CLIENTS))
     rows += f'''<a class="cnext rv" href="{link('start')}"><b>Your business could be next.</b><span>Start your site →</span></a>'''
-    body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .1, "lry": .7, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
+    body = f'''<section class="ch pf-hero"{K({"lx": .27, "ly": 0, "ls": .5, "lrx": .14, "lry": .38, "dust": .5}, {"lx": 0, "ly": .3, "ls": .5})}>
   <div class="lslot r" aria-hidden="true"></div>
   <div class="wrap"><div class="col">
     <p class="k">Portfolio</p>
