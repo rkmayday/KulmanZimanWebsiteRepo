@@ -258,10 +258,12 @@ SV_CSS = r'''
 @media (hover:hover){.sr-b:hover .t{transform:translateX(14px);color:var(--rose)}}
 .sr-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
 .sr.open .sr-x{grid-template-rows:1fr}
-.sprev{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:190px;aspect-ratio:9/16;opacity:0;transform:translate(40px,-50%) scale(.6) rotate(-8deg);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.sprev.on{opacity:1;transform:translate(40px,-50%) scale(1) rotate(var(--rot,-4deg))}
+.sl{position:relative}
+.sprev{position:absolute;left:0;top:0;z-index:30;pointer-events:none;width:190px;aspect-ratio:9/16;opacity:0;transform:translateY(-50%) scale(.94);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.sprev.on{opacity:1;transform:translateY(-50%) scale(1)}
+.sprev.mv{transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1)}
 .spc{position:absolute;inset:0;border-radius:20px;background:var(--bg,#0b0b0b);color:var(--fg,#f6efe8);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);overflow:hidden;transition:background .3s,color .3s}
-.sprev{width:230px}
+.sprev{width:clamp(150px,15vw,220px)}
 .spi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .spv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}.spv.on{opacity:1}
 /* the YouTube player is drawn a little larger than the card so its title bar and buttons fall outside it */
@@ -290,7 +292,7 @@ SV_JS = r'''
     hoText.textContent=v===8?'Your full content team, from strategy to analytics, built to grow your sales. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
     hoBtn.textContent=v===8?'See the packages':'Start with your crew'}
   ho.addEventListener('input',hset);hset();
-  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0,px=0,py=0,cx=0,cy=0;
+  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0;
   function yt(v,c){return 'https://www.youtube-nocookie.com/embed/'+v+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&loop=1&playlist='+v+(c?'&controls=1':'&controls=0&disablekb=1')}
   $$('.sr').forEach(function(r,i){var b=$('.sr-b',r);
     b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
@@ -298,15 +300,14 @@ SV_JS = r'''
       sxv.insertAdjacentHTML('beforeend','<iframe src="'+yt(r.dataset.v,1)+'" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')});
     if(fine){r.addEventListener('pointerenter',function(){var v=r.dataset.v;clearTimeout(vt);spv.classList.remove('on');spv.innerHTML='';
         spi.src='/preview/lamenee-img/reels/'+v+'.webp';
-        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;sp.style.setProperty('--rot',(reduce?0:i%2?4:-4)+'deg');sp.classList.add('on');
+        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;var sr=sp.parentNode.getBoundingClientRect(),rr=r.getBoundingClientRect(),pr=$('.pl',r).getBoundingClientRect();
+        sp.classList.toggle('mv',sp.classList.contains('on'));sp.style.left=(pr.left-sr.left-24-sp.offsetWidth)+'px';sp.style.top=(rr.top-sr.top+$('.sr-b',r).offsetHeight/2)+'px';sp.classList.add('on');
         vt=setTimeout(function(){var f=document.createElement('iframe');f.src=yt(v,0);f.title='LAMENEE video';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
           f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'zs',channel:'widget'}),'*')}catch(e){}});spv.appendChild(f)},260)});
       r.addEventListener('pointerleave',function(){clearTimeout(vt);sp.classList.remove('on');vt=setTimeout(function(){spv.classList.remove('on');spv.innerHTML=''},350)})}});
   if(fine)addEventListener('message',function(e){var f=$('iframe',spv);if(!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
     var s=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(s===1)setTimeout(function(){if(f.parentNode)spv.classList.add('on')},250)});
   if(fine)setTimeout(function(){$$('.sr').forEach(function(r){new Image().src='/preview/lamenee-img/reels/'+r.dataset.v+'.webp'})},1500);
-  if(fine){addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(reduce){sp.style.left=px+'px';sp.style.top=py+'px'}},{passive:true});cx=px;cy=py;
-    if(!reduce)(function lp(){requestAnimationFrame(lp);cx+=(px-cx)*.16;cy+=(py-cy)*.16;sp.style.left=cx+'px';sp.style.top=cy+'px'})()}
   var svm=$('#svm'),ly=scrollY,sk=0;if(!reduce)(function sl(){requestAnimationFrame(sl);var d=scrollY-ly;ly=scrollY;sk+=(Math.max(-12,Math.min(12,d*.5))-sk)*.12;svm.style.setProperty('--skew',sk.toFixed(2)+'deg')})();
 '''
 
@@ -371,9 +372,6 @@ TL_JS = r'''
   var fb=$$('.filters button'),rcs=$$('.rc');
   fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var f=b.dataset.f;
     rcs.forEach(function(c,i){c.style.transitionDelay=(i*22)+'ms';c.classList.toggle('dim',f!=='all'&&c.dataset.c!==f)})})});
-  if(fine&&!reduce)rcs.forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.transitionDelay='0ms';
-      c.style.setProperty('--tx',(((e.clientX-r.left)/r.width-.5)*12).toFixed(2)+'deg');c.style.setProperty('--ty',((.5-(e.clientY-r.top)/r.height)*12).toFixed(2)+'deg')});
-    c.addEventListener('pointerleave',function(){c.style.setProperty('--tx','0deg');c.style.setProperty('--ty','0deg')})});
 '''
 
 # ================================================================ WORK

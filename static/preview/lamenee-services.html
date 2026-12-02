@@ -501,10 +501,12 @@ h1 .wd{display:inline-block;white-space:nowrap}
 @media (hover:hover){.sr-b:hover .t{transform:translateX(14px);color:var(--rose)}}
 .sr-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
 .sr.open .sr-x{grid-template-rows:1fr}
-.sprev{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:190px;aspect-ratio:9/16;opacity:0;transform:translate(40px,-50%) scale(.6) rotate(-8deg);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.sprev.on{opacity:1;transform:translate(40px,-50%) scale(1) rotate(var(--rot,-4deg))}
+.sl{position:relative}
+.sprev{position:absolute;left:0;top:0;z-index:30;pointer-events:none;width:190px;aspect-ratio:9/16;opacity:0;transform:translateY(-50%) scale(.94);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.sprev.on{opacity:1;transform:translateY(-50%) scale(1)}
+.sprev.mv{transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1)}
 .spc{position:absolute;inset:0;border-radius:20px;background:var(--bg,#0b0b0b);color:var(--fg,#f6efe8);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);overflow:hidden;transition:background .3s,color .3s}
-.sprev{width:230px}
+.sprev{width:clamp(150px,15vw,220px)}
 .spi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .spv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}.spv.on{opacity:1}
 /* the YouTube player is drawn a little larger than the card so its title bar and buttons fall outside it */
@@ -579,7 +581,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
     hoText.textContent=v===8?'Your full content team, from strategy to analytics, built to grow your sales. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
     hoBtn.textContent=v===8?'See the packages':'Start with your crew'}
   ho.addEventListener('input',hset);hset();
-  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0,px=0,py=0,cx=0,cy=0;
+  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0;
   function yt(v,c){return 'https://www.youtube-nocookie.com/embed/'+v+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&loop=1&playlist='+v+(c?'&controls=1':'&controls=0&disablekb=1')}
   $$('.sr').forEach(function(r,i){var b=$('.sr-b',r);
     b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
@@ -587,15 +589,14 @@ h1 .wd{display:inline-block;white-space:nowrap}
       sxv.insertAdjacentHTML('beforeend','<iframe src="'+yt(r.dataset.v,1)+'" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')});
     if(fine){r.addEventListener('pointerenter',function(){var v=r.dataset.v;clearTimeout(vt);spv.classList.remove('on');spv.innerHTML='';
         spi.src='/preview/lamenee-img/reels/'+v+'.webp';
-        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;sp.style.setProperty('--rot',(reduce?0:i%2?4:-4)+'deg');sp.classList.add('on');
+        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;var sr=sp.parentNode.getBoundingClientRect(),rr=r.getBoundingClientRect(),pr=$('.pl',r).getBoundingClientRect();
+        sp.classList.toggle('mv',sp.classList.contains('on'));sp.style.left=(pr.left-sr.left-24-sp.offsetWidth)+'px';sp.style.top=(rr.top-sr.top+$('.sr-b',r).offsetHeight/2)+'px';sp.classList.add('on');
         vt=setTimeout(function(){var f=document.createElement('iframe');f.src=yt(v,0);f.title='LAMENEE video';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
           f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'zs',channel:'widget'}),'*')}catch(e){}});spv.appendChild(f)},260)});
       r.addEventListener('pointerleave',function(){clearTimeout(vt);sp.classList.remove('on');vt=setTimeout(function(){spv.classList.remove('on');spv.innerHTML=''},350)})}});
   if(fine)addEventListener('message',function(e){var f=$('iframe',spv);if(!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
     var s=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(s===1)setTimeout(function(){if(f.parentNode)spv.classList.add('on')},250)});
   if(fine)setTimeout(function(){$$('.sr').forEach(function(r){new Image().src='/preview/lamenee-img/reels/'+r.dataset.v+'.webp'})},1500);
-  if(fine){addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(reduce){sp.style.left=px+'px';sp.style.top=py+'px'}},{passive:true});cx=px;cy=py;
-    if(!reduce)(function lp(){requestAnimationFrame(lp);cx+=(px-cx)*.16;cy+=(py-cy)*.16;sp.style.left=cx+'px';sp.style.top=cy+'px'})()}
   var svm=$('#svm'),ly=scrollY,sk=0;if(!reduce)(function sl(){requestAnimationFrame(sl);var d=scrollY-ly;ly=scrollY;sk+=(Math.max(-12,Math.min(12,d*.5))-sk)*.12;svm.style.setProperty('--skew',sk.toFixed(2)+'deg')})();
 
 })();
@@ -613,31 +614,8 @@ h1 .wd{display:inline-block;white-space:nowrap}
   window.lamSend=function(subject,data){var b={_subject:subject,_template:'table',_captcha:'false'};for(var k in data)b[k]=data[k];
     return fetch('https://formsubmit.co/ajax/partnerships@lamenee.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
       .then(function(r){return r.ok}).catch(function(){return false})};
-  if(!fine||reduce)return;
-  /* custom cursor: the same one as zimansites.com (a dot that inverts what it is over, a hollow ring over anything clickable) */
-  var cur=document.createElement('div'),html=document.documentElement,x=0,y=0,cx=0,cy=0,raf=0,on=false;cur.className='blend-cursor';cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
-  function tick(){cx+=(x-cx)*.4;cy+=(y-cy)*.4;cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';raf=Math.abs(x-cx)+Math.abs(y-cy)>.2?requestAnimationFrame(tick):0}
-  function show(v){if(v!==on){on=v;cur.classList.toggle('on',v);html.classList.toggle('blend-on',v)}}
-  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){cx=x;cy=y;show(true)}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
-  var HOT='a,button,summary,label,select,[role=button],.ft,.tcd,.ring-wrap,.pk,input[type=range],input[type=checkbox],input[type=radio]';
-  document.addEventListener('pointerover',function(e){var t=e.target instanceof Element?e.target:null;cur.classList.toggle('big',!!(t&&t.closest(HOT)));
-    cur.classList.toggle('text',!!(t&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]')))},{passive:true});
-  html.addEventListener('mouseleave',function(){show(false)});addEventListener('blur',function(){show(false)});
-  addEventListener('pointerdown',function(){cur.classList.add('down')},{passive:true});addEventListener('pointerup',function(){cur.classList.remove('down')},{passive:true});
-  /* hover glow: a soft rose light follows the pointer inside a box */
-  [].forEach.call(document.querySelectorAll('.ft,.opt,.card,.rc,.opt2,.pk,.role,.wd2,.dp,.press,.inc li'),function(b){b.classList.add('gl');if(getComputedStyle(b).position==='static')b.style.position='relative';
-    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)+'px');b.style.setProperty('--gy',(e.clientY-r.top)+'px')})});
-  /* smooth scrolling for mouse wheels and trackpads (computers only) */
-  var ty=scrollY,cy=scrollY,srun=false,mine=false;
-  function sstep(){cy+=(ty-cy)*.11;if(Math.abs(ty-cy)<.6){cy=ty;srun=false}mine=true;scrollTo(0,cy);if(srun)requestAnimationFrame(sstep)}
-  addEventListener('wheel',function(e){if(e.ctrlKey||document.documentElement.classList.contains('menu-open'))return;
-    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){var oy=getComputedStyle(n).overflowY;if((oy==='auto'||oy==='scroll')&&n.scrollHeight>n.clientHeight+1)return}
-    e.preventDefault();if(!srun){ty=cy=scrollY}var d=e.deltaY*(e.deltaMode===1?36:e.deltaMode===2?innerHeight:1);
-    ty=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,ty+d));if(!srun){srun=true;requestAnimationFrame(sstep)}},{passive:false});
-  addEventListener('scroll',function(){if(mine){mine=false;return}if(!srun){ty=cy=scrollY}},{passive:true});
-  /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){if(b.closest('.hero,.wz-nav')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
-    b.addEventListener('pointerleave',function(){b.style.transform=''})});
+  /* Ryder, Dec 2: nothing follows the mouse on this site: no custom cursor, no magnetic buttons, no pointer glows,
+     no smooth-scroll takeover. Normal pointer and normal scrolling. Hover effects stay put. */
 })();
 </script>
 <script>
