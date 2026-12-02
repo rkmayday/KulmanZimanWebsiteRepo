@@ -47,7 +47,11 @@
     const fields = { package: label, name: g('name'), email: g('email'), business: g('business') || '-', domain: g('domain') || 'Not sure yet',
       details: g('details'), _subject: 'New order - ' + label + ' - ' + (g('business') || g('name')), _replyto: g('email'), _template: 'table', _captcha: 'false' };
     let sent = false;
-    try {
+    try {   // our own backend first (whop-site/server/forms.js)
+      const r = await fetch('/api/form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'order', ...fields, _honey: g('_honey') }) });
+      sent = r.ok && (await r.json().catch(() => ({}))).ok === true;
+    } catch (err) { sent = false; }
+    if (!sent) try {   // fallback: FormSubmit
       const ctl = 'AbortController' in window ? new AbortController() : null, timer = ctl && setTimeout(() => ctl.abort(), 8000);
       const r = await fetch('https://formsubmit.co/ajax/ryder@zimansites.com', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fields), signal: ctl ? ctl.signal : undefined });

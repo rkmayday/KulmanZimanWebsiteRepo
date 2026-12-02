@@ -1,3 +1,4 @@
+import { form, whopWebhook } from './forms.js';
 // Whop hosting (Cloudflare Workers runtime): serve the static site at clean addresses.
 //   kulmanziman.com/about        -> about.html
 //   kulmanziman.com/ryderziman   -> ryderziman.html
@@ -30,6 +31,8 @@ export default {
     const g = path.match(/^\/(google[0-9a-f]{8,32}\.html)$/);
     if (g) return new Response('google-site-verification: ' + g[1], { headers: { 'content-type': 'text/html; charset=utf-8' } });
     if (path === '/api/reviews') return reviews(request);
+    if (path === '/api/form') return form(request, env);                 // our own form backend (forms.js)
+    if (path === '/api/whop-webhook') return whopWebhook(request, env);   // Whop: someone paid
     if (path.endsWith('.html')) {                                   // /about.html -> /about
       const clean = path === '/index.html' ? '/' : path.slice(0, -5);
       return Response.redirect(new URL(clean + url.search, url), 301);

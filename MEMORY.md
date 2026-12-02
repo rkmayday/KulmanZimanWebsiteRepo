@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v490).
+Last updated: Dec 2, 2026 (after v491).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 2, 2026 (after v490).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v490.**
+- **Latest version: v491.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -166,6 +166,7 @@ Last updated: Dec 2, 2026 (after v490).
 - v488 (Dec 2) Phones/tablets (html:not(.zh-fine)): the home demo row is a NATIVE sideways swipe with scroll-snap (no pin, no scripted transform); the bar follows the swipe. Desktop keeps the pinned scroll row. Ryder still saw lag after v487: never drive that row with JS on phones again.
 - v489 (Dec 2) Phones: the end ZS sat far above "Let's build yours" (the slot was 44vh tall, the ZS fits its width): at <=760px .zh-end-slot height is 84vw*.6.
 - v490 (Dec 2) ORDER FORM BACK: the redesign had dropped it (site.js + #order-modal were only on the old pages), so packages went straight to Whop checkout. build.py with_order() adds order_modal() + assets/zs-order.css + assets/zs-order.js to every new page (live and preview). Any whop.com/checkout link (Get started popup, Pricing, home) opens the form (name, email, business, domain, details) -> FormSubmit to ryder@zimansites.com -> then the Whop checkout; 'Skip & pay now' kept.
+- v491 (Dec 2) OWN BACKEND (Ryder asked for 1+2): whop-site/server/forms.js. POST /api/form (brief + order form) emails ryder@zimansites.com via Resend (reply-to = customer); 503 without RESEND_API_KEY and the page falls back to FormSubmit, so nothing is lost before setup. POST /api/whop-webhook verifies the Standard Webhooks signature (WHOP_WEBHOOK_SECRET, 5 min window), on payment.succeeded emails Ryder 'PAID: ...' and the customer a confirmation. No database yet (matching by buyer email). Setup still needed from Ryder: Resend account + verify zimansites.com, secrets RESEND_API_KEY / WHOP_WEBHOOK_SECRET (whop apps secrets set), webhook to https://zimansites.com/api/whop-webhook for payment.succeeded. Admin page (3) not built: plan is a password-protected page (secret only Ryder knows) or Whop login check on his user id.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
