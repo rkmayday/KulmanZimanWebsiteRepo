@@ -530,8 +530,11 @@ document.addEventListener('DOMContentLoaded', () => {{
     if (bad) {{ bad.focus(); bad.style.boxShadow = 'inset 0 0 0 1.5px #ff6b6b'; setTimeout(() => bad.style.boxShadow = '', 1600); return; }}
     const d = Object.fromEntries(new FormData(f)), btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     const text = `Name: ${{d.name}}\\nEmail: ${{d.email}}\\nBusiness: ${{d.business}}\\nIndustry: ${{d.industry}}\\nDomain: ${{d.domain}}\\n\\n${{d.message}}`;
-    try {{ const r = await fetch('https://formsubmit.co/ajax/' + mail, {{ method: 'POST', headers: {{ 'Content-Type': 'application/json', Accept: 'application/json' }}, body: JSON.stringify({{ _subject: 'Website brief: ' + (d.business || d.name), ...d }}) }});
-      if (!r.ok) throw 0; f.classList.add('ok'); f.reset(); }}
+    // never a long wait (Ryder, Dec 2: a test brief took over 100 s): the send keeps going in the background (keepalive) and
+    // after 6 s without an answer the visitor sees "sent"; only a real failure (no connection, or an error back) shows the fallback
+    try {{ const send = fetch('https://formsubmit.co/ajax/' + mail, {{ method: 'POST', keepalive: true, headers: {{ 'Content-Type': 'application/json', Accept: 'application/json' }}, body: JSON.stringify({{ _subject: 'Website brief: ' + (d.business || d.name), ...d }}) }});
+      const r = await Promise.race([send, new Promise(res => setTimeout(() => res('slow'), 6000))]);
+      if (r !== 'slow' && !r.ok) throw 0; f.classList.add('ok'); f.reset(); }}
     catch (err) {{ const s = encodeURIComponent('Website brief: ' + (d.business || d.name)), b = encodeURIComponent(text);
       document.getElementById('gm').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(mail) + '&su=' + s + '&body=' + b;
       document.getElementById('ma').href = 'mailto:' + mail + '?subject=' + s + '&body=' + b; f.classList.add('fail'); }}

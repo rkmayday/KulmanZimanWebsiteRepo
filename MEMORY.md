@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v495).
+Last updated: Dec 2, 2026 (after v496).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 2, 2026 (after v495).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v495.**
+- **Latest version: v496.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -170,6 +170,7 @@ Last updated: Dec 2, 2026 (after v495).
 - v493 (Dec 2) Ryder page: the card + text are ONE centred box (Ryder: left edge of the photo to the rightmost letter of the text must be centred): at >=761px .rz1 is grid-template-columns:auto minmax(0,max-content) with justify-content:center, so the text column (and the dark fade behind it) is only as wide as the text. Measured: left gap = right gap (±1px) at 800-2400px.
 - v494 (Dec 2) Save contact fixed (Ryder: 'ain't work'): live zimansites.com serves /ryder-ziman.vcf as application/octet-stream with no download header (the worker's .vcf branch is NOT running on live; also /about.html does not redirect and /api/reviews gives 502, so Whop serves static files without server/index.js). zs-draft-page.js now intercepts clicks on a[href$="ryder-ziman.vcf"], fetches it and downloads a text/vcard Blob named 'Ryder Ziman.vcf'. TODO: find out why the worker isn't running on Whop.
 - v495 (Dec 2) Mouse vanished over dropdowns (About brief Industry select): the custom cursor's 'text' class (opacity 0) included select, while the native cursor is hidden there (only inputs/textareas get cursor:text). select removed from the text list in zs-draft-page.js, so it shows the hollow ring like other clickable things.
+- v496 (Dec 2) Brief took 100+ s to send (Ryder's test): FormSubmit answered slowly and the brief had no time limit. Now the send uses keepalive and races a 6 s timer; slow = show 'sent' (the request finishes in the background); only a real error shows the Gmail/mail fallback. (The order form already aborts at 8 s, then sendBeacon, then checkout.) If FormSubmit stays slow, consider a different form service.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
