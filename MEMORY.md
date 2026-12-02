@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v465).
+Last updated: Dec 2, 2026 (after v466).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 2, 2026 (after v465).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v465.**
+- **Latest version: v466.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -140,6 +140,7 @@ Last updated: Dec 2, 2026 (after v465).
 - v463 (Dec 2) LAMENEE: **NOTHING FOLLOWS THE MOUSE, EVER** (Ryder, furious: 'I CANT EVEN CLICK ON A SINGLE BUTTON EVERYTHING FOLLOWS MY FUCKING MOUSE'). Removed for good: the custom blend cursor (normal pointer now), magnetic buttons, pointer-following rose glows, the wheel smooth-scroll takeover, the Talent card tilt. The Services video card no longer trails the cursor: it sits still beside the hovered row, just left of its + button. Only the Talent ring still turns, and only while dragged. This overrides the v423/v426 notes that wanted a custom cursor and glows. Same rule as Ironpath: no mouse-following or magnetic effects on any site unless Ryder asks.
 - v464 (Dec 2) LAMENEE Home: (1) scrolling back up made the reel cards jump: the even columns run in reverse, and unfreezing restarted them at the mirrored point; freeze() now uses 1-fr for reversed columns (tested: 0-1 px). (2) Opening scroll shorter: .hero 204svh -> 166svh (Ryder: too long once smooth scroll was removed). Disk filled up from 205 old package folders (scratchpad/ziman-sites-vNNN, ~49 MB each): every so often delete all but the last few, with a script of literal rm lines.
 - v465 (Dec 2) LAMENEE Services: the hover VIDEO CARD FOLLOWS THE MOUSE again, like Sports Culture's show previews (Ryder asked): fixed card, eases after the pointer (.15), 30px right of it, tilt -3deg, pointer-events none. This is the ONE exception to v463's rule; the cursor, buttons, glows, scrolling and Talent cards stay still.
+- v466 (Dec 2) BUILDER LAKE (lead: MJ, CEO, builderlake.com; Ryder promised a FREE landing page preview, 'make it mindblowing, interactive as shit'). Live at /preview/builderlake (clients/builderlake/page.html, one file, inline CSS/JS; `python3 clients/builderlake/make.py` copies it to static/preview/builderlake.html). They are a US web/app/CRM agency (WordPress site); pitch: first custom website visual in under 48 hours; brand electric violet #6000f0 + black + lavender; logo files cut from theirs into static/preview/builderlake-img (logo, logo-white, mark). Contact on their site: +1 689 220 5921, hello@builderlake.com. Sections: hero = a perspective 'lake' of 3D violet blocks on canvas that waves, ripples where you tap, and rises into their logo mark or '48h' (switch: Logo / 48h / Calm; auto-alternates); 'Build my vision' live builder (type a business name, pick industry/look/layout, Build it runs a 0-48 hour build and the mock site goes live); services as a circuit board (8 nodes, pulse into the logo chip); process week by week (sticky Week counter); Keith Sellers case study (their real one: calendar sync demo for 13 properties, drag-a-job cleaner portal, his real quote); industries with a request moving through each workflow; how we're different; Human + AI stack hub (tap tools to connect); numbers (100+ projects, 48h, 13, 5); contact with a 48:00:00 clock that starts on send (form is a preview). NOT used: their 3 generic testimonials (Mike Reynolds HVAC, Sarah Lawson legal, Tyler Kim Kova Apparel) and the Trustpilot/Google Partner/ISO/Microsoft badges (could not verify). Nothing follows the mouse. scrolltide.co (paid template library) was used only as inspiration; no code copied. Not in the Claude preview artifact (real company).
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
