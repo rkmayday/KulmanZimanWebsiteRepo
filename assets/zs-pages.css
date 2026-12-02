@@ -103,9 +103,10 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 /* ---------- Portfolio: a tunnel you fly through ---------- */
 .tn{position:relative;height:calc(var(--vh,1vh) * 480);margin-top:40px;width:100vw;margin-left:calc(50% - 50vw)}
 .tn-pin{position:sticky;top:0;height:calc(var(--vh,1vh) * 100);overflow:hidden}
-.tn-view{position:absolute;inset:0;perspective:620px;perspective-origin:50% 46%}
+.tn-view{position:absolute;inset:0}
 .tn-glow{position:absolute;left:50%;top:46%;width:46vmin;height:46vmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,155,255,.55),rgba(40,80,220,.18) 45%,transparent);filter:blur(2px)}
-.tn-world{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+.tn-world{position:absolute;left:50%;top:46%;width:0;height:0}
+.tn-ring,.tn-p{transform-origin:0 0}   /* each carries its own perspective(), around the world's point (the vanishing point) */
 .tn-ring{position:absolute;left:0;top:0;border:1px solid rgba(120,150,255,.28);border-radius:12px;box-shadow:0 0 24px -6px rgba(80,120,255,.35),inset 0 0 24px -8px rgba(80,120,255,.3)}
 .tn-p{position:absolute;left:0;top:0;display:block;border-radius:14px;overflow:hidden;background:#0a1230;text-decoration:none;color:#fff;
   box-shadow:0 0 0 1px rgba(170,192,255,.38),0 30px 70px -30px rgba(0,0,0,.95),0 0 70px -20px rgba(60,100,255,.55);transition:box-shadow .35s}
@@ -232,4 +233,22 @@ body[data-page] input[type=range]{transition:filter .25s}
   body[data-page] input[type=range]:hover{filter:drop-shadow(0 0 10px rgba(110,145,255,.75))}
   .ask-bar button:hover{transform:scale(1.07);box-shadow:0 0 0 5px rgba(77,111,224,.3),0 0 24px rgba(90,130,255,.7)}
   .lg-rail a.on:hover{background:rgba(40,72,190,.3)}
+}
+/* Affiliates (Ryder, Dec 2: "super bare, no boxes are interactive, the boxes are touching"): grids with space between the
+   boxes, a navy tint, and every box lifts and glows navy under the mouse (also the boxes on Help and Legal) */
+body[data-page] .carry .stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body[data-page] .carry .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:980px){body[data-page] .carry .stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){body[data-page] .carry .two-col{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){body[data-page] .carry .stats4{grid-template-columns:minmax(0,1fr)}}
+body[data-page] .carry .two-col + *,body[data-page] .carry .stats4 + *{margin-top:16px}
+body[data-page] .carry .stat,body[data-page] .carry .box,body[data-page] .carry .calc,body[data-page] .carry .timeline li{
+  background:linear-gradient(180deg,rgba(20,38,96,.34),rgba(7,13,34,.55));box-shadow:inset 0 0 0 1px rgba(120,150,255,.2);
+  transition:box-shadow .35s,translate .35s cubic-bezier(.2,.8,.2,1)}
+body[data-page] .carry .stat b,body[data-page] .carry .stat strong{text-shadow:0 0 28px rgba(90,130,255,.45)}
+body[data-page] .carry .box .ticks li{border-radius:14px;transition:background .25s,box-shadow .25s}
+@media (hover:hover){
+  body[data-page] .carry .stat:hover,body[data-page] .carry .box:hover,body[data-page] .carry .calc:hover,body[data-page] .carry .timeline li:hover{
+    translate:0 -3px;box-shadow:inset 0 0 0 1px rgba(150,175,255,.55),0 0 0 1px rgba(77,111,224,.22),0 26px 60px -28px rgba(61,99,232,.85)}
+  body[data-page] .carry .box .ticks li:hover{background:rgba(61,99,232,.16);box-shadow:inset 0 0 0 1px rgba(150,175,255,.4)}
 }

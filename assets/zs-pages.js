@@ -103,11 +103,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const tick = () => { const r = tn.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - H)), z = p * (ps.length + .6) * D;
       let best = -1, bd = 1e9;
       ps.forEach((el, k) => { const dz = el._z + z, ahead = -dz, op = clamp((ahead - 40) / 300) * clamp(1 - (ahead - D * 3.4) / (D * 1.6));
-        el.style.transform = `translate3d(${(el._x - pw / 2).toFixed(1)}px,${(el._y - ph / 2).toFixed(1)}px,${dz.toFixed(1)}px) rotateY(${el._ry}deg)`;
+        el.style.transform = `perspective(620px) translate3d(${el._x.toFixed(1)}px,${el._y.toFixed(1)}px,${dz.toFixed(1)}px) rotateY(${el._ry}deg) translate(${(-pw / 2).toFixed(1)}px,${(-ph / 2).toFixed(1)}px)`;
+        el.style.zIndex = Math.round(20000 + dz);   // each panel has its own perspective (Safari flattened the shared 3D): nearer ones on top
         el.style.opacity = op.toFixed(3); el.style.visibility = op < .01 ? 'hidden' : '';
         if (ahead > 160 && ahead < bd) { bd = ahead; best = k; } });
       rings.forEach(el => { const dz = el._z + z, ahead = -dz, op = clamp((ahead - 20) / 400) * clamp(1 - (ahead - D * 4) / (D * 2)) * .9;
-        el.style.transform = `translate3d(${-parseFloat(el.style.width) / 2}px,${-parseFloat(el.style.height) / 2}px,${dz.toFixed(1)}px)`; el.style.opacity = op.toFixed(3); });
+        el.style.transform = `perspective(620px) translate3d(${-parseFloat(el.style.width) / 2}px,${-parseFloat(el.style.height) / 2}px,${dz.toFixed(1)}px)`; el.style.zIndex = Math.round(20000 + dz); el.style.opacity = op.toFixed(3); });
       show(best < 0 ? ps.length - 1 : best); };
     addEventListener('resize', () => { lay(); tick(); }); addEventListener('zs:remeasure', () => { lay(); tick(); });
     lay(); onScroll(tick);
