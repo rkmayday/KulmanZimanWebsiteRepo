@@ -11,7 +11,10 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.67.0",
     "@whop/cli": "0.34.1",
-    "vite": "6.3.5",
+    "vite": "6.4.6",
     "wrangler": "4.158.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
