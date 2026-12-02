@@ -136,22 +136,93 @@ def whop(w, h, zs_h, wm_h, tg, wh, gap, seed):
     return w, h, page(w, h, body, seed, 50, 45)
 
 
+PCSS = """<style>
+.pk{position:absolute;left:110px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:2}
+.pk .brand{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.pk h1{font:800 122px/.9 "Inter Tight",system-ui,sans-serif;letter-spacing:-.05em;margin-left:-6px;
+  background:linear-gradient(118deg,#fff 0 40%,#c9d5ff 47%,#fff 53%,#b4c4ff 85%);-webkit-background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(93,132,255,.45))}
+.pk .scope{font:600 38px "Inter Tight",system-ui,sans-serif;color:#fff;letter-spacing:-.02em}
+.pk .best{font:500 24px/1.4 "Inter Tight",system-ui,sans-serif;color:rgba(200,212,255,.62);max-width:560px}
+.pk .price{display:flex;align-items:baseline;gap:16px;margin-top:18px}
+.pk .price b{font:800 96px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.04em;color:#fff}
+.pk .price span{font:600 18px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fb4ff}
+.pk .foot{font:500 22px "Inter Tight",system-ui,sans-serif;color:rgba(220,228,255,.62);margin-top:10px}
+.pk .foot b{color:#fff;font-weight:600}
+.stack{position:absolute;z-index:1;transform:scale(.82);transform-origin:100% 50%}
+.win{position:absolute;width:520px;height:340px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(26,40,110,.96),rgba(9,14,44,.97));
+  box-shadow:inset 0 0 0 1.5px rgba(150,175,255,.45),0 30px 80px rgba(0,0,0,.55),0 0 50px rgba(61,99,232,.25)}
+.win .bar{height:42px;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(120,150,255,.12);border-bottom:1px solid rgba(150,175,255,.25)}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:rgba(170,190,255,.45)}
+.win .bar span{margin-left:12px;font:600 15px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#cfd9ff}
+.win .body{padding:28px 30px;display:flex;flex-direction:column;gap:14px}
+.win .l{height:14px;border-radius:7px;background:rgba(170,190,255,.22)}
+.win .h{height:30px;width:62%;border-radius:8px;background:linear-gradient(90deg,#fff,#b9c8ff);opacity:.9}
+.win .row{display:flex;gap:14px;margin-top:10px}
+.win .row div{flex:1;height:86px;border-radius:12px;background:rgba(93,132,255,.18);box-shadow:inset 0 0 0 1px rgba(150,175,255,.25)}
+.win .btn{width:150px;height:34px;border-radius:17px;background:#5d84ff;box-shadow:0 0 20px rgba(93,132,255,.7);margin-top:4px}
+.count{position:absolute;font:600 17px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#9fb4ff;white-space:nowrap}
+</style>"""
+
+
+def product(name, price, scope, best, pages, seed):
+    w, h = 1600, 900
+    n = len(pages)
+    dx, dy = 52, -46                                  # each page sits a step back and up, like the logo's trail
+    cw, ch = 520 + dx * (n - 1), 340 - dy * (n - 1)
+    left, top = 1600 - 90 - cw, (h - ch) / 2 + 10
+    wins = []
+    for i in range(n - 1, -1, -1):                    # back pages first
+        x, y = i * dx, ch - 340 + i * dy
+        fade = 1 - i * .1
+        wins.append(f'<div class="win" style="left:{x}px;top:{y}px;opacity:{fade:.2f}">'
+                    f'<div class="bar"><i></i><i></i><i></i><span>{pages[i]}</span></div>'
+                    '<div class="body"><div class="h"></div><div class="l" style="width:86%"></div><div class="l" style="width:70%"></div>'
+                    '<div class="row"><div></div><div></div><div></div></div><div class="btn"></div></div></div>')
+    label = "1 page" if n == 1 else f"Up to {n} pages"
+    body = PCSS + big(300, -80, 860) + f"""
+<div class="stack" style="left:{left:.0f}px;top:{top:.0f}px;width:{cw}px;height:{ch}px">{''.join(wins)}
+  <div class="count" style="left:0;top:{ch + 26}px">{label}{('<span class="dot"></span>' + ' / '.join(pages)) if n <= 3 else ''}</div></div>
+<div class="pk">
+  <div class="brand">{logo(56)}<img class="wm" src="file://{WORD}" style="height:26px;width:auto"></div>
+  <span class="pill" style="--pl:15px"><i></i>Ziman Sites package</span>
+  <h1>{name}</h1>
+  <div class="scope">{scope}</div>
+  <div class="best">{best}</div>
+  <div class="price"><b>${price}</b><span>one-time</span></div>
+  <div class="foot"><b>Built by hand</b><span class="dot"></span>zimansites.com</div>
+</div>"""
+    return w, h, page(w, h, body, seed, 70, 45)
+
+
 JOBS = {
     "linkedin-ryder-ziman.png": person("Ryder Ziman", "CEO &amp; Founder", 1),
     "linkedin-charlie-lambrou.png": person("Charlie Lambrou", "Head of Affiliates", 2),
     "linkedin-company.png": company(),
     "whop-banner-3x1.png": whop(1500, 500, 250, 44, 36, 22, 64, 3),
     "whop-banner-16x9.png": whop(1600, 900, 300, 48, 40, 24, 70, 4),
+    # one image per Whop product (the three packages, same facts as build.py PACKAGES)
+    "whop-product-starter.png": product("Starter", 284, "1-page interactive website",
+        "A single page that introduces your business and gets people in touch.", ["Home"], 11),
+    "whop-product-professional.png": product("Professional", 568, "2-3-page interactive website",
+        "A home page plus your services and a contact or booking page.", ["Home", "Services", "Contact"], 12),
+    "whop-product-premium.png": product("Premium", 994, "4-7-page interactive website",
+        "A full business site: services, about, gallery, pricing and more.",
+        ["Home", "Services", "About", "Gallery", "Pricing", "FAQ", "Contact"], 13),
 }
+import os, sys
+ONLY = sys.argv[1:]                     # e.g. make-banners.py whop-product   (only files whose name contains it)
+if ONLY: JOBS = {k: v for k, v in JOBS.items() if any(o in k for o in ONLY)}
 
 tmp = OUT / "_html"; tmp.mkdir(exist_ok=True)
 jobs = []
 for name, (w, h, html) in JOBS.items():
     f = tmp / (name + ".html"); f.write_text(html)
-    jobs.append({"html": str(f), "png": str(OUT / name), "w": w, "h": h})
+    jobs.append({"html": str(f), "png": str(OUT / name), "w": w, "h": h, "s": 2.4 if "product" in name else 4})
 js = """const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const jobs = %s;
-  for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: 4 })).newPage();
+  for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: j.s })).newPage();
     await p.goto('file://' + j.html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: j.png }); console.log('wrote', j.png.split('/').pop()); }
   await b.close(); })();""" % json.dumps(jobs)
