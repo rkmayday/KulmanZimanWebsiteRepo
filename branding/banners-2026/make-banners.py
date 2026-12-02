@@ -96,7 +96,7 @@ def beams(w, xs):
 
 def person(name, title, seed):
     w, h = 1584, 396
-    body = big(-50, -95, 590) + f"""
+    body = big(10, -14, 424) + f"""
 <div class="c" style="right:86px;top:0;bottom:0;gap:46px;--tg:30px;--wh:21px;--pl:12px">
   {logo(118)}
   <div class="txt" style="gap:16px">
@@ -110,7 +110,7 @@ def person(name, title, seed):
 
 def company():
     w, h = 1128, 191
-    body = big(-30, -58, 305) + f"""
+    body = big(6, -8, 206) + f"""
 <div class="c" style="right:64px;top:0;bottom:0;gap:30px;--tg:19px;--wh:13.5px">
   {logo(68)}
   <div class="txt" style="gap:10px">
@@ -123,7 +123,7 @@ def company():
 
 
 def whop(w, h, zs_h, wm_h, tg, wh, gap, seed):
-    body = big(round(w * .5), round(-h * .1), round(h * 1.2)) + f"""
+    body = big(round(w - min(h * .96, w * .5 / 1.7236) * 1.6), round((h - min(h * .96, w * .5 / 1.7236)) / 2), round(min(h * .96, w * .5 / 1.7236))) + f"""
 <div class="c" style="inset:0;justify-content:center;gap:{gap}px;--tg:{tg}px;--wh:{wh}px;--pl:{round(wh * .6)}px">
   {logo(round(zs_h * .56))}
   <div class="txt" style="gap:{round(gap * .4)}px">
