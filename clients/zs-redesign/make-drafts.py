@@ -440,14 +440,26 @@ ABOUT_CSS = '''
 .mailbox{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 14px 14px 18px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
 .mailbox a{font-weight:700;text-decoration:none;flex:1;min-width:0;overflow-wrap:anywhere}
 .mailbox .btn{height:40px;padding:0 16px;font-size:13px}
-.brief{padding:clamp(22px,3vw,32px);border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px}
+/* the brief: the same finish as the back of Ryder's card (navy-black, a navy glow, fine brushed lines, a navy edge), and every box
+   reacts: a navy edge and glow under the mouse, a navy ring while you type, and its label lights up (Ryder, Dec 2) */
+.brief{padding:clamp(22px,3vw,32px);border-radius:28px;display:grid;gap:14px;
+  background:radial-gradient(120% 70% at 100% 0%,rgba(61,99,232,.3),rgba(61,99,232,0) 58%),radial-gradient(90% 60% at 0% 100%,rgba(29,58,143,.26),rgba(29,58,143,0) 62%),linear-gradient(165deg,#0c1226,#060914 55%,#04060d);
+  box-shadow:0 0 0 1px rgba(140,165,255,.28),inset 0 1px 0 rgba(255,255,255,.1),0 40px 90px -40px rgba(0,0,0,.9),0 0 80px -40px rgba(61,99,232,.55)}
+.brief::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
+.brief > :not(.env-stage){position:relative}
 .brief .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media (max-width:560px){.brief .two{grid-template-columns:minmax(0,1fr)}}
-.brief label{display:grid;gap:7px;font:600 .85rem var(--d)}
-.brief input,.brief select,.brief textarea{width:100%;padding:14px 16px;border:0;border-radius:14px;font:500 15px var(--d);color:#fff;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
+.brief label{display:grid;gap:7px;font:600 .85rem var(--d);transition:color .25s}
+.brief label:focus-within{color:#b9c8ff}
+.brief input,.brief select,.brief textarea{width:100%;padding:14px 16px;border:0;border-radius:14px;font:500 15px var(--d);color:#fff;-webkit-appearance:none;appearance:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(7,11,26,.9),rgba(4,6,14,.94));box-shadow:inset 0 0 0 1px rgba(130,155,255,.22),inset 0 1px 0 rgba(255,255,255,.04);transition:box-shadow .25s}
+.brief select{padding-right:46px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%239fb4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center/16px no-repeat,repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(7,11,26,.9),rgba(4,6,14,.94))}
+.brief input::placeholder,.brief textarea::placeholder{color:rgba(200,212,255,.38)}
+.brief input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:inset 0 0 0 1px rgba(130,155,255,.22),inset 0 0 0 100px #070b18}
+@media (hover:hover){.brief input:hover,.brief select:hover,.brief textarea:hover{box-shadow:inset 0 0 0 1px rgba(150,175,255,.6),0 0 26px -10px rgba(61,99,232,.9)}}
 .brief select option{color:#000}
 .brief textarea{min-height:120px;resize:vertical}
-.brief input:focus,.brief select:focus,.brief textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px #fff,0 0 30px -10px #fff}
+.brief input:focus,.brief select:focus,.brief textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px #7f9bff,0 0 0 4px rgba(61,99,232,.22),0 0 34px -10px rgba(61,99,232,.9)}
 .brief .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .brief small{color:var(--mut);font-size:.82rem}
 .brief .msg{display:none;padding:14px 16px;border-radius:14px;font-size:.92rem;box-shadow:inset 0 0 0 1px var(--line)}
