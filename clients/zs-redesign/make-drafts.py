@@ -367,7 +367,7 @@ def portfolio():
   </div></div>
 </section>
 
-<section class="grid-sec wrap" id="demos"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
+<section class="grid-sec wrap" id="demos"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "dust": .35}, at='top')}>
   <p class="k" style="display:flex;justify-content:center">All demos</p>
   <h2 style="margin-top:14px" data-split>Now see all of them.</h2>
   <p class="lede">Each one-page demo is exactly what you get with the Starter package. Joule shows what a full Premium site can be.</p>
