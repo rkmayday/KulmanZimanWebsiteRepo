@@ -52,9 +52,12 @@ void main(){
   float corner = abs(uv.y - .02 + H / D);
   c += vec3(.16, .3, .86) * .18 * exp(-corner * F * .02) * smoothstep(0., .25, A);
   c += vec3(.05, .1, .34) * .55 * exp(-length(uv) * 2.4);
-  // the text keeps a calm backdrop
-  float td = max(max(TR.x - fc.x, fc.x - TR.z), max(TR.y - fc.y, fc.y - TR.w));
-  c *= mix(.18, 1., smoothstep(-30. * DP, 90. * DP, td));
+  // the card and the text keep a calm backdrop: a rounded shape that fades out over a long, soft edge, never a box
+  // (Ryder, Dec 2: 'make the black box fade better so it doesn't look so boxy')
+  vec2 bc = (TR.xy + TR.zw) * .5, bh = (TR.zw - TR.xy) * .5 + 36. * DP;
+  float br = min(bh.x, bh.y) * .62; vec2 qq = abs(fc - bc) - (bh - br);
+  float sd = length(max(qq, 0.)) + min(max(qq.x, qq.y), 0.) - br;
+  c *= mix(.2, 1., smoothstep(-80. * DP, 190. * DP, sd));
   c += (hash2(fc + floor(T * 24.) * 17.) - .5) * .022;               // film grain
   vec2 v = fc / R - .5; c *= 1. - .7 * dot(v, v);                    // vignette
   gl_FragColor = vec4(max(c, 0.), 1.);

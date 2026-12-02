@@ -222,7 +222,12 @@ document.addEventListener('DOMContentLoaded', () => {
       hs.forEach(h => { h.style.scrollMarginTop = (navh() + 70) + 'px'; });
       as.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: hs[i].getBoundingClientRect().top + scrollY - navh() - (innerWidth < 1260 ? 74 : 30), behavior: reduce ? 'auto' : 'smooth' }); }));
       let act = -1;
-      onScroll(() => { const line = innerHeight * .32, tops = hs.map(h => h.getBoundingClientRect().top), cb = carry.getBoundingClientRect();
+      onScroll(() => { const tops = hs.map(h => h.getBoundingClientRect().top), cb = carry.getBoundingClientRect();
+        // the reading line sits a third of the way down; near the end of the page it slides down to the end of the text,
+        // so the last sections are always reached and their bars fill (Ryder, Dec 2: Disclaimer and Contact never got a bar)
+        const base = innerHeight * .32, rem = document.documentElement.scrollHeight - (scrollY + innerHeight);
+        const toEnd = Math.max(clamp(1 - rem / (innerHeight * .5)), clamp((innerHeight - cb.bottom) / (innerHeight * .55)));
+        const line = base + Math.max(0, cb.bottom - base) * toEnd;
         rail.classList.toggle('on', tops[0] < innerHeight * .85 && cb.bottom > innerHeight * .3);
         let a = 0; tops.forEach((t, i) => { if (t < line) a = i; });
         as.forEach((el, i) => { const start = tops[i], end = i + 1 < tops.length ? tops[i + 1] : cb.bottom; el.style.setProperty('--p', clamp((line - start) / Math.max(1, end - start)).toFixed(3)); });
