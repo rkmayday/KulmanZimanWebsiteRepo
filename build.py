@@ -529,6 +529,18 @@ def bust(html):
     return re.sub(r'(/assets/[\w./-]+\.(?:css|js|jpg|jpeg|png|webp|svg))"', fix, html)
 
 
+def with_order(html, base):
+    """The new pages get the order form before checkout (Ryder, Dec 2: a package went straight to checkout, no form)."""
+    import hashlib
+    if 'id="order-modal"' in html:
+        return html
+    v = lambda n: hashlib.md5((ROOT / "assets" / n).read_bytes()).hexdigest()[:8]
+    add = (order_modal() + f'<link rel="stylesheet" href="{base}assets/zs-order.css?v={v("zs-order.css")}">\n'
+           f'<script src="{base}assets/zs-order.js?v={v("zs-order.js")}" defer></script>\n')
+    i = html.rfind("</body>")
+    return html[:i] + add + html[i:] if i >= 0 else html + add
+
+
 # The new home (samples/zs-home, Dec 2): "preview" = the Claude preview opens on it, linked to every page; "live" = it is
 # the home page on zimansites.com too (set this when Ryder says publish); "off" = not used.
 NEW_HOME = "live"
@@ -615,6 +627,7 @@ def build(preview=False, theme="royal"):
             html = html[:vp.end()] + seo + html[vp.end():] if vp else html.replace("<head>", "<head>" + seo, 1)   # after charset and viewport
             for l2, d2 in LINKS(LSWAP):
                 html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + ("" if mm.group(2) == '"' else "") + mm.group(2) if mm.group(2) == '#' else 'href="' + ("/" if l2 == "index" else "/" + l2) + '"', html)
+            html = with_order(html, "/")
             (out_dir / f"{live}.html").write_text(html)
             print("live", live, "<-", draft)
     # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
@@ -637,6 +650,7 @@ def build(preview=False, theme="royal"):
             html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="https://zimansites.com/work/\1" target="_blank" rel="noopener"', html)
             html = re.sub(r'href="/preview/([a-z0-9-]+)"', r'href="https://zimansites.com/preview/\1" target="_blank" rel="noopener"', html)   # the in-progress clients' current previews, likewise   # the copies are not put in the Claude preview (they are real companies' sites): the links open them on zimansites.com
             html = re.sub(r'href="([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="samples/{m.group(1)}.html{m.group(2) or ""}"' if m.group(1) in demos else m.group(0), html)
+            html = with_order(html, "")
             if live == "index" and PREVIEW_SHELL:   # the home is home.html, a page like the others; index.html is the frame holder (below)
                 (out_dir / "home.html").write_text(html)
                 continue
