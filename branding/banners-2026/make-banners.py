@@ -1,4 +1,4 @@
-"""New Ziman Sites banners (Dec 2): the navy look of the new site, with the real block ZS from the home page.
+"""New Ziman Sites banners (Dec 2): the navy look of the new site, with a ZS app-icon badge (not the home animation).
 
     python3 branding/banners-2026/make-banners.py
     (needs dist-mono built and served at http://localhost:8765, and node + playwright)
@@ -49,7 +49,10 @@ html,body{{width:{w}px;height:{h}px;overflow:hidden;background:#03050c}}
 .dust i{{position:absolute;border-radius:50%}}
 .beam{{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(120,150,255,0),rgba(120,150,255,.22),rgba(120,150,255,0))}}
 .c{{position:absolute;display:flex;align-items:center}}
-.zs{{display:block;filter:drop-shadow(0 0 30px rgba(61,99,232,.55))}}
+.zs{{width:var(--z);height:var(--z);flex:none;border-radius:calc(var(--z)*.26);position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(130% 100% at 25% 0%,#5878ff,#2341b8 45%,#0c1650 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(170,195,255,.4),inset 0 -20px 40px rgba(3,6,30,.45),0 24px 70px rgba(40,80,255,.5),0 0 0 calc(var(--z)*.07) rgba(93,132,255,.09),0 0 0 calc(var(--z)*.14) rgba(93,132,255,.04)}}
+.zs::before{{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px);background-size:calc(var(--z)*.075) calc(var(--z)*.075);-webkit-mask:linear-gradient(160deg,#000,transparent 70%)}}
+.zs::after{{content:"";position:absolute;left:-30%;top:-60%;width:160%;height:90%;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));transform:rotate(-12deg)}}
+.zs span{{position:relative;z-index:1;font:800 calc(var(--z)*.47)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.07em;margin-left:-.07em;background:linear-gradient(180deg,#fff 30%,#bfcdff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(5,10,60,.45))}}
 .txt{{display:flex;flex-direction:column}}
 .wm{{display:block;filter:brightness(0) invert(1)}}
 .tag{{font:600 var(--tg) "Inter Tight",system-ui,sans-serif;color:#fff;letter-spacing:-.02em}}
@@ -72,7 +75,7 @@ def person(name, title, seed):
     w, h = 1584, 396
     body = beams(w, [(.36, .5), (.52, .8), (.97, .6)]) + f"""
 <div class="c" style="right:86px;top:0;bottom:0;gap:46px;--tg:30px;--wh:21px;--pl:12px">
-  <img class="zs" src="file://{BLOCKS}" style="height:190px">
+  <div class="zs" style="--z:148px"><span>ZS</span></div>
   <div class="txt" style="gap:16px">
     <img class="wm" src="file://{WORD}" style="height:31px;width:auto;align-self:flex-start">
     <div class="tag">Custom websites, <span>built by hand.</span></div>
@@ -86,7 +89,7 @@ def company():
     w, h = 1128, 191
     body = beams(w, [(.4, .5), (.98, .5)]) + f"""
 <div class="c" style="right:64px;top:0;bottom:0;gap:30px;--tg:19px;--wh:13.5px">
-  <img class="zs" src="file://{BLOCKS}" style="height:104px">
+  <div class="zs" style="--z:81px"><span>ZS</span></div>
   <div class="txt" style="gap:10px">
     <img class="wm" src="file://{WORD}" style="height:20px;width:auto;align-self:flex-start">
     <div class="tag">Custom websites, <span>built by hand.</span></div>
@@ -99,7 +102,7 @@ def company():
 def whop(w, h, zs_h, wm_h, tg, wh, gap, seed):
     body = beams(w, [(.12, .45), (.88, .45)]) + f"""
 <div class="c" style="inset:0;justify-content:center;gap:{gap}px;--tg:{tg}px;--wh:{wh}px;--pl:{round(wh * .6)}px">
-  <img class="zs" src="file://{BLOCKS}" style="height:{zs_h}px">
+  <div class="zs" style="--z:{round(zs_h * .72)}px"><span>ZS</span></div>
   <div class="txt" style="gap:{round(gap * .4)}px">
     <span class="pill"><i></i>Web design studio</span>
     <img class="wm" src="file://{WORD}" style="height:{wm_h}px;width:auto;align-self:flex-start">
