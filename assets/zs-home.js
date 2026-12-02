@@ -43,6 +43,15 @@
   };
   let uq = 0; addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; ui(); }); }, { passive: true });
   track && track.addEventListener('scroll', ui, { passive: true });
+  const more = $('.zh-more'), mn = $('.zh-n');
+  if (more && mn) {
+    let ct = 0;
+    const fan = on => { if (more.classList.contains('open') === on) return; more.classList.toggle('open', on); clearInterval(ct);
+      if (on && !reduce) { let n = 1; mn.textContent = n; ct = setInterval(() => { mn.textContent = ++n; if (n >= 7) clearInterval(ct); }, 75); } else mn.textContent = 7; };
+    if (FINE) { const card = more.closest('.zh-card'); card.addEventListener('mouseenter', () => fan(true)); card.addEventListener('mouseleave', () => fan(false)); }
+    else new IntersectionObserver(es => es.forEach(e => fan(e.intersectionRatio > .6)), { threshold: [0, .6, 1] }).observe(more);
+  }
+  const hint = $('.zh-hint span'); if (hint && FINE) hint.textContent = 'Hover over the ZS';
   const relayout = () => { measureWork(); ui(); };
   addEventListener('resize', relayout); addEventListener('load', relayout); addEventListener('zs:remeasure', relayout);
   document.fonts && document.fonts.ready.then(relayout); relayout();
@@ -118,7 +127,7 @@
     DN[i * 3] = (rnd() * 2 - 1) * 1.15; DN[i * 3 + 1] = (rnd() * 2 - 1) * 1.15; DN[i * 3 + 2] = -22 + rnd() * 19; DV[i] = rnd() < (FINE ? .26 : .34) ? 1 : 0;
     const c = P.dust[rnd() < .03 ? 4 : (rnd() * 4) | 0]; DC[i * 3] = c.r; DC[i * 3 + 1] = c.g; DC[i * 3 + 2] = c.b; DS[i] = .04 + rnd() * .1;
     for (let k = 0; k < 4; k++) DLY[i * 4 + k] = rnd();
-    const a = rnd() * 6.283, b = rnd() * 2 - 1, m = Math.sqrt(1 - b * b); SW[i * 3] = Math.cos(a) * m * 1.25; SW[i * 3 + 1] = b; SW[i * 3 + 2] = .5 + Math.abs(Math.sin(a) * m) * 1.6;
+    const a = rnd() * 6.283, b = rnd() * 2 - 1, m = Math.sqrt(1 - b * b); SW[i * 3] = Math.cos(a) * m * 1.25; SW[i * 3 + 1] = b; SW[i * 3 + 2] = .15 + Math.abs(Math.sin(a) * m) * .45;
     TU[i * 3] = (rnd() * 2 - 1) * 3; TU[i * 3 + 1] = (rnd() * 2 - 1) * 3; TU[i * 3 + 2] = (rnd() * 2 - 1) * 2.4;
     DR[i * 3] = rnd() * 6.3; DR[i * 3 + 1] = rnd() * 6.3; DR[i * 3 + 2] = (rnd() * 2 - 1) * .5; }
   // the build sweeps left to right: delays follow each block's place in the logo
@@ -186,6 +195,22 @@
     lastTapT = performance.now();
   };
   addEventListener('pointerdown', tap, { passive: true });
+  let hvX = 0, hvY = 0, hvNew = false; const hvPrev = new T.Vector3(), hvMove = new T.Vector3(); let hvHas = false;
+  if (FINE && !reduce) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return;
+    if (!e.target.closest || !e.target.closest('.zh-hero,.zh-end')) { hvHas = false; return; }
+    hvX = e.clientX; hvY = e.clientY; hvNew = true; }, { passive: true });
+  const hover = () => {   // once a frame: push the blocks near the pointer away from it and toward you, more for a faster move
+    if (!hvNew) return; hvNew = false;
+    const r = cv.getBoundingClientRect(); ndc.set((hvX - r.left) / r.width * 2 - 1, -((hvY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam); if (!ray.ray.intersectPlane(plane, hit)) return;
+    if (!hvHas) { hvPrev.copy(hit); hvHas = true; return; }
+    hvMove.subVectors(hit, hvPrev); const mv = hvMove.length(); hvPrev.copy(hit); if (mv < .002) return;
+    const RAD = 1.2 * Math.max(.6, sNow / .9), pw = clamp(mv * 2.4, .22, 1.3), mx = hvMove.x / mv, my = hvMove.y / mv;
+    for (let i = 0; i < N; i++) { const dx = CUR[i * 3] - hit.x, dy = CUR[i * 3 + 1] - hit.y, d = Math.hypot(dx, dy); if (d > RAD) continue;
+      const f = (1 - d / RAD) * pw, inv = 1 / Math.max(.001, d);
+      VEL[i * 3] += (dx * inv * 4.5 + mx * 3) * f; VEL[i * 3 + 1] += (dy * inv * 4.5 + my * 3) * f; VEL[i * 3 + 2] += f * (6 + rnd() * 3);
+      GLO[i] = Math.max(GLO[i], f * .8); }
+  };
 
   // ---------- the scenes in order down the page ----------
   // each frame every block sits between two scenes (A to B) at its own point of the change (staggered), so they move as a swarm
@@ -205,9 +230,10 @@
     out[0] = o.x + x2 * o.s; out[1] = o.y + y1 * o.s; out[2] = z2 * o.s; return out; };
   const dustAt = i => {
     const z = DN[i * 3 + 2], hh = (CAMZ - z) * Math.tan(FOV / 2 * Math.PI / 180), hw = hh * CW / CH;
-    let y = DN[i * 3 + 1] + (reduce ? 0 : t * .012 * (1 + DLY[i * 4 + 3])) + sy / Math.max(1, M.vh) * .05 * (1 + (z + 22) / 19);
-    y = ((y + 1.15) % 2.3 + 2.3) % 2.3 - 1.15;
-    out[0] = DN[i * 3] * hw; out[1] = y * hh; out[2] = z; return out; };
+    const ph = DLY[i * 4] * 6.283, sp = .12 + DLY[i * 4 + 3] * .14;
+    const y = DN[i * 3 + 1] + (reduce ? 0 : Math.sin(t * sp + ph) * .045) + sy / Math.max(1, M.vh) * .012 * (1 + (z + 22) / 19);
+    const x = DN[i * 3] + (reduce ? 0 : Math.sin(t * sp * .8 + ph * 1.7) * .03);
+    out[0] = x * hw; out[1] = y * hh; out[2] = z; return out; };
   const segs = y => {   // which change is happening at scroll y, and how far along
     const vh = M.vh, a1 = vh * .1, b1 = Math.max(a1 + 1, M.sTop), a2 = M.sTop + M.sLen * .3, b2 = M.sTop + M.sLen * .62,
       a3 = M.sTop + M.sLen + vh * .02, b3 = a3 + vh * .7, b4 = Math.max(b3 + 2, M.eAnchor), a4 = Math.max(b3 + 1, b4 - vh * .95);
@@ -234,6 +260,7 @@
     place(st.E, (M.E.cx - CW / 2) * WPP, cyE(sy), M.sE, swayX * .8, swayY * .8 + .1);
     place(st.W, (M.W.cx - CW / 2) * WPP, cyW(sy), M.sW, FINE ? .1 : .06, (FINE ? -.36 : -.18) + (reduce ? 0 : Math.sin(t * .4) * .05));
     sNow = st.L.s;
+    hover();
     let [ka, kb, g, si] = segs(sy);
     const inIntro = intro < 1 && si === 0 && g < .02;
     if (inIntro) { ka = 'D'; kb = 'L'; g = intro; si = -1; }
@@ -252,7 +279,7 @@
       const arc = moving && !reduce ? Math.sin(Math.PI * clamp(e)) : 0, sw = (si < 0 ? 3.2 : 2.4) * arc;
       // the spring that pulls tapped blocks back home
       if (OFF[i * 3] || OFF[i * 3 + 1] || OFF[i * 3 + 2] || VEL[i * 3] || VEL[i * 3 + 1] || VEL[i * 3 + 2]) {
-        for (let c = 0; c < 3; c++) { const j = i * 3 + c; VEL[j] += (-30 * OFF[j] - 5.4 * VEL[j]) * dt; OFF[j] += VEL[j] * dt;
+        for (let c = 0; c < 3; c++) { const j = i * 3 + c; VEL[j] += (-30 * OFF[j] - 5.4 * VEL[j]) * dt; VEL[j] = clamp(VEL[j], -22, 22); OFF[j] = clamp(OFF[j] + VEL[j] * dt, -2.4, 2.4);
           if (Math.abs(OFF[j]) < .0004 && Math.abs(VEL[j]) < .004) { OFF[j] = 0; VEL[j] = 0; } } }
       const x = mix(ax, bx, e) + SW[i * 3] * sw + OFF[i * 3], y = mix(ay, by, e) + SW[i * 3 + 1] * sw + OFF[i * 3 + 1], z = mix(az, bz, e) + SW[i * 3 + 2] * sw + OFF[i * 3 + 2];
       CUR[i * 3] = x; CUR[i * 3 + 1] = y; CUR[i * 3 + 2] = z;
