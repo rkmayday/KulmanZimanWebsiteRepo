@@ -168,7 +168,22 @@ print("wrote lamenee (home)")
 w1 = "".join(f'<span{" class=o" if k % 2 else ""}>{f[0]}</span>' for k, f in enumerate(FORMATS[:6]))
 w2 = "".join(f'<span{" class=o" if k % 2 == 0 else ""}>{f[0]}</span>' for k, f in enumerate(FORMATS[6:]))
 depts = "".join(f'<li class="dp"><span class="n">{k + 1:02d}</span><span class="t">{t}<small>{d}</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li>' for k, (t, d) in enumerate(DEPTS))
-rows = "".join(f'<li class="sr" data-bg="{COLORS[k % 6][0]}" data-fg="{COLORS[k % 6][1]}"><button type="button" class="sr-b" aria-expanded="false"><span class="n">{k + 1:02d}</span><span class="t">{n}</span><span class="d">{s}</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><p>{l}</p></div></li>'
+# Gracie's picks (Dec 2): their own YouTube Shorts, one per row, shown in the floating card on hover (computers) and in the opened row (phones).
+# Posters are YouTube's thumbnails, compressed to static/preview/lamenee-img/reels/<id>.webp. Swap an id here to change a video.
+REELS = ["ekwYRtyValA",  # 01 Street interviews: do tall guys have it easier?
+         "xsdf6-oHp74",  # 02 UGC skits: wait, DJ X from Spotify is a real person?
+         "kaPQOvgOYGQ",  # 03 Cinematic videos: Julius Erving and Dennis Rodman
+         "wCloH0heoMs",  # 04 Podcasts: Paul O'Neill's funniest Yankees teammate
+         "88FllZ1O4mg",  # 05 Lifestyle: SteveWillDoIt
+         "7ymzIUAxil4",  # 06 Company culture: who's the messiest on the Knicks?
+         "X5fJNGTFiHc",  # 07 Entertainment: Rocky vs Drago part 2
+         "TCjqb6pRLSo",  # 08 Product: Dennis Rodman in Crocs
+         "7BuLEDAv_M8",  # 09 Drone: would Julius Erving dominate today's NBA?
+         "sUPsROnzb48",  # 10 Photo shoots: Dennis Rodman
+         "4hmmSLu5h-E",  # 11 Creator collabs: DJ X, the voice of Spotify
+         "udSaQFCSLdE"]  # 12 Exotic boats and cars: Dolph Lundgren
+rows = "".join(f'<li class="sr" data-bg="{COLORS[k % 6][0]}" data-fg="{COLORS[k % 6][1]}" data-v="{REELS[k]}"><button type="button" class="sr-b" aria-expanded="false"><span class="n">{k + 1:02d}</span><span class="t">{n}</span><span class="d">{s}</span><span class="pl" aria-hidden="true"></span></button>'
+               f'<div class="sr-x"><div class="sx"><p>{l}</p><button type="button" class="sxv" aria-label="Play a {n.lower()} video"><img src="/preview/lamenee-img/reels/{REELS[k]}.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li>'
                for k, (n, s, l, _) in enumerate(FORMATS))
 SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
   <p class="k">Services</p>
@@ -196,7 +211,7 @@ SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
   <p class="k rv">What we make</p><h2 class="rv">Twelve formats, <em>one team.</em></h2>
   <ul class="slist" id="slist">{rows}</ul>
 </div>
-<div class="sprev" id="sprev" aria-hidden="true"><div class="spc"><span class="spn"></span><span class="spr">REC</span><span class="spt"></span><span class="spbar"><i></i></span></div></div>
+<div class="sprev" id="sprev" aria-hidden="true"><div class="spc"><img class="spi" alt=""><div class="spv"></div><span class="spn"></span><span class="spt"></span></div></div>
 </section>
 ''' + cta("Complete flexibility", "We fit around <em>your business.</em>")
 SV_CSS = r'''
@@ -242,20 +257,30 @@ SV_CSS = r'''
 .sr.open .pl{background:var(--ink);color:var(--cream);border-color:var(--ink)}.sr.open .pl::after{rotate:0deg}
 @media (hover:hover){.sr-b:hover .t{transform:translateX(14px);color:var(--rose)}}
 .sr-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
-.sr-x>p{overflow:hidden;margin:0!important;padding-left:80px;max-width:760px;color:var(--mut)}
-.sr.open .sr-x{grid-template-rows:1fr}.sr.open .sr-x>p{padding-bottom:28px}
+.sr.open .sr-x{grid-template-rows:1fr}
 .sprev{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:190px;aspect-ratio:9/16;opacity:0;transform:translate(40px,-50%) scale(.6) rotate(-8deg);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .sprev.on{opacity:1;transform:translate(40px,-50%) scale(1) rotate(var(--rot,-4deg))}
 .spc{position:absolute;inset:0;border-radius:20px;background:var(--bg,#0b0b0b);color:var(--fg,#f6efe8);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);overflow:hidden;transition:background .3s,color .3s}
-.spc::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
-.spn{position:absolute;left:14px;top:14px;font:500 10px var(--sans);letter-spacing:.2em}
-.spt{position:absolute;left:14px;right:14px;top:42%;font:300 1.7rem/1.05 var(--serif);font-style:italic}
-.spr{position:absolute;right:14px;top:12px;font:500 9px var(--sans);letter-spacing:.2em;display:flex;align-items:center;gap:6px}
-.spr::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px #ff3b30;animation:blink 1.2s infinite}
-.spbar{position:absolute;left:14px;right:14px;bottom:16px;height:2px;background:currentColor;opacity:.35}
-.spbar i{display:block;height:100%;width:30%;background:currentColor;animation:pl 4s linear infinite}
+.sprev{width:230px}
+.spi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.spv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}.spv.on{opacity:1}
+/* the YouTube player is drawn a little larger than the card so its title bar and buttons fall outside it */
+.spv iframe{position:absolute;left:-12%;top:-12%;width:124%;height:124%;border:0}
+.spc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 22%,transparent 70%,rgba(0,0,0,.6));pointer-events:none}
+.spn,.spt{position:absolute;z-index:1;left:14px;right:14px;color:#f6efe8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.spn{top:14px;font:500 10px var(--sans);letter-spacing:.2em}
+.spt{bottom:14px;font:300 1.45rem/1.05 var(--serif);font-style:italic}
+.sx{overflow:hidden;display:flex;gap:22px;align-items:flex-start}
+.sx>p{margin:0!important;padding-left:80px;max-width:760px;color:var(--mut)}
+.sr.open .sx{padding-bottom:28px}
+.sxv{display:none;position:relative;flex:none;width:118px;aspect-ratio:9/16;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0b0b0b;cursor:pointer}
+.sxv img,.sxv iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;border:0}
+.sxp{position:absolute;left:50%;top:50%;width:42px;height:42px;translate:-50% -50%;border-radius:50%;background:rgba(246,239,232,.92)}
+.sxp::after{content:"";position:absolute;left:17px;top:13px;border-left:12px solid #0b0b0b;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.sxv.on .sxp{display:none}
+@media (hover:none),(max-width:760px){.sxv{display:block}.sx{flex-direction:column}.sxv.on{width:min(100%,260px)}}
 @media (max-width:860px){.ho-g{grid-template-columns:1fr}.dp.on{transform:none}}
-@media (max-width:760px){.sr-b{grid-template-columns:36px minmax(0,1fr) 36px}.sr-b .d{display:none}.sr-x>p{padding-left:56px}}
+@media (max-width:760px){.sr-b{grid-template-columns:36px minmax(0,1fr) 36px}.sr-b .d{display:none}.sx{padding-left:56px}.sx>p{padding-left:0}}
 '''
 SV_JS = r'''
   var ho=$('#ho'),dps=$$('.dp'),hoN=$('#hoN'),hoName=$('#hoName'),hoText=$('#hoText'),hoBtn=$('#hoBtn');
@@ -265,14 +290,23 @@ SV_JS = r'''
     hoText.textContent=v===8?'Your full content team, from strategy to analytics, built to grow your sales. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
     hoBtn.textContent=v===8?'See the packages':'Start with your crew'}
   ho.addEventListener('input',hset);hset();
-  var sp=$('#sprev'),spc=$('.spc',sp),px=0,py=0,cx=0,cy=0;
+  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0,px=0,py=0,cx=0,cy=0;
+  function yt(v,c){return 'https://www.youtube-nocookie.com/embed/'+v+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&loop=1&playlist='+v+(c?'&controls=1':'&controls=0&disablekb=1')}
   $$('.sr').forEach(function(r,i){var b=$('.sr-b',r);
     b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
-    if(fine&&!reduce){r.addEventListener('pointerenter',function(){spc.style.setProperty('--bg',r.dataset.bg);spc.style.setProperty('--fg',r.dataset.fg);
-        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;sp.style.setProperty('--rot',(i%2?4:-4)+'deg');sp.classList.add('on')});
-      r.addEventListener('pointerleave',function(){sp.classList.remove('on')})}});
-  if(fine&&!reduce){addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY},{passive:true});cx=px;cy=py;
-    (function lp(){requestAnimationFrame(lp);cx+=(px-cx)*.16;cy+=(py-cy)*.16;sp.style.left=cx+'px';sp.style.top=cy+'px'})()}
+    var sxv=$('.sxv',r);sxv.addEventListener('click',function(){if(sxv.classList.contains('on'))return;sxv.classList.add('on');
+      sxv.insertAdjacentHTML('beforeend','<iframe src="'+yt(r.dataset.v,1)+'" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')});
+    if(fine){r.addEventListener('pointerenter',function(){var v=r.dataset.v;clearTimeout(vt);spv.classList.remove('on');spv.innerHTML='';
+        spi.src='/preview/lamenee-img/reels/'+v+'.webp';
+        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;sp.style.setProperty('--rot',(reduce?0:i%2?4:-4)+'deg');sp.classList.add('on');
+        vt=setTimeout(function(){var f=document.createElement('iframe');f.src=yt(v,0);f.title='LAMENEE video';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
+          f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'zs',channel:'widget'}),'*')}catch(e){}});spv.appendChild(f)},260)});
+      r.addEventListener('pointerleave',function(){clearTimeout(vt);sp.classList.remove('on');vt=setTimeout(function(){spv.classList.remove('on');spv.innerHTML=''},350)})}});
+  if(fine)addEventListener('message',function(e){var f=$('iframe',spv);if(!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
+    var s=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(s===1)setTimeout(function(){if(f.parentNode)spv.classList.add('on')},250)});
+  if(fine)setTimeout(function(){$$('.sr').forEach(function(r){new Image().src='/preview/lamenee-img/reels/'+r.dataset.v+'.webp'})},1500);
+  if(fine){addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(reduce){sp.style.left=px+'px';sp.style.top=py+'px'}},{passive:true});cx=px;cy=py;
+    if(!reduce)(function lp(){requestAnimationFrame(lp);cx+=(px-cx)*.16;cy+=(py-cy)*.16;sp.style.left=cx+'px';sp.style.top=cy+'px'})()}
   var svm=$('#svm'),ly=scrollY,sk=0;if(!reduce)(function sl(){requestAnimationFrame(sl);var d=scrollY-ly;ly=scrollY;sk+=(Math.max(-12,Math.min(12,d*.5))-sk)*.12;svm.style.setProperty('--skew',sk.toFixed(2)+'deg')})();
 '''
 

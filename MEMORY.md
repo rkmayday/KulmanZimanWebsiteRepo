@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 1, 2026 (after v460).
+Last updated: Dec 2, 2026 (after v461).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -52,7 +52,7 @@ Last updated: Dec 1, 2026 (after v460).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v460.**
+- **Latest version: v461.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -135,6 +135,7 @@ Last updated: Dec 1, 2026 (after v460).
 - v448 (Dec 1) Ryder: v447's traced letters were 'completely wrong'. Jason's logos are back to the DRAWN thin lowercase letters from before the uppercase change (lettering.py _drawn, TRACED = False; the trace is unused). Only T and R are capitals, drawn in the same style (_caps). Keep it this way.
 - v449 (Dec 1) the p in properties is the same height as every other letter (no drop below the line; Ryder said it looked bigger).
 - v460 (Dec 1) Jason round 2: made lockups 22% smaller (svg width 78% on Made Construction and Made Properties only, not his name site); small words + his name on the last page lighter again #8a8a8e; "Real Estate Development" and Made Properties "Real Estate Investments" both #bebec1; M14 cover + first photo replaced with his new photo (tree removed), cropped to the same sizes.
+- v461 (Dec 2) LAMENEE Services: Gracie sent their favorite short form videos (15 YouTube Shorts on their channel + 4 Instagram reels, all celebrity/street interviews, many with Novig). The 12 'Twelve formats, one team' rows each have one (REELS list in make_pages.py, one id per row, matched to the format where it fits). Computers: the floating hover card shows the poster (static/preview/lamenee-img/reels/<id>.webp, YouTube's own thumbnail) and plays the muted YouTube embed (youtube-nocookie, no controls, cropped 12% so its title bar is hidden), fading in only once YouTube reports it is playing (never a black box). Phones: the opened row shows the poster; tap plays the embed. NOT the Home page or any carousel. Videos are embedded, not downloaded (downloading was blocked). Unused picks: Rodman NBA (ur9Lcs9_h-I), Erving/Archibald (uBa3-YG0EB4), McBride (jr3tz03K06w), the 4 Instagram reels. Gracie will also send long form videos. Hosts youtube/ytimg/instagram were added to the environment.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
