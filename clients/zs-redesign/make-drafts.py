@@ -67,7 +67,7 @@ def page(title, desc, body, css='', name='page'):
 <meta name="theme-color" content="#050506">
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{{{ASSETS}}}}zs-draft.css">
 <link rel="stylesheet" href="{{{{ASSETS}}}}zs-pages.css">
 {('<style>' + css + '</style>') if css else ''}
@@ -112,12 +112,12 @@ PRICING_CSS = '''
 .pr-hero .col{max-width:min(600px,52%)}
 .pick{margin-top:30px;padding:24px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:16px}
 .pick label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
-.pick label output{font:500 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pick label output{font:500 12.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .pick input{width:100%;accent-color:#fff;height:24px}
-.ticks7{display:flex;justify-content:space-between;font:500 11px var(--m);color:var(--mut);padding:0 4px;margin-top:-8px}
+.ticks7{display:flex;justify-content:space-between;font:500 12px var(--m);color:var(--mut);padding:0 4px;margin-top:-8px}
 .pick-out{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
 .pick-out b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--d);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.pick-out > div > span{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pick-out > div > span{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .pick-out b span{font:inherit;letter-spacing:inherit;color:inherit}
 @media (max-width:760px){.pr-hero .col{max-width:none}.pr-hero{align-items:end}}
 .tiers-sec{padding-block:calc(var(--navh) + 30px) 80px}
@@ -138,7 +138,7 @@ PRICING_CSS = '''
 .inc-card li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
 .inc-card li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
 .inc-card.no li::before{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-.step .when{display:block;margin-top:6px;font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.step .when{display:block;margin-top:6px;font:500 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .note{margin-top:18px;padding:16px 18px;border-radius:16px;font-size:.92rem;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
 .note b{color:#fff}
 .tools{padding-block:80px}
@@ -148,7 +148,7 @@ PRICING_CSS = '''
 .tool{position:relative;padding:26px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;align-content:start;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .tool::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.12),transparent 60%)}
 @media (hover:hover){.tool:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.tool:hover::after{opacity:1}}
-.tool .n{font:500 11px var(--m);letter-spacing:.14em;color:var(--mut)}
+.tool .n{font:500 12px var(--m);letter-spacing:.08em;color:var(--mut)}
 .tool svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tool h3{font-size:1.15rem;letter-spacing:-.02em}
 .tool p{color:var(--mut);font-size:.94rem}
@@ -283,7 +283,7 @@ PORT_CSS = '''
 .dc .shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#111}
 .dc .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),object-position 3.5s ease}
 .dc .meta{display:grid;gap:6px;padding:0 6px}
-.dc small{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.dc small{font:500 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .dc b{font-size:1.5rem;letter-spacing:-.03em}
 .dc p{color:var(--mut);font-size:.92rem}
 .dc .go{font-weight:700;font-size:.92rem;color:var(--ac)}
@@ -301,14 +301,14 @@ PORT_CSS = '''
 .crow{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(26px,5vw,76px);align-items:center;padding:clamp(36px,7vh,76px) 0;border-top:1px solid var(--line);text-align:left}
 .crow:last-of-type{border-bottom:1px solid var(--line)}
 .cinfo{display:grid;gap:16px;justify-items:start;min-width:0}
-.cinfo .cn{font:500 11px var(--m);letter-spacing:.16em;color:var(--mut)}
+.cinfo .cn{font:500 12px var(--m);letter-spacing:.1em;color:var(--mut)}
 .clogo{height:clamp(54px,6.4vw,84px);width:auto;max-width:min(260px,70%);object-fit:contain;object-position:left center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
 .cinfo h3{font:800 clamp(2rem,4.2vw,3.5rem)/.95 var(--d);letter-spacing:-.045em}
 .cinfo .cab{color:var(--mut);max-width:34ch;margin-top:-6px}
 .cmade{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;width:100%;margin-top:8px;padding:22px 24px;border-radius:24px;text-decoration:none;color:var(--fg);overflow:hidden;
   background:radial-gradient(120% 140% at var(--mx,20%) var(--my,0%),rgba(255,255,255,.16),transparent 60%),var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.9);
   transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.cmade small{grid-column:1;font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.cmade small{grid-column:1;font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .cmade b{grid-column:1;font:800 clamp(1.3rem,2.2vw,1.8rem)/1.05 var(--d);letter-spacing:-.035em}
 .cmade i{grid-column:2;grid-row:1 / span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:600 22px/1 var(--d);font-style:normal;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.cmade:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 70px -30px rgba(0,0,0,1)}.cmade:hover i{transform:translateX(5px) rotate(-45deg)}}
@@ -324,7 +324,7 @@ PORT_CSS = '''
   transform:perspective(1400px) rotateY(var(--ry,-5deg)) rotateX(var(--rx,2deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .cshot .cbar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
 .cshot .cbar u{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
-.cshot .cbar em{margin-left:10px;font:500 11px var(--m);font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cshot .cbar em{margin-left:10px;font:500 12px var(--m);font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cshot img{display:block;width:100%;height:auto;aspect-ratio:1200/750;object-fit:cover}
 @media (hover:hover){.cshot:hover{--ry:0deg;--rx:0deg;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 60px 100px -40px rgba(0,0,0,1)}}
 .cnext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:22px 26px;border-radius:24px;text-decoration:none;color:var(--fg);outline:1px dashed rgba(255,255,255,.28);outline-offset:-1px;text-align:left;transition:background .3s}
@@ -363,24 +363,11 @@ def portfolio():
     <h1 data-split>See the work before you pay for it.</h1>
     <p class="lede" style="margin-top:20px">Complete sample sites, one for each industry we serve, built as our own concepts to show what's possible. Open one and judge it yourself.</p>
     <p class="pf-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><b>Best experienced full screen.</b> The samples are built around big, moving scenes, so open them in a full-size window.</span></p>
-    <div class="actions" style="margin-top:24px"><a class="btn" href="#showroom">Scroll the showroom</a><a class="btn ghost" href="#clients">Our clients</a></div>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="#demos">See every demo</a><a class="btn ghost" href="#clients">Our clients</a></div>
   </div></div>
 </section>
 
-<section class="show" id="showroom"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "ring": 1, "dust": .7}, at='top')} style="height:calc(100 * var(--vh, 1vh) * 4)">
-  <div class="show-pin">
-    <div class="show-head"><p class="k" style="justify-content:center">The showroom</p><h2>Scroll through our top 4 demos.</h2></div>
-    <div class="show-slot" aria-hidden="true"></div>
-    <div class="show-info"><div class="wrap">
-      <div><p class="si-count"><b class="si-n">01</b> / 04<span class="si-feat">Featured</span></p><p class="si-name"><span>{DEMOS[0][1]}</span></p><p class="si-ind">{DEMOS[0][2]}</p><div class="si-bar" aria-hidden="true"></div></div>
-      <div><p class="si-desc">{DEMOS[0][4]}</p><div class="actions" style="margin-top:16px"><a class="btn si-open" href="{{{{HOME}}}}samples/joule">Open live demo →</a></div></div>
-    </div></div>
-    <ul class="show-list">{li}</ul>
-  </div>
-  <i class="show-end" aria-hidden="true" style="position:absolute;bottom:0;left:0;height:0;width:0"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "ring": 1, "dust": .7}, at='end')}></i>
-</section>
-
-<section class="grid-sec wrap"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
+<section class="grid-sec wrap" id="demos"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
   <p class="k" style="display:flex;justify-content:center">All demos</p>
   <h2 style="margin-top:14px" data-split>Now see all of them.</h2>
   <p class="lede">Each one-page demo is exactly what you get with the Starter package. Joule shows what a full Premium site can be.</p>
@@ -438,7 +425,7 @@ ABOUT_CSS = '''
 .fd .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.18),transparent 70%);mix-blend-mode:overlay}
 .fd .ph .badge{position:absolute;left:16px;bottom:16px;padding:8px 13px;border-radius:99px;font:600 12px var(--d);color:#fff;background:rgba(5,5,6,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .fd h2{font-size:clamp(2.2rem,5vw,4.4rem)}
-.fd .role{display:block;margin-top:12px;font:500 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.fd .role{display:block;margin-top:12px;font:500 12.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .fd .lede{margin-top:20px}
 .fd .sig{height:58px;width:auto;filter:invert(1);opacity:.9;margin-top:22px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:26px;border-radius:18px;overflow:hidden;background:var(--line)}
@@ -571,7 +558,7 @@ CARRY_CSS = '''
 .carry .wrap,.carry .narrow{width:min(1240px,100%);margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left))}
 .carry .narrow{width:min(900px,100%)}
 .carry .section-head{display:grid;gap:14px;max-width:760px;margin:0 auto clamp(30px,4vw,50px);text-align:center;justify-items:center}
-.carry .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--m);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.carry .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12.5px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .carry .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
 .carry h2{font-size:clamp(2rem,4.4vw,3.8rem)}
 .carry h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:10px}
@@ -604,7 +591,7 @@ CARRY_CSS = '''
 .carry summary::-webkit-details-marker{display:none}
 .carry summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:400;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
 .carry details[open] summary::after{transform:rotate(45deg);background:#fff;color:#050506}
-.carry summary .cat{display:block;font:500 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.carry summary .cat{display:block;font:500 11.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78);overflow:hidden}
 .carry .search{max-width:900px;margin:0 auto 6px}
 .carry .empty{text-align:center;color:var(--mut);padding:20px}
@@ -684,7 +671,7 @@ body.one{overflow:hidden}
 .rz1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:min(1100px,100%)}
 .rz1 .cardcol{display:grid;gap:12px;justify-items:center}
 .rz1 .rzf{width:min(300px,30vh);aspect-ratio:4/5}
-.rz1 .kick{font:500 12px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.rz1 .kick{font:500 12.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .rz1 h1{font:800 clamp(2.4rem,min(5vw,9vh),4.4rem)/1 var(--d);letter-spacing:-.045em;margin-top:10px}
 .rz1 h1 span{display:block}
 .rz1 h1 span:last-child{color:transparent;-webkit-text-stroke:0;}
@@ -731,11 +718,11 @@ def ryder():
     <div class="row">{_li}<a class="btn ghost" href="/ryder-ziman.vcf" download="Ryder Ziman.vcf">Save contact</a></div>
   </div>
 </section>
-<script src="{{{{ASSETS}}}}zs-eclipse.js"></script>
+<script src="{{{{ASSETS}}}}zs-cove.js"></script>
 <script>
 document.body.classList.add('one');
 (function () {{
-  var fine = matchMedia('(pointer: fine)').matches;   // (the drifting threads were replaced by the eclipse, assets/zs-eclipse.js)
+  var fine = matchMedia('(pointer: fine)').matches;   // (the background is the stage of light, assets/zs-cove.js)
   var f = document.getElementById('flip');
   if (f && fine) {{ f.addEventListener('pointermove', function (e) {{ var r = f.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       f.style.setProperty('--tx', ((u - .5) * 14).toFixed(2) + 'deg'); f.style.setProperty('--ty', ((.5 - v) * 12).toFixed(2) + 'deg'); f.style.setProperty('--gx', (u * 100) + '%'); f.style.setProperty('--gy', (v * 100) + '%'); f.style.setProperty('--go', 1); }});

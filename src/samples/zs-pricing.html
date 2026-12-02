@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#050506">
 <title>Ziman Sites — Pricing Draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
 <link rel="stylesheet" href="{{ASSETS}}zs-pages.css">
 <style>
@@ -18,12 +18,12 @@
 .pr-hero .col{max-width:min(600px,52%)}
 .pick{margin-top:30px;padding:24px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:16px}
 .pick label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
-.pick label output{font:500 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pick label output{font:500 12.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .pick input{width:100%;accent-color:#fff;height:24px}
-.ticks7{display:flex;justify-content:space-between;font:500 11px var(--m);color:var(--mut);padding:0 4px;margin-top:-8px}
+.ticks7{display:flex;justify-content:space-between;font:500 12px var(--m);color:var(--mut);padding:0 4px;margin-top:-8px}
 .pick-out{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
 .pick-out b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--d);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.pick-out > div > span{font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pick-out > div > span{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .pick-out b span{font:inherit;letter-spacing:inherit;color:inherit}
 @media (max-width:760px){.pr-hero .col{max-width:none}.pr-hero{align-items:end}}
 .tiers-sec{padding-block:calc(var(--navh) + 30px) 80px}
@@ -44,7 +44,7 @@
 .inc-card li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
 .inc-card li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
 .inc-card.no li::before{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-.step .when{display:block;margin-top:6px;font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.step .when{display:block;margin-top:6px;font:500 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .note{margin-top:18px;padding:16px 18px;border-radius:16px;font-size:.92rem;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
 .note b{color:#fff}
 .tools{padding-block:80px}
@@ -54,7 +54,7 @@
 .tool{position:relative;padding:26px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;align-content:start;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .tool::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.12),transparent 60%)}
 @media (hover:hover){.tool:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.tool:hover::after{opacity:1}}
-.tool .n{font:500 11px var(--m);letter-spacing:.14em;color:var(--mut)}
+.tool .n{font:500 12px var(--m);letter-spacing:.08em;color:var(--mut)}
 .tool svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tool h3{font-size:1.15rem;letter-spacing:-.02em}
 .tool p{color:var(--mut);font-size:.94rem}

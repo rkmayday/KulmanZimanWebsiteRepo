@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#050506">
 <title>Ryder Ziman — Draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
 <link rel="stylesheet" href="{{ASSETS}}zs-pages.css">
 <style>
@@ -19,7 +19,7 @@ body.one{overflow:hidden}
 .rz1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:min(1100px,100%)}
 .rz1 .cardcol{display:grid;gap:12px;justify-items:center}
 .rz1 .rzf{width:min(300px,30vh);aspect-ratio:4/5}
-.rz1 .kick{font:500 12px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.rz1 .kick{font:500 12.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .rz1 h1{font:800 clamp(2.4rem,min(5vw,9vh),4.4rem)/1 var(--d);letter-spacing:-.045em;margin-top:10px}
 .rz1 h1 span{display:block}
 .rz1 h1 span:last-child{color:transparent;-webkit-text-stroke:0;}
@@ -116,11 +116,11 @@ html.light canvas.rzbg{filter:none}
             Connect on LinkedIn</a><a class="btn ghost" href="/ryder-ziman.vcf" download="Ryder Ziman.vcf">Save contact</a></div>
   </div>
 </section>
-<script src="{{ASSETS}}zs-eclipse.js"></script>
+<script src="{{ASSETS}}zs-cove.js"></script>
 <script>
 document.body.classList.add('one');
 (function () {
-  var fine = matchMedia('(pointer: fine)').matches;   // (the drifting threads were replaced by the eclipse, assets/zs-eclipse.js)
+  var fine = matchMedia('(pointer: fine)').matches;   // (the background is the stage of light, assets/zs-cove.js)
   var f = document.getElementById('flip');
   if (f && fine) { f.addEventListener('pointermove', function (e) { var r = f.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       f.style.setProperty('--tx', ((u - .5) * 14).toFixed(2) + 'deg'); f.style.setProperty('--ty', ((.5 - v) * 12).toFixed(2) + 'deg'); f.style.setProperty('--gx', (u * 100) + '%'); f.style.setProperty('--gy', (v * 100) + '%'); f.style.setProperty('--go', 1); });
