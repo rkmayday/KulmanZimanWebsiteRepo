@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v492).
+Last updated: Dec 2, 2026 (after v493).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 2, 2026 (after v492).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v492.**
+- **Latest version: v493.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -167,6 +167,7 @@ Last updated: Dec 2, 2026 (after v492).
 - v489 (Dec 2) Phones: the end ZS sat far above "Let's build yours" (the slot was 44vh tall, the ZS fits its width): at <=760px .zh-end-slot height is 84vw*.6.
 - v490 (Dec 2) ORDER FORM BACK: the redesign had dropped it (site.js + #order-modal were only on the old pages), so packages went straight to Whop checkout. build.py with_order() adds order_modal() + assets/zs-order.css + assets/zs-order.js to every new page (live and preview). Any whop.com/checkout link (Get started popup, Pricing, home) opens the form (name, email, business, domain, details) -> FormSubmit to ryder@zimansites.com -> then the Whop checkout; 'Skip & pay now' kept.
 - v491 (Dec 2) own backend (Resend form emails + Whop payment webhook) was built, then v492 REMOVED it (git revert): Ryder 'not in the mood to deal with Resend'. Forms use FormSubmit again; the v490 order form stays. The code is in commit 4293cf6 if he wants it later (needs a Resend account, RESEND_API_KEY and WHOP_WEBHOOK_SECRET secrets).
+- v493 (Dec 2) Ryder page: the card + text are ONE centred box (Ryder: left edge of the photo to the rightmost letter of the text must be centred): at >=761px .rz1 is grid-template-columns:auto minmax(0,max-content) with justify-content:center, so the text column (and the dark fade behind it) is only as wide as the text. Measured: left gap = right gap (±1px) at 800-2400px.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.

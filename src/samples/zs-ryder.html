@@ -44,6 +44,8 @@ body.one{overflow:hidden}
 canvas.rzbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:.9}
 html.light canvas.rzbg{filter:none}
 .rz1{position:relative;z-index:1}
+/* the card and the text sit together as one box, centred (Ryder, Dec 2): the text column is only as wide as its text, so the dark fade behind it ends with the text too */
+@media (min-width:761px){.rz1{grid-template-columns:auto minmax(0,max-content);justify-content:center}}
 .rz1 .cardcol{position:relative}
 .rz1 .txt{position:relative}
 .rz1 .txt::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(5,5,6,.85),rgba(5,5,6,.6) 60%,transparent)}
