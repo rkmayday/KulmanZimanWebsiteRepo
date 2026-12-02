@@ -73,8 +73,7 @@ html.loading .zh-hero-in>*{animation:none}
 
 /* ---------- the work: a row of demos that the scroll slides sideways (computers); swipe on phones ---------- */
 .zh-work{position:relative}
-.zh-wpin{position:relative;padding:16vh 0 8vh;overflow:hidden}
-.zh-fine .zh-wpin{position:sticky;top:0;height:100vh;height:100svh;padding:calc(var(--navh) + 4vh) 0 5vh;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.zh-wpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:calc(var(--navh) + 4vh) 0 5vh;display:flex;flex-direction:column;justify-content:center;gap:5vh}
 .zh-whead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap}
 .zh-whead h2{margin-top:16px;font-size:clamp(2.2rem,4.4vw,4.2rem);max-width:14ch}
 .zh-whead .lede{max-width:40ch}
@@ -113,10 +112,10 @@ html.loading .zh-hero-in>*{animation:none}
 .zh-wfoot{display:flex;justify-content:flex-end}
 .zh-wbar{display:block;width:min(340px,50vw);height:2px;border-radius:2px;background:rgba(150,175,255,.14);overflow:hidden}
 .zh-wbar i{display:block;height:100%;background:linear-gradient(90deg,#3d63e8,#a9bcff);transform-origin:left;transform:scaleX(0)}
-html:not(.zh-fine) .zh-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:34px}
-html:not(.zh-fine) .zh-track::-webkit-scrollbar{display:none}
-html:not(.zh-fine) .zh-card{scroll-snap-align:center}
-html:not(.zh-fine) .zh-wfoot{margin-top:22px;justify-content:center}
+html:not(.zh-fine) .zh-wpin{gap:2.6vh;padding-top:calc(var(--navh) + 2vh)}
+html:not(.zh-fine) .zh-whead h2{font-size:clamp(1.9rem,8vw,2.6rem)}
+html:not(.zh-fine) .zh-whead .lede{font-size:.98rem}
+html:not(.zh-fine) .zh-wfoot{justify-content:center}
 
 /* ---------- pricing ---------- */
 .zh-price{padding:20vh 0 12vh;text-align:center}

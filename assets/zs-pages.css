@@ -204,4 +204,10 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
   .lg-rail p{display:none}
   .lg-rail a{flex:none;grid-template-columns:auto auto;white-space:nowrap;padding:8px 12px 10px}
 }
+/* ---------- Ryder Ziman: a total eclipse behind the card (zs-eclipse.js) replaces the threads and the white halo ---------- */
+body[data-page=ryder] .rz1 .cardcol::before{display:none}
+canvas.rz-ecl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+canvas.rz-ecl.on{opacity:1}
+html.light canvas.rz-ecl{filter:none}
+body[data-page=ryder] .rz .rz-sig{filter:drop-shadow(0 0 8px rgba(110,145,255,.55))}
 @media (prefers-reduced-motion:reduce){.sf.go>.ft,.sf.go>.fb{animation-duration:.01s}.env-stage *,.rc-paper{transition:none!important;animation:none!important}}

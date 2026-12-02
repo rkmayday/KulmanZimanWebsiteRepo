@@ -116,25 +116,11 @@ html.light canvas.rzbg{filter:none}
             Connect on LinkedIn</a><a class="btn ghost" href="/ryder-ziman.vcf" download="Ryder Ziman.vcf">Save contact</a></div>
   </div>
 </section>
+<script src="{{ASSETS}}zs-eclipse.js"></script>
 <script>
 document.body.classList.add('one');
 (function () {
-  var c = document.createElement('canvas'); c.className = 'rzbg'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
-  var x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches, W, H, P = [], d = Math.min(devicePixelRatio || 1, 1.5);
-  function size() { W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); P = []; var n = Math.round(W * H / (fine ? 900 : 1300)); for (var i = 0; i < n; i++) P.push([Math.random() * W, Math.random() * H, Math.random() * 200]); }
-  function ang(px, py, t) { var u = px / W * 3, v = py / H * 3; return Math.sin(u * 1.7 + Math.sin(v * 1.3 + t * .05)) * 1.2 + Math.sin(v * 2.1 + Math.cos(u * .9) + t * .04) * 1.2 + Math.sin((u + v) * .7) * .4; }
-  var NB = 5;
-  function step(t) { x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.018)'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; x.lineWidth = 1;
-    var paths = []; for (var k = 0; k < NB; k++) paths.push(new Path2D());
-    for (var i = 0; i < P.length; i++) { var p = P[i], a = ang(p[0], p[1], t), nx = p[0] + Math.cos(a) * 1.3, ny = p[1] + Math.sin(a) * 1.3, cx = Math.abs(nx / W - .5), cy = Math.abs(ny / H - .5);
-      var bk = Math.min(NB - 1, Math.floor(Math.max(0, 1 - Math.hypot(cx, cy) * 1.5) * NB)); paths[bk].moveTo(p[0], p[1]); paths[bk].lineTo(nx, ny);
-      p[0] = nx; p[1] = ny; if (--p[2] < 0 || nx < 0 || nx > W || ny < 0 || ny > H) { p[0] = Math.random() * W; p[1] = Math.random() * H; p[2] = 120 + Math.random() * 200; } }
-    for (var k2 = 0; k2 < NB; k2++) { x.strokeStyle = 'rgba(255,255,255,' + (.07 + .2 * (k2 + .5) / NB).toFixed(3) + ')'; x.stroke(paths[k2]); } }
-  size(); addEventListener('resize', size);
-  if (still) { for (var k = 0; k < 260; k++) step(k); return; }
-  var t = 0, vis = true; document.addEventListener('visibilitychange', function () { vis = !document.hidden; });
-  var go = function () { (function loop() { requestAnimationFrame(loop); if (vis) step(t += 1 / 60); })(); };
-  if (document.documentElement.classList.contains('loading')) addEventListener('zs:shown', go, { once: true }); else go();   // the loader finishes first
+  var fine = matchMedia('(pointer: fine)').matches;   // (the drifting threads were replaced by the eclipse, assets/zs-eclipse.js)
   var f = document.getElementById('flip');
   if (f && fine) { f.addEventListener('pointermove', function (e) { var r = f.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       f.style.setProperty('--tx', ((u - .5) * 14).toFixed(2) + 'deg'); f.style.setProperty('--ty', ((.5 - v) * 12).toFixed(2) + 'deg'); f.style.setProperty('--gx', (u * 100) + '%'); f.style.setProperty('--gy', (v * 100) + '%'); f.style.setProperty('--go', 1); });

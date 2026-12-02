@@ -24,25 +24,24 @@
   // ---------- the story text and the row of demos follow the scroll ----------
   const story = $('.zh-story'), work = $('.zh-work'), track = $('.zh-track'), wbar = $('.zh-wbar i');
   let workOver = 0;
+  const wpin = $('.zh-wpin'), RUN = FINE ? 1 : 1.3;   // phones scroll a little further per card
   const measureWork = () => {
     if (!work || !track) return;
-    if (!FINE) { work.style.height = ''; return; }
     const last = track.lastElementChild, pad = parseFloat(getComputedStyle(track).paddingLeft) || 22;
     workOver = Math.max(0, last.offsetLeft + last.offsetWidth + pad - innerWidth);
-    work.style.height = Math.round(innerHeight + workOver + innerHeight * .15) + 'px';
+    const ph = wpin ? wpin.offsetHeight : innerHeight;   // the pinned screen is 100svh: it stays put while a phone's address bar slides
+    work.style.height = Math.round(ph + workOver * RUN + ph * .15) + 'px';
   };
   const ui = () => {
     const vh = innerHeight;
     if (story) { const r = story.getBoundingClientRect(), q = clamp(-r.top / Math.max(1, r.height - vh));
       story.classList.toggle('b', q > .46); story.style.setProperty('--q', q.toFixed(3)); }
     if (work && track) {
-      if (FINE) { const r = work.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh * 1.15));
-        track.style.transform = `translate3d(${(-p * workOver).toFixed(1)}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
-      else if (wbar) wbar.style.transform = `scaleX(${clamp(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)).toFixed(3)})`;
+      const r = work.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, workOver * RUN));
+      track.style.transform = `translate3d(${(-p * workOver).toFixed(1)}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`;
     }
   };
   let uq = 0; addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; ui(); }); }, { passive: true });
-  track && track.addEventListener('scroll', ui, { passive: true });
   const more = $('.zh-more'), mn = $('.zh-n');
   if (more && mn) {
     let ct = 0;
