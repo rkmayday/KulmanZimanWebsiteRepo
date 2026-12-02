@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tape.append(track);
     const row = document.createElement('div'); row.className = 'tape-row';
     const minus = document.createElement('button'), plus = document.createElement('button');
-    minus.type = plus.type = 'button'; minus.className = plus.className = 'tape-step'; minus.textContent = '−'; plus.textContent = '+'; minus.setAttribute('aria-label', 'One fewer'); plus.setAttribute('aria-label', 'One more');
+    minus.type = plus.type = 'button'; minus.className = 'tape-step minus'; plus.className = 'tape-step plus';   // the - and + are drawn by the CSS, exactly centred minus.setAttribute('aria-label', 'One fewer'); plus.setAttribute('aria-label', 'One more');
     row.append(minus, tape, plus); r.classList.add('sr-only'); r.tabIndex = -1; r.setAttribute('aria-hidden', 'true'); r.after(row);
     let pos = (+r.value - min) * TW, vel = 0, anim = 0, drag = false, lx = 0, lt = 0;
     const draw = () => { track.style.transform = `translate3d(${(-pos - TW / 2).toFixed(1)}px,0,0)`; };

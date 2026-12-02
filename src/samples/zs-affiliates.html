@@ -49,8 +49,8 @@
 .carry details[open]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .carry summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:700;font-size:1.02rem}
 .carry summary::-webkit-details-marker{display:none}
-.carry summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:400;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
-.carry details[open] summary::after{transform:rotate(45deg);background:#fff;color:#050506}
+.carry summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.carry details[open] summary::after{transform:rotate(45deg);background-color:#fff;color:#050506}
 .carry summary .cat{display:block;font:500 11.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78);overflow:hidden}
 .carry .search{max-width:900px;margin:0 auto 6px}
