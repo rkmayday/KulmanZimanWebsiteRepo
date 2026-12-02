@@ -63,7 +63,7 @@
   const pathEl = $('.zh-fallback path');
   if (!R || !pathEl || !window.Path2D) { root.classList.add('zh-no3d'); addEventListener('DOMContentLoaded', () => setTimeout(report, 0)); return; }
 
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, FINE ? 1.6 : 2));
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, FINE ? 1.6 : 1.3));   // phones: 1.3x is sharp enough and far lighter (Ryder, Dec 2: laggy on phone)
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
   const scene = new T.Scene(), FOV = 32, CAMZ = 24;
   const cam = new T.PerspectiveCamera(FOV, 1, .1, 140); cam.position.set(0, 0, CAMZ);
@@ -248,8 +248,11 @@
     dustAt(i); o3.c = DC; o3.s = DV[i] ? DS[i] : .0001; o3.rx = DR[i * 3] + t * DR[i * 3 + 2]; o3.ry = DR[i * 3 + 1] + t * DR[i * 3 + 2] * .7; o3.rz = 0;
   };
   const A = { p: [0, 0, 0] }, B = { p: [0, 0, 0] };
+  // phones: while nothing scrolls (and the opening is done) the scene draws every other frame; scrolling gets every frame
+  let lastScroll = 0, skip = false; addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
   const frame = now => {
     running = false;
+    if (!FINE && intro >= 1 && now - lastScroll > 250 && (skip = !skip)) { if (!reduce && !document.hidden) { running = true; requestAnimationFrame(frame); } return; }
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; if (!reduce) t += dt;
     sy = scrollY;
     if (introOn) intro = clamp((now - introT0) / 2600);

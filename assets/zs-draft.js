@@ -17,7 +17,7 @@
   let R; try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
   if (!R || !R.getContext()) { root.classList.add('zs-no3d'); return; }
   document.body.prepend(canvas);
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, fine ? 1.5 : 2)); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.setClearColor(0, 0);
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, fine ? 1.5 : 1.3));   // phones lighter (Dec 2) R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.setClearColor(0, 0);
   const small = !fine || Math.min(screen.width, screen.height) < 700;
 
   // ---------- a dark studio with long softboxes: what the chrome reflects ----------

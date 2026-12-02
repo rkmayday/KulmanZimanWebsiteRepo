@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v483).
+Last updated: Dec 2, 2026 (after v484).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 2, 2026 (after v483).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v483.**
+- **Latest version: v484.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -159,6 +159,7 @@ Last updated: Dec 2, 2026 (after v483).
 - v481 (Dec 2) About's big RYDER ZIMAN is NOT interactive (Ryder: 'take the glow out, the Ryder Ziman text should NOT be interactive'): it is a plain <div class="bigname"> now (not a link, no hover glow; screen readers get 'Ryder Ziman'); the 'Meet the founder' button under it opens his page. Exception to the no-sit-still rule: big display text that is not a link stays still.
 - v482 (Dec 2) About BRIEF FORM (Ryder: 'all the brief boxes need to be interactive, use the same texture as the back of my profile card'): the form has the card back's finish (navy-black gradient, navy glows, fine 115deg brushed lines, navy hairline); every box (inputs, Industry select with appearance:none + navy chevron, textarea) has a faint textured fill, a navy edge + glow on hover, a navy ring while typing, and its label turns navy-light (label:focus-within). CSS in make-drafts.py about CSS (.brief ...).
 - v483 (Dec 2) (1) PORTFOLIO TUNNEL IN SAFARI: Ryder's Mac Safari showed it flat (the 3D came from .tn-view perspective + .tn-world preserve-3d, which Safari flattened). Each .tn-p/.tn-ring now carries its own perspective(620px) in its transform with transform-origin 0 0 at the world point (the vanishing point), z-index by depth; no preserve-3d. Same look in Chrome (compared with the v472 build). RULE: don't rely on preserve-3d chains; Safari flattens them. (2) GET STARTED POPUP: the cards' entrance delay was the CSS variable --d, which is ALSO the display font: inside the cards the font became '0s', so the prices showed as small plain text and MOST POPULAR as a plain pill (a bug since v4xx). Renamed to --sd (zs-draft.html, make-drafts.py, zs-draft.css). Never name a variable --d/--m again. The MOST POPULAR badge is a small bold navy pill on the card's top edge. (3) AFFILIATES: .stats4 and .two-col had no grid (boxes stacked touching): now grids with gaps; stat/box/calc/timeline boxes are navy-tinted and lift + glow navy on hover (also on Help/Legal boxes); tick rows light up. (4) BRIEF: the texture is only the box's background (fields plain, everything above it), and the box drifts gently while hovered (paused while typing). Only About has a brief form.
+- v484 (Dec 2) PHONE LAG (Ryder: 'the site is so laggy on phone', a screen recording of the new home on his iPhone): phones now draw the 3D at 1.3x (was 2x; zs-home.js and zs-draft.js), the home's voxel scene draws every other frame while nothing scrolls (full rate while scrolling), and touch screens get NO backdrop-filter anywhere (zs-draft.css; blurring over the moving 3D canvas was redone every frame). Computers unchanged. RULE: on phones keep WebGL at <=1.3x and never put backdrop blur over an animated canvas.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
