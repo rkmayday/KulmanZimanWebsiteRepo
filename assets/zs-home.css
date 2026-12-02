@@ -183,3 +183,11 @@ body.zh .zf{background:transparent}
   .zh-hero-in>*,.zh-chip i,.zh-hint i::after,.zh-cue i{animation:none}
   .zh-rot>span,.zh-copy>.zh-a,.zh-copy>.zh-b,.zh-ticks li{transition:none}
 }
+/* Phones and tablets (Ryder, Dec 2: "laggy as shit" when scrolling through the demos): the row is a native sideways swipe
+   that snaps card to card. The phone moves it itself, so it is always smooth; the page no longer pins here. */
+html:not(.zh-fine) .zh-work{height:auto!important}
+html:not(.zh-fine) .zh-wpin{position:relative;height:auto;overflow:visible;padding:7vh 0 4vh}
+html:not(.zh-fine) .zh-track{transform:none!important;will-change:auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:22px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:34px;margin-bottom:-28px}
+html:not(.zh-fine) .zh-track::-webkit-scrollbar{display:none}
+html:not(.zh-fine) .zh-card{scroll-snap-align:start}

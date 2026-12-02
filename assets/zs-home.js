@@ -27,6 +27,7 @@
   const wpin = $('.zh-wpin'), RUN = FINE ? 1 : 1.3;   // phones scroll a little further per card
   const measureWork = () => {
     if (!work || !track) return;
+    if (!FINE) { work.style.height = ''; return; }   // phones: the row is a native swipe (Ryder, Dec 2: the scripted row lagged)
     const last = track.lastElementChild, pad = parseFloat(getComputedStyle(track).paddingLeft) || 22;
     workOver = Math.max(0, last.offsetLeft + last.offsetWidth + pad - innerWidth);
     const ph = wpin ? wpin.offsetHeight : innerHeight;   // the pinned screen is 100svh: it stays put while a phone's address bar slides
@@ -36,11 +37,13 @@
     const vh = innerHeight;
     if (story) { const r = story.getBoundingClientRect(), q = clamp(-r.top / Math.max(1, r.height - vh));
       story.classList.toggle('b', q > .46); const qs = q.toFixed(3); if (qs !== lastQ) { lastQ = qs; story.style.setProperty('--q', qs); } }
-    if (work && track) {
+    if (work && track && FINE) {
       const r = work.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, workOver * RUN));
       const tx = (-p * workOver).toFixed(1); if (tx !== lastTx) { lastTx = tx; track.style.transform = `translate3d(${tx}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
     }
   };
+  if (!FINE && track && wbar) { const bar = () => { const m = track.scrollWidth - track.clientWidth; wbar.style.transform = `scaleX(${m > 0 ? Math.min(1, track.scrollLeft / m).toFixed(3) : 0})`; };
+    track.addEventListener('scroll', bar, { passive: true }); bar(); }
   let uq = 0; addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; ui(); }); }, { passive: true });
   const more = $('.zh-more'), mn = $('.zh-n');
   if (more && mn) {
