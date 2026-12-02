@@ -154,9 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bad) { bad.focus(); bad.style.boxShadow = 'inset 0 0 0 1.5px #ff6b6b'; setTimeout(() => bad.style.boxShadow = '', 1600); return; }
     const d = Object.fromEntries(new FormData(f)), btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     const text = `Name: ${d.name}\nEmail: ${d.email}\nBusiness: ${d.business}\nIndustry: ${d.industry}\nDomain: ${d.domain}\n\n${d.message}`;
-    let own = false; try { const r0 = await fetch('/api/form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'brief', ...d, details: d.message }) });
-      own = r0.ok && (await r0.json().catch(() => ({}))).ok === true; } catch (err) { own = false; }
-    if (own) { f.classList.add('ok'); f.reset(); btn.disabled = false; btn.textContent = 'Send my brief'; return; }
     try { const r = await fetch('https://formsubmit.co/ajax/' + mail, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Website brief: ' + (d.business || d.name), ...d }) });
       if (!r.ok) throw 0; f.classList.add('ok'); f.reset(); }
     catch (err) { const s = encodeURIComponent('Website brief: ' + (d.business || d.name)), b = encodeURIComponent(text);
