@@ -102,8 +102,6 @@ html.loading .zh-hero-in>*{animation:none}
 .zh-deck img{width:100%;height:100%;object-fit:cover}
 .zh-deck span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font:700 11px/1 var(--d);letter-spacing:.04em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .3s}
 .zh-more.open .zh-deck a{--r:calc((var(--k) - 3) * 6.8deg)}
-.zh-more.open .zh-deck a:hover,.zh-more.open .zh-deck a:focus-visible{--lift:-16px;z-index:9;transition-delay:0s;box-shadow:0 26px 50px -16px rgba(0,0,0,.95),0 0 0 2px #dfe7ff}
-.zh-more.open .zh-deck a:hover span,.zh-more.open .zh-deck a:focus-visible span{opacity:1}
 .zh-mc{display:flex;align-items:baseline;gap:12px;position:relative}
 .zh-mc b{font-size:clamp(3.6rem,8vh,5.6rem);font-weight:800;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
 .zh-mc span{color:rgba(220,228,255,.75)}

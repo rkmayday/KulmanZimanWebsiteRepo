@@ -120,7 +120,7 @@
     const lid = new T.Group(); lid.position.set(0, -1.2, -.6); lid.rotation.x = -.12; logo.add(lid);
     const back = new T.Mesh(new T.BoxGeometry(4.8, 3.05, .1), shell); back.position.set(0, 1.52, -.05); lid.add(back);
     const bez = new T.Mesh(new T.PlaneGeometry(4.66, 2.92), new T.MeshBasicMaterial({ color: 0x050506, toneMapped: false })); bez.position.set(0, 1.52, .01); sceneMats.push(bez.material); lid.add(bez);
-    const shots = ['joule.jpg?v=21', 'aurel.jpg?v=20', 'synthra.jpg?v=20', 'afterglow.jpg?v=20', 'ember-roast.jpg?v=20', 'deduction.jpg?v=20', 'ironpath.jpg?v=22'].map(sh => loadTex(ASSETS + 'shots/' + sh));
+    const shots = ['joule.jpg?v=21', 'aurel.jpg?v=20', 'synthra.jpg?v=20', 'afterglow.jpg?v=20', 'ember-roast.jpg?v=20', 'ironpath.jpg?v=22', 'deduction.jpg?v=20'].map(sh => loadTex(ASSETS + 'shots/' + sh));
     const scr = [0, 1].map(i => { const m = new T.Mesh(new T.PlaneGeometry(4.44, 2.775), new T.MeshBasicMaterial({ map: shots[i], transparent: true, toneMapped: false })); m.position.set(0, 1.55, .02 + i * .002); sceneMats.push(m.material); lid.add(m); return m; });
     let cur = 0, swapT = 0;
     sceneTick = (t, k, sp) => { if (t - swapT > 2.6) { swapT = t; cur = (cur + 1) % shots.length; scr[1].material.map = shots[cur]; scr[1].material.needsUpdate = true; scr[1].userData.f = 0; }
