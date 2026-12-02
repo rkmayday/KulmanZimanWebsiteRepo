@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 2, 2026 (after v480).
+Last updated: Dec 2, 2026 (after v481).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 2, 2026 (after v480).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v480.**
+- **Latest version: v481.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -156,6 +156,7 @@ Last updated: Dec 2, 2026 (after v480).
 - v478 (Dec 2) NO SIT-STILL BUTTONS (Ryder: 'the x on Settings does absolutely nothing when you hover over it; there should be no buttons like this on the entire site'). A hover sweep (scratchpad hoveraudit.js idea: hover every a/button/summary/tab/range on every page + inside Settings and the Get started popup, compare computed styles) found and fixed: Settings and popup close X (navy fill + quarter turn), menu button, nav logo (navy glow), every plain text link in content (main a:not([class]), a.mail, a.link-arrow, .carry links -> #b9c8ff), FAQ questions (ring fills navy, box lights up), Help/Affiliates tabs, Pricing receipt package buttons, the pages slider, the Ask button, About's big RYDER ZIMAN (navy glow, lifts), the Legal rail's active item, the old home's open industry card, popup package cards (lift + navy; the .best one had lost its hover to its own later rule) and its brief link, Settings text sizes (grow; the picked pill glows) and switches (glow), the card's Save contact. Re-checked by name: all react. Ryder page: Flip card / Show photo is centred under the card when the card sits over the text (max-width 760px); the name on the card back has line-height 1.06 (the i touched the y); the card's hover light layer has the card's 24px rounding (it showed a sharp point at the corners).
 - v479 (Dec 2) THE NEW HOME IS LIVE (Ryder: 'when I go to zimansites.com it's showing the old old black preview without any navy'): build.py NEW_HOME = 'live', so zimansites.com/ is built from samples/zs-home (the real title, description and structured data from src/pages/index.html; the draft label and noindex removed; links to the old home lead home). The old home (samples/zs-draft) is no longer the home page anywhere.
 - v480 (Dec 2) FIX (Ryder: 'there's no animation, why'd you take it away'): v478's site-wide 'main a:not([class]){transition:color...}' replaced the new home deck's own transition (.zh-deck a: transform .75s + per-card delay), so the 7-demo deck jumped instead of fanning. The rule is removed (links still change colour on hover, instantly). LESSON: never set `transition` in a broad selector; it replaces every component's own transition list. Every other v478 transition rule was checked to keep the original properties.
+- v481 (Dec 2) About's big RYDER ZIMAN is NOT interactive (Ryder: 'take the glow out, the Ryder Ziman text should NOT be interactive'): it is a plain <div class="bigname"> now (not a link, no hover glow; screen readers get 'Ryder Ziman'); the 'Meet the founder' button under it opens his page. Exception to the no-sit-still rule: big display text that is not a link stays still.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.

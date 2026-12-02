@@ -470,10 +470,10 @@ def about():
 
 <section class="wrap fd2" id="founder"{K({"lx": 0, "ly": 0, "ls": .62, "lry": 3.2, "lrx": .3, "lo": .32, "dust": .35})}>
   <p class="k" style="display:flex;justify-content:center">Founded by</p>
-  <a class="bigname" href="{link('ryder')}" aria-label="Ryder Ziman: meet the founder">
-    <span class="bn-fill">Ryder</span>
+  <div class="bigname">   <!-- just the name, not a link and nothing on hover (Ryder, Dec 2); the button below opens his page -->
+    <span class="bn-fill">Ryder</span><span class="sr-only"> Ziman</span>
     <svg class="bn-line" viewBox="0 0 1000 200" aria-hidden="true"><defs><filter id="bnol" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="o" operator="in"/></filter></defs><text x="500" y="168" text-anchor="middle" filter="url(#bnol)">ZIMAN</text></svg>
-  </a>
+  </div>
   <a class="btn ghost" href="{link('ryder')}" style="margin:26px auto 0;display:flex;width:max-content">Meet the founder →</a>
 </section>
 
