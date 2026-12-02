@@ -23,7 +23,7 @@
 
   // ---------- the story text and the row of demos follow the scroll ----------
   const story = $('.zh-story'), work = $('.zh-work'), track = $('.zh-track'), wbar = $('.zh-wbar i');
-  let workOver = 0;
+  let workOver = 0, lastQ = '', lastTx = '';
   const wpin = $('.zh-wpin'), RUN = FINE ? 1 : 1.3;   // phones scroll a little further per card
   const measureWork = () => {
     if (!work || !track) return;
@@ -35,10 +35,10 @@
   const ui = () => {
     const vh = innerHeight;
     if (story) { const r = story.getBoundingClientRect(), q = clamp(-r.top / Math.max(1, r.height - vh));
-      story.classList.toggle('b', q > .46); story.style.setProperty('--q', q.toFixed(3)); }
+      story.classList.toggle('b', q > .46); const qs = q.toFixed(3); if (qs !== lastQ) { lastQ = qs; story.style.setProperty('--q', qs); } }
     if (work && track) {
       const r = work.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, workOver * RUN));
-      track.style.transform = `translate3d(${(-p * workOver).toFixed(1)}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`;
+      const tx = (-p * workOver).toFixed(1); if (tx !== lastTx) { lastTx = tx; track.style.transform = `translate3d(${tx}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
     }
   };
   let uq = 0; addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; ui(); }); }, { passive: true });
@@ -50,6 +50,8 @@
     if (FINE) { const card = more.closest('.zh-card'); card.addEventListener('mouseenter', () => fan(true)); card.addEventListener('mouseleave', () => fan(false)); }
     else new IntersectionObserver(es => es.forEach(e => fan(e.intersectionRatio > .6)), { threshold: [0, .6, 1] }).observe(more);
   }
+  // the demo pictures load and decode soon after the page has loaded, never in the middle of the row's scroll (Ryder, Dec 2: the row lagged on phones)
+  addEventListener('load', () => setTimeout(() => $$('.zh-work img').forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); }), 700));
   const hint = $('.zh-hint span'); if (hint && FINE) hint.textContent = 'Hover over the ZS';
   const relayout = () => { measureWork(); ui(); };
   addEventListener('resize', relayout); addEventListener('load', relayout); addEventListener('zs:remeasure', relayout);
@@ -65,7 +67,7 @@
 
   R.setPixelRatio(Math.min(devicePixelRatio || 1, FINE ? 1.6 : 1.3));   // phones: 1.3x is sharp enough and far lighter (Ryder, Dec 2: laggy on phone)
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
-  const scene = new T.Scene(), FOV = 32, CAMZ = 24;
+  const scene = new T.Scene(), FOV = 32, CAMZ = 24, TANF = Math.tan(FOV / 2 * Math.PI / 180);
   const cam = new T.PerspectiveCamera(FOV, 1, .1, 140); cam.position.set(0, 0, CAMZ);
   scene.add(new T.HemisphereLight(0x9aa8d6, 0x02040e, .55));
   const key = new T.DirectionalLight(0xffffff, 1.55); key.position.set(9, 13, 6); scene.add(key);
@@ -228,7 +230,7 @@
     const y1 = y * o.cx - z * o.sx, z1 = y * o.sx + z * o.cx, x2 = x * o.cy + z1 * o.sy, z2 = -x * o.sy + z1 * o.cy;
     out[0] = o.x + x2 * o.s; out[1] = o.y + y1 * o.s; out[2] = z2 * o.s; return out; };
   const dustAt = i => {
-    const z = DN[i * 3 + 2], hh = (CAMZ - z) * Math.tan(FOV / 2 * Math.PI / 180), hw = hh * CW / CH;
+    const z = DN[i * 3 + 2], hh = (CAMZ - z) * TANF, hw = hh * CW / CH;
     const ph = DLY[i * 4] * 6.283, sp = .12 + DLY[i * 4 + 3] * .14;
     const y = DN[i * 3 + 1] + (reduce ? 0 : Math.sin(t * sp + ph) * .045) + sy / Math.max(1, M.vh) * .012 * (1 + (z + 22) / 19);
     const x = DN[i * 3] + (reduce ? 0 : Math.sin(t * sp * .8 + ph * 1.7) * .03);
@@ -248,11 +250,10 @@
     dustAt(i); o3.c = DC; o3.s = DV[i] ? DS[i] : .0001; o3.rx = DR[i * 3] + t * DR[i * 3 + 2]; o3.ry = DR[i * 3 + 1] + t * DR[i * 3 + 2] * .7; o3.rz = 0;
   };
   const A = { p: [0, 0, 0] }, B = { p: [0, 0, 0] };
-  // phones: while nothing scrolls (and the opening is done) the scene draws every other frame; scrolling gets every frame
-  let lastScroll = 0, skip = false; addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+  // blocks that are hidden dust in both scenes (and untouched) stay hidden: written once, then skipped (most of them, below the hero)
+  const QUIET = new Uint8Array(N), dustK = (k, i) => k === 'D' || (k === 'W' && !WIN[i]) || (k === 'B' && !BLT[i]);
   const frame = now => {
     running = false;
-    if (!FINE && intro >= 1 && now - lastScroll > 250 && (skip = !skip)) { if (!reduce && !document.hidden) { running = true; requestAnimationFrame(frame); } return; }
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; if (!reduce) t += dt;
     sy = scrollY;
     if (introOn) intro = clamp((now - introT0) / 2600);
@@ -271,6 +272,7 @@
     motes.rotation.y = t * .01; motes.position.y = (t * .05) % 4 - sy / Math.max(1, M.vh) * .6;
     const arr = mesh.instanceMatrix.array, carr = mesh.instanceColor.array, k = 1 - Math.exp(-dt * 7);
     for (let i = 0; i < N; i++) {
+      if (!DV[i] && !GLO[i] && dustK(ka, i) && dustK(kb, i) && !(OFF[i * 3] || OFF[i * 3 + 1] || OFF[i * 3 + 2] || VEL[i * 3] || VEL[i * 3 + 1] || VEL[i * 3 + 2])) { if (QUIET[i]) continue; QUIET[i] = 1; } else QUIET[i] = 0;
       posOf(ka, i, A); const ax = out[0], ay = out[1], az = out[2];
       posOf(kb, i, B); const bx = out[0], by = out[1], bz = out[2];
       // this block's own point of the change (they don't all move at once)

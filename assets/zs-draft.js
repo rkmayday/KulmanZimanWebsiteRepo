@@ -332,6 +332,7 @@
       else if (kind === 'feat') { const fr = host.getBoundingClientRect(), fp = Math.max(-1, Math.min(1, (fr.top + fr.height / 2 - vh / 2) / (vh * .6)));
         S.lo = 0; S.ring = 1; S.feat = 1; S.fx = 0; S.fy = 0; S.fs = Math.min(WV * .9, HV * .86 * 1.6) / PW * (1 - Math.abs(fp) * .12); S.fry = fp * -.55; S.frz = fp * .05; }
       else { S.lo = 1; S.ring = 0; S.feat = 0; S.X = 0; S.Y = 0; S.Wd = Math.min(WV * .84, HV * .8 * 600 / 335); }
+      if (SCENE === 'iris') S.Wd = Math.min(WV * .84, HV * 1.0);   // phones: the lens fits the space's height (Ryder, Dec 2: its top was cut off)
       if (SCENE === 'pages') { const ls = Math.min(WV * .9 / 4.3, HV * .82 / 4.9); S.Wd = ls * 6; S.Y = -.5 * ls; S.X = 0; S.lrx = .06; S.lry = -.12; S.lrz = 0; }
       if (host.style) canvas.style.cssText = `position:absolute;left:0;top:0;width:${hw}px;height:${hh}px;z-index:0;pointer-events:none`;
       }
