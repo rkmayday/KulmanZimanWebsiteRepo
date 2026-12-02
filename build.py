@@ -532,6 +532,9 @@ def bust(html):
 # The new home (samples/zs-home, Dec 2): "preview" = the Claude preview opens on it, linked to every page; "live" = it is
 # the home page on zimansites.com too (set this when Ryder says publish); "off" = not used.
 NEW_HOME = "preview"
+# The Claude preview's main page is a frame holder that shows every page inside it, so moving between pages stays in
+# Claude (it opens links on its main page outside Claude). False = the old way: the home itself is the main page.
+PREVIEW_SHELL = True
 SWAP = {'index': 'zs-draft', 'products': 'zs-pricing', 'about': 'zs-about', 'portfolio': 'zs-portfolio', 'affiliates': 'zs-affiliates', 'help': 'zs-help', 'legal': 'zs-legal', 'ryderziman': 'zs-ryder'}
 
 
@@ -633,6 +636,9 @@ def build(preview=False, theme="royal"):
             # our copies of client sites (/work/<client>): the preview links go to our copy on zimansites.com (they used to go to the client's live site)
             html = re.sub(r'href="/work/([a-z0-9-]+)"', r'href="https://zimansites.com/work/\1" target="_blank" rel="noopener"', html)   # the copies are not put in the Claude preview (they are real companies' sites): the links open them on zimansites.com
             html = re.sub(r'href="([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="samples/{m.group(1)}.html{m.group(2) or ""}"' if m.group(1) in demos else m.group(0), html)
+            if live == "index" and PREVIEW_SHELL:   # the home is home.html, a page like the others; index.html is the frame holder (below)
+                (out_dir / "home.html").write_text(html)
+                continue
             if live == "index":   # the preview host adds the document skeleton around its main page; it gets a short name
                 head = re.search(r"<head>(.*?)</head>", html, re.S).group(1); body = re.search(r"<body([^>]*)>(.*)</body>", html, re.S)
                 head = re.sub(r"<title>.*?</title>", "<title>" + th.get("preview_title", "Ziman Sites Preview") + "</title>", head, flags=re.S)
@@ -642,6 +648,25 @@ def build(preview=False, theme="royal"):
                 setter = "<script>" + "".join(f"document.body.setAttribute({json.dumps(k)},{json.dumps(v)});" for k, v in ds.items()) + (f"document.body.className+={json.dumps(' ' + cls.group(1))};" if cls else "") + "</script>\n"
                 html = head.strip() + "\n" + setter + inner
             (out_dir / f"{live}.html").write_text(html)
+        if PREVIEW_SHELL:
+            # Claude opens links on the preview's main page OUTSIDE Claude (Ryder, Dec 2: "I can't see the other pages than
+            # Home in the preview, another page takes me out of Claude"). So the main page (index.html) only holds a frame
+            # and every page opens inside it (clients/zs-redesign/preview/). Pages link home.html instead of index.html,
+            # and each carries pv-nav.js, which sends links between our pages through the holder.
+            import hashlib
+            pv = (ROOT / "clients" / "zs-redesign" / "preview" / "pv-nav.js").read_bytes()
+            (out_dir / "assets" / "pv-nav.js").write_bytes(pv)
+            tag = "assets/pv-nav.js?v=" + hashlib.md5(pv).hexdigest()[:8]
+            for f in list(out_dir.glob("*.html")) + list((out_dir / "samples").glob("*.html")):
+                if f.parent == out_dir and f.name == "index.html":
+                    continue
+                up = "../" if f.parent.name == "samples" else ""
+                t = f.read_text().replace('href="index.html', 'href="home.html').replace('href="../index.html', 'href="../home.html').replace('href="/"', f'href="{up}home.html"')
+                s = f'<script src="{up}{tag}"></script>\n'
+                t = t.replace("</head>", s + "</head>", 1) if "</head>" in t else s + t
+                f.write_text(t)
+            shell = (ROOT / "clients" / "zs-redesign" / "preview" / "shell.html").read_text()
+            (out_dir / "index.html").write_text(shell.replace("{{TITLE}}", th.get("preview_title", "Ziman Sites Preview")))
     # client websites (previews; portfolio copies from now on) all carry the "Built by Ryder Ziman, Ziman Sites" backlink
     sys.path.insert(0, str(ROOT / "clients")); from credit import add_credit
     for f in list((out_dir / "preview").glob("*.html")) + [w for w in (out_dir / "work").glob("*.html") if w.stem != "sports-culture"]:   # Sports Culture was handed over before this rule

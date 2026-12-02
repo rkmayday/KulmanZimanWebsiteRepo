@@ -107,13 +107,14 @@ html.loading .zh-hero-in>*{animation:none}
 .zh-mc span{color:rgba(220,228,255,.75)}
 .zh-all{position:relative;margin-top:10px;font-weight:700;text-decoration:none;color:#fff;border-bottom:1.5px solid var(--zt);padding-bottom:4px;transition:border-color .3s}
 .zh-all:hover{border-color:#fff}
-.zh-wfoot{display:flex;justify-content:flex-end}
-.zh-wbar{display:block;width:min(340px,50vw);height:2px;border-radius:2px;background:rgba(150,175,255,.14);overflow:hidden}
+/* the progress line sits under the description, as wide as it (Dec 2, Ryder: it floated alone at the bottom right) */
+.zh-wside{display:grid;gap:20px;max-width:40ch}
+.zh-wbar{display:block;width:100%;height:2px;border-radius:2px;background:rgba(150,175,255,.18);overflow:hidden}
 .zh-wbar i{display:block;height:100%;background:linear-gradient(90deg,#3d63e8,#a9bcff);transform-origin:left;transform:scaleX(0)}
 html:not(.zh-fine) .zh-wpin{gap:2.6vh;padding-top:calc(var(--navh) + 2vh)}
 html:not(.zh-fine) .zh-whead h2{font-size:clamp(1.9rem,8vw,2.6rem)}
 html:not(.zh-fine) .zh-whead .lede{font-size:.98rem}
-html:not(.zh-fine) .zh-wfoot{justify-content:center}
+html:not(.zh-fine) .zh-wside{gap:14px}
 
 /* ---------- pricing ---------- */
 .zh-price{padding:20vh 0 12vh;text-align:center}
@@ -122,7 +123,13 @@ html:not(.zh-fine) .zh-wfoot{justify-content:center}
 .zh-pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:58px;text-align:left;align-items:stretch}
 .zh-pk{position:relative;display:flex;flex-direction:column;border-radius:26px;padding:30px;background:linear-gradient(180deg,rgba(20,38,96,.5),rgba(7,13,34,.66));
   box-shadow:inset 0 0 0 1px var(--zline);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .4s,background .4s}
-.zh-pk:hover{box-shadow:inset 0 0 0 1px rgba(160,185,255,.38)}
+.zh-pk::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(90% 55% at 50% 0%,rgba(110,145,255,.26),rgba(110,145,255,0) 70%),radial-gradient(70% 45% at 50% 100%,rgba(61,99,232,.18),rgba(61,99,232,0) 70%)}
+@media (hover:hover) and (pointer:fine){
+  .zh-pk:hover{box-shadow:inset 0 0 0 1px rgba(170,195,255,.6),0 0 0 1px rgba(77,111,224,.3),0 0 70px -6px rgba(61,99,232,.62),0 40px 100px -40px rgba(40,80,230,.85)}
+  .zh-pk.best:hover{box-shadow:inset 0 0 0 1px rgba(195,212,255,.72),0 0 0 1px rgba(90,125,240,.4),0 0 90px -4px rgba(70,110,245,.72),0 40px 100px -40px rgba(40,80,230,.95)}
+  .zh-pk:hover::after{opacity:1}
+}
 .zh-pk.best{background:linear-gradient(180deg,rgba(44,82,206,.5),rgba(10,20,58,.74));box-shadow:inset 0 0 0 1px rgba(170,192,255,.42),0 40px 90px -40px rgba(40,80,230,.75)}
 .zh-pk small{font:500 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--zt)}
 .zh-pk h3{margin-top:10px;font-size:1.6rem;letter-spacing:-.03em}
