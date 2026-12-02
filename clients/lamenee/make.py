@@ -125,7 +125,7 @@ h2 em,h1 em{{font-style:italic}}
 @media (max-width:760px){{.nav ul{{display:none}}}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{{height:204svh;position:relative}}
+.hero{{height:166svh;position:relative}}
 .hero .pin{{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}}
 .wall{{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;contain:layout style}}
@@ -619,6 +619,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   function freeze(f){{if(f===frozen)return;frozen=f;cols=cols||[].slice.call(wall.children);
     cols.forEach(function(c){{if(f){{var m=new DOMMatrix(getComputedStyle(c).transform);c.style.animation='none';c.style.transform='translate3d(0,'+m.m42.toFixed(1)+'px,0)';c._ty=m.m42}}
       else{{var d=parseFloat(c.dataset.d)||38,fr=Math.min(.999,Math.max(0,-(c._ty||0)/(c.offsetHeight/2)));c.style.transform='';c.style.animation='';
+        if(getComputedStyle(c).animationDirection==='reverse')fr=1-fr;   /* even columns run backwards: their time is the mirror of their position */
         c.style.animationDuration=d+'s';c.style.animationDelay=(-fr*d).toFixed(2)+'s'}}}})}}
   function hpr(){{if(!hpq){{hpq=true;requestAnimationFrame(hp)}}}}
   hp();addEventListener('scroll',hpr,{{passive:true}});addEventListener('resize',hpr);
