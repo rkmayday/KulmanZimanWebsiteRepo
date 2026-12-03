@@ -24,3 +24,6 @@
   without one (Made Construction, Made Properties, Jason Cutaiar) get no credit.
   Exceptions: Sports Culture (handed over before this rule) and LAMENEE (the client asked for no credit; its pages carry
   `<meta name="zs-credit" content="off">`).
+- **Scrolltide rule (Ryder, Dec 3, non-negotiable, every client ever):** before building or redoing any client site or landing
+  page, go through scrolltide.co and use what's there (or build the same kind of effect ourselves) to make the site better.
+  Scrolltide is a paid template library: unless Ryder has a license, rebuild the effects ourselves instead of copying their code.
