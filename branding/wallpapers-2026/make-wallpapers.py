@@ -2,8 +2,8 @@
 
     python3 branding/wallpapers-2026/make-wallpapers.py
 Uses the real ZS logo from branding/banners-2026 (zs-logo-white.png, zs-logo-outline.png). Needs node + playwright.
-iPhone 1290 x 2796 (430 x 932 at 3x): the top third stays calm for the clock, the bottom for the dock.
-MacBook 3024 x 1964 (1512 x 982 at 2x).
+iPhone 1720 x 3728 (430 x 932 at 4x): the top third stays calm for the clock, the bottom for the dock.
+MacBook 6048 x 3928 (1512 x 982 at 4x).
 """
 import base64, json, random, subprocess
 from pathlib import Path
@@ -85,8 +85,8 @@ def d1_trail(w, h, ph):
 def d2_giant(w, h, ph):
     """A giant outline ZS that runs off the edges, with one small lit ZS."""
     g = h * (.62 if ph else 1.05)
-    left = -g * AR * (.34 if ph else .1)
-    top = h * (.3 if ph else -.03)
+    left = -g * AR * .34 if ph else (w - g * AR) / 2   # MacBook: the giant ZS is centered (Ryder)
+    top = h * .3 if ph else (h - g) / 2
     z = w * (.09 if ph else .045)
     return bg(65, 55, 60, .38) + dust(w, h, int(w * h / 2600), 2) + outline(g, left, top, .16) + \
         outline(g * .985, left + 6, top + 4, .07) + \
@@ -153,7 +153,7 @@ def d5_pattern(w, h, ph):
 
 
 DESIGNS = [("1-trail", d1_trail), ("2-giant", d2_giant), ("3-orbit", d3_orbit), ("4-horizon", d4_horizon), ("5-pattern", d5_pattern)]
-DEVICES = [("iphone", 430, 932, 3, True), ("macbook", 1512, 982, 2, False)]
+DEVICES = [("iphone", 430, 932, 4, True), ("macbook", 1512, 982, 4, False)]   # 4x: extra sharp (Ryder: perfect quality)
 
 tmp = OUT / "_html"; tmp.mkdir(exist_ok=True)
 jobs = []
