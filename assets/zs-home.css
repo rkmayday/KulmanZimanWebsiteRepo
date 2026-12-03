@@ -51,8 +51,9 @@ html.loading .zh-hero-in>*{animation:none}
    the hero grows to fit instead of squeezing the ZS, the ZS keeps a real size, and the hint always has room under the buttons */
 @media (min-width:761px){
   .zh-hero{height:auto;min-height:100vh;min-height:100svh}
-  .zh-logo-slot{min-height:250px;margin-bottom:clamp(14px,2.4vh,30px)}
-  .zh-hero-in{padding-bottom:clamp(122px,14vh,146px)}
+  /* Dec 3: the bottom hint is gone (it is the chip now), so the ZS gets that room and the text sits lower, clear of it */
+  .zh-logo-slot{min-height:270px;margin-bottom:clamp(30px,5vh,60px)}
+  .zh-hero-in{padding-bottom:clamp(84px,10vh,110px)}
 }
 
 /* ---------- story: a blank page, then built block by block (pinned) ---------- */

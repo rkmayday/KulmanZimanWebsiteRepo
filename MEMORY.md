@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 3, 2026 (after v502).
+Last updated: Dec 3, 2026 (after v503).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 3, 2026 (after v502).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v502.**
+- **Latest version: v503.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -179,6 +179,7 @@ Last updated: Dec 3, 2026 (after v502).
 - v500 (Dec 3) MADE CONSTRUCTION (source clients/jason-sites/made-construction.html, then `python3 clients/jason-sites/build.py && python3 clients/make-jason-previews.py`): (1) 'scroll hard and it goes two slides': every page has scroll-snap-stop:always, and the wheel handler turns ONE page per gesture and swallows the rest of it (a gesture ends after 220ms with no wheel events). The old bug: a hard flick's momentum scrolled through the Methods page (it scrolls inside itself), which skipped the 'last' timestamp, so the next event counted as a new scroll. Tested: 3 hard flicks = exactly 3 pages at 1920 and 2560. (2) Wide screens showed only the 2nd/3rd floors: project photos use object-position 50% 78% (aspect 4:3 and wider) and 50% 86% (16:9 and wider) so the front doors and ground floor show.
 - v501 (Dec 3) MADE CONSTRUCTION FOCUS POINTS (Ryder: 'make it so each image isn't just random when the screen size doesn't match, show the most important part'): the one-size 78%/86% position from v500 is gone (it showed a blank wall on the M17 living room). Every photo now has its own object-position: clients/made-construction/focus.py finds the most detailed crop for a 21:9 screen and a phone, with HAND overrides checked by eye (facades keep the front door and building, not cars or sky). It writes `const FOCUS = {...}` into clients/jason-sites/made-construction.html; photos added later from the Google Sheet default to 50% 55%. NEW PHOTOS: run `python3 clients/made-construction/focus.py sheet`, check the sheets in the scratchpad, add HAND overrides, then rebuild (jason-sites/build.py + make-jason-previews.py).
 - v502 (Dec 3) HOME HERO HINT: the chip above the headline ('Custom websites, built by hand') is now the hint: 'Hover over the ZS' on computers, 'Tap the ZS' on touch (zs-home.js sets it from the (hover:hover) and (pointer:fine) check; the HTML default is 'Tap the ZS'). The old hint at the bottom of the hero (cut off on short windows) is removed; the scroll cue stays. MADE CONSTRUCTION client picture (assets/clients/made-construction-site.webp) retaken on M14 with the new focus point (front doors in view). make-client-shots.py now takes slugs to redo just some: `python3 clients/make-client-shots.py made-construction`, then make-drafts.py.
+- v503 (Dec 3) HOME HERO SPACING (Ryder: 'the hover/tap chip is too close to the ZS on desktop, move the text down and make the ZS bigger'): computers only (min-width 761px): ZS slot min 270px (was 250) with clamp(30px,5vh,60px) under it (was 14-30px), hero text bottom padding clamp(84px,10vh,110px) (was 122-146px, room for the old bottom hint). Measured gap ZS to chip: 45px at 1440x900, 54px at 1920x1080 (ZS slot 403px there); 1440x900 still one screen. Phones unchanged.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
