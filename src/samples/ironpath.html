@@ -22,8 +22,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
 /* ===== opening: three rings, one per phase of the 12-week block (Build, Load, Peak). One scroll closes them, then they move aside as the headline lands ===== */
 :root{--steel:#d9ddd6}
 .brand svg{width:28px;height:28px}
-.ip-rings{position:absolute;left:50%;top:54%;width:min(52vmin,470px);aspect-ratio:1;z-index:1;
-  transform:translate(-50%,-50%) translate(calc(var(--rk,0) * var(--rx,0px)),calc(var(--rk,0) * var(--ry,0px))) scale(calc(1 - var(--rk,0) * var(--rs,.3)))}
+.ip-rings{display:block;width:min(100%,470px);aspect-ratio:1;margin:0 auto;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ip-rings svg{width:100%;height:100%;overflow:visible}
 /* the groove each ring runs in: dark iron with a thin lit edge, the phase name engraved in it */
 .ip-rings .grv{fill:none;stroke:#141617;stroke-width:34}
@@ -36,28 +35,46 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
 .ip-rings .lit{filter:drop-shadow(0 0 calc(var(--g,0) * 16px) rgba(198,255,61,.75))}
 .ip-rings .mid{font:500 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.55);text-anchor:middle}
 .ip-rings .wk{font:900 58px var(--display);font-stretch:125%;fill:var(--fg);text-anchor:middle}
-.ip-legend{position:absolute;left:100%;top:50%;transform:translate(clamp(18px,3vw,40px),-50%);display:grid;gap:14px;white-space:nowrap;opacity:calc(1 - var(--rk,0) * 3)}
+.ip-legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:clamp(14px,2vw,28px);white-space:nowrap;margin-top:clamp(16px,3vh,28px)}
 .ip-legend div{display:grid;grid-template-columns:22px auto;column-gap:12px;align-items:center;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .ip-legend i{grid-row:span 2;font:600 13px var(--mono);font-style:normal;color:var(--acc)}
-.ip-legend b{font:900 20px var(--display);font-stretch:125%;letter-spacing:0;color:var(--fg)}
-@media (max-width:900px){.ip-legend{display:none}}
+.ip-legend b{font:900 clamp(14px,1.3vw,18px) var(--display);font-stretch:125%;letter-spacing:0;color:var(--fg)}
+@media (max-width:760px){.ip-legend{display:none}}
 /* ===== opening (shared pieces): the gym light, the floor glow, the outlined word and the phase readout ===== */
-.ip-load{position:absolute;left:50%;top:15%;transform:translateX(-50%);font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,236,.55);white-space:nowrap}
+.ip-load{text-align:center;margin-bottom:clamp(10px,2vh,20px);font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,236,.55);white-space:nowrap}
 .ip-load b{color:var(--acc);font-weight:600;font-size:1.5em;letter-spacing:.04em;margin-left:10px}
-.stage{height:calc(260 * var(--vh, 1vh))}
-@media (max-width:720px){.stage{height:calc(220 * var(--vh, 1vh))}}
 .ip-scene{position:absolute;inset:0;pointer-events:none}
 .ip-scene canvas{position:absolute;inset:0;width:100%;height:100%}
 .ip-beam{position:absolute;left:50%;top:-10%;width:min(80vw,900px);height:100%;transform:translateX(-50%);opacity:calc(.35 + var(--i,1) * .4);
   background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(198,255,61,.08) 172deg,rgba(255,255,255,.13) 180deg,rgba(198,255,61,.08) 188deg,transparent 200deg)}
 .ip-floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:radial-gradient(50% 60% at 50% 100%,rgba(198,255,61,.12),transparent 70%)}
-.stage .copy{width:min(1180px,100%);justify-items:start;text-align:left;padding-inline:max(22px,env(safe-area-inset-left));position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(calc((1 - var(--c,0)) * 40px))}
-.stage .copy > *{max-width:560px}
-.stage .copy h1{font-size:clamp(2.8rem,7vw,6.4rem);line-height:.88}
-.stage .copy h1 em{color:var(--acc);font-style:normal}
-.stage .copy .lede{margin:0}
-.stage .copy .actions{justify-content:flex-start}
-@media (max-width:760px){.stage .copy{top:auto;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc((1 - var(--c,0)) * 40px))}.stage .copy h1{font-size:clamp(2.4rem,11vw,3.4rem)}}
+/* the first screen: headline and buttons show at once, the rings close on their own beside it (Dec 3, Ryder: no scrolling
+   through an animation to get to the page). Tap or click the rings to play the block again */
+.ip-hero{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - var(--navh,68px));display:grid;align-items:center;padding-block:clamp(36px,6vh,72px)}
+.ip-hero-in{position:relative;z-index:2;width:min(1180px,100%);margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.ip-hero .copy{width:auto;padding:0;justify-items:start;text-align:left;opacity:1;transform:none;pointer-events:auto}
+.ip-hero .copy > *{max-width:560px}
+.ip-hero .copy h1{font-size:clamp(2.8rem,6.4vw,6rem);line-height:.88}
+.ip-hero .copy h1 em{color:var(--acc);font-style:normal}
+.ip-hero .copy .lede{margin:0}
+.ip-hero .copy .actions{justify-content:flex-start}
+.ip-gauge{min-width:0}
+/* on load: the headline lifts in line by line while the first ring starts */
+.ip-copy > *{animation:ipUp .8s cubic-bezier(.2,.8,.2,1) both}
+.ip-copy > :nth-child(2){animation-delay:.08s}.ip-copy > :nth-child(3){animation-delay:.2s}.ip-copy > :nth-child(4){animation-delay:.3s}
+.ip-gauge{animation:ipIn 1s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes ipUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes ipIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .ip-hero{align-items:start;padding-block:10px 32px}
+  .ip-hero-in{grid-template-columns:1fr;gap:18px}
+  .ip-gauge{order:-1}
+  .ip-rings{width:min(50vw,27svh)}
+  .ip-load{margin-bottom:8px;font-size:11px}
+  .ip-hero .copy{gap:16px}
+  .ip-hero .copy h1{font-size:clamp(2.4rem,11vw,3.4rem)}
+}
+@media (prefers-reduced-motion:reduce){.ip-copy > *,.ip-gauge{animation:none}}
 .tag{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
 .tag::before{content:"";width:8px;height:8px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
 /* ===== numbers ===== */
@@ -151,9 +168,18 @@ main .sec,.foot{position:relative;z-index:1}
 </div></header>
 <nav class="drawer" aria-label="Mobile"><a href="#method">Method</a><a href="#plan">Your plan</a><a href="#join">Memberships</a><a class="btn" href="#join">Free first week</a></nav>
 <main>
-<section class="stage" data-stop=".8" data-hold=".86" aria-label="Ironpath">
-  <div class="pin">
-    <div class="ip-scene" aria-hidden="true"><div class="ip-beam"></div><div class="ip-floor"></div><div class="ip-load">Phase <b>Build</b></div><div class="ip-rings"><svg viewBox="0 0 400 400">
+<section class="ip-hero" aria-label="Ironpath">
+  <div class="ip-scene" aria-hidden="true"><div class="ip-beam"></div><div class="ip-floor"></div></div>
+  <div class="ip-hero-in">
+    <div class="copy ip-copy">
+      <p class="tag">Strength gym · Austin, TX</p>
+      <h1>Get <em>strong</em>. On a plan.</h1>
+      <p class="lede">Coached strength training in 12-week blocks. You always know what to lift, and you can see yourself getting stronger.</p>
+      <div class="actions"><a class="btn" href="#plan">Build your plan</a><a class="btn ghost" href="#join">Free first week</a></div>
+    </div>
+    <div class="ip-gauge">
+      <div class="ip-load" aria-hidden="true">Phase <b>Build</b></div>
+      <button class="ip-rings" type="button" aria-label="Three rings, one per phase of the 12-week block: Build, Load and Peak. Play again"><svg viewBox="0 0 400 400" aria-hidden="true">
     <defs><linearGradient id="ipSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcf8"/><stop offset=".22" stop-color="#9da39b"/><stop offset=".4" stop-color="#eef1ea"/><stop offset=".58" stop-color="#6d736c"/><stop offset=".78" stop-color="#e3e7df"/><stop offset="1" stop-color="#8a9088"/></linearGradient>
     <path id="ipEng0" d="M200 30 a170 170 0 1 1 -.01 0"/>
     <mask id="ipM0" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="170" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
@@ -165,16 +191,9 @@ main .sec,.foot{position:relative;z-index:1}
     <circle class="grv" cx="200" cy="200" r="170"/><circle class="edge" cx="200" cy="200" r="187"/><circle class="edge" cx="200" cy="200" r="153"/><text class="eng" dy="4"><textPath href="#ipEng0" startOffset="3%">Build · Weeks 1–4</textPath></text><g class="lit" mask="url(#ipM0)"><circle class="bar" cx="200" cy="200" r="170" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="170"/></g><circle class="collar" cx="200" cy="30" r="9"/>
     <circle class="grv" cx="200" cy="200" r="126"/><circle class="edge" cx="200" cy="200" r="143"/><circle class="edge" cx="200" cy="200" r="109"/><text class="eng" dy="4"><textPath href="#ipEng1" startOffset="3%">Load · Weeks 5–8</textPath></text><g class="lit" mask="url(#ipM1)"><circle class="bar" cx="200" cy="200" r="126" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="126"/></g><circle class="collar" cx="200" cy="74" r="9"/>
     <circle class="grv" cx="200" cy="200" r="82"/><circle class="edge" cx="200" cy="200" r="99"/><circle class="edge" cx="200" cy="200" r="65"/><text class="eng" dy="4"><textPath href="#ipEng2" startOffset="3%">Peak · Weeks 9–12</textPath></text><g class="lit" mask="url(#ipM2)"><circle class="bar" cx="200" cy="200" r="82" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="82"/></g><circle class="collar" cx="200" cy="118" r="9"/>
-    <text class="mid" x="200" y="186">WEEK</text><text class="wk" x="200" y="240">1</text></svg>
-    <div class="ip-legend"><div><i>01</i>Build<b>Weeks 1–4</b></div><div><i>02</i>Load<b>Weeks 5–8</b></div><div><i>03</i>Peak<b>Weeks 9–12</b></div></div>
-    </div></div>
-    <div class="copy">
-      <p class="tag">Strength gym · Austin, TX</p>
-      <h1>Get <em>strong</em>. On a plan.</h1>
-      <p class="lede">Coached strength training in 12-week blocks. You always know what to lift, and you can see yourself getting stronger.</p>
-      <div class="actions"><a class="btn" href="#plan">Build your plan</a><a class="btn ghost" href="#join">Free first week</a></div>
+    <text class="mid" x="200" y="186">WEEK</text><text class="wk" x="200" y="240">1</text></svg></button>
+      <div class="ip-legend"><div><i>01</i>Build<b>Weeks 1–4</b></div><div><i>02</i>Load<b>Weeks 5–8</b></div><div><i>03</i>Peak<b>Weeks 9–12</b></div></div>
     </div>
-    <div class="cue"><i></i>Scroll</div>
   </div>
 </section>
 
@@ -222,38 +241,36 @@ main .sec,.foot{position:relative;z-index:1}
 <script src="{{ASSETS}}sample2.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 <script>
-// Ironpath: three rings (Build, Load, Peak) that one scroll closes, the method rail, and the week builder
+// Ironpath: three rings (Build, Load, Peak) that close on load beside the headline, the method rail, and the week builder
 document.addEventListener('DOMContentLoaded', () => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ---------- the rings: one scroll closes Build, Load and Peak in turn, then they move aside ----------
-  const stage = $('.stage'), rings = $('.ip-rings'), load = $('.ip-load b');
+  // ---------- the rings: on load they close one by one (Build, Load, Peak) beside the headline; a tap plays it again ----------
+  const rings = $('.ip-rings'), load = $('.ip-load b');
   if (rings) {
     const arcs = $$('.ip-rings .prog'), caps = $$('.ip-rings .collar'), RAD = [170, 126, 82], wk = $('.ip-rings .wk'), PH = ['Build', 'Load', 'Peak'];
     const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-    let lastP = -1, shownW = 0, shownPh = '';
-    const set = p => {
-      const a = reduce ? 1 : Math.min(1, p / .55), n = innerWidth < 760;
+    let shownW = 0, shownPh = '', t0 = 0, raf = 0;
+    const DUR = 3000, DELAY = 350;
+    const set = a => {
       // the outer ring closes first, then the middle, then the inner (each one is a phase of the block)
-      const e = [0, 1, 2].map(k => ss((a - k * .26) / .36));
+      const e = [0, 1, 2].map(k => ss((a - k * .3) / .4));
       arcs.forEach((c, k) => { c.setAttribute('stroke-dasharray', (e[k] * 100).toFixed(2) + ' 100'); c.style.opacity = e[k] > .01 ? 1 : 0; });
       // a lime collar rides the front of each ring, like the collar that locks plates on a bar
       caps.forEach((c, k) => { const t = (e[k] * 360 - 90) * Math.PI / 180; c.setAttribute('cx', (200 + RAD[k] * Math.cos(t)).toFixed(2)); c.setAttribute('cy', (200 + RAD[k] * Math.sin(t)).toFixed(2)); c.style.opacity = e[k] > .01 ? 1 : 0; });
-      const done = e[0] + e[1] + e[2], week = Math.max(1, Math.min(12, Math.round(done * 4)));
+      const week = Math.max(1, Math.min(12, Math.round((e[0] + e[1] + e[2]) * 4)));
       if (week !== shownW) { shownW = week; wk.textContent = week; }
       const ph = e[2] > .995 ? 'Block done' : PH[e[1] >= 1 ? 2 : e[0] >= 1 ? 1 : 0];
       if (ph !== shownPh && load) { shownPh = ph; load.textContent = ph; }
-      // once all three are closed they glow, then move aside: to the right on computers, up top on phones
-      const r = ss((a - .74) / .26);
-      rings.style.setProperty('--g', ss((a - .7) / .1).toFixed(3));
-      rings.style.setProperty('--rk', r.toFixed(3));
-      if (load) load.parentNode.style.opacity = (1 - r * 3).toFixed(3);   // the phase readout stays up while the rings close
-      rings.style.setProperty('--rx', n ? '0px' : 'min(30vw,420px)');
-      rings.style.setProperty('--ry', n ? '-24vh' : '0px');
-      rings.style.setProperty('--rs', n ? '.5' : '.28');
+      rings.style.setProperty('--g', ss((a - .9) / .1).toFixed(3));   // all three closed: they glow
     };
-    const loop = () => { requestAnimationFrame(loop); const p = parseFloat(getComputedStyle(stage).getPropertyValue('--p')) || 0; if (Math.abs(p - lastP) > .0005) { lastP = p; set(p); } };
-    set(0); requestAnimationFrame(loop);
+    const frame = now => { const a = Math.max(0, Math.min(1, (now - t0 - DELAY) / DUR)); set(a); if (a < 1) raf = requestAnimationFrame(frame); };
+    const play = () => { cancelAnimationFrame(raf); if (reduce) { set(1); return; } set(0); t0 = performance.now(); raf = requestAnimationFrame(frame); };
+    rings.addEventListener('click', () => { if (shownPh === 'Block done' || reduce) play(); });
+    // the top-left logo plays it again too
+    const brand = $('.nav .brand');
+    brand && brand.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); play(); });
+    play();
   }
   // ---------- counting stats, and the method rail ----------
   const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target);
@@ -309,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (b.fill) { g.fillStyle = 'rgba(198,255,61,' + (b.s < 10 ? .25 + b.h * .6 : .03 + b.h * .14).toFixed(3) + ')'; g.fill(); }
         g.lineWidth = 1.2; g.strokeStyle = 'rgba(198,255,61,' + Math.min(1, .06 + .1 * b.z + b.h * .65).toFixed(3) + ')'; g.stroke(); g.restore(); }); };
     // only after the opening has played
-    const stg = $('.stage');
+    const stg = $('.ip-hero');
     const tick = now => { if (!on) return; draw(now); if (!reduce || fine) requestAnimationFrame(tick); };
     const vis = () => { const v = !stg || stg.getBoundingClientRect().bottom < innerHeight * .55; if (v !== on) { on = v; cv.classList.toggle('on', v); if (v) { last = 0; requestAnimationFrame(tick); } } };
     addEventListener('scroll', () => { vis(); if (reduce && !fine && on) draw(performance.now()); }, { passive: true }); vis();
