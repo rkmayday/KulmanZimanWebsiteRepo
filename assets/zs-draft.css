@@ -251,7 +251,7 @@ html.tx-xl{font-size:125%}html.tx-xl body{font-size:20px}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:0s!important;transition-duration:0s!important}
 html.calm .sp > i,html.calm .rv{transform:none!important;opacity:1!important}
 html.no3d .zs-3d{display:none}
-html.no3d .lslot{background:url(kz-logo.svg) center/contain no-repeat;filter:invert(1);opacity:.9;margin:6% 8%}
+html.no3d .lslot{background:url(horizon.svg) center/contain no-repeat;margin:6% 8%}
 /* menu button: two lines that cross into an X */
 .burger{position:relative}
 .burger span{position:absolute;left:50%;top:50%;width:16px;height:1.5px;margin:-.75px 0 0 -8px}
@@ -365,9 +365,9 @@ footer.zf a{color:rgba(255,255,255,.72);text-decoration:none}
 @keyframes builtGlow{50%{box-shadow:0 0 0 1px #fff,0 18px 50px -8px rgba(255,255,255,.85)}}
 .cbox .back .live{font-size:.82rem;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 /* loading screen: the ZS draws its outline, fills with light, then the camera flies through it into the site */
-.ld-svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:42% 55%}
+.ld-svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 61.4%}
 .ld-o{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--lp,0) * 1.6);filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
-.ld-f{fill:#fff;opacity:calc(var(--lp,0) * var(--lp,0));filter:drop-shadow(0 0 30px rgba(255,255,255,.35))}
+.ld-f{fill:url(#ldg);opacity:calc(var(--lp,0) * var(--lp,0));filter:drop-shadow(0 0 30px rgba(255,255,255,.35))}
 .ld{transition:opacity .6s .45s}
 .ld.out{clip-path:none!important;opacity:0}
 .ld.out .ld-svg{transform:scale(26);transition:transform 1.05s cubic-bezier(.7,0,.25,1)}
@@ -520,3 +520,7 @@ body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.ls
 /* phones and tablets: no frosted-glass blur anywhere. Blurring over the moving 3D scene had to be redone every frame and
    made scrolling lag (Ryder, Dec 2: 'the site is so laggy on phone') */
 @media (hover:none),(pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* the Horizon mark (Dec 3): beside the wordmark in the menu bar and the footer */
+.nav .brand,.zf-brand{display:inline-flex;align-items:center;gap:11px}
+.nav .brand::before,.zf-brand::before{content:"";flex:none;width:30px;height:24px;background:url(horizon.svg) center/contain no-repeat}
