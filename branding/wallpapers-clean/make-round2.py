@@ -10,10 +10,12 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "round2"
 QUICK = "quick" in sys.argv
+MAX = "max" in sys.argv          # 10x: MacBook 15120 x 9820, iPhone 4300 x 9320, into round2/max
 ONLY = sys.argv[sys.argv.index("only") + 1] if "only" in sys.argv else ""
+if MAX: OUT = OUT / "max"
 if QUICK: OUT = Path("/tmp/claude-0/-home-user-kulmanzimanwebsiterepo/3cf23caf-4fde-56be-ba08-1a16a5c1ba0f/scratchpad/r2")
-OUT.mkdir(exist_ok=True)
-LOGO = "data:image/png;base64," + base64.b64encode((R / "branding" / "banners-2026" / "zs-logo-white.png").read_bytes()).decode()
+OUT.mkdir(parents=True, exist_ok=True)
+LOGO = "data:image/png;base64," + base64.b64encode((Path(__file__).resolve().parent / "zs-logo-white-hi.png").read_bytes()).decode()
 FONTS = R / "assets" / "fonts"
 AR = 3776 / 2184
 
@@ -140,7 +142,8 @@ def d6_chrome(w, h, ph):
 
 
 DESIGNS = [("1-glass", d1_glass), ("2-fluted", d2_fluted), ("3-silk", d3_silk), ("4-clay", d4_clay), ("5-aura", d5_aura), ("6-chrome", d6_chrome)]
-DEVICES = [("iphone", 430, 932, 1 if QUICK else 4, True), ("macbook", 1512, 982, 1 if QUICK else 4, False)]
+SC = 1 if QUICK else 10 if MAX else 4
+DEVICES = [("iphone", 430, 932, SC, True), ("macbook", 1512, 982, SC, False)]
 
 tmp = OUT / "_html"; tmp.mkdir(exist_ok=True)
 jobs = []
