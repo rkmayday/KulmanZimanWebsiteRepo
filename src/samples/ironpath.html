@@ -6,7 +6,7 @@
 <meta name="description" content="Ironpath is a fictional strength gym: a sample concept site built by Ziman Sites.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08090a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308090a'/%3E%3Cpath d='M30 70h40M38 70V44a12 12 0 0 1 24 0v26' fill='none' stroke='%23c6ff3d' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308090a'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='10' transform='rotate(-90 50 50)'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='78 100'/%3E%3Ccircle cx='50' cy='50' r='22' stroke='%23ffb23f' pathLength='100' stroke-dasharray='62 100'/%3E%3Ccircle cx='50' cy='50' r='10' stroke='%237fe0ff' pathLength='100' stroke-dasharray='88 100'/%3E%3C/g%3E%3C/svg%3E">
 <title>Ironpath — Sample Strength Gym Site</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -19,8 +19,28 @@ h1,h2{font-stretch:118%;text-transform:uppercase;letter-spacing:-.02em}
 h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
 .brand{font:900 18px/1 var(--display);font-stretch:125%;letter-spacing:.04em;text-transform:uppercase}
 .brand svg{width:26px;height:26px}
-/* ===== opening: an empty barbell under a gym light; one scroll loads the plates on, then it racks aside as the headline lands ===== */
-.ip-load{position:absolute;left:50%;top:15%;transform:translateX(-50%);font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,236,.55);white-space:nowrap;opacity:calc(1 - var(--a,0) * 2.2)}
+/* ===== opening: three rings, one per phase of the 12-week block (Build, Load, Peak). One scroll closes them, then they move aside as the headline lands ===== */
+:root{--r1:#c6ff3d;--r2:#ffb23f;--r3:#7fe0ff}
+.brand svg{width:28px;height:28px}
+.ip-rings{position:absolute;left:50%;top:54%;width:min(52vmin,470px);aspect-ratio:1;z-index:1;
+  transform:translate(-50%,-50%) translate(calc(var(--rk,0) * var(--rx,0px)),calc(var(--rk,0) * var(--ry,0px))) scale(calc(1 - var(--rk,0) * var(--rs,.3)))}
+.ip-rings svg{width:100%;height:100%;overflow:visible}
+.ip-rings .trk{fill:none;stroke-width:44;opacity:.16}
+.ip-rings .arc{fill:none;stroke-width:44;stroke-linecap:round}
+.ip-rings .r1{stroke:var(--r1)}.ip-rings .r2{stroke:var(--r2)}.ip-rings .r3{stroke:var(--r3)}
+.ip-rings .arc.r1{filter:drop-shadow(0 0 calc(var(--g,0) * 18px) rgba(198,255,61,.7))}
+.ip-rings .arc.r2{filter:drop-shadow(0 0 calc(var(--g,0) * 18px) rgba(255,178,63,.7))}
+.ip-rings .arc.r3{filter:drop-shadow(0 0 calc(var(--g,0) * 18px) rgba(127,224,255,.7))}
+.ip-rings .ico{fill:none;stroke:#0b0d06;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.ip-rings .mid{font:500 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.55);text-anchor:middle}
+.ip-rings .wk{font:900 58px var(--display);font-stretch:125%;fill:var(--fg);text-anchor:middle}
+.ip-legend{position:absolute;left:100%;top:50%;transform:translate(clamp(18px,3vw,40px),-50%);display:grid;gap:14px;white-space:nowrap;opacity:calc(1 - var(--rk,0) * 3)}
+.ip-legend div{display:grid;grid-template-columns:14px auto;column-gap:12px;align-items:center;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ip-legend i{width:14px;height:14px;border-radius:50%;grid-row:span 2}
+.ip-legend b{font:900 20px var(--display);font-stretch:125%;letter-spacing:0;color:var(--fg)}
+@media (max-width:900px){.ip-legend{display:none}}
+/* ===== opening (shared pieces): the gym light, the floor glow, the outlined word and the phase readout ===== */
+.ip-load{position:absolute;left:50%;top:15%;transform:translateX(-50%);font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,236,.55);white-space:nowrap}
 .ip-load b{color:var(--acc);font-weight:600;font-size:1.5em;letter-spacing:.04em;margin-left:10px}
 .stage{height:calc(260 * var(--vh, 1vh))}
 @media (max-width:720px){.stage{height:calc(220 * var(--vh, 1vh))}}
@@ -125,7 +145,7 @@ main .sec,.foot{position:relative;z-index:1}
 </head>
 <body id="top">
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Ironpath home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 70h40M38 70V44a12 12 0 0 1 24 0v26" fill="none" stroke="#c6ff3d" stroke-width="10" stroke-linecap="round"/></svg><span>Ironpath</span></a>
+  <a class="brand" href="#top" aria-label="Ironpath home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="11" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" stroke="#c6ff3d" stroke-opacity=".22"/><circle cx="50" cy="50" r="40" stroke="#c6ff3d" pathLength="100" stroke-dasharray="78 100"/><circle cx="50" cy="50" r="26" stroke="#ffb23f" stroke-opacity=".22"/><circle cx="50" cy="50" r="26" stroke="#ffb23f" pathLength="100" stroke-dasharray="62 100"/><circle cx="50" cy="50" r="12" stroke="#7fe0ff" stroke-opacity=".22"/><circle cx="50" cy="50" r="12" stroke="#7fe0ff" pathLength="100" stroke-dasharray="88 100"/></g></svg><span>Ironpath</span></a>
   <nav aria-label="Main"><ul class="links"><li><a href="#method">Method</a></li><li><a href="#plan">Your plan</a></li><li><a href="#join">Memberships</a></li></ul></nav>
   <div class="actions"><a class="btn sm" href="#join">Free first week</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
@@ -133,7 +153,19 @@ main .sec,.foot{position:relative;z-index:1}
 <main>
 <section class="stage" data-stop=".8" data-hold=".86" aria-label="Ironpath">
   <div class="pin">
-    <div class="ip-scene" aria-hidden="true"><div class="ip-beam"></div><div class="ip-floor"></div><div class="ip-word">Ironpath</div><div class="ip-load">On the bar <b>20 kg</b></div></div>
+    <div class="ip-scene" aria-hidden="true"><div class="ip-beam"></div><div class="ip-floor"></div><div class="ip-word">Ironpath</div><div class="ip-load">Phase <b>Build</b></div><div class="ip-rings"><svg viewBox="0 0 400 400">
+      <g transform="rotate(-90 200 200)">
+        <circle class="trk r1" cx="200" cy="200" r="174"/><circle class="arc r1" cx="200" cy="200" r="174" pathLength="100" stroke-dasharray="0 100"/>
+        <circle class="trk r2" cx="200" cy="200" r="124"/><circle class="arc r2" cx="200" cy="200" r="124" pathLength="100" stroke-dasharray="0 100"/>
+        <circle class="trk r3" cx="200" cy="200" r="74"/><circle class="arc r3" cx="200" cy="200" r="74" pathLength="100" stroke-dasharray="0 100"/>
+      </g>
+      <path class="ico" d="M191 26h18M195 21v10M205 21v10"/>
+      <path class="ico" d="M194 70l6 -6 6 6M194 82l6 -6 6 6"/>
+      <path class="ico" d="M193 129l7 -8 7 8M200 121v14"/>
+      <text class="mid" x="200" y="186">WEEK</text><text class="wk" x="200" y="240">1</text>
+    </svg>
+    <div class="ip-legend"><div><i style="background:var(--r1)"></i>Build<b>Weeks 1–4</b></div><div><i style="background:var(--r2)"></i>Load<b>Weeks 5–8</b></div><div><i style="background:var(--r3)"></i>Peak<b>Weeks 9–12</b></div></div>
+    </div></div>
     <div class="copy">
       <p class="tag">Strength gym · Austin, TX</p>
       <h1>Get <em>strong</em>. On a plan.</h1>
@@ -185,61 +217,39 @@ main .sec,.foot{position:relative;z-index:1}
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><span>© Ironpath Strength · a fictional brand</span><span>Demo website by Ziman Sites</span></div></footer>
-<script src="{{THREE}}" defer></script>
 <script src="{{ASSETS}}sample2.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 <script>
-// Ironpath: a barbell that the opening loads plate by plate, the method rail, and the week builder
+// Ironpath: three rings (Build, Load, Peak) that one scroll closes, the method rail, and the week builder
 document.addEventListener('DOMContentLoaded', () => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ---------- the barbell: scroll loads it plate by plate, then it racks aside ----------
-  const host = $('.ip-scene'), stage = $('.stage'), load = $('.ip-load b');
-  if (host && window.THREE) { const T = THREE; let R;
-    try { R = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) {}
-    if (R && R.getContext()) {
-      host.appendChild(R.domElement); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping;
-      const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 100); cam.position.set(0, .6, 14); cam.lookAt(0, 0, 0);
-      const pm = new T.PMREMGenerator(R), env = new T.Scene();
-      env.add(new T.Mesh(new T.SphereGeometry(10, 24, 12), new T.MeshBasicMaterial({ side: T.BackSide, color: 0x060707 })));
-      const card = (w, h, x, y, z, c) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ side: T.DoubleSide, color: c })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
-      card(10, 1.4, 0, 7, 1, 0xffffff); card(1.2, 8, -7, 0, 3, 0xbfff4a); card(1.2, 8, 7, 1, 2, 0xdddddd); card(8, 1, 0, -6, 4, 0x444444);
-      scene.environment = pm.fromScene(env, .02).texture;
-      const key = new T.DirectionalLight(0xffffff, 1.3); key.position.set(-3, 6, 6); scene.add(key);
-      const iron = new T.MeshStandardMaterial({ color: 0x17191b, metalness: .85, roughness: .38 }), chrome = new T.MeshStandardMaterial({ color: 0xe8ebe4, metalness: 1, roughness: .12 }),
-            lime = new T.MeshBasicMaterial({ color: 0xc6ff3d, toneMapped: false });
-      const X = (geo, mat) => { const m = new T.Mesh(geo, mat); m.rotation.z = Math.PI / 2; return m; };   // cylinders lie along the bar
-      const bb = new T.Group(), bar = X(new T.CylinderGeometry(.075, .075, 5.2, 32), chrome); bb.add(bar);
-      [-1, 1].forEach(sd => { const sl = X(new T.CylinderGeometry(.16, .16, 2.1, 32), chrome); sl.position.x = sd * 3.65; const co = X(new T.CylinderGeometry(.26, .26, .14, 40), chrome); co.position.x = sd * 2.6; bb.add(sl, co); });
-      // three plates a side, biggest first: 25, 20 and 15 kg
-      const SPEC = [[1.35, .34, 25], [1.1, .28, 20], [.84, .22, 15]], plates = [];
-      [-1, 1].forEach(sd => { let x = 2.67; SPEC.forEach(([r, w, kg], k) => { x += w / 2;
-        const g = new T.Group(), disc = X(new T.CylinderGeometry(r, r, w, 72), iron), rim = new T.Mesh(new T.TorusGeometry(r - .02, .028, 10, 96), lime), hub = X(new T.CylinderGeometry(.3, .3, w + .04, 32), chrome),
-              dot = new T.Mesh(new T.BoxGeometry(w + .02, .12, .12), lime);
-        rim.rotation.y = Math.PI / 2; rim.position.x = sd * w / 2; dot.position.y = r * .72; g.add(disc, rim, hub, dot);
-        g.userData = { home: sd * x, sd, k, kg }; plates.push(g); bb.add(g); x += w / 2 + .02; }); });
-      const clips = [-1, 1].map(sd => { const c = new T.Mesh(new T.TorusGeometry(.2, .05, 12, 40), chrome); c.rotation.y = Math.PI / 2; c.userData.home = sd * 3.58; bb.add(c); return c; });
-      scene.add(bb);
-      const size = () => { const w = host.clientWidth, h = host.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-      size(); addEventListener('resize', size);
-      const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-      let shown = -1;
-      const loop = now => { requestAnimationFrame(loop); const t = now / 1000, cs = getComputedStyle(stage), p = parseFloat(cs.getPropertyValue('--p')) || 0, i = parseFloat(cs.getPropertyValue('--i')) || 1, mx = parseFloat(cs.getPropertyValue('--mx')) || 0;
-        const a = Math.min(1, p / .55), n = innerWidth < 760, fit = Math.min(1, cam.aspect * 6.9 / 11.5 * (n ? 1.7 : 1)), idle = reduce ? 0 : 1;
-        // plates slide on one pair at a time (biggest first), spinning as they go; clips snap on last
-        let kg = 20;
-        plates.forEach(g => { const { home, sd, k } = g.userData, e = ss((a - k * .19) / .22); g.position.x = home + sd * (1 - e) * 9; g.rotation.x = (1 - e) * 7 * sd; if (e > .98) kg += g.userData.kg; });
-        clips.forEach(c => { const e = ss((a - .6) / .1); c.position.x = c.userData.home + Math.sign(c.userData.home) * (1 - e) * 1.2; c.visible = e > 0; });
-        if (kg !== shown && load) { shown = kg; load.textContent = kg + ' kg'; }
-        // then the loaded bar racks aside: stood upright on the right on computers, lifted overhead on phones
-        const r = ss((a - .7) / .3);
-        bb.position.set(r * (n ? 0 : 3.1), (1 - i) * 5 + r * (n ? 1.75 : .05) + Math.sin(t * 1.3) * .05 * idle, 0);
-        bb.rotation.set(.12 + mx * .15 + Math.sin(t * .9) * .03 * idle, (n ? -.75 : -.35) + mx * .5 + r * (n ? .35 : .55), r * (n ? 0 : -1.35));
-        bb.scale.setScalar(fit * (1 - r * (n ? .2 : .32)));
-        lime.color.setRGB(.78 + .2 * Math.sin(t * 2), 1, .24);
-        R.render(scene, cam); };
-      requestAnimationFrame(loop);
-    }
+  // ---------- the rings: one scroll closes Build, Load and Peak in turn, then they move aside ----------
+  const stage = $('.stage'), rings = $('.ip-rings'), load = $('.ip-load b');
+  if (rings) {
+    const arcs = $$('.ip-rings .arc'), wk = $('.ip-rings .wk'), PH = ['Build', 'Load', 'Peak'];
+    const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    let lastP = -1, shownW = 0, shownPh = '';
+    const set = p => {
+      const a = reduce ? 1 : Math.min(1, p / .55), n = innerWidth < 760;
+      // the outer ring closes first, then the middle, then the inner (each one is a phase of the block)
+      const e = [0, 1, 2].map(k => ss((a - k * .26) / .36));
+      arcs.forEach((c, k) => c.setAttribute('stroke-dasharray', (e[k] * 100).toFixed(2) + ' 100'));
+      const done = e[0] + e[1] + e[2], week = Math.max(1, Math.min(12, Math.round(done * 4)));
+      if (week !== shownW) { shownW = week; wk.textContent = week; }
+      const ph = e[2] > .995 ? 'Block done' : PH[e[1] >= 1 ? 2 : e[0] >= 1 ? 1 : 0];
+      if (ph !== shownPh && load) { shownPh = ph; load.textContent = ph; }
+      // once all three are closed they glow, then move aside: to the right on computers, up top on phones
+      const r = ss((a - .74) / .26);
+      rings.style.setProperty('--g', ss((a - .7) / .1).toFixed(3));
+      rings.style.setProperty('--rk', r.toFixed(3));
+      if (load) load.parentNode.style.opacity = (1 - r * 3).toFixed(3);   // the phase readout stays up while the rings close
+      rings.style.setProperty('--rx', n ? '0px' : 'min(30vw,420px)');
+      rings.style.setProperty('--ry', n ? '-24vh' : '0px');
+      rings.style.setProperty('--rs', n ? '.5' : '.28');
+    };
+    const loop = () => { requestAnimationFrame(loop); const p = parseFloat(getComputedStyle(stage).getPropertyValue('--p')) || 0; if (Math.abs(p - lastP) > .0005) { lastP = p; set(p); } };
+    set(0); requestAnimationFrame(loop);
   }
   // ---------- counting stats, and the method rail ----------
   const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target);
