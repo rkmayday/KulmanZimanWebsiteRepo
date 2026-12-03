@@ -98,9 +98,7 @@ img{display:block;max-width:100%}
 .project{background:var(--background)}
 .project .shot{position:absolute;inset:0}
 .project .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .5s}
-/* wide screens crop the top and bottom: keep the ground floor and the front door in view, not just the upper floors (Ryder, Dec 3) */
-@media (min-aspect-ratio:4/3){.project .shot img{object-position:50% 78%}}
-@media (min-aspect-ratio:16/9){.project .shot img{object-position:50% 86%}}
+/* each photo has its own focus point (FOCUS below, from clients/made-construction/focus.py), so any screen shape crops around the important part */
 .project .dim{position:absolute;inset:0;background:rgba(0,0,0,.08);transition:background .4s;pointer-events:none}
 .project.open .dim{background:rgba(0,0,0,.5)}
 .project .next{position:absolute;inset:0;z-index:30;cursor:pointer;border:0;background:none;padding:0}
@@ -201,6 +199,9 @@ img{display:block;max-width:100%}
    Photo links can be Google Drive share links ("Anyone with the link" can view). Leave "Project N code" empty to hide project N. */
 window.MC_SHEET = '';
 const IMG = 'img/';
+// where the important part of each photo is (x% y%), from clients/made-construction/focus.py; photos from the Sheet default to the middle
+const FOCUS = {"cover-m1355.webp":"49% 72%","cover-m14.webp":"50% 75%","cover-m1712.webp":"35% 82%","cover-m2018.webp":"45% 80%","m13-01.webp":"50% 70%","m13-02.webp":"49% 70%","m13-03.webp":"50% 50%","m13-04.webp":"47% 49%","m13-05.webp":"50% 50%","m13-06.webp":"50% 51%","m13-07.webp":"55% 48%","m13-08.webp":"35% 54%","m13-09.webp":"50% 8%","m13-10.webp":"46% 50%","m14-01.webp":"50% 75%","m14-02.webp":"50% 60%","m14-03.webp":"50% 70%","m14-04.webp":"50% 49%","m14-05.webp":"50% 53%","m14-06.webp":"97% 46%","m14-07.webp":"0% 49%","m14-08.webp":"51% 72%","m14-09.webp":"51% 60%","m17-01.webp":"45% 70%","m17-02.webp":"59% 50%","m17-03.webp":"51% 82%","m17-04.webp":"52% 75%","m17-05.webp":"50% 65%","m20-01.webp":"50% 78%","m20-02.webp":"80% 57%","m20-03.webp":"0% 51%","m20-04.webp":"50% 78%","m20-05.webp":"90% 50%","m20-06.webp":"100% 54%","m20-07.webp":"51% 87%"};
+const fp = src => FOCUS[String(src).split('/').pop()] || '50% 55%';
 const PROJECTS = [
   { code: 'M13', page: 'M1355', title: '', type: 'SOLID/SLAT',
     summary: 'Systematic approach to residential design emphasizing geometric precision and material integrity',
@@ -272,13 +273,13 @@ const PROJECTS = [
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
   const render = () => {
     grid.innerHTML = projects.map((p, i) => `<button class="card rise" type="button" data-go="${i + 2}" style="transition-delay:${i * 120}ms">
-        <div class="ph"><img src="${esc(p.cover)}" alt="${esc(p.code)}" loading="lazy"></div>
+        <div class="ph"><img style="object-position:${fp(p.cover)}" src="${esc(p.cover)}" alt="${esc(p.code)}" loading="lazy"></div>
         <div class="cc"><div class="top"><span class="id">${esc(p.code)}</span><span class="cat">${esc(p.type)}</span></div><p>${esc(p.summary)}</p></div></button>`).join('');
     scroller.querySelectorAll('.project').forEach(f => f.remove());
     projects.forEach((p, i) => {
       const f = document.createElement('section');
       f.className = 'frame project'; f.setAttribute('aria-label', p.code); f.dataset.n = 0;
-      f.innerHTML = `<div class="shot"><img src="${esc(p.photos[0])}" alt="${esc(p.code)}, photo 1" loading="lazy"></div><div class="dim"></div>
+      f.innerHTML = `<div class="shot"><img style="object-position:${fp(p.photos[0])}" src="${esc(p.photos[0])}" alt="${esc(p.code)}, photo 1" loading="lazy"></div><div class="dim"></div>
         <button class="next" type="button" aria-label="Next photo"></button>
         <button class="back" type="button" data-go="1" aria-label="Back to methods">${arrow}<span>Back</span></button>
         <div class="info"><div class="max"><div class="from-top"><div class="row"><span class="pid">${esc(p.code)}</span><div class="line"></div><span class="cat">${esc(p.type)}</span><button class="more" type="button" aria-expanded="false">Details</button></div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}</div>
@@ -298,7 +299,7 @@ const PROJECTS = [
   };
   const show = (f, k) => {
     const p = f._p, n = (k + p.photos.length) % p.photos.length; f.dataset.n = n;
-    const img = f.querySelector('.shot img'); img.src = p.photos[n]; img.alt = p.code + ', photo ' + (n + 1);
+    const img = f.querySelector('.shot img'); img.src = p.photos[n]; img.style.objectPosition = fp(p.photos[n]); img.alt = p.code + ', photo ' + (n + 1);
     f.querySelector('.c1').textContent = String(n + 1).padStart(2, '0');
     f.querySelectorAll('.pick button').forEach((b, i) => b.classList.toggle('on', i === n));
   };
