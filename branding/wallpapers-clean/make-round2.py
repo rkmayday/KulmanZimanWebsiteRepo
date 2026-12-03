@@ -35,10 +35,13 @@ html,body{width:WPX;height:HPX;overflow:hidden;position:relative}
 
 
 SURF_JS = """
-<canvas id="cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+<canvas id="cv" style="position:absolute"></canvas>
 <script>
-(() => { const MODE = '%MODE%', cv = document.getElementById('cv'), d = devicePixelRatio, W = cv.width = innerWidth * d, H = cv.height = innerHeight * d;
-  const g = cv.getContext('2d'), im = g.createImageData(W, H), px = im.data, S = Math.max(W, H);
+// draws the part of the surface inside (tx, ty, tw, th) in page px; the 10x render calls it once per tile
+window.drawTile = (tx, ty, tw, th) => { const MODE = '%MODE%', cv = document.getElementById('cv'), d = devicePixelRatio;
+  Object.assign(cv.style, { left: tx + 'px', top: ty + 'px', width: tw + 'px', height: th + 'px' });
+  const W = cv.width = Math.round(tw * d), H = cv.height = Math.round(th * d), OX = tx * d, OY = ty * d;
+  const g = cv.getContext('2d'), SH = 256, im = g.createImageData(W, SH), px = im.data, S = Math.max(document.body.offsetWidth, document.body.offsetHeight) * d;
   // a smooth surface: long diagonal folds, warped so they curve like cloth
   const hgt = (x, y) => { x /= S; y /= S;
     const u = x * .8 + y * .6 + .09 * Math.sin(y * 7.3 + 1.2) + .05 * Math.sin(x * 11.1);
@@ -47,8 +50,8 @@ SURF_JS = """
   const e = S * .0012, L = [-.5, -.62, .6], ll = Math.hypot(...L); L[0] /= ll; L[1] /= ll; L[2] /= ll;
   const Hh = [L[0], L[1], L[2] + 1], hl = Math.hypot(...Hh); Hh[0] /= hl; Hh[1] /= hl; Hh[2] /= hl;
   const amp = MODE === 'silk' ? 7 : 7.5;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const dx = (hgt(x + e, y) - hgt(x - e, y)) * amp, dy = (hgt(x, y + e) - hgt(x, y - e)) * amp;
+  for (let y0 = 0; y0 < H; y0 += SH) { for (let y = y0; y < Math.min(H, y0 + SH); y++) for (let x = 0; x < W; x++) {
+    const X = x + OX, Y = y + OY, dx = (hgt(X + e, Y) - hgt(X - e, Y)) * amp, dy = (hgt(X, Y + e) - hgt(X, Y - e)) * amp;
     let nx = -dx, ny = -dy, nz = 1; const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
     const dif = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]), sp = Math.max(0, nx * Hh[0] + ny * Hh[1] + nz * Hh[2]);
     let r, gg, b;
@@ -57,8 +60,9 @@ SURF_JS = """
     else { // chrome: the surface mirrors a studio of soft white light strips on black
       const ref = ny * .9 + nx * .45, band = .5 + .5 * Math.sin(ref * 7 + 1.1), strip = Math.pow(band, 5);
       const v = 6 + 235 * strip + 60 * Math.pow(sp, 60); r = v * .97; gg = v * .98; b = v * 1.02; }
-    const i = (y * W + x) * 4, n = (Math.random() - .5) * 3; px[i] = r + n; px[i + 1] = gg + n; px[i + 2] = b + n; px[i + 3] = 255; }
-  g.putImageData(im, 0, 0); document.body.dataset.done = '1'; })();
+    const i = ((y - y0) * W + x) * 4, n = (Math.random() - .5) * 3; px[i] = r + n; px[i + 1] = gg + n; px[i + 2] = b + n; px[i + 3] = 255; }
+    g.putImageData(im, 0, y0); } document.body.dataset.done = '1'; };
+if (devicePixelRatio < 8) drawTile(0, 0, document.body.offsetWidth, document.body.offsetHeight);
 </script>"""
 
 
@@ -76,10 +80,21 @@ def grain(op):
 
 
 def blobs(w, h, items, blur):
-    S = max(w, h); blur = blur * S / w
-    return '<div style="position:absolute;inset:0;filter:blur({:.0f}px)">'.format(blur) + ''.join(
-        f'<div class="blob" style="left:{x * w - r * S:.0f}px;top:{y * h - r * S:.0f}px;width:{2 * r * S:.0f}px;height:{2 * r * S:.0f}px;background:{c}"></div>'
-        for x, y, r, c in items) + '</div>'
+    """Soft color fields. Drawn as radial gradients shaped like a blurred disc (not a CSS blur filter: the browser
+    shrinks very large blurs at 10x, which made the colors hard-edged)."""
+    S = max(w, h); b = blur * S / w
+    out = []
+    for x, y, r, c in items:
+        R = r * S; outer = R + 2.2 * b; inner = max(0, R - 2.2 * b)
+        rr, gg, bb = int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
+        stops = []
+        for k in range(13):
+            t = k / 12; a = 1 - (t * t * (3 - 2 * t))          # smoothstep falloff, like a gaussian edge
+            pos = (inner + (outer - inner) * t) / outer * 100
+            stops.append(f'rgba({rr},{gg},{bb},{a:.3f}) {pos:.2f}%')
+        out.append(f'<div class="blob" style="left:{x * w - outer:.0f}px;top:{y * h - outer:.0f}px;width:{2 * outer:.0f}px;height:{2 * outer:.0f}px;'
+                   f'background:radial-gradient(circle closest-side,{",".join(stops)})"></div>')
+    return '<div style="position:absolute;inset:0">' + ''.join(out) + '</div>'
 
 
 def place(w, h, ph, size_ph, size_mac, y_ph=.6, y_mac=.5):
@@ -102,9 +117,9 @@ def d1_glass(w, h, ph):
 def d2_fluted(w, h, ph):
     zh, cy = place(w, h, ph, .5, .26)
     scene = ('<div style="position:absolute;inset:0;background:linear-gradient(160deg,#0a0d18,#14244f 55%,#e9e4da)"></div>'
-             + blobs(w, h, [(.7, .35, .22, '#ff6a3d'), (.3, .7, .3, '#3e63dd')], w * .07) + z(zh, w / 2, cy, '#f4f1ea'))
+             + blobs(w, h, [(.7, .35, .22, '#ff6a3d'), (.3, .7, .3, '#3e63dd')], w * .07) + z(zh, w / 2, cy, '#f4f1ea', f'filter:blur({w*.006:.1f}px)'))
     rib = w * (.05 if ph else .022)
-    flutes = (f'<div style="position:absolute;inset:0;backdrop-filter:blur({w*.006:.0f}px);-webkit-backdrop-filter:blur({w*.006:.0f}px);'
+    flutes = (f'<div style="position:absolute;inset:0;'
               f'background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0,rgba(255,255,255,0) {rib*.35:.1f}px,rgba(0,0,0,.18) {rib*.92:.1f}px,rgba(255,255,255,.22) {rib:.1f}px)"></div>')
     return scene + flutes + grain(.2)
 
@@ -153,11 +168,33 @@ for name, fn in DESIGNS:
         css = CSS.replace("WPX", f"{w}px").replace("HPX", f"{h}px").replace("LOGO", LOGO).replace("GRAIN", GRAIN)
         html = f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="file://{FONTS}/fonts.css"><style>{css}</style></head><body>{fn(w, h, ph)}</body></html>'
         f = tmp / f"{name}-{dev}.html"; f.write_text(html)
-        jobs.append({"html": str(f), "png": str(OUT / f"ziman-sites-{name}-{dev}.png"), "w": w, "h": h, "s": s})
+        jobs.append({"html": str(f), "png": str(OUT / f"ziman-sites-{name}-{dev}.png"), "w": w, "h": h, "s": s, "nx": (2 if ph else 3) if MAX else 1, "ny": 3 if MAX else 1})
 (tmp / "render.js").write_text("""const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const jobs = %s;
-  for (const j of jobs) { const p = await (await b.newContext({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: j.s })).newPage();
-    await p.goto('file://' + j.html); await p.evaluate(() => document.fonts.ready); if (j.html.match(/silk|chrome/)) await p.waitForFunction(() => document.body.dataset.done, null, { timeout: 600000 }); await p.waitForTimeout(400);
-    await p.screenshot({ path: j.png, timeout: 300000 }); console.log('wrote', j.png.split('/').pop()); }
+  for (const j of jobs) {
+    const tw = Math.ceil(j.w / j.nx), th = Math.ceil(j.h / j.ny), tiles = [];
+    const p = await (await b.newContext({ viewport: { width: tw, height: th }, deviceScaleFactor: j.s })).newPage();
+    await p.goto('file://' + j.html); await p.evaluate(() => document.fonts.ready);
+    const surf = await p.evaluate(() => !!window.drawTile);
+    for (let r = 0; r < j.ny; r++) for (let c = 0; c < j.nx; c++) {
+      const [sx, sy] = await p.evaluate(([x, y]) => { window.scrollTo(x, y); return [scrollX, scrollY]; }, [c * tw, r * th]);
+      if (surf) { await p.evaluate(() => { document.body.dataset.done = ''; });
+        await p.evaluate(([x, y, w, h]) => setTimeout(() => drawTile(x, y, w, h), 0), [sx, sy, tw, th]);
+        await p.waitForFunction(() => document.body.dataset.done === '1', null, { timeout: 900000 }); }
+      await p.waitForTimeout(500);
+      const f = j.png.replace('.png', `.t${r}${c}.png`); await p.screenshot({ path: f, timeout: 300000 }); tiles.push([f, sx * j.s, sy * j.s]); }
+    require('fs').writeFileSync(j.png + '.tiles.json', JSON.stringify({ w: j.w * j.s, h: j.h * j.s, tiles }));
+    console.log('rendered', j.png.split('/').pop()); await p.close(); }
   await b.close(); })();""" % json.dumps(jobs))
 subprocess.run(["node", str(tmp / "render.js")], check=True)
+# stitch the tiles into one image
+from PIL import Image
+Image.MAX_IMAGE_PIXELS = None
+for j in jobs:
+    t = json.loads(Path(j["png"] + ".tiles.json").read_text())
+    if len(t["tiles"]) == 1: Path(t["tiles"][0][0]).rename(j["png"])
+    else:
+        im = Image.new("RGB", (t["w"], t["h"]))
+        for f, x, y in t["tiles"]: im.paste(Image.open(f).convert("RGB"), (round(x), round(y))); Path(f).unlink()
+        im.save(j["png"], optimize=False, compress_level=6)
+    Path(j["png"] + ".tiles.json").unlink(); print("wrote", Path(j["png"]).name)
