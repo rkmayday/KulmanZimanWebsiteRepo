@@ -78,7 +78,7 @@
   const rimB = new T.PointLight(0x1a3090, 1.6, 44, 1.5); rimB.position.set(12, -5, 5); scene.add(rimB);
   const sweep = new T.PointLight(0xd6e2ff, 2.4, 15, 1.7); sweep.position.set(0, 1, 6); scene.add(sweep);
 
-  // ---------- the logo (the Horizon mark), as a grid of blocks (from the loader's path) ----------
+  // ---------- the logo (the North Star mark), as a grid of blocks (from the loader's path) ----------
   const LW = 12, COLS = FINE ? 70 : 44, LAYERS = FINE ? 3 : 2;
   const logo = (() => {
     const k = 2, c = document.createElement('canvas'); c.width = 600 * k; c.height = 335 * k;
@@ -112,7 +112,7 @@
   const col = h => new T.Color(h).convertSRGBToLinear();
   const P = { frame: col('#9db2f2'), bar: col('#1f3690'), dot: col('#f2f5ff'), addr: col('#3a59c4'), head: col('#eef3ff'), sub: col('#6f86c8'), btn: col('#5d84ff'),
     img0: col('#1a3184'), img1: col('#4b74f0'), sun: col('#dfe8ff'), card: col('#243f9e'), ctext: col('#9fb2e6'), nlogo: col('#eef3ff'), nlink: col('#8ea3dc'), nbtn: col('#5d84ff'),
-    spark: col('#eef3ff'), glint: col('#c4d3ff'), sunHi: col('#ffffff'), sunLo: col('#7f9cff'), bar: col('#5d84ff'), logo: ['#17266a', '#1b2c78', '#203384', '#13205a', '#263c92'].map(col), dust: ['#0d1940', '#122352', '#0a1433', '#1a3170', '#7f97e0'].map(col) };
+    spark: col('#eef3ff'), glint: col('#c4d3ff'), st0: col('#ffffff'), st1: col('#7f9cff'), st2: col('#3d63e8'), st3: col('#1d3a8f'), logo: ['#17266a', '#1b2c78', '#203384', '#13205a', '#263c92'].map(col), dust: ['#0d1940', '#122352', '#0a1433', '#1a3170', '#7f97e0'].map(col) };
 
   // ---------- every block knows where it is in each scene ----------
   const rnd = (() => { let s = 1234567; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -125,9 +125,11 @@
   const xs = [];
   logo.cells.forEach(([q, r], ci) => { for (let l = 0; l < LAYERS; l++) { const i = ci * LAYERS + l;
     LP[i * 3] = (q + .5) * U - LW / 2; LP[i * 3 + 1] = LH / 2 - (r + .5) * U; LP[i * 3 + 2] = (l - (LAYERS - 1) / 2) * U;
-    // the Horizon: a sun that fades from white to light navy down to the horizon, over three navy bars that fade out
-    const yy = logo.y0 + (r + .5) * logo.cs, t = Math.min(1, Math.max(0, (yy - 11) / 173)), bar = yy > 295 ? .42 : yy > 250 ? .68 : 1;
-    const c = yy < 200 ? P.sunHi.clone().lerp(P.sunLo, t) : P.bar.clone().multiplyScalar(bar * (.92 + rnd() * .16)), lift = l === LAYERS - 1 ? 1.08 : .85;
+    // the North Star: each block takes the color of the facet it sits in (top arm: light navy | white, right: white / navy,
+    // bottom: deep navy | navy, left: light navy / deep navy), in the star's own 100-unit box
+    const dx = ((q + .5) * logo.cs - 300) / 3.6, dy = (logo.y0 + (r + .5) * logo.cs - 167.5) / 3.6;
+    const f = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? (dy < 0 ? P.st0 : P.st2) : (dy < 0 ? P.st1 : P.st3)) : (dy < 0 ? (dx < 0 ? P.st1 : P.st0) : (dx < 0 ? P.st3 : P.st2));
+    const c = f.clone().multiplyScalar(.94 + rnd() * .12), lift = l === LAYERS - 1 ? 1.08 : .85;
     LC[i * 3] = c.r * lift; LC[i * 3 + 1] = c.g * lift; LC[i * 3 + 2] = c.b * lift; xs.push([i, (q + rnd() * 6) / COLS]); } });
   for (let i = 0; i < N; i++) {
     DN[i * 3] = (rnd() * 2 - 1) * 1.15; DN[i * 3 + 1] = (rnd() * 2 - 1) * 1.15; DN[i * 3 + 2] = -22 + rnd() * 19; DV[i] = rnd() < (FINE ? .26 : .34) ? 1 : 0;
