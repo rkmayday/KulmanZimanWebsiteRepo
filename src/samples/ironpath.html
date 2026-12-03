@@ -33,6 +33,8 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
 .ip-rings .knurl{fill:none;stroke:rgba(10,12,12,.55);stroke-width:12;stroke-dasharray:1.6 2.4}
 .ip-rings .collar{fill:var(--acc);stroke:#0b0d06;stroke-width:3}
 .ip-rings .lit{filter:drop-shadow(0 0 calc(var(--g,0) * 16px) rgba(198,255,61,.75))}
+.ip-rings .stamp{font:600 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.34)}
+.ip-rings .stamp .nm{font:900 17px var(--display);font-stretch:125%;letter-spacing:.12em;fill:var(--acc)}
 .ip-rings .mid{font:500 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.55);text-anchor:middle}
 .ip-rings .wk{font:900 58px var(--display);font-stretch:125%;fill:var(--fg);text-anchor:middle}
 .ip-legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:clamp(14px,2vw,28px);white-space:nowrap;margin-top:clamp(16px,3vh,28px)}
@@ -179,16 +181,16 @@ main .sec,.foot{position:relative;z-index:1}
     </div>
     <div class="ip-gauge">
       <div class="ip-load" aria-hidden="true">Phase <b>Build</b></div>
-      <button class="ip-rings" type="button" aria-label="Three rings, one per phase of the 12-week block: Build, Load and Peak. Play again"><svg viewBox="0 0 400 400" aria-hidden="true">
+      <button class="ip-rings" type="button" aria-label="Three rings, one per phase of the 12-week block: Build, Load and Peak. Play again"><svg viewBox="-22 -22 444 444" aria-hidden="true">
     <defs><linearGradient id="ipSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcf8"/><stop offset=".22" stop-color="#9da39b"/><stop offset=".4" stop-color="#eef1ea"/><stop offset=".58" stop-color="#6d736c"/><stop offset=".78" stop-color="#e3e7df"/><stop offset="1" stop-color="#8a9088"/></linearGradient>
-    <path id="ipEng0" d="M200 30 a170 170 0 1 1 -.01 0"/>
+    <path id="ipName" d="M200 -6 a206 206 0 1 1 -.01 0"/><path id="ipEng0" d="M200 30 a170 170 0 1 1 -.01 0"/>
     <mask id="ipM0" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="170" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
     <path id="ipEng1" d="M200 74 a126 126 0 1 1 -.01 0"/>
     <mask id="ipM1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="126" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
     <path id="ipEng2" d="M200 118 a82 82 0 1 1 -.01 0"/>
     <mask id="ipM2" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="82" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
     </defs>
-    <circle class="grv" cx="200" cy="200" r="170"/><circle class="edge" cx="200" cy="200" r="187"/><circle class="edge" cx="200" cy="200" r="153"/><text class="eng" dy="4"><textPath href="#ipEng0" startOffset="3%">Build · Weeks 1–4</textPath></text><g class="lit" mask="url(#ipM0)"><circle class="bar" cx="200" cy="200" r="170" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="170"/></g><circle class="collar" cx="200" cy="30" r="9"/>
+    <text class="stamp" dy="5"><textPath href="#ipName" textLength="1285" lengthAdjust="spacing"><tspan class="nm">IRONPATH</tspan> · STRENGTH GYM · AUSTIN, TX · <tspan class="nm">IRONPATH</tspan> · STRENGTH GYM · AUSTIN, TX · </textPath></text><circle class="grv" cx="200" cy="200" r="170"/><circle class="edge" cx="200" cy="200" r="187"/><circle class="edge" cx="200" cy="200" r="153"/><text class="eng" dy="4"><textPath href="#ipEng0" startOffset="3%">Build · Weeks 1–4</textPath></text><g class="lit" mask="url(#ipM0)"><circle class="bar" cx="200" cy="200" r="170" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="170"/></g><circle class="collar" cx="200" cy="30" r="9"/>
     <circle class="grv" cx="200" cy="200" r="126"/><circle class="edge" cx="200" cy="200" r="143"/><circle class="edge" cx="200" cy="200" r="109"/><text class="eng" dy="4"><textPath href="#ipEng1" startOffset="3%">Load · Weeks 5–8</textPath></text><g class="lit" mask="url(#ipM1)"><circle class="bar" cx="200" cy="200" r="126" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="126"/></g><circle class="collar" cx="200" cy="74" r="9"/>
     <circle class="grv" cx="200" cy="200" r="82"/><circle class="edge" cx="200" cy="200" r="99"/><circle class="edge" cx="200" cy="200" r="65"/><text class="eng" dy="4"><textPath href="#ipEng2" startOffset="3%">Peak · Weeks 9–12</textPath></text><g class="lit" mask="url(#ipM2)"><circle class="bar" cx="200" cy="200" r="82" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="82"/></g><circle class="collar" cx="200" cy="118" r="9"/>
     <text class="mid" x="200" y="186">WEEK</text><text class="wk" x="200" y="240">1</text></svg></button>
