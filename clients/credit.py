@@ -12,7 +12,7 @@ CREDIT = ('<p class="zs-credit" style="margin:14px 0 0;padding:0;background:none
           f'<a href="https://zimansites.com" style="{LINK}">Ziman Sites</a></p>')
 # puts the line under the footer's email (or phone) link, in that column; otherwise it stays as the footer's last line
 PLACE = ("<script>(function(c){if(!c)return;var f=c.closest('footer');if(!f)return;"
-         "var a=f.querySelector('a[href^=\"mailto:\"],a[href^=\"tel:\"]');if(!a)return;"
+         "var a=f.querySelector('a[href^=\"mailto:\"]')||f.querySelector('a[href^=\"tel:\"]');if(!a)return;"
          "var b=a;while(b.parentElement&&b.parentElement!==f&&getComputedStyle(b).display.indexOf('inline')===0)b=b.parentElement;"
          "b.insertAdjacentElement('afterend',c)})(document.currentScript.previousElementSibling)</script>")
 # no footer: a small left-aligned line at the very end of the page, not a bar

@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 3, 2026 (after v498).
+Last updated: Dec 3, 2026 (after v499).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 3, 2026 (after v498).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v498.**
+- **Latest version: v499.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -175,6 +175,7 @@ Last updated: Dec 3, 2026 (after v498).
 - RULE (Dec 3, Ryder, non-negotiable): EVERY client site/landing page gets Scrolltide treatment: browse scrolltide.co and use its effects (or rebuild them ourselves) to level the site up. Also: Ryder's SCHOOL WIFI BLOCKS zimansites.com; client previews can't go in Claude artifacts (real businesses), so send him a single self-contained .html file instead (images inlined).
 - v497 (Dec 3) HOME BUYING NEWARK preview (lead: Shalom Kimoni, LinkedIn, cash home buyer in Newark NJ, homebuyingnewark.com) at /preview/homebuyingnewark (clients/homebuyingnewark/page.html -> make.py; logo cut by cut-logo.py into static/preview/homebuyingnewark-img). Copy only from his site + his 4 real 5-star Google reviews. Pitch: his current site (WordPress on his SEO company's corecentrix platform, domain at GoDaddy) has <meta robots noindex,nofollow> so Google shows nothing, the page title is 'homebuyingnewark.corecentrix.tech', and its form says 'Contact Form Demo'. Offered Premium 7 pages $994. He also asked about ChatGPT doing his SEO: told him AI drafts + human review, never auto-publish. Network host homebuyingnewark.com allowed.
 - v498 (Dec 3) HOME HERO ON SHORT WINDOWS (Ryder, Claude preview pane about 1000x535: 'the ZS is miniature, the hover hint touches the buttons, the chip is too close to the ZS'): on computers (min-width 761px) the hero is height:auto/min-height 100svh instead of a fixed 100svh (min 620), the ZS slot keeps at least 250px with a gap under it, and the hero text has 122-146px bottom padding so the hint never touches the buttons. A short window now scrolls a bit to see the buttons instead of crushing the ZS. 1440x900 and 1920x1080 still fit one screen. Phones unchanged.
+- v499 (Dec 3) HOME BUYING NEWARK PREVIEW, SCROLLTIDE PASS (first client under the Scrolltide rule; effects rebuilt in our own code, no Scrolltide code copied, Ryder has no license): new night 'front door' section after the hero (Threshold/Nocturne style: moon, stars, Newark skyline, an SVG rowhouse whose door swings open as you scroll, then you zoom through the doorway into a paper-colored 'Come on in. It only takes 3 steps.'), How it works = Step Path (dashed path drawn badge to badge, zigzag cards, moving dot), Situations = Expanded Cards (6 cards, click opens one; phones = accordion), As-is = Zoom Reveal ('We buy it [pill of his house photo] as-is.' grows to full screen, then the as-is copy + chips), Compare = Receipt Printer ('CASH SALE SUMMARY' prints out with $0 lines, NO FEES stamp, 'Print it again') beside the table, Reviews = Quote Deck (his 4 real reviews stacked, arrows + touch swipe), Morph Navbar (bar turns into a floating pill), Focus Reveal on headings, skyline-edge footer, final CTA over his house-b photo. Reduced motion shows everything finished. Also clients/credit.py PLACE now prefers the footer's email link over the phone (rule says under the email); before it took whichever came first.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
