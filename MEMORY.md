@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 3, 2026 (after v509).
+Last updated: Dec 3, 2026 (after v510).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 3, 2026 (after v509).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v509.**
+- **Latest version: v510.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -186,6 +186,7 @@ Last updated: Dec 3, 2026 (after v509).
 - v507 (Dec 3) Ironpath opening redone (Ryder: "i dont like how u have to get through the logo animation to get to the MAIN page"): no more scroll stage. The headline, lede and buttons show at once on load; the steel rings sit beside it (above on phones) and close on their own over ~3s (Build, Load, Peak, week 1 to 12, then glow). Tap the rings or the logo to replay. This overrides the "one scroll to play" sample rule for Ironpath only. Card shots retaken (v=25 / v=4).
 - v508 (Dec 3) Ironpath: the name is stamped around the outside of the rings like the brand on a weight plate ("IRONPATH" in lime, then "STRENGTH GYM · AUSTIN, TX" in faint gray, twice around). Ryder: "incorporate the name somewhere on it".
 - v509 (Dec 3) Ironpath: WEEK + number in the ring center were off (block sat ~7 units low, WEEK ~2 left from its letter-spacing). Measured the ink and moved them: WEEK x=201.9 y=179.4, number y=233.4. Ink now centered at 200,200.
+- v510 (Dec 3) Ironpath: the lime floor glow ended in a hard line at the bottom of the hero (it was brightest right at the edge). Moved it up and masked it so it fades out before the edge.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.

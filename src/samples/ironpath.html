@@ -49,7 +49,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
 .ip-scene canvas{position:absolute;inset:0;width:100%;height:100%}
 .ip-beam{position:absolute;left:50%;top:-10%;width:min(80vw,900px);height:100%;transform:translateX(-50%);opacity:calc(.35 + var(--i,1) * .4);
   background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(198,255,61,.08) 172deg,rgba(255,255,255,.13) 180deg,rgba(198,255,61,.08) 188deg,transparent 200deg)}
-.ip-floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:radial-gradient(50% 60% at 50% 100%,rgba(198,255,61,.12),transparent 70%)}
+.ip-floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:radial-gradient(50% 42% at 50% 52%,rgba(198,255,61,.1),transparent 100%);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 55%,transparent 92%);mask-image:linear-gradient(transparent,#000 25%,#000 55%,transparent 92%)}
 /* the first screen: headline and buttons show at once, the rings close on their own beside it (Dec 3, Ryder: no scrolling
    through an animation to get to the page). Tap or click the rings to play the block again */
 .ip-hero{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - var(--navh,68px));display:grid;align-items:center;padding-block:clamp(36px,6vh,72px)}
