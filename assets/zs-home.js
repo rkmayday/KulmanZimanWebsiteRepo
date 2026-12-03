@@ -55,7 +55,8 @@
   }
   // the demo pictures load and decode soon after the page has loaded, never in the middle of the row's scroll (Ryder, Dec 2: the row lagged on phones)
   addEventListener('load', () => setTimeout(() => $$('.zh-work img').forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); }), 700));
-  const hint = $('.zh-hint span'); if (hint && FINE) hint.textContent = 'Hover over the ZS';
+  // the chip above the headline says how to play with the ZS (Ryder, Dec 3: the old hint at the bottom of the hero was cut off)
+  const hint = $('.zh-chip span'); if (hint && FINE) hint.textContent = 'Hover over the ZS';
   const relayout = () => { measureWork(); ui(); };
   addEventListener('resize', relayout); addEventListener('load', relayout); addEventListener('zs:remeasure', relayout);
   document.fonts && document.fonts.ready.then(relayout); relayout();

@@ -40,6 +40,9 @@ const TYPES = { '.html': 'text/html', '.webp': 'image/webp', '.png': 'image/png'
   }
   await b.close(); })();
 """
+import sys
+if len(sys.argv) > 1:                                         # only these clients:  python3 clients/make-client-shots.py made-construction
+    JOBS = [j for j in JOBS if j["slug"] in sys.argv[1:]]
 TMP.mkdir(exist_ok=True)
 for j in JOBS:
     j["out"] = str(TMP / f"{j['slug']}.png")
