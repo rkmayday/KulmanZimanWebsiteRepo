@@ -24,7 +24,7 @@ img{display:block;max-width:100%}
 .scroller{display:flex;overflow-x:scroll;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;width:100vw;height:100vh;height:100dvh;cursor:grab;position:relative;outline:none}
 .scroller:active{cursor:grabbing}
 .scroller::-webkit-scrollbar{display:none}
-.frame{min-width:100vw;max-width:100vw;height:100vh;height:100dvh;scroll-snap-align:start;position:relative;flex-shrink:0;overflow:hidden}
+.frame{min-width:100vw;max-width:100vw;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;flex-shrink:0;overflow:hidden}
 
 /* the stone background of his site: dark gradient, the texture at 30%, two faint dot grids, a slow drift */
 .cosmic{background:linear-gradient(135deg,#131316 0%,#0d0d11 40%,#0a090c 100%)}
@@ -97,7 +97,10 @@ img{display:block;max-width:100%}
 /* project screens */
 .project{background:var(--background)}
 .project .shot{position:absolute;inset:0}
-.project .shot img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.project .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .5s}
+/* wide screens crop the top and bottom: keep the ground floor and the front door in view, not just the upper floors (Ryder, Dec 3) */
+@media (min-aspect-ratio:4/3){.project .shot img{object-position:50% 78%}}
+@media (min-aspect-ratio:16/9){.project .shot img{object-position:50% 86%}}
 .project .dim{position:absolute;inset:0;background:rgba(0,0,0,.08);transition:background .4s;pointer-events:none}
 .project.open .dim{background:rgba(0,0,0,.5)}
 .project .next{position:absolute;inset:0;z-index:30;cursor:pointer;border:0;background:none;padding:0}
@@ -311,15 +314,22 @@ const PROJECTS = [
     }
   };
   scroller.addEventListener('scroll', onScroll, { passive: true });
-  let lock = 0;
+  // one page per scroll, however hard you scroll (Ryder, Dec 3): a move only happens once the last gesture has fully
+  // stopped (no wheel events for 220ms, which also swallows trackpad momentum) and the page has landed
+  let lock = 0, last = 0, moved = false;
   scroller.addEventListener('wheel', e => {
+    const now = performance.now();
+    if (now - last > 220) moved = false;   // a new gesture
+    last = now;
+    // this gesture already turned a page: swallow the rest of it (trackpad momentum), even on a screen that scrolls inside
+    if (moved || now < lock) { e.preventDefault(); return; }
     const vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX), f = e.target.closest('.frame');
     // a screen taller than the window (Methods on a phone) scrolls up and down first
     if (vertical && f && f.scrollHeight > f.clientHeight + 2 && ((e.deltaY < 0 && f.scrollTop > 0) || (e.deltaY > 0 && f.scrollTop + f.clientHeight < f.scrollHeight - 2))) return;
     e.preventDefault();
-    const d = vertical ? e.deltaY : e.deltaX, now = performance.now();
-    if (Math.abs(d) < 4 || now < lock) return;
-    lock = now + 700; go(cur + (d > 0 ? 1 : -1));
+    const d = vertical ? e.deltaY : e.deltaX;
+    if (Math.abs(d) < 4) return;
+    moved = true; lock = now + 650; go(cur + (d > 0 ? 1 : -1));
   }, { passive: false });
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea,select')) return;
