@@ -188,8 +188,8 @@ ICON_FILES = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
               '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
               '<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">\n'
               '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
-# Mono tab icon: the Horizon mark on its navy tile (same as static/favicon.svg)
-ICON_MONO = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22ig%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%221%22 stop-color=%22%237f9cff%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22ib%22 cx=%22.5%22 cy=%22.62%22 r=%22.7%22%3E%3Cstop offset=%220%22 stop-color=%22%2314245e%22/%3E%3Cstop offset=%221%22 stop-color=%22%2305070f%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22url%28%23ib%29%22/%3E%3Cg transform=%22translate%2850 52%29 scale%28.95%29 translate%28-50 -59%29%22%3E%3Cpath d=%22M18 62 A32 32 0 0 1 82 62 Z%22 fill=%22url%28%23ig%29%22/%3E%3Crect x=%2210%22 y=%2268%22 width=%2280%22 height=%224%22 rx=%222%22 fill=%22%235d84ff%22 opacity=%221%22/%3E%3Crect x=%2216%22 y=%2276%22 width=%2268%22 height=%224%22 rx=%222%22 fill=%22%235d84ff%22 opacity=%220.7%22/%3E%3Crect x=%2222%22 y=%2284%22 width=%2256%22 height=%224%22 rx=%222%22 fill=%22%235d84ff%22 opacity=%220.4%22/%3E%3C/g%3E%3C/svg%3E"
+# Mono tab icon: the real ZS logo shape on a transparent background, black (white when the browser is in dark mode)
+ICON_MONO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bfill:%230a0a0a%7D@media (prefers-color-scheme:dark)%7Bpath%7Bfill:%23ffffff%7D%7D%3C/style%3E%3Cpath transform='translate(1 14.69) scale(0.1033)' d='M0.00,0.00 L76.00,0.00 L76.00,137.42 L191.48,0.00 L283.45,0.00 L148.67,158.72 L303.05,333.19 L467.61,67.03 L325.06,66.99 L324.97,0.02 L488.00,0.00 L600.65,0.03 L434.59,268.00 L590.03,268.00 L589.94,335.00 L200.04,335.00 L76.00,192.20 L76.00,335.00 L0.00,335.00 Z'/%3E%3C/svg%3E"
 MONO_STAGE = """<section class="kz-stage" aria-label="Ziman Sites">
   <div class="kz-pin">
     <div class="kz-grid" aria-hidden="true"></div>
@@ -264,7 +264,7 @@ def keep_title(html_text, icons_too=True):
     # ...and the same for the tab icon: drop any icon the host added and put the ZS icons back
     icons = ('(function(){var h=document.head;document.querySelectorAll(\'link[rel~="icon"],link[rel="shortcut icon"]\').forEach(function(l){l.remove()});'
              '[["/favicon.svg","image/svg+xml",""],["/favicon-192.png","image/png","192x192"],["/favicon-48.png","image/png","48x48"]].forEach(function(i){'
-             'var l=document.createElement("link");l.rel="icon";l.href=i[0]+"?v=zs3";l.type=i[1];if(i[2])l.sizes=i[2];h.appendChild(l)})})();')
+             'var l=document.createElement("link");l.rel="icon";l.href=i[0]+"?v=zs2";l.type=i[1];if(i[2])l.sizes=i[2];h.appendChild(l)})})();')
     if not icons_too:
         icons = ""
     m2 = re.search(r'href="([^"]*?)favicon\.svg', html_text)
