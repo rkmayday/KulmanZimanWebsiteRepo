@@ -6,7 +6,7 @@
 <meta name="description" content="Ironpath is a fictional strength gym: a sample concept site built by Ziman Sites.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08090a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308090a'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='10' transform='rotate(-90 50 50)'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='78 100'/%3E%3Ccircle cx='50' cy='50' r='22' stroke='%23ffb23f' pathLength='100' stroke-dasharray='62 100'/%3E%3Ccircle cx='50' cy='50' r='10' stroke='%237fe0ff' pathLength='100' stroke-dasharray='88 100'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308090a'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='10' transform='rotate(-90 50 50)'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='78 100'/%3E%3Ccircle cx='50' cy='50' r='22' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='62 100'/%3E%3Ccircle cx='50' cy='50' r='10' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='88 100'/%3E%3C/g%3E%3C/svg%3E">
 <title>Ironpath — Sample Strength Gym Site</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -20,23 +20,25 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
 .brand{font:900 18px/1 var(--display);font-stretch:125%;letter-spacing:.04em;text-transform:uppercase}
 .brand svg{width:26px;height:26px}
 /* ===== opening: three rings, one per phase of the 12-week block (Build, Load, Peak). One scroll closes them, then they move aside as the headline lands ===== */
-:root{--r1:#c6ff3d;--r2:#ffb23f;--r3:#7fe0ff}
+:root{--steel:#d9ddd6}
 .brand svg{width:28px;height:28px}
 .ip-rings{position:absolute;left:50%;top:54%;width:min(52vmin,470px);aspect-ratio:1;z-index:1;
   transform:translate(-50%,-50%) translate(calc(var(--rk,0) * var(--rx,0px)),calc(var(--rk,0) * var(--ry,0px))) scale(calc(1 - var(--rk,0) * var(--rs,.3)))}
 .ip-rings svg{width:100%;height:100%;overflow:visible}
-.ip-rings .trk{fill:none;stroke-width:44;opacity:.16}
-.ip-rings .arc{fill:none;stroke-width:44;stroke-linecap:round}
-.ip-rings .r1{stroke:var(--r1)}.ip-rings .r2{stroke:var(--r2)}.ip-rings .r3{stroke:var(--r3)}
-.ip-rings .arc.r1{filter:drop-shadow(0 0 calc(var(--g,0) * 18px) rgba(198,255,61,.7))}
-.ip-rings .arc.r2{filter:drop-shadow(0 0 calc(var(--g,0) * 18px) rgba(255,178,63,.7))}
-.ip-rings .arc.r3{filter:drop-shadow(0 0 calc(var(--g,0) * 18px) rgba(127,224,255,.7))}
-.ip-rings .ico{fill:none;stroke:#0b0d06;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+/* the groove each ring runs in: dark iron with a thin lit edge, the phase name engraved in it */
+.ip-rings .grv{fill:none;stroke:#141617;stroke-width:34}
+.ip-rings .edge{fill:none;stroke:rgba(238,241,236,.07);stroke-width:1}
+.ip-rings .eng{font:600 11px var(--mono);letter-spacing:.32em;fill:rgba(238,241,236,.28);text-transform:uppercase}
+/* the ring itself: polished bar steel with knurling, shown only as far as the progress mask reaches */
+.ip-rings .bar{fill:none;stroke-width:26}
+.ip-rings .knurl{fill:none;stroke:rgba(10,12,12,.55);stroke-width:12;stroke-dasharray:1.6 2.4}
+.ip-rings .collar{fill:var(--acc);stroke:#0b0d06;stroke-width:3}
+.ip-rings .lit{filter:drop-shadow(0 0 calc(var(--g,0) * 16px) rgba(198,255,61,.75))}
 .ip-rings .mid{font:500 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.55);text-anchor:middle}
 .ip-rings .wk{font:900 58px var(--display);font-stretch:125%;fill:var(--fg);text-anchor:middle}
 .ip-legend{position:absolute;left:100%;top:50%;transform:translate(clamp(18px,3vw,40px),-50%);display:grid;gap:14px;white-space:nowrap;opacity:calc(1 - var(--rk,0) * 3)}
-.ip-legend div{display:grid;grid-template-columns:14px auto;column-gap:12px;align-items:center;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.ip-legend i{width:14px;height:14px;border-radius:50%;grid-row:span 2}
+.ip-legend div{display:grid;grid-template-columns:22px auto;column-gap:12px;align-items:center;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ip-legend i{grid-row:span 2;font:600 13px var(--mono);font-style:normal;color:var(--acc)}
 .ip-legend b{font:900 20px var(--display);font-stretch:125%;letter-spacing:0;color:var(--fg)}
 @media (max-width:900px){.ip-legend{display:none}}
 /* ===== opening (shared pieces): the gym light, the floor glow, the outlined word and the phase readout ===== */
@@ -145,7 +147,7 @@ main .sec,.foot{position:relative;z-index:1}
 </head>
 <body id="top">
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Ironpath home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="11" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" stroke="#c6ff3d" stroke-opacity=".22"/><circle cx="50" cy="50" r="40" stroke="#c6ff3d" pathLength="100" stroke-dasharray="78 100"/><circle cx="50" cy="50" r="26" stroke="#ffb23f" stroke-opacity=".22"/><circle cx="50" cy="50" r="26" stroke="#ffb23f" pathLength="100" stroke-dasharray="62 100"/><circle cx="50" cy="50" r="12" stroke="#7fe0ff" stroke-opacity=".22"/><circle cx="50" cy="50" r="12" stroke="#7fe0ff" pathLength="100" stroke-dasharray="88 100"/></g></svg><span>Ironpath</span></a>
+  <a class="brand" href="#top" aria-label="Ironpath home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="10" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="41" stroke="#c6ff3d" stroke-opacity=".18"/><circle cx="50" cy="50" r="41" stroke="#c6ff3d" pathLength="100" stroke-dasharray="80 100"/><circle cx="50" cy="50" r="26" stroke="#c6ff3d" stroke-opacity=".18"/><circle cx="50" cy="50" r="26" stroke="#c6ff3d" pathLength="100" stroke-dasharray="60 100"/><circle cx="50" cy="50" r="11" stroke="#c6ff3d" stroke-opacity=".18"/><circle cx="50" cy="50" r="11" stroke="#c6ff3d" pathLength="100" stroke-dasharray="40 100"/></g></svg><span>Ironpath</span></a>
   <nav aria-label="Main"><ul class="links"><li><a href="#method">Method</a></li><li><a href="#plan">Your plan</a></li><li><a href="#join">Memberships</a></li></ul></nav>
   <div class="actions"><a class="btn sm" href="#join">Free first week</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
@@ -154,17 +156,19 @@ main .sec,.foot{position:relative;z-index:1}
 <section class="stage" data-stop=".8" data-hold=".86" aria-label="Ironpath">
   <div class="pin">
     <div class="ip-scene" aria-hidden="true"><div class="ip-beam"></div><div class="ip-floor"></div><div class="ip-word">Ironpath</div><div class="ip-load">Phase <b>Build</b></div><div class="ip-rings"><svg viewBox="0 0 400 400">
-      <g transform="rotate(-90 200 200)">
-        <circle class="trk r1" cx="200" cy="200" r="174"/><circle class="arc r1" cx="200" cy="200" r="174" pathLength="100" stroke-dasharray="0 100"/>
-        <circle class="trk r2" cx="200" cy="200" r="124"/><circle class="arc r2" cx="200" cy="200" r="124" pathLength="100" stroke-dasharray="0 100"/>
-        <circle class="trk r3" cx="200" cy="200" r="74"/><circle class="arc r3" cx="200" cy="200" r="74" pathLength="100" stroke-dasharray="0 100"/>
-      </g>
-      <path class="ico" d="M191 26h18M195 21v10M205 21v10"/>
-      <path class="ico" d="M194 70l6 -6 6 6M194 82l6 -6 6 6"/>
-      <path class="ico" d="M193 129l7 -8 7 8M200 121v14"/>
-      <text class="mid" x="200" y="186">WEEK</text><text class="wk" x="200" y="240">1</text>
-    </svg>
-    <div class="ip-legend"><div><i style="background:var(--r1)"></i>Build<b>Weeks 1–4</b></div><div><i style="background:var(--r2)"></i>Load<b>Weeks 5–8</b></div><div><i style="background:var(--r3)"></i>Peak<b>Weeks 9–12</b></div></div>
+    <defs><linearGradient id="ipSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcf8"/><stop offset=".22" stop-color="#9da39b"/><stop offset=".4" stop-color="#eef1ea"/><stop offset=".58" stop-color="#6d736c"/><stop offset=".78" stop-color="#e3e7df"/><stop offset="1" stop-color="#8a9088"/></linearGradient>
+    <path id="ipEng0" d="M200 30 a170 170 0 1 1 -.01 0"/>
+    <mask id="ipM0" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="170" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
+    <path id="ipEng1" d="M200 74 a126 126 0 1 1 -.01 0"/>
+    <mask id="ipM1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="126" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
+    <path id="ipEng2" d="M200 118 a82 82 0 1 1 -.01 0"/>
+    <mask id="ipM2" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="82" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
+    </defs>
+    <circle class="grv" cx="200" cy="200" r="170"/><circle class="edge" cx="200" cy="200" r="187"/><circle class="edge" cx="200" cy="200" r="153"/><text class="eng" dy="4"><textPath href="#ipEng0" startOffset="3%">Build · Weeks 1–4</textPath></text><g class="lit" mask="url(#ipM0)"><circle class="bar" cx="200" cy="200" r="170" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="170"/></g><circle class="collar" cx="200" cy="30" r="9"/>
+    <circle class="grv" cx="200" cy="200" r="126"/><circle class="edge" cx="200" cy="200" r="143"/><circle class="edge" cx="200" cy="200" r="109"/><text class="eng" dy="4"><textPath href="#ipEng1" startOffset="3%">Load · Weeks 5–8</textPath></text><g class="lit" mask="url(#ipM1)"><circle class="bar" cx="200" cy="200" r="126" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="126"/></g><circle class="collar" cx="200" cy="74" r="9"/>
+    <circle class="grv" cx="200" cy="200" r="82"/><circle class="edge" cx="200" cy="200" r="99"/><circle class="edge" cx="200" cy="200" r="65"/><text class="eng" dy="4"><textPath href="#ipEng2" startOffset="3%">Peak · Weeks 9–12</textPath></text><g class="lit" mask="url(#ipM2)"><circle class="bar" cx="200" cy="200" r="82" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="82"/></g><circle class="collar" cx="200" cy="118" r="9"/>
+    <text class="mid" x="200" y="186">WEEK</text><text class="wk" x="200" y="240">1</text></svg>
+    <div class="ip-legend"><div><i>01</i>Build<b>Weeks 1–4</b></div><div><i>02</i>Load<b>Weeks 5–8</b></div><div><i>03</i>Peak<b>Weeks 9–12</b></div></div>
     </div></div>
     <div class="copy">
       <p class="tag">Strength gym · Austin, TX</p>
@@ -227,14 +231,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- the rings: one scroll closes Build, Load and Peak in turn, then they move aside ----------
   const stage = $('.stage'), rings = $('.ip-rings'), load = $('.ip-load b');
   if (rings) {
-    const arcs = $$('.ip-rings .arc'), wk = $('.ip-rings .wk'), PH = ['Build', 'Load', 'Peak'];
+    const arcs = $$('.ip-rings .prog'), caps = $$('.ip-rings .collar'), RAD = [170, 126, 82], wk = $('.ip-rings .wk'), PH = ['Build', 'Load', 'Peak'];
     const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
     let lastP = -1, shownW = 0, shownPh = '';
     const set = p => {
       const a = reduce ? 1 : Math.min(1, p / .55), n = innerWidth < 760;
       // the outer ring closes first, then the middle, then the inner (each one is a phase of the block)
       const e = [0, 1, 2].map(k => ss((a - k * .26) / .36));
-      arcs.forEach((c, k) => c.setAttribute('stroke-dasharray', (e[k] * 100).toFixed(2) + ' 100'));
+      arcs.forEach((c, k) => { c.setAttribute('stroke-dasharray', (e[k] * 100).toFixed(2) + ' 100'); c.style.opacity = e[k] > .01 ? 1 : 0; });
+      // a lime collar rides the front of each ring, like the collar that locks plates on a bar
+      caps.forEach((c, k) => { const t = (e[k] * 360 - 90) * Math.PI / 180; c.setAttribute('cx', (200 + RAD[k] * Math.cos(t)).toFixed(2)); c.setAttribute('cy', (200 + RAD[k] * Math.sin(t)).toFixed(2)); c.style.opacity = e[k] > .01 ? 1 : 0; });
       const done = e[0] + e[1] + e[2], week = Math.max(1, Math.min(12, Math.round(done * 4)));
       if (week !== shownW) { shownW = week; wk.textContent = week; }
       const ph = e[2] > .995 ? 'Block done' : PH[e[1] >= 1 ? 2 : e[0] >= 1 ? 1 : 0];

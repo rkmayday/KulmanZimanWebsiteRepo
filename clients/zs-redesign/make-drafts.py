@@ -255,7 +255,7 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
          ('synthra', 'Synthra', 'Technology &amp; IT', '1 page · Starter $284', 'A slow 4K drift through space plays behind the whole page as you scroll, and a live AI agent you can give tasks to.', 20, '#8f7bff'),
          ('ember-roast', 'Ember Roast', 'Local Services', '1 page · Starter $284', 'A 4K coffee film plays as you scroll, from the steaming cup to the espresso pull and the latte pour. Plus a drink builder.', 20, '#d9884a'),
          ('afterglow', 'Afterglow', 'Service Businesses', '1 page · Starter $284', 'Neon buttons that glow under your cursor, a real map of the service area, and a booking pop-up that opens right over the page.', 20, '#ff2e63'),
-         ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'Three rings close one by one as you scroll, one for each phase of a 12-week block, plus a live week builder.', 23, '#a3e635'),
+         ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'Three knurled steel rings close one by one as you scroll, one for each phase of a 12-week block, plus a live week builder.', 24, '#a3e635'),
          ('deduction', 'Facet', 'Creators &amp; Education', '1 page · Starter $284', 'Real 4K footage of a glossy bubble plays as you scroll, all the way down the page. Plus a sideways project reel and a live-coding playground.', 20, '#67e8f9')]
 # real clients only (paid and handed over): logo, name, their website, and our copy of the site we built
 # The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in

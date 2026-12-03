@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 3, 2026 (after v504).
+Last updated: Dec 3, 2026 (after v505).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 3, 2026 (after v504).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v504.**
+- **Latest version: v505.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -181,6 +181,7 @@ Last updated: Dec 3, 2026 (after v504).
 - v502 (Dec 3) HOME HERO HINT: the chip above the headline ('Custom websites, built by hand') is now the hint: 'Hover over the ZS' on computers, 'Tap the ZS' on touch (zs-home.js sets it from the (hover:hover) and (pointer:fine) check; the HTML default is 'Tap the ZS'). The old hint at the bottom of the hero (cut off on short windows) is removed; the scroll cue stays. MADE CONSTRUCTION client picture (assets/clients/made-construction-site.webp) retaken on M14 with the new focus point (front doors in view). make-client-shots.py now takes slugs to redo just some: `python3 clients/make-client-shots.py made-construction`, then make-drafts.py.
 - v503 (Dec 3) HOME HERO SPACING (Ryder: 'the hover/tap chip is too close to the ZS on desktop, move the text down and make the ZS bigger'): computers only (min-width 761px): ZS slot min 270px (was 250) with clamp(30px,5vh,60px) under it (was 14-30px), hero text bottom padding clamp(84px,10vh,110px) (was 122-146px, room for the old bottom hint). Measured gap ZS to chip: 45px at 1440x900, 54px at 1920x1080 (ZS slot 403px there); 1440x900 still one screen. Phones unchanged.
 - v504 (Dec 3) IRONPATH OPENING + LOGO REDONE (Ryder: 'make it like a ring with 3 sections like the old Apple health ring'): the 3D barbell is gone (no three.js on the page now). Three concentric rings, one per phase of the 12-week block: Build (lime #c6ff3d, outer), Load (amber #ffb23f), Peak (ice #7fe0ff, inner); our own colors and icons, not Apple's. One scroll closes them in turn (outer first), the center counts WEEK 1 to 12, the readout says Phase Build/Load/Peak/Block done, a legend sits to the right on computers; when all three close they glow, then move aside (right on computers, up top on phones) as the headline lands. Logo + favicon = the three rings, part-filled. Home card text updated and the Ironpath card pictures (assets/shots/ironpath*.jpg) retaken, cache v=23 / v=2. Deleted the unused old assets/ironpath film/poster files (~5 MB off the zip).
+- v505 (Dec 3) IRONPATH RINGS RESTYLED (Ryder, angry: 'not the exact same bro, I didn't say to add new colors, I meant the same CONCEPT'; he sent a soft 3D lime/white tube-ring picture ONLY to show how different from Apple it should be, NOT to copy it). Now: NO new colors (the v504 amber and ice are gone), NO Apple-style icons at the ring starts. Each ring is polished bar steel (chrome gradient) with knurling, set in a dark iron groove with the phase name engraved along it (Build · Weeks 1–4 etc.); a lime collar rides the front of each ring; lime glow when all close. Logo + favicon = three part-closed rings in lime only. Legend uses lime 01/02/03. Card pictures retaken (v=24 / v=3). LESSON: 'like X' from Ryder means the concept, in the client's own style and colors; never copy X's look or a reference picture.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
