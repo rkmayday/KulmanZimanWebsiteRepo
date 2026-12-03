@@ -47,6 +47,14 @@ html.loading .zh-hero-in,html.loading .zh-hero-ui{opacity:0}
 html.loading .zh-hero-in>*{animation:none}
 @keyframes zhUp{from{opacity:0;transform:translateY(26px)}}
 
+/* computers with a short window (Dec 3, Ryder: 'the ZS is miniature, the hint touches the buttons, the chip is too close to the ZS'):
+   the hero grows to fit instead of squeezing the ZS, the ZS keeps a real size, and the hint always has room under the buttons */
+@media (min-width:761px){
+  .zh-hero{height:auto;min-height:100vh;min-height:100svh}
+  .zh-logo-slot{min-height:250px;margin-bottom:clamp(14px,2.4vh,30px)}
+  .zh-hero-in{padding-bottom:clamp(122px,14vh,146px)}
+}
+
 /* ---------- story: a blank page, then built block by block (pinned) ---------- */
 .zh-story{position:relative;height:300vh}
 .zh-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}

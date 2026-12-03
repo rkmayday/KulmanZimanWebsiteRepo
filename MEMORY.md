@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 3, 2026 (after v497).
+Last updated: Dec 3, 2026 (after v498).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 3, 2026 (after v497).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v497.**
+- **Latest version: v498.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -173,6 +173,7 @@ Last updated: Dec 3, 2026 (after v497).
 - v495 (Dec 2) Mouse vanished over dropdowns (About brief Industry select): the custom cursor's 'text' class (opacity 0) included select, while the native cursor is hidden there (only inputs/textareas get cursor:text). select removed from the text list in zs-draft-page.js, so it shows the hollow ring like other clickable things.
 - v496 (Dec 2) Brief took 100+ s to send (Ryder's test): FormSubmit answered slowly and the brief had no time limit. Now the send uses keepalive and races a 6 s timer; slow = show 'sent' (the request finishes in the background); only a real error shows the Gmail/mail fallback. (The order form already aborts at 8 s, then sendBeacon, then checkout.) If FormSubmit stays slow, consider a different form service.
 - v497 (Dec 3) HOME BUYING NEWARK preview (lead: Shalom Kimoni, LinkedIn, cash home buyer in Newark NJ, homebuyingnewark.com) at /preview/homebuyingnewark (clients/homebuyingnewark/page.html -> make.py; logo cut by cut-logo.py into static/preview/homebuyingnewark-img). Copy only from his site + his 4 real 5-star Google reviews. Pitch: his current site (WordPress on his SEO company's corecentrix platform, domain at GoDaddy) has <meta robots noindex,nofollow> so Google shows nothing, the page title is 'homebuyingnewark.corecentrix.tech', and its form says 'Contact Form Demo'. Offered Premium 7 pages $994. He also asked about ChatGPT doing his SEO: told him AI drafts + human review, never auto-publish. Network host homebuyingnewark.com allowed.
+- v498 (Dec 3) HOME HERO ON SHORT WINDOWS (Ryder, Claude preview pane about 1000x535: 'the ZS is miniature, the hover hint touches the buttons, the chip is too close to the ZS'): on computers (min-width 761px) the hero is height:auto/min-height 100svh instead of a fixed 100svh (min 620), the ZS slot keeps at least 250px with a gap under it, and the hero text has 122-146px bottom padding so the hint never touches the buttons. A short window now scrolls a bit to see the buttons instead of crushing the ZS. 1440x900 and 1920x1080 still fit one screen. Phones unchanged.
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
 - v458 (Dec 1) Ironpath more interactive: lime boxes drift behind the page (canvas, after the opening) and light up near the cursor; method and plan cards float slowly; glowing hover on cards, days, stats, chips and buttons (no lift). Ryder: NO buttons or things that move toward the mouse (magnetic) on Ironpath.
 - v457 (Dec 1) Jason: "letters are good, darken background slightly behind letters". Center haze .04 -> .012 and the base gradient center #1d1d20/#151518 -> #19191c/#121214 (build.py NEW_HOME_CSS + card-page.html). Background behind the letters now about rgb 32 (was about 38); his sample is about 27.
