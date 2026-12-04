@@ -7,7 +7,7 @@
 <meta name="description" content="Ember Roast is a fictional neighbourhood coffee shop: a sample concept site built by Ziman Sites.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#140c08">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='#140c08'/%3E%3Cg transform='translate(8 6) scale(.84)'%3E%3Cdefs%3E%3ClinearGradient id='F' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='#ffc178'/%3E%3Cstop offset='.55' stop-color='#ee7a3a'/%3E%3Cstop offset='1' stop-color='#c2461b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M51 4 C60 16 68 25 64 38 C61 46 56 49 50 49 C43 49 37 44 37 36 C37 28 44 25 45 16 C48 21 51 25 51 30 C54 24 55 14 51 4Z' fill='url(#F)'/%3E%3Cpath d='M50 49 C46 47 44 43 46 38 C47 41 49 42 50 42 C52 40 53 37 52 33 C56 37 56 46 50 49Z' fill='#ffe3b8' opacity='.85'/%3E%3Cpath d='M20 54 H78 V61 C78 78 66 89 49 89 C32 89 20 78 20 61 Z' fill='#f3e6d2'/%3E%3Cpath d='M78 59 C91 59 91 78 75 78' fill='none' stroke='#f3e6d2' stroke-width='6.5' stroke-linecap='round'/%3E%3Crect x='13' y='92' width='72' height='5' rx='2.5' fill='#f3e6d2' opacity='.75'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb066'/%3E%3Cstop offset='.6' stop-color='%23ee7a3a'/%3E%3Cstop offset='1' stop-color='%23d8551f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 9 C 61 22 77 34 77 57 C 77 75 65 89 50 89 C 35 89 23 75 23 57 C 23 43 33 33 38 21 C 42 31 46 35 50 37 C 53 28 53 19 50 9 Z' fill='url(%23g)'/%3E%3Cg transform='rotate(-18 50 64)'%3E%3Cellipse cx='50' cy='64' rx='12.5' ry='17' fill='%231e0f08'/%3E%3Cpath d='M50 48 C 44 56 56 62 50 68 C 45 73 54 77 50 81' fill='none' stroke='%23ee7a3a' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ASSETS}}sample2.css">
@@ -40,8 +40,7 @@ p{margin:0}
 
 /* ===== header: the bar turns into a floating pill once you scroll ===== */
 .brand svg{width:34px;height:34px}
-.brand span em{font-style:italic;font-weight:500;color:var(--ember2)}
-.nav .brand span{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.01em}
+.brand span{font-family:var(--display);font-weight:700;font-size:1.12rem;text-transform:uppercase;letter-spacing:.01em;font-variation-settings:"SOFT" 100}
 .nav .links a{color:var(--mutd)}
 @media (min-width:761px){
   .nav-in{transition:width .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),height .5s,border-radius .5s,background .5s,box-shadow .5s,padding .5s}
@@ -52,7 +51,7 @@ p{margin:0}
 
 /* ===== 1. hero: the headline is up at once; a latte is poured from above beside it ===== */
 .hero{min-height:calc(100svh - var(--navh,68px) - var(--strip,0px));display:grid;align-items:center;padding-block:clamp(30px,6vh,70px) clamp(40px,8vh,90px);overflow:hidden;
-  background:radial-gradient(60% 70% at 78% 45%,rgba(232,116,59,.2),transparent 65%),radial-gradient(50% 60% at 10% 100%,rgba(120,60,25,.35),transparent 70%),var(--esp)}
+  background:radial-gradient(42% 52% at var(--cx,76%) var(--cy,46%),rgba(232,116,59,.22),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(120,60,25,.35),transparent 70%),var(--esp)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .hero h1{font-size:clamp(3rem,7.2vw,6.6rem);line-height:.92;margin-top:22px}
 .hero h1 .ln{display:block;overflow:hidden;padding:0 .12em .2em;margin:0 -.12em -.12em}
@@ -67,22 +66,36 @@ p{margin:0}
 .opn i{width:8px;height:8px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 4px rgba(123,216,143,.16)}
 .opn.shut i{background:#e86a5a;box-shadow:0 0 0 4px rgba(232,106,90,.16)}
 .opn b{color:var(--crema);font-weight:500}
-/* the glass: pick a drink and it pours; drag the glass and the coffee sloshes (after Scrolltide's Brim, our own code) */
-.brim{position:relative;width:min(100%,440px);justify-self:center;display:grid;justify-items:center;gap:14px;animation:fadeUp 1s .15s both}
-.brim canvas{display:block;width:100%;aspect-ratio:1/1.05;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.brim canvas.drag{cursor:grabbing}
-.brim-hint{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mutd);display:flex;align-items:center;gap:8px;margin-top:-6px}
-.brim-hint::before{content:"";width:18px;height:1px;background:currentColor}.brim-hint::after{content:"";width:18px;height:1px;background:currentColor}
-.brim-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.brim-pick button{font:500 13.5px var(--body);color:var(--crema);background:rgba(243,230,210,.06);border:0;border-radius:99px;padding:9px 14px;box-shadow:inset 0 0 0 1px var(--lined);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-.brim-pick button[aria-pressed=true]{background:var(--ember);color:#1a0f09;box-shadow:none}
-@media (hover:hover){.brim-pick button:not([aria-pressed=true]):hover{background:rgba(243,230,210,.12)}}
-.brim-name{display:flex;align-items:baseline;gap:12px;font:500 13px var(--mono);color:var(--mutd)}
-.brim-name b{font:600 1.35rem var(--display);color:var(--crema);letter-spacing:-.01em}
+/* the cup: a real 3D cup on its saucer (three.js, assets/ember-hero.js). The drink you pick is poured live, latte art and all;
+   drag the cup to spin it, drag across the foam to stir it. After Scrolltide's pour and slosh effects, rebuilt in our own WebGL code. */
+.er3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.hero-in{position:relative;z-index:1}
+.cup-col{display:grid;justify-items:center;min-width:0;animation:fadeUp 1s .1s both}
+.cup-slot{position:relative;width:100%;height:clamp(330px,58vh,580px);touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.cup-slot.drag{cursor:grabbing}
+.cup-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cup-poster[hidden]{display:none}
+.cup-ui{display:grid;justify-items:center;text-align:center;margin-top:-4px}
+.cup-no{font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mutd)}
+.cup-no b{color:var(--ember2);font-weight:500}
+.cup-name{font:600 clamp(1.7rem,2.5vw,2.2rem)/1.1 var(--display);letter-spacing:-.015em;color:var(--crema);margin-top:4px}
+.cup-name.swap{animation:cupName .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes cupName{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cup-meta{font:500 13px var(--mono);color:var(--mutd);margin-top:2px}
+.cup-dial{display:flex;align-items:center;gap:14px;margin-top:14px}
+.cd-arrow{width:40px;height:40px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--crema);background:rgba(243,230,210,.06);box-shadow:inset 0 0 0 1px var(--lined);transition:background .25s}
+.cd-arrow svg{width:16px;height:16px}
+@media (hover:hover){.cd-arrow:hover{background:rgba(243,230,210,.14)}}
+.cd-dots{display:flex;gap:12px}
+.cd-dot{width:18px;height:18px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 2px var(--esp),0 0 0 3px rgba(243,230,210,.22);transition:transform .3s,box-shadow .3s}
+.cd-dot[aria-pressed=true]{transform:scale(1.2);box-shadow:0 0 0 2px var(--esp),0 0 0 4px var(--ember)}
+.cup-hint{display:flex;align-items:center;gap:10px;margin-top:14px;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mutd)}
+.cup-hint button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ember2);background:none;border:0;padding:4px 2px;cursor:pointer}
+.cup-hint i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
 @media (max-width:760px){
-  .hero{align-items:start;padding-top:18px}
-  .hero-in{grid-template-columns:1fr;gap:6px}
-  .brim{width:min(100%,360px);margin-top:26px}
+  .hero{align-items:start;padding-top:0}
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:22px}
+  .cup-col{order:-1}.cup-slot{height:min(86vw,370px)}.cup-ui{margin-top:-10px}.cup-dial{margin-top:10px}.cup-hint{margin-top:10px}
   .hero h1{font-size:clamp(2.7rem,12.5vw,3.8rem);margin-top:14px}
   .hero .lede{margin-top:16px;font-size:1rem}.hero .actions{margin-top:20px}.opn{margin-top:18px}
 }
@@ -287,16 +300,17 @@ p{margin:0}
 .foot .brand{color:var(--crema)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero h1 .ln > span,.hero .lede,.hero .actions,.hero .k,.opn,.brim{animation:none!important}
+  .hero h1 .ln > span,.hero .lede,.hero .actions,.hero .k,.opn,.cup-col,.cup-name{animation:none!important}
   .fr .w{opacity:1;filter:none}
   .roast{height:auto}.roast-pin{position:relative;height:auto;padding-block:90px}
   .hz-pin{position:relative;height:auto}.hz-view{overflow-x:auto}.stack{transform:none!important}.sc{height:auto}
 }
 </style>
+<noscript><style>.cup-poster[hidden]{display:block}</style></noscript>
 </head>
 <body id="top">
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Ember Roast home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="LGf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc178"/><stop offset=".55" stop-color="#ee7a3a"/><stop offset="1" stop-color="#c2461b"/></linearGradient></defs><path d="M51 4 C60 16 68 25 64 38 C61 46 56 49 50 49 C43 49 37 44 37 36 C37 28 44 25 45 16 C48 21 51 25 51 30 C54 24 55 14 51 4Z" fill="url(#LGf)"/><path d="M50 49 C46 47 44 43 46 38 C47 41 49 42 50 42 C52 40 53 37 52 33 C56 37 56 46 50 49Z" fill="#ffe3b8" opacity=".85"/><path d="M20 54 H78 V61 C78 78 66 89 49 89 C32 89 20 78 20 61 Z" fill="#f3e6d2"/><path d="M78 59 C91 59 91 78 75 78" fill="none" stroke="#f3e6d2" stroke-width="6.5" stroke-linecap="round"/><rect x="13" y="92" width="72" height="5" rx="2.5" fill="#f3e6d2" opacity=".75"/></svg><span>Ember <em>Roast</em></span></a>
+  <a class="brand" href="#top" aria-label="Ember Roast home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gDh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset=".6" stop-color="#ee7a3a"/><stop offset="1" stop-color="#d8551f"/></linearGradient></defs><path d="M50 9 C 61 22 77 34 77 57 C 77 75 65 89 50 89 C 35 89 23 75 23 57 C 23 43 33 33 38 21 C 42 31 46 35 50 37 C 53 28 53 19 50 9 Z" fill="url(#gDh)"/><g transform="rotate(-18 50 64)"><ellipse cx="50" cy="64" rx="12.5" ry="17" fill="#1e0f08"/><path d="M50 48 C 44 56 56 62 50 68 C 45 73 54 77 50 81" fill="none" stroke="#ee7a3a" stroke-width="3.6" stroke-linecap="round"/></g></svg><span>Ember Roast</span></a>
   <nav aria-label="Main"><ul class="links"><li><a href="#about">Our roast</a></li><li><a href="#roast">The roast</a></li><li><a href="#build">Build your drink</a></li><li><a href="#menu">Menu</a></li><li><a href="#pricing">Subscriptions</a></li></ul></nav>
   <div class="actions"><a class="btn sm" href="#build">Order ahead</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </div></header>
@@ -304,6 +318,7 @@ p{margin:0}
 <main>
 <!-- 1. hero -->
 <section class="hero grain" aria-label="Ember Roast">
+  <canvas class="er3d" id="er3d" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div>
       <span class="k">Neighbourhood coffee · Roasted every Tuesday</span>
@@ -312,14 +327,21 @@ p{margin:0}
       <div class="actions"><a class="btn" href="#build">Order ahead <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a class="btn ghost" href="#menu">See the menu</a></div>
       <p class="opn" id="open"><i></i><span>Open now · <b>until 6 pm</b></span></p>
     </div>
-    <div class="brim">
-      <canvas id="brim" aria-label="A glass of coffee. Pick a drink below; drag the glass to swirl it." role="img"></canvas>
-      <p class="brim-hint">Drag the glass</p>
-      <div class="brim-pick" id="brimPick" role="group" aria-label="Pick a drink">
-        <button type="button" data-d="latte" aria-pressed="true">Latte</button><button type="button" data-d="flat" aria-pressed="false">Flat white</button><button type="button" data-d="mocha" aria-pressed="false">Mocha</button><button type="button" data-d="cold" aria-pressed="false">Cold brew</button><button type="button" data-d="esp" aria-pressed="false">Espresso</button>
+    <div class="cup-col">
+      <div class="cup-slot" id="cupSlot" role="img" aria-label="A cup of coffee on its saucer, poured as you watch. Drag the cup to spin it, or drag across the foam to stir it.">
+        <img class="cup-poster" src="{{ASSETS}}ember/cup-poster.webp" alt="" width="900" height="900" loading="lazy" hidden>
       </div>
-      <p class="brim-name"><b id="brimN">Latte</b><span id="brimP">$4.50 · hot</span></p>
-    </div>
+      <div class="cup-ui">
+        <p class="cup-no"><b id="cupNo">01</b> / 05 · <span id="cupArt">Heart</span></p>
+        <p class="cup-name" id="cupName">Latte</p>
+        <p class="cup-meta" id="cupMeta">$4.50 · 12 oz</p>
+        <div class="cup-dial" role="group" aria-label="Pick a drink">
+          <button class="cd-arrow" type="button" data-dir="-1" aria-label="Previous drink"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg></button>
+          <div class="cd-dots"><button class="cd-dot" type="button" style="--c:#c98b55" aria-label="Latte" aria-pressed="true"></button><button class="cd-dot" type="button" style="--c:#e6cfae" aria-label="Flat white" aria-pressed="false"></button><button class="cd-dot" type="button" style="--c:#a5622f" aria-label="Cortado" aria-pressed="false"></button><button class="cd-dot" type="button" style="--c:#6e3518" aria-label="Mocha" aria-pressed="false"></button><button class="cd-dot" type="button" style="--c:#2e170b" aria-label="Espresso" aria-pressed="false"></button></div>
+          <button class="cd-arrow" type="button" data-dir="1" aria-label="Next drink"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 6 6-6 6"/></svg></button>
+        </div>
+        <p class="cup-hint"><span>Drag to spin · stir the foam</span><i></i><button type="button" id="cupAgain">Pour again</button></p>
+      </div>
     </div>
   </div>
 </section>
@@ -443,125 +465,11 @@ p{margin:0}
 </div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="LGf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc178"/><stop offset=".55" stop-color="#ee7a3a"/><stop offset="1" stop-color="#c2461b"/></linearGradient></defs><path d="M51 4 C60 16 68 25 64 38 C61 46 56 49 50 49 C43 49 37 44 37 36 C37 28 44 25 45 16 C48 21 51 25 51 30 C54 24 55 14 51 4Z" fill="url(#LGf)"/><path d="M50 49 C46 47 44 43 46 38 C47 41 49 42 50 42 C52 40 53 37 52 33 C56 37 56 46 50 49Z" fill="#ffe3b8" opacity=".85"/><path d="M20 54 H78 V61 C78 78 66 89 49 89 C32 89 20 78 20 61 Z" fill="#f3e6d2"/><path d="M78 59 C91 59 91 78 75 78" fill="none" stroke="#f3e6d2" stroke-width="6.5" stroke-linecap="round"/><rect x="13" y="92" width="72" height="5" rx="2.5" fill="#f3e6d2" opacity=".75"/></svg><span>Ember <em>Roast</em></span></a>
+<footer class="foot"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gDf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset=".6" stop-color="#ee7a3a"/><stop offset="1" stop-color="#d8551f"/></linearGradient></defs><path d="M50 9 C 61 22 77 34 77 57 C 77 75 65 89 50 89 C 35 89 23 75 23 57 C 23 43 33 33 38 21 C 42 31 46 35 50 37 C 53 28 53 19 50 9 Z" fill="url(#gDf)"/><g transform="rotate(-18 50 64)"><ellipse cx="50" cy="64" rx="12.5" ry="17" fill="#1e0f08"/><path d="M50 48 C 44 56 56 62 50 68 C 45 73 54 77 50 81" fill="none" stroke="#ee7a3a" stroke-width="3.6" stroke-linecap="round"/></g></svg><span>Ember Roast</span></a>
   <nav><a href="#about">Our roast</a><a href="#roast">The roast</a><a href="#build">Build your drink</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#pricing">Subscriptions</a></nav><span>© 2026 Ember Roast (fictional)</span></div></footer>
 
-<script>
-// The glass at the top (after Scrolltide's "Brim", rebuilt in our own canvas code): pick a drink and the old one drains
-// and the new one pours in; drag the glass sideways and the coffee sloshes against the walls. Nothing follows the pointer
-// unless you hold it. Scrolling gives it a small nudge too.
-(() => {
-  const cv = document.getElementById('brim'); if (!cv) return;
-  const ctx = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DR = {
-    latte: { n: 'Latte', p: '$4.50 · hot', fill: .84, st: [[0, '#2a1006'], [.16, '#5d2c10'], [.34, '#b07e52'], [.6, '#e0c7a5'], [1, '#ecdcc4']], foam: 30, fc: '#f8efe2', pour: '#efe2cf', hot: 1 },
-    flat: { n: 'Flat white', p: '$4.25 · hot', fill: .66, st: [[0, '#2a1006'], [.3, '#6e3817'], [.62, '#caa47b'], [1, '#e3cdae']], foam: 11, fc: '#f4e6d1', pour: '#efe2cf', hot: 1 },
-    mocha: { n: 'Mocha', p: '$5.00 · hot', fill: .82, st: [[0, '#1a0a04'], [.35, '#43200e'], [.75, '#80502d'], [1, '#9e6c45']], foam: 22, fc: '#f6ece0', pour: '#5a2d14', hot: 1, cocoa: 1 },
-    cold: { n: 'Cold brew', p: '$4.75 · on ice', fill: .8, st: [[0, '#0f0502'], [.55, '#2b1107'], [1, '#4e230c']], foam: 0, pour: '#3b1808', ice: 1 },
-    esp: { n: 'Espresso', p: '$3.00 · double', fill: .3, st: [[0, '#160803'], [.7, '#3a1607'], [1, '#6a3414']], foam: 9, fc: '#c98a52', pour: '#3a1607', hot: 1 }
-  };
-  let W = 0, H = 0, dpr = 1;
-  const N = 44, h = new Float32Array(N), v = new Float32Array(N);
-  let cur = DR.latte, L = reduce ? cur.fill : 0, target = cur.fill, phase = 'pour', next = null, t = 0, pourT = 0;
-  let gx = 0, gv = 0, tilt = 0, drag = null, lastVx = 0, vis = true, raf = 0, scrollV = 0, lastY = scrollY;
-  const size = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); };
-  // glass geometry (local: origin at the inside bottom centre, y up is negative)
-  const G = () => { const Hg = H * .62, hwT = W * .25, hwB = W * .19; return { Hg, hwT, hwB, bx: W / 2 + gx, by: H * .86 }; };
-  const halfW = (g, y) => g.hwB + (g.hwT - g.hwB) * (-y / g.Hg);
-  const kick = (amp, shape) => { for (let i = 0; i < N; i++) v[i] += amp * shape(i / (N - 1) * 2 - 1); };
-  function step() {
-    // pouring / draining
-    if (phase === 'drain') { L = Math.max(0, L - .028); if (L <= 0.001) { cur = next; target = cur.fill; phase = 'pour'; pourT = 0; setLabel(); } }
-    else if (phase === 'pour') { pourT++; if (pourT > 14) { L = Math.min(target, L + .011); if (pourT % 6 === 0) kick(-1.4, x => Math.exp(-x * x * 30)); } if (L >= target - .001) phase = 'still'; }
-    // the glass springs back to centre when let go; its acceleration sloshes the coffee
-    if (!drag) { gv += -gx * .06; gv *= .82; gx += gv; }
-    const vx = drag ? gv : gv, ax = vx - lastVx; lastVx = vx;
-    tilt += ((Math.max(-.26, Math.min(.26, -vx * .016))) - tilt) * .15;
-    kick(Math.max(-3, Math.min(3, ax * 1.1)), x => x);
-    // scrolling nudges it
-    const sy = scrollY, dy = sy - lastY; lastY = sy; scrollV += (dy - scrollV) * .2;
-    if (Math.abs(scrollV) > .5) kick(Math.max(-.4, Math.min(.4, scrollV * .015)), x => Math.cos(x * Math.PI));
-    // a small idle shimmer
-    if (t % 150 === 0) kick((Math.random() - .5) * .5, x => x);
-    // waves: springs plus spreading to neighbours
-    // waves: a stable discrete wave equation (walls reflect), a light spring back to level, and damping
-    const acc = new Float32Array(N);
-    for (let i = 0; i < N; i++) { const l = h[i > 0 ? i - 1 : 1], r = h[i < N - 1 ? i + 1 : N - 2]; acc[i] = .28 * (l + r - 2 * h[i]) - .006 * h[i]; }
-    for (let i = 0; i < N; i++) { v[i] = (v[i] + acc[i]) * .975; }
-    for (let i = 0; i < N; i++) h[i] = 22 * Math.tanh((h[i] + v[i]) / 22);
-  }
-  function draw() {
-    if (!W) return;
-    const g = G(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    // the shadow and a warm glow on the counter
-    let gr = ctx.createRadialGradient(g.bx, g.by + 14, 4, g.bx, g.by + 14, g.hwB * 1.9);
-    gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(g.bx, g.by + 14, g.hwB * 1.9, 16, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.save(); ctx.translate(g.bx, g.by); ctx.rotate(tilt);
-    const inside = () => { ctx.beginPath(); ctx.moveTo(-g.hwT, -g.Hg); ctx.lineTo(-g.hwB, -14); ctx.quadraticCurveTo(-g.hwB, 0, -g.hwB + 14, 0); ctx.lineTo(g.hwB - 14, 0); ctx.quadraticCurveTo(g.hwB, 0, g.hwB, -14); ctx.lineTo(g.hwT, -g.Hg); ctx.closePath(); };
-    inside(); ctx.fillStyle = 'rgba(243,230,210,.045)'; ctx.fill();
-    // the coffee
-    const base = -L * (g.Hg - 18), tn = Math.tan(tilt);
-    if (L > .004) {
-      ctx.save(); inside(); ctx.clip();
-      const hw = halfW(g, base) + 6, pts = [];
-      for (let i = 0; i < N; i++) { const x = -hw + 2 * hw * i / (N - 1); pts.push([x, base + h[i] * Math.min(1, L * 4) - x * tn]); }
-      ctx.beginPath(); ctx.moveTo(pts[0][0] - 20, pts[0][1]); pts.forEach(q => ctx.lineTo(q[0], q[1])); ctx.lineTo(hw + 20, pts[N - 1][1]); ctx.lineTo(hw + 20, 20); ctx.lineTo(-hw - 20, 20); ctx.closePath();
-      gr = ctx.createLinearGradient(0, 0, 0, base); cur.st.forEach(([o, c]) => gr.addColorStop(o, c)); ctx.fillStyle = gr; ctx.fill();
-      // foam / crema riding the surface
-      if (cur.foam && L > .08) { const fT = Math.min(cur.foam, -base * .35);
-        ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); for (let i = N - 1; i >= 0; i--) ctx.lineTo(pts[i][0], pts[i][1] + fT + Math.sin(i * .9 + t * .02) * 1.5);
-        ctx.closePath(); gr = ctx.createLinearGradient(0, base, 0, base + fT); gr.addColorStop(0, cur.fc); gr.addColorStop(1, cur.fc + '00'); ctx.fillStyle = gr; ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.35)'; for (let k = 0; k < 14; k++) { const i = (k * 7) % N, q = pts[i]; ctx.beginPath(); ctx.arc(q[0], q[1] + 3 + (k % 3) * 3, 1.2 + (k % 2), 0, 7); ctx.fill(); }
-        if (cur.cocoa) { ctx.fillStyle = 'rgba(80,38,16,.55)'; for (let k = 0; k < 22; k++) { const i = (k * 5 + 3) % N, q = pts[i]; ctx.beginPath(); ctx.arc(q[0] + (k % 4) - 2, q[1] + 2, 1.1, 0, 7); ctx.fill(); } } }
-      // a light line on the surface
-      ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.strokeStyle = 'rgba(255,236,210,.28)'; ctx.lineWidth = 1.5; ctx.stroke();
-      // ice for cold brew
-      if (cur.ice && L > .3) [[-.5, 0], [.05, 1], [.48, 2]].forEach(([fx, k]) => { const x = fx * hw, i = Math.round((x + hw) / (2 * hw) * (N - 1)), y = pts[Math.max(0, Math.min(N - 1, i))][1];
-        ctx.save(); ctx.translate(x, y + 8); ctx.rotate(Math.sin(t * .02 + k * 2) * .18 - tilt * .5 + k * .3); ctx.beginPath(); ctx.roundRect(-15, -15, 30, 30, 6);
-        ctx.fillStyle = 'rgba(230,240,245,.22)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(-10, -10, 8, 3); ctx.restore(); });
-      ctx.restore();
-    }
-    // the glass itself: walls, a heavy base, the rim and highlights
-    ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(-g.hwT - 5, -g.Hg - 2); ctx.lineTo(-g.hwB - 6, -10); ctx.quadraticCurveTo(-g.hwB - 6, 16, -g.hwB + 12, 16); ctx.lineTo(g.hwB - 12, 16); ctx.quadraticCurveTo(g.hwB + 6, 16, g.hwB + 6, -10); ctx.lineTo(g.hwT + 5, -g.Hg - 2);
-    ctx.strokeStyle = 'rgba(243,230,210,.55)'; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-g.hwB + 4, 4); ctx.lineTo(g.hwB - 4, 4); ctx.lineTo(g.hwB - 10, 14); ctx.lineTo(-g.hwB + 10, 14); ctx.closePath(); ctx.fillStyle = 'rgba(243,230,210,.1)'; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0, -g.Hg - 2, g.hwT + 5, 7, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(243,230,210,.5)'; ctx.lineWidth = 2; ctx.stroke();
-    gr = ctx.createLinearGradient(0, -g.Hg, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,.08)');
-    ctx.strokeStyle = gr; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-g.hwT + 14, -g.Hg + 18); ctx.lineTo(-g.hwB + 12, -26); ctx.stroke();
-    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-g.hwT + 30, -g.Hg + 26); ctx.lineTo(-g.hwT + 27, -g.Hg + 70); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(g.hwT - 12, -g.Hg + 24); ctx.lineTo(g.hwB - 10, -30); ctx.stroke();
-    // steam off a hot drink
-    if (cur.hot && L > cur.fill * .6 && phase !== 'drain' && !reduce) { ctx.lineWidth = 7; ctx.filter = 'blur(5px)';
-      for (let k = 0; k < 3; k++) { const ph = ((t * .006 + k / 3) % 1), y0 = -g.Hg - 8 - ph * 70, x0 = (k - 1) * g.hwT * .4;
-        ctx.strokeStyle = `rgba(255,243,228,${(Math.sin(ph * Math.PI) * .32).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(x0, y0 + 30); ctx.bezierCurveTo(x0 - 14, y0 + 14, x0 + 14, y0, x0, y0 - 24); ctx.stroke(); }
-      ctx.filter = 'none'; }
-    ctx.restore();
-    // the pour, from above
-    if (phase === 'pour' && pourT > 2 && L < target - .002) { const sx = g.bx + Math.sin(t * .15) * 1.5, yEnd = g.by + base - 4, w = 7 + Math.sin(t * .4);
-      gr = ctx.createLinearGradient(0, 0, 0, yEnd); gr.addColorStop(0, cur.pour + '00'); gr.addColorStop(.25, cur.pour); gr.addColorStop(1, cur.pour);
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.roundRect(sx - w / 2, 0, w, Math.max(0, yEnd), w / 2); ctx.fill(); }
-  }
-  const loop = () => { t++; step(); draw(); raf = vis ? requestAnimationFrame(loop) : 0; };
-  const nameEl = document.getElementById('brimN'), priceEl = document.getElementById('brimP');
-  const setLabel = () => { nameEl.textContent = cur.n; priceEl.textContent = cur.p; };
-  document.querySelectorAll('#brimPick button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#brimPick button').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
-    const d = DR[b.dataset.d]; if (d === cur && phase !== 'drain') return;
-    if (reduce) { cur = d; L = target = d.fill; setLabel(); draw(); return; }
-    next = d; phase = 'drain';
-  }));
-  // drag: hold the glass and move it sideways
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, gx0: gx }; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
-  cv.addEventListener('pointermove', e => { if (!drag) return; const lim = W * .13, nx = Math.max(-lim, Math.min(lim, drag.gx0 + (e.clientX - drag.x) * .8)); gv = nx - gx; gx = nx; });
-  const up = () => { if (!drag) return; drag = null; cv.classList.remove('drag'); };
-  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  addEventListener('resize', size);
-  if (reduce) { size(); return; }
-  new IntersectionObserver(es => es.forEach(en => { vis = en.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); })).observe(cv);
-  size(); raf = requestAnimationFrame(loop);
-})();
-</script>
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}ember-hero.js" defer></script>
 <script src="{{ASSETS}}sample2.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 <script>
@@ -793,8 +701,8 @@ p{margin:0}
     ['Office', 70, 'week', ['2 kg of whole bean', 'Brew guide for your machine', 'Quarterly cupping'], '#3a2416', 0]];
   const bagSvg = (col, name) => `<svg viewBox="0 0 160 200" aria-hidden="true"><path d="M30 34 L130 34 L140 190 Q80 198 20 190 Z" fill="#b8956a"/><path d="M30 34 L130 34 L140 190 Q80 198 20 190 Z" fill="url(#kraft)"/>
     <path d="M26 14 h108 l-4 24 h-100z" fill="#a8845a"/><path d="M26 14 h108" stroke="#8a6a44" stroke-width="3"/>
-    <rect x="40" y="76" width="80" height="78" rx="6" fill="${col}"/><circle cx="80" cy="102" r="13" fill="none" stroke="${col === '#3a2416' ? '#f3e6d2' : '#1a0f09'}" stroke-width="2.5"/>
-    <path d="M80 92c-5 6-5 14 0 20" fill="none" stroke="${col === '#3a2416' ? '#f3e6d2' : '#1a0f09'}" stroke-width="2.5"/>
+    <rect x="40" y="76" width="80" height="78" rx="6" fill="${col}"/><g transform="translate(64 84) scale(.32)"><path d="M50 9 C 61 22 77 34 77 57 C 77 75 65 89 50 89 C 35 89 23 75 23 57 C 23 43 33 33 38 21 C 42 31 46 35 50 37 C 53 28 53 19 50 9 Z" fill="${col === '#3a2416' ? '#f3e6d2' : '#1a0f09'}"/>
+    <g transform="rotate(-18 50 64)"><ellipse cx="50" cy="64" rx="12.5" ry="17" fill="${col}"/><path d="M50 48 C 44 56 56 62 50 68 C 45 73 54 77 50 81" fill="none" stroke="${col === '#3a2416' ? '#f3e6d2' : '#1a0f09'}" stroke-width="5" stroke-linecap="round"/></g></g>
     <text x="80" y="134" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="1.5" fill="${col === '#3a2416' ? '#f3e6d2' : '#1a0f09'}">EMBER ROAST</text>
     <text x="80" y="146" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" letter-spacing="1" fill="${col === '#3a2416' ? '#f3e6d2' : '#1a0f09'}" opacity=".7">${name}</text></svg>`;
   const bg = $('#bags');
