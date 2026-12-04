@@ -65,7 +65,9 @@
   const report = () => dispatchEvent(new CustomEvent('zs:progress', { detail: 1 }));   // tells the page's loader we are ready
   const T = window.THREE, cv = $('.zh-gl');
   let R = null;
-  if (T && cv) try { R = new T.WebGLRenderer({ canvas: cv, antialias: FINE && (devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
+  // phones get their own home without 3D (Dec 4, zs-home-m.js): no WebGL is started there at all
+  const PHONE = matchMedia('(max-width:760px)').matches;
+  if (T && cv && !PHONE) try { R = new T.WebGLRenderer({ canvas: cv, antialias: FINE && (devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
   const pathEl = $('.zh-fallback path');
   if (!R || !pathEl || !window.Path2D) { root.classList.add('zh-no3d'); addEventListener('DOMContentLoaded', () => setTimeout(report, 0)); return; }
 

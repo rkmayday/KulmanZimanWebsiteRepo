@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 4, 2026 (after v518).
+Last updated: Dec 4, 2026 (after v519).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 4, 2026 (after v518).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v518.**
+- **Latest version: v519.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -230,3 +230,4 @@ Last updated: Dec 4, 2026 (after v518).
   2. In clients/portfolio-clients.json set that client's "progress" to false and put their live address in "url" and "domain" (the row then shows 'Their live site' instead of 'In progress').
   3. `python3 clients/zs-redesign/make-drafts.py`, build, check /work/<slug> opens and matches the final site, ship a new version, update the preview.
   Do this without being asked again whenever he says a client's site is done or live.
+- v519 (Dec 4) PHONE HOME REDESIGN (Ryder: 'the ZS doesn't go well on mobile, a whole new design that is more mobile friendly, same palette, use Scrolltide'): at <=760px the home shows its own .zm sections (clients/zs-redesign/home.html, CSS at the end of assets/zs-home.css, JS assets/zs-home-m.js) and hides the 3D hero/story/work/end; zs-home.js starts NO WebGL on phones. Phone home = (1) hero: a stack of the top 4 demo shots (Photo Stack idea: tap or swipe flings the front card to the back, turns on its own every 3.4s until touched; the link under it opens the shown demo) + 'Websites people [rotating word]' + lede + buttons; (2) a moving tape (No templates, Built by hand...); (3) 'Every site starts from a blank page...' lights up word by word on scroll; (4) the 4 points as sticky stacking cards (CSS only); (5) the top 4 demos as a vertical list (Scroll Index idea) + a '7 demo sites in all' card with a moving reel of all 7; (6) pricing + reviews shared with desktop; (7) 'Let's build yours.' with a giant navy ZIMAN bleeding off the bottom (Wordmark Bleed idea). Phone stuck header is near solid (no blur on touch). Desktop unchanged.

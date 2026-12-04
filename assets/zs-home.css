@@ -202,3 +202,107 @@ html:not(.zh-fine) .zh-track::-webkit-scrollbar{display:none}
 html:not(.zh-fine) .zh-card{scroll-snap-align:start}
 /* phones (Ryder, Dec 2: the end ZS sat far above "Let's build yours"): the slot is only as tall as the ZS that fits its width */
 @media (max-width:760px){.zh-end-slot{height:calc(min(84vw,760px) * .6)}}
+
+/* ---------- PHONES (Dec 4, Ryder: "the ZS doesn't go well on mobile, a whole new design that is more mobile friendly"):
+   phones get their own home (the .zm sections, assets/zs-home-m.js) with the same words and colors and no 3D:
+   a swipeable stack of the top demos (photo stack), a moving tape, a paragraph that lights up as you scroll,
+   cards that stack as you scroll (sticky, no JS), the demos as a list, and a giant ZIMAN bleeding off the end.
+   Ideas from scrolltide.co (Photo Stack, Text reveal, Stacking cards, Scroll Index, Wordmark Bleed), our own code. */
+.zm{display:none}
+@media (max-width:760px){
+  .zh-hero,.zh-story,.zh-work,.zh-end,.zh-gl{display:none!important}
+  .zm{display:block}
+  .zm .wrap{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+  /* hero */
+  .zm-hero{position:relative;padding-top:calc(var(--navh) + 18px);overflow:hidden}
+  .zm-hero::before{content:"";position:absolute;left:50%;top:6%;width:140vw;height:70vw;transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(closest-side,rgba(52,90,230,.42),rgba(30,60,180,.14) 55%,transparent)}
+  .zm-stack{position:relative;width:72vw;max-width:420px;aspect-ratio:1.6;margin:44px auto 0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+  .zm-card{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0a1433;
+    box-shadow:0 0 0 1px rgba(150,175,255,.22),0 24px 50px -18px rgba(0,0,0,.9),0 0 60px -20px rgba(70,110,255,.5);
+    transition:transform .7s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+  .zm-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .zm-card::after{content:"";position:absolute;inset:0;background:#050a1c;opacity:0;transition:opacity .7s}
+  .zm-card.p0{z-index:4;transform:none}
+  .zm-card.p1{z-index:3;transform:translate3d(7%,-9%,0) rotate(4deg) scale(.9)}.zm-card.p1::after{opacity:.45}
+  .zm-card.p2{z-index:2;transform:translate3d(-7%,-16%,0) rotate(-4deg) scale(.82)}.zm-card.p2::after{opacity:.65}
+  .zm-card.p3{z-index:1;transform:translate3d(0,-21%,0) scale(.74)}.zm-card.p3::after{opacity:.8}
+  .zm-card.go{z-index:5;transform:translate3d(-118%,4%,0) rotate(-14deg);transition-duration:.42s;transition-timing-function:cubic-bezier(.5,0,.75,.4)}
+  .zm-card.go.r{transform:translate3d(118%,4%,0) rotate(14deg)}
+  .zm-now{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font:500 12.5px/1 var(--m);letter-spacing:.06em}
+  .zm-now a{color:var(--zt2);text-decoration:none;padding:6px 0}
+  .zm-dots{display:flex;gap:5px}.zm-dots i{width:6px;height:6px;border-radius:2px;background:rgba(150,175,255,.28);transition:background .4s,width .4s}
+  .zm-dots i.on{width:16px;background:#7fa0ff}
+  .zm-hero-in{position:relative;padding-top:22px;padding-bottom:56px}
+  .zm-h1{font-size:clamp(2.6rem,13vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:.95}
+  .zm-rot{display:inline-grid;padding-bottom:.1em}
+  .zm-rot>span{grid-area:1/1;display:inline-block;white-space:nowrap;background:linear-gradient(96deg,#f2f5ff 8%,#9db2ff 48%,#4d6fe0 92%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .55s}
+  .zm-rot>span.out{opacity:0;transform:translateY(-.4em)}
+  .zm-rot>span.pre{opacity:0;transform:translateY(.4em)}
+  .zm-lede{margin-top:14px;font-size:1.05rem;line-height:1.55;color:rgba(220,228,255,.66);max-width:34ch}
+  .zm-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .zm-acts .btn{flex:1 1 140px;justify-content:center;text-align:center}
+  html.loading .zm-hero>*{opacity:0}
+  .zm-hero>*{animation:zhUp 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1.1s + var(--i,0) * .1s)}
+  .zm-now{--i:1}.zm-hero-in{--i:2}
+  html.loading .zm-hero>*{animation:none}
+  /* tape */
+  .zm-tape{overflow:hidden;border-block:1px solid var(--zline);background:rgba(20,40,120,.12);padding:13px 0}
+  .zm-tape div{display:flex;width:max-content;animation:zmTape 26s linear infinite}
+  .zm-tape span{display:flex;align-items:center;gap:22px;padding-right:22px;font:500 12.5px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--zt2);white-space:nowrap}
+  .zm-tape span::after{content:"";width:6px;height:6px;border-radius:2px;background:#7fa0ff}
+  @keyframes zmTape{to{transform:translate3d(-50%,0,0)}}
+  /* story: the paragraph lights up word by word, then the four cards stack */
+  .zm-story{padding:64px 0 30px}
+  .zm-read{margin-top:16px;font-size:clamp(1.75rem,8vw,2.4rem);line-height:1.12}
+  .zm-read .w{color:rgba(220,228,255,.2);transition:color .35s}
+  .zm-read .w.on{color:#eef2ff}
+  .zm-cards{display:grid;gap:14px;margin-top:40px;padding-bottom:20px}
+  .zm-sc{position:sticky;top:calc(var(--navh) + 14px + var(--n) * 12px);min-height:196px;border-radius:20px;padding:22px 22px 24px;
+    background:linear-gradient(160deg,#122458,#0a1433 62%,#070d24);box-shadow:inset 0 0 0 1px rgba(150,175,255,.2),0 -16px 40px -12px rgba(0,0,0,.75)}
+  .zm-sc i{display:block;font:600 13px/1 var(--m);letter-spacing:.1em;color:#7fa0ff;font-style:normal}
+  .zm-sc b{display:block;margin-top:54px;font-size:1.6rem;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+  .zm-sc p{margin-top:8px;color:rgba(220,228,255,.66);line-height:1.5}
+  /* the work */
+  .zm-work{padding:60px 0 20px}
+  .zm-work h2{margin-top:14px;font-size:clamp(2.2rem,11vw,3rem)}
+  .zm-work .lede{margin-top:12px}
+  .zm-list{display:grid;gap:44px;margin-top:34px}
+  .zm-shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:1.6;box-shadow:0 0 0 1px rgba(150,175,255,.18),0 20px 44px -20px rgba(0,0,0,.9)}
+  .zm-shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .zm-meta{display:flex;align-items:flex-start;gap:14px;margin-top:16px}
+  .zm-no{font:600 12.5px/1 var(--m);color:#7fa0ff;padding:7px 8px;border-radius:7px;background:rgba(60,100,230,.14);box-shadow:inset 0 0 0 1px rgba(127,160,255,.3)}
+  .zm-meta b{font-size:1.65rem;font-weight:700;letter-spacing:-.025em;line-height:1}
+  .zm-meta em{margin-left:10px;font:500 11.5px var(--m);font-style:normal;color:#9db2ff;vertical-align:4px}
+  .zm-meta small{display:block;margin-top:6px;font:500 12px var(--m);letter-spacing:.04em;color:rgba(200,212,255,.55)}
+  .zm-item>p{margin-top:12px;color:rgba(220,228,255,.7);line-height:1.5}
+  .zm-open{display:inline-block;margin-top:10px;padding:6px 0;font-weight:600;color:#b9c8ff;text-decoration:none}
+  .zm-all{border-radius:20px;padding:22px 0 24px;background:linear-gradient(160deg,#122458,#0a1433 70%);box-shadow:inset 0 0 0 1px rgba(150,175,255,.2);overflow:hidden;text-align:center}
+  .zm-reel{overflow:hidden}
+  .zm-reel>div{display:flex;gap:12px;width:max-content;animation:zmTape 30s linear infinite}
+  .zm-reel span{position:relative;width:150px;flex:none}
+  .zm-reel img{width:150px;height:94px;object-fit:cover;border-radius:9px;display:block;box-shadow:0 0 0 1px rgba(150,175,255,.18)}
+  .zm-reel b{display:block;margin-top:8px;font:500 11.5px var(--m);color:rgba(220,228,255,.7)}
+  .zm-mc{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:20px}
+  .zm-mc b{font-size:3rem;font-weight:800;letter-spacing:-.04em;background:linear-gradient(96deg,#f2f5ff,#7fa0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .zm-mc span{font:500 13px var(--m);letter-spacing:.06em;color:var(--zt2)}
+  .zm-all .btn{margin-top:14px}
+  .zm-rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .zm-rv.in{opacity:1;transform:none}
+  /* end: the giant ZIMAN bleeds off the bottom */
+  .zm-end{position:relative;overflow:hidden;padding:70px 0 0;text-align:center}
+  .zm-end h2{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .zm-end .lede{margin:14px auto 0;max-width:30ch}
+  .zm-end .zm-acts{margin-top:26px}
+  .zm-bleed{margin:34px 0 -.3em;font-size:31vw;font-weight:900;letter-spacing:-.06em;line-height:1;text-align:center;
+    background:linear-gradient(180deg,#5b7cf0,#1d3a8f 55%,rgba(10,20,51,0));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+  .zh-price{padding-top:64px}
+  /* no blur on touch screens, so the stuck header gets a near solid navy black instead of a see-through one */
+  body.zh .nav.stuck{background:rgba(4,7,18,.94)}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .zm-hero>*,.zm-tape div,.zm-reel>div{animation:none}
+  .zm-rv{opacity:1;transform:none;transition:none}
+  .zm-card,.zm-card::after,.zm-rot>span{transition:none}
+}
