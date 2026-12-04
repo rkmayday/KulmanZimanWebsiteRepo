@@ -131,6 +131,8 @@ html.cin .curtain{visibility:visible;animation:cout .75s .12s cubic-bezier(.7,0,
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font:800 16px var(--head);color:var(--teal);text-decoration:none}
 .dark .more{color:var(--teal2)}
 .more svg{width:18px;height:18px;transition:transform .3s var(--ease)}.more:hover svg{transform:translateX(4px)}
+/* phones: a narrower footer skyline, so the rooftops show instead of a flat dark band */
+@media (max-width:760px){.edge svg{width:820px}}
 '''
 CURTAIN_JS = '''<script>
 (function(){
@@ -162,6 +164,7 @@ SUB_CSS = '''
 .hero.one .acts{justify-content:center}
 @media (max-width:760px){.hero.in2 .acts .btn{flex:1 1 160px}.hero.in2 .hero-in{padding-bottom:110px}}
 .final .more{color:var(--teal2)}
+.edge .b2{fill:#0d1626}
 '''
 
 CORE_JS = '''<script>
@@ -200,7 +203,7 @@ window.HBN = (function(){
     lights.forEach(function(L){ var r = L.el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
       var q = cl((vh * L.top - r.top) / Math.max(1, r.height + vh * (L.top - L.end))), n = Math.round(q * L.ws.length); if (n === L.n) return;
       for (var i = 0; i < L.ws.length; i++) { var on = i < n; if (L.n < 0 || on !== (i < L.n)) L.ws[i].classList.toggle('on', on); }
-      L.n = n; L.el.classList.toggle('done', n >= L.ws.length); }); }
+      L.n = n; L.el.classList.toggle('lit', n >= L.ws.length); }); }
   ticks.push(lightTick);
   // reveal on scroll
   var els = document.querySelectorAll('.rv');
@@ -342,6 +345,8 @@ HOW_CSS = '''
 .ph-ok{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:var(--tealbg);color:var(--navy);font:800 12px var(--head);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s var(--ease)}
 .ph-ok.on{opacity:1;transform:none}.ph-ok svg{width:18px;height:18px;color:var(--teal);flex:none}
 .ph-sk{height:8px;border-radius:5px;background:#eef2f6}.ph-sk.s{width:60%}
+.ph-ch{display:flex;flex-wrap:wrap;gap:6px}.ph-ch i{height:24px;width:30%;border-radius:99px;box-shadow:inset 0 0 0 1.5px #e3e8ee}.ph-ch i:nth-child(2){width:40%}.ph-ch i:nth-child(4){width:46%}
+.ph-pv{margin-top:auto;text-align:center;font:500 10.5px var(--sans);color:var(--mut)}
 .ring{position:absolute;left:50%;top:50%;width:74%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(40,189,182,.35);transform:translate(-50%,-50%) scale(.7);opacity:0;animation:rring 2.8s ease-out infinite}
 .ring.r2{animation-delay:1.4s}
 @keyframes rring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.62)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
@@ -359,9 +364,9 @@ HOW_CSS = '''
 .env-front{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#2a4169,#20314d);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .env-front::after{content:"Home Buying Newark";position:absolute;left:0;right:0;bottom:14%;text-align:center;font:800 clamp(10px,1.1vw,13px) var(--head);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .env-flap{position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(#34507d,#2a4169);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(0deg);z-index:3;backface-visibility:visible}
-.env-flap.back{z-index:0}
+.env-flap.back{z-index:-1}
 /* scene 3: pick the day, take the cash, hand over the keys */
-.cal{position:relative;width:76%;border-radius:22px;background:#fff;padding:20px;box-shadow:0 40px 70px -40px rgba(18,29,49,.6),0 0 0 1px var(--line)}
+.cal{position:relative;width:74%;margin-right:12%;border-radius:22px;background:#fff;padding:20px;box-shadow:0 40px 70px -40px rgba(18,29,49,.6),0 0 0 1px var(--line)}
 .cal-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.cal-h b{font:800 1.15rem var(--head);color:var(--navy)}.cal-h span{font:700 12px var(--head);color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
 .cal-g{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal-g em{font:700 10.5px var(--head);font-style:normal;color:var(--mut);padding-bottom:4px}
@@ -370,18 +375,39 @@ HOW_CSS = '''
 .cal-g span.pick{background:var(--teal);color:#06231f}
 .cal-g svg{position:absolute;inset:-22%;width:144%;height:144%;overflow:visible;pointer-events:none}
 .cal-g circle{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round}
-.keys{position:absolute;right:6%;top:-2%;width:30%;transform-origin:50% 0;transform:translateY(-140%)}
+.keys{position:absolute;right:0;top:8%;width:25%;transform-origin:50% 0;transform:translateY(-140%)}
 .keys svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 16px 16px rgba(18,29,49,.35))}
 .cash{position:absolute;left:4%;bottom:8%;display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:14px;background:var(--navy);color:#fff;font:800 15px var(--head);box-shadow:0 20px 40px -18px rgba(18,29,49,.8);opacity:0;transform:translateY(16px) scale(.9);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1)}
 .cash.on{opacity:1;transform:none}.cash svg{width:20px;height:20px;color:var(--teal2)}
 @media (max-width:860px){
   .jr{height:400vh}
-  .jr-in{grid-template-columns:1fr;grid-template-rows:auto auto;gap:6px;align-content:center;padding-top:64px}
-  .jr-stage{order:-1;width:min(84vw,40svh,420px)}
+  .jr-in{grid-template-columns:1fr;grid-template-rows:auto auto;gap:6px;align-content:center;padding-top:64px;padding-bottom:84px}
+  .jr-stage{order:-1;--sz:max(180px,min(80vw,calc(100svh - 440px),400px));width:var(--sz)}
   .jr-rail{margin-bottom:14px}.jr-rail i{width:36px;height:36px;font-size:15px}
   .jr-c h2{font-size:clamp(1.8rem,7.6vw,2.4rem);margin-top:8px}
   .jr-c p{font-size:.98rem;margin-top:10px}
   .jr-c .tags{display:none}
+  /* the phone mockup is sized from the stage, so it never runs into the steps */
+  .phone{width:calc(var(--sz) * .5);aspect-ratio:9/17.6;font-size:calc(var(--sz) * .04);border-radius:2.2em;padding:.72em}
+  .phone::before{top:1.2em;height:1em;border-radius:1em}
+  .scr{border-radius:1.6em;padding:2.9em .9em .9em;gap:.64em}
+  .scr>*{flex:none}
+  .ph-top{font-size:.9em;gap:.6em}.ph-top img{width:2.1em}
+  .ph-h{font-size:1.25em;margin-top:.3em}
+  .ph-sk{height:.6em}
+  .ph-f small{font-size:.82em;margin-bottom:.4em}
+  .ph-in{height:2.7em;padding:0 .8em;border-radius:.8em;font-size:.92em;box-shadow:0 0 0 .3em rgba(40,189,182,.14)}
+  .ph-in i{height:1.3em}
+  .ph-btn{height:2.7em;border-radius:.8em;font-size:.95em}
+  .ph-ok{padding:.6em .7em;border-radius:.8em;font-size:.9em;gap:.5em}.ph-ok svg{width:1.4em;height:1.4em}
+  .ph-ok~*{display:none}
+  /* the calendar sits higher so "Cash in hand" never covers the dates */
+  .s3 .cal{margin-bottom:17%}
+  .cash{bottom:1%;padding:9px 13px;font-size:13px}
+}
+@media (max-width:860px) and (orientation:landscape){
+  .jr-in{grid-template-columns:minmax(0,1fr) auto;gap:30px;padding-top:56px;padding-bottom:10px}
+  .jr-stage{order:0;--sz:max(160px,min(44vw,calc(100svh - 76px)))}
 }
 .rm .jr{height:auto}.rm .jr-pin{position:relative;height:auto;padding:110px 0}
 .rm .jr-c{position:relative;opacity:1;transform:none;filter:none;margin-bottom:34px}.rm .jr-copy{display:block}
@@ -390,13 +416,12 @@ HOW_CSS = '''
 .sk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
 .sk-h{position:sticky;top:130px}
 .sk-list{list-style:none;margin:0;padding:0}
-.sk-list li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(14px,2vw,22px) 0;border-bottom:1px solid var(--line)}
-.sk-list span{position:relative;font:800 clamp(2rem,5.4vw,4.4rem)/1.05 var(--head);letter-spacing:-.035em;color:var(--ink);transition:color .6s}
-.sk-list span::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.11em;border-radius:.1em;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.7,0,.25,1)}
-.sk-list em{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--tealbg);color:var(--navy);font:800 13px var(--head);font-style:normal;opacity:0;transform:translateX(-10px);transition:opacity .4s .35s,transform .5s .35s var(--ease)}
+.sk-list li{position:relative;display:block;padding:clamp(14px,2vw,22px) 120px clamp(14px,2vw,22px) 0;border-bottom:1px solid var(--line);font:800 clamp(2rem,5.2vw,4.2rem)/1.08 var(--head);letter-spacing:-.035em}
+.sk-list span{color:var(--ink);background:linear-gradient(var(--teal),var(--teal)) no-repeat 0 62%/0% .1em;transition:color .6s,background-size .8s cubic-bezier(.7,0,.25,1)}
+.sk-list em{position:absolute;right:0;top:50%;margin-top:-16px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--tealbg);color:var(--navy);font:800 13px var(--head);font-style:normal;opacity:0;transform:translateX(-10px);transition:opacity .4s .35s,transform .5s .35s var(--ease)}
 .sk-list em svg{width:15px;height:15px;color:var(--teal)}
-.sk-list li.on span{color:#9aa6b6}.sk-list li.on span::after{transform:none}.sk-list li.on em{opacity:1;transform:none}
-@media (max-width:860px){.sk{grid-template-columns:1fr}.sk-h{position:relative;top:0}.sk-list em{font-size:12px;padding:6px 10px}}
+.sk-list li.on span{color:#9aa6b6;background-size:100% .1em}.sk-list li.on em{opacity:1;transform:none}
+@media (max-width:860px){.sk{grid-template-columns:1fr}.sk-h{position:relative;top:0}.sk-list li{padding-right:100px}.sk-list em{font-size:12px;padding:6px 10px;margin-top:-14px}}
 '''
 
 CAL = "".join(f"<em>{d}</em>" for d in "SMTWTFS") + "<span></span>" * 2 + "".join(
@@ -434,6 +459,8 @@ HOW_BODY = hero("How it works", f'Sold in 3 <span class="t">simple steps.{SCRIB}
           <span class="ph-btn" id="jrBtn">Get My Offer</span>
           <div class="ph-ok" id="jrOk">{ck}Sent to Shalom</div>
           <span class="ph-sk"></span><span class="ph-sk s"></span>
+          <div class="ph-ch"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="ph-pv">Your information stays private.</p>
         </div></div></div>
         <div class="sc s2"><div class="env" id="jrEnv"><div class="env-back"></div>
           <div class="letter" id="jrLetter"><div class="lt-h"><img src="{IMG}mark.png" alt="" width="297" height="246"><b>CASH OFFER</b></div><p class="lt-to">For: 123 Main St, Newark, NJ</p>
@@ -538,7 +565,7 @@ SITS_CSS = '''
 .hr-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .hr.on .hr-b{grid-template-rows:1fr}
 .hr-b>div{overflow:hidden}
-.hr-in{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr);gap:18px;padding:0 0 34px}
+.hr-in{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr);gap:18px;padding:6px 14px 44px 0}
 .hr-txt{grid-column:2}
 .hr-txt p{color:var(--mut);max-width:560px;font-size:1.06rem}
 .hr-txt ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
@@ -597,17 +624,17 @@ SITS_CSS = '''
 @media (max-width:860px){.svc{grid-template-columns:1fr}}
 '''
 ROLL = ["inherited.", "facing foreclosure.", "fire-damaged.", "water-damaged.", "vacant.", "fixer-uppers.", "outdated.", "unwanted."]
-HOUSE = '''<svg viewBox="0 0 480 380" role="img" aria-label="A house that changes condition as you move the slider">
+HOUSE = '''<svg viewBox="40 24 400 336" role="img" aria-label="A house that changes condition as you move the slider">
   <defs>
     <linearGradient id="stain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4630" stop-opacity=".75"/><stop offset="1" stop-color="#5a4630" stop-opacity="0"/></linearGradient>
     <radialGradient id="soot" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#050505" stop-opacity=".95"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
     <radialGradient id="smoke"><stop offset="0" stop-color="#9aa3ad" stop-opacity=".8"/><stop offset="1" stop-color="#9aa3ad" stop-opacity="0"/></radialGradient>
   </defs>
   <rect x="0" y="330" width="480" height="50" fill="#1b3a35"/>
-  <rect x="306" y="66" width="30" height="60" fill="#2f4870"/>
+  <rect x="306" y="66" width="30" height="60" fill="#46628f"/><rect x="302" y="60" width="38" height="10" fill="#7d9bcb"/>
   <rect x="110" y="150" width="260" height="180" fill="#eef2f6"/>
   <g stroke="#d5dde6" stroke-width="1.5">''' + "".join(f'<path d="M110 {y}h260"/>' for y in range(164, 330, 14)) + '''</g>
-  <polygon points="88,154 240,58 392,154" fill="#20314d"/>
+  <polygon points="88,154 240,58 392,154" fill="#5a7bb0"/><path d="M88 154 240 58 392 154" fill="none" stroke="#7d9bcb" stroke-width="5" stroke-linejoin="round"/>
   <g id="cdGlass" fill="#bfe9ff"><rect x="142" y="182" width="56" height="52"/><rect x="282" y="182" width="56" height="52"/><rect x="142" y="258" width="56" height="52"/></g>
   <g fill="none" stroke="#20314d" stroke-width="4"><rect x="140" y="180" width="60" height="56"/><rect x="280" y="180" width="60" height="56"/><rect x="140" y="256" width="60" height="56"/>
     <path d="M170 180v56M140 208h60M310 180v56M280 208h60M170 256v56M140 284h60"/></g>
@@ -769,7 +796,7 @@ ABOUT_CSS = '''
 .c-tags span b{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.95);color:var(--navy);font:800 13.5px var(--head);white-space:nowrap;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 .c-tags span i{width:2px;height:34px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0))}
 .c-tags span.on{opacity:1;transform:none}
-@media (max-width:760px){.c-tags span b{font-size:12px;padding:7px 10px}.c-tags span i{height:22px}.c-sky{height:46vh}}
+@media (max-width:760px){.c-tags span{left:var(--px);bottom:var(--py)}.c-tags span b{font-size:11px;padding:6px 9px}.c-tags span i{height:16px}.c-sky{height:46vh}.c-txt{top:calc(88px + 2vh)}}
 .rm .city{height:auto}.rm .city-pin{position:relative;height:100vh}.rm .c-night,.rm .c-stars,.rm .c-sky .wg{opacity:1}.rm .c-moon{transform:none}.rm .c-tags span{opacity:1;transform:none}
 /* talk to Shalom */
 .talk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;border-radius:30px;background:#fff;padding:clamp(28px,4vw,50px);box-shadow:0 1px 0 var(--line),0 40px 70px -50px rgba(18,29,49,.6)}
@@ -787,8 +814,10 @@ ART = {
     "asis": '''<svg viewBox="0 0 200 200"><polygon points="30,96 100,40 170,96" fill="#5fd6cf"/><rect x="44" y="94" width="112" height="80" fill="#fff"/><rect x="88" y="124" width="24" height="50" fill="#28bdb6"/><rect x="56" y="108" width="22" height="20" fill="#bfe9ff"/><rect x="122" y="108" width="22" height="20" fill="#bfe9ff"/>
       <g transform="rotate(14 150 70)"><path d="M126 52h44l10 18-10 18h-44z" fill="#fff" stroke="#124447" stroke-width="3"/><circle cx="134" cy="70" r="4" fill="#124447"/><text x="156" y="76" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="14" fill="#124447">AS-IS</text></g></svg>''',
 }
-NB = [("Ironbound", "62%", "38%"), ("Forest Hill", "18%", "52%"), ("Vailsburg", "6%", "30%"), ("Downtown", "44%", "56%"), ("Weequahic", "30%", "24%"),
-      ("University Heights", "54%", "20%"), ("Clinton Hill", "76%", "22%"), ("Ivy Hill", "84%", "44%"), ("Broadway", "36%", "40%")]
+# name, desktop left/bottom, phone left/bottom
+NB = [("Ironbound", "64%", "30%", "69%", "11%"), ("Forest Hill", "20%", "36%", "3%", "39%"), ("Vailsburg", "5%", "22%", "3%", "13%"),
+      ("Downtown", "46%", "38%", "36%", "30%"), ("Weequahic", "31%", "16%", "69%", "24%"), ("University Heights", "53%", "14%", "36%", "17%"),
+      ("Clinton Hill", "75%", "12%", "69%", "37%"), ("Ivy Hill", "86%", "32%", "3%", "26%"), ("Broadway", "36%", "28%", "36%", "43%")]
 AREAS = SRC[SRC.index('<section class="sec dark" id="areas">'):SRC.index('<section class="sec" id="reviews">')].replace('href="#offer"', f'href="{OFFER}"')
 ABOUT_BODY = hero("About us", f'Local investors who keep it <span class="t">simple.{SCRIB}</span>',
                   "At Home Buying Newark, we help homeowners sell their properties quickly, fairly, and without the stress of the traditional real estate process.",
@@ -818,7 +847,7 @@ ABOUT_BODY = hero("About us", f'Local investors who keep it <span class="t">simp
     <svg class="c-stars" id="cStars" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="c-moon" id="cMoon" aria-hidden="true"></div>
     <div class="c-sky" aria-hidden="true"><svg id="sky3" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg></div>
-    <div class="c-tags" id="cTags" aria-hidden="true">''' + "".join(f'<span style="--x:{x};--y:{y}"><b>{n}</b><i></i></span>' for n, x, y in NB) + f'''</div>
+    <div class="c-tags" id="cTags" aria-hidden="true">''' + "".join(f'<span style="--x:{x};--y:{y};--px:{px};--py:{py}"><b>{n}</b><i></i></span>' for n, x, y, px, py in NB) + f'''</div>
     <div class="c-txt"><div class="wrap"><span class="k">Newark, NJ</span><h2>We know Newark.</h2><p>As experienced real estate investors in Newark, NJ, we understand the local market. We buy houses in any condition throughout Newark and surrounding communities.</p></div></div>
   </div>
 </section>
@@ -873,7 +902,7 @@ REV_CSS = '''
 .rq .w{color:#c9d1db;transition:color .45s}
 .rq .w.on{color:var(--ink)}
 .rq .by{display:flex;align-items:center;gap:14px;margin-top:30px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s var(--ease)}
-.rq blockquote.done + .by{opacity:1;transform:none}
+.rq blockquote.lit + .by{opacity:1;transform:none}
 .rq .by b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font:800 1.2rem var(--head)}
 .rq .by span{font:800 1.05rem var(--head);color:var(--navy)}.rq .by small{display:flex;align-items:center;gap:6px;font:500 14px var(--sans);color:var(--mut);margin-top:2px}
 .rq .by small svg{width:15px;height:15px}
@@ -916,7 +945,7 @@ REV_BODY = f'''<section class="hero in2 one">
   <div class="wrap hero-in">
     <div>
       <span class="pill"><i></i>Reviews</span>
-      <div class="big5"><b>5.0</b><div><div class="st5" aria-label="5 out of 5 stars">{star * 5}<div class="fill">{star * 5}</div></div><small>Every review, five stars</small></div></div>
+      <div class="big5"><b>5.0</b><div><div class="st5" aria-label="5 out of 5 stars">{star * 5}<div class="fill">{star * 5}</div></div><small>Every review here: five stars</small></div></div>
       <h1 style="margin-top:22px">What sellers say about us.</h1>
       <p class="lede">Real reviews from Home Buying Newark’s Google Business Profile.</p>
       <span class="g">{GOOGLE}Posted on Google</span>
@@ -937,7 +966,10 @@ REV_BODY = f'''<section class="hero in2 one">
 ''' + final("Ready to sell your house for cash?", FINAL_LEDE)
 REV_JS = r'''
 var gts = [].slice.call(document.querySelectorAll('.gt')), small = matchMedia('(max-width:860px)');
-function fit(){ gts.forEach(function(g){ var b = g.querySelector('.gt-b'); g.style.setProperty('--h', small.matches ? (b.scrollHeight + 4) + 'px' : ''); }); }
+function fit(){ gts.forEach(function(g){ var b = g.querySelector('.gt-b');
+  if (!small.matches) { g.style.removeProperty('--h'); return; }
+  b.style.bottom = 'auto'; var h = b.offsetHeight; b.style.bottom = '';
+  g.style.setProperty('--h', Math.ceil(h) + 'px'); }); }
 function open(g){ gts.forEach(function(x){ var on = x === g; x.classList.toggle('on', on); x.querySelector('.gt-h').setAttribute('aria-expanded', on); }); }
 gts.forEach(function(g){ g.addEventListener('click', function(){ open(g); }); if (H.FINE) g.addEventListener('mouseenter', function(){ open(g); }); });
 fit(); addEventListener('resize', fit); addEventListener('load', fit);
@@ -1054,7 +1086,10 @@ FORM = SRC[SRC.index('<form class="offer" id="offer" novalidate>'):SRC.index("</
 FORM = FORM.replace('<h2>Get your cash offer</h2>', '''<div class="tk" id="tk" aria-hidden="true"><div><span class="tk-l">Cash offer request</span><b id="tkA">Your house, Newark, NJ</b><span class="tk-s">To: Shalom · Home Buying Newark</span></div><i class="tk-st">NO<br>FEES</i></div>
       <h2>Get your cash offer</h2>''')
 CONTACT_CSS = '''
-.cc{display:grid;gap:12px;margin-top:34px;max-width:520px}
+.ct-in{grid-template-areas:"t f" "c f";grid-template-rows:auto 1fr;row-gap:34px}
+.ct-t{grid-area:t}.ct-in>.offer{grid-area:f}.ct-in>.cc{grid-area:c;align-self:start}
+@media (max-width:980px){.ct-in{grid-template-areas:"t" "f" "c";grid-template-rows:none}}
+.cc{display:grid;gap:12px;max-width:520px;width:100%}
 .cc a,.cc div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-decoration:none;color:#fff;transition:background .25s,transform .3s var(--ease)}
 .cc a:hover{background:rgba(40,189,182,.16);transform:translateY(-2px)}
 .cc b{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;background:rgba(40,189,182,.18);color:var(--teal2)}.cc b svg{width:22px;height:22px}
@@ -1081,18 +1116,18 @@ CONTACT_CSS = '''
 '''
 CONTACT_BODY = f'''<section class="hero in2">
   <div class="sky" aria-hidden="true"><svg id="sky" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg></div>
-  <div class="wrap hero-in">
-    <div>
+  <div class="wrap hero-in ct-in">
+    <div class="ct-t">
       <span class="pill"><i></i>Contact us</span>
       <h1>Let’s talk about <span class="t">your house.{SCRIB}</span></h1>
       <p class="lede">Get a fair, no-obligation cash offer from Home Buying Newark. We buy houses in any condition and can close on your timeline, without repairs, commissions, or hidden fees.</p>
-      <div class="cc">
-        <a href="{TEL}"><b>{phs}</b><span><small>Call Shalom</small><strong>{PHONE}</strong></span></a>
-        <a href="mailto:{EMAIL}"><b>{mail}</b><span><small>Email</small><strong>{EMAIL}</strong></span></a>
-        <div><b>{pinI}</b><span><small>Where we buy</small><strong>Newark, NJ and surrounding areas</strong></span></div>
-      </div>
     </div>
     {FORM}
+    <div class="cc">
+      <a href="{TEL}"><b>{phs}</b><span><small>Call Shalom</small><strong>{PHONE}</strong></span></a>
+      <a href="mailto:{EMAIL}"><b>{mail}</b><span><small>Email</small><strong>{EMAIL}</strong></span></a>
+      <div><b>{pinI}</b><span><small>Where we buy</small><strong>Newark, NJ and surrounding areas</strong></span></div>
+    </div>
   </div>
 </section>
 {STRIP}
