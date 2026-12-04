@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 4, 2026 (after v514).
+Last updated: Dec 4, 2026 (after v515).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 4, 2026 (after v514).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v514.**
+- **Latest version: v515.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -191,6 +191,7 @@ Last updated: Dec 4, 2026 (after v514).
 - v512 (Dec 4) (1) PORTFOLIO demo tunnel: 'Open X' button only worked half the time. Cause: the flying panels/rings had z-index ~20000 in the same stacking context as the caption (z 3), so they sat over the button and ate clicks. Fix: .tn-view z-index:1 + isolation:isolate, rings pointer-events:none, caption z 5, and the caption is updated in place (not innerHTML) so a click can't land on a replaced button. Tested: button is the top element at 41/41 scroll points. (2) Ember Roast: new 'Slow roasted.' section after the marquee (Ryder's reference: words filled with coffee beans): huge Fraunces letters clipped over a drawn bean tile (assets/ember/bean-tile.svg, made in Python, sharp at any size; the beans.webp photo was too blurry inside the letters), the word settles from big to tight and the beans drift as you scroll. Ercham: the owner copied Ryder's free preview onto his own site (Dec 3); advice given (screenshots, then license-or-take-down message, DMCA to his host; parent for anything legal).
 - v513 (Dec 4) Ember Roast: the bean-to-cup cards (Roast/Grind/Pull/Pour) no longer stack; Ryder wanted them to slide sideways. The section pins (.hz-pin sticky) and one scroll slides the track left (section height = pin + track overflow x 1.1, set by JS), photos drift inside their cards, side cards dim, a progress line with 01..04 under it. GOTCHA: a grid holding a wide flex track needs grid-template-columns:minmax(0,1fr) + min-width:0, or the whole column grows and the heading goes off-screen.
 - v514 (Dec 4) Ember Roast: (1) menu list opens NO drink until tapped (Ryder: latte was open on load). (2) New logo: ember-orange coin with a dark bean whose crease is a little flame (header, footer, favicon). (3) Hero latte art redrawn as a soft filled rosetta (9 U-shaped milk leaves curling up at the tips + heart, blurred edges, pours in leaf by leaf, then the stem pulls through); the outline 'fern' version looked like clip art. Ring text evenly spaced. (4) Headline descenders/italic overhang no longer clipped by the line-reveal mask (.ln padding .12em/.2em with negative margins). Shots v=22 / v=3.
+- v515 (Dec 4) Ember Roast, Ryder: v514 logo was worse and he wanted the top visual COMPLETELY new. Logo now: italic Fraunces 'er' monogram in a thin double ember ring (café stamp; favicon same idea in Georgia). Hero visual: the latte cup + ring text are GONE; now a glass pour-over (Chemex-style) drawn in SVG: a gooseneck kettle tilts in and pours (3.6s), the coffee bed blooms, drips fall and the carafe fills, then it keeps dripping with ripples; steam above. Ticket: 'Sam · pour-over, Ethiopia Guji'. Shots v=23 / v=4.
 - Wallpapers (Dec 3, no site version): Ryder said the navy space set (wallpapers-2026: glowing ZS, stars, neon grid) "looks like a 12 year old's wallpaper in 2020". New clean set in branding/wallpapers-clean (make-clean.py): Stone (ZS pressed into a bone wall, sun through blinds), Ink (flat navy, huge tone-on-tone ZS), Graphite (charcoal, one hairline, small white ZS), Poster (huge black "Ziman Sites" on bone), Dusk (matte black to navy to pale fade). Rule: no glow, no stars, no neon for Ziman Sites wallpapers.
 - Wallpapers round 2 (Dec 3): Ryder disliked the clean set too ("I don't like any of those"). Round 2 in branding/wallpapers-clean/round2 (make-round2.py, `quick` for 1x previews, `only <name>`): Glass, Fluted, Silk, Clay, Aura, Chrome. Silk and Chrome are drawn per pixel on a canvas (SVG lighting filters made contour lines). Clay layers use transform translate (left/top get rounded to whole px = stair steps; will-change blurs).
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
