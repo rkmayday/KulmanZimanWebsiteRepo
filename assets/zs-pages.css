@@ -103,17 +103,17 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 /* ---------- Portfolio: a tunnel you fly through ---------- */
 .tn{position:relative;height:calc(var(--vh,1vh) * 480);margin-top:40px;width:100vw;margin-left:calc(50% - 50vw)}
 .tn-pin{position:sticky;top:0;height:calc(var(--vh,1vh) * 100);overflow:hidden}
-.tn-view{position:absolute;inset:0}
+.tn-view{position:absolute;inset:0;z-index:1;isolation:isolate}   /* keeps the panels' huge z-indexes inside, so the caption button stays on top and clickable (Dec 4) */
 .tn-glow{position:absolute;left:50%;top:46%;width:46vmin;height:46vmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,155,255,.55),rgba(40,80,220,.18) 45%,transparent);filter:blur(2px)}
 .tn-world{position:absolute;left:50%;top:46%;width:0;height:0}
 .tn-ring,.tn-p{transform-origin:0 0}   /* each carries its own perspective(), around the world's point (the vanishing point) */
-.tn-ring{position:absolute;left:0;top:0;border:1px solid rgba(120,150,255,.28);border-radius:12px;box-shadow:0 0 24px -6px rgba(80,120,255,.35),inset 0 0 24px -8px rgba(80,120,255,.3)}
+.tn-ring{position:absolute;left:0;top:0;pointer-events:none;border:1px solid rgba(120,150,255,.28);border-radius:12px;box-shadow:0 0 24px -6px rgba(80,120,255,.35),inset 0 0 24px -8px rgba(80,120,255,.3)}
 .tn-p{position:absolute;left:0;top:0;display:block;border-radius:14px;overflow:hidden;background:#0a1230;text-decoration:none;color:#fff;
   box-shadow:0 0 0 1px rgba(170,192,255,.38),0 30px 70px -30px rgba(0,0,0,.95),0 0 70px -20px rgba(60,100,255,.55);transition:box-shadow .35s}
 .tn-p img{width:100%;height:100%;object-fit:cover}
 .tn-p span{position:absolute;left:12px;bottom:10px;font:700 13px var(--d);letter-spacing:.02em;padding:6px 10px;border-radius:99px;background:rgba(5,6,12,.7);box-shadow:inset 0 0 0 1px rgba(169,188,255,.4)}
 .tn-p:hover,.tn-p.cur{box-shadow:0 0 0 2px #dfe7ff,0 30px 70px -30px rgba(0,0,0,.95),0 0 90px -16px rgba(90,130,255,.85)}
-.tn-cap{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:3;pointer-events:none}
+.tn-cap{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
 .tn-cap .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
 .tn-cap .n{font:500 12.5px var(--m);letter-spacing:.1em;color:var(--nvt)}
 .tn-cap b{display:block;font-size:clamp(2rem,4.6vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px}

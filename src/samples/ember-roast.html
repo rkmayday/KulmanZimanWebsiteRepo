@@ -103,6 +103,17 @@ p{margin:0}
 .mq-row span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px rgba(243,230,210,.55)}
 .mq-row svg{width:.55em;height:.55em;flex:none}
 
+/* ===== 2b. "Slow roasted.": the letters are cut out of a photo of fresh beans. As you scroll the word settles from big
+   and loose to tight, and drawn roasted beans drift inside the letters (Scrolltide-style image-in-text, our own code) ===== */
+.slow{background:#0b0705;padding-block:clamp(90px,13vw,180px);text-align:center;overflow:hidden}
+.slow h2{font:900 clamp(4.6rem,17vw,15.5rem)/.82 var(--display);letter-spacing:-.055em;font-variation-settings:"SOFT" 30,"WONK" 1;
+  color:transparent;background:radial-gradient(60% 70% at 50% 40%,rgba(255,175,115,.42),transparent 72%),url("{{ASSETS}}ember/bean-tile.svg") 0 var(--py,0px)/clamp(64px,11vw,170px);-webkit-background-clip:text;background-clip:text;
+  transform:scale(var(--sc,1));letter-spacing:calc(-.055em + var(--ls,0em));will-change:transform}
+.slow h2 em{font-style:italic;font-weight:800;color:transparent}
+.slow h2 span{display:block}
+.slow p{margin-top:clamp(22px,3vw,36px);font:500 clamp(11px,1.1vw,13px)/1.9 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mutd)}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.slow h2{color:var(--crema);background:none}}
+
 /* ===== 3. statement: words come into focus as you scroll ===== */
 .stmt{padding-block:clamp(110px,16vw,220px)}
 .fr{font:500 clamp(1.9rem,4.4vw,3.7rem)/1.13 var(--display);letter-spacing:-.02em;max-width:22ch;font-variation-settings:"SOFT" 80}
@@ -345,6 +356,12 @@ p{margin:0}
 
 <!-- 2. marquee -->
 <div class="mq" aria-hidden="true"><div class="mq-row" id="mq"></div></div>
+
+<!-- 2b. slow roasted -->
+<section class="slow" aria-label="Slow roasted"><div class="wrap">
+  <h2 id="slow"><span>Slow</span><span><em>roasted.</em></span></h2>
+  <p>Never rushed. Never stale.<br>Roasted every Tuesday, two doors down.</p>
+</div></section>
 
 <!-- 3. statement -->
 <section class="stmt grain" id="about"><div class="wrap">
@@ -698,7 +715,7 @@ p{margin:0}
       <a class="btn${best ? '' : ' ghost'} sm" href="#top" data-toast="Sample site: sign-up is not live.">Subscribe</a></article>`).join('');
 
   // ---- one loop for everything tied to scroll ----
-  const roast = $('#roast'), stack = $$('#stack .sc'), mqRow = mq;
+  const slow = $('#slow'), roast = $('#roast'), stack = $$('#stack .sc'), mqRow = mq;
   let mqX = 0, lastY = scrollY, vel = 0;
   const frame = () => {
     const vh = innerHeight, y = scrollY;
@@ -708,6 +725,10 @@ p{margin:0}
     // focus reveal: words come sharp from the first to the last as the paragraph rises through the screen
     if (fw.length && !reduce) { const r = fr.getBoundingClientRect(), k = cl((vh * .85 - r.top) / (r.height + vh * .45)); const n = Math.round(k * fw.length);
       fw.forEach((w, i) => w.classList.toggle('on', i < n)); }
+    // slow roasted: the word settles from big and loose to its size, and the beans drift inside the letters
+    if (slow && !reduce) { const r = slow.getBoundingClientRect(), k = cl((vh - r.top) / (vh + r.height));
+      slow.style.setProperty('--sc', (1.14 - ss(k * 1.6) * .14).toFixed(4)); slow.style.setProperty('--ls', ((1 - ss(k * 1.6)) * .06).toFixed(4) + 'em');
+      slow.style.setProperty('--py', (-k * 260).toFixed(1) + 'px'); }
     // the roast
     if (roast) { const r = roast.getBoundingClientRect(), span = r.height - vh; setRoast(reduce ? 1 : cl(-r.top / (span * .9))); }
     // stacking cards: each one shrinks back a little as the next covers it

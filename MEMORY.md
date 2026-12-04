@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 4, 2026 (after v511).
+Last updated: Dec 4, 2026 (after v512).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 4, 2026 (after v511).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v511.**
+- **Latest version: v512.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -188,6 +188,7 @@ Last updated: Dec 4, 2026 (after v511).
 - v509 (Dec 3) Ironpath: WEEK + number in the ring center were off (block sat ~7 units low, WEEK ~2 left from its letter-spacing). Measured the ink and moved them: WEEK x=201.9 y=179.4, number y=233.4. Ink now centered at 200,200.
 - v510 (Dec 3) Ironpath: the lime floor glow ended in a hard line at the bottom of the hero (it was brightest right at the edge). Moved it up and masked it so it fades out before the edge.
 - v511 (Dec 4) Ember Roast rebuilt (Ryder: outdated, background blurry, UI needs help; Scrolltide rule). Dropped the stretched full-screen coffee film (that was the blur) and film/poster/filter/ember-bean.js assets. Now dark espresso palette, everything drawn in SVG/CSS: hero latte seen from above with self-drawing rosetta + order ticket (no gating), live open/closed pill, scroll marquee, focus-reveal statement, pinned roast (bean darkens green to brown, temp/time readouts, roast curve with milestones), stacking photo cards (Roast/Grind/Pull/Pour), the drink builder on paper with a receipt-style order, numbered menu list that opens, coffee-bag subscription cards, hours board with today lit. Sample testimonial removed. Shots v=21 / -480,-960 v=2.
+- v512 (Dec 4) (1) PORTFOLIO demo tunnel: 'Open X' button only worked half the time. Cause: the flying panels/rings had z-index ~20000 in the same stacking context as the caption (z 3), so they sat over the button and ate clicks. Fix: .tn-view z-index:1 + isolation:isolate, rings pointer-events:none, caption z 5, and the caption is updated in place (not innerHTML) so a click can't land on a replaced button. Tested: button is the top element at 41/41 scroll points. (2) Ember Roast: new 'Slow roasted.' section after the marquee (Ryder's reference: words filled with coffee beans): huge Fraunces letters clipped over a drawn bean tile (assets/ember/bean-tile.svg, made in Python, sharp at any size; the beans.webp photo was too blurry inside the letters), the word settles from big to tight and the beans drift as you scroll. Ercham: the owner copied Ryder's free preview onto his own site (Dec 3); advice given (screenshots, then license-or-take-down message, DMCA to his host; parent for anything legal).
 - Wallpapers (Dec 3, no site version): Ryder said the navy space set (wallpapers-2026: glowing ZS, stars, neon grid) "looks like a 12 year old's wallpaper in 2020". New clean set in branding/wallpapers-clean (make-clean.py): Stone (ZS pressed into a bone wall, sun through blinds), Ink (flat navy, huge tone-on-tone ZS), Graphite (charcoal, one hairline, small white ZS), Poster (huge black "Ziman Sites" on bone), Dusk (matte black to navy to pale fade). Rule: no glow, no stars, no neon for Ziman Sites wallpapers.
 - Wallpapers round 2 (Dec 3): Ryder disliked the clean set too ("I don't like any of those"). Round 2 in branding/wallpapers-clean/round2 (make-round2.py, `quick` for 1x previews, `only <name>`): Glass, Fluted, Silk, Clay, Aura, Chrome. Silk and Chrome are drawn per pixel on a canvas (SVG lighting filters made contour lines). Clay layers use transform translate (left/top get rounded to whole px = stair steps; will-change blurs).
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.

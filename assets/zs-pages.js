@@ -98,8 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
       tn.style.height = Math.round(H + (ps.length + .6) * D * (small ? .5 : .52)) + 'px'; };
     const show = k => { if (k === cur) return; cur = k; const d = ps[k].dataset;
       ps.forEach((p, j) => p.classList.toggle('cur', j === k)); dash.forEach((x, j) => x.classList.toggle('on', j === k));
-      cap.innerHTML = `<div class="swap"><span class="n">${String(k + 1).padStart(2, '0')} / ${String(ps.length).padStart(2, '0')}</span><b>${d.name}</b><small>${d.ind}</small></div>`
-        + `<div class="swap"><p>${d.desc}</p><a class="btn" href="${ps[k].getAttribute('href')}">Open ${d.name} →</a></div>`; };
+      // the caption is built once and updated in place: replacing the button mid-click used to swallow the click (Dec 4)
+      if (!cap.firstChild) cap.innerHTML = '<div class="swap"><span class="n"></span><b></b><small></small></div><div class="swap"><p></p><a class="btn"></a></div>';
+      const q = s => cap.querySelector(s), go = q('.btn');
+      q('.n').textContent = String(k + 1).padStart(2, '0') + ' / ' + String(ps.length).padStart(2, '0'); q('b').textContent = d.name; q('small').textContent = d.ind;
+      q('p').textContent = d.desc; go.href = ps[k].getAttribute('href'); go.textContent = 'Open ' + d.name + ' →';
+      cap.querySelectorAll('.swap').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); };
     const tick = () => { const r = tn.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - H)), z = p * (ps.length + .6) * D;
       let best = -1, bd = 1e9;
       ps.forEach((el, k) => { const dz = el._z + z, ahead = -dz, op = clamp((ahead - 40) / 300) * clamp(1 - (ahead - D * 3.4) / (D * 1.6));
