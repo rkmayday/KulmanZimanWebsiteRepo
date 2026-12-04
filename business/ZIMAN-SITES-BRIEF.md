@@ -26,7 +26,7 @@ Last updated: Dec 4, 2026. Upload this to a Claude Project so every chat there k
 - **LAMENEE** (Brandon Goldberg, social media / creative / talent agency): full 7-page site built.
 - **Shalom Kimoni, Home Buying Newark** (cash home buyer, homebuyingnewark.com): wants the 7-page Premium ($994). Asked me to wait because his current SEO company might cause problems. His SEO company controls his domain and he has no access. I built all 7 pages anyway (zimansites.com/preview/homebuyingnewark). Don't send him the payment link until he says go.
 - **Builder Lake** (MJ, CEO, builderlake.com): got a free landing page preview at /preview/builderlake.
-- **Joe Tomasulo**: I built him a site, it's live.
+- **Joe Tomasulo** (LinkedIn): I messaged him Dec 3 about the site I built for him.
 - I only list a client on my Portfolio once the deal is complete (paid and handed over).
 
 ## Where clients come from
