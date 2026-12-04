@@ -2,7 +2,7 @@
 
 Everything a new Claude session needs to pick up where the last one left off. Keep this file up to date:
 when something important changes (a new client, a new version, a decision, a new preference), edit it and push.
-Last updated: Dec 3, 2026 (after v510).
+Last updated: Dec 4, 2026 (after v511).
 
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
@@ -53,7 +53,7 @@ Last updated: Dec 3, 2026 (after v510).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v510.**
+- **Latest version: v511.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -187,6 +187,7 @@ Last updated: Dec 3, 2026 (after v510).
 - v508 (Dec 3) Ironpath: the name is stamped around the outside of the rings like the brand on a weight plate ("IRONPATH" in lime, then "STRENGTH GYM · AUSTIN, TX" in faint gray, twice around). Ryder: "incorporate the name somewhere on it".
 - v509 (Dec 3) Ironpath: WEEK + number in the ring center were off (block sat ~7 units low, WEEK ~2 left from its letter-spacing). Measured the ink and moved them: WEEK x=201.9 y=179.4, number y=233.4. Ink now centered at 200,200.
 - v510 (Dec 3) Ironpath: the lime floor glow ended in a hard line at the bottom of the hero (it was brightest right at the edge). Moved it up and masked it so it fades out before the edge.
+- v511 (Dec 4) Ember Roast rebuilt (Ryder: outdated, background blurry, UI needs help; Scrolltide rule). Dropped the stretched full-screen coffee film (that was the blur) and film/poster/filter/ember-bean.js assets. Now dark espresso palette, everything drawn in SVG/CSS: hero latte seen from above with self-drawing rosetta + order ticket (no gating), live open/closed pill, scroll marquee, focus-reveal statement, pinned roast (bean darkens green to brown, temp/time readouts, roast curve with milestones), stacking photo cards (Roast/Grind/Pull/Pour), the drink builder on paper with a receipt-style order, numbered menu list that opens, coffee-bag subscription cards, hours board with today lit. Sample testimonial removed. Shots v=21 / -480,-960 v=2.
 - Wallpapers (Dec 3, no site version): Ryder said the navy space set (wallpapers-2026: glowing ZS, stars, neon grid) "looks like a 12 year old's wallpaper in 2020". New clean set in branding/wallpapers-clean (make-clean.py): Stone (ZS pressed into a bone wall, sun through blinds), Ink (flat navy, huge tone-on-tone ZS), Graphite (charcoal, one hairline, small white ZS), Poster (huge black "Ziman Sites" on bone), Dusk (matte black to navy to pale fade). Rule: no glow, no stars, no neon for Ziman Sites wallpapers.
 - Wallpapers round 2 (Dec 3): Ryder disliked the clean set too ("I don't like any of those"). Round 2 in branding/wallpapers-clean/round2 (make-round2.py, `quick` for 1x previews, `only <name>`): Glass, Fluted, Silk, Clay, Aura, Chrome. Silk and Chrome are drawn per pixel on a canvas (SVG lighting filters made contour lines). Clay layers use transform translate (left/top get rounded to whole px = stair steps; will-change blurs).
 - v459 (Dec 1) Jason "almost there": small words (construction / properties, class "neg sm") and his name on the Made Construction last page lighter #707074 (big words keep #4e4e51, insides #151517); "Real Estate Development" slightly darker #d4d4d6; Methods button removed from the Made Construction first screen. Ryder: Jason means light/darkness only, NEVER add stars like his sample pics.
