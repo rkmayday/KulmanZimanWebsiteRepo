@@ -14,8 +14,16 @@ GLYPHS = [o["d"] + "".join(h["d"] for h in C[:14] if h["parent"] == o["i"]) for 
 EMAIL, PHONE, TEL = "Derek@DevelopHD.com", "732-740-1059", "+17327401059"
 # Form: FormSubmit (no account or key). The first message sends Derek a one-time "Activate form" email; after he clicks it,
 # every submission lands in his inbox. If the service can't be reached, the form opens the visitor's email app instead.
-BLURB = ("HD is an honest, efficient and detail oriented Developer. From entitlements to site work, "
-         "our Partners can rely on us to deliver on-time and up to spec.")
+# Derek's wording (email, Dec 4)
+BLURB = ("HD Development is a trusted land development partner to homebuilders. From entitlements through site work, "
+         "our commitment to transparency, efficiency and attention to detail ensures reliable execution and timely delivery.")
+COMPANY = ("HD Development is a trusted land development partner to homebuilders, specializing in the delivery of finished "
+           "residential lots. From initial entitlements through site development, we manage every stage of the process with "
+           "integrity, efficiency and attention to detail. Our commitment to transparency, accountability and reliable execution "
+           "allows our partners to focus on what they do best – building homes.")
+CONTACT_LEDE = ("We are continually seeking residential land acquisition and development opportunities at all stages of the "
+                "entitlement process. Whether you are a landowner, broker, homebuilder or prospective development partner, we "
+                "welcome the opportunity to discuss how we can work together to unlock the potential of your property.")
 
 LOGO_SVG = f'''<svg class="mark" viewBox="236 228 582 526" aria-hidden="true"><defs><linearGradient id="g{{id}}" x1="241" x2="813" gradientUnits="userSpaceOnUse"><stop offset=".36" stop-color="#0f293e"/><stop offset=".56" stop-color="#0c3536"/></linearGradient></defs>
 <path fill="url(#g{{id}})" fill-rule="evenodd" d="{HD}"/><path fill="#0c3536" fill-rule="evenodd" d="{LETTERS}"/></svg>'''
@@ -338,7 +346,7 @@ def company():
       <span class="mono k rv">Company</span>
       <h1 class="rv">Work <em>With</em> Us.</h1>
       <h2 class="rv">Trusted Development Partner</h2>
-      <p class="rv">{BLURB}</p>
+      <p class="rv">{COMPANY}</p>
       <a class="btn rv" href="/preview/hd-contact">Contact Us {ARROW}</a>
     </div>
     <div class="sheet rv" id="sheet">
@@ -357,7 +365,8 @@ def company():
 # ---------------- Contact ----------------
 CONTACT_CSS = '''
 .ct{min-height:100svh;padding:calc(130px + env(safe-area-inset-top)) 0 110px}
-.ct h1{font:850 clamp(3.2rem,9vw,8.4rem)/.86 var(--display);font-stretch:118%;letter-spacing:-.045em;margin:18px 0 56px}
+.ct h1{font:850 clamp(2rem,8.2vw,8.4rem)/.86 var(--display);font-stretch:118%;letter-spacing:-.045em;margin:18px 0 28px;white-space:nowrap}
+.ct-lede{max-width:760px;font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.6;color:var(--mut);margin:0 0 56px}
 .ct h1 em{font-style:normal;color:var(--green)}
 .ct .k{color:var(--green)}
 .ct .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -395,6 +404,7 @@ def contact():
   <div class="wrap">
     <span class="mono k rv">Contact</span>
     <h1 class="rv">Connect <em>With</em> Us</h1>
+    <p class="ct-lede rv">{CONTACT_LEDE}</p>
     <div class="cols">
       <form class="rv" id="form" novalidate>
         {fields}
@@ -470,7 +480,7 @@ def projects():
   <div class="wrap">
     <span class="mono k rv">Projects</span>
     <h1 class="rv">Past Projects</h1>
-    <p class="lede rv">A look at some of the communities HD Development has worked on.</p>
+    <p class="lede rv">From raw land to build-ready communities, our completed projects demonstrate our expertise in land development and our unwavering commitment to quality, efficiency and reliable execution.</p>
     {rows}
   </div>
 </section>
