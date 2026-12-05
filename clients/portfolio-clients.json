@@ -12,6 +12,18 @@
       "progress": false
     },
     {
+      "slug": "hd",
+      "name": "HD Development",
+      "domain": "develophd.com",
+      "url": "https://develophd.pages.dev",
+      "work": "/work/hd",
+      "about": "Real estate development in New Jersey",
+      "listed": true,
+      "mono": true,
+      "progress": false,
+      "preview": "/preview/hd"
+    },
+    {
       "slug": "lamenee",
       "name": "Lamenee",
       "domain": "lamenee.com",
@@ -58,18 +70,6 @@
       "mono": true,
       "progress": true,
       "preview": "/preview/jasoncutaiar"
-    },
-    {
-      "slug": "hd",
-      "name": "HD Development",
-      "domain": "develophd.com",
-      "url": "https://develophd.com",
-      "work": "/work/hd",
-      "about": "Real estate development in New Jersey",
-      "listed": true,
-      "mono": true,
-      "progress": true,
-      "preview": "/preview/hd"
     }
   ]
 }
