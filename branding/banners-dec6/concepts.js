@@ -24,7 +24,7 @@ h1 i{font-style:italic;font-weight:800;color:#3f63d6}
 <svg class="cut" width="1584" height="396" viewBox="0 0 1584 396">
  <defs><clipPath id="zs"><path transform="translate(640,-10) scale(1.24)" d="${logoPath}"/></clipPath></defs>
  <foreignObject x="0" y="0" width="1584" height="396" clip-path="url(#zs)"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1584px;height:396px;background:#0b1a4a">
-  <div class="col"><img src="${S.hd}"><img src="${S.sc}"><img src="${S.au}"><img src="${S.em}"><img src="${S.ir}"><img src="${S.em}"><img src="${S.jo}"><img src="${S.hd}"></div></div></foreignObject>
+  <div class="col"><img src="${S.au}"><img src="${S.jo}"><img src="${S.sy}"><img src="${S.af}"><img src="${S.sy}"><img src="${S.af}"><img src="${S.au}"><img src="${S.jo}"></div></div></foreignObject>
  <path transform="translate(640,-10) scale(1.24)" d="${logoPath}" fill="none" stroke="#f4f3ef" stroke-width="1.2"/>
 </svg>
 <div class="tx"><div class="mono" style="font-size:13px;color:#8b8f99;margin-bottom:18px">Ziman Sites · Founder</div><h1>Websites<br>people <i>remember.</i></h1></div>

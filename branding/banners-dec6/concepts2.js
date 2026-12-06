@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '../..');
 const uri = f => 'data:image/' + (f.endsWith('.jpg') ? 'jpeg' : 'webp') + ';base64,' + fs.readFileSync(path.join(R, f)).toString('base64');
 const S = { hd: uri('assets/clients/hd-site.webp'), sc: uri('assets/clients/sports-culture-site.webp'), au: uri('assets/shots/aurel.jpg'),
-  em: uri('assets/shots/ember-roast.jpg'), ir: uri('assets/shots/ironpath.jpg'), jo: uri('assets/shots/joule.jpg') };
+  em: uri('assets/shots/ember-roast.jpg'), ir: uri('assets/shots/ironpath.jpg'), jo: uri('assets/shots/joule.jpg'), sy: uri('assets/shots/synthra.jpg'), af: uri('assets/shots/afterglow.jpg') };
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const cut = LP.indexOf(' M', LP.indexOf('Z'));
 const ZP = LP.slice(0, cut), SP = LP.slice(cut + 1);
@@ -12,18 +12,18 @@ const fonts = `<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:
 const base = (bg, fg) => `<style>*{margin:0;box-sizing:border-box}body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;color:${fg};background:${bg}}
 .mono{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-weight:500}
 h1{font-weight:900;letter-spacing:-.045em;line-height:.9}
-.col{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;transform:rotate(-8deg)}
+.col{position:absolute;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;transform:rotate(-8deg)}
 .col img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}</style>`;
 const collage = (x, y, w, h, extra = '') => `<div class="col" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
-  <img src="${S.hd}"><img src="${S.sc}"><img src="${S.au}"><img src="${S.ir}"><img src="${S.em}"><img src="${S.jo}"></div>${extra}`;
+  <img src="${S.au}"><img src="${S.jo}"><img src="${S.sy}"><img src="${S.af}"></div>${extra}`;
 const win = (clip, inner, bg) => `<foreignObject x="0" y="0" width="1584" height="396" clip-path="url(#${clip})"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1584px;height:396px;background:${bg}">${inner}</div></foreignObject>`;
 const T = 'translate(640,-10) scale(1.24)';
 const C = {};
 // 1. WORD WINDOW: the headline itself is the cutout.
 C['cutout-1-word'] = base('#050608', '#f4f3ef') + `
 <svg style="position:absolute;inset:0" width="1584" height="396"><defs><clipPath id="w"><text x="500" y="322" style="font:800 190px 'Inter Tight';letter-spacing:-3px">remember.</text></clipPath></defs>
-${win('w', collage(420, -120, 1200, 640), '#0b1a4a')}
+${win('w', `<div style="position:absolute;left:505px;top:140px;width:950px;height:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px">${[S.au,S.jo,S.sy,S.af].map(x=>`<img src="${x}" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block">`).join('')}</div>`, '#0b1a4a')}
 <filter id="ring" x="-5%" y="-20%" width="110%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="r"/><feFlood flood-color="#f4f3ef"/><feComposite in2="r" operator="in"/></filter>
 <text x="500" y="322" style="font:800 190px 'Inter Tight';letter-spacing:-3px" fill="#000" filter="url(#ring)">remember.</text></svg>
 <div style="position:absolute;left:64px;top:56px"><div class="mono" style="font-size:13px;color:#8b8f99;margin-bottom:18px">Ziman Sites · Founder</div><h1 style="font-size:58px">Websites<br>people</h1></div>
