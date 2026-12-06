@@ -29,9 +29,9 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
 .body::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,#000,transparent 75%)}
 .search{position:absolute;left:36px;top:28px;width:720px;border-radius:30px;background:#f4f3ef;box-shadow:0 18px 40px rgba(0,0,0,.4);overflow:hidden}
 .url{height:86px;display:flex;align-items:center;padding:0 38px;gap:22px}
-.t{font-weight:900;font-size:42px;letter-spacing:-.045em}
+.t{font-weight:900;font-size:50px;letter-spacing:-.045em}
 .t span{color:#1d3a8f}
-.caret{width:4px;height:44px;background:#1d3a8f;margin-left:-14px;border-radius:2px}
+.caret{width:5px;height:50px;background:#1d3a8f;margin-left:-14px;border-radius:2px}
 .drop{border-top:1px solid #dcd9d0;padding:10px 0 14px}
 .row{display:flex;align-items:center;gap:16px;padding:10px 36px;font-size:19px}
 .row .a{font-weight:700}
@@ -61,10 +61,10 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
   <div class="body">
     <div class="search">
       <div class="url"><svg width="22" height="26" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="9" rx="2" fill="#050608"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" stroke="#050608" stroke-width="2" fill="none"/></svg>
-        <span class="t">zimansites.com<span>/ryderziman</span></span><span class="caret"></span></div>
+        <span class="t">zimansites<span>.com</span></span><span class="caret"></span></div>
       <div class="drop">
-        <div class="row hi">${glass}<span class="a">Ryder Ziman</span><span class="b">Founder, Ziman Sites</span></div>
-        ${row(glass, 'zimansites.com', 'Custom websites, built to order')}
+        <div class="row hi">${glass}<span class="a">zimansites.com</span><span class="b">Custom websites, built to order</span></div>
+        ${row(glass, 'zimansites.com/ryderziman', 'Ryder Ziman, Founder')}
       </div>
     </div>
     <div class="go"><svg width="20" height="20" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" stroke="#f4f3ef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>No templates</div>
