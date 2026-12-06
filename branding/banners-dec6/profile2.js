@@ -15,7 +15,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 <style>*{margin:0;box-sizing:border-box}
 body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;color:#050608;
  background:radial-gradient(120% 140% at 85% 0%,#f7f5ef 0%,#e9e6dc 60%,#dedad0 100%)}
-.ghost{position:absolute;left:-80px;top:-60px;opacity:.07}
+.ghost{display:none}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(11,26,74,.16) 1.4px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.5) 18%,transparent 30%)}
 .win{position:absolute;left:380px;top:40px;width:1300px;height:480px;transform:rotate(-2deg);transform-origin:left center;
  border-radius:26px 0 0 0;background:#06070a;box-shadow:-40px 50px 80px rgba(10,14,30,.35),-8px 14px 24px rgba(10,14,30,.25)}
 .chrome{height:62px;position:relative;border-radius:26px 0 0 0;background:linear-gradient(#15171c,#07080b)}
@@ -46,7 +47,7 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
 .peek div span{font-family:'IBM Plex Mono';font-size:12px;color:#7c808b;letter-spacing:.08em}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 </style></head><body>
-<div class="ghost">${zs(520, '#0b1a4a')}</div>
+<div class="dots"></div><div class="ghost">${zs(520, '#0b1a4a')}</div>
 <div class="win">
   <div class="chrome">
     <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
