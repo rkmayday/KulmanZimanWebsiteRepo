@@ -1,6 +1,7 @@
 -- SENDS emails 7-20 (1-6 already sent). Prints each one as it goes. Retries once if Mail is slow.
 
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -18,18 +19,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"freyplumbingservice@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 7/20: freyplumbingservice@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 7 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -47,18 +54,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"staffordplumbingandheating@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 8/20: staffordplumbingandheating@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 8 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -76,18 +89,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"idealcontractingnj@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 9/20: idealcontractingnj@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 9 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -105,18 +124,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"frielsbarbershop@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 10/20: frielsbarbershop@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 10 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -134,18 +159,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"rjpmasonryllc@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 11/20: rjpmasonryllc@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 11 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -163,18 +194,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"treelady@treeladypro.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 12/20: treelady@treeladypro.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 12 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -192,18 +229,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"lakeview_garage@verizon.net"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 13/20: lakeview_garage@verizon.net"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 13 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -221,18 +264,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"amonteplumbing@embarqmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 14/20: amonteplumbing@embarqmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 14 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -250,18 +299,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"airnecessitiesllc@yahoo.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 15/20: airnecessitiesllc@yahoo.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 15 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -279,18 +334,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"njwavesoftransformation@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 16/20: njwavesoftransformation@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 16 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -308,18 +369,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"georgemarko@verizon.net"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 17/20: georgemarko@verizon.net"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 17 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -337,18 +404,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"mercerautoservice@gmail.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 18/20: mercerautoservice@gmail.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 18 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -366,18 +439,24 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"marshalltc@verizon.net"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 19/20: marshalltc@verizon.net"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 19 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
 end repeat
 delay 40
 repeat with attempt from 1 to 2
+	set stage to "make"
 	try
 		tell application "Mail"
 			with timeout of 300 seconds
@@ -395,12 +474,17 @@ zimansites.com
 
 If you'd rather not hear from me, just reply and I won't email again."}
 	tell m to make new to recipient at end of to recipients with properties {address:"info@marketroost.com"}
+	set stage to "send"
 	send m
 			end timeout
 		end tell
 		log "sent 20/20: info@marketroost.com"
 		exit repeat
 	on error e
+		if stage is "send" then
+			log "email may or may not have sent, NOT retrying (check Sent): " & e
+			exit repeat
+		end if
 		log "email 20 slow (" & e & "), trying again in 60s"
 		delay 60
 	end try
