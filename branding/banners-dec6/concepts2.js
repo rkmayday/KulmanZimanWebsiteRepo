@@ -22,9 +22,10 @@ const T = 'translate(640,-10) scale(1.24)';
 const C = {};
 // 1. WORD WINDOW: the headline itself is the cutout.
 C['cutout-1-word'] = base('#050608', '#f4f3ef') + `
-<svg style="position:absolute;inset:0" width="1584" height="396"><defs><clipPath id="w"><text x="500" y="322" style="font:italic 900 188px 'Inter Tight';letter-spacing:-1px">remember.</text></clipPath></defs>
+<svg style="position:absolute;inset:0" width="1584" height="396"><defs><clipPath id="w"><text x="500" y="322" style="font:800 190px 'Inter Tight';letter-spacing:-3px">remember.</text></clipPath></defs>
 ${win('w', collage(420, -120, 1200, 640), '#0b1a4a')}
-<text x="500" y="322" style="font:italic 900 188px 'Inter Tight';letter-spacing:-1px" fill="none" stroke="#f4f3ef" stroke-width="1.2">remember.</text></svg>
+<filter id="ring" x="-5%" y="-20%" width="110%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="r"/><feFlood flood-color="#f4f3ef"/><feComposite in2="r" operator="in"/></filter>
+<text x="500" y="322" style="font:800 190px 'Inter Tight';letter-spacing:-3px" fill="#000" filter="url(#ring)">remember.</text></svg>
 <div style="position:absolute;left:64px;top:56px"><div class="mono" style="font-size:13px;color:#8b8f99;margin-bottom:18px">Ziman Sites · Founder</div><h1 style="font-size:58px">Websites<br>people</h1></div>
 <div class="mono" style="position:absolute;right:48px;top:30px;font-size:12px">zimansites.com</div><div class="grain"></div>`;
 // 2. PAPER: same cutout on a warm off-white ground, ink outline.
