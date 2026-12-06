@@ -23,6 +23,7 @@ Some images and fonts on these sites come from other servers our test machine ca
 - Contact: (732) 362-4070, marcus.stanley460@gmail.com
 - Pitch angle: a modern site that shows their GAF Master Elite certification and before and after jobs, with a business email to match.
 - Fit: High
+- Status: emailed Sun Dec 6 (free home page preview offer). Follow up ~Thu Dec 10 if no reply.
 
 ### 4. A.G.G. Landscaping & Home Improvements LLC (Freehold, NJ) - landscaping and remodeling
 - Website: https://agglandscapingnj.com
@@ -30,6 +31,7 @@ Some images and fonts on these sites come from other servers our test machine ca
 - Contact: (732) 410-1230, agglandscapinghomeimpro@gmail.com
 - Pitch angle: a sharper site with a real portfolio of their jobs and a simple estimate form.
 - Fit: Medium
+- Status: emailed Sun Dec 6 (free home page preview offer). Follow up ~Thu Dec 10 if no reply.
 
 ## Checked and skipped (their sites already look fine)
 - Twin Roofing & Siding (twininc.com): modern site.
