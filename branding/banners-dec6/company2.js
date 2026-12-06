@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '../..');
 const uri = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, f)).toString('base64');
-const S = { au: uri('assets/shots/aurel-480.jpg'), jo: uri('assets/shots/joule-960.jpg'), sy: uri('assets/shots/synthra-480.jpg'), af: uri('assets/shots/afterglow-480.jpg') };
+const S = { au: uri('assets/shots/aurel.jpg'), jo: uri('assets/shots/joule.jpg'), sy: uri('assets/shots/synthra.jpg'), af: uri('assets/shots/afterglow.jpg') };
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto;display:block"><path d="${LP}" fill="${c}"/></svg>`;
 const fav = (src, pos = 'center') => `<span class="fav" style="background-image:url(${src});background-position:${pos}"></span>`;
@@ -14,8 +14,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 body{width:1128px;height:191px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;color:#050608;
  background:radial-gradient(120% 140% at 85% 0%,#f7f5ef 0%,#e9e6dc 60%,#dedad0 100%)}
 .ghost{position:absolute;left:-30px;top:-70px;opacity:.07}
-.stage{position:absolute;inset:0;perspective:1400px}
-.win{position:absolute;left:168px;top:18px;width:1060px;height:260px;transform:rotateY(-9deg) rotateX(5deg) rotateZ(-1deg);transform-origin:left center;
+.stage{position:absolute;inset:0}
+.win{position:absolute;left:168px;top:18px;width:1060px;height:260px;transform:rotate(-2deg);transform-origin:left center;
  border-radius:20px 0 0 0;background:#06070a;box-shadow:-30px 40px 60px rgba(10,14,30,.35),-6px 10px 18px rgba(10,14,30,.25)}
 .chrome{height:46px;position:relative;border-radius:20px 0 0 0;background:linear-gradient(#15171c,#07080b)}
 .dots{position:absolute;left:22px;top:18px;display:flex;gap:8px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
@@ -48,10 +48,10 @@ body{width:1128px;height:191px;overflow:hidden;position:relative;font-family:'In
     <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
     <div class="tabs">
       <div class="tab on"><span style="display:block;width:18px">${zs(10, '#f4f3ef')}</span>Ziman Sites</div>
-      <div class="tab">${fav(S.au)}Aurel</div>
+      <div class="tab">${fav(S.af)}Afterglow</div>
       <div class="tab">${fav(S.jo, '60% 50%')}Joule</div>
       <div class="tab">${fav(S.sy, '30% 60%')}Synthra</div>
-      <div class="tab">${fav(S.af)}Afterglow</div>
+      <div class="tab" style="background:#1c1f26;color:#e6e8ee">${fav(S.au)}Aurel</div>
     </div>
   </div>
   <div class="body">
@@ -62,7 +62,7 @@ body{width:1128px;height:191px;overflow:hidden;position:relative;font-family:'In
     <div class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" stroke="#f4f3ef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>No templates</div>
   </div>
 </div></div>
-<div class="peek" style="left:706px;top:44px;width:168px"><img src="${S.af}"><div>Afterglow<span>DEMO</span></div></div>
+<div class="peek" style="left:706px;top:44px;width:168px"><img src="${S.au}"><div>Aurel<span>DEMO</span></div></div>
 <div class="grain"></div>
 </body></html>`;
 (async () => {
