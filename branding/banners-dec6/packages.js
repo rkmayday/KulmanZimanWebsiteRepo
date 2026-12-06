@@ -11,7 +11,7 @@ const P = [
   { slug: 'starter', n: '01', name: 'Starter', pages: '1 page', price: 284, line: 'One page that introduces your business and gets people in touch.',
     tabs: ['Home'], shots: ['aurel'] },
   { slug: 'professional', n: '02', name: 'Professional', pages: '2–3 pages', price: 568, best: true, line: 'A home page, your services and a contact or booking page.',
-    tabs: ['Home', 'Services', 'Contact'], shots: ['joule', 'joule-2', 'joule-3'] },
+    tabs: ['Home', 'Services', 'Contact'], shots: ['ironpath', 'afterglow', 'ember-roast'] },
   { slug: 'premium', n: '03', name: 'Premium', pages: '4–7 pages', price: 994, line: 'A full business site: services, about, gallery, pricing and more.',
     tabs: ['Home', 'Services', 'About', 'Gallery', 'Pricing', 'Contact', 'FAQ'], shots: ['synthra', 'afterglow', 'ember-roast', 'ironpath', 'deduction', 'joule', 'aurel'] },
 ];
@@ -59,7 +59,8 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 .addr .c{width:4px;height:28px;background:#1d3a8f;border-radius:2px;margin-left:-10px}
 .stage{position:absolute;left:0;top:120px;right:0;bottom:0}
 .card{position:absolute;border-radius:12px;overflow:hidden;background:#15171c;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card{aspect-ratio:16/10}
+.card img{display:block;width:100%;margin-top:-3.4%}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 </style></head><body>
 <div class="dotbg"></div>
