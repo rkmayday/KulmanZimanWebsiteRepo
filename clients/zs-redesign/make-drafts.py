@@ -38,6 +38,7 @@ START = '''<div class="stp" role="dialog" aria-modal="true" aria-label="Choose y
     <a class="stp-card best" href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/" style="--sd:.06s"><em>Most popular</em><small>2–3 pages</small><b>Professional</b><span class="pr"><sup>$</sup>568</span><span class="ln">A home page plus your services and a contact or booking page.</span><span class="go">Choose Professional →</span></a>
     <a class="stp-card" href="https://whop.com/checkout/plan_kayas42uF3j2w/" style="--sd:.12s"><small>4–7 pages</small><b>Premium</b><span class="pr"><sup>$</sup>994</span><span class="ln">A full business site: services, about, gallery, pricing and more.</span><span class="go">Choose Premium →</span></a>
   </div>
+  <a class="stp-add" data-direct href="https://whop.com/checkout/plan_BPpCHOeJEhkd4/"><span><small>Add-on · for sites we built</small><b>Website Care Plan</b><span class="ln">One change request a month. Cancel anytime.</span></span><span class="pr"><sup>$</sup>48<i>/mo</i></span></a>
   <p class="stp-sub" style="margin-top:18px">Not sure which one? <a href="' + '{{S:zs-about}}' + '#contact">Send us a short brief</a> and we will recommend one before you pay.</p>
 </div></div>'''
 TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
@@ -49,7 +50,7 @@ def foot():
     <div><a class="zf-brand" href="{link('home')}"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a><p>Custom websites, built to order.</p><p style="margin-top:14px"><a href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></p></div>
     <div><h3>Site</h3><ul>{site}</ul></div>
     <div><h3>Founder</h3><ul><li><a href="{link('ryder')}">Ryder Ziman</a></li></ul></div>
-    <div><h3>Order</h3><ul><li><a href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/">Starter Website (1 page)</a></li><li><a href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/">Professional Website (2–3 pages)</a></li><li><a href="https://whop.com/checkout/plan_kayas42uF3j2w/">Premium Website (4–7 pages)</a></li><li><a href="{link('legal')}#refund">Refund policy</a></li><li><a href="{link('legal')}">Legal</a></li></ul></div>
+    <div><h3>Order</h3><ul><li><a href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/">Starter Website (1 page)</a></li><li><a href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/">Professional Website (2–3 pages)</a></li><li><a href="https://whop.com/checkout/plan_kayas42uF3j2w/">Premium Website (4–7 pages)</a></li><li><a data-direct href="https://whop.com/checkout/plan_BPpCHOeJEhkd4/">Website Care Plan ($48/mo)</a></li><li><a href="{link('legal')}#refund">Refund policy</a></li><li><a href="{link('legal')}">Legal</a></li></ul></div>
   </div>
   <div class="zf-base"><span>© 2026 Ziman Sites. All rights reserved.</span><span>Payments processed securely by Whop.</span></div>
 </div></footer>'''
@@ -191,6 +192,7 @@ def pricing():
   <h2 style="margin-top:14px" data-split>Pick a size. Pay once.</h2>
   <p class="lede">Every package gets custom design, motion, mobile polish and three rounds of refinement.</p>
   <div class="tiers">{tiers}</div>
+  <a class="zs-add rv" data-direct href="https://whop.com/checkout/plan_BPpCHOeJEhkd4/"><span class="za-t"><small>Optional add-on</small><b>Website Care Plan</b><span class="ln">After delivery, send us one change request every month: new text, photos, prices or hours, or a fix. Cancel anytime.</span></span><span class="za-p"><b><sup>$</sup>48</b><i>/ month</i></span><span class="za-go">Add the Care Plan →</span></a>
   <p class="fine">One-time payment, no subscription. Hosting is not included, and maintenance after delivery comes only with the optional Care Plan ($48 a month, one change request each month, cancel anytime). Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{link('legal')}">terms</a>.</p>
 </section>
 

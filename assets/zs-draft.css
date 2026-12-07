@@ -520,3 +520,31 @@ body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.ls
 /* phones and tablets: no frosted-glass blur anywhere. Blurring over the moving 3D scene had to be redone every frame and
    made scrolling lag (Ryder, Dec 2: 'the site is so laggy on phone') */
 @media (hover:none),(pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+/* Care Plan add-on (Dec 7): a wide card under the 3 packages (Pricing page + Home) and a slim row in the Get started popup.
+   Glows navy on hover like the package cards. data-direct = straight to Whop checkout (no order form). */
+.zs-add{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:28px;margin:18px auto 0;padding:24px 30px;border-radius:26px;text-decoration:none;color:#fff;text-align:left;
+  background:linear-gradient(100deg,rgba(20,38,96,.42),rgba(7,13,34,.6));box-shadow:inset 0 0 0 1px rgba(150,175,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .4s,background .4s}
+.zs-add .za-t{display:grid;gap:6px;min-width:0}
+.zs-add small{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:#9fb4ff}
+.zs-add b{font-size:1.35rem;letter-spacing:-.03em}
+.zs-add .ln{color:rgba(225,232,255,.72);font-size:.95rem;line-height:1.45;max-width:60ch}
+.zs-add .za-p{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.zs-add .za-p b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.zs-add .za-p sup{font-size:.45em;vertical-align:top;position:relative;top:.3em;margin-right:2px}
+.zs-add .za-p i{font-style:normal;color:rgba(220,228,255,.6);font-size:.9rem}
+.zs-add .za-go{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);font-weight:700;white-space:nowrap;transition:background .3s,color .3s}
+@media (hover:hover) and (pointer:fine){
+  .zs-add:hover{box-shadow:inset 0 0 0 1px rgba(170,195,255,.6),0 0 0 1px rgba(77,111,224,.3),0 0 70px -6px rgba(61,99,232,.62),0 40px 100px -40px rgba(40,80,230,.85)}
+  .zs-add:hover .za-go{background:#fff;color:#04060e}
+}
+@media (max-width:760px){.zs-add{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px}.zs-add .za-go{justify-content:center}}
+.stp-add{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:12px;padding:16px 22px;border-radius:20px;text-decoration:none;color:#fff;text-align:left;
+  background:rgba(40,70,180,.12);box-shadow:inset 0 0 0 1px rgba(150,175,255,.25);transition:background .3s,box-shadow .3s}
+.stp-add>span:first-child{display:grid;gap:4px;min-width:0}
+.stp-add small{font:500 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:#9fb4ff}
+.stp-add b{font-size:1.05rem;letter-spacing:-.02em}
+.stp-add .ln{color:var(--mut);font-size:.88rem}
+.stp-add .pr{font-size:1.7rem;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.stp-add .pr sup{font-size:.5em;vertical-align:top;position:relative;top:.25em}
+.stp-add .pr i{font-style:normal;font-size:.5em;font-weight:500;color:var(--mut);margin-left:3px}
+@media (hover:hover){.stp-add:hover{background:rgba(60,95,220,.2);box-shadow:inset 0 0 0 1px rgba(170,195,255,.6),0 0 50px -10px rgba(61,99,232,.7)}}

@@ -22,7 +22,7 @@
     om.showModal(); requestAnimationFrame(() => om.classList.add('open'));
   };
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href^="https://whop.com/checkout/"]');
+    const a = e.target.closest && e.target.closest('a[href^="https://whop.com/checkout/"]:not([data-direct])');   // the Care Plan (data-direct) goes straight to checkout
     if (!a || om.contains(a) || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault(); e.stopImmediatePropagation();
     open(a.href);

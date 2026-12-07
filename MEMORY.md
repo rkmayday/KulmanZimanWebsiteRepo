@@ -7,7 +7,7 @@ Last updated: Dec 5, 2026 (after v522).
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
   - Pricing: from $284 (1 page) up to $994 (full 4–7 pages), paid once, 3 rounds of refinement, money-back guarantee.
-  - Optional **Care Plan** add-on (Dec 7, v523): $48/month on Whop, 1 change request per month (small updates, about 30 min), no rollover, cancel anytime, aim to finish in 7 days, no refunds once a month starts unless we miss a request. Terms: Legal section 10 (#care) + Refund Policy; Help has 5 Care Plan questions; Pricing fine print + receipt mention it. NO checkout link yet: when Ryder makes the Whop product, add its plan link (Pricing add-on card, Help, order form).
+  - Optional **Care Plan** add-on (Dec 7, v523): $48/month on Whop, 1 change request per month (small updates, about 30 min), no rollover, cancel anytime, aim to finish in 7 days, no refunds once a month starts unless we miss a request. Terms: Legal section 10 (#care) + Refund Policy; Help has 5 Care Plan questions; Pricing fine print + receipt mention it. Whop product 'Care Plan' (prod_Hn2kcsBaN4uaP), checkout https://whop.com/checkout/plan_BPpCHOeJEhkd4/ (v525).
 - **History:**
   - The business started as **Kulman Ziman** (kulmanziman.com, which now 301-redirects to zimansites.com) with his best friend **Rex Kulman**.
   - Rex built the original blue-and-gold version of the site: the "royal" theme in build.py.
@@ -54,7 +54,7 @@ Last updated: Dec 5, 2026 (after v522).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v524.**
+- **Latest version: v525.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -239,3 +239,4 @@ Last updated: Dec 5, 2026 (after v522).
 
 - Dec 6 OUTREACH: 2 helper agents found 24 NJ small businesses with weak sites + verified public emails (leads/outreach-2026-12-06.md, 20 picked + 5 backups). Sent 1-6 (plus Stanley + A.G.G. earlier) via Apple Mail AppleScript; Mail froze repeatedly (ryder@zimansites.com is on Amazon mail, MX inbound-smtp.us-east-1.amazonaws.com; IMAP Drafts APPEND refused). Ryder was furious about manual work. Plan (tonight): make a free Gmail (zimansites@gmail.com or similar), connect Gmail connector on claude.ai, send 7-20 from it at 20-30/day; drop the 'you use a Gmail address' critiques when sending from Gmail. Longer term: Google Workspace for zimansites.com. Environment network is now UNRESTRICTED (Ryder approved Dec 6). Ercham: owner ignored the license/take-down message; DMCA text to Vercel given, parent should file. Whop store slug is still kulman-ziman (reviews: whop.com/kulman-ziman/reviews/). Marketing before/after images for HD in marketing/.
 - v524 (Dec 7) Pricing page package cards (.tier) now glow navy on hover exactly like the home price cards (.zh-pk): rules at the end of assets/zs-pages.css (Ryder: 'the packages are NOT interactive').
+- v525 (Dec 7) CARE PLAN ON THE SITE: wide add-on card .zs-add under the 3 packages on Pricing (make-drafts.py pricing()) and Home (clients/zs-redesign/home.html after [[TIERS]]), a slim .stp-add row in the Get started popup (START in make-drafts.py + src/samples/zs-draft.html), 'Website Care Plan ($48/mo)' in every footer's Order list, 'Get the Care Plan' link in Help. CSS at the end of assets/zs-draft.css. Links carry data-direct: zs-order.js skips the order form for them (straight to Whop). Ryder's Whop store slug is now whop.com/zimansites (old kulman-ziman links in the repo not yet updated; ask).
