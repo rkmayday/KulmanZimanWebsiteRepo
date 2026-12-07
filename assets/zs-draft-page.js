@@ -88,12 +88,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (reduce) { real = 1; } if (!finished) requestAnimationFrame(tickL);
 
 
-  // reviews: shown live from Whop (the server asks Whop every 15 minutes); the copy built into the page stays if that fails
+  // reviews: shown live from Whop; the copy built into the page stays if that fails. The browser asks Whop's public review
+  // query itself (Whop allows any site to read it): Whop hosting never runs our worker, so /api/reviews only answers
+  // "App error" on the live site (Dec 7). /api/reviews stays as a second try for any host that does run the worker.
+  const WHOP_Q = 'query fetchCompanyReviews($id: ID!) { publicCompany(id: $id) { reviews(first: 20) { nodes { id description stars createdAt userAccount { name username } } totalCount } } }';
+  const whopReviews = () => fetch('https://whop.com/api/graphql/fetchCompanyReviews', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ operationName: 'fetchCompanyReviews', query: WHOP_Q, variables: { id: 'biz_jn6NIJFck0n2cB' } }) })
+    .then(r => r.ok ? r.json() : Promise.reject()).then(j => { const rv = j.data.publicCompany.reviews;
+      return { reviews: rv.nodes.filter(n => n.description).map(n => ({ id: n.id, text: n.description, stars: n.stars, date: n.createdAt,
+          name: (n.userAccount && (n.userAccount.name || n.userAccount.username)) || '' })),
+        count: rv.totalCount, rating: rv.nodes.length ? rv.nodes.reduce((t, n) => t + n.stars, 0) / rv.nodes.length : 0 }; })
+    .catch(() => fetch('/api/reviews').then(r => r.ok ? r.json() : null));
   const RVL = $('[data-reviews]');
   if (RVL && location.protocol.indexOf('http') === 0) {
     const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe', 'Sports Culture'] };   // reviewers we know by name (Whop only shows a username)
     const STAR = RVL.querySelector('.rstars') ? RVL.querySelector('.rstars').outerHTML : '';
-    fetch('/api/reviews').then(r => r.ok ? r.json() : null).then(d => {
+    whopReviews().then(d => {
       if (!d || !d.reviews || !d.reviews.length) return;
       const sc = $('[data-rv="rating"]'), ct = $('[data-rv="count"]');
       if (sc) sc.textContent = (Math.round(d.rating * 10) / 10).toFixed(1);
