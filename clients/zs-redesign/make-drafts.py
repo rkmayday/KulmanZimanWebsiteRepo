@@ -44,7 +44,7 @@ START = '''<div class="stp" role="dialog" aria-modal="true" aria-label="Choose y
 TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
            '<button class="tg" data-tg="cursor" aria-pressed="true" aria-label="Custom cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="lbl">Custom cursor</span><span class="sw"></span></button>')
 def foot():
-    site = ''.join(f'<li><a href="{link(k)}">{n}</a></li>' for k, n in [('home', 'Home'), ('pricing', 'Products &amp; Pricing'), ('about', 'About &amp; Contact'), ('portfolio', 'Portfolio'), ('affiliates', 'Affiliate Program'), ('designs', 'Website designs'), ('help', 'Help'), ('legal', 'Legal')])
+    site = ''.join(f'<li><a href="{link(k)}">{n}</a></li>' for k, n in [('home', 'Home'), ('pricing', 'Products &amp; Pricing'), ('about', 'About &amp; Contact'), ('portfolio', 'Portfolio'), ('affiliates', 'Affiliate Program'), ('help', 'Help'), ('legal', 'Legal')])
     return f'''<footer class="zf"><div class="wrap">
   <div class="zf-grid">
     <div><a class="zf-brand" href="{link('home')}"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a><p>Custom websites, built to order.</p><p style="margin-top:14px"><a href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></p></div>
@@ -823,6 +823,64 @@ DESIGNS = [  # (demo page, image file (assets/designs/), heading, what it is, al
     ('ironpath', 'gym-website-design-ironpath', 'Gym website design', 'Ironpath is a fictional strength gym.', 'Gym website design: Ironpath strength gym home page, built by Ziman Sites'),
     ('deduction', 'coding-course-website-design-facet', 'Online course website design', 'Facet is a fictional coding school for beginners.', 'Online course website design: Facet coding school home page, built by Ziman Sites'),
 ]
+COMPONENTS = [  # (where it lives: demo[#section] or one of our pages, image file (assets/designs/), heading, what it does, alt)
+    ('ember-roast#build', 'drink-builder-component-coffee-shop-website', 'Drink builder', 'Pick a drink, milk and size and watch the cup fill to match, with price, caffeine and wait time updating live.', 'Interactive drink builder on a coffee shop website'),
+    ('ember-roast#menu', 'menu-list-design-coffee-shop-website', 'Menu list', 'A big, readable menu with numbered rows and prices lined up on the right.', 'Coffee shop menu list section'),
+    ('ember-roast#roast', 'roast-curve-chart-coffee-shop-website', 'Scroll-driven chart', 'A roast curve that draws itself as you scroll, with a timer and temperature counting up.', 'Animated roast curve chart on a coffee shop website'),
+    ('ember-roast#ritual', 'process-steps-section-coffee-shop-website', 'Process steps', 'Four steps laid out as photo cards that slide across as you scroll.', 'Four step process section with photo cards'),
+    ('ember-roast#pricing', 'subscription-pricing-cards-coffee-shop', 'Subscription cards', 'Three subscription plans with product photos and the middle plan lifted as the best value.', 'Coffee subscription pricing cards'),
+    ('ember-roast#visit', 'opening-hours-section-coffee-shop-website', 'Opening hours', 'Location blurb next to a clean hours table that highlights today.', 'Opening hours and location section on a coffee shop website'),
+    ('ember-roast', 'email-signup-section-coffee-shop-website', 'Email sign up', 'A warm closing section with a one-field newsletter sign up.', 'Newsletter sign up section on a coffee shop website'),
+    ('ember-roast#about', 'scroll-reveal-text-coffee-shop-website', 'Scroll reveal statement', 'A brand statement that fills in word by word as you scroll.', 'Scroll reveal brand statement on a coffee shop website'),
+    ('ember-roast', 'textured-headline-coffee-shop-website', 'Textured headline', 'Giant type filled with a photo of coffee beans.', 'Big headline filled with a coffee bean texture'),
+    ('afterglow#services', 'service-cards-car-detailing-website', 'Service cards', 'Four packages with what each includes and a glowing most popular card.', 'Car detailing service package cards'),
+    ('afterglow#area', 'service-area-map-car-detailing-website', 'Service area map', 'A glowing county map with every town served, plus the list as tags.', 'Service area map on a car detailing website'),
+    ('afterglow#faq', 'faq-accordion-car-detailing-website', 'FAQ accordion', 'Common questions that open one at a time.', 'FAQ accordion on a car detailing website'),
+    ('afterglow#book', 'quote-request-form-car-detailing-website', 'Quote request form', 'A short booking form with a gradient submit button.', 'Quote request form on a car detailing website'),
+    ('afterglow', 'photo-gallery-grid-car-detailing-website', 'Photo gallery grid', 'A mixed-size gallery of finished cars, each with a label.', 'Photo gallery grid of detailed cars'),
+    ('afterglow', 'how-it-works-steps-car-detailing-website', 'How it works', 'Four numbered steps from request to drive away.', 'How it works steps on a car detailing website'),
+    ('ironpath#plan', 'workout-plan-builder-gym-website', 'Plan builder', 'Pick a goal and days per week and the week plan builds itself.', 'Interactive workout plan builder on a gym website'),
+    ('ironpath#join', 'membership-pricing-cards-gym-website', 'Membership pricing', 'Three monthly plans with the coached plan highlighted.', 'Gym membership pricing cards'),
+    ('ironpath#method', 'timeline-section-gym-website', 'Program timeline', 'Three training phases on a timeline with progress bars.', 'Training program timeline on a gym website'),
+    ('ironpath', 'stats-row-gym-website', 'Number row', 'Big key numbers in a row of cards.', 'Row of key numbers on a gym website'),
+    ('aurel#sound', 'spec-stats-cards-product-website', 'Spec cards', 'Four headline specs with big numbers and short notes.', 'Product spec cards on a headphones website'),
+    ('aurel#design', 'materials-feature-list-product-website', 'Feature list with 3D product', 'The 3D headphones turn while a numbered list walks through the materials.', '3D product with a numbered feature list'),
+    ('aurel#quiet', 'noise-cancelling-demo-product-website', 'Interactive product demo', 'Switch between Off, Aware and Quiet and the noise meter reacts.', 'Interactive noise cancelling demo on a headphones website'),
+    ('aurel#specs', 'tech-specs-table-product-website', 'Tech specs table', 'Every spec on one card in two tidy columns.', 'Technical specs table on a headphones website'),
+    ('aurel#order', 'pre-order-checkout-card-product-website', 'Order card', 'The product next to a simple order summary with one button.', 'Pre order card on a product launch website'),
+    ('synthra#agent', 'ai-agent-demo-saas-website', 'Live agent demo', 'Pick a task and watch the agent plan it, log each step and ask for approval.', 'Interactive AI agent demo on a SaaS website'),
+    ('synthra#pricing', 'saas-pricing-table-ai-company-website', 'SaaS pricing', 'Three plans with a highlighted team tier and book a demo buttons.', 'SaaS pricing table on an AI company website'),
+    ('synthra#about', 'feature-cards-saas-website', 'Feature cards', 'Three cards that each show a mini piece of the product.', 'Feature cards with product snippets on a SaaS website'),
+    ('deduction#play', 'live-code-editor-course-website', 'Live code editor', 'A real code playground: edit the code and the preview updates as you type.', 'Live code editor on an online course website'),
+    ('deduction#path', 'course-curriculum-section-course-website', 'Course curriculum', 'Six modules on a path, with a preview of what you build.', 'Course curriculum section on an online course website'),
+    ('deduction#builds', 'project-showcase-carousel-course-website', 'Project showcase', 'Student projects in a sideways scrolling row of glass cards.', 'Project showcase carousel on a course website'),
+    ('deduction#pricing', 'course-pricing-cards-online-school', 'Course pricing', 'Free, monthly and lifetime plans side by side.', 'Course pricing cards on an online school website'),
+    ('deduction#about', 'benefit-cards-course-website', 'Benefit cards', 'Three benefit cards, each with a small live widget.', 'Benefit cards with widgets on a course website'),
+    ('joule#range', 'product-lineup-energy-drink-website', 'Product lineup', 'Every flavor standing in a row with its name and price.', 'Energy drink product lineup section'),
+    ('joule#why', 'nutrition-callout-energy-drink-website', 'Product callout', 'A big claim next to the 3D can turning to show its label.', 'Nutrition callout with a 3D can'),
+    ('joule#faq', 'faq-section-energy-drink-website', 'FAQ section', 'A bold heading beside a clean list of questions.', 'FAQ section on an energy drink website'),
+    ('joule#join', 'newsletter-signup-energy-drink-website', 'Newsletter sign up', 'A loud headline with a single email field.', 'Newsletter sign up on an energy drink website'),
+    ('joule-shop#flavors', 'product-grid-ecommerce-energy-drink', 'Product grid', 'Shop cards with a glow in each flavor color, quantity and add to cart.', 'Ecommerce product grid on an energy drink shop'),
+    ('joule-shop#mix', 'build-a-box-ecommerce-energy-drink', 'Build your own box', 'Pick 12 cans and watch the box fill up.', 'Build your own box tool on an energy drink shop'),
+    ('joule-shop', 'shop-hero-add-to-cart-energy-drink', 'Shop hero and cart toast', 'A shop header with filters and a small added to cart message.', 'Shop hero with add to cart message'),
+    ('joule-lab', 'flavor-radar-chart-energy-drink-website', 'Flavor profile chart', 'Pick a flavor and its taste chart reshapes.', 'Flavor profile radar chart on an energy drink website'),
+    ('joule-lab#quiz', 'product-quiz-energy-drink-website', 'Product quiz', 'A short quiz that recommends the right flavor.', 'Product finder quiz on an energy drink website'),
+    ('joule-story', 'about-page-hero-energy-drink-website', 'About page hero', 'A story page opener with the can floating beside it.', 'About page hero on an energy drink website'),
+    ('joule-story#inside', 'ingredient-cards-energy-drink-website', 'Ingredient cards', 'A sideways row of big ingredient cards, one color each.', 'Ingredient cards on an energy drink website'),
+    ('joule-story', 'label-callouts-energy-drink-website', 'Label callouts', 'The back of the can with callouts pointing to each part.', 'Product label callouts on an energy drink website'),
+    ('joule-club', 'membership-card-generator-website', 'Live membership card', 'Type your name and it appears on the members card right away.', 'Live membership card on a loyalty page'),
+    ('joule-club#tiers', 'rewards-tiers-loyalty-program-website', 'Rewards tiers', 'Three loyalty tiers and what each unlocks.', 'Rewards tiers for a loyalty program'),
+    ('joule-contact#write', 'contact-form-energy-drink-website', 'Contact form', 'Tabs for the type of message and a simple form.', 'Contact form with tabs on an energy drink website'),
+    ('joule-contact', 'contact-page-hero-energy-drink-website', 'Contact page hero', 'A big hello next to the 3D can.', 'Contact page hero on an energy drink website'),
+    ('pricing', 'pricing-cards-web-design-agency', 'Pricing cards', 'Three packages with what is included and a glowing popular plan.', 'Pricing cards on the Ziman Sites website'),
+    ('pricing', 'price-receipt-calculator-web-design', 'Price receipt', 'Pick a package and a printed receipt shows exactly what you pay.', 'Interactive price receipt on the Ziman Sites website'),
+    ('pricing', 'three-step-process-web-design-agency', 'Process steps', 'Three rounds of work with a 3D bar chart beside them.', 'Three step process section on the Ziman Sites website'),
+    ('pricing', 'feature-grid-web-design-agency', 'Feature grid', 'Six tools in a tidy grid with icons.', 'Feature grid of included tools on the Ziman Sites website'),
+    ('pricing', 'package-picker-popup-web-design', 'Package picker popup', 'A popup to choose a package, with the add-on underneath.', 'Package picker popup on the Ziman Sites website'),
+    ('help', 'searchable-help-center-design', 'Searchable help center', 'Ask a question or filter the FAQ by topic.', 'Searchable help center on the Ziman Sites website'),
+    ('about#contact', 'contact-form-web-design-agency', 'Contact section', 'Contact details next to a full project form.', 'Contact form on the Ziman Sites website'),
+    ('ryder', 'founder-profile-card-design', 'Founder card', 'A flip card with photo, signature and contact buttons.', 'Founder profile card on the Ziman Sites website'),
+]
 DESIGNS_CSS = """
 .wd-hero{padding-block:calc(var(--navh) + 70px) 30px;text-align:center}
 .wd-hero h1{font-size:clamp(2.6rem,7vw,6.4rem);max-width:14ch;margin:14px auto 0}
@@ -838,6 +896,14 @@ DESIGNS_CSS = """
 .wd p{color:var(--mut);font-size:.95rem;line-height:1.5}
 .wd .open{color:#fff;font-weight:700;text-decoration:none;margin-top:4px}
 .wd .open:hover{text-decoration:underline}
+.wd-sub{padding-top:30px;text-align:center}
+.wd-sub h2{font-size:clamp(2rem,4.6vw,3.6rem);letter-spacing:-.04em}
+.wd-sub .lede{margin:16px auto 0;max-width:60ch}
+.wd-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:1000px){.wd-grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.wd-grid.c3{grid-template-columns:minmax(0,1fr)}}
+.wd-grid.c3 .wd h2{font-size:1.15rem}
+.wd .tag{font-family:var(--mono,ui-monospace,monospace);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 """
 def designs():
     by = {d[0]: d for d in DEMOS}
@@ -848,12 +914,22 @@ def designs():
         lazy = '' if i < 2 else ' loading="lazy"'
         cards += (f'<figure class="wd rv"><a class="shot" href="{{{{S:{slug}}}}}"><img src="{{{{ASSETS}}}}designs/{img}.jpg" alt="{alt}" width="1200" height="750"{lazy} decoding="async"></a>'
                   f'<figcaption><h2>{head}</h2><p>{what}{more}</p><a class="open" href="{{{{S:{slug}}}}}">Open the live demo →</a></figcaption></figure>')
+    names = {d[0]: d[1] for d in DEMOS}
+    comps = ''
+    for where, img, head, what, alt in COMPONENTS:
+        slug, _, sec = where.partition('#')
+        if slug not in ('pricing', 'help', 'about', 'ryder'): href, src = f'{{{{S:{slug}}}}}' + (f'#{sec}' if sec else ''), f'{names[slug.split("-")[0] if slug.startswith("joule") else slug]} demo'
+        else: href, src = link(slug) + (f'#{sec}' if sec else ''), 'Ziman Sites'
+        comps += (f'<figure class="wd rv"><a class="shot" href="{href}"><img src="{{{{ASSETS}}}}designs/{img}.jpg" alt="{alt}, built by Ziman Sites" width="1200" height="750" loading="lazy" decoding="async"></a>'
+                  f'<figcaption><span class="tag">{src}</span><h2>{head}</h2><p>{what}</p><a class="open" href="{href}">See it live →</a></figcaption></figure>')
     body = f"""<section class="wd-hero wrap">
   <p class="k" style="display:flex;justify-content:center">Website designs</p>
   <h1 data-split>Website designs, built by hand.</h1>
   <p class="lede">Custom website designs by Ziman Sites for coffee shops, gyms, car detailers, product brands, tech companies and more. Every one is a live demo you can open and try. These are our own concept sites for fictional businesses, built to show what we can make for yours.</p>
 </section>
 <section class="wrap"><div class="wd-grid">{cards}</div></section>
+<section class="wd-sub wrap"><p class="k" style="display:flex;justify-content:center">Design components</p><h2 data-split>The parts we build with.</h2><p class="lede">Sections and interactive pieces from our demos and our own site: pricing cards, product builders, maps, forms, quizzes and more. Click any one to see it working.</p></section>
+<section class="wrap"><div class="wd-grid c3">{comps}</div></section>
 <section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
   <div class="lslot " aria-hidden="true"></div>
   <div class="wrap"><p class="k" style="display:flex;justify-content:center;margin-bottom:16px">Like one of these?</p><h2 data-split>Let's design yours.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Custom websites from $284, paid once.</p>
