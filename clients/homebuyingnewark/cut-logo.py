@@ -5,7 +5,10 @@ import numpy as np
 from PIL import Image
 H = pathlib.Path(__file__).resolve().parent
 OUT = H.parents[1] / "static/preview/homebuyingnewark-img"
-im = np.asarray(Image.open(H / "logo-original.png").convert("RGB")).astype(float)
+OUT.mkdir(parents=True, exist_ok=True)
+_src = Image.open(H / "logo-original.png").convert("RGBA")                 # (813x328 from homebuyingnewark.com, Dec 7)
+_bg = Image.new("RGBA", _src.size, "white"); _bg.alpha_composite(_src)
+im = np.asarray(_bg.convert("RGB")).astype(float)
 dist = np.sqrt(((255 - im) ** 2).sum(-1))                    # how far from white
 a = np.clip((dist - 18) / 70, 0, 1)                           # white -> transparent, soft edge
 # un-blend from white so edges keep their real color
@@ -19,9 +22,10 @@ white = rgb.copy(); white[~teal] = 255
 w = Image.fromarray(np.dstack([white, a * 255]).astype(np.uint8), "RGBA").crop(box)
 w.save(OUT / "logo-white.png", optimize=True)
 # the house mark: the left part of the logo, above the tagline
-m = Image.fromarray(np.dstack([rgb, a * 255]).astype(np.uint8), "RGBA").crop((0, 0, 300, 310))
+MARK = (0, 0, 250, 252)
+m = Image.fromarray(np.dstack([rgb, a * 255]).astype(np.uint8), "RGBA").crop(MARK)
 m = m.crop(m.getbbox()); m.save(OUT / "mark.png", optimize=True)
-mw = Image.fromarray(np.dstack([white, a * 255]).astype(np.uint8), "RGBA").crop((0, 0, 300, 310))
+mw = Image.fromarray(np.dstack([white, a * 255]).astype(np.uint8), "RGBA").crop(MARK)
 mw = mw.crop(mw.getbbox()); mw.save(OUT / "mark-white.png", optimize=True)
 for src, dst in (("house-a-original.jpg", "house-a.jpg"), ("house-b-original.jpg", "house-b.jpg")):
     p = Image.open(H / src).convert("RGB"); p.thumbnail((1100, 1100)); p.save(OUT / dst, quality=80, optimize=True, progressive=True)

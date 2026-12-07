@@ -21,7 +21,7 @@ ROOT = HERE.parents[1]
 OUT = ROOT / "static/preview"
 SRC = (HERE / "page.html").read_text()
 IMG = "/preview/homebuyingnewark-img/"
-TEL, PHONE, EMAIL = "tel:+17328904956", "(732) 890-4956", "shalom@homebuyingnewark.com"
+TEL, PHONE, EMAIL = "tel:+19738409221", "(973) 840-9221", "shalom@homebuyingnewark.com"
 U = lambda slug: "/preview/" + slug
 PAGES = [("homebuyingnewark", "Home"), ("homebuyingnewark-how-it-works", "How It Works"), ("homebuyingnewark-situations", "Situations"),
          ("homebuyingnewark-about", "About"), ("homebuyingnewark-reviews", "Reviews"), ("homebuyingnewark-faq", "FAQ"),
@@ -94,7 +94,7 @@ def footer(cur):
   <div class="edge" aria-hidden="true"><svg id="edge" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg></div>
   <div class="wrap">
     <div class="fg">
-      <div><img src="{IMG}logo-white.png" alt="Home Buying Newark" width="804" height="249"><p>Home Buying Newark is a trusted local home buying company specializing in fast, hassle-free cash purchases throughout Newark, NJ. We buy houses as-is, helping homeowners sell quickly without repairs, real estate agents, or lengthy closing processes.</p></div>
+      <div><img src="{IMG}logo.png" alt="Home Buying Newark" width="804" height="249"><p>Home Buying Newark is a trusted local home buying company specializing in fast, hassle-free cash purchases throughout Newark, NJ. We buy houses as-is, helping homeowners sell quickly without repairs, real estate agents, or lengthy closing processes.</p></div>
       <div><h4>Explore</h4><ul>{pages}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Newark, NJ</li></ul></div>
     </div>
@@ -104,11 +104,135 @@ def footer(cur):
 
 <div class="mbar" id="mbar"><a class="btn line" href="{TEL}">Call</a><a class="btn" href="{cta}">Get Cash Offer</a></div>
 <div class="pv">Preview by Ziman Sites</div>
-<div class="curtain" aria-hidden="true"><div><img src="{IMG}mark-white.png" alt="" width="297" height="246"><span>Home Buying Newark</span></div></div>
+<div class="curtain" aria-hidden="true"><div><img src="{IMG}mark.png" alt="" width="247" height="201"><span>Home Buying Newark</span></div></div>
 '''
 
 
-# the curtain: a navy panel with the house mark wipes up between pages (CSS only on arrival; never with reduced motion)
+WARM_CSS = '''
+/* ---------- WARM DAYTIME LOOK (Dec 7, Shalom: "more friendly, most people in distress are looking for a welcoming website") ----------
+   The night-time navy is gone: a warm morning hero, a sunny street with a red-brick house, light mint and sand sections,
+   a light footer. Nunito (rounded) for headings. Navy stays for text, teal (his logo) for buttons. Comes last, so it wins. */
+:root{--paper:#fdf8f1;--sand:#f6ecdd;--mint:#eaf6f3;--tealt:#0d8079;--mut:#566273;--line:rgba(32,49,77,.1)}
+body{background:var(--paper)}
+h1,h2,h3{letter-spacing:-.02em;color:var(--navy)}
+.k{color:var(--tealt)}
+.btn{border-radius:99px;color:#04312d}
+.btn.line{color:var(--navy)}.btn.line:hover{background:var(--navy);color:#fff}
+.more,.dark .more,.final .more{color:var(--tealt)}
+/* menu over the light hero */
+.links a{color:rgba(32,49,77,.82)}.links a:hover{background:rgba(32,49,77,.06);color:var(--navy)}
+.links a[aria-current=page]{color:var(--navy);background:rgba(40,189,182,.16)}
+.logo .lw{display:none}.logo .lc{display:block}
+.ph{color:var(--navy)}.ph svg{color:var(--tealt)}
+.burger{background:rgba(32,49,77,.07)}.burger i{background:var(--navy)}
+/* hero: a soft morning, the sun coming up behind warm rooftops */
+.hero{color:var(--ink);background:radial-gradient(42% 52% at 82% 16%,rgba(255,206,128,.55),rgba(255,206,128,0) 70%),linear-gradient(180deg,#fff7ec 0%,#fdebd6 62%,#fbe2c8 100%)}
+.hero::after{display:none}
+.hero::before{content:"";position:absolute;right:max(6%,calc(50% - 560px));top:120px;width:clamp(90px,11vw,160px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 42% 40%,#fffbe8 0%,#ffe08f 58%,#ffcd6b 100%);box-shadow:0 0 90px 40px rgba(255,212,120,.35);opacity:.9;pointer-events:none}
+.sky .b{fill:#f3cfb0}.sky .b2{fill:#efc3a0}.sky .w{fill:#fff;animation:none;opacity:.55}
+.hero h1{color:var(--navy)}
+.hero h1 .t{color:var(--tealt)}
+.hero .lede{color:#4b5768}
+.checks li{color:var(--ink)}.checks svg{color:var(--tealt)}
+.pill{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(40,189,182,.35);color:#0b6c66}
+.call b{background:#fff;box-shadow:0 8px 20px -10px rgba(150,90,40,.4)}.call b svg{color:var(--tealt)}
+.call span span{color:var(--mut)}.call strong{color:var(--navy)}
+.offer{box-shadow:0 34px 80px -34px rgba(150,90,40,.45),0 0 0 1px rgba(32,49,77,.05)}
+.hero.in2 .btn.line,.final .btn.line{color:var(--navy)}
+@media (max-width:980px){.hero::before{top:96px;right:5%;width:84px}}
+/* the promise strip */
+.strip{background:#ffe7c2;color:var(--navy)}
+/* the front door, on a sunny day */
+.door{background:#cfe8f6}
+.door-sky{background:linear-gradient(180deg,#a9d9f2 0%,#d3ecf8 52%,#fdf3e4 100%)}
+.door-sky svg{display:none}
+.door-sky::before,.door-sky::after{content:"";position:absolute;width:220px;height:60px;border-radius:60px;background:#fff;opacity:.85;
+  box-shadow:60px -26px 0 6px #fff,120px 0 0 -6px #fff;animation:cloud 60s linear infinite}
+.door-sky::before{left:8%;top:22%}.door-sky::after{left:58%;top:12%;transform:scale(.7);animation-duration:80s;opacity:.7}
+@keyframes cloud{from{translate:-30vw 0}to{translate:40vw 0}}
+.moon{background:radial-gradient(circle at 42% 40%,#fffbe8 0%,#ffe08f 58%,#ffcd6b 100%);box-shadow:0 0 80px 34px rgba(255,214,120,.45)}
+.row-sky{opacity:1}.row-sky .b{fill:#c5d9e7}.row-sky .b2{fill:#b2cadc}.row-sky .w{fill:#fff;animation:none;opacity:.6}
+.street{background:linear-gradient(#e9e0d3,#ddd2c3)}.street::before{background:#cdbfad}
+.house .hw{fill:#d4ebf6;opacity:1}
+.dw .lit{background:radial-gradient(130% 90% at 50% 100%,#fffdf6 0%,#fff1d2 45%,#ffd48f 100%)}
+.dw .leaf{background:linear-gradient(#2fc4bd,#22a8a1);box-shadow:inset 0 0 0 3px #1c948e}
+.dw .leaf::before{box-shadow:inset 0 0 0 2px #1c948e}
+.dw .leaf::after{background:#ffd76a;box-shadow:0 0 6px rgba(255,200,90,.8)}
+.spill{background:radial-gradient(50% 100% at 50% 0,rgba(255,230,170,.75),transparent 72%)}
+.door-txt h2{color:var(--navy)}.door-txt p{color:#3f4c5e}.door-txt .hint{color:var(--tealt)}
+.door-txt .hint i{background:linear-gradient(var(--tealt),transparent)}
+/* sections that were dark are now soft mint */
+.dark{background:var(--mint);color:var(--ink)}.dark .lede{color:var(--mut)}
+/* situations: white cards */
+.xc{background:#fff;box-shadow:0 0 0 1px rgba(32,49,77,.07),0 20px 40px -30px rgba(32,49,77,.35)}
+.xc.on{background:#fff}
+.xc::before{background:radial-gradient(circle,rgba(40,189,182,.2),transparent 70%)}
+.xh{color:var(--navy)}.xh:hover{background:rgba(40,189,182,.06)}
+.xh .num{color:var(--tealt)}.xh svg{color:var(--tealt)}
+.xb .ico{background:rgba(40,189,182,.14);color:var(--tealt)}
+.xb .big{color:rgba(32,49,77,.05)}
+.xb h3{color:var(--navy)}.xb p{color:var(--mut)}.xb li{color:var(--ink)}.xb li svg{color:var(--tealt)}
+/* areas we buy */
+.ward{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(32,49,77,.06)}
+.ward small{color:var(--mut)}
+.ward:hover,.ward.on{background:#d9f1ee}.ward.on b{color:var(--tealt)}
+.map{background:radial-gradient(circle at 50% 45%,#ffffff,#e3f3f0);box-shadow:0 0 0 1px rgba(32,49,77,.06)}
+.map .z{fill:#fff;stroke:rgba(32,49,77,.28)}
+.map .z.on{fill:rgba(40,189,182,.4);stroke:var(--tealt)}
+.map text{fill:var(--navy)}.map .cap{color:var(--mut)}
+/* the last call to action: his house photo under a warm, light veil */
+.final{background:linear-gradient(rgba(253,248,241,.9),rgba(253,244,232,.95)),url(/preview/homebuyingnewark-img/house-b.jpg) center/cover;color:var(--ink)}
+.final h2{color:var(--navy)}
+/* footer: light, warm rooftops on top */
+footer{background:var(--sand);color:#4b5768}
+.fg h4{color:var(--navy)}.fg a:hover{color:var(--tealt)}
+.fb{border-top-color:rgba(32,49,77,.1);color:#6f7a89}
+.edge .b,.edge .b2{fill:var(--sand)}.edge .w{fill:#fff;animation:none;opacity:.7}
+/* page change curtain */
+.curtain{background:var(--paper)}.curtain>div{color:var(--navy)}
+/* how it works: the envelope in friendlier teal */
+.env-back{background:#1c948e}
+.env-front{background:linear-gradient(160deg,#2fc4bd,#22a8a1)}
+.env-flap{background:linear-gradient(#5fd6cf,#2fc4bd)}
+.env-front::after{color:rgba(4,49,45,.6)}
+/* situations page: the condition dial on a sunny day */
+.cd-art{background:linear-gradient(180deg,#b5def3 0%,#e2f2f9 70%,#f4f9fb 100%);box-shadow:0 0 0 1px rgba(32,49,77,.06)}
+.cd-art .tag{background:#fff;color:var(--navy)}
+.cd-ui label{color:var(--navy)}
+.cd-ticks button{color:#7b8696}.cd-ticks button.on{color:var(--navy)}
+.cd-card{background:#fff;box-shadow:0 0 0 1px rgba(32,49,77,.06)}
+.cd-row{border-bottom-color:var(--line);color:var(--mut)}.cd-row b{color:var(--navy)}.cd-row.yes b{color:var(--tealt)}
+/* about: light promise cards, and morning breaking over Newark (the sky brightens as you scroll) */
+.pc{color:var(--ink);box-shadow:0 0 0 1px rgba(32,49,77,.06),0 30px 60px -40px rgba(32,49,77,.4)}
+.pc:nth-child(1){background:#fff}.pc:nth-child(2){background:#dff3ef}.pc:nth-child(3){background:#fdebd3}
+.pc h3{color:var(--navy)}.pc p{color:#4b5768}.pc .n{color:var(--tealt)}
+.pc .art{background:radial-gradient(circle,rgba(40,189,182,.18),rgba(40,189,182,0) 70%)}
+.city{background:#fbdcb5}
+.c-dusk{background:linear-gradient(180deg,#c3c6e6 0%,#f3c9c3 48%,#fbd9b0 100%)}
+.c-night{background:linear-gradient(180deg,#8fcdee 0%,#c4e6f6 55%,#fdf1de 100%)}
+.c-stars{display:none}
+.c-moon{background:radial-gradient(circle at 42% 40%,#fffbe8 0%,#ffe08f 58%,#ffcd6b 100%);box-shadow:0 0 90px 36px rgba(255,214,120,.45)}
+.c-sky .b{fill:#c9d7e6}.c-sky .b2{fill:#b3c7da}.c-sky .w{fill:#fff}
+.c-txt{color:var(--navy)}.c-txt h2{text-shadow:none}.c-txt p{color:#3f4c5e}.c-txt .k{color:var(--tealt)}
+.c-tags span i{background:linear-gradient(rgba(32,49,77,.4),rgba(32,49,77,0))}
+.c-tags span b{box-shadow:0 10px 24px -12px rgba(32,49,77,.45)}
+/* reviews: the big 5.0 on the light hero */
+.big5 b{color:var(--navy)}.st5 svg{color:rgba(32,49,77,.14)}.big5 small{color:var(--mut)}.hero .g{color:var(--mut)}
+/* contact tiles */
+.cc a,.cc div{background:#fff;box-shadow:0 0 0 1px rgba(32,49,77,.07);color:var(--ink)}
+.cc span small{color:var(--mut)}
+/* fixes after the first look */
+.hero::before{display:none}
+.sky{opacity:.5}
+.zm-cap h2{color:#fff}.zm-cap .k{color:var(--teal2)}
+.roll{color:var(--tealt)}
+.zm-cap h2,.zm-cap .lede{text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hero .badge{background:#fff;color:var(--ink);box-shadow:0 30px 70px -34px rgba(150,90,40,.45)}
+.hero .badge .yrs{color:var(--tealt)}.hero .badge .yrs + p{color:var(--navy)}
+'''
+
+# the curtain: a light panel with the house mark wipes up between pages (CSS only on arrival; never with reduced motion)
 CURTAIN_HEAD = ("<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('hbn-go')){"
                 "document.documentElement.classList.add('cin');sessionStorage.removeItem('hbn-go');}}catch(e){}</script>")
 SITE_CSS = '''
@@ -263,12 +387,12 @@ def page(slug, title, desc, css, body, js):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#142036">
+<meta name="theme-color" content="#fdf6ec">
 <link rel="icon" href="{IMG}mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 {CURTAIN_HEAD}
-<style>{HOME_CSS}{SITE_CSS}{SUB_CSS}{css}</style>
+<style>{HOME_CSS}{SITE_CSS}{SUB_CSS}{css}{WARM_CSS}</style>
 </head>
 <body class="pg-{slug.replace("homebuyingnewark-", "")}">
 
@@ -484,7 +608,7 @@ HOW_BODY = hero("How it works", f'Sold in 3 <span class="t">simple steps.{SCRIB}
                                               ["Repairs", "Cleaning", "Showings", "Inspections", "Agent commissions", "Hidden fees", "Waiting on buyers"]) + f'''</ul>
   </div>
 </section>
-''' + final("Ready to sell your house for cash?", FINAL_LEDE)
+''' + final("We’re here when you’re ready.", FINAL_LEDE)
 
 HOW_JS = r'''
 var jr = document.getElementById('journey'), cl = H.cl;
@@ -630,7 +754,7 @@ HOUSE = '''<svg viewBox="40 24 400 336" role="img" aria-label="A house that chan
     <radialGradient id="soot" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#050505" stop-opacity=".95"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
     <radialGradient id="smoke"><stop offset="0" stop-color="#9aa3ad" stop-opacity=".8"/><stop offset="1" stop-color="#9aa3ad" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect x="0" y="330" width="480" height="50" fill="#1b3a35"/>
+  <rect x="0" y="330" width="480" height="50" fill="#9ccf8e"/>
   <rect x="306" y="66" width="30" height="60" fill="#46628f"/><rect x="302" y="60" width="38" height="10" fill="#7d9bcb"/>
   <rect x="110" y="150" width="260" height="180" fill="#eef2f6"/>
   <g stroke="#d5dde6" stroke-width="1.5">''' + "".join(f'<path d="M110 {y}h260"/>' for y in range(164, 330, 14)) + '''</g>
@@ -721,7 +845,7 @@ SITS_BODY = hero("Situations we buy",
     </div>
   </div>
 </section>
-''' + final("Ready to sell your house for cash?", FINAL_LEDE)
+''' + final("We’re here when you’re ready.", FINAL_LEDE)
 
 SITS_JS = r'''
 var cl = H.cl;
@@ -821,7 +945,7 @@ NB = [("Ironbound", "64%", "30%", "69%", "11%"), ("Forest Hill", "20%", "36%", "
 AREAS = SRC[SRC.index('<section class="sec dark" id="areas">'):SRC.index('<section class="sec" id="reviews">')].replace('href="#offer"', f'href="{OFFER}"')
 ABOUT_BODY = hero("About us", f'Local investors who keep it <span class="t">simple.{SCRIB}</span>',
                   "At Home Buying Newark, we help homeowners sell their properties quickly, fairly, and without the stress of the traditional real estate process.",
-                  right=f'''<div class="badge rv"><span class="ring2" aria-hidden="true"></span><img src="{IMG}logo-white.png" alt="Home Buying Newark" width="804" height="249"><div class="yrs">2+ years</div><p>buying homes for cash in Newark</p></div>''') + f'''
+                  right=f'''<div class="badge rv"><span class="ring2" aria-hidden="true"></span><img src="{IMG}logo.png" alt="Home Buying Newark" width="804" height="249"><div class="yrs">2+ years</div><p>buying homes for cash in Newark</p></div>''') + f'''
 <section class="sec" id="story">
   <div class="wrap">
     <span class="k rv">Who we are</span>
@@ -859,7 +983,7 @@ ABOUT_BODY = hero("About us", f'Local investors who keep it <span class="t">simp
       <div class="acts"><a class="btn" href="{TEL}">{phs}Call {PHONE}</a><a class="btn line" href="mailto:{EMAIL}">Email Shalom</a></div></div>
   </div>
 </section>
-''' + final("Ready to sell your house for cash?", FINAL_LEDE)
+''' + final("We’re here when you’re ready.", FINAL_LEDE)
 ABOUT_JS = r'''
 var cl = H.cl;
 // stacking cards: the one underneath shrinks a little as the next slides over it
@@ -936,7 +1060,7 @@ QUOTES = "".join(f'''
   <blockquote{" class=long" if len(t) > 200 else ""} data-light=".86" data-end=".42">{t}</blockquote>
   <div class="by"><b>{n[0]}</b><span>{n}<small>{GOOGLE}Posted on Google</small></span>{STARS}</div>
 </div></div>''' for n, t in REV)
-GB_COLORS = ["#20314d", "#1f6f70", "#2a4169", "#163a52"]
+GB_COLORS = ["#0e8a84", "#20314d", "#c0583a", "#2f6f9f"]
 GB = "".join(f'''<article class="gt{" on" if i == 0 else ""}" style="--c:{GB_COLORS[i]}"><button class="gt-h" type="button" aria-expanded="{str(i == 0).lower()}"><b>{n[0]}</b><span>{n}</span></button>
   <div class="gt-b">{STARS.replace('class="stars"', 'class="stars" style="color:#f5b301"')}<blockquote>“{t}”</blockquote><div class="who3"><i>{n[0]}</i><span>{n}<small>Google review</small></span></div></div></article>'''
              for i, (n, t) in enumerate(REV))
@@ -963,7 +1087,7 @@ REV_BODY = f'''<section class="hero in2 one">
     <div class="gb rv d2" id="gb">{GB}</div>
   </div>
 </section>
-''' + final("Ready to sell your house for cash?", FINAL_LEDE)
+''' + final("We’re here when you’re ready.", FINAL_LEDE)
 REV_JS = r'''
 var gts = [].slice.call(document.querySelectorAll('.gt')), small = matchMedia('(max-width:860px)');
 function fit(){ gts.forEach(function(g){ var b = g.querySelector('.gt-b');
@@ -1033,7 +1157,7 @@ FAQ_CSS = '''
 '''
 FAQ_BODY = hero("FAQ", f'Questions? <span class="t">Answered.{SCRIB}</span>',
                 f"Straight answers about selling your house for cash in Newark. Can’t find yours? Call Shalom at {PHONE}.",
-                right=f'''<div class="chat rv" aria-hidden="true"><div class="chat-in"><div class="chat-top"><img src="{IMG}mark-white.png" alt="" width="297" height="246"><div><b>Shalom</b><small>Home Buying Newark</small></div></div><div class="chat-body" id="chat"></div></div></div>''') + f'''
+                right=f'''<div class="chat rv" aria-hidden="true"><div class="chat-in"><div class="chat-top"><img src="{IMG}mark.png" alt="" width="247" height="201"><div><b>Shalom</b><small>Home Buying Newark</small></div></div><div class="chat-body" id="chat"></div></div></div>''') + f'''
 <section class="sec" id="questions">
   <div class="wrap">
     <div style="text-align:center"><span class="k rv">Search the FAQ</span><h2 class="h2 rv d1">Good to know.</h2></div>
@@ -1167,7 +1291,7 @@ def home():
     s = s[:a] + nav("homebuyingnewark").rstrip() + s[b:]
     a, b = s.index("<footer>"), s.index('<div class="pv">Preview by Ziman Sites</div>') + len('<div class="pv">Preview by Ziman Sites</div>')
     s = s[:a] + footer("homebuyingnewark").rstrip() + s[b:]
-    s = s.replace("</head>", CURTAIN_HEAD + "\n</head>", 1).replace("</style>", SITE_CSS + "</style>", 1).replace("</body>", CURTAIN_JS + "\n</body>", 1)
+    s = s.replace("</head>", CURTAIN_HEAD + "\n</head>", 1).replace("</style>", SITE_CSS + WARM_CSS + "</style>", 1).replace("</body>", CURTAIN_JS + "\n</body>", 1)
     # links from the home sections to the new pages
     adds = [('<p class="lede rv d2">Pick the one that sounds like you.</p>', f'<p class="lede rv d2">Pick the one that sounds like you.</p>', f'<a class="more rv d3" href="{U("homebuyingnewark-situations")}">See every situation we buy {ar}</a>', "xcs"),
             ]
@@ -1198,7 +1322,7 @@ if __name__ == "__main__":
         ("homebuyingnewark-about", "About Us | Home Buying Newark", "Local real estate investors with over 2 years of experience buying homes for cash in Newark, NJ. " + D, ABOUT_CSS, ABOUT_BODY, ABOUT_JS),
         ("homebuyingnewark-reviews", "Reviews | Home Buying Newark", "Real five-star Google reviews of Home Buying Newark. " + D, REV_CSS, REV_BODY, REV_JS),
         ("homebuyingnewark-faq", "FAQ | Home Buying Newark", "Answers about selling your house for cash in Newark, NJ. " + D, FAQ_CSS, FAQ_BODY, FAQ_JS),
-        ("homebuyingnewark-contact", "Contact | Get Your Cash Offer | Home Buying Newark", "Get a fair, no-obligation cash offer from Home Buying Newark. Call (732) 890-4956. " + D, CONTACT_CSS, CONTACT_BODY, CONTACT_JS),
+        ("homebuyingnewark-contact", "Contact | Get Your Cash Offer | Home Buying Newark", "Get a fair, no-obligation cash offer from Home Buying Newark. Call (973) 840-9221. " + D, CONTACT_CSS, CONTACT_BODY, CONTACT_JS),
     ]:
         (OUT / (slug + ".html")).write_text(page(slug, title, desc, css, body, js))
         print("wrote", slug)
