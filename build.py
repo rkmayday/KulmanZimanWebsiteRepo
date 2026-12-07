@@ -547,7 +547,8 @@ NEW_HOME = "live"
 # The Claude preview's main page is a frame holder that shows every page inside it, so moving between pages stays in
 # Claude (it opens links on its main page outside Claude). False = the old way: the home itself is the main page.
 PREVIEW_SHELL = True
-SWAP = {'index': 'zs-draft', 'products': 'zs-pricing', 'about': 'zs-about', 'portfolio': 'zs-portfolio', 'affiliates': 'zs-affiliates', 'help': 'zs-help', 'legal': 'zs-legal', 'ryderziman': 'zs-ryder'}
+INDEXED_DEMOS = ['joule', 'joule-shop', 'joule-lab', 'joule-story', 'joule-club', 'joule-contact', 'aurel', 'synthra', 'ember-roast', 'afterglow', 'ironpath', 'deduction']   # our own demo sites (not joule-legal, not drafts)
+SWAP = {'index': 'zs-draft', 'products': 'zs-pricing', 'about': 'zs-about', 'portfolio': 'zs-portfolio', 'affiliates': 'zs-affiliates', 'help': 'zs-help', 'legal': 'zs-legal', 'ryderziman': 'zs-ryder', 'website-designs': 'zs-designs'}
 
 
 def build(preview=False, theme="royal"):
@@ -602,6 +603,9 @@ def build(preview=False, theme="royal"):
         html = re.sub(r"\{\{S:([\w-]+)\}\}", lambda m: m.group(1) + ".html" if preview else "/samples/" + m.group(1), html)   # links between the pages of a multi-page demo
         html = bust(html)
         html = keep_title(html, icons_too=False)   # the demos keep their own icons
+        if not preview and sp.stem in INDEXED_DEMOS:   # Ryder, Dec 7: our own demos may show up on Google (client previews never)
+            html = re.sub(r'<meta name="robots"[^>]*>\n?', "", html)
+            html = html.replace("</head>", f'<link rel="canonical" href="{SITE}/samples/{sp.stem}">\n</head>', 1)
         out = out_dir / "samples" / sp.name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(lock_vh(html))
@@ -697,10 +701,18 @@ def build(preview=False, theme="royal"):
             (out_dir / f"{page_path(slug)}.html").parent.mkdir(parents=True, exist_ok=True)
             (out_dir / f"{page_path(slug)}.html").write_text(lock_vh(photo_page(slug, alt, w, h, credit)))
     if not preview:
-        urls = "".join(f"<url><loc>{SITE}{'/' if p.stem == 'index' else '/' + p.stem}</loc></url>" for p in pages)
+        # our own demos are indexable (INDEXED_DEMOS); the drafts (samples/zs-*), unlisted demos, client previews (/preview)
+        # and client copies (/work) stay noindex and out of the sitemap. Every page lists the pictures on it (image sitemap).
+        def pics(f):
+            t = f.read_text(); seen = []
+            for src in re.findall(r'<img[^>]+src="(/(?:assets|images)/[^"?]+\.(?:jpe?g|png|webp))', t):
+                if "/gloss/" in src or "/clients/" in src or "wordmark" in src or src in seen: continue   # never the real clients' pictures
+                seen.append(src)
+            return "".join(f"<image:image><image:loc>{SITE}{u}</image:loc></image:image>" for u in seen[:1000])
+        urls = "".join(f"<url><loc>{SITE}{'/' if p.stem == 'index' else '/' + p.stem}</loc>{pics(out_dir / (p.stem + '.html'))}</url>" for p in pages)
         urls += "".join(f"<url><loc>{SITE}/{page_path(slug)}</loc><image:image><image:loc>{SITE}/images/ryder-ziman/{slug}.jpg</image:loc></image:image></url>"
                         for slug, alt, w, h, credit in PHOTOS)
-        # the sample sites are marked "noindex", so they stay out of the sitemap (no mixed signals for Google)
+        urls += "".join(f"<url><loc>{SITE}/samples/{d}</loc>{pics(out_dir / 'samples' / (d + '.html'))}</url>" for d in INDEXED_DEMOS)
         (out_dir / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{urls}</urlset>')
         (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
         (out_dir / "vercel.json").write_text('{"cleanUrls": true, "trailingSlash": false}\n')

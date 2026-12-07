@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000}
   // a copy of this page inside the frame (an old link to the main page): show the home there instead
   try { if (window.parent !== window && window.parent.zsShell) { location.replace(new URL('home.html', location.href).href); return; } } catch (e) {}
   const NAMES = { 'home.html': 'home', 'products.html': 'pricing', 'about.html': 'about', 'portfolio.html': 'portfolio', 'affiliates.html': 'affiliates',
-    'help.html': 'help', 'legal.html': 'legal', 'ryderziman.html': 'ryder', 'get-started.html': 'get-started' };
+    'help.html': 'help', 'legal.html': 'legal', 'ryderziman.html': 'ryder', 'get-started.html': 'get-started', 'website-designs.html': 'designs' };
   const PAGES = {}; for (const p in NAMES) PAGES[NAMES[p]] = p;
   const base = new URL('.', location.href);
   const pathOf = href => { try { const u = new URL(href, base); return u.origin === base.origin && u.pathname.indexOf(base.pathname) === 0 ? u.pathname.slice(base.pathname.length) : null; } catch (e) { return null; } };

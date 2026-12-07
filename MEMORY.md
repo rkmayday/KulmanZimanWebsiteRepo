@@ -54,7 +54,7 @@ Last updated: Dec 5, 2026 (after v522).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v526.**
+- **Latest version: v527.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -241,3 +241,4 @@ Last updated: Dec 5, 2026 (after v522).
 - v524 (Dec 7) Pricing page package cards (.tier) now glow navy on hover exactly like the home price cards (.zh-pk): rules at the end of assets/zs-pages.css (Ryder: 'the packages are NOT interactive').
 - v525 (Dec 7) CARE PLAN ON THE SITE: wide add-on card .zs-add under the 3 packages on Pricing (make-drafts.py pricing()) and Home (clients/zs-redesign/home.html after [[TIERS]]), a slim .stp-add row in the Get started popup (START in make-drafts.py + src/samples/zs-draft.html), 'Website Care Plan ($48/mo)' in every footer's Order list, 'Get the Care Plan' link in Help. CSS at the end of assets/zs-draft.css. Links carry data-direct: zs-order.js skips the order form for them (straight to Whop). Ryder's Whop store slug is now whop.com/zimansites.
 - v526 (Dec 7) Every whop.com/kulman-ziman link (reviews, affiliates) switched to whop.com/zimansites (store renamed by Ryder).
+- v527 (Dec 7) GOOGLE IMAGES (Ryder: get lots of images indexed; make the DEMOS indexable, NEVER the real clients' previews): (1) build.py INDEXED_DEMOS (joule + joule-shop/lab/story/club/contact, aurel, synthra, ember-roast, afterglow, ironpath, deduction): noindex removed + canonical on the live build only; drafts (samples/zs-*), joule-legal, sable-row, /preview and /work stay noindex. (2) sitemap.xml lists those demos and, for every page, its <img> pictures (image sitemap; skips /gloss/, wordmark and assets/clients/). (3) New page /website-designs (draft zs-designs from make-drafts.py designs(), DESIGNS list; SWAP 'website-designs'; src/pages/website-designs.html holds title/description/CollectionPage JSON-LD): 9 big demo screenshots with descriptive file names in assets/designs/ (e.g. coffee-shop-website-design-ember-roast.jpg) and alt text, each linking to its live demo. Linked from every footer's Site list ('Website designs'), NOT in the top menu. Preview shell knows #designs. TODO for Ryder: submit sitemap in Google Search Console.

@@ -8,7 +8,7 @@ J = lambda d: json.dumps(d, separators=(',', ':'))
 def K(d, m=None, at=None):
     return f" data-k='{J(d)}'" + (f" data-km='{J(m)}'" if m else '') + (f' data-at="{at}"' if at else '')
 
-DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'ryder': 'zs-ryder'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
+DRAFTS = {'pricing': 'zs-pricing', 'portfolio': 'zs-portfolio', 'about': 'zs-about', 'help': 'zs-help', 'affiliates': 'zs-affiliates', 'legal': 'zs-legal', 'ryder': 'zs-ryder', 'designs': 'zs-designs'}                     # pages that have a draft so far (the menu links to them; the rest go to the live pages)
 def link(page):            # page: 'pricing' | 'portfolio' | 'about' | 'help' | 'start' | 'legal' | 'home'
     if page == 'home': return '{{S:zs-draft}}'
     if page in DRAFTS: return '{{S:' + DRAFTS[page] + '}}'
@@ -44,7 +44,7 @@ START = '''<div class="stp" role="dialog" aria-modal="true" aria-label="Choose y
 TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
            '<button class="tg" data-tg="cursor" aria-pressed="true" aria-label="Custom cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="lbl">Custom cursor</span><span class="sw"></span></button>')
 def foot():
-    site = ''.join(f'<li><a href="{link(k)}">{n}</a></li>' for k, n in [('home', 'Home'), ('pricing', 'Products &amp; Pricing'), ('about', 'About &amp; Contact'), ('portfolio', 'Portfolio'), ('affiliates', 'Affiliate Program'), ('help', 'Help'), ('legal', 'Legal')])
+    site = ''.join(f'<li><a href="{link(k)}">{n}</a></li>' for k, n in [('home', 'Home'), ('pricing', 'Products &amp; Pricing'), ('about', 'About &amp; Contact'), ('portfolio', 'Portfolio'), ('affiliates', 'Affiliate Program'), ('designs', 'Website designs'), ('help', 'Help'), ('legal', 'Legal')])
     return f'''<footer class="zf"><div class="wrap">
   <div class="zf-grid">
     <div><a class="zf-brand" href="{link('home')}"><img src="{{{{ASSETS}}}}wordmark.png" alt="Ziman Sites" width="795" height="82"></a><p>Custom websites, built to order.</p><p style="margin-top:14px"><a href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></p></div>
@@ -54,7 +54,7 @@ def foot():
   </div>
   <div class="zf-base"><span>© 2026 Ziman Sites. All rights reserved.</span><span>Payments processed securely by Whop.</span></div>
 </div></footer>'''
-SCENES = {'ryder': 'none', 'pricing': 'pages', 'portfolio': 'iris', 'about': 'rings', 'help': 'question', 'affiliates': 'coins', 'legal': 'shield'}   # each page's own 3D centerpiece (the ZS is Home only)
+SCENES = {'ryder': 'none', 'designs': 'none', 'pricing': 'pages', 'portfolio': 'iris', 'about': 'rings', 'help': 'question', 'affiliates': 'coins', 'legal': 'shield'}   # each page's own 3D centerpiece (the ZS is Home only)
 def page(title, desc, body, css='', name='page'):
     if name != 'about': body = body.replace('<div class="lslot " aria-hidden="true"></div>', '<div class="cta-space" aria-hidden="true"></div>')
     if name != 'about': body = re.sub(r'(<section class="cta" data-k=\'\{)', r'\1"lo":0,', body)
@@ -250,6 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {{
 
 (ROOT / 'src/samples/zs-pricing.html').write_text(pricing())
 print('wrote zs-pricing')
+
 
 # ---------------- Portfolio ----------------
 DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $994', 'Real 3D cans float on a glowing charging dock, one scroll flies the can up close, and a full shop with a cart and a build-your-own 12-pack.', 21, '#ff2e8a'),
@@ -809,6 +810,58 @@ document.body.classList.add('one');
 }})();
 </script>'''
     return page('Ryder Ziman — Draft', 'Draft of the new Ryder Ziman page.', body, RYDER_CSS, 'ryder').replace('</head>', '<link rel="stylesheet" href="{{ASSETS}}zs-ryder.css">\n</head>', 1)
+# ---------------- Website designs (Dec 7): a gallery of the demos, one big screenshot each, so they show up in Google Images ----------------
+# Real <img> tags with descriptive file names (assets/designs/) and alt text. ONLY our own demos, never client sites.
+DESIGNS = [  # (demo page, image file (assets/designs/), heading, what it is, alt)
+    ('ember-roast', 'coffee-shop-website-design-ember-roast', 'Coffee shop website design', 'Ember Roast is a fictional neighbourhood coffee shop.', 'Coffee shop website design: Ember Roast home page with a 3D latte cup, built by Ziman Sites'),
+    ('joule', 'energy-drink-website-design-joule', 'Energy drink website design', 'Joule is a fictional sparkling energy drink brand with a full 7-page site and shop.', 'Energy drink website design: Joule home page with 3D cans, built by Ziman Sites'),
+    ('joule', 'energy-drink-landing-page-design-joule', 'Energy drink landing page design', 'The pink "All buzz. No crash." screen of the Joule demo.', 'Energy drink landing page design: Joule All buzz No crash hero, built by Ziman Sites'),
+    ('joule', 'energy-drink-flavor-page-design-joule', 'Product flavor page design', 'One of the six flavor screens of the Joule demo.', 'Energy drink flavor page design: Joule Dragon Fruit, built by Ziman Sites'),
+    ('aurel', 'headphones-product-website-design-aurel', 'Product launch website design', 'Aurel is a fictional headphone brand launching its first pair.', 'Headphones product website design: Aurel launch page, built by Ziman Sites'),
+    ('synthra', 'ai-company-website-design-synthra', 'AI company website design', 'Synthra is a fictional AI agent company.', 'AI company website design: Synthra home page with a space background, built by Ziman Sites'),
+    ('afterglow', 'car-detailing-website-design-afterglow', 'Car detailing website design', 'Afterglow is a fictional car detailing business.', 'Car detailing website design: Afterglow home page with neon buttons, built by Ziman Sites'),
+    ('ironpath', 'gym-website-design-ironpath', 'Gym website design', 'Ironpath is a fictional strength gym.', 'Gym website design: Ironpath strength gym home page, built by Ziman Sites'),
+    ('deduction', 'coding-course-website-design-facet', 'Online course website design', 'Facet is a fictional coding school for beginners.', 'Online course website design: Facet coding school home page, built by Ziman Sites'),
+]
+DESIGNS_CSS = """
+.wd-hero{padding-block:calc(var(--navh) + 70px) 30px;text-align:center}
+.wd-hero h1{font-size:clamp(2.6rem,7vw,6.4rem);max-width:14ch;margin:14px auto 0}
+.wd-hero .lede{margin:20px auto 0;max-width:60ch}
+.wd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-block:40px 90px}
+@media (max-width:760px){.wd-grid{grid-template-columns:minmax(0,1fr)}}
+.wd{margin:0;display:grid;gap:14px;align-content:start;padding:14px 14px 22px;border-radius:26px;background:linear-gradient(180deg,rgba(20,38,96,.42),rgba(7,13,34,.6));box-shadow:inset 0 0 0 1px rgba(150,175,255,.2);transition:box-shadow .4s}
+@media (hover:hover) and (pointer:fine){.wd:hover{box-shadow:inset 0 0 0 1px rgba(170,195,255,.6),0 0 0 1px rgba(77,111,224,.3),0 0 70px -6px rgba(61,99,232,.62)}}
+.wd a.shot{display:block;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.wd img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.wd figcaption{padding:0 8px;display:grid;gap:6px}
+.wd h2{font-size:1.4rem;letter-spacing:-.03em}
+.wd p{color:var(--mut);font-size:.95rem;line-height:1.5}
+.wd .open{color:#fff;font-weight:700;text-decoration:none;margin-top:4px}
+.wd .open:hover{text-decoration:underline}
+"""
+def designs():
+    by = {d[0]: d for d in DEMOS}
+    cards = ''; shown = set()
+    for i, (slug, img, head, what, alt) in enumerate(DESIGNS):
+        desc = by[slug][4]; desc = desc[0].lower() + desc[1:]
+        more = '' if slug in shown else f' A sample site by Ziman Sites: {desc}'; shown.add(slug)
+        lazy = '' if i < 2 else ' loading="lazy"'
+        cards += (f'<figure class="wd rv"><a class="shot" href="{{{{S:{slug}}}}}"><img src="{{{{ASSETS}}}}designs/{img}.jpg" alt="{alt}" width="1200" height="750"{lazy} decoding="async"></a>'
+                  f'<figcaption><h2>{head}</h2><p>{what}{more}</p><a class="open" href="{{{{S:{slug}}}}}">Open the live demo →</a></figcaption></figure>')
+    body = f"""<section class="wd-hero wrap">
+  <p class="k" style="display:flex;justify-content:center">Website designs</p>
+  <h1 data-split>Website designs, built by hand.</h1>
+  <p class="lede">Custom website designs by Ziman Sites for coffee shops, gyms, car detailers, product brands, tech companies and more. Every one is a live demo you can open and try. These are our own concept sites for fictional businesses, built to show what we can make for yours.</p>
+</section>
+<section class="wrap"><div class="wd-grid">{cards}</div></section>
+<section class="cta"{K({"lx": 0, "ly": .16, "ls": .62, "lry": 6.28, "dust": .6}, {"ly": .2}, at='last')}>
+  <div class="lslot " aria-hidden="true"></div>
+  <div class="wrap"><p class="k" style="display:flex;justify-content:center;margin-bottom:16px">Like one of these?</p><h2 data-split>Let's design yours.</h2><p class="lede" style="margin:20px auto 0;text-align:center">Custom websites from $284, paid once.</p>
+    <div class="actions"><a class="btn" href="{link('pricing')}">See pricing</a><a class="btn ghost" href="{link('portfolio')}">See the portfolio</a></div></div>
+</section>"""
+    return page('Ziman Sites — Website Designs Draft', 'Draft of the website designs gallery.', body, DESIGNS_CSS, 'designs')
+(ROOT / 'src/samples/zs-designs.html').write_text(designs())
+print('wrote zs-designs')
 (ROOT / 'src/samples/zs-ryder.html').write_text(ryder())
 print('wrote zs-ryder')
 
