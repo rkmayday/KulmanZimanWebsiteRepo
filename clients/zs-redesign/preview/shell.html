@@ -1,0 +1,49 @@
+<title>{{TITLE}}</title>
+<style>
+/* The Claude preview's main page (Dec 2, Ryder: "I can't see the other pages than Home in the preview: another page
+   takes me out of Claude"). Claude opens links on its main page outside Claude, so this page only holds a frame, and
+   every page of the site (home.html, products.html, the demos...) opens INSIDE it: moving between pages never leaves
+   Claude. The address follows the page (#pricing, #about, #demo-joule...), so a reload or a shared link keeps it. */
+:root{color-scheme:dark;background:#000}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#zs-frame{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;display:block;background:#000}
+</style>
+<script>
+(() => {
+  // a copy of this page inside the frame (an old link to the main page): show the home there instead
+  try { if (window.parent !== window && window.parent.zsShell) { location.replace(new URL('home.html', location.href).href); return; } } catch (e) {}
+  const NAMES = { 'home.html': 'home', 'products.html': 'pricing', 'about.html': 'about', 'portfolio.html': 'portfolio', 'affiliates.html': 'affiliates',
+    'help.html': 'help', 'legal.html': 'legal', 'ryderziman.html': 'ryder', 'get-started.html': 'get-started' };
+  const PAGES = {}; for (const p in NAMES) PAGES[NAMES[p]] = p;
+  const base = new URL('.', location.href);
+  const pathOf = href => { try { const u = new URL(href, base); return u.origin === base.origin && u.pathname.indexOf(base.pathname) === 0 ? u.pathname.slice(base.pathname.length) : null; } catch (e) { return null; } };
+  const nameOf = path => { if (NAMES[path]) return NAMES[path]; const m = /^samples\/([\w-]+)\.html$/.exec(path || ''); return m ? 'demo-' + m[1] : ''; };
+  const pageOf = name => { if (PAGES[name]) return PAGES[name]; const m = /^demo-([\w-]+)$/.exec(name || ''); return m ? 'samples/' + m[1] + '.html' : ''; };
+  const fromHash = () => pageOf(decodeURIComponent(location.hash.slice(1))) || 'home.html';
+  let cur = '', seen = false;
+  const F = document.createElement('iframe');
+  F.id = 'zs-frame'; F.title = 'Ziman Sites'; F.setAttribute('allow', 'clipboard-write; fullscreen; autoplay');
+  // the page now in the frame: the address follows it (replace, so the back history is the frame's own). Always a full
+  // address: this runs when a page in the frame calls it, and a bare '#name' would then be read against THAT page's address
+  const at = href => { const p = pathOf(href); if (p === null) return; seen = true; cur = p; const n = nameOf(p);
+    if (n && location.hash !== '#' + n) location.replace(location.href.split('#')[0] + '#' + n); };
+  const go = href => { const p = pathOf(href); if (p === null) return; cur = p; F.src = new URL(href, base).href; };
+  window.zsShell = { at, go };
+  addEventListener('hashchange', () => { const p = fromHash(); if (p !== cur) go(p); });
+  // what the frame shows: null = a page we cannot read (the host refused the frame, or another site)
+  const frameHref = () => { try { return F.contentWindow.location.href; } catch (e) { return null; } };
+  F.addEventListener('load', () => {
+    const href = frameHref();
+    if (href === null) { if (!seen) fallback(); return; }
+    if (href !== 'about:blank') at(href);          // (a frame starts as a blank page for a moment: not a failure)
+  });
+  // if this preview host ever refuses frames, show the home right here instead (as before): never a blank screen
+  let fell = false;
+  const fallback = () => { if (fell || seen) return; fell = true;
+    fetch('home.html').then(r => r.text()).then(h => { document.open(); document.write(h); document.close(); }).catch(() => { location.replace(new URL('home.html', base).href); }); };
+  setTimeout(() => { const href = frameHref(); if (!seen && (href === null || href === 'about:blank')) fallback(); }, 15000);
+  go(fromHash());
+  const add = () => document.body.appendChild(F);
+  document.body ? add() : addEventListener('DOMContentLoaded', add);
+})();
+</script>
