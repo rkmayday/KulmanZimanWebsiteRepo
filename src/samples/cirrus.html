@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cirrus Dairy — Sample Milk Brand Site</title>
+<meta name="description" content="Cirrus Dairy is a fictional family dairy that delivers milk in glass bottles: a sample concept site built by Ziman Sites.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d6cf2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231d6cf2'/%3E%3Cpath d='M38 22h24v10c0 6 12 10 12 22v26a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6V54c0-12 12-16 12-22z' fill='%23fff'/%3E%3Crect x='36' y='14' width='28' height='9' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+<style>
+/* Cirrus Dairy (Dec 7). Ryder: a milk brand demo styled like a bright blue "pour" site he saw on LinkedIn, minus the bad
+   parts (no cartoon cows, no flat streaky pour). Everything is drawn here in SVG/CSS, nothing copied: one scroll tips the
+   bottle, a real stream fills the glass (the surface waves and splashes) and fills the giant FRESH behind it. */
+:root{
+  --blue:#1d6cf2;--blue2:#1558d6;--deep:#0b2a6b;--sky:#bfe0ff;--cream:#fbf6ea;--milk:#fffdf8;
+  --bg:var(--blue);--bg2:var(--blue2);--fg:#fff;--mut:rgba(255,255,255,.8);--line:rgba(255,255,255,.3);--acc:#fff;--on-acc:var(--deep);
+  --panel:rgba(255,255,255,.1);--panel2:rgba(255,255,255,.16);--glass:rgba(11,42,107,.28);
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--hw:400}
+body{background:var(--blue)}
+h1,h2,h3{letter-spacing:0;text-transform:uppercase;line-height:.92}
+h2{font-size:clamp(2.8rem,7vw,6.2rem)}
+h2 em{color:var(--sky)}
+.k{color:#fff;letter-spacing:.14em}
+.k::before{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.btn{font-weight:700}
+.btn.ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.mono{font-family:var(--mono)}
+.brand{font:400 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.brand svg{width:22px;height:30px}
+
+/* ---------- the pour (stage) ---------- */
+.stage{height:calc(300 * var(--vh, 1vh))}
+.pin{display:block}
+.cr-word{position:absolute;left:0;right:0;top:var(--wy,42%);transform:translateY(-50%) translateY(calc(var(--up,0) * -1%)) scale(calc(1 - var(--up,0) * .012));transform-origin:50% 0;
+  text-align:center;font:400 clamp(8rem,31vw,36rem)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+  opacity:var(--i,1)}
+.cr-word span{display:block}
+.cr-word .o{opacity:calc(1 - var(--h,0));color:transparent;-webkit-text-stroke:clamp(2px,.28vw,4px) rgba(255,255,255,.92)}
+.cr-word .s{position:absolute;inset:0;color:#fff;clip-path:inset(calc((1 - var(--wf,0)) * 100%) 0 0 0)}
+#pour{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cr-copy{position:absolute;left:max(22px,6vw);bottom:clamp(36px,9vh,110px);z-index:3;width:min(560px,calc(100% - 44px));display:grid;gap:18px;justify-items:start;text-align:left;padding-inline:0;
+  opacity:var(--h,0);transform:translateY(calc((1 - var(--h,0)) * 30px));pointer-events:none}
+.cr-copy.live{pointer-events:auto}
+.cr-copy h1{font-size:clamp(2.8rem,5.4vw,5.2rem);letter-spacing:0}
+.cr-copy .lede{color:#fff;opacity:.88;margin-inline:0}
+@media (max-width:720px){.cr-copy .lede{margin-inline:auto}}
+.cr-tag{position:absolute;right:max(22px,4vw);top:clamp(18px,4vh,40px);font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:right;opacity:calc(var(--i,1) * .9)}
+@media (max-width:720px){
+  .stage{height:calc(260 * var(--vh, 1vh))}
+  .cr-word{font-size:clamp(5.6rem,32vw,12rem)}
+  .cr-copy{left:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));gap:14px;justify-items:center;text-align:center}
+  .cr-copy h1{font-size:clamp(2.4rem,11vw,3.4rem)}
+  .cr-tag{display:none}
+}
+.no-stage .pin{position:relative;height:calc(100svh - var(--navh,68px));min-height:560px;display:block;padding:0}
+.no-stage .cr-copy{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- moving tape ---------- */
+.tape{background:#fff;color:var(--blue);overflow:hidden;padding-block:18px;border-block:0}
+.tape .row{display:flex;gap:40px;width:max-content;font:400 clamp(2rem,4vw,3.4rem)/1 var(--display);text-transform:uppercase;white-space:nowrap;transform:translateX(var(--tx,0px))}
+.tape .row i{font-style:normal;color:var(--sky);-webkit-text-stroke:1.5px var(--blue)}
+
+/* ---------- farm: grass to glass ---------- */
+.farm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.clock-col{position:sticky;top:calc(var(--navh,68px) + 7vh);display:grid;gap:22px;justify-items:start}
+.clock{width:min(340px,80%);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 30px 60px -30px rgba(5,20,60,.6),inset 0 0 0 10px var(--sky);position:relative}
+.clock svg{width:100%;height:100%}
+.clock .hh,.clock .mh{transform-origin:100px 100px;transition:transform 1.1s cubic-bezier(.3,1.4,.5,1)}
+.now{font:400 clamp(3rem,6vw,5.4rem)/1 var(--display)}
+.now small{font:500 14px var(--mono);letter-spacing:.12em;opacity:.8;margin-left:10px}
+.steps{display:grid;gap:clamp(70px,14vh,150px);padding-block:6vh 18vh}
+.step{display:grid;gap:12px;opacity:.38;transition:opacity .5s}
+.step.on{opacity:1}
+.step .t{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.step h3{font-size:clamp(2rem,3.6vw,3.2rem)}
+.step p{color:var(--mut);max-width:44ch;font-size:1.06rem}
+@media (max-width:860px){.farm{grid-template-columns:minmax(0,1fr)}.clock-col{display:none}.step{opacity:1}.steps{gap:56px;padding-block:0}}
+
+/* ---------- shop ---------- */
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.shop{grid-template-columns:minmax(0,1fr)}}
+.prod{background:#fff;color:var(--deep);border-radius:26px;padding:18px 18px 20px;display:grid;gap:10px;position:relative;overflow:hidden}
+.prod .ph{height:230px;border-radius:18px;background:var(--c,#e6f0ff);display:grid;place-items:end center;overflow:hidden;position:relative}
+.prod .ph svg{height:200px;width:auto;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+@media (hover:hover){.prod:hover .ph svg{transform:rotate(-8deg) translateY(-6px)}}
+.prod .ph b{position:absolute;left:14px;top:12px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:#fff;padding:6px 9px;border-radius:99px}
+.prod h3{font-size:1.9rem;color:var(--deep)}
+.prod p{color:#3d5487;font-size:.92rem;line-height:1.5}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.prod .pr{font:400 1.8rem/1 var(--display)}
+.prod .pr small{font:500 12px var(--mono);opacity:.7;margin-left:6px}
+.prod .btn{background:var(--blue);color:#fff;height:42px;padding:0 18px;font-size:14px}
+
+/* ---------- crate builder ---------- */
+.crate-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media (max-width:900px){.crate-wrap{grid-template-columns:minmax(0,1fr)}}
+.crate-card{background:var(--blue2);border-radius:28px;padding:clamp(20px,3vw,34px);display:grid;gap:18px;align-content:start;box-shadow:inset 0 0 0 1px var(--line)}
+.picker{display:grid;gap:8px}
+.pick{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08)}
+.pick svg{height:44px;width:auto;flex:none}
+.pick .nm{flex:1;min-width:0;display:grid;line-height:1.25}
+.pick .nm b{font-weight:600}
+.pick .nm small{opacity:.75;font-size:.84rem}
+.step-ui{display:flex;align-items:center;gap:4px}
+.step-ui button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:#fff;color:var(--deep);font:700 18px/1 var(--body)}
+.step-ui button:disabled{opacity:.35;cursor:default}
+.step-ui output{width:28px;text-align:center;font:500 16px var(--mono)}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days button{border:0;cursor:pointer;padding:10px 16px;border-radius:99px;font:600 14px var(--body);color:#fff;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.days button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:none}
+.crate-vis{background:var(--cream);color:var(--deep);border-radius:28px;padding:clamp(20px,3vw,34px);display:grid;gap:18px;align-content:space-between}
+.crate-vis svg{width:100%;height:auto}
+.slot use{transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.receipt{display:grid;gap:6px;font:500 14px/1.4 var(--mono)}
+.receipt div{display:flex;justify-content:space-between;gap:12px}
+.receipt .tot{border-top:1.5px dashed rgba(11,42,107,.3);padding-top:10px;margin-top:4px;font-size:16px}
+.crate-vis .btn{background:var(--blue);color:#fff;justify-self:start}
+
+/* ---------- bottles come back (cream) ---------- */
+.creamy{background:var(--cream);color:var(--deep)}
+.creamy .k{color:var(--deep)}.creamy .k::before{background:var(--blue);box-shadow:0 0 0 4px rgba(29,108,242,.2)}
+.creamy h2 em{color:var(--blue)}
+.creamy .lede{color:#3d5487}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+@media (max-width:900px){.loop{grid-template-columns:minmax(0,1fr)}}
+.ring{width:min(520px,100%);margin-inline:auto}
+.ring svg{width:100%;height:auto;overflow:visible}
+.ring text{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--deep)}
+.ring .lit{fill:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.facts div{background:#fff;border-radius:18px;padding:16px;display:grid;gap:4px}
+.facts b{font:400 2.2rem/1 var(--display);color:var(--blue)}
+.facts span{font-size:.86rem;color:#3d5487;line-height:1.35}
+@media (max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:rgba(255,255,255,.1);border-radius:18px;padding:4px 20px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.6rem/1 var(--display);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:18px;color:var(--mut)}
+
+/* ---------- end ---------- */
+.last{text-align:center;padding-block:clamp(90px,12vw,160px) 0;overflow:hidden}
+.last h2{font-size:clamp(3rem,9vw,8rem);max-width:12ch;margin-inline:auto}
+.last form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.last input{height:50px;border-radius:99px;border:0;padding:0 20px;font:500 16px var(--body);width:min(320px,100%);color:var(--deep)}
+.bleed{font:400 clamp(9rem,36vw,40rem)/.74 var(--display);text-transform:uppercase;color:rgba(255,255,255,.12);margin-top:clamp(40px,6vw,80px);white-space:nowrap;transform:translateY(12%)}
+.foot{border-top:1px solid var(--line);padding-block:30px 60px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="milkG" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbfaf4"/><stop offset="1" stop-color="#e5ebf6"/></linearGradient>
+    <linearGradient id="chocG" x1="0" x2="1"><stop offset="0" stop-color="#b98b66"/><stop offset="1" stop-color="#8c6244"/></linearGradient>
+    <!-- a product bottle for the shop and the crate: cap and milk colors come from CSS variables -->
+    <symbol id="btl" viewBox="-100 -430 200 432">
+      <path d="M-90 -10Q-90 0-80 0H80Q90 0 90-10V-250C90-300 40-318 38-350V-394H-38V-350C-40-318-90-300-90-250Z" style="fill:var(--m,#fffdf8)" stroke="rgba(11,42,107,.18)" stroke-width="4"/>
+      <rect x="-90" y="-200" width="180" height="92" style="fill:var(--lb,#1d6cf2)"/>
+      <text x="0" y="-146" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="40" fill="#fff" letter-spacing="2">CIRRUS</text>
+      <text x="0" y="-122" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#fff" letter-spacing="2">FAMILY DAIRY</text>
+      <rect x="-44" y="-412" width="88" height="22" rx="7" style="fill:var(--cap,#1d6cf2)"/>
+      <rect x="-60" y="-250" width="14" height="210" rx="7" fill="#fff" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="Cirrus Dairy home"><svg viewBox="0 0 22 30" aria-hidden="true"><rect x="5.5" y="0" width="11" height="4" rx="1.5" fill="currentColor"/><path d="M7 4.5h8v4c0 2.5 5 4 5 9V27a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-9.5c0-5 5-6.5 5-9z" fill="currentColor"/></svg><span>Cirrus</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="#farm">The farm</a></li><li><a href="#shop">Shop</a></li><li><a href="#crate">Crate</a></li><li><a href="#bottles">Bottles</a></li></ul></nav>
+  <div class="actions"><a class="btn sm" href="#crate">Start a crate</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="#farm">The farm</a><a href="#shop">Shop</a><a href="#crate">Crate</a><a href="#bottles">Bottles</a><a class="btn sm" href="#crate">Start a crate</a></nav>
+
+<main id="top">
+<section class="stage" data-stop=".8" data-hold=".86" aria-label="Cirrus Dairy">
+  <div class="pin">
+    <div class="cr-word" aria-hidden="true"><span class="o">Fresh</span><span class="s">Fresh</span></div>
+    <p class="cr-tag">Bottled this morning<br>Glass · Whole · Cold</p>
+    <svg id="pour" aria-hidden="true">
+      <defs>
+        <clipPath id="bClip"><path d="M-90 -10Q-90 0-80 0H80Q90 0 90-10V-250C90-300 40-318 38-350V-394H-38V-350C-40-318-90-300-90-250Z"/></clipPath>
+        <linearGradient id="glassG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".25" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+        <radialGradient id="shadowG"><stop offset="0" stop-color="#05204f" stop-opacity=".45"/><stop offset="1" stop-color="#05204f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse id="bShadow" rx="110" ry="16" fill="url(#shadowG)"/>
+      <ellipse id="gShadow" rx="120" ry="16" fill="url(#shadowG)"/>
+      <!-- the glass: milk first, the glass over it -->
+      <g id="glass">
+        <path id="gMilk" fill="url(#milkG)"/>
+        <g id="gFoam" fill="#fff"></g>
+        <path d="M-104 -322L-88 -6Q-87 0-80 0H80Q87 0 88-6L104-322" fill="url(#glassG)" stroke="rgba(255,255,255,.95)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-80 -6H80L78 -26H-78Z" fill="rgba(255,255,255,.35)"/>
+        <ellipse cx="0" cy="-322" rx="104" ry="9" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="4"/>
+        <path d="M-86 -290L-74 -40" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+        <path d="M84 -270L78 -150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+      </g>
+      <path id="stream" fill="none" stroke="url(#milkG)" stroke-linecap="round" pathLength="1"/>
+      <path id="streamHi" fill="none" stroke="#fff" stroke-linecap="round" pathLength="1" opacity=".9"/>
+      <g id="drops" fill="#fffdf8"></g>
+      <!-- the bottle -->
+      <g id="bottle">
+        <g clip-path="url(#bClip)">
+          <rect x="-120" y="-440" width="240" height="460" fill="rgba(255,255,255,.16)"/>
+          <g id="bMilk"><rect x="-400" y="0" width="800" height="800" fill="url(#milkG)"/></g>
+        </g>
+        <path d="M-90 -10Q-90 0-80 0H80Q90 0 90-10V-250C90-300 40-318 38-350V-394H-38V-350C-40-318-90-300-90-250Z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="5"/>
+        <rect x="-90" y="-200" width="180" height="92" fill="#0b2a6b"/>
+        <text x="0" y="-146" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="42" fill="#fff" letter-spacing="2">CIRRUS</text>
+        <text x="0" y="-122" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#bfe0ff" letter-spacing="2">WHOLE MILK · 1 QT</text>
+        <rect x="-44" y="-414" width="88" height="24" rx="8" fill="#0b2a6b"/>
+        <rect x="-60" y="-250" width="13" height="40" rx="6.5" fill="#fff" opacity=".6"/>
+        <rect x="-60" y="-100" width="13" height="70" rx="6.5" fill="#fff" opacity=".6"/>
+      </g>
+    </svg>
+    <div class="cr-copy copy">
+      <h1>Milk like it used to taste.</h1>
+      <p class="lede">Whole milk from one family farm, in glass bottles, on your doorstep by 6 a.m. Bottled the same day it's milked.</p>
+      <div class="actions"><a class="btn" href="#crate">Start a crate</a><a class="btn ghost" href="#farm">See the farm</a></div>
+    </div>
+    <div class="cue"><i></i>Scroll to pour</div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="row" id="tape"><span>Whole</span><i>✦</i><span>Cream top</span><i>✦</i><span>2%</span><i>✦</i><span>Chocolate</span><i>✦</i><span>Glass bottles</span><i>✦</i><span>Never ultra-pasteurized</span><i>✦</i><span>Whole</span><i>✦</i><span>Cream top</span><i>✦</i><span>2%</span><i>✦</i><span>Chocolate</span><i>✦</i><span>Glass bottles</span><i>✦</i><span>Never ultra-pasteurized</span><i>✦</i></div></div>
+
+<section class="sec" id="farm">
+  <div class="wrap">
+    <div class="head"><p class="k">Grass to glass</p><h2>Milked at dawn. <em>At your door tomorrow.</em></h2><p class="lede">No warehouse, no middleman, no week on a truck. Here's the whole trip a bottle of Cirrus takes.</p></div>
+    <div class="farm">
+      <div class="clock-col">
+        <div class="clock"><svg viewBox="0 0 200 200"><g stroke="#0b2a6b" stroke-width="3" stroke-linecap="round" id="ticks"></g><line class="hh" x1="100" y1="100" x2="100" y2="58" stroke="#0b2a6b" stroke-width="7" stroke-linecap="round"/><line class="mh" x1="100" y1="100" x2="100" y2="34" stroke="#1d6cf2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#0b2a6b"/></svg></div>
+        <p class="now" id="now">4:30<small>AM</small></p>
+      </div>
+      <div class="steps">
+        <div class="step" data-h="4" data-m="30" data-ap="AM"><p class="t">4:30 AM · The barn</p><h3>Milked</h3><p>Our herd of 60 Jersey cows is milked in the barn on the hill, then gets back to the pasture they spend all summer on.</p></div>
+        <div class="step" data-h="6" data-m="0" data-ap="AM"><p class="t">6:00 AM · The cold room</p><h3>Chilled</h3><p>Down to 37°F within the hour, then gently pasteurized at a low heat. Never ultra-pasteurized, so it still tastes like milk.</p></div>
+        <div class="step" data-h="10" data-m="15" data-ap="AM"><p class="t">10:15 AM · The bottling line</p><h3>Bottled</h3><p>Into washed glass bottles, capped and dated by hand. The cream-top is left alone, so the cream rises the way it should.</p></div>
+        <div class="step" data-h="5" data-m="45" data-ap="AM"><p class="t">5:45 AM, next day · Your step</p><h3>Delivered</h3><p>In an insulated crate on your doorstep before you're up. Leave your empties in it and we take them back on the next run.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="head"><p class="k">The daily pour</p><h2>Four bottles. <em>That's the menu.</em></h2></div>
+    <div class="shop" data-stagger>
+      <article class="prod" style="--c:#dcebff"><div class="ph"><b>Best seller</b><svg viewBox="-100 -430 200 432" style="--cap:#0b2a6b;--lb:#0b2a6b"><use href="#btl" x="-100" y="-430" width="200" height="432"/></svg></div><h3>Whole milk</h3><p>Rich, creamy and simple. The one everybody starts with.</p><div class="row"><span class="pr">$4.50<small>1 qt</small></span><button class="btn" data-add="whole">Add</button></div></article>
+      <article class="prod" style="--c:#fff1cf"><div class="ph"><svg viewBox="-100 -430 200 432" style="--cap:#e8a317;--lb:#e8a317"><use href="#btl" x="-100" y="-430" width="200" height="432"/></svg></div><h3>Cream top</h3><p>Unhomogenized whole milk. Shake it, or skim the cream for your coffee.</p><div class="row"><span class="pr">$5.25<small>1 qt</small></span><button class="btn" data-add="cream">Add</button></div></article>
+      <article class="prod" style="--c:#e0f3ff"><div class="ph"><svg viewBox="-100 -430 200 432" style="--cap:#58b4f5;--lb:#58b4f5"><use href="#btl" x="-100" y="-430" width="200" height="432"/></svg></div><h3>2% milk</h3><p>Lighter, still cold-bottled the same morning. Great on cereal.</p><div class="row"><span class="pr">$4.25<small>1 qt</small></span><button class="btn" data-add="two">Add</button></div></article>
+      <article class="prod" style="--c:#f3e4d8"><div class="ph"><svg viewBox="-100 -430 200 432" style="--cap:#6b3f22;--lb:#6b3f22;--m:url(#chocG)"><use href="#btl" x="-100" y="-430" width="200" height="432"/></svg></div><h3>Chocolate</h3><p>Our whole milk with real cocoa and cane sugar. Nothing else.</p><div class="row"><span class="pr">$4.95<small>1 qt</small></span><button class="btn" data-add="choc">Add</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="crate">
+  <div class="wrap">
+    <div class="head"><p class="k">Weekly crate</p><h2>Fill your crate. <em>We'll fill it again.</em></h2><p class="lede">Pick up to 6 bottles and a delivery day. Change it or skip a week any time.</p></div>
+    <div class="crate-wrap">
+      <div class="crate-card">
+        <div class="picker" id="picker"></div>
+        <div><p class="lab-label mono" style="margin-bottom:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8">Delivery day</p>
+          <div class="days" id="days"><button aria-pressed="true">Tuesday</button><button aria-pressed="false">Thursday</button><button aria-pressed="false">Saturday</button></div></div>
+      </div>
+      <div class="crate-vis">
+        <svg viewBox="0 0 520 300" aria-hidden="true" id="crateSvg">
+          <g id="slots"></g>
+          <path d="M20 150H500V284Q500 296 488 296H32Q20 296 20 284Z" fill="#1d6cf2"/>
+          <path d="M20 150H500" stroke="#0b2a6b" stroke-width="6"/>
+          <g fill="#fbf6ea" opacity=".9"><rect x="60" y="196" width="120" height="14" rx="7"/><rect x="200" y="196" width="120" height="14" rx="7"/><rect x="340" y="196" width="120" height="14" rx="7"/></g>
+          <text x="260" y="262" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="34" fill="#fff" letter-spacing="3">CIRRUS DAIRY</text>
+        </svg>
+        <div class="receipt" id="rcpt"></div>
+        <button class="btn" id="sub">Start my crate</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec creamy" id="bottles">
+  <div class="wrap loop">
+    <div>
+      <div class="head" style="margin-bottom:0"><p class="k">Glass, again and again</p><h2>Every bottle <em>comes home.</em></h2><p class="lede">You pay a $1 deposit per bottle and get it back the moment the empty comes home. Each one is washed, checked and refilled, so the same bottle can reach your door again and again.</p></div>
+      <div class="facts" data-stagger><div><b>$1</b><span>deposit per bottle, refunded when it comes back</span></div><div><b>0</b><span>plastic jugs, ever</span></div><div><b>1</b><span>farm. Ours.</span></div></div>
+    </div>
+    <div class="ring"><svg viewBox="0 0 400 400" id="ring" role="img" aria-label="Delivered, enjoyed, left out, washed and refilled, then delivered again">
+      <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(11,42,107,.15)" stroke-width="14"/>
+      <circle id="ringFill" cx="200" cy="200" r="150" fill="none" stroke="#1d6cf2" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 200 200)"/>
+      <g id="nodes"></g>
+      <g id="ringBottle"><svg x="-22" y="-48" width="44" height="96" viewBox="-100 -430 200 432" style="--cap:#0b2a6b;--lb:#0b2a6b"><use href="#btl" x="-100" y="-430" width="200" height="432"/></svg></g>
+      <text x="200" y="196" text-anchor="middle" style="font:400 44px Anton, Impact, sans-serif;fill:#0b2a6b;letter-spacing:1px">REFILL</text>
+      <text x="200" y="226" text-anchor="middle">Repeat</text>
+    </svg></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="k">Questions</p><h2>Good to <em>know.</em></h2></div>
+    <div class="faq">
+      <details><summary>Where do you deliver?</summary><p>Anywhere within about 30 miles of the farm. Put in your zip code when you start a crate and we'll tell you your delivery day.</p></details>
+      <details><summary>What if I'm not home?</summary><p>You don't need to be. The crate is insulated and keeps the milk cold for hours on a summer morning.</p></details>
+      <details><summary>Can I skip a week or pause?</summary><p>Yes, any time before 6 p.m. the day before your delivery. No fees, no calls.</p></details>
+      <details><summary>Why does the cream-top separate?</summary><p>Because we don't homogenize it. The cream floats to the top, just like it did before every milk came in a jug. Give it a shake.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap"><p class="k" style="justify-content:center;display:flex">Cold, by tomorrow</p><h2>Your first crate is on us.</h2><p class="lede" style="margin:18px auto 0;color:#fff">Leave your email and we'll send a code for a free first delivery.</p>
+    <form><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn">Send my code</button></form></div>
+  <div class="bleed" aria-hidden="true">Cirrus</div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>© Cirrus Dairy (fictional) · Sample site</span><nav><a href="#farm">The farm</a><a href="#shop">Shop</a><a href="#crate">Crate</a><a href="#faq">FAQ</a></nav><span>Demo website by Ziman Sites</span></div></footer>
+
+<script src="{{ASSETS}}sample2.js" defer></script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const sm = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ===== the pour: one scroll tips the bottle, the stream fills the glass and the word ===== */
+  const stage = $('.stage'), pin = $('.pin', stage), svg = $('#pour'), copy = $('.cr-copy');
+  const bottle = $('#bottle'), bMilk = $('#bMilk'), glass = $('#glass'), gMilk = $('#gMilk'), foam = $('#gFoam');
+  const stream = $('#stream'), hi = $('#streamHi'), dropsG = $('#drops'), bSh = $('#bShadow'), gSh = $('#gShadow');
+  let W = 1000, H = 1000, S = 1, phone = false;
+  const size = () => { const r = pin.getBoundingClientRect(); W = Math.max(1, 1000 * r.width / Math.max(1, r.height)); H = 1000;
+    phone = r.width < 720; S = phone ? Math.min(.8, W / 620) : Math.min(1.28, W / 1380); svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H}`); };
+  size(); addEventListener('resize', () => { size(); draw(performance.now()); });
+  // inner half-width of the glass at height y (y < 0, upward from the base)
+  const IN_B = -26, IN_T = -318, half = y => 78 + 14 * (IN_B - y) / (IN_B - IN_T);
+  let drops = [], wave = 0, lastT = 0, level = 0, gxPrev = null, slosh = 0;
+  const P = () => parseFloat(stage.style.getPropertyValue('--p')) || (document.documentElement.classList.contains('no-stage') ? 1 : 0);
+  const I = () => { const v = stage.style.getPropertyValue('--i'); return v === '' ? 1 : parseFloat(v); };
+  function draw(t) {
+    const dt = lastT ? Math.min(.05, (t - lastT) / 1000) : .016; lastT = t;
+    const p = P(), i = I(), cx = W / 2, floor = phone ? 700 : 900;
+    // the glass: center-right, then it steps aside for the headline
+    const away = sm((p - .66) / .14);
+    // phones: the glass shrinks into the gap between the word and the headline
+    let gx = phone ? lerp(cx + 70 * S, cx, away) : lerp(cx + 170 * S, W - Math.max(260, W * .2), away);
+    const gy = phone ? lerp(floor, 625, away) : floor, gS = phone ? S * (1 - .38 * away) : S;
+    if (gxPrev !== null) slosh += (gx - gxPrev) * .05; gxPrev = gx; slosh *= Math.pow(.04, dt);
+    glass.setAttribute('transform', `translate(${gx.toFixed(1)} ${gy.toFixed(1)}) scale(${gS.toFixed(4)})`);
+    gSh.setAttribute('cx', gx); gSh.setAttribute('cy', gy); gSh.setAttribute('rx', 140 * gS); gSh.setAttribute('ry', 18 * S);
+    // the bottle: stands left of the glass, rises and tips, pours, then tips back and leaves
+    const tip = sm((p - .03) / .2), back = sm((p - .63) / .09), leave = sm((p - .68) / .12);
+    const ang = 116 * tip * (1 - back) + Math.sin(t / 900) * 2.2 * (1 - tip);
+    const R = ang * Math.PI / 180, ux = Math.sin(R), uy = -Math.cos(R);       // the bottle's "up" direction, rotated
+    const mouthLocal = 212 * S;                                               // pivot (body middle) to the mouth
+    const startX = gx - 300 * S, startY = gy - 200 * S;
+    const mouthTx = gx - 46 * S, mouthTy = gy - 322 * S - 150 * S;            // where the mouth is while it pours
+    const pourX = mouthTx - ux * mouthLocal, pourY = mouthTy - uy * mouthLocal;
+    let px = lerp(startX, pourX, tip), py = lerp(startY, pourY, tip);
+    if (back > 0) { px = lerp(px, startX - 40 * S, back); py = lerp(py, startY, back); }
+    px -= leave * (W * .5 + 300 * S); const bo = (1 - leave) * clamp(i * 1.4);
+    py += (1 - sm(i)) * -80;
+    bottle.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(2)}) scale(${S.toFixed(4)}) translate(0 200)`);
+    bottle.style.opacity = bo;
+    bSh.setAttribute('cx', px); bSh.setAttribute('cy', gy); bSh.setAttribute('rx', 120 * S * (1 - .5 * tip)); bSh.setAttribute('ry', 16 * S); bSh.style.opacity = bo * (1 - tip * .7);
+    // milk left in the bottle, kept level with the ground (local coords, pivot at y = -200)
+    const poured = sm((p - .25) / .4);
+    const fillB = lerp(-330, -40, poured);                                    // the surface height along the bottle when upright
+    bMilk.setAttribute('transform', `translate(0 -200) rotate(${(-ang).toFixed(2)}) translate(0 ${(fillB + 200 - (tip * (1 - back)) * 120).toFixed(1)})`);
+    // the stream: from the mouth to the milk in the glass
+    const mx = px + ux * mouthLocal, my = py + uy * mouthLocal;
+    level = .9 * poured;                                                     // 0 .. .9 of the glass
+    const surfY = IN_B + (IN_T - IN_B) * level;                              // local
+    const sy = gy + surfY * gS, sx = gx - 10 * gS;
+    const on = p > .2 && p < .69 && leave === 0;
+    const grow = sm((p - .2) / .06), cut = sm((p - .62) / .06);
+    if (on && grow > 0) {
+      const wob = Math.sin(t / 120) * 3 * S;
+      const d = `M${mx.toFixed(1)} ${my.toFixed(1)} C${(mx + ux * 70 * S).toFixed(1)} ${(my + uy * 70 * S + 10 * S).toFixed(1)} ${(sx + wob).toFixed(1)} ${(sy - 160 * S).toFixed(1)} ${(sx + wob * .4).toFixed(1)} ${sy.toFixed(1)}`;
+      stream.setAttribute('d', d); hi.setAttribute('d', d);
+      stream.setAttribute('stroke-width', (17 * S * (1 - cut * .5)).toFixed(2)); hi.setAttribute('stroke-width', (4 * S).toFixed(2));
+      const a = cut, b = grow; stream.style.strokeDasharray = `${(b - a).toFixed(4)} 2`; stream.style.strokeDashoffset = (-a).toFixed(4);
+      hi.style.strokeDasharray = `${Math.max(0, b - a - .08).toFixed(4)} 2`; hi.style.strokeDashoffset = (-(a + .04)).toFixed(4);
+      stream.style.opacity = hi.style.opacity = 1;
+      // splashes where it lands
+      if (grow > .95 && cut < .9 && !reduce && drops.length < 40 && Math.random() < .7)
+        drops.push({ x: sx + (Math.random() - .5) * 16 * S, y: sy, vx: (Math.random() - .5) * 260 * S, vy: -(120 + Math.random() * 260) * S, r: (2 + Math.random() * 4) * S, life: 1 });
+      wave = Math.min(1, wave + dt * 3);
+    } else { stream.style.opacity = hi.style.opacity = 0; wave *= Math.pow(.25, dt); }
+    // drops fall back into the glass
+    const g = 1400 * S;
+    drops = drops.filter(o => { o.vy += g * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.life -= dt * 1.2;
+      return o.life > 0 && !(o.vy > 0 && o.y > sy + 6 * S); });
+    while (dropsG.childNodes.length < drops.length) dropsG.appendChild(document.createElementNS(NS, 'circle'));
+    [...dropsG.childNodes].forEach((c, k) => { const o = drops[k]; if (!o) { c.setAttribute('r', 0); return; } c.setAttribute('cx', o.x.toFixed(1)); c.setAttribute('cy', o.y.toFixed(1)); c.setAttribute('r', o.r.toFixed(2)); });
+    // the milk in the glass, with a moving surface
+    if (level > .004) {
+      const amp = (5 * wave + Math.abs(slosh) * 2) * (level > .05 ? 1 : level / .05), w = half(surfY), n = 18;
+      let dd = `M${-half(IN_B)} ${IN_B} L${-w} ${surfY + Math.sin(t / 160) * amp}`;
+      for (let k = 1; k <= n; k++) { const x = -w + 2 * w * k / n;
+        const y = surfY + Math.sin(x * .06 + t / 160) * amp + Math.sin(x * .13 - t / 230) * amp * .5 + slosh * x * .02; dd += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+      dd += ` L${half(IN_B)} ${IN_B} Z`; gMilk.setAttribute('d', dd);
+      // a little foam where the stream lands
+      if (!foam.childNodes.length) for (let k = 0; k < 7; k++) foam.appendChild(document.createElementNS(NS, 'circle'));
+      [...foam.childNodes].forEach((c, k) => { const fx = -10 + Math.sin(k * 2.3 + t / 400) * 26, r = (5 + (k % 3) * 3) * wave;
+        c.setAttribute('cx', fx.toFixed(1)); c.setAttribute('cy', (surfY + 2).toFixed(1)); c.setAttribute('r', r.toFixed(1)); });
+    } else gMilk.setAttribute('d', '');
+    // the word fills with the glass, then everything makes room for the headline
+    pin.style.setProperty('--wf', (level / .9).toFixed(4));
+    pin.style.setProperty('--wy', phone ? '30%' : '40%');
+    pin.style.setProperty('--up', (away * (phone ? 8 : 22)).toFixed(3));
+    const h = sm((p - .66) / .12); pin.style.setProperty('--h', h.toFixed(4)); copy.classList.toggle('live', h > .6);
+  }
+  let vis = true, raf = 0;
+  const loop = t => { draw(t); raf = vis && !document.hidden ? requestAnimationFrame(loop) : 0; };
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && vis && !raf) raf = requestAnimationFrame(loop); });
+  raf = requestAnimationFrame(loop);
+
+  /* ===== tape moves with the scroll ===== */
+  const tape = $('#tape'); let tq = 0;
+  const tapeGo = () => { tq = 0; const r = tape.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return; tape.style.setProperty('--tx', (-(innerHeight - r.top) * .45) + 'px'); };
+  if (!reduce) addEventListener('scroll', () => { if (!tq) tq = requestAnimationFrame(tapeGo); }, { passive: true });
+
+  /* ===== farm clock follows the step you are reading ===== */
+  const ticks = $('#ticks'); for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', 100 + Math.sin(a) * 78); l.setAttribute('y1', 100 - Math.cos(a) * 78); l.setAttribute('x2', 100 + Math.sin(a) * (k % 3 ? 86 : 70)); l.setAttribute('y2', 100 - Math.cos(a) * (k % 3 ? 86 : 70)); ticks.appendChild(l); }
+  const hh = $('.clock .hh'), mh = $('.clock .mh'), now = $('#now'); let turns = 0, lastMin = 270;
+  const setClock = s => { const hr = +s.dataset.h, mn = +s.dataset.m; let tot = (hr % 12) * 60 + mn;
+    while (tot + turns * 720 < lastMin) turns++;              // the clock only ever moves forward
+    const T = tot + turns * 720; lastMin = T;
+    hh.style.transform = `rotate(${T / 2}deg)`; mh.style.transform = `rotate(${T * 6}deg)`;
+    now.innerHTML = `${hr}:${String(mn).padStart(2, '0')}<small>${s.dataset.ap}</small>`;
+    $$('.step').forEach(x => x.classList.toggle('on', x === s)); };
+  const steps = $$('.step'); setClock(steps[0]);
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setClock(e.target); }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(s => io2.observe(s));
+
+  /* ===== crate builder ===== */
+  const PRODUCTS = { whole: ['Whole milk', 4.5, '#0b2a6b', ''], cream: ['Cream top', 5.25, '#e8a317', ''], two: ['2% milk', 4.25, '#58b4f5', ''], choc: ['Chocolate', 4.95, '#6b3f22', 'url(#chocG)'] };
+  const qty = { whole: 2, cream: 1, two: 0, choc: 1 }, MAX = 6;
+  const picker = $('#picker');
+  for (const k in PRODUCTS) { const [n, pr, cap, m] = PRODUCTS[k];
+    picker.insertAdjacentHTML('beforeend', `<div class="pick"><svg viewBox="-100 -430 200 432" style="--cap:${cap};--lb:${cap};${m ? '--m:' + m : ''}"><use href="#btl" x="-100" y="-430" width="200" height="432"/></svg><span class="nm"><b>${n}</b><small>$${pr.toFixed(2)} a quart</small></span><span class="step-ui"><button data-k="${k}" data-d="-1" aria-label="One less ${n}">−</button><output id="q-${k}">0</output><button data-k="${k}" data-d="1" aria-label="One more ${n}">+</button></span></div>`); }
+  const slots = $('#slots');
+  for (let s = 0; s < MAX; s++) slots.insertAdjacentHTML('beforeend', `<g class="slot" transform="translate(${60 + s * 80} 0)"><svg x="-30" y="20" width="60" height="180" viewBox="-100 -430 200 432"><use href="#btl" x="-100" y="-430" width="200" height="432" style="transform:translateY(-500px);opacity:0"/></svg></g>`);
+  let day = 'Tuesday';
+  const render = () => {
+    const list = []; for (const k in qty) for (let j = 0; j < qty[k]; j++) list.push(k);
+    const total = list.length;
+    [...slots.children].forEach((g, s) => { const u = g.querySelector('use'), sv = g.querySelector('svg'), k = list[s];
+      if (k) { const [, , cap, m] = PRODUCTS[k]; sv.style.cssText = `--cap:${cap};--lb:${cap};${m ? '--m:' + m : ''}`; u.style.transform = 'none'; u.style.opacity = 1; }
+      else { u.style.transform = 'translateY(-500px)'; u.style.opacity = 0; } });
+    for (const k in qty) $('#q-' + k).textContent = qty[k];
+    $$('#picker button').forEach(b => { b.disabled = +b.dataset.d > 0 ? total >= MAX : qty[b.dataset.k] <= 0; });
+    let sub = 0, lines = ''; for (const k in qty) if (qty[k]) { const c = qty[k] * PRODUCTS[k][1]; sub += c; lines += `<div><span>${qty[k]} × ${PRODUCTS[k][0]}</span><span>$${c.toFixed(2)}</span></div>`; }
+    $('#rcpt').innerHTML = (lines || '<div><span>Your crate is empty</span><span>$0.00</span></div>') +
+      `<div><span>Bottle deposit (${total} × $1, refunded)</span><span>$${total.toFixed(2)}</span></div><div><span>Delivery, every ${day}</span><span>Free</span></div>` +
+      `<div class="tot"><span>${total}/${MAX} bottles a week</span><span>$${(sub + total).toFixed(2)}</span></div>`;
+  };
+  picker.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; qty[b.dataset.k] = Math.max(0, qty[b.dataset.k] + +b.dataset.d); render(); });
+  $('#days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#days button').forEach(x => x.setAttribute('aria-pressed', x === b)); day = b.textContent; render(); });
+  const say = m => { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+  $$('[data-add]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.add, total = Object.values(qty).reduce((a, c) => a + c, 0);
+    if (total >= MAX) { say('Your crate is full (6 bottles). Take one out first.'); return; }
+    qty[k]++; render(); say(`${PRODUCTS[k][0]} added to your crate.`); }));
+  $('#sub').addEventListener('click', () => say('This is a sample site, so no crate was started.'));
+  render();
+
+  /* ===== the bottle goes round the loop as you scroll ===== */
+  const LABELS = ['Delivered', 'Enjoyed', 'Left out', 'Washed'], nodes = $('#nodes');
+  LABELS.forEach((l, k) => { const a = k * Math.PI / 2, x = 200 + Math.sin(a) * 150, y = 200 - Math.cos(a) * 150, tx = 200 + Math.sin(a) * 196, ty = 200 - Math.cos(a) * 192 + 5;
+    nodes.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="11" fill="#fbf6ea" stroke="#1d6cf2" stroke-width="5"/><text x="${tx}" y="${ty}" text-anchor="${k === 1 ? 'start' : k === 3 ? 'end' : 'middle'}" data-n="${k}">${l}</text>`); });
+  const ring = $('#ring'), rb = $('#ringBottle'), rf = $('#ringFill');
+  let rq = 0;
+  const ringGo = () => { rq = 0; const r = ring.getBoundingClientRect(); const q = reduce ? 1 : clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .35));
+    const a = q * Math.PI * 2; rb.setAttribute('transform', `translate(${200 + Math.sin(a) * 150} ${200 - Math.cos(a) * 150})`);
+    rf.setAttribute('stroke-dasharray', `${q.toFixed(4)} 1`);
+    $$('#nodes text').forEach(tx => tx.classList.toggle('lit', q >= tx.dataset.n / 4 - .001)); };
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(ringGo); }, { passive: true }); ringGo();
+});
+</script>
+</body>
+</html>
