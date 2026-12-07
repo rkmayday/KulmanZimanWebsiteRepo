@@ -36,8 +36,8 @@ h2 em{color:var(--sky)}
 /* ---------- the pour (stage) ---------- */
 .stage{height:calc(300 * var(--vh, 1vh))}
 .pin{display:block}
-.cr-word{position:absolute;left:0;right:0;top:var(--wy,42%);transform:translateY(-50%) translateY(calc(var(--up,0) * -1%)) scale(calc(1 - var(--up,0) * .012));transform-origin:50% 0;
-  text-align:center;font:400 clamp(8rem,31vw,36rem)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+.cr-word{position:absolute;left:0;right:0;top:calc(var(--wy,40%) - var(--wd,34%) * var(--k,0));transform:translateY(calc(-50% * (1 - var(--k,0)))) scale(calc(1 - var(--ws,.26) * var(--k,0)));transform-origin:50% 0;
+  text-align:center;font:400 clamp(6rem,min(31vw,60vh),36rem)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
   opacity:var(--i,1)}
 .cr-word span{display:block}
 .cr-word .o{opacity:calc(1 - var(--h,0));color:transparent;-webkit-text-stroke:clamp(2px,.28vw,4px) rgba(255,255,255,.92)}
@@ -59,6 +59,15 @@ h2 em{color:var(--sky)}
   .cr-copy h1{font-size:clamp(2.4rem,11vw,3.4rem)}
   .cr-tag{display:none}
 }
+.cr-flav{display:none;align-items:center;gap:6px;flex-wrap:wrap}
+.cr-3d .cr-flav{display:flex}
+.cr-flav span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-right:4px}
+.cr-flav button{border:0;cursor:pointer;height:34px;padding:0 14px 0 10px;border-radius:99px;font:600 13px var(--body);color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);display:inline-flex;gap:8px;align-items:center;transition:background .2s}
+.cr-flav button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.cr-flav button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:none}
+@media (hover:hover){.cr-flav button:hover{background:rgba(255,255,255,.24)}.cr-flav button[aria-pressed=true]:hover{background:#fff}}
+.cr-3d .pin{touch-action:pan-y}
+@media (max-width:720px){.cr-flav{justify-content:center;gap:5px;flex-wrap:nowrap}.cr-flav span{display:none}.cr-flav button{height:32px;padding:0 10px 0 8px;font-size:12.5px;gap:6px;white-space:nowrap}}
 .no-stage .pin{position:relative;height:calc(100svh - var(--navh,68px));min-height:560px;display:block;padding:0}
 .no-stage .cr-copy{opacity:1;transform:none;pointer-events:auto}
 
@@ -228,6 +237,7 @@ h2 em{color:var(--sky)}
       <h1>Milk like it used to taste.</h1>
       <p class="lede">Whole milk from one family farm, in glass bottles, on your doorstep by 6 a.m. Bottled the same day it's milked.</p>
       <div class="actions"><a class="btn" href="#crate">Start a crate</a><a class="btn ghost" href="#farm">See the farm</a></div>
+      <div class="cr-flav" role="group" aria-label="Pour another milk"><span>Pour another</span><button data-flav="whole" aria-pressed="true" style="--c:#fbfaf5">Whole</button><button data-flav="two" aria-pressed="false" style="--c:#2f8fe0">2%</button><button data-flav="cream" aria-pressed="false" style="--c:#e8a317">Cream top</button><button data-flav="choc" aria-pressed="false" style="--c:#8f5d3c">Chocolate</button></div>
     </div>
     <div class="cue"><i></i>Scroll to pour</div>
   </div>
@@ -423,7 +433,7 @@ addEventListener('DOMContentLoaded', () => {
     // the word fills with the glass, then everything makes room for the headline
     pin.style.setProperty('--wf', (level / .9).toFixed(4));
     pin.style.setProperty('--wy', phone ? '30%' : '40%');
-    pin.style.setProperty('--up', (away * (phone ? 8 : 22)).toFixed(3));
+    pin.style.setProperty('--wd', phone ? '21%' : '34%'); pin.style.setProperty('--ws', phone ? '.1' : '.26'); pin.style.setProperty('--k', away.toFixed(4));
     const h = sm((p - .66) / .12); pin.style.setProperty('--h', h.toFixed(4)); copy.classList.toggle('live', h > .6);
   }
   let vis = true, raf = 0;

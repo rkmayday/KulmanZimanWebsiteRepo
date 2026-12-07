@@ -60,14 +60,15 @@
   // milk inside: cut by a level plane in world space, so it stays flat as the bottle tips; its inside faces read as the surface
   const level = new T.Plane(new T.Vector3(0, -1, 0), 0);
   const mGeo = new T.LatheGeometry(BIN.concat([new T.Vector2(0, 3.22)]), 64);
-  body.add(new T.Mesh(mGeo, milkMat([level])));
+  const BMILK = milkMat([level]); body.add(new T.Mesh(mGeo, BMILK));
   const surf = new T.Mesh(mGeo, new T.MeshBasicMaterial({ color: C('#f3f1ea'), side: T.BackSide, clippingPlanes: [level] })); body.add(surf);
   // label, drawn once the display font is in
   const lc = document.createElement('canvas'); lc.width = 2048; lc.height = 512; const lg = lc.getContext('2d');
   const lt = new T.CanvasTexture(lc); lt.encoding = T.sRGBEncoding; lt.anisotropy = 8;
-  const drawLabel = () => { lg.fillStyle = '#0b2a6b'; lg.fillRect(0, 0, 2048, 512);
+  let labBg = '#0b2a6b', labTx = 'WHOLE MILK';
+  const drawLabel = () => { lg.fillStyle = labBg; lg.fillRect(0, 0, 2048, 512);
     for (const cx of [512, 1536]) { lg.fillStyle = '#fff'; lg.textAlign = 'center'; lg.font = '400 230px Anton, Impact, sans-serif'; lg.fillText('CIRRUS', cx, 300);
-      lg.fillStyle = '#bfe0ff'; lg.font = '500 52px "DM Mono", monospace'; lg.fillText('WHOLE MILK  ·  1 QT', cx, 410); }
+      lg.fillStyle = '#bfe0ff'; lg.font = '500 52px "DM Mono", monospace'; lg.fillText(labTx + '  ·  1 QT', cx, 410); }
     lg.fillStyle = 'rgba(255,255,255,.85)'; lg.fillRect(0, 18, 2048, 8); lg.fillRect(0, 486, 2048, 8); lt.needsUpdate = true; };
   drawLabel(); if (document.fonts) document.fonts.load('400 100px Anton').then(drawLabel, () => {}); document.fonts && document.fonts.ready.then(drawLabel);
   const label = new T.Mesh(new T.CylinderGeometry(.628, .628, .95, 96, 1, true), new T.MeshPhysicalMaterial({ map: lt, roughness: .42, clearcoat: .6, clearcoatRoughness: .2, envMapIntensity: .8 }));
@@ -75,7 +76,7 @@
   // cap with ridges
   const CAP = []; for (let k = 0; k <= 24; k++) { const y = 3.12 + .26 * k / 24; CAP.push(new T.Vector2(.335 + (k % 2 ? .008 : 0), y)); }
   CAP.push(new T.Vector2(.32, 3.4), new T.Vector2(0, 3.4)); CAP.unshift(new T.Vector2(.30, 3.12));
-  body.add(new T.Mesh(new T.LatheGeometry(CAP, 64), new T.MeshPhysicalMaterial({ color: C('#0b2a6b'), roughness: .3, clearcoat: .8, clearcoatRoughness: .15 })));
+  const CAPM = new T.MeshPhysicalMaterial({ color: C('#0b2a6b'), roughness: .3, clearcoat: .8, clearcoatRoughness: .15 }); body.add(new T.Mesh(new T.LatheGeometry(CAP, 64), CAPM));
 
   // the milk that is left: sample points through the inside, weighted by the slice they stand for
   const samples = [];
@@ -128,23 +129,55 @@
   // ---------- the scroll timeline ----------
   const P = () => parseFloat(stage.style.getPropertyValue('--p')) || (document.documentElement.classList.contains('no-stage') ? 1 : 0);
   const Iv = () => { const v = stage.style.getPropertyValue('--i'); return v === '' ? 1 : parseFloat(v); };
-  let lastT = 0, agit = 0, slosh = 0, gxPrev = null, mx = 0, tmx = 0;
+  let lastT = 0, agit = 0, slosh = 0, gxPrev = null, mx = 0, tmx = 0, lastFill = 0;
+  // ---------- pick a milk: the glass empties, the bottle comes back with that milk and pours it ----------
+  const FLAV = { whole: ['#fbfaf5', '#0b2a6b', 'WHOLE MILK'], two: ['#f5f8fc', '#2f8fe0', '2% MILK'], cream: ['#fbefcf', '#d99613', 'CREAM TOP'], choc: ['#6b3e22', '#4a2712', 'CHOCOLATE MILK'] };
+  let rp = null, flav = 'whole';
+  const setFlavor = k => { const [milk, brand, name] = FLAV[k]; flav = k;
+    for (const m of [MILK, STREAM, BMILK]) { m.color.copy(C(milk)); m.emissive.copy(C(milk)); }
+    surf.material.color.copy(C(milk)).multiplyScalar(.93); CAPM.color.copy(C(brand)); labBg = brand; labTx = name; drawLabel(); };
+  document.querySelectorAll('[data-flav]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.flav; document.querySelectorAll('[data-flav]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (reduce) { setFlavor(k); requestAnimationFrame(frame); return; }
+    if (rp) return;
+    rp = { t0: performance.now(), f0: lastFill, k, set: false }; }));
+  // ---------- grab the glass: drag it and the milk sloshes; tap it and the milk ripples ----------
+  let drag = null, dragX = 0, dragV = 0;
+  const glassAt = (cx, cy) => { const r = pin.getBoundingClientRect(); tmpV.set(0, 1.3, 0); glass.localToWorld(tmpV); tmpV.project(cam);
+    const sx = (tmpV.x + 1) / 2 * W, sy = (1 - tmpV.y) / 2 * H, rad = 1.25 * glass.scale.x / HV * H;
+    return Math.abs(cx - r.left - sx) < rad && Math.abs(cy - r.top - sy) < rad * 1.4; };
+  const canGrab = () => !reduce && !rp && P() > .74;
+  pin.addEventListener('pointerdown', e => { if (!canGrab() || e.target.closest('a, button') || !glassAt(e.clientX, e.clientY)) return;
+    e.preventDefault(); drag = { x0: e.clientX, d0: dragX, moved: false, id: e.pointerId }; try { pin.setPointerCapture(e.pointerId); } catch (er) {} pin.style.cursor = 'grabbing'; });
+  pin.addEventListener('pointermove', e => {
+    if (drag) { const dx = e.clientX - drag.x0; if (Math.abs(dx) > 4) drag.moved = true; dragX = cl(drag.d0 + dx * VW / W, -2.2 * S, 2.2 * S); return; }
+    if (e.pointerType === 'mouse') pin.style.cursor = canGrab() && glassAt(e.clientX, e.clientY) && !e.target.closest('a, button') ? 'grab' : ''; });
+  const drop = () => { if (!drag) return; if (!drag.moved) { agit = 1; clink = performance.now(); } drag = null; pin.style.cursor = ''; };
+  pin.addEventListener('pointerup', drop); pin.addEventListener('pointercancel', drop);
+  let clink = 0;
   if (fine) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; }, { passive: true });
   const copy = pin.querySelector('.cr-copy'), up = new T.Vector3(), mouth = new T.Vector3();
   function frame(t) {
     const dt = lastT ? Math.min(.05, (t - lastT) / 1000) : .016; lastT = t;
     const p = reduce ? 1 : P(), i = reduce ? 1 : Iv();
+    // a replay (a milk was picked): the bottle's own timeline runs on the clock; the page around it stays put
+    let pp = p, enter = 1, drain = -1;
+    if (rp) { const q = (t - rp.t0) / 3800;
+      if (q >= 1 || p < .7) { rp = null; } else {
+        if (q < .16) { drain = rp.f0 * (1 - sm(q / .16)); pp = 0; } else { if (!rp.set) { setFlavor(rp.k); rp.set = true; } pp = mix(0, .8, (q - .16) / .84); }
+        enter = sm((q - .08) / .24); } }
+    if (!drag) { dragV += -dragX * 70 * dt; dragV *= Math.pow(.015, dt); dragX += dragV * dt; }
     mx += (tmx - mx) * Math.min(1, dt * 3); world.rotation.y = mx * .18;
     const floor = phone ? -2.2 : -3.35;
     // the glass
     const away = sm((p - .66) / .14);
-    const gx = phone ? mix(.95 * S, 0, away) : mix(1.55 * S, VW / 2 - 2.3 * S, away);
-    const gy = phone ? mix(floor, -.85, away) : floor, gS = phone ? S * (1 - .42 * away) : S;
+    const gx = (phone ? mix(.95 * S, 0, away) : mix(1.55 * S, VW / 2 - 2.3 * S, away)) + dragX;
+    const gy = phone ? mix(floor, .1, away) : floor, gS = phone ? S * (1 - .28 * away) : S;
     if (gxPrev !== null && dt > 0) slosh += ((gx - gxPrev) / dt) * .004; gxPrev = gx; slosh *= Math.pow(.02, dt);
     glass.position.set(gx, gy, 0); glass.scale.setScalar(gS); glass.rotation.z = -slosh * .4;
     gSh.position.set(gx, gy + .002, 0); gSh.scale.set(2.9 * gS, 1.3 * gS, 1);
     // the bottle: stands left of the glass, lifts and tips, pours, then tips back and leaves
-    const tip = sm((p - .03) / .2), back = sm((p - .63) / .09), leave = sm((p - .68) / .12);
+    const tip = sm((pp - .03) / .2), back = sm((pp - .63) / .09), leave = sm((pp - .68) / .12);
     const angD = -(118 * tip * (1 - back)) + Math.sin(t / 900) * 2 * (1 - tip), ang = T.MathUtils.degToRad(angD);
     bottle.scale.setScalar(S); bottle.rotation.set(0, -.32 * (1 - tip), ang);
     up.set(0, 1, 0).applyQuaternion(bottle.quaternion);          // the bottle's long axis in world space
@@ -152,21 +185,21 @@
     const startX = gx - (phone ? 2.15 : 2.55) * S, startY = floor + 1.6 * S;
     // where the mouth must be so the stream lands in the middle of the glass
     const v0 = 1.25 * S, g = 9.8 * S;
-    const surfLocal = mix(Y0, YT * .93, .9 * sm((p - .25) / .4));
+    const surfLocal = mix(Y0, YT * .93, drain >= 0 ? drain : .9 * sm((pp - .25) / .4));
     const mty = gy + (2.6 + .95) * gS, impactY = gy + surfLocal * gS;
     const vx = up.x * v0, vy = up.y * v0, vz = up.z * v0, tf = (vy + Math.sqrt(Math.max(0, vy * vy + 2 * g * (mty - impactY)))) / g;
     const mtx = gx - .18 * gS - vx * tf;
     let px = mix(startX, mtx - up.x * mouthL, tip), py = mix(startY, mty - up.y * mouthL, tip);
     if (back > 0) { px = mix(px, startX - .4 * S, back); py = mix(py, startY, back); }
-    px -= leave * (VW * .55 + 2 * S); py += (1 - sm(i)) * 1.2;
-    bottle.position.set(px, py, -up.z * mouthL * tip); bottle.visible = leave < .999;
+    if (rp) py += (leave + (1 - enter)) * HV * .9; else px -= leave * (VW * .55 + 2 * S);   // a replay comes in and leaves from above, clear of the headline py += (1 - sm(i)) * 1.2;
+    bottle.position.set(px, py, -up.z * mouthL * tip); bottle.visible = leave < .999 && enter > .001;
     bSh.position.set(px, floor + .002, 0); const lift = cl((py - startY) / (1.2 * S)); bSh.scale.set(2.4 * S * (1 - .4 * lift), 1.1 * S * (1 - .4 * lift), 1); bSh.material.opacity = (1 - lift) * (1 - leave);
     // milk left in the bottle
-    const poured = sm((p - .25) / .4);
+    const poured = sm((pp - .25) / .4);
     level.constant = levelFor(1 - .8 * poured - (1 - tip) * 0 - .06);
     // the stream
     bottle.updateMatrixWorld(true); mouth.set(0, 3.3, 0).applyMatrix4(body.matrixWorld);
-    const grow = sm((p - .2) / .06), cut = sm((p - .62) / .06), on = p > .2 && p < .69 && leave === 0 && grow > .001 && cut < .999;
+    const grow = sm((pp - .2) / .06), cut = sm((pp - .62) / .06), on = pp > .2 && pp < .69 && leave === 0 && grow > .001 && cut < .999;
     const ty = gy + surfLocal * gS;
     if (stream) { world.remove(stream); stream.geometry.dispose(); stream = null; }
     let impactX = gx;
@@ -191,7 +224,7 @@
       SC.setScalar(d.on ? d.r : 0); M4.compose(tmpV.set(d.x || 0, d.y || 0, d.z || 0), Q, SC); drops.setMatrixAt(k, M4); });
     drops.instanceMatrix.needsUpdate = true;
     // the milk in the glass
-    const fill = .9 * poured, h = mix(Y0, YT * .93, fill);
+    const fill = drain >= 0 ? drain : .9 * poured, h = mix(Y0, YT * .93, fill); if (!rp || rp.set) lastFill = fill;
     const showMilk = fill > .004; gWall.visible = gTop.visible = showMilk;
     if (showMilk) {
       gWall.geometry.dispose(); gWall.geometry = new T.CylinderGeometry(rIn(h), rIn(Y0), h - Y0, 80, 1, true); gWall.position.y = (h + Y0) / 2;
@@ -204,9 +237,9 @@
       sGeo.attributes.position.needsUpdate = true; sGeo.computeVertexNormals();
     }
     // the page around it: the word fills, the headline comes in
-    pin.style.setProperty('--wf', (fill / .9).toFixed(4));
-    pin.style.setProperty('--wy', phone ? '30%' : '40%');
-    pin.style.setProperty('--up', (away * (phone ? 8 : 22)).toFixed(3));
+    pin.style.setProperty('--wf', (rp ? 1 : fill / .9).toFixed(4));
+    pin.style.setProperty('--wy', phone ? '30%' : '40%'); pin.style.setProperty('--wd', phone ? '21%' : '34%'); pin.style.setProperty('--ws', phone ? '.1' : '.26');
+    pin.style.setProperty('--k', away.toFixed(4));
     const hh = sm((p - .66) / .12); pin.style.setProperty('--h', hh.toFixed(4)); copy && copy.classList.toggle('live', hh > .6);
     canvas.style.opacity = Math.min(1, i * 1.4);
     R.render(scene, cam);
