@@ -252,3 +252,11 @@ body[data-page] .carry .box .ticks li{border-radius:14px;transition:background .
     translate:0 -3px;box-shadow:inset 0 0 0 1px rgba(150,175,255,.55),0 0 0 1px rgba(77,111,224,.22),0 26px 60px -28px rgba(61,99,232,.85)}
   body[data-page] .carry .box .ticks li:hover{background:rgba(61,99,232,.16);box-shadow:inset 0 0 0 1px rgba(150,175,255,.4)}
 }
+/* Pricing package cards glow on hover like the home price cards (.zh-pk in zs-home.css) */
+body[data-page] .tier{transition:transform .25s ease-out,box-shadow .4s}
+body[data-page] .tier::after{background:radial-gradient(90% 55% at 50% 0%,rgba(110,145,255,.26),rgba(110,145,255,0) 70%),radial-gradient(70% 45% at 50% 100%,rgba(61,99,232,.18),rgba(61,99,232,0) 70%);transition:opacity .45s}
+@media (hover:hover) and (pointer:fine){
+  body[data-page] .tier:hover{box-shadow:inset 0 0 0 1px rgba(170,195,255,.6),0 0 0 1px rgba(77,111,224,.3),0 0 70px -6px rgba(61,99,232,.62),0 40px 100px -40px rgba(40,80,230,.85)}
+  body[data-page] .tier.best:hover{box-shadow:inset 0 0 0 1px rgba(195,212,255,.72),0 0 0 1px rgba(90,125,240,.4),0 0 90px -4px rgba(70,110,245,.72),0 40px 100px -40px rgba(40,80,230,.95)}
+  body[data-page] .tier:hover::after{opacity:1}
+}

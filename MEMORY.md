@@ -54,7 +54,7 @@ Last updated: Dec 5, 2026 (after v522).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v523.**
+- **Latest version: v524.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -238,3 +238,4 @@ Last updated: Dec 5, 2026 (after v522).
 - v522 (Dec 5) PORTFOLIO: HD Development is 2nd in 'Our clients' (Ryder: 2nd COMPLETED site), no 'In progress'. Its live-site button says develophd.com but links to https://develophd.pages.dev until the nameservers move to Cloudflare (then set url to https://develophd.com in BOTH clients/portfolio-clients.json and CLIENTS in make-portfolio-clients.py, which save_list() rewrites from). HD is first in CLIENTS so the list order survives save_list(). /work/hd copy rebuilt with Derek's new wording. Known issue: a full `python3 clients/make-portfolio-clients.py` run crashes on Lamenee (static/preview/lamenee-img/reels is a folder); build one client via build_copy()+publish() instead.
 
 - Dec 6 OUTREACH: 2 helper agents found 24 NJ small businesses with weak sites + verified public emails (leads/outreach-2026-12-06.md, 20 picked + 5 backups). Sent 1-6 (plus Stanley + A.G.G. earlier) via Apple Mail AppleScript; Mail froze repeatedly (ryder@zimansites.com is on Amazon mail, MX inbound-smtp.us-east-1.amazonaws.com; IMAP Drafts APPEND refused). Ryder was furious about manual work. Plan (tonight): make a free Gmail (zimansites@gmail.com or similar), connect Gmail connector on claude.ai, send 7-20 from it at 20-30/day; drop the 'you use a Gmail address' critiques when sending from Gmail. Longer term: Google Workspace for zimansites.com. Environment network is now UNRESTRICTED (Ryder approved Dec 6). Ercham: owner ignored the license/take-down message; DMCA text to Vercel given, parent should file. Whop store slug is still kulman-ziman (reviews: whop.com/kulman-ziman/reviews/). Marketing before/after images for HD in marketing/.
+- v524 (Dec 7) Pricing page package cards (.tier) now glow navy on hover exactly like the home price cards (.zh-pk): rules at the end of assets/zs-pages.css (Ryder: 'the packages are NOT interactive').
