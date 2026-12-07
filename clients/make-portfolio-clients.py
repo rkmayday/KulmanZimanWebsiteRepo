@@ -29,7 +29,7 @@ LIST = R / "portfolio-clients.json"
 # the order they will be listed in, after Sports Culture (Ryder, Dec 1): LAMENEE, Made Properties, Made Construction, Jason Cutaiar; HD Development last
 CLIENTS = [
     dict(slug="hd", name="HD Development", pages=["hd", "hd-company", "hd-projects", "hd-contact"], img=["hd-img"],
-         domain="develophd.com", url="https://develophd.pages.dev", about="Real estate development in New Jersey", pill="bl"),
+         domain="develophd.com", url="https://develophd.com", about="Real estate development in New Jersey", pill="bl"),
     dict(slug="lamenee", name="Lamenee", pages=["lamenee", "lamenee-services", "lamenee-talent", "lamenee-about", "lamenee-work", "lamenee-careers", "lamenee-contact"],
          img=["lamenee-img"], domain="lamenee.com", url="", about="Social media content, production and talent agency", pill="bl"),
     dict(slug="made-properties", name="Made Properties", pages=["madeproperties"], img=["madeproperties-img"],
