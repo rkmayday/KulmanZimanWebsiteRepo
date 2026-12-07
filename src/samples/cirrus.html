@@ -43,6 +43,8 @@ h2 em{color:var(--sky)}
 .cr-word .o{opacity:calc(1 - var(--h,0));color:transparent;-webkit-text-stroke:clamp(2px,.28vw,4px) rgba(255,255,255,.92)}
 .cr-word .s{position:absolute;inset:0;color:#fff;clip-path:inset(calc((1 - var(--wf,0)) * 100%) 0 0 0)}
 #pour{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cr3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.cr-3d #pour{display:none}
 .cr-copy{position:absolute;left:max(22px,6vw);bottom:clamp(36px,9vh,110px);z-index:3;width:min(560px,calc(100% - 44px));display:grid;gap:18px;justify-items:start;text-align:left;padding-inline:0;
   opacity:var(--h,0);transform:translateY(calc((1 - var(--h,0)) * 30px));pointer-events:none}
 .cr-copy.live{pointer-events:auto}
@@ -324,6 +326,8 @@ h2 em{color:var(--sky)}
 </main>
 <footer class="foot"><div class="wrap"><span>© Cirrus Dairy (fictional) · Sample site</span><nav><a href="#farm">The farm</a><a href="#shop">Shop</a><a href="#crate">Crate</a><a href="#faq">FAQ</a></nav><span>Demo website by Ziman Sites</span></div></footer>
 
+<script src="{{THREE}}" defer></script>
+<script src="{{ASSETS}}cirrus-pour.js" defer></script>
 <script src="{{ASSETS}}sample2.js" defer></script>
 <script src="{{ASSETS}}smooth.js" defer></script>
 <script>
@@ -342,7 +346,7 @@ addEventListener('DOMContentLoaded', () => {
   let W = 1000, H = 1000, S = 1, phone = false;
   const size = () => { const r = pin.getBoundingClientRect(); W = Math.max(1, 1000 * r.width / Math.max(1, r.height)); H = 1000;
     phone = r.width < 720; S = phone ? Math.min(.8, W / 620) : Math.min(1.28, W / 1380); svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H}`); };
-  size(); addEventListener('resize', () => { size(); draw(performance.now()); });
+  size(); addEventListener('resize', () => { if (document.documentElement.classList.contains('cr-3d')) return; size(); draw(performance.now()); });
   // inner half-width of the glass at height y (y < 0, upward from the base)
   const IN_B = -26, IN_T = -318, half = y => 78 + 14 * (IN_B - y) / (IN_B - IN_T);
   let drops = [], wave = 0, lastT = 0, level = 0, gxPrev = null, slosh = 0;
@@ -423,10 +427,12 @@ addEventListener('DOMContentLoaded', () => {
     const h = sm((p - .66) / .12); pin.style.setProperty('--h', h.toFixed(4)); copy.classList.toggle('live', h > .6);
   }
   let vis = true, raf = 0;
+  if (document.documentElement.classList.contains('cr-3d')) vis = false;   // the 3D version (cirrus-pour.js) runs instead
   const loop = t => { draw(t); raf = vis && !document.hidden ? requestAnimationFrame(loop) : 0; };
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
+  const flat = !document.documentElement.classList.contains('cr-3d');
+  if (flat) { new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && vis && !raf) raf = requestAnimationFrame(loop); });
-  raf = requestAnimationFrame(loop);
+  raf = requestAnimationFrame(loop); }
 
   /* ===== tape moves with the scroll ===== */
   const tape = $('#tape'); let tq = 0;
