@@ -7,6 +7,7 @@ Last updated: Dec 5, 2026 (after v522).
 ## Who and what
 - **Ryder Ziman**, 14, founder of **Ziman Sites** (zimansites.com): custom, hand-built, animated websites. No templates.
   - Pricing: from $284 (1 page) up to $994 (full 4–7 pages), paid once, 3 rounds of refinement, money-back guarantee.
+  - Optional **Care Plan** add-on (Dec 7, v523): $48/month on Whop, 1 change request per month (small updates, about 30 min), no rollover, cancel anytime, aim to finish in 7 days, no refunds once a month starts unless we miss a request. Terms: Legal section 10 (#care) + Refund Policy; Help has 5 Care Plan questions; Pricing fine print + receipt mention it. NO checkout link yet: when Ryder makes the Whop product, add its plan link (Pricing add-on card, Help, order form).
 - **History:**
   - The business started as **Kulman Ziman** (kulmanziman.com, which now 301-redirects to zimansites.com) with his best friend **Rex Kulman**.
   - Rex built the original blue-and-gold version of the site: the "royal" theme in build.py.
@@ -53,7 +54,7 @@ Last updated: Dec 5, 2026 (after v522).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v522.**
+- **Latest version: v523.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).

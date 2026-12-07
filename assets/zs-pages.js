@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         + L('Design and code for your site', 'INCL') + L('Concept, iteration, delivery', 'INCL') + L('Three rounds of refinement', 'INCL')
         + L('Domain registration*', 'INCL') + L('First-year domain under $20', '$0.00') + SEP
         + L('TOTAL', money(p.price), 't') + L('MONTHLY', '$0.00') + SEP
-        + L('NOT ON THIS RECEIPT', '', 'm') + L('Hosting: you choose where it lives', '', 'wrap') + L('Maintenance after final delivery', '', 'wrap')
+        + L('NOT ON THIS RECEIPT', '', 'm') + L('Hosting: you choose where it lives', '', 'wrap') + L('Maintenance: optional Care Plan, $48/mo', '', 'wrap')
         + L('Domain renewal after the first year', '', 'wrap') + L('Domains $20+: registrar cost +20%, paid by a separate Whop invoice once you approve the quote', '', 'wrap m') + SEP
         + L('* once you approve our quote', '', 'm') + '<div class="rc-bar" aria-hidden="true"></div>' + L('THANK YOU · ZIMANSITES.COM', '', 'c')
         + '<span class="rc-stamp" aria-hidden="true">PAID ONCE</span>'; };
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const SYN = { cost: 'price', costs: 'price', much: 'price', pricing: 'price', prices: 'price', priced: 'price', expensive: 'price', cheap: 'price', pay: 'payment', paying: 'payment', payments: 'payment', paid: 'payment',
       long: 'time', done: 'time', finished: 'time', ready: 'time', until: 'time', fast: 'time', quick: 'time', quickly: 'time', timeline: 'time', days: 'time', weeks: 'time', take: 'time', money: 'refund', refunds: 'refund', guarantee: 'refund',
       host: 'hosting', hosted: 'hosting', own: 'own', owns: 'own', ownership: 'own', domains: 'domain', url: 'domain', changes: 'refinement', change: 'refinement', revisions: 'refinement', revision: 'refinement', rounds: 'refinement', edits: 'refinement',
-      maintain: 'maintenance', maintains: 'maintenance', update: 'maintenance', updates: 'maintenance', commission: 'affiliate', affiliates: 'affiliate', earn: 'affiliate', refer: 'affiliate', referral: 'affiliate',
+      maintain: 'maintenance', care: 'care', subscription: 'care', subscriptions: 'care', monthly: 'care', cancel: 'care', maintains: 'maintenance', update: 'maintenance', updates: 'maintenance', commission: 'affiliate', affiliates: 'affiliate', earn: 'affiliate', refer: 'affiliate', referral: 'affiliate',
       email: 'contact', reach: 'contact', call: 'contact', builds: 'build', built: 'build', building: 'build', make: 'build', makes: 'build', buy: 'order', ordering: 'order', start: 'order', safe: 'safe', secure: 'safe', card: 'safe', site: 'website', websites: 'website', sites: 'website', packages: 'package', tools: 'tool' };
     const toks = s => s.toLowerCase().replace(/[^a-z0-9$ ]+/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(w => SYN[w] || (w.length > 4 ? w.replace(/s$/, '') : w));
     const QS = items.map(it => new Set(toks(it.q))), AS = items.map(it => new Set(toks(it.a)));

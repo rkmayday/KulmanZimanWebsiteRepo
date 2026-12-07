@@ -14,7 +14,12 @@ const P = [
     tabs: ['Home', 'Services', 'Contact'], shots: ['ironpath', 'afterglow', 'ember-roast'] },
   { slug: 'premium', n: '03', name: 'Premium', pages: '4–7 pages', price: 994, line: 'A full business site: services, about, gallery, pricing and more.',
     tabs: ['Home', 'Services', 'About', 'Gallery', 'Pricing', 'Contact', 'FAQ'], shots: ['synthra', 'afterglow', 'ember-roast', 'ironpath', 'deduction', 'joule', 'aurel'] },
+  { slug: 'care-plan', n: 'Add-on', name: 'Care Plan', pages: 'Monthly', tag: 'Optional add-on', price: 48, per: 'per month<br>cancel anytime', line: 'One change request every month, so your site never goes stale.',
+    tabs: ['Home'], shots: ['ember-roast'], req: true },
 ];
+const REQ = `<div class="req"><div class="rq-h"><span class="rq-dot"></span>Change request<span class="rq-m">DEC</span></div>
+  <ul><li>Update holiday hours</li><li>Swap the menu photo</li><li>New latte price: $5.25</li></ul>
+  <div class="rq-ok"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke="#f4f3ef" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</div></div>`;
 
 // cards fanned inside the window body; the last one is in front
 function cards(shots) {
@@ -61,16 +66,25 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 .card{position:absolute;border-radius:12px;overflow:hidden;background:#15171c;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
 .card{aspect-ratio:16/10}
 .card img{display:block;width:100%;margin-top:-3.4%}
+.req{position:absolute;left:520px;top:96px;width:330px;z-index:30;border-radius:18px;background:#f4f3ef;padding:20px 22px 18px;transform:rotate(3deg);
+ box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.rq-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.rq-dot{width:10px;height:10px;border-radius:50%;background:#1d3a8f}
+.rq-m{margin-left:auto;font-family:'IBM Plex Mono';font-size:13px;font-weight:600;letter-spacing:.12em;color:#6b6e76}
+.req ul{list-style:none;padding:0;margin:14px 0 16px;border-top:1px solid #dcd9d0}
+.req li{font-size:18px;font-weight:600;color:#2a2d34;padding:10px 0 10px 26px;border-bottom:1px solid #dcd9d0;position:relative}
+.req li::before{content:'';position:absolute;left:2px;top:15px;width:12px;height:12px;border-radius:4px;background:#1d3a8f}
+.rq-ok{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:19px;background:#1d3a8f;color:#f4f3ef;font-family:'IBM Plex Mono';font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 </style></head><body>
 <div class="dotbg"></div>
 <div class="copy">
-  <div class="brand">${zs(20, '#050608')}<i></i>Package ${p.n}</div>
+  <div class="brand">${zs(20, '#050608')}<i></i>${p.req ? p.n : 'Package ' + p.n}</div>
   <div class="name">${p.name}</div>
-  <div><span class="pages">${p.pages}</span>${p.best ? '<span class="pages best">Most popular</span>' : ''}</div>
+  <div><span class="pages">${p.pages}</span>${p.best ? '<span class="pages best">Most popular</span>' : ''}${p.tag ? `<span class="pages best">${p.tag}</span>` : ''}</div>
   <p class="line">${p.line}</p>
 </div>
-<div class="price"><b><sup>$</sup>${p.price}</b><span>paid once<br>no monthly fees</span></div>
+<div class="price"><b><sup>$</sup>${p.price}</b><span>${p.per || 'paid once<br>no required monthly fees'}</span></div>
 <div class="win">
   <div class="chrome">
     <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
@@ -78,7 +92,7 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
   </div>
   <div class="body">
     <div class="addr"><svg width="16" height="19" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="9" rx="2" fill="#050608"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" stroke="#050608" stroke-width="2" fill="none"/></svg><b style="font-weight:800">yourbusiness<span>.com</span></b><i class="c"></i></div>
-    <div class="stage">${cards(p.shots)}</div>
+    <div class="stage">${cards(p.shots)}</div>${p.req ? REQ : ''}
   </div>
 </div>
 <div class="grain"></div>

@@ -191,7 +191,7 @@ def pricing():
   <h2 style="margin-top:14px" data-split>Pick a size. Pay once.</h2>
   <p class="lede">Every package gets custom design, motion, mobile polish and three rounds of refinement.</p>
   <div class="tiers">{tiers}</div>
-  <p class="fine">One-time payment, no subscription. Hosting and maintenance after delivery are not included. Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{link('legal')}">terms</a>.</p>
+  <p class="fine">One-time payment, no subscription. Hosting is not included, and maintenance after delivery comes only with the optional Care Plan ($48 a month, one change request each month, cancel anytime). Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a href="{link('legal')}">terms</a>.</p>
 </section>
 
 <section class="inc wrap"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 5.6, "lo": 0, "dust": .35})}>
@@ -200,7 +200,7 @@ def pricing():
   {receipt}
   <div class="inc-grid sr-only">
     <div class="inc-card rv"><h3><i>✓</i>Included</h3><ul><li>The design and code for your website</li><li>All three stages: concept, iteration, final delivery</li><li>Domain registration once you approve our quote</li><li>First year of the domain paid by us if under $20.00 USD</li></ul></div>
-    <div class="inc-card no rv" style="--dl:.1s"><h3><i>–</i>Not included</h3><ul><li>Hosting. You choose where the site lives</li><li>Maintenance and updates after final delivery</li><li>Domain renewal after the first year</li><li>Domains costing $20 or more carry a 20% markup on the registrar's cost, paid by a separate Whop invoice once you approve the quote</li></ul></div>
+    <div class="inc-card no rv" style="--dl:.1s"><h3><i>–</i>Not included</h3><ul><li>Hosting. You choose where the site lives</li><li>Maintenance and updates after final delivery, unless you add the optional Care Plan ($48 a month)</li><li>Domain renewal after the first year</li><li>Domains costing $20 or more carry a 20% markup on the registrar's cost, paid by a separate Whop invoice once you approve the quote</li></ul></div>
   </div>
 </section>
 
