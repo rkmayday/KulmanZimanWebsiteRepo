@@ -11,12 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Sevy's Electrical LLC homepage preview by Ziman Sites (Dec 8, v2: Ryder wanted it as mind-blowing as Joule, no drawings).
-   One real three.js object is handed through the page by scroll (Scrolltide's Rhea / Etale idea, rebuilt in our own code):
-   a glossy yellow cable printed with SEVY'S ELECTRICAL, with live current running through it. It starts as a tangled
-   mess, straightens out ("no jerry-rigging"), bends into a lightning bolt, and wraps into a ring around the call.
-   Tap anywhere on it to send a surge. Also: split-flap board (license), scroll index of services, parallax town rows,
-   slide to confirm, morph navbar, wordmark bleed. Nothing follows the mouse; the cursor is never changed.
+/* Sevy's Electrical LLC homepage preview by Ziman Sites (Dec 8, v3: no objects, no drawings, per Ryder).
+   Everything is type and light, Scrolltide-style effects rebuilt in our own code: the headline powers on letter by
+   letter like neon tubes, tap a dark section to send a surge (flash + flicker), promise words light up on scroll,
+   HOME / SHOP fill with power as you scroll, the last section floods the screen yellow from a growing spotlight.
+   Also: split-flap board, scroll index of services, parallax town rows, slide to confirm, morph navbar, wordmark.
+   Nothing follows the mouse; the cursor is never changed.
    Facts only from public records: NJ permit 34EB01702200, founded 2010, phone (732) 272-1111 (directory listing). */
 :root{--ink:#08090b;--ink2:#111318;--paper:#f3f1ec;--paper2:#e8e4db;--line:rgba(8,9,11,.12);--dline:rgba(255,255,255,.1);
   --volt:#ffc21a;--volt2:#ffdb6e;--copper:#d9823f;--mut:#5c6470;--dmut:#9aa1ab;
@@ -48,8 +48,7 @@ p{margin:0}
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
-/* the 3D layer sits behind the page; solid sections cover it */
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+/* ambient light behind the page; solid sections cover it */
 .glow{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 70% 40%,rgba(255,194,26,.16),transparent 70%),radial-gradient(35% 30% at 20% 80%,rgba(217,130,63,.12),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-6%,4%,0) scale(1.08)}}
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -81,10 +80,23 @@ main,footer{position:relative;z-index:1}
 .hero-c{max-width:640px}
 .hero h1{font-size:clamp(3.4rem,8.6vw,8rem);font-weight:900;letter-spacing:-.055em;line-height:.88;margin:22px 0 26px}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
 .hero h1 em{font-style:normal;color:var(--volt)}
-.ready .hero h1 .ln span{transform:none}
-.ready .hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero h1 .wd{white-space:nowrap}
+.nl{color:rgba(255,255,255,.07);text-shadow:none}
+em .nl{color:rgba(255,194,26,.08)}
+.ready .nl{animation:ignite 1.5s var(--d) both}
+.ready em .nl{animation-name:igniteY}
+.zap .ready .nl,.ready.zap .nl,body.zap .nl{animation:zap .55s var(--z) both}
+body.zap em .nl{animation-name:zapY}
+@keyframes ignite{0%,8%{color:rgba(255,255,255,.07);text-shadow:none}10%,14%{color:#fff;text-shadow:0 0 26px rgba(255,255,255,.55)}16%,30%{color:rgba(255,255,255,.12);text-shadow:none}
+  32%,36%{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.6)}38%,46%{color:rgba(255,255,255,.2);text-shadow:none}50%{color:#fff;text-shadow:0 0 40px rgba(255,255,255,.7)}100%{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.14)}}
+@keyframes igniteY{0%,8%{color:rgba(255,194,26,.08);text-shadow:none}10%,14%{color:#ffd65a;text-shadow:0 0 30px rgba(255,194,26,.8)}16%,30%{color:rgba(255,194,26,.14);text-shadow:none}
+  32%,36%{color:#ffd65a;text-shadow:0 0 34px rgba(255,194,26,.85)}38%,46%{color:rgba(255,194,26,.24);text-shadow:none}50%{color:#ffe28a;text-shadow:0 0 50px rgba(255,194,26,1)}100%{color:var(--volt);text-shadow:0 0 28px rgba(255,194,26,.4)}}
+@keyframes zap{0%{color:#fff;text-shadow:0 0 60px #fff}20%{color:rgba(255,255,255,.15);text-shadow:none}40%{color:#fff;text-shadow:0 0 40px rgba(255,255,255,.8)}55%{color:rgba(255,255,255,.3);text-shadow:none}100%{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.14)}}
+@keyframes zapY{0%{color:#fff3c2;text-shadow:0 0 70px var(--volt)}20%{color:rgba(255,194,26,.18);text-shadow:none}40%{color:#ffe28a;text-shadow:0 0 50px var(--volt)}55%{color:rgba(255,194,26,.3);text-shadow:none}100%{color:var(--volt);text-shadow:0 0 28px rgba(255,194,26,.4)}}
+@media (prefers-reduced-motion:reduce){.nl,em .nl{animation:none!important}.nl{color:#fff}em .nl{color:var(--volt)}}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 30% 45%,rgba(255,194,26,.10),transparent 70%);opacity:0;transition:opacity 1.6s 1s}
+.ready .hero::before{opacity:1}
 .hero .lede{color:#c2c7ce}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
@@ -95,7 +107,7 @@ main,footer{position:relative;z-index:1}
 .hint i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--volt);animation:tapdot 1.6s ease-in-out infinite}
 @keyframes tapdot{50%{transform:scale(1.8);opacity:.4}}
 @media (max-width:900px){
-  .hero{align-items:flex-end;padding-top:54svh;padding-bottom:56px}
+  .hero{align-items:flex-end;padding-top:24svh;padding-bottom:56px}
   .hero h1{font-size:clamp(3rem,15vw,5rem);margin:14px 0 18px}
   .hint{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto}
 }
@@ -182,12 +194,17 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- the bolt: pinned ---------- */
 .bolt{height:260vh}
-.bolt-c{max-width:540px}
+.bolt-c{max-width:540px;position:relative;z-index:1}
+.bolt .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px}
+.giant{display:flex;flex-direction:column;align-items:flex-end;line-height:.82}
+.giant b{position:relative;display:block;font:900 clamp(5rem,13vw,13rem)/.95 var(--head);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.18)}
+.giant b::after{content:attr(data-t);position:absolute;inset:0;color:var(--volt);-webkit-text-stroke:0;clip-path:inset(calc(100% - var(--f,0%)) 0 0 0)}
+.giant b.full{-webkit-text-stroke-color:rgba(255,194,26,.5)}
 .bolt h2 em{font-style:normal;color:var(--volt)}
 .bolt .lede{margin-top:22px;color:#c2c7ce}
 .bolt .two{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
 .bolt .two span{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:999px;background:rgba(8,9,11,.5);border:1px solid var(--dline)}
-@media (max-width:900px){.bolt .stick{align-items:flex-start;padding-top:calc(92px + env(safe-area-inset-top,0px))}.bolt .lede{display:none}}
+@media (max-width:900px){.bolt .stick{align-items:flex-start;padding-top:calc(92px + env(safe-area-inset-top,0px))}.bolt .lede{display:none}.bolt .wrap{grid-template-columns:1fr;gap:8vh}.giant{align-items:flex-start}.giant b{font-size:clamp(4.5rem,25vw,9rem)}}
 
 /* ---------- towns: parallax rows ---------- */
 .area{padding:clamp(90px,12vw,140px) 0;overflow:hidden;background:var(--ink2)}
@@ -247,6 +264,12 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 .ring h2{font-size:clamp(2.6rem,7vw,6rem);font-weight:900;letter-spacing:-.05em;line-height:.92}
 .ring .ph{display:inline-block;margin-top:26px;font:900 clamp(1.8rem,4.4vw,3.4rem)/1 var(--head);letter-spacing:-.03em;color:var(--volt);text-decoration:none}
 .ring .cta{display:flex;justify-content:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.flood{position:absolute;inset:0;display:flex;align-items:center;background:var(--volt);color:var(--ink);pointer-events:none;clip-path:circle(var(--r,0px) at 50% 50%)}
+.flood .k{color:var(--ink)}
+.flood .ph{color:var(--ink)}
+.flood .btn-volt{background:var(--ink);color:var(--volt)}
+.flood .btn-ghost{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.5px rgba(8,9,11,.5)}
+.ring .ring-c{width:100%}
 
 /* ---------- footer: the wordmark always fits ---------- */
 footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-index:2}
@@ -278,7 +301,6 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 
@@ -294,7 +316,7 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
 </div></header>
 
 <main id="top">
-<section class="hero see" id="hero" data-k="0" data-at="0">
+<section class="hero see" id="hero">
   <div class="wrap">
     <div class="hero-c">
       <p class="k">Licensed electrical contractor · Since 2010</p>
@@ -307,10 +329,10 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
       <div class="chips"><span class="chip"><i></i>NJ Lic. 34EB01702200</span><span class="chip"><i></i>Homes &amp; businesses</span><span class="chip"><i></i>Locally owned</span></div>
     </div>
   </div>
-  <p class="hint" aria-hidden="true"><i></i>Tap to send a surge</p>
+  <p class="hint" aria-hidden="true"><i></i>Tap for a surge</p>
 </section>
 
-<section class="pin straight see" id="straight" data-k="0,1" data-at=".04,.6">
+<section class="pin straight see" id="straight">
   <div class="stick"><div class="wrap">
     <p class="k">Our promise</p>
     <p class="big" id="sayp" data-text="Enough with jerry-rigged wiring. We do it right the first time, so you never have to call twice." style="margin-top:22px"></p>
@@ -364,7 +386,7 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
   </div>
 </section>
 
-<section class="pin bolt see" id="bolt" data-k="1,2" data-at=".06,.5">
+<section class="pin bolt see" id="bolt">
   <div class="stick"><div class="wrap">
     <div class="bolt-c">
       <p class="k">Homes and businesses</p>
@@ -372,6 +394,7 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
       <p class="lede">Kitchens and panel upgrades at home. Generators, lighting retrofits and equipment circuits, like forklift charging, at work. Same standard everywhere.</p>
       <div class="two"><span>Residential</span><span>Commercial</span><span>Warehouses</span></div>
     </div>
+    <div class="giant" aria-hidden="true"><b data-t="HOME">HOME</b><b data-t="SHOP">SHOP</b></div>
   </div></div>
 </section>
 
@@ -418,13 +441,21 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
   </div>
 </section>
 
-<section class="pin ring see" id="ring" data-k="2,3" data-at=".05,.5">
-  <div class="stick"><div class="wrap ring-c">
+<section class="pin ring see" id="ring">
+  <div class="stick">
+  <div class="wrap ring-c">
     <p class="k" style="justify-content:center">Ready when you are</p>
     <h2 style="margin-top:18px">Need it done right?</h2>
     <a class="ph" href="tel:+17322721111">(732) 272-1111</a>
     <div class="cta"><a class="btn btn-volt" href="#quote">Get a free quote</a><a class="btn btn-ghost" href="tel:+17322721111">Call Arik</a></div>
+  </div>
+  <div class="flood" id="flood" aria-hidden="true"><div class="wrap ring-c">
+    <p class="k" style="justify-content:center">Ready when you are</p>
+    <h2 style="margin-top:18px">Need it done right?</h2>
+    <a class="ph" href="tel:+17322721111" tabindex="-1">(732) 272-1111</a>
+    <div class="cta"><a class="btn btn-volt" href="#quote" tabindex="-1">Get a free quote</a><a class="btn btn-ghost" href="tel:+17322721111" tabindex="-1">Call Arik</a></div>
   </div></div>
+  </div>
 </section>
 </main>
 
@@ -447,7 +478,6 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
 <div class="bar" id="bar"><a class="btn btn-volt" href="tel:+17322721111">Call now</a><a class="btn btn-ghost" href="#quote">Free quote</a></div>
 <div class="grain" aria-hidden="true"></div>
 
-<script src="/assets/three.min.js"></script>
 <script>
 (function(){
   var d=document,root=d.documentElement;root.classList.add('js');
@@ -462,169 +492,14 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   $$('.rv').forEach(function(el){io.observe(el)});
 
-  /* ---------------- the cable (three.js) ---------------- */
-  (function(){
-    var cv=$('#gl'),T=window.THREE,R;
-    if(!T){cv.remove();return}
-    var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
-    try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){R=null}
-    if(!R||!R.getContext()){cv.remove();return}
-    R.setPixelRatio(Math.min(devicePixelRatio||1,fine?1.75:1.6));
-    R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.setClearColor(0,0);
-    var C=function(h){return new T.Color(h).convertSRGBToLinear()};
-
-    /* studio reflections, like Joule */
-    var pm=new T.PMREMGenerator(R),envS=new T.Scene();
-    (function(){var sky=new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({side:T.BackSide,vertexColors:true}));
-      var g=sky.geometry,P=g.attributes.position,col=[];
-      for(var i=0;i<P.count;i++){var y=P.getY(i)/10,c=C('#050506').lerp(C('#34312b'),sm((y+.2)/1.1));col.push(c.r,c.g,c.b)}
-      g.setAttribute('color',new T.Float32BufferAttribute(col,3));envS.add(sky);
-      function card(w,h,x,y,z,k,tint){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({side:T.DoubleSide}));m.material.color.set(tint||'#ffffff').multiplyScalar(k);m.position.set(x,y,z);m.lookAt(0,0,0);envS.add(m)}
-      card(8,2.2,0,7,2,5);card(1.4,8,-7,1,3,3.2);card(1.4,8,7,1,3,3.2,'#fff2d6');card(1,7,-3,0,-7,1.6);card(1,7,3,0,-7,1.6);card(6,1.4,0,-6,4,.5,'#ffd9a0')})();
-    var scene=new T.Scene();scene.environment=pm.fromScene(envS,.035).texture;
-    var cam=new T.PerspectiveCamera(30,1,.1,100),HV=8,D=HV/2/Math.tan(T.MathUtils.degToRad(15));cam.position.set(0,0,D);
-    var key=new T.DirectionalLight(0xffffff,.7);key.position.set(-4,6,9);scene.add(key);
-    var rim=new T.DirectionalLight(0xffd48a,2);rim.position.set(6,3,-6);scene.add(rim);
-    scene.add(new T.HemisphereLight(0xffffff,0x222228,.25));
-
-    /* the jacket print: SEVY'S ELECTRICAL · DONE RIGHT THE FIRST TIME, repeated along the cable like real wire */
-    var pc=d.createElement('canvas');pc.width=2048;pc.height=128;var x2=pc.getContext('2d');
-    var txt="SEVY'S ELECTRICAL LLC  •  DONE RIGHT THE FIRST TIME  •  NJ LIC 34EB01702200  •  ";
-    var printTex=new T.CanvasTexture(pc);
-    function paint(){x2.fillStyle='#f1c21c';x2.fillRect(0,0,2048,128);for(var nn=0;nn<2600;nn++){x2.fillStyle='rgba('+(Math.random()<.5?'255,255,255':'90,60,0')+','+(Math.random()*.05)+')';x2.fillRect(Math.random()*2048,Math.random()*128,2+Math.random()*6,1)}
-      var gr=x2.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.5,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(120,70,0,.18)');x2.fillStyle=gr;x2.fillRect(0,0,2048,128);
-      x2.fillStyle='rgba(30,22,4,.72)';x2.font='500 34px "IBM Plex Mono",monospace';x2.textBaseline='middle';
-      var tw=x2.measureText(txt).width,xx=20;while(xx<2048){x2.fillText(txt,xx,64);xx+=tw}printTex.needsUpdate=true}
-    paint();printTex.encoding=T.sRGBEncoding;printTex.wrapS=T.RepeatWrapping;printTex.wrapT=T.RepeatWrapping;printTex.offset.y=.25;printTex.anisotropy=R.capabilities.getMaxAnisotropy();
-    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(paint);
-
-    var small=!fine||Math.min(screen.width,screen.height)<700;
-    var TS=small?200:300,RS=small?16:22,RAD=.13,N=56,OV=.58;
-    function makeTube(rad,mat){var g=new T.BufferGeometry(),n=(TS+1)*(RS+1);
-      g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(n*3),3));
-      var uv=new Float32Array(n*2),idx=[];
-      for(var i=0;i<=TS;i++)for(var j=0;j<=RS;j++){var k=i*(RS+1)+j;uv[k*2]=i/TS;uv[k*2+1]=1-j/RS}
-      for(i=0;i<TS;i++)for(j=0;j<RS;j++){var a=i*(RS+1)+j,b=a+RS+1;idx.push(a,b,a+1,b,b+1,a+1)}
-      g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);var m=new T.Mesh(g,mat);m.frustumCulled=false;m.userData.rad=rad;return m}
-    var jacketMat=new T.MeshPhysicalMaterial({map:printTex,roughness:.5,metalness:0,clearcoat:.45,clearcoatRoughness:.32,envMapIntensity:.85});
-    var jacket=makeTube(RAD,jacketMat);scene.add(jacket);
-    /* the current: a glowing sleeve over the cable with bright pulses running along it */
-    var glowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-      uniforms:{t:{value:0},amp:{value:1},len:{value:1}},
-      vertexShader:'varying vec2 vUv;varying float vF;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vF=1.-abs(dot(n,normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}',
-      fragmentShader:'uniform float t,amp,len;varying vec2 vUv;varying float vF;void main(){float x=vUv.x*len;'+
-        'float p=fract(x*.55-t*.9);float a=smoothstep(.0,.03,p)*smoothstep(.16,.03,p);'+
-        'float q=fract(x*1.3-t*1.7+.37);a+=.55*smoothstep(.0,.02,q)*smoothstep(.07,.02,q);'+
-        'float edge=pow(vF,2.2);vec3 c=mix(vec3(1.,.62,.08),vec3(1.,.95,.75),a);'+
-        'gl_FragColor=vec4(c*a*(.25+edge*1.2)*amp,1.);}'});
-    var sleeve=makeTube(RAD*1.08,glowMat);scene.add(sleeve);
-    /* the stripped end: black, white and bare copper conductors coming out of the jacket */
-    var copper=new T.MeshPhysicalMaterial({color:C('#d9823f'),metalness:1,roughness:.22,envMapIntensity:1.4});
-    var endG=new T.Group();scene.add(endG);
-    var wires=[['#111214',0],['#f1eee6',0],[null,1]].map(function(w,i){
-      var g=new T.Group(),L=.8-i*.08,ins=new T.Mesh(new T.CylinderGeometry(.055,.055,L,20),w[1]?copper:new T.MeshPhysicalMaterial({color:C(w[0]),roughness:.35,clearcoat:.8,clearcoatRoughness:.2}));
-      ins.position.y=L/2;g.add(ins);
-      if(!w[1]){var tip=new T.Mesh(new T.CylinderGeometry(.036,.036,.22,16),copper);tip.position.y=L+.11;g.add(tip)}
-      g.rotation.z=(i-1)*.28;g.position.x=(i-1)*.06;endG.add(g);g.userData={L:L+(w[1]?0:.22)};return g});
-    var cap=new T.Mesh(new T.CylinderGeometry(RAD*1.04,RAD*1.04,.06,26),new T.MeshPhysicalMaterial({color:C('#e8a400'),roughness:.4,clearcoat:.6}));endG.add(cap);
-
-    /* sparks */
-    var SP=small?90:160,spPos=new Float32Array(SP*3),spVel=new Float32Array(SP*3),spLife=new Float32Array(SP),spI=0,i;
-    var spG=new T.BufferGeometry();spG.setAttribute('position',new T.BufferAttribute(spPos,3));
-    var spA=new Float32Array(SP);spG.setAttribute('a',new T.BufferAttribute(spA,1));
-    var spM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{s:{value:1}},
-      vertexShader:'attribute float a;varying float vA;uniform float s;void main(){vA=a;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=(2.+6.*a)*s*(14./-mv.z);gl_Position=projectionMatrix*mv;}',
-      fragmentShader:'varying float vA;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(vec3(1.,.8,.35)*(1.-r*2.)*vA*1.6,1.);}'});
-    var sparks=new T.Points(spG,spM);sparks.frustumCulled=false;scene.add(sparks);
-    for(i=0;i<SP;i++)spPos[i*3+2]=-99;
-    function spark(p,dir,n,pow){for(var k=0;k<n;k++){var j=spI++%SP;spPos[j*3]=p.x;spPos[j*3+1]=p.y;spPos[j*3+2]=p.z;
-      var s=(.6+Math.random()*1.4)*pow;spVel[j*3]=(dir.x+(Math.random()-.5)*1.6)*s;spVel[j*3+1]=(dir.y+(Math.random()-.5)*1.6+.4)*s;spVel[j*3+2]=(dir.z+(Math.random()-.5)*1.6)*s;spLife[j]=1}}
-
-    /* ---- the four shapes (x, y in half-screens; z in world units) ---- */
-    var W=1,H=1,portrait=false;
-    function sample(fn){var a=[];for(var k=0;k<N;k++)a.push(fn(k/(N-1)));return a}
-    function poly(pts){var L=[0],tot=0;for(var k=1;k<pts.length;k++){tot+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);L.push(tot)}
-      return function(t){var s=t*tot,k=1;while(k<pts.length-1&&L[k]<s)k++;var u=(s-L[k-1])/(L[k]-L[k-1]||1),a=pts[k-1],b=pts[k];return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||0)+((b[2]||0)-(a[2]||0))*u]}}
-    function shapes(){var P=portrait,cx=P?0:.5,cy=P?.45:.02,sx=P?.62:.3,sy=P?.3:.5;
-      return [
-        /* 0: a loose coil of cable, like one fresh out of the box; the stripped end hangs out the front */
-        sample(function(t){var T0=.12,T1=.86,TURNS=3,ry=sy*.34,rw=ry*H,nl=Math.hypot(.9,rw),ny=.9/nl,nz=-rw/nl;
-          function coil(u){var a=-Math.PI/2+u*Math.PI*2*TURNS,r=1+.025*Math.sin(u*11),o=(u-.5)*TURNS*.34;
-            return [cx+(u-.5)*.12*sx+Math.cos(a)*sx*.8*r,cy+Math.sin(a)*ry*r+ny*o/H,Math.sin(a)*.9*r+nz*o]}
-          if(t<T0){var u=t/T0,s0=coil(0);return P?[s0[0]+1.3*(1-u),s0[1]-.25*(1-u)*(1-u),s0[2]*u]:[s0[0]+.4*(1-u),s0[1]-1.6*(1-u),s0[2]*u]}
-          if(t<T1)return coil((t-T0)/(T1-T0));
-          var u=(t-T1)/(1-T1),e=coil(1);return [e[0]-.42*sx*u*1.6,e[1]-.05*sy*u-.55*sy*u*u,e[2]+.9*u]}),
-        /* 1: straight and clean (the after) */
-        sample(function(t){return [-1.3+2.6*t,P?-.5:-.48,.12*Math.sin(t*6.28)]}),
-        /* 2: a lightning bolt */
-        sample(poly(P?[[.75,1.4,0],[.55,.25,0],[-.25,.02,.3],[.35,-.08,.3],[-.2,-.9,0],[-.5,-1.4,0]]
-                    :[[.95,1.4,0],[.74,.18,0],[.3,.0,.4],[.7,-.08,.4],[.36,-.86,0],[.22,-1.4,0]])),
-        /* 3: a ring around the call */
-        sample(function(t){if(t<.1){var u=t/.1;return [-.55*(1-u),-1.5*(1-u)-.78*u,0]}var u=(t-.1)/.9,a=-Math.PI/2+u*Math.PI*1.92,rx=P?.88:.5,ry=P?.4:.78;
-          return [Math.cos(a)*rx,Math.sin(a)*ry,.25*Math.sin(u*9)]})
-      ]}
-    var SH;
-
-    /* scroll anchors: [scrollY, shape] */
-    var A=[];
-    function anchors(){A=[];var vh=innerHeight;$$('[data-k]').forEach(function(el){var ks=el.dataset.k.split(','),ats=el.dataset.at.split(','),top=el.getBoundingClientRect().top+scrollY,h=el.offsetHeight;
-      ks.forEach(function(k,j){A.push([top+(+ats[j])*Math.max(0,h-vh),+k])})});A.sort(function(a,b){return a[0]-b[0]})}
-    function state(y){if(!A.length)return [0,0,0];if(y<=A[0][0])return [A[0][1],A[0][1],0];
-      for(var j=1;j<A.length;j++)if(y<A[j][0]){var a=A[j-1],b=A[j];return [a[1],b[1],sm((y-a[0])/(b[0]-a[0]||1))]}
-      var l=A[A.length-1];return [l[1],l[1],0]}
-
-    var cp=[];for(i=0;i<N;i++)cp.push(new T.Vector3());
-    var curve=new T.CatmullRomCurve3(cp,false,'centripetal');
-    var pts=[],tan=[],nor=[],bin=[];for(i=0;i<=TS;i++){pts.push(new T.Vector3());tan.push(new T.Vector3());nor.push(new T.Vector3());bin.push(new T.Vector3())}
-    var tmp=new T.Vector3(),tmp2=new T.Vector3(),q=new T.Quaternion();
-    function frames(){curve.updateArcLengths();for(var j=0;j<=TS;j++){curve.getPointAt(j/TS,pts[j]);curve.getTangentAt(j/TS,tan[j]).normalize()}
-      var t0=tan[0];tmp.set(0,0,1);if(Math.abs(t0.dot(tmp))>.9)tmp.set(0,1,0);nor[0].crossVectors(t0,tmp).normalize();bin[0].crossVectors(t0,nor[0]).normalize();
-      for(j=1;j<=TS;j++){tmp.crossVectors(tan[j-1],tan[j]);var l=tmp.length();nor[j].copy(nor[j-1]);
-        if(l>1e-4){tmp.divideScalar(l);var th=Math.acos(clamp(tan[j-1].dot(tan[j]),-1,1));q.setFromAxisAngle(tmp,th);nor[j].applyQuaternion(q)}
-        bin[j].crossVectors(tan[j],nor[j]).normalize()}}
-    function fill(mesh,twist){var P=mesh.geometry.attributes.position.array,Nn=mesh.geometry.attributes.normal.array,r=mesh.userData.rad;
-      for(var j=0;j<=TS;j++){for(var k=0;k<=RS;k++){var a=k/RS*Math.PI*2+twist,cs=Math.cos(a),sn=Math.sin(a),o=(j*(RS+1)+k)*3,ps=sn*OV,ncs=cs*OV,nl=Math.hypot(ncs,sn);ncs/=nl;var nsn=sn/nl;
-        P[o]=pts[j].x+(cs*nor[j].x+ps*bin[j].x)*r;P[o+1]=pts[j].y+(cs*nor[j].y+ps*bin[j].y)*r;P[o+2]=pts[j].z+(cs*nor[j].z+ps*bin[j].z)*r;
-        Nn[o]=ncs*nor[j].x+nsn*bin[j].x;Nn[o+1]=ncs*nor[j].y+nsn*bin[j].y;Nn[o+2]=ncs*nor[j].z+nsn*bin[j].z}}
-      mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.attributes.normal.needsUpdate=true}
-
-    function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-      H=HV/2;W=H*cam.aspect;portrait=w<900;SH=shapes();anchors();spM.uniforms.s.value=R.getPixelRatio()}
-    size();addEventListener('resize',function(){clearTimeout(size.t);size.t=setTimeout(size,120)});
-    addEventListener('load',anchors);setTimeout(anchors,1500);
-
-    /* surge: tap anywhere on a see-through section; hitting the wire itself is a bigger surge */
-    var boost=0,ray=new T.Raycaster(),mv=new T.Vector2(),fl=$('#flash');
-    function endTip(){var g=wires[1],p=new T.Vector3(0,g.userData.L,0);g.localToWorld(p);var dir=new T.Vector3(0,1,0).applyQuaternion(endG.quaternion);return [p,dir]}
-    function surge(cx,cy,strong){boost=Math.min(boost+(strong?2.2:1.4),3.2);var tip=endTip();spark(tip[0],tip[1],strong?70:40,strong?2.6:1.8);
-      if(cx!=null){fl.style.setProperty('--fx',cx+'px');fl.style.setProperty('--fy',cy+'px');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}}
-    $$('.see').forEach(function(s){s.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,select,textarea'))return;
-      mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);surge(e.clientX,e.clientY,ray.intersectObject(jacket).length>0)})});
-
-    var last=performance.now(),tt=0,vis=true,seeEls=$$('.see');
-    function anyVisible(){var vh=innerHeight;for(var j=0;j<seeEls.length;j++){var r=seeEls[j].getBoundingClientRect();if(r.bottom>0&&r.top<vh)return true}return false}
-    d.addEventListener('visibilitychange',function(){vis=!d.hidden});
-    var cur=SH[0].map(function(p){return p.slice()}),first=true;
-    function frame(now){requestAnimationFrame(frame);var dt=Math.min(.05,(now-last)/1000);last=now;if(!vis)return;
-      if(!anyVisible()){first=true;return}
-      tt+=dt;var st=state(scrollY),a=SH[st[0]],b=SH[st[1]],u=st[2];
-      for(var j=0;j<N;j++){var tx=a[j][0]+(b[j][0]-a[j][0])*u,ty=a[j][1]+(b[j][1]-a[j][1])*u,tz=a[j][2]+(b[j][2]-a[j][2])*u;
-        var k=(reduce||first)?1:1-Math.pow(.002,dt);cur[j][0]+=(tx-cur[j][0])*k;cur[j][1]+=(ty-cur[j][1])*k;cur[j][2]+=(tz-cur[j][2])*k;
-        var wob=reduce?0:.03*Math.sin(tt*.9+j*.8);cp[j].set(cur[j][0]*W+wob,cur[j][1]*H+wob*.6,cur[j][2])}
-      first=false;
-      frames();fill(jacket,0);fill(sleeve,0);
-      var len=curve.getLength();glowMat.uniforms.len.value=len;printTex.repeat.set(len/12,1);
-      boost*=Math.pow(.25,dt);glowMat.uniforms.amp.value=.12+boost*1.2;if(!reduce)glowMat.uniforms.t.value+=dt*(1+boost*2.2);
-      /* the stripped end rides the last point, pointing along the cable */
-      endG.position.copy(pts[TS]);q.setFromUnitVectors(tmp2.set(0,1,0),tan[TS]);endG.quaternion.copy(q);endG.updateMatrixWorld(true);
-      if(!reduce&&Math.random()<dt*(.7+boost*6)){var tip=endTip();spark(tip[0],tip[1],2+Math.round(boost*4),1)}
-      for(j=0;j<SP;j++){if(spLife[j]<=0){spA[j]=0;continue}spLife[j]-=dt*1.4;spVel[j*3+1]-=dt*5.5;spPos[j*3]+=spVel[j*3]*dt;spPos[j*3+1]+=spVel[j*3+1]*dt;spPos[j*3+2]+=spVel[j*3+2]*dt;spA[j]=Math.max(0,spLife[j])}
-      spG.attributes.position.needsUpdate=true;spG.attributes.a.needsUpdate=true;
-      scene.rotation.y=reduce?0:Math.sin(tt*.25)*.06;
-      R.render(scene,cam)}
-    requestAnimationFrame(frame);
-    if(!reduce)setTimeout(function(){surge(null,null,true)},1300);   /* first charge after the headline lands */
-  })();
+  /* ---------------- power on + surge (type and light only) ---------------- */
+  var h1=$('#hero h1');
+  $$('.ln > span',h1).forEach(function(ln){ln.innerHTML=ln.innerHTML.replace(/(<em>)?([^<]+)(<\/em>)?/g,function(m,a,t,b){
+    return (a||'')+t.split(' ').map(function(w){return '<span class="wd">'+w.split('').map(function(c){return '<span class="nl" style="--d:'+(Math.random()*.9).toFixed(2)+'s;--z:'+(Math.random()*.25).toFixed(2)+'s">'+c+'</span>'}).join('')+'</span>'}).join(' ')+(b||'')})});
+  var fl=$('#flash');
+  function surge(cx,cy){if(cx!=null){fl.style.setProperty('--fx',cx+'px');fl.style.setProperty('--fy',cy+'px')}fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+    if(reduce)return;d.body.classList.remove('zap');void d.body.offsetWidth;d.body.classList.add('zap');clearTimeout(surge.t);surge.t=setTimeout(function(){d.body.classList.remove('zap')},700)}
+  $$('.see').forEach(function(sec){sec.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,select,textarea'))return;surge(e.clientX,e.clientY)})});
 
   /* ---------------- tape ---------------- */
   var TP=['Panel upgrades','Lighting','Generators','Renovations','Outdoor lighting','Repairs','Commercial','Service upgrades','Energy savings'];
@@ -672,12 +547,16 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
   var trows=$$('.trow',rowsEl);
 
   /* ---------------- scroll-driven bits, one rAF per frame ---------------- */
-  var nav=$('#nav'),path=$('#path'),line=$('.line i',path),steps=$$('.step',path),bar=$('#bar'),qs=$('#quote'),hero=$('#hero'),tape=$('#tapet'),area=$('#area'),qd=false,lastY=scrollY,vel=0,tapeX=0;
+  var bolt=$('#bolt'),ring=$('#ring'),flood=$('#flood'),gW=$$('.giant b'),nav=$('#nav'),path=$('#path'),line=$('.line i',path),steps=$$('.step',path),bar=$('#bar'),qs=$('#quote'),hero=$('#hero'),tape=$('#tapet'),area=$('#area'),qd=false,lastY=scrollY,vel=0,tapeX=0;
   function frame(){qd=false;var vh=innerHeight,y=scrollY;
     nav.classList.toggle('pill',y>40);
     var r=straight.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh),0,1);
     var n=reduce?words.length:Math.round(clamp(p/.55,0,1)*words.length);words.forEach(function(w,i){w.classList.toggle('lit',i<n)});
     after.classList.toggle('on',p>.62);
+    var br=bolt.getBoundingClientRect();if(br.bottom>0&&br.top<vh){var bp=reduce?1:clamp(-br.top/(br.height-vh),0,1);
+      gW.forEach(function(g,i){var f=clamp(bp*2.2-i*1.0,0,1);g.style.setProperty('--f',(f*100).toFixed(1)+'%');g.classList.toggle('full',f>=1)})}
+    var rr=ring.getBoundingClientRect();if(rr.bottom>0&&rr.top<vh){var rp=reduce?1:clamp(-rr.top/(rr.height-vh)/.75,0,1);
+      flood.style.setProperty('--r',(sm(rp)*Math.hypot(innerWidth,vh)*.56).toFixed(1)+'px')}
     if(pinned<0){var ir=idx.getBoundingClientRect();if(ir.top<vh*.7&&ir.bottom>vh*.2){var best=0,bd=1e9;lis.forEach(function(l,i){var c=l.getBoundingClientRect().top+30-vh*.45;if(Math.abs(c)<bd){bd=Math.abs(c);best=i}});act(best)}}
     var pr=path.getBoundingClientRect(),pp=reduce?1:clamp((vh*.8-pr.top)/(pr.height*.9),0,1);
     line.style.setProperty('--p',pp.toFixed(3));steps.forEach(function(s,i){s.classList.toggle('on',pp>=i/(steps.length-1)-.02||(i===0&&pp>0))});
