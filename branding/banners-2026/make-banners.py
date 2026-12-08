@@ -5,7 +5,7 @@
 
 Writes into branding/banners-2026/:
     linkedin-ryder-ziman.png       1584 x 396 (x4)   Ryder Ziman, CEO & Founder
-    linkedin-charlie-lambrou.png   1584 x 396 (x4)   Charlie Lambrou, Head of Affiliates
+    linkedin-charlie-lambrou.png   1584 x 396 (x4)   Charlie Lambrou, Head of Client Relations
     linkedin-company.png           1128 x 191 (x4)   company page cover
     whop-banner-3x1.png            1500 x 500 (x4)
     whop-banner-16x9.png           1600 x 900 (x4)
@@ -198,7 +198,7 @@ def product(name, price, scope, best, pages, seed):
 
 JOBS = {
     "linkedin-ryder-ziman.png": person("Ryder Ziman", "CEO &amp; Founder", 1),
-    "linkedin-charlie-lambrou.png": person("Charlie Lambrou", "Head of Affiliates", 2),
+    "linkedin-charlie-lambrou.png": person("Charlie Lambrou", "Head of Client Relations", 2),
     "linkedin-company.png": company(),
     "whop-banner-3x1.png": whop(1500, 500, 250, 44, 36, 22, 64, 3),
     "whop-banner-16x9.png": whop(1600, 900, 300, 48, 40, 24, 70, 4),
