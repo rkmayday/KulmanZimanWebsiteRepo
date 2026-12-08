@@ -491,22 +491,22 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
     var pc=d.createElement('canvas');pc.width=2048;pc.height=128;var x2=pc.getContext('2d');
     var txt="SEVY'S ELECTRICAL LLC  •  DONE RIGHT THE FIRST TIME  •  NJ LIC 34EB01702200  •  ";
     var printTex=new T.CanvasTexture(pc);
-    function paint(){x2.fillStyle='#ffc21a';x2.fillRect(0,0,2048,128);
+    function paint(){x2.fillStyle='#f1c21c';x2.fillRect(0,0,2048,128);for(var nn=0;nn<2600;nn++){x2.fillStyle='rgba('+(Math.random()<.5?'255,255,255':'90,60,0')+','+(Math.random()*.05)+')';x2.fillRect(Math.random()*2048,Math.random()*128,2+Math.random()*6,1)}
       var gr=x2.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.5,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(120,70,0,.18)');x2.fillStyle=gr;x2.fillRect(0,0,2048,128);
-      x2.fillStyle='rgba(18,12,0,.85)';x2.font='600 46px "IBM Plex Mono",monospace';x2.textBaseline='middle';
+      x2.fillStyle='rgba(30,22,4,.72)';x2.font='500 34px "IBM Plex Mono",monospace';x2.textBaseline='middle';
       var tw=x2.measureText(txt).width,xx=20;while(xx<2048){x2.fillText(txt,xx,64);xx+=tw}printTex.needsUpdate=true}
-    paint();printTex.encoding=T.sRGBEncoding;printTex.wrapS=T.RepeatWrapping;printTex.wrapT=T.RepeatWrapping;printTex.anisotropy=R.capabilities.getMaxAnisotropy();
+    paint();printTex.encoding=T.sRGBEncoding;printTex.wrapS=T.RepeatWrapping;printTex.wrapT=T.RepeatWrapping;printTex.offset.y=.25;printTex.anisotropy=R.capabilities.getMaxAnisotropy();
     if(d.fonts&&d.fonts.ready)d.fonts.ready.then(paint);
 
     var small=!fine||Math.min(screen.width,screen.height)<700;
-    var TS=small?200:300,RS=small?16:22,RAD=.13,N=24;
+    var TS=small?200:300,RS=small?16:22,RAD=.13,N=56,OV=.58;
     function makeTube(rad,mat){var g=new T.BufferGeometry(),n=(TS+1)*(RS+1);
       g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(n*3),3));
       var uv=new Float32Array(n*2),idx=[];
       for(var i=0;i<=TS;i++)for(var j=0;j<=RS;j++){var k=i*(RS+1)+j;uv[k*2]=i/TS;uv[k*2+1]=1-j/RS}
       for(i=0;i<TS;i++)for(j=0;j<RS;j++){var a=i*(RS+1)+j,b=a+RS+1;idx.push(a,b,a+1,b,b+1,a+1)}
       g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(idx);var m=new T.Mesh(g,mat);m.frustumCulled=false;m.userData.rad=rad;return m}
-    var jacketMat=new T.MeshPhysicalMaterial({map:printTex,roughness:.36,metalness:0,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:.75});
+    var jacketMat=new T.MeshPhysicalMaterial({map:printTex,roughness:.5,metalness:0,clearcoat:.45,clearcoatRoughness:.32,envMapIntensity:.85});
     var jacket=makeTube(RAD,jacketMat);scene.add(jacket);
     /* the current: a glowing sleeve over the cable with bright pulses running along it */
     var glowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
@@ -547,9 +547,13 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
       return function(t){var s=t*tot,k=1;while(k<pts.length-1&&L[k]<s)k++;var u=(s-L[k-1])/(L[k]-L[k-1]||1),a=pts[k-1],b=pts[k];return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||0)+((b[2]||0)-(a[2]||0))*u]}}
     function shapes(){var P=portrait,cx=P?0:.5,cy=P?.45:.02,sx=P?.62:.3,sy=P?.3:.5;
       return [
-        /* 0: a tangled mess of wire (the before): it comes in from off screen and knots up */
-        sample(function(t){if(t<.12){var u=t/.12;return [cx+.9*(1-u)+.3*sx*u,cy-1.5*(1-u)-.4*sy*u,0]}
-          var u=(t-.12)/.88,a=u*Math.PI*5.2;return [cx+sx*(Math.cos(a)*.95+.45*Math.cos(2.3*a+.6))*(1-.25*u),cy+sy*(Math.sin(a)*1.05+.4*Math.sin(1.7*a))*(1-.2*u),1.2*Math.sin(2.1*a+.4)]}),
+        /* 0: a loose coil of cable, like one fresh out of the box; the stripped end hangs out the front */
+        sample(function(t){var T0=.12,T1=.86,TURNS=3,ry=sy*.34,rw=ry*H,nl=Math.hypot(.9,rw),ny=.9/nl,nz=-rw/nl;
+          function coil(u){var a=-Math.PI/2+u*Math.PI*2*TURNS,r=1+.025*Math.sin(u*11),o=(u-.5)*TURNS*.34;
+            return [cx+(u-.5)*.12*sx+Math.cos(a)*sx*.8*r,cy+Math.sin(a)*ry*r+ny*o/H,Math.sin(a)*.9*r+nz*o]}
+          if(t<T0){var u=t/T0,s0=coil(0);return P?[s0[0]+1.3*(1-u),s0[1]-.25*(1-u)*(1-u),s0[2]*u]:[s0[0]+.4*(1-u),s0[1]-1.6*(1-u),s0[2]*u]}
+          if(t<T1)return coil((t-T0)/(T1-T0));
+          var u=(t-T1)/(1-T1),e=coil(1);return [e[0]-.42*sx*u*1.6,e[1]-.05*sy*u-.55*sy*u*u,e[2]+.9*u]}),
         /* 1: straight and clean (the after) */
         sample(function(t){return [-1.3+2.6*t,P?-.5:-.48,.12*Math.sin(t*6.28)]}),
         /* 2: a lightning bolt */
@@ -579,9 +583,9 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
         if(l>1e-4){tmp.divideScalar(l);var th=Math.acos(clamp(tan[j-1].dot(tan[j]),-1,1));q.setFromAxisAngle(tmp,th);nor[j].applyQuaternion(q)}
         bin[j].crossVectors(tan[j],nor[j]).normalize()}}
     function fill(mesh,twist){var P=mesh.geometry.attributes.position.array,Nn=mesh.geometry.attributes.normal.array,r=mesh.userData.rad;
-      for(var j=0;j<=TS;j++){for(var k=0;k<=RS;k++){var a=k/RS*Math.PI*2+twist,cs=Math.cos(a),sn=Math.sin(a),o=(j*(RS+1)+k)*3;
-        var nx=cs*nor[j].x+sn*bin[j].x,ny=cs*nor[j].y+sn*bin[j].y,nz=cs*nor[j].z+sn*bin[j].z;
-        P[o]=pts[j].x+nx*r;P[o+1]=pts[j].y+ny*r;P[o+2]=pts[j].z+nz*r;Nn[o]=nx;Nn[o+1]=ny;Nn[o+2]=nz}}
+      for(var j=0;j<=TS;j++){for(var k=0;k<=RS;k++){var a=k/RS*Math.PI*2+twist,cs=Math.cos(a),sn=Math.sin(a),o=(j*(RS+1)+k)*3,ps=sn*OV,ncs=cs*OV,nl=Math.hypot(ncs,sn);ncs/=nl;var nsn=sn/nl;
+        P[o]=pts[j].x+(cs*nor[j].x+ps*bin[j].x)*r;P[o+1]=pts[j].y+(cs*nor[j].y+ps*bin[j].y)*r;P[o+2]=pts[j].z+(cs*nor[j].z+ps*bin[j].z)*r;
+        Nn[o]=ncs*nor[j].x+nsn*bin[j].x;Nn[o+1]=ncs*nor[j].y+nsn*bin[j].y;Nn[o+2]=ncs*nor[j].z+nsn*bin[j].z}}
       mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.attributes.normal.needsUpdate=true}
 
     function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
@@ -608,9 +612,9 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
         var k=(reduce||first)?1:1-Math.pow(.002,dt);cur[j][0]+=(tx-cur[j][0])*k;cur[j][1]+=(ty-cur[j][1])*k;cur[j][2]+=(tz-cur[j][2])*k;
         var wob=reduce?0:.03*Math.sin(tt*.9+j*.8);cp[j].set(cur[j][0]*W+wob,cur[j][1]*H+wob*.6,cur[j][2])}
       first=false;
-      frames();fill(jacket,reduce?0:tt*.12);fill(sleeve,0);
+      frames();fill(jacket,0);fill(sleeve,0);
       var len=curve.getLength();glowMat.uniforms.len.value=len;printTex.repeat.set(len/12,1);
-      boost*=Math.pow(.25,dt);glowMat.uniforms.amp.value=.75+boost*1.1;if(!reduce)glowMat.uniforms.t.value+=dt*(1+boost*2.2);
+      boost*=Math.pow(.25,dt);glowMat.uniforms.amp.value=.12+boost*1.2;if(!reduce)glowMat.uniforms.t.value+=dt*(1+boost*2.2);
       /* the stripped end rides the last point, pointing along the cable */
       endG.position.copy(pts[TS]);q.setFromUnitVectors(tmp2.set(0,1,0),tan[TS]);endG.quaternion.copy(q);endG.updateMatrixWorld(true);
       if(!reduce&&Math.random()<dt*(.7+boost*6)){var tip=endTip();spark(tip[0],tip[1],2+Math.round(boost*4),1)}
