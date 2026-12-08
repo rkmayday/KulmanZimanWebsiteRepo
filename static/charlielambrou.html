@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charlie Lambrou | Ziman Sites</title>
+<meta name="description" content="Charlie Lambrou, Head of Client Relations at Ziman Sites. His page is coming soon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+/* Charlie Lambrou's page (Dec 8): a placeholder until his real page is made. His LinkedIn banner links here. Kept out of search for now. */
+:root{--bk:#050608;--wh:#f4f3ef;--mut:#8b8f99;--navy:#0b1a4a;--navy2:#1d3a8f;--line:rgba(244,243,239,.12)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bk);color:var(--wh);font:400 17px/1.6 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+.top,.main,.foot{width:min(1100px,100%);margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:24px}
+.brand{display:flex;align-items:center;gap:.55em;font-weight:600;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.brand b{font-weight:800;letter-spacing:-.04em}
+.top a.back{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+.top a.back:hover{color:var(--wh)}
+.main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:60px}
+.k{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.k i{width:8px;height:8px;border-radius:50%;background:#4d7cff;box-shadow:0 0 0 0 rgba(77,124,255,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(77,124,255,0)}100%{box-shadow:0 0 0 0 rgba(77,124,255,0)}}
+h1{margin:22px 0 0;font-weight:700;font-size:clamp(3.2rem,11vw,8.5rem);letter-spacing:-.05em;line-height:.9}
+h1 span{display:block;color:var(--mut)}
+.role{margin-top:26px;font-size:clamp(1.1rem,2vw,1.4rem);color:#d6d7db}
+.soon{margin-top:44px;display:flex;align-items:center;gap:14px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:var(--navy);max-width:560px}
+.soon p{margin:0;font-size:16px;color:#d9dcea}
+.soon b{color:#fff;font-weight:600}
+.caret{display:inline-block;width:2px;height:1.05em;background:#fff;vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 15px 'Inter Tight',sans-serif;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.btn.w{background:var(--wh);color:var(--bk)}
+.btn.w:hover{transform:translateY(-2px)}
+.btn.o{box-shadow:inset 0 0 0 1.5px rgba(244,243,239,.35)}
+.btn.o:hover{background:rgba(244,243,239,.08);transform:translateY(-2px)}
+.foot{border-top:1px solid var(--line);padding-top:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--wh)}
+@media (prefers-reduced-motion:reduce){.k i,.caret{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><b>ZS</b> Ziman Sites</a>
+  <a class="back" href="/">Back to site</a>
+</header>
+<main class="main">
+  <p class="k"><i></i>Ziman Sites team</p>
+  <h1>Charlie<span>Lambrou.</span></h1>
+  <p class="role">Head of Client Relations at Ziman Sites</p>
+  <div class="soon"><p><b>Charlie's page is coming soon</b><span class="caret" aria-hidden="true"></span><br>In the meantime, see what we build or get in touch.</p></div>
+  <div class="btns">
+    <a class="btn w" href="/portfolio">See our work</a>
+    <a class="btn o" href="/about">About Ziman Sites</a>
+  </div>
+</main>
+<footer class="foot"><span>© 2026 Ziman Sites</span><a href="/">zimansites.com</a></footer>
+</body>
+</html>
