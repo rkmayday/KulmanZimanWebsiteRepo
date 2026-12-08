@@ -65,7 +65,8 @@ FORBES = "https://www.forbes.com/sites/ianshepherd/2026/09/22/creators-changed-h
 
 chips = "".join(f'<button type="button" class="chip{" on" if i in (0, 6, 8) else ""}" aria-pressed="{"true" if i in (0, 6, 8) else "false"}">{t}</button>' for i, t in enumerate(TALENT))
 steps = "".join(f'<li class="st" style="--i:{i}"><span class="sn">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS))
-marq = "".join(f"<span>{t}</span><i></i>" for t in TALENT[:14])
+MARQ = ["Street interviews"] + TALENT[:7] + ["Podcasts"] + TALENT[7:14]
+marq = "".join(f"<span>{t}</span><i></i>" for t in MARQ)
 
 
 import re as _re
@@ -87,7 +88,32 @@ def _letters():
     paths = "".join(f'<path class="lt" style="--i:{k}" fill-rule="evenodd" d="{"".join(g[2])}"/>' for k, g in enumerate(groups))
     return f'<svg class="mark" viewBox="{vb}" width="556" height="78" role="img" aria-label="LAMENEE">{paths}</svg>'
 LETTERS_SVG = _letters()
-TAG_HTML = "".join(f'<span class="tw" aria-hidden="true"><i style="--w:{k}">{w}</i></span> ' for k, w in enumerate("We Bring Your Brand To Life.".split())).strip()
+SWAP = ["Brand", "Business", "Product", "Story", "Vision"]
+SWAP_HTML = '<span class="swap" id="swap">' + "".join(f'<span{" class=on" if k == 0 else ""}>{w}</span>' for k, w in enumerate(SWAP)) + '</span>'
+TAG_HTML = "".join(f'<span class="tw{" tsw" if w == "Brand" else ""}" aria-hidden="true"><i style="--w:{k}">{SWAP_HTML if w == "Brand" else w}</i></span> '
+                   for k, w in enumerate("We Bring Your Brand To Life.".split())).strip()
+
+# Dec 8 call: the "Gone viral" carousel. Their own YouTube Shorts with famous faces. The LAMENEE team can swap any of these
+# for their own top 10: change the id (and title), then save the poster from i.ytimg.com/vi/<id>/oardefault.jpg as
+# static/preview/lamenee-img/reels/<id>.webp (400x711).
+VIDS = [("kaPQOvgOYGQ", "Julius Erving and Dennis Rodman"),
+        ("X5fJNGTFiHc", "Rocky vs Drago, part 2"),
+        ("4hmmSLu5h-E", "DJ X, the voice of Spotify"),
+        ("wCloH0heoMs", "Paul O'Neill's funniest Yankees teammate"),
+        ("88FllZ1O4mg", "SteveWillDoIt"),
+        ("7ymzIUAxil4", "Who's the messiest on the Knicks?"),
+        ("TCjqb6pRLSo", "Dennis Rodman in Crocs"),
+        ("udSaQFCSLdE", "Could Dolph Lundgren make it in the UFC?"),
+        ("ur9Lcs9_h-I", "Would Dennis Rodman dominate today's NBA?"),
+        ("uBa3-YG0EB4", "Julius Erving and Nate Archibald")]
+VIDS_HTML = "".join(f'<div class="vc" role="button" tabindex="0" data-v="{v}" aria-label="Play: {t}"><img src="/preview/lamenee-img/reels/{v}.webp" alt="" loading="lazy" width="400" height="711">'
+                    f'<span class="vn">{k + 1:02d}</span><span class="vt">{t}</span><span class="vp" aria-hidden="true"></span></div>' for k, (v, t) in enumerate(VIDS))
+FSTEP_LIST = [("Strategy", "What to post, where and why"), ("Ideation", "Ideas built around your brand"), ("Scripting", "Shoots ready to film"),
+              ("Talent", "The right faces for each idea"), ("Filming", "Photo, video, drone and podcast"), ("Editing", "Cut for every platform"),
+              ("Delivery", "Ready to post, with hooks, captions and thumbnails"), ("Analytics", "What sells, fed into the next round")]
+FSTEPS = "".join(f'<div class="fstep"><b>{t}</b><span>{d}</span></div>' for t, d in FSTEP_LIST)
+BUDGET = ["Not sure yet", "Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+"]
+BUDGET_OPTS = "".join(f"<option>{b}</option>" for b in BUDGET)
 
 HTML = f'''<!doctype html>
 <html lang="en">
@@ -125,7 +151,7 @@ h2 em,h1 em{{font-style:italic}}
 @media (max-width:760px){{.nav ul{{display:none}}}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{{height:166svh;position:relative}}
+.hero{{height:100svh;position:relative}}
 .hero .pin{{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}}
 .wall{{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;contain:layout style}}
@@ -165,7 +191,7 @@ h2 em,h1 em{{font-style:italic}}
 .nums .k{{color:rgba(246,239,232,.55)}}
 .ng{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px;position:relative}}
 /* a soft warm light that breathes behind the big number (the rose cursor spotlight is off here) */
-.lead{{position:relative}}.lead::before{{content:"";position:absolute;left:-12%;top:-30%;width:120%;aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,226,200,.16),rgba(246,226,200,.05) 55%,transparent 75%);animation:breathe 6s ease-in-out infinite alternate}}
+.lead{{position:relative}}
 @keyframes breathe{{from{{transform:scale(.92);opacity:.7}}to{{transform:scale(1.06);opacity:1}}}}
 .lead b{{background:linear-gradient(180deg,#fff 0%,#f6efe8 55%,#cdbfae 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .nums::before{{display:none!important}}
@@ -188,7 +214,7 @@ h2 em,h1 em{{font-style:italic}}
 .phil p.s{{max-width:560px;color:var(--mut);margin:34px 0 0}}
 /* build your crew */
 .crew{{background:var(--cream2);padding:120px 0}}
-.crew .g{{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}}
+.crew .g{{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}}
 .chips{{display:flex;flex-wrap:wrap;gap:10px}}
 .chip{{font:500 14px var(--sans);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}}
 .chip:hover{{transform:translateY(-2px);border-color:var(--ink)}}
@@ -333,7 +359,7 @@ h2 em,h1 em{{font-style:italic}}
 .cta h2{{max-width:16ch;margin:18px auto 0}}
 .cta form{{max-width:620px;margin:46px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}}
 .cta label{{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}}
-.cta input,.cta textarea{{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}}
+.cta input,.cta textarea,.cta select{{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}}
 .cta .full{{grid-column:1/-1}}.cta textarea{{min-height:120px;resize:vertical}}
 .cta .btn{{justify-self:start}}.cta .sent{{grid-column:1/-1;margin:0;color:var(--ink);font:300 1.3rem var(--serif);font-style:italic}}
 .cta .note{{grid-column:1/-1;margin:0;font-size:12px;color:var(--mut)}}
@@ -357,7 +383,7 @@ h2 em{{color:var(--rose)}}.studio h2 em,.nums h2 em{{color:var(--rose2)}}
 
 /* fancy type: paragraphs in the serif, labels stay in the thin caps; headings rise in letter by letter */
 p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{{font-family:var(--serif);font-weight:500;font-size:1.12em}}
-.cta input,.cta textarea{{font-family:var(--serif);font-size:19px}}
+.cta input,.cta textarea,.cta select{{font-family:var(--serif);font-size:19px}}
 h2{{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}}
 h2 .ch2{{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}}
 h2.in .ch2,h2.rv.in .ch2{{opacity:1;transform:none;filter:none}}
@@ -457,7 +483,6 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
 .trust .tb{{margin:0;color:rgba(246,239,232,.55)}}
 .nvimg{{height:clamp(26px,3vw,36px);width:auto;filter:brightness(0) invert(1);opacity:.92}}
 .press{{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 24px;border-radius:18px;border:1px solid rgba(246,239,232,.14);text-decoration:none;color:var(--cream);transition:border-color .3s,background .3s}}
-.press:hover{{border-color:var(--rose2);background:rgba(246,239,232,.04)}}
 .press .pf{{font:600 1.9rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}}
 .press .pt{{flex:1;font:400 1.2rem/1.3 var(--serif);color:rgba(246,239,232,.8)}}
 .press .pa{{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose2)}}
@@ -488,6 +513,57 @@ html.seen:has(.hero) .nav{{animation-delay:.3s}}
 html.blend-on,html.blend-on *{{cursor:none!important}}
 html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]){{cursor:text!important}}
 @media (hover:none),(pointer:coarse){{.blend-cursor{{display:none}}}}
+/* Dec 8 call */
+/* the changing word in the tagline (like Sports Culture's headline): its box eases to each word's width */
+.swap{{display:inline-grid;vertical-align:top;justify-items:start;color:var(--rose);transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+.swap span{{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(55%) skewY(5deg);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}}
+.swap span.on{{opacity:1;transform:none}}
+.swap span.out{{opacity:0;transform:translateY(-55%) skewY(-5deg)}}
+@media (prefers-reduced-motion:reduce){{.swap span{{transition:none}}}}
+/* what we do: a sliding row of the same cards as the opening wall */
+.phil{{padding-bottom:0}}
+.cardrow{{margin-top:64px;padding-bottom:110px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}}
+.cr-t{{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}}
+.cardrow .reel{{width:clamp(150px,15vw,210px);box-shadow:none}}
+.cardrow .reel .w{{font-size:clamp(1.3rem,1.9vw,1.75rem)}}
+.cardrow.off .cr-t,.cardrow.off .reel .bar i{{animation-play-state:paused}}
+/* gone viral: their real videos, tap to play */
+.vids{{background:var(--ink);color:var(--cream);padding:120px 0 110px;overflow:hidden}}
+.vids .k{{color:rgba(246,239,232,.55)}}.vids h2 em{{color:var(--rose2)}}
+.vids p.s{{color:rgba(246,239,232,.7);max-width:520px;margin:22px 0 0}}
+.vh{{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}}
+.vnav{{display:flex;gap:10px;flex:none}}
+.vb{{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,239,232,.3);background:transparent;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}}
+.vb:hover{{background:var(--cream);color:var(--ink);border-color:var(--cream)}}
+.vb svg{{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}}
+.vrow{{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:46px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px));scroll-padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px))}}
+.vrow::-webkit-scrollbar{{display:none}}
+.vc{{position:relative;flex:none;width:clamp(210px,22vw,280px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:0;padding:0;background:#1c1916;color:#f6efe8;cursor:pointer;scroll-snap-align:start;text-align:left;font:inherit}}
+.vc img,.vc iframe{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;border:0}}
+.vc::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,transparent 60%,rgba(0,0,0,.75));pointer-events:none;transition:opacity .3s}}
+.vn{{position:absolute;z-index:1;left:16px;top:16px;font:500 11px var(--sans);letter-spacing:.2em}}
+.vt{{position:absolute;z-index:1;left:16px;right:16px;bottom:18px;font:300 1.45rem/1.08 var(--serif);font-style:italic}}
+.vp{{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;translate:-50% -50%;border-radius:50%;background:rgba(246,239,232,.92);transition:transform .35s cubic-bezier(.2,.8,.2,1)}}
+.vp::after{{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #0b0b0b;border-top:11px solid transparent;border-bottom:11px solid transparent}}
+@media (hover:hover){{.vc:hover .vp{{transform:scale(1.1)}}}}
+.vc.on::after,.vc.on .vn,.vc.on .vt,.vc.on .vp{{display:none}}
+@media (max-width:760px){{.vb{{width:44px;height:44px}}.vc{{width:68vw}}}}
+/* complete flexibility: steps, like Sports Culture's production playbook */
+.fsteps{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;margin-top:56px;counter-reset:fs}}
+.fstep{{position:relative;padding:26px 18px 0 0}}
+.fstep::before{{counter-increment:fs;content:"0" counter(fs);display:block;font:500 11px var(--sans);letter-spacing:.2em;color:var(--rose);margin-bottom:14px}}
+.fstep::after{{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--rose),rgba(180,35,60,.12))}}
+.fstep b{{display:block;font:400 1.7rem/1.1 var(--serif)}}
+.fstep span{{display:block;margin-top:6px;color:var(--mut);font:400 1.05rem/1.35 var(--serif)}}
+.flex .two{{margin-top:70px;gap:22px 60px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.opt2h{{border-top:1px solid var(--line);padding-top:26px}}
+.opt2h .k{{color:var(--rose)}}.opt2h h3{{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;margin:12px 0 12px}}.opt2h p:not(.k){{margin:0;color:var(--mut)}}
+.fbtn{{margin-top:40px}}
+@media (max-width:860px){{.fsteps{{grid-template-columns:1fr 1fr;gap:30px 18px}}}}
+@media (max-width:760px){{.flex .two{{grid-template-columns:1fr}}}}
+.cta select{{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink);-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}}
 </style>
 </head>
 <body>
@@ -502,8 +578,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
     <div class="front">
       <h1 class="hmark">{LETTERS_SVG}<span class="uline" aria-hidden="true"></span></h1>
       <p class="tag" aria-label="We Bring Your Brand To Life.">{TAG_HTML}</p>
-      <p class="line">Social media content that goes viral, <b>and makes your sales skyrocket.</b></p>
-      <div class="acts"><a class="btn" href="/preview/lamenee-contact#packages">See our packages</a><a class="btn ghost" href="#what">What we do</a></div>
+      <div class="acts"><a class="btn" href="#contact">Work with us</a><a class="btn ghost" href="#what">What we do</a></div>
     </div>
     <i class="cue" aria-hidden="true"></i>
   </div>
@@ -514,13 +589,18 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 <section class="phil" id="what"><div class="wrap">
   <p class="k rv">What we do</p>
   <p class="big" id="big">We don't just make your brand go viral. We make your sales skyrocket.</p>
-  <p class="s rv">LAMENEE is a full service social media content agency. We plan, film, edit and deliver your content with our own team and talent. Our goal isn't simply to create content. It's to capture attention, build an audience, and turn that attention into customers.</p>
-  <div class="wwd">
-    <div class="wd2 rv">{icon("film")}<h3>We create</h3><p>Short form videos, cinematic videos, podcasts and photo shoots, every month.</p></div>
-    <div class="wd2 rv">{icon("people")}<h3>We cast</h3><p>Models, creators, actors, comedians and influencers, matched to your brand.</p></div>
-    <div class="wd2 rv">{icon("chart")}<h3>We grow</h3><p>Strategy, hooks, captions, SEO and analytics, built to turn views into sales.</p></div>
-  </div>
-</div></section>
+  <p class="s rv">LAMENEE is a full service social media content agency. We plan, ideate, film, edit and deliver your content with our own team and talent. Our goal isn't simply to create content. It's to capture attention, build an audience, and turn that attention into customers.</p>
+</div>
+  <div class="cardrow rv" aria-hidden="true"><div class="cr-t" id="crt"></div></div>
+</section>
+
+<section class="vids" id="videos"><div class="wrap">
+  <div class="vh"><div><p class="k rv">Gone viral</p><h2 class="rv">Our top <em>ten.</em></h2></div>
+    <div class="vnav rv"><button type="button" class="vb" data-d="-1" aria-label="Previous videos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="vb" data-d="1" aria-label="Next videos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <p class="s rv">Some of the videos we made that went viral, with names you'll know. Tap one to play it.</p>
+</div>
+<div class="vrow" id="vrow">{VIDS_HTML}</div>
+</section>
 
 <section class="nums" aria-label="LAMENEE in numbers"><div class="wrap">
   <p class="k rv">LAMENEE in numbers</p>
@@ -532,8 +612,8 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
       <div class="row rv"><b data-n="8">8</b><span>steps, from strategy to analytics</span></div>
     </div>
   </div>
-  <div class="trust rv"><p class="k">Trusted by</p>{NOVIG}<p class="k tb">and ten other brands</p></div>
-  <a class="press rv" href="{FORBES}" target="_blank" rel="noopener"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes</span><span class="pa" aria-hidden="true">Read</span></a>
+  <div class="trust rv"><p class="k">Trusted by</p>{NOVIG}<p class="k tb">and many other brands</p></div>
+  <div class="press rv"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes</span></div>
 </div></section>
 
 <section class="crew" id="crew"><div class="wrap">
@@ -542,41 +622,24 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   <div class="g">
     <div class="rv"><p style="margin:0 0 22px;color:var(--mut);max-width:520px">Every client gets a dedicated team. Tap the roles your brand needs and we shape the team around you.</p>
       <div class="chips" id="chips">{chips}</div></div>
-    <aside class="card rv" aria-live="polite"><p class="k">Your LAMENEE crew</p><p class="n" id="cn">3</p><p style="margin:0;opacity:.7" id="cl">roles on your team</p><ul id="cul"></ul>
-      <p class="one" id="one">One point of contact for all of it.</p></aside>
   </div>
 </div></section>
 
-<section class="proc" id="process"><div class="pp"><div class="wrap pg">
-  <div class="pl"><p class="k">A full takeover, start to finish</p><h2>Watch us <em>take it over.</em></h2>
-    <ol class="steps" id="steps">{steps}</ol><div class="bar8"><i></i></div></div>
-  <div class="phone" aria-hidden="true"><div class="scr">
-    <div class="sc on"><p class="hd">01 · Strategy</p><p class="tt">Your social plan</p>
-      <div class="ck" style="--d:0"><b></b>Who you are talking to</div><div class="ck" style="--d:1"><b></b>What to post, and where</div>
-      <div class="ck" style="--d:2"><b></b>How often</div><div class="ck" style="--d:3"><b></b>What success looks like</div></div>
-    <div class="sc"><p class="hd">02 · Brainstorm</p><p class="tt">Ideas on the wall</p><div class="notes"><div class="nt" style="--d:0;--r:-6deg;background:#0b0b0b;color:#f6efe8;left:4%;top:2%">Street series</div><div class="nt" style="--d:1;--r:5deg;background:#ffffff;color:#0b0b0b;left:40%;top:14%">Founder POV</div><div class="nt" style="--d:2;--r:-3deg;background:#e8ddd1;color:#0b0b0b;left:8%;top:36%">Comedy skit</div><div class="nt" style="--d:3;--r:7deg;background:#1c1916;color:#efe5da;left:38%;top:52%">Behind the scenes</div><div class="nt" style="--d:4;--r:-8deg;background:#ffffff;color:#0b0b0b;left:10%;top:70%">LIVE Q&A</div></div></div>
-    <div class="sc"><p class="hd">03 · Scripting</p><p class="tt">Ready to shoot</p><div class="scrip"><p class="sl" style="--d:0">EXT. CITY SIDEWALK - DAY</p><p class="" style="--d:1">HOST stops a stranger.</p><p class="ch" style="--d:2">HOST</p><p class="" style="--d:3">What's the one app you</p><p class="" style="--d:4">can't live without?</p><p class="ch" style="--d:5">STRANGER</p><p class="" style="--d:6">Honestly? ...</p></div></div>
-    <div class="sc"><p class="hd">04 · Talent</p><p class="tt">Casting the crew</p><div class="cards"><div class="cd" style="--d:0;--bg:#0b0b0b;--fg:#f6efe8;z-index:0"><span>On camera</span><b>Host</b></div><div class="cd" style="--d:1;--bg:#e8ddd1;--fg:#0b0b0b;z-index:1"><span>Sketch</span><b>Comedian</b></div><div class="cd" style="--d:2;--bg:#ffffff;--fg:#0b0b0b;z-index:2"><span>Campaign</span><b>Model</b></div></div></div>
-    <div class="sc dk"><p class="hd">05 · Filming</p><div class="vf"><span class="gr"></span><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="fo"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="sp">4K · 60 FPS</span></div></div>
-    <div class="sc dk"><p class="hd">06 · Editing</p><p class="tt">The cut</p><div class="pv"></div><div class="tl"><div class="tr2"><i style="--c:#f6efe8;--f:3"></i><i style="--c:#cbbfae;--f:2"></i><i style="--c:#f6efe8;--f:4"></i></div><div class="tr2"><i style="--c:#8f8172;--f:2"></i><i style="--c:#5a5047;--f:3"></i><i style="--c:#8f8172;--f:3"></i></div><div class="tr2"><i style="--c:#3a332c;--f:5"></i><i style="--c:#3a332c;--f:3"></i></div><span class="ph"></span></div></div>
-    <div class="sc"><p class="hd">07 · Delivery</p><p class="tt">This month</p><div class="cal"><i></i><i class="p" style="--d:0"></i><i></i><i class="p" style="--d:1"></i><i class="p" style="--d:2"></i><i></i><i></i><i></i><i class="p" style="--d:3"></i><i></i><i class="p" style="--d:4"></i><i></i><i class="p" style="--d:5"></i><i></i><i></i><i class="p" style="--d:6"></i><i></i><i class="p" style="--d:7"></i><i></i><i class="p" style="--d:8"></i><i></i><i></i><i class="p" style="--d:9"></i><i></i><i class="p" style="--d:10"></i><i></i><i class="p" style="--d:11"></i><i></i></div><div class="toast">Ready to post, every day</div></div>
-    <div class="sc dk"><p class="hd">08 · Analytics</p><p class="tt">What's working</p><div class="ch"><svg viewBox="0 0 260 120"><path d="M2 110 C40 100 60 96 90 82 S140 70 165 52 S215 30 258 8"/></svg></div><div class="bars"><i style="--d:0;--h:28%"></i><i style="--d:1;--h:36%"></i><i style="--d:2;--h:33%"></i><i style="--d:3;--h:48%"></i><i style="--d:4;--h:52%"></i><i style="--d:5;--h:61%"></i><i style="--d:6;--h:70%"></i><i style="--d:7;--h:84%"></i></div></div>
-  </div></div>
-</div></div></section>
-
 <section class="formats"><div class="wrap g">
   <div><p class="k rv">Not one format</p><h2 class="rv">Every format, <em>one team.</em></h2>
-    <p class="s rv">LAMENEE isn't just street content. It's the whole package: the right format for every goal, all made by one team.</p></div>
+    <p class="s rv">LAMENEE brings every format under one roof. With one team, one vision, and execution built around your goals.</p></div>
   <div class="fg rv" id="fg">{TILES}</div></div>
 </div></section>
 
 <section class="flex"><div class="wrap">
   <p class="k rv">Complete flexibility</p>
   <h2 class="rv">All of it, or <em>just one piece.</em></h2>
+  <div class="fsteps rv">{FSTEPS}</div>
   <div class="two">
-    <div class="opt main rv"><p class="k">Our core service · Monthly packages</p><h3>Your whole content team</h3><p>Strategy, scripting, talent, filming, editing, hooks, captions and thumbnails, SEO optimization and analytics, without the overhead of building a team in house.</p><a class="btn" href="/preview/lamenee-contact#packages">Compare packages</a></div>
-    <div class="opt rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, a photo shoot, SEO optimization, or hooks, captions and thumbnails. We fit around your business.</p></div>
+    <div class="opt2h rv"><p class="k">Our core service</p><h3>Your whole content team</h3><p>Strategy, ideation, scripting, talent, filming, editing, hooks, captions and thumbnails, SEO optimization and analytics, without the overhead of building a team in house.</p></div>
+    <div class="opt2h rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, a photo shoot, SEO optimization, or hooks, captions and thumbnails. We fit around your business.</p></div>
   </div>
+  <a class="btn rv fbtn" href="#contact">Work with us</a>
 </div></section>
 
 <section class="cta" id="contact"><div class="wrap">
@@ -585,7 +648,8 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   <form id="form" class="rv" novalidate>
     <label>Name<input name="name" required autocomplete="name"></label>
     <label>Company<input name="company" autocomplete="organization"></label>
-    <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Monthly budget<select name="budget">{BUDGET_OPTS}</select></label>
     <label class="full">What does your brand need?<textarea name="msg"></textarea></label>
     <button class="btn" type="submit">Send</button>
     <p class="sent" role="status" aria-live="polite"></p>
@@ -601,36 +665,43 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{threshold:.18}});$$('.rv').forEach(function(el){{io.observe(el)}});
   /* the hero line cycles through everything they take off your plate */
   /* the wall of reels: their kinds of work, black, cream and white screens */
-  var R=[['Comedy sketch','Comedians'],['Street interview','On the street'],['Drone shot','Aerial'],['Podcast clip','Our studio'],['Product shoot','Photography'],['Behind the scenes','Production'],['TikTok LIVE','Live now'],['Cinematic video','Videography'],['Model campaign','Talent'],['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production']],
+  /* the wall of reels: street interviews and podcasts come up about 1.5x as often as each other kind (Dec 8 call) */
+  var R=[['Street interview','On the street'],['Comedy sketch','Comedians'],['Drone shot','Aerial'],['Product shoot','Photography'],['Podcast clip','Our studio'],
+         ['Behind the scenes','Production'],['TikTok LIVE','Live now'],['Cinematic video','Videography'],['Model campaign','Talent'],['Street interview','Man on the street'],
+         ['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production'],['Podcast','Full episode'],['Comedy sketch','Comedians'],
+         ['Drone shot','Aerial'],['Product shoot','Photography'],['Street interviews','New episode'],['Behind the scenes','Production'],['TikTok LIVE','Live now'],
+         ['Cinematic video','Videography'],['Model campaign','Talent'],['Podcast clip','Guest drop'],['Creator collab','Influencers'],['Day in the life','Series'],['The edit','Post production']],
       C=[['#0b0b0b','#f6efe8'],['#f6efe8','#0b0b0b'],['#ffffff','#0b0b0b'],['#1c1916','#efe5da'],['#e8ddd1','#0b0b0b'],['#2b2622','#f6efe8']],
       IC='<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></span>',
       wall=$('#wall'),small=innerWidth<760,cols=small?4:7,per=small?6:7,html='';
-  for(var c=0;c<cols;c++){{var col='';for(var k=0;k<per;k++){{var n=(c*5+k*3)%R.length,cc=C[(c+k*2)%C.length],rec=(c+k)%4===0;
+  for(var c=0;c<cols;c++){{var col='';for(var k=0;k<per;k++){{var n=((c*per+k)*7)%R.length,cc=C[(c+k*2)%C.length],rec=(c+k)%4===0;
       col+='<div class="reel" style="--bg:'+cc[0]+';--fg:'+cc[1]+'"><span class="t'+(rec?' rec':'')+'">'+(rec?'Rec':R[n][1])+'</span><span class="w">'+R[n][0]+'</span><span class="bar"><i style="animation-delay:-'+(k*1.3)+'s"></i></span>'+IC+'</div>'}}
     html+='<div class="col" data-d="'+(34+(c%3)*8)+'" style="animation-duration:'+(34+(c%3)*8)+'s">'+col+col+'</div>'}}
   wall.innerHTML=html;
-  var hero=$('#hero'),veil=$('.veil'),front=$('.hero .front'),cue=$('.cue'),hpq=false,lastP=-1;
-  function hp(){{hpq=false;var r=hero.getBoundingClientRect(),p=reduce?0:Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
-    hero.classList.toggle('off',r.bottom<0);freeze(p>.01);if(Math.abs(p-lastP)<.001)return;lastP=p;var q=1-p;
-    wall.style.transform='rotateX('+(28*q).toFixed(2)+'deg) rotateZ('+(-11*q).toFixed(2)+'deg) scale('+(1.05+p*1.6).toFixed(3)+')';
-    veil.style.opacity=Math.max(0,1-p*1.6).toFixed(3);front.style.opacity=Math.max(0,1-p*2.2).toFixed(3);front.style.transform='translateY('+(-60*p).toFixed(1)+'px)';
-    if(cue)cue.style.opacity=Math.max(0,1-p*3).toFixed(3)}}
-  var frozen=false,cols=null;
-  function freeze(f){{if(f===frozen)return;frozen=f;cols=cols||[].slice.call(wall.children);
-    cols.forEach(function(c){{if(f){{var m=new DOMMatrix(getComputedStyle(c).transform);c.style.animation='none';c.style.transform='translate3d(0,'+m.m42.toFixed(1)+'px,0)';c._ty=m.m42}}
-      else{{var d=parseFloat(c.dataset.d)||38,fr=Math.min(.999,Math.max(0,-(c._ty||0)/(c.offsetHeight/2)));c.style.transform='';c.style.animation='';
-        if(getComputedStyle(c).animationDirection==='reverse')fr=1-fr;   /* even columns run backwards: their time is the mirror of their position */
-        c.style.animationDuration=d+'s';c.style.animationDelay=(-fr*d).toFixed(2)+'s'}}}})}}
+  /* no scroll effect on the wall (Dec 8 call): it just scrolls away; it pauses once it's off screen */
+  var hero=$('#hero'),hpq=false;
+  function hp(){{hpq=false;hero.classList.toggle('off',hero.getBoundingClientRect().bottom<0)}}
   function hpr(){{if(!hpq){{hpq=true;requestAnimationFrame(hp)}}}}
   hp();addEventListener('scroll',hpr,{{passive:true}});addEventListener('resize',hpr);
-  /* the light follows the pointer */
+  /* the changing word in the tagline */
+  var swp=$('#swap');if(swp){{var sws=[].slice.call(swp.children),si=0;
+    function sww(){{swp.style.width=sws[si].offsetWidth+'px'}}sww();addEventListener('resize',sww);(document.fonts?document.fonts.ready:Promise.resolve()).then(sww);
+    if(!reduce)setTimeout(function(){{setInterval(function(){{var a=sws[si];si=(si+1)%sws.length;var b=sws[si];a.classList.remove('on');a.classList.add('out');
+      setTimeout(function(){{a.classList.remove('out')}},500);b.classList.add('on');sww()}},1800)}},document.documentElement.classList.contains('seen')?800:2600)}}
+  /* what we do: the same cards as the wall, sliding past (paused off screen) */
+  var crt=$('#crt');if(crt){{var row='';for(var i=0;i<12;i++){{var n=(i*7+3)%R.length,cc=C[(i*5)%C.length],rec=i%5===2;
+      row+='<div class="reel" style="--bg:'+cc[0]+';--fg:'+cc[1]+'"><span class="t'+(rec?' rec':'')+'">'+(rec?'Rec':R[n][1])+'</span><span class="w">'+R[n][0]+'</span><span class="bar"><i style="animation-delay:-'+(i*1.1)+'s"></i></span>'+IC+'</div>'}}
+    crt.innerHTML=row+row;var crw=crt.parentNode;new IntersectionObserver(function(es){{crw.classList.toggle('off',!es[0].isIntersecting)}}).observe(crw)}}
+  /* gone viral: arrows page the row; tapping a video plays it (only one at a time) */
+  var vrow=$('#vrow');if(vrow){{
+    $$('.vb').forEach(function(b){{b.addEventListener('click',function(){{var c=vrow.querySelector('.vc');vrow.scrollBy({{left:(+b.dataset.d)*(c.offsetWidth+16)*(innerWidth<760?1:2),behavior:reduce?'auto':'smooth'}})}})}});
+    $$('.vc').forEach(function(c){{c.addEventListener('click',function(){{if(c.classList.contains('on'))return;
+      $$('.vc.on').forEach(function(o){{o.classList.remove('on');var f=o.querySelector('iframe');if(f)f.remove()}});
+      c.classList.add('on');c.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+c.dataset.v+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')}});c.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();c.click()}}}})}})}}
   /* the philosophy lights up word by word as you scroll */
   var big=$('#big');big.innerHTML=big.textContent.split(' ').map(function(w){{return '<span>'+w+'</span>'}}).join(' ');var ws=$$('#big span');
-  /* the process rail fills as you scroll */
-  var steps=$('#steps'),st=$$('.st'),scs=$$('.sc'),proc=$('#process'),lastAi=-1;
-  var tc=$('#tc'),tcs=0;setInterval(function(){{if(!$('.sc.dk.on .vf'))return;tcs++;var f=tcs%30,sec=Math.floor(tcs/30);tc.textContent='00:'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+':'+String(f).padStart(2,'0')}},1000/30);
   function onS(){{var r=big.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.4)));ws.forEach(function(s,i){{s.classList.toggle('on',reduce||i<p*ws.length*1.15)}});
-    var pr=document.getElementById('process').getBoundingClientRect(),q=Math.max(0,Math.min(1,-pr.top/(pr.height-innerHeight))),ai=Math.min(7,Math.floor(q*8));var ph=proc._ph||(proc._ph=document.querySelector('.phone')),b8=proc._b8||(proc._b8=document.querySelector('.bar8 i'));if(ph)ph.style.transform='perspective(1400px) rotateY('+(-12+q*24).toFixed(2)+'deg) rotateX(4deg)';if(b8)b8.style.transform='scaleX('+q.toFixed(4)+')';if(ai!==lastAi){{lastAi=ai;st.forEach(function(x,i){{x.classList.toggle('on',i===ai)}});scs.forEach(function(x,i){{x.classList.toggle('on',i===ai)}})}}}}
+}}
   var onQ=false;function onR(){{if(!onQ){{onQ=true;requestAnimationFrame(function(){{onQ=false;onS()}})}}}}
   onS();addEventListener('scroll',onR,{{passive:true}});addEventListener('resize',onR);
   /* numbers count up when they come into view */
@@ -641,11 +712,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   var fg=$('#fg'),fio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{fg.classList.add('in');fio.disconnect()}}}})}},{{threshold:.25}});fio.observe(fg);
   $$('.ft').forEach(function(t){{t.addEventListener('click',function(){{var o=!t.classList.contains('open');$$('.ft').forEach(function(x){{x.classList.remove('open')}});t.classList.toggle('open',o)}})}});
   /* build your crew */
-  var cn=$('#cn'),cl=$('#cl'),cul=$('#cul'),one=$('#one');
-  function crew(){{var on=$$('.chip.on');cn.textContent=on.length;cl.textContent=on.length===1?'role on your team':'roles on your team';
-    cul.innerHTML=on.map(function(c){{return '<li>'+c.textContent+'<small>LAMENEE</small></li>'}}).join('');
-    one.textContent=on.length?'One point of contact for all of it.':'Tap a role to start your crew.'}}
-  $$('.chip').forEach(function(c){{c.addEventListener('click',function(){{var o=!c.classList.contains('on');c.classList.toggle('on',o);c.setAttribute('aria-pressed',String(o));crew()}})}});crew();
+  $$('.chip').forEach(function(c){{c.addEventListener('click',function(){{var o=!c.classList.contains('on');c.classList.toggle('on',o);c.setAttribute('aria-pressed',String(o))}})}});
   /* contact (preview) */
   $('#form').addEventListener('submit',function(e){{e.preventDefault();var f=e.target;for(var i=0;i<f.elements.length;i++){{var el=f.elements[i];if((el.required&&!el.value.trim())||(el.type==='email'&&el.value&&!el.checkValidity())){{el.focus();el.reportValidity&&el.reportValidity();return}}}}
     var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v}});var o=f.querySelector('.sent');o.textContent='Sending...';

@@ -34,7 +34,7 @@ h2 em,h1 em{font-style:italic}
 @media (max-width:760px){.nav ul{display:none}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{height:166svh;position:relative}
+.hero{height:100svh;position:relative}
 .hero .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .wall{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;contain:layout style}
@@ -74,7 +74,7 @@ h2 em,h1 em{font-style:italic}
 .nums .k{color:rgba(246,239,232,.55)}
 .ng{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px;position:relative}
 /* a soft warm light that breathes behind the big number (the rose cursor spotlight is off here) */
-.lead{position:relative}.lead::before{content:"";position:absolute;left:-12%;top:-30%;width:120%;aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,226,200,.16),rgba(246,226,200,.05) 55%,transparent 75%);animation:breathe 6s ease-in-out infinite alternate}
+.lead{position:relative}
 @keyframes breathe{from{transform:scale(.92);opacity:.7}to{transform:scale(1.06);opacity:1}}
 .lead b{background:linear-gradient(180deg,#fff 0%,#f6efe8 55%,#cdbfae 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nums::before{display:none!important}
@@ -97,7 +97,7 @@ h2 em,h1 em{font-style:italic}
 .phil p.s{max-width:560px;color:var(--mut);margin:34px 0 0}
 /* build your crew */
 .crew{background:var(--cream2);padding:120px 0}
-.crew .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
+.crew .g{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font:500 14px var(--sans);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
 .chip:hover{transform:translateY(-2px);border-color:var(--ink)}
@@ -242,7 +242,7 @@ h2 em,h1 em{font-style:italic}
 .cta h2{max-width:16ch;margin:18px auto 0}
 .cta form{max-width:620px;margin:46px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 .cta label{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.cta input,.cta textarea{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+.cta input,.cta textarea,.cta select{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
 .cta .full{grid-column:1/-1}.cta textarea{min-height:120px;resize:vertical}
 .cta .btn{justify-self:start}.cta .sent{grid-column:1/-1;margin:0;color:var(--ink);font:300 1.3rem var(--serif);font-style:italic}
 .cta .note{grid-column:1/-1;margin:0;font-size:12px;color:var(--mut)}
@@ -266,7 +266,7 @@ h2 em{color:var(--rose)}.studio h2 em,.nums h2 em{color:var(--rose2)}
 
 /* fancy type: paragraphs in the serif, labels stay in the thin caps; headings rise in letter by letter */
 p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{font-family:var(--serif);font-weight:500;font-size:1.12em}
-.cta input,.cta textarea{font-family:var(--serif);font-size:19px}
+.cta input,.cta textarea,.cta select{font-family:var(--serif);font-size:19px}
 h2{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}
 h2 .ch2{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}
 h2.in .ch2,h2.rv.in .ch2{opacity:1;transform:none;filter:none}
@@ -366,7 +366,6 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 .trust .tb{margin:0;color:rgba(246,239,232,.55)}
 .nvimg{height:clamp(26px,3vw,36px);width:auto;filter:brightness(0) invert(1);opacity:.92}
 .press{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 24px;border-radius:18px;border:1px solid rgba(246,239,232,.14);text-decoration:none;color:var(--cream);transition:border-color .3s,background .3s}
-.press:hover{border-color:var(--rose2);background:rgba(246,239,232,.04)}
 .press .pf{font:600 1.9rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
 .press .pt{flex:1;font:400 1.2rem/1.3 var(--serif);color:rgba(246,239,232,.8)}
 .press .pa{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose2)}
@@ -397,6 +396,57 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 html.blend-on,html.blend-on *{cursor:none!important}
 html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]){cursor:text!important}
 @media (hover:none),(pointer:coarse){.blend-cursor{display:none}}
+/* Dec 8 call */
+/* the changing word in the tagline (like Sports Culture's headline): its box eases to each word's width */
+.swap{display:inline-grid;vertical-align:top;justify-items:start;color:var(--rose);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.swap span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(55%) skewY(5deg);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.swap span.on{opacity:1;transform:none}
+.swap span.out{opacity:0;transform:translateY(-55%) skewY(-5deg)}
+@media (prefers-reduced-motion:reduce){.swap span{transition:none}}
+/* what we do: a sliding row of the same cards as the opening wall */
+.phil{padding-bottom:0}
+.cardrow{margin-top:64px;padding-bottom:110px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cr-t{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.cardrow .reel{width:clamp(150px,15vw,210px);box-shadow:none}
+.cardrow .reel .w{font-size:clamp(1.3rem,1.9vw,1.75rem)}
+.cardrow.off .cr-t,.cardrow.off .reel .bar i{animation-play-state:paused}
+/* gone viral: their real videos, tap to play */
+.vids{background:var(--ink);color:var(--cream);padding:120px 0 110px;overflow:hidden}
+.vids .k{color:rgba(246,239,232,.55)}.vids h2 em{color:var(--rose2)}
+.vids p.s{color:rgba(246,239,232,.7);max-width:520px;margin:22px 0 0}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.vnav{display:flex;gap:10px;flex:none}
+.vb{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,239,232,.3);background:transparent;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.vb:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.vb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:46px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px));scroll-padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px))}
+.vrow::-webkit-scrollbar{display:none}
+.vc{position:relative;flex:none;width:clamp(210px,22vw,280px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:0;padding:0;background:#1c1916;color:#f6efe8;cursor:pointer;scroll-snap-align:start;text-align:left;font:inherit}
+.vc img,.vc iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;border:0}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,transparent 60%,rgba(0,0,0,.75));pointer-events:none;transition:opacity .3s}
+.vn{position:absolute;z-index:1;left:16px;top:16px;font:500 11px var(--sans);letter-spacing:.2em}
+.vt{position:absolute;z-index:1;left:16px;right:16px;bottom:18px;font:300 1.45rem/1.08 var(--serif);font-style:italic}
+.vp{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;translate:-50% -50%;border-radius:50%;background:rgba(246,239,232,.92);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vp::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #0b0b0b;border-top:11px solid transparent;border-bottom:11px solid transparent}
+@media (hover:hover){.vc:hover .vp{transform:scale(1.1)}}
+.vc.on::after,.vc.on .vn,.vc.on .vt,.vc.on .vp{display:none}
+@media (max-width:760px){.vb{width:44px;height:44px}.vc{width:68vw}}
+/* complete flexibility: steps, like Sports Culture's production playbook */
+.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;margin-top:56px;counter-reset:fs}
+.fstep{position:relative;padding:26px 18px 0 0}
+.fstep::before{counter-increment:fs;content:"0" counter(fs);display:block;font:500 11px var(--sans);letter-spacing:.2em;color:var(--rose);margin-bottom:14px}
+.fstep::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--rose),rgba(180,35,60,.12))}
+.fstep b{display:block;font:400 1.7rem/1.1 var(--serif)}
+.fstep span{display:block;margin-top:6px;color:var(--mut);font:400 1.05rem/1.35 var(--serif)}
+.flex .two{margin-top:70px;gap:22px 60px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt2h{border-top:1px solid var(--line);padding-top:26px}
+.opt2h .k{color:var(--rose)}.opt2h h3{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;margin:12px 0 12px}.opt2h p:not(.k){margin:0;color:var(--mut)}
+.fbtn{margin-top:40px}
+@media (max-width:860px){.fsteps{grid-template-columns:1fr 1fr;gap:30px 18px}}
+@media (max-width:760px){.flex .two{grid-template-columns:1fr}}
+.cta select{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink);-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -446,7 +496,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
 .cta2 h2 em{color:var(--rose2)}
 .cta2 .btn{background:var(--cream);color:var(--ink)}
-/* "Start a project" buttons: calm, no movement, just a color change on hover */
+/* "Work with us" buttons: calm, no movement, just a color change on hover */
 .btn.calm{transition:background .3s,color .3s}
 .btn.calm:hover{transform:none!important;box-shadow:none!important;background:#2b2622}
 .cta2 .btn.calm:hover,footer .btn.calm:hover{background:#fff;color:var(--ink)}
@@ -527,7 +577,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee">Home</a></li><li><a href="/preview/lamenee-services" aria-current="page">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-careers">Careers</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0">Home</a><a href="/preview/lamenee-services" style="--i:1" aria-current="page">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-about" style="--i:3">About</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-careers" style="--i:5">Careers</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee">Home</a></li><li><a href="/preview/lamenee-services" aria-current="page">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-careers">Careers</a></li><li><a href="/preview/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/preview/lamenee#contact">Work with us</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0">Home</a><a href="/preview/lamenee-services" style="--i:1" aria-current="page">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-about" style="--i:3">About</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-careers" style="--i:5">Careers</a><a href="/preview/lamenee-contact" style="--i:6">Contact</a></nav></div>
 <main id="top">
 <section class="pgh sv-hero"><div class="wrap">
   <p class="k">Services</p>
@@ -547,19 +597,18 @@ h1 .wd{display:inline-block;white-space:nowrap}
       <input type="range" id="ho" min="1" max="8" step="1" value="1" aria-label="How many of the 8 steps LAMENEE handles">
       <div class="ho-scale"><span>Just one piece</span><span>Full takeover</span></div>
     </div>
-    <a class="btn rv" href="/preview/lamenee-contact" id="hoBtn">Start with your crew</a>
+    <a class="btn rv" href="/preview/lamenee#contact" id="hoBtn">Start with your crew</a>
   </div>
   <ol class="ho-stack" id="hoStack"><li class="dp"><span class="n">01</span><span class="t">Strategy<small>What to post, where and why</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">02</span><span class="t">Brainstorm<small>Ideas built around your brand</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">03</span><span class="t">Scripting<small>Shoots ready to film</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">04</span><span class="t">Talent<small>The right faces for each idea</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">05</span><span class="t">Filming<small>Photo, video, drone and podcast</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">06</span><span class="t">Editing<small>Cut for every platform</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">07</span><span class="t">Delivery<small>Ready to post, with hooks, captions and thumbnails</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li><li class="dp"><span class="n">08</span><span class="t">Analytics<small>What sells, plus SEO, fed into the next round</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li></ol>
 </div></section>
 <section class="sec sl"><div class="wrap">
   <p class="k rv">What we make</p><h2 class="rv">Twelve formats, <em>one team.</em></h2>
-  <ul class="slist" id="slist"><li class="sr" data-bg="#0b0b0b" data-fg="#f6efe8" data-v="ekwYRtyValA"><button type="button" class="sr-b" aria-expanded="false"><span class="n">01</span><span class="t">Street interviews</span><span class="d">Real people, real answers, on camera.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>We take a mic to the street and ask the questions your customers are already asking. Real answers, filmed and cut for every platform.</p><button type="button" class="sxv" aria-label="Play a street interviews video"><img src="/preview/lamenee-img/reels/ekwYRtyValA.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#f6efe8" data-fg="#0b0b0b" data-v="xsdf6-oHp74"><button type="button" class="sr-b" aria-expanded="false"><span class="n">02</span><span class="t">UGC skits</span><span class="d">Skits that feel native to the feed.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>User generated style skits written around your brand and performed by creators and comedians, made to feel native to the feed.</p><button type="button" class="sxv" aria-label="Play a ugc skits video"><img src="/preview/lamenee-img/reels/xsdf6-oHp74.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#b4233c" data-fg="#f6efe8" data-v="kaPQOvgOYGQ"><button type="button" class="sr-b" aria-expanded="false"><span class="n">03</span><span class="t">Cinematic videos</span><span class="d">Cinematic stories about your brand.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Cinematic videos about who you are, what you make and why it matters, filmed on high end camera systems.</p><button type="button" class="sxv" aria-label="Play a cinematic videos video"><img src="/preview/lamenee-img/reels/kaPQOvgOYGQ.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#ffffff" data-fg="#0b0b0b" data-v="wCloH0heoMs"><button type="button" class="sr-b" aria-expanded="false"><span class="n">04</span><span class="t">Podcasts</span><span class="d">Full episodes, cut into clips.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Full podcasts filmed with professional cameras and sound, then cut into clips for every platform.</p><button type="button" class="sxv" aria-label="Play a podcasts video"><img src="/preview/lamenee-img/reels/wCloH0heoMs.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#2b2622" data-fg="#efe5da" data-v="88FllZ1O4mg"><button type="button" class="sr-b" aria-expanded="false"><span class="n">05</span><span class="t">Lifestyle brand content</span><span class="d">Your brand, in your customer's life.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Content that shows your brand the way your customers live with it, shot with talent that fits your look.</p><button type="button" class="sxv" aria-label="Play a lifestyle brand content video"><img src="/preview/lamenee-img/reels/88FllZ1O4mg.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#e8ddd1" data-fg="#0b0b0b" data-v="7ymzIUAxil4"><button type="button" class="sr-b" aria-expanded="false"><span class="n">06</span><span class="t">Company culture content</span><span class="d">The people behind your brand.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Your team, your space and your day to day, turned into content people want to follow.</p><button type="button" class="sxv" aria-label="Play a company culture content video"><img src="/preview/lamenee-img/reels/7ymzIUAxil4.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#0b0b0b" data-fg="#f6efe8" data-v="X5fJNGTFiHc"><button type="button" class="sr-b" aria-expanded="false"><span class="n">07</span><span class="t">Entertainment content</span><span class="d">Made to be watched to the end.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Trends, comedy and series built to entertain first, so people stay, share and come back.</p><button type="button" class="sxv" aria-label="Play a entertainment content video"><img src="/preview/lamenee-img/reels/X5fJNGTFiHc.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#f6efe8" data-fg="#0b0b0b" data-v="TCjqb6pRLSo"><button type="button" class="sr-b" aria-expanded="false"><span class="n">08</span><span class="t">Product content</span><span class="d">Make your product look premium.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Photos and video that make your product look as good in a feed as it does in person.</p><button type="button" class="sxv" aria-label="Play a product content video"><img src="/preview/lamenee-img/reels/TCjqb6pRLSo.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#b4233c" data-fg="#f6efe8" data-v="7BuLEDAv_M8"><button type="button" class="sr-b" aria-expanded="false"><span class="n">09</span><span class="t">Drone footage</span><span class="d">Big aerial shots of your brand.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Aerial shots of your location, events and products that make your brand look bigger than life.</p><button type="button" class="sxv" aria-label="Play a drone footage video"><img src="/preview/lamenee-img/reels/7BuLEDAv_M8.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#ffffff" data-fg="#0b0b0b" data-v="sUPsROnzb48"><button type="button" class="sr-b" aria-expanded="false"><span class="n">10</span><span class="t">Photo shoots</span><span class="d">Lifestyle, product and event photos.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Lifestyle, product, event and team photography for your feeds, your site and the press.</p><button type="button" class="sxv" aria-label="Play a photo shoots video"><img src="/preview/lamenee-img/reels/sUPsROnzb48.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#2b2622" data-fg="#efe5da" data-v="4hmmSLu5h-E"><button type="button" class="sr-b" aria-expanded="false"><span class="n">11</span><span class="t">Creator collabs</span><span class="d">Influencer and celebrity collabs.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Influencer and celebrity collaboration concepts and contacts, matched to your audience.</p><button type="button" class="sxv" aria-label="Play a creator collabs video"><img src="/preview/lamenee-img/reels/4hmmSLu5h-E.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li><li class="sr" data-bg="#e8ddd1" data-fg="#0b0b0b" data-v="udSaQFCSLdE"><button type="button" class="sr-b" aria-expanded="false"><span class="n">12</span><span class="t">Exotic boats and cars</span><span class="d">Content that looks bigger than life.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Exotic boats and cars content for brands that want to stand out and look bigger than life.</p><button type="button" class="sxv" aria-label="Play a exotic boats and cars video"><img src="/preview/lamenee-img/reels/udSaQFCSLdE.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li></ul>
+  <ul class="slist" id="slist"><li class="sr" data-bg="#0b0b0b" data-fg="#f6efe8"><button type="button" class="sr-b" aria-expanded="false"><span class="n">01</span><span class="t">Street interviews</span><span class="d">Real people, real answers, on camera.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>We take a mic to the street and ask the questions your customers are already asking. Real answers, filmed and cut for every platform.</p></div></div></li><li class="sr" data-bg="#f6efe8" data-fg="#0b0b0b"><button type="button" class="sr-b" aria-expanded="false"><span class="n">02</span><span class="t">UGC skits</span><span class="d">Skits that feel native to the feed.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>User generated style skits written around your brand and performed by creators and comedians, made to feel native to the feed.</p></div></div></li><li class="sr" data-bg="#b4233c" data-fg="#f6efe8"><button type="button" class="sr-b" aria-expanded="false"><span class="n">03</span><span class="t">Cinematic videos</span><span class="d">Cinematic stories about your brand.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Cinematic videos about who you are, what you make and why it matters, filmed on high end camera systems.</p></div></div></li><li class="sr" data-bg="#ffffff" data-fg="#0b0b0b"><button type="button" class="sr-b" aria-expanded="false"><span class="n">04</span><span class="t">Podcasts</span><span class="d">Full episodes, cut into clips.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Full podcasts filmed with professional cameras and sound, then cut into clips for every platform.</p></div></div></li><li class="sr" data-bg="#2b2622" data-fg="#efe5da"><button type="button" class="sr-b" aria-expanded="false"><span class="n">05</span><span class="t">Lifestyle brand content</span><span class="d">Your brand, in your customer's life.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Content that shows your brand the way your customers live with it, shot with talent that fits your look.</p></div></div></li><li class="sr" data-bg="#e8ddd1" data-fg="#0b0b0b"><button type="button" class="sr-b" aria-expanded="false"><span class="n">06</span><span class="t">Company culture content</span><span class="d">The people behind your brand.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Your team, your space and your day to day, turned into content people want to follow.</p></div></div></li><li class="sr" data-bg="#0b0b0b" data-fg="#f6efe8"><button type="button" class="sr-b" aria-expanded="false"><span class="n">07</span><span class="t">Entertainment content</span><span class="d">Made to be watched to the end.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Trends, comedy and series built to entertain first, so people stay, share and come back.</p></div></div></li><li class="sr" data-bg="#f6efe8" data-fg="#0b0b0b"><button type="button" class="sr-b" aria-expanded="false"><span class="n">08</span><span class="t">Product content</span><span class="d">Make your product look premium.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Photos and video that make your product look as good in a feed as it does in person.</p></div></div></li><li class="sr" data-bg="#b4233c" data-fg="#f6efe8"><button type="button" class="sr-b" aria-expanded="false"><span class="n">09</span><span class="t">Drone footage</span><span class="d">Big aerial shots of your brand.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Aerial shots of your location, events and products that make your brand look bigger than life.</p></div></div></li><li class="sr" data-bg="#ffffff" data-fg="#0b0b0b"><button type="button" class="sr-b" aria-expanded="false"><span class="n">10</span><span class="t">Photo shoots</span><span class="d">Lifestyle, product and event photos.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Lifestyle, product, event and team photography for your feeds, your site and the press.</p></div></div></li><li class="sr" data-bg="#2b2622" data-fg="#efe5da"><button type="button" class="sr-b" aria-expanded="false"><span class="n">11</span><span class="t">Creator collabs</span><span class="d">Influencer and celebrity collabs.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Influencer and celebrity collaboration concepts and contacts, matched to your audience.</p></div></div></li><li class="sr" data-bg="#e8ddd1" data-fg="#0b0b0b"><button type="button" class="sr-b" aria-expanded="false"><span class="n">12</span><span class="t">Exotic boats and cars</span><span class="d">Content that looks bigger than life.</span><span class="pl" aria-hidden="true"></span></button><div class="sr-x"><div class="sx"><p>Exotic boats and cars content for brands that want to stand out and look bigger than life.</p></div></div></li></ul>
 </div>
-<div class="sprev" id="sprev" aria-hidden="true"><div class="spc"><img class="spi" alt=""><div class="spv"></div><span class="spn"></span><span class="spt"></span></div></div>
 </section>
-<section class="cta2"><div class="wrap"><p class="k rv">Complete flexibility</p><h2 class="rv">We fit around <em>your business.</em></h2><a class="btn rv calm" href="/preview/lamenee-contact">Start a project</a></div></section>
+<section class="cta2"><div class="wrap"><p class="k rv">Complete flexibility</p><h2 class="rv">We fit around <em>your business.</em></h2><a class="btn rv calm" href="/preview/lamenee#contact">Work with us</a></div></section>
 </main>
-<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee-contact">Start a project</a></div></div></footer>
+<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee#contact">Work with us</a></div></div></footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
@@ -577,27 +626,10 @@ h1 .wd{display:inline-block;white-space:nowrap}
     dps.forEach(function(d,i){d.classList.toggle('on',i<v);d.style.setProperty('--d',Math.abs(i-v))});
     hoName.textContent=v===8?'Full takeover':v===1?'Just one piece':'Your custom crew';
     hoText.textContent=v===8?'Your full content team, from strategy to analytics, built to grow your sales. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
-    hoBtn.textContent=v===8?'See the packages':'Start with your crew'}
+    hoBtn.textContent=v===8?'Get your full team':'Start with your crew'}
   ho.addEventListener('input',hset);hset();
-  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0,px=0,py=0,cx=0,cy=0;
-  function yt(v,c){return 'https://www.youtube-nocookie.com/embed/'+v+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&loop=1&playlist='+v+(c?'&controls=1':'&controls=0&disablekb=1')}
-  $$('.sr').forEach(function(r,i){var b=$('.sr-b',r);
-    b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
-    var sxv=$('.sxv',r);sxv.addEventListener('click',function(){if(sxv.classList.contains('on'))return;sxv.classList.add('on');
-      sxv.insertAdjacentHTML('beforeend','<iframe src="'+yt(r.dataset.v,1)+'" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')});
-    if(fine){r.addEventListener('pointerenter',function(){var v=r.dataset.v;clearTimeout(vt);spv.classList.remove('on');spv.innerHTML='';
-        spi.src='/preview/lamenee-img/reels/'+v+'.webp';
-        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;if(!sp.classList.contains('on')){cx=px;cy=py}sp.classList.add('on');
-        vt=setTimeout(function(){var f=document.createElement('iframe');f.src=yt(v,0);f.title='LAMENEE video';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
-          f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'zs',channel:'widget'}),'*')}catch(e){}});spv.appendChild(f)},260)});
-      r.addEventListener('pointerleave',function(){clearTimeout(vt);sp.classList.remove('on');vt=setTimeout(function(){spv.classList.remove('on');spv.innerHTML=''},350)})}});
-  if(fine)addEventListener('message',function(e){var f=$('iframe',spv);if(!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
-    var s=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(s===1)setTimeout(function(){if(f.parentNode)spv.classList.add('on')},250)});
-  /* the card eases after the pointer, like the Sports Culture previews (Ryder asked for this one; nothing else follows the mouse) */
-  if(fine){addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY},{passive:true});
-    (function lp(){requestAnimationFrame(lp);if(!sp.classList.contains('on'))return;if(reduce){cx=px;cy=py}else{cx+=(px-cx)*.15;cy+=(py-cy)*.15}
-      sp.style.translate=cx.toFixed(1)+'px '+cy.toFixed(1)+'px'})()}
-  if(fine)setTimeout(function(){$$('.sr').forEach(function(r){new Image().src='/preview/lamenee-img/reels/'+r.dataset.v+'.webp'})},1500);
+  $$('.sr').forEach(function(r){var b=$('.sr-b',r);
+    b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))})});
   var svm=$('#svm'),ly=scrollY,sk=0;if(!reduce)(function sl(){requestAnimationFrame(sl);var d=scrollY-ly;ly=scrollY;sk+=(Math.max(-12,Math.min(12,d*.5))-sk)*.12;svm.style.setProperty('--skew',sk.toFixed(2)+'deg')})();
 
 })();

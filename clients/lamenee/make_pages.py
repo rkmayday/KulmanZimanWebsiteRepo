@@ -1,7 +1,8 @@
 # LAMENEE: the full 7-page site (Premium). Run this (it runs make.py first for the Home page):
 #   python3 clients/lamenee/make_pages.py
 # Writes static/preview/lamenee.html (Home, re-navved) plus lamenee-services, -talent, -about, -work, -careers, -contact.
-# (Dec 1: the Studio page was removed and Careers added, per Brandon's call; Contact carries the packages from their PDF.)
+# (Dec 1: the Studio page was removed and Careers added, per Brandon's call. Dec 8 call: no packages or prices anywhere,
+#  "Work with us" buttons go to the form on Home ("From attention to results"), and Contact is only the contact form.)
 # Every page shares the Home page's CSS and type, a new nav with a phone menu, and a full footer.
 # Copy comes from Brandon's own "About LAMENEE" text; no invented stats, clients or testimonials (Novig is real, with permission).
 import pathlib, re, runpy
@@ -17,6 +18,7 @@ PAGES = [("lamenee", "Home"), ("lamenee-services", "Services"), ("lamenee-talent
          ("lamenee-work", "Work"), ("lamenee-careers", "Careers"), ("lamenee-contact", "Contact")]
 WORDMARK = '<img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78">'
 CONTACT = "/preview/lamenee-contact"
+WORK = "/preview/lamenee#contact"   # the "From attention to results" form on Home
 
 COLORS = [("#0b0b0b", "#f6efe8"), ("#f6efe8", "#0b0b0b"), ("#b4233c", "#f6efe8"), ("#ffffff", "#0b0b0b"), ("#2b2622", "#efe5da"), ("#e8ddd1", "#0b0b0b")]
 TALENT = [
@@ -47,16 +49,16 @@ def nav(cur):
     lis = "".join(f'<li><a href="/preview/{s}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a></li>' for s, n in PAGES)
     ms = "".join(f'<a href="/preview/{s}" style="--i:{i}"{" aria-current=\"page\"" if s == cur else ""}>{n}</a>' for i, (s, n) in enumerate(PAGES))
     return (f'<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home">{WORDMARK}</a>'
-            f'<nav aria-label="Main"><ul>{lis}</ul></nav><a class="btn nav-cta calm" href="{CONTACT}">Start a project</a>'
+            f'<nav aria-label="Main"><ul>{lis}</ul></nav><a class="btn nav-cta calm" href="{"#contact" if cur == "lamenee" else WORK}">Work with us</a>'
             '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header>'
             f'<div class="mmenu" id="mmenu" hidden><nav aria-label="Menu">{ms}</nav></div>')
 
 FOOT = ('<footer><div class="wrap"><div class="fb">' + WORDMARK + '<p>We Bring Your Brand To Life.</p></div>'
         '<nav class="fl" aria-label="Footer"><p class="k">Pages</p>' + "".join(f'<a href="/preview/{s}">{n}</a>' for s, n in PAGES) + '</nav>'
-        f'<div class="fc"><p class="k">Start</p><a class="btn calm" href="{CONTACT}">Start a project</a></div></div></footer>')
+        f'<div class="fc"><p class="k">Start</p><a class="btn calm" href="{WORK}">Work with us</a></div></div></footer>')
 
 def cta(kicker, title):
-    return f'<section class="cta2"><div class="wrap"><p class="k rv">{kicker}</p><h2 class="rv">{title}</h2><a class="btn rv calm" href="{CONTACT}">Start a project</a></div></section>'
+    return f'<section class="cta2"><div class="wrap"><p class="k rv">{kicker}</p><h2 class="rv">{title}</h2><a class="btn rv calm" href="{WORK}">Work with us</a></div></section>'
 
 SHARED_CSS = r'''
 [hidden]{display:none!important}
@@ -106,7 +108,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
 .cta2 h2 em{color:var(--rose2)}
 .cta2 .btn{background:var(--cream);color:var(--ink)}
-/* "Start a project" buttons: calm, no movement, just a color change on hover */
+/* "Work with us" buttons: calm, no movement, just a color change on hover */
 .btn.calm{transition:background .3s,color .3s}
 .btn.calm:hover{transform:none!important;box-shadow:none!important;background:#2b2622}
 .cta2 .btn.calm:hover,footer .btn.calm:hover{background:#fff;color:var(--ink)}
@@ -158,7 +160,7 @@ def page(slug, title, desc, body, css, js):
 # ---------------------------------------------------------------- Home: new nav, footer and links to the other pages
 home2 = re.sub(r'<header class="nav".*?</header>', lambda _: nav("lamenee"), home, count=1, flags=re.S)
 home2 = re.sub(r"<footer>.*?</footer>", lambda _: FOOT, home2, count=1, flags=re.S)
-home2 = home2.replace('href="#contact"', f'href="{CONTACT}"')
+home2 = home2.replace(f'href="{WORK}"', 'href="#contact"')
 home2 = home2.replace("</head>", "<style>" + SHARED_CSS + "</style>\n</head>", 1)
 i = home2.rindex("</body>"); home2 = home2[:i] + MENU_JS + "\n" + home2[i:]
 (OUT / "lamenee.html").write_text(home2)
@@ -168,8 +170,7 @@ print("wrote lamenee (home)")
 w1 = "".join(f'<span{" class=o" if k % 2 else ""}>{f[0]}</span>' for k, f in enumerate(FORMATS[:6]))
 w2 = "".join(f'<span{" class=o" if k % 2 == 0 else ""}>{f[0]}</span>' for k, f in enumerate(FORMATS[6:]))
 depts = "".join(f'<li class="dp"><span class="n">{k + 1:02d}</span><span class="t">{t}<small>{d}</small></span><span class="who"><b class="us">LAMENEE</b><b class="you">You</b></span></li>' for k, (t, d) in enumerate(DEPTS))
-# Gracie's picks (Dec 2): their own YouTube Shorts, one per row, shown in the floating card on hover (computers) and in the opened row (phones).
-# Posters are YouTube's thumbnails, compressed to static/preview/lamenee-img/reels/<id>.webp. Swap an id here to change a video.
+# Dec 8 call: "What we make" is text only now (no hover videos). Gracie's picks are kept here for reference.
 REELS = ["ekwYRtyValA",  # 01 Street interviews: do tall guys have it easier?
          "xsdf6-oHp74",  # 02 UGC skits: wait, DJ X from Spotify is a real person?
          "kaPQOvgOYGQ",  # 03 Cinematic videos: Julius Erving and Dennis Rodman
@@ -182,8 +183,8 @@ REELS = ["ekwYRtyValA",  # 01 Street interviews: do tall guys have it easier?
          "sUPsROnzb48",  # 10 Photo shoots: Dennis Rodman
          "4hmmSLu5h-E",  # 11 Creator collabs: DJ X, the voice of Spotify
          "udSaQFCSLdE"]  # 12 Exotic boats and cars: Dolph Lundgren
-rows = "".join(f'<li class="sr" data-bg="{COLORS[k % 6][0]}" data-fg="{COLORS[k % 6][1]}" data-v="{REELS[k]}"><button type="button" class="sr-b" aria-expanded="false"><span class="n">{k + 1:02d}</span><span class="t">{n}</span><span class="d">{s}</span><span class="pl" aria-hidden="true"></span></button>'
-               f'<div class="sr-x"><div class="sx"><p>{l}</p><button type="button" class="sxv" aria-label="Play a {n.lower()} video"><img src="/preview/lamenee-img/reels/{REELS[k]}.webp" alt="" loading="lazy" width="400" height="711"><span class="sxp" aria-hidden="true"></span></button></div></div></li>'
+rows = "".join(f'<li class="sr" data-bg="{COLORS[k % 6][0]}" data-fg="{COLORS[k % 6][1]}"><button type="button" class="sr-b" aria-expanded="false"><span class="n">{k + 1:02d}</span><span class="t">{n}</span><span class="d">{s}</span><span class="pl" aria-hidden="true"></span></button>'
+               f'<div class="sr-x"><div class="sx"><p>{l}</p></div></div></li>'
                for k, (n, s, l, _) in enumerate(FORMATS))
 SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
   <p class="k">Services</p>
@@ -203,7 +204,7 @@ SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
       <input type="range" id="ho" min="1" max="8" step="1" value="1" aria-label="How many of the 8 steps LAMENEE handles">
       <div class="ho-scale"><span>Just one piece</span><span>Full takeover</span></div>
     </div>
-    <a class="btn rv" href="{CONTACT}" id="hoBtn">Start with your crew</a>
+    <a class="btn rv" href="{WORK}" id="hoBtn">Start with your crew</a>
   </div>
   <ol class="ho-stack" id="hoStack">{depts}</ol>
 </div></section>
@@ -211,7 +212,6 @@ SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
   <p class="k rv">What we make</p><h2 class="rv">Twelve formats, <em>one team.</em></h2>
   <ul class="slist" id="slist">{rows}</ul>
 </div>
-<div class="sprev" id="sprev" aria-hidden="true"><div class="spc"><img class="spi" alt=""><div class="spv"></div><span class="spn"></span><span class="spt"></span></div></div>
 </section>
 ''' + cta("Complete flexibility", "We fit around <em>your business.</em>")
 SV_CSS = r'''
@@ -288,27 +288,10 @@ SV_JS = r'''
     dps.forEach(function(d,i){d.classList.toggle('on',i<v);d.style.setProperty('--d',Math.abs(i-v))});
     hoName.textContent=v===8?'Full takeover':v===1?'Just one piece':'Your custom crew';
     hoText.textContent=v===8?'Your full content team, from strategy to analytics, built to grow your sales. You focus on running your business.':v===1?'Pick the one thing you need and we handle it start to finish. Add more whenever you want.':'We run '+v+' of the 8 steps and you keep the rest. Change the mix anytime: we fit around you.';
-    hoBtn.textContent=v===8?'See the packages':'Start with your crew'}
+    hoBtn.textContent=v===8?'Get your full team':'Start with your crew'}
   ho.addEventListener('input',hset);hset();
-  var sp=$('#sprev'),spc=$('.spc',sp),spi=$('.spi',sp),spv=$('.spv',sp),vt=0,px=0,py=0,cx=0,cy=0;
-  function yt(v,c){return 'https://www.youtube-nocookie.com/embed/'+v+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&loop=1&playlist='+v+(c?'&controls=1':'&controls=0&disablekb=1')}
-  $$('.sr').forEach(function(r,i){var b=$('.sr-b',r);
-    b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
-    var sxv=$('.sxv',r);sxv.addEventListener('click',function(){if(sxv.classList.contains('on'))return;sxv.classList.add('on');
-      sxv.insertAdjacentHTML('beforeend','<iframe src="'+yt(r.dataset.v,1)+'" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')});
-    if(fine){r.addEventListener('pointerenter',function(){var v=r.dataset.v;clearTimeout(vt);spv.classList.remove('on');spv.innerHTML='';
-        spi.src='/preview/lamenee-img/reels/'+v+'.webp';
-        $('.spn',sp).textContent=$('.n',r).textContent;$('.spt',sp).textContent=$('.t',r).textContent;if(!sp.classList.contains('on')){cx=px;cy=py}sp.classList.add('on');
-        vt=setTimeout(function(){var f=document.createElement('iframe');f.src=yt(v,0);f.title='LAMENEE video';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
-          f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'zs',channel:'widget'}),'*')}catch(e){}});spv.appendChild(f)},260)});
-      r.addEventListener('pointerleave',function(){clearTimeout(vt);sp.classList.remove('on');vt=setTimeout(function(){spv.classList.remove('on');spv.innerHTML=''},350)})}});
-  if(fine)addEventListener('message',function(e){var f=$('iframe',spv);if(!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
-    var s=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(s===1)setTimeout(function(){if(f.parentNode)spv.classList.add('on')},250)});
-  /* the card eases after the pointer, like the Sports Culture previews (Ryder asked for this one; nothing else follows the mouse) */
-  if(fine){addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY},{passive:true});
-    (function lp(){requestAnimationFrame(lp);if(!sp.classList.contains('on'))return;if(reduce){cx=px;cy=py}else{cx+=(px-cx)*.15;cy+=(py-cy)*.15}
-      sp.style.translate=cx.toFixed(1)+'px '+cy.toFixed(1)+'px'})()}
-  if(fine)setTimeout(function(){$$('.sr').forEach(function(r){new Image().src='/preview/lamenee-img/reels/'+r.dataset.v+'.webp'})},1500);
+  $$('.sr').forEach(function(r){var b=$('.sr-b',r);
+    b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))})});
   var svm=$('#svm'),ly=scrollY,sk=0;if(!reduce)(function sl(){requestAnimationFrame(sl);var d=scrollY-ly;ly=scrollY;sk+=(Math.max(-12,Math.min(12,d*.5))-sk)*.12;svm.style.setProperty('--skew',sk.toFixed(2)+'deg')})();
 '''
 
@@ -391,7 +374,7 @@ WK_BODY = f'''<section class="pgh wk-hero"><div class="wrap">
   <div class="fs-bar wrap"><span><i id="fsBar"></i></span></div>
 </div></section>
 <section class="sec nv"><div class="wrap">
-  <p class="k rv">Trusted by</p><div class="nv-logo rv">{NOVIG}</div><p class="s rv">Novig and ten other brands trust us with their content. Your brand could be next.</p>
+  <p class="k rv">Trusted by</p><div class="nv-logo rv">{NOVIG}</div><p class="s rv">Novig and many other brands trust us with their content. Your brand could be next.</p>
 </div></section>
 ''' + cta("Your brand next", "Let's make something <em>worth watching.</em>")
 WK_CSS = r'''
@@ -461,7 +444,7 @@ AB_BODY = f'''<section class="pgh ab-hero"><div class="wrap">
 </div></section>
 <section class="sec pr"><div class="wrap">
   <p class="k rv">In the press</p>
-  <a class="press2 rv" href="{FORBES}" target="_blank" rel="noopener"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes.</span><span class="pa">Read the article</span></a>
+  <div class="press2 rv"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes.</span></div>
 </div></section>
 <section class="sec vs"><div class="wrap">
   <p class="k rv">Our vision</p>
@@ -475,7 +458,6 @@ AB_CSS = r'''
 .pa-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
 .pa2 .s{color:rgba(246,239,232,.75);max-width:560px}
 .press2{display:flex;align-items:center;gap:26px;margin-top:26px;padding:30px 34px;border-radius:24px;border:1px solid var(--line);text-decoration:none;transition:border-color .3s,background .3s}
-.press2:hover{border-color:var(--rose);background:rgba(255,255,255,.4)}
 .press2 .pf{font:600 clamp(2.2rem,4vw,3rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
 .press2 .pt{flex:1;font:400 clamp(1.3rem,2vw,1.7rem)/1.25 var(--serif)}
 .press2 .pa{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
@@ -526,50 +508,23 @@ AB_JS = r'''
     lns.forEach(function(l){l.style.setProperty('--x',(reduce?0:(+l.dataset.d)*(p-.5)*innerWidth*.35).toFixed(1)+'px')})}lx();addEventListener('scroll',lx,{passive:true});
 '''
 
-# ================================================================ CONTACT (packages from LAMENEE's PDF, then the brief)
-SHARED = ['Models, creators, actors, comedians, talent provided', 'Content ideation and strategy', 'Professional filming using multiple high end camera systems and drone footage capabilities', 'Full video editing', 'Hooks, captions and thumbnails', 'Trend based and viral content concepts', 'Street interviews and on site activations', 'Script and hook development', 'Experience focused content', 'Fast content turnaround', 'Ready to post deliverables', 'Ongoing creative support', 'Exotic boats and cars content capabilities', 'Custom UGC and skit content', 'Influencer and celebrity collaboration concepts and contacts', 'End to end production']
-PKGS = [("LAMENEE 1", "$26,000", "", [("180+", "short form videos (6+ posts a day)"), ("2", "cinematic videos"), ("3", "full podcasts, 30+ podcast clips"), ("4", "photo shoots")]),
-        ("LAMENEE 2", "$12,500", "Most popular", [("90+", "short form videos (3+ posts a day)"), ("1", "cinematic video"), ("1", "full podcast, 10+ podcast clips"), ("2", "photo shoots")]),
-        ("LAMENEE 3", "$5,000", "", [("60+", "short form videos (2+ posts a day)")])]
-pk_cards = "".join(f'''<article class="pk{' pop' if tag else ''}"><div class="pk-top"><h3>{n}</h3>{f'<span class="pk-tag">{tag}</span>' if tag else ''}</div>
-  <p class="pk-p"><b>{price}</b><span>per month</span></p><ul class="pk-l">{"".join(f'<li><b>{q}</b> {t}</li>' for q, t in items)}<li class="pk-all">Plus everything included in every package</li></ul>
-  <button type="button" class="btn{'' if tag else ' ghost'}" data-pk="{n}">Choose {n}</button></article>''' for n, price, tag, items in PKGS)
-inc = "".join(f'<li>{t}</li>' for t in SHARED)
+# ================================================================ CONTACT (Dec 8 call: strictly contact, no packages or prices)
+BUDGETS = ["Not sure yet", "Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+"]
 whens = "".join(f'<label class="opt2"><input type="radio" name="when" value="{w}"><span class="ot">{w}</span></label>' for w in ["As soon as possible", "This month", "Next month", "Just exploring"])
-pk_opts = "".join(f'<label class="opt2"><input type="radio" name="need" value="{n}"><span class="ot">{n}</span><span class="od">{d}</span></label>'
-                  for n, d in [("LAMENEE 1", "$26,000 per month"), ("LAMENEE 2", "$12,500 per month · Most popular"), ("LAMENEE 3", "$5,000 per month"), ("Custom package", "Built around your goals")])
+bud_opts = "".join(f'<label class="opt2"><input type="radio" name="budget" value="{b}"><span class="ot">{b}</span>{"" if b == "Not sure yet" else '<span class="od">per month</span>'}</label>' for b in BUDGETS)
 chips = "".join(f'<label class="fc"><input type="checkbox" name="fmt" value="{f[0]}"><span>{f[0]}</span></label>' for f in FORMATS)
-CT_BODY = f'''<section class="pgh pkh" id="packages"><div class="wrap">
-  <p class="k">Packages</p>
-  <h1 class="split ph-t">Pick your <em>package.</em></h1>
-  <p class="lede">All packages are based on monthly pricing and execution. Every one is a starting point, tailored to your brand, your audience and your goals.</p>
-  <div class="pk-g">{pk_cards}</div>
-  <div class="pk-c rv"><div><p class="k">Custom packages</p><h3>Built around <em>your goals.</em></h3><p>Tell us what you're looking for, and we'll create a strategy that will reach your goals. Services, production frequency, deliverables and creative direction can all be adjusted.</p></div>
-    <button type="button" class="btn" data-pk="Custom package">Build a custom package</button></div>
-</div></section>
-<section class="sec incs"><div class="wrap">
-  <p class="k rv">Included in every package</p><h2 class="rv">Everything, <em>end to end.</em></h2>
-  <ul class="inc rv">{inc}</ul>
-</div></section>
-<section class="sec dark mp"><div class="wrap mp-g">
-  <div><p class="k rv">More than a package</p><h2 class="rv">A <em>partnership.</em></h2></div>
-  <div>
-    <p class="s rv">Our most popular packages are designed for brands looking to build a consistent presence, increase visibility, and turn viral videos into a substantial number of new customers.</p>
-    <p class="s rv">Every client gets an approach tailored to their brand, audience, industry and goals. Every team includes social media managers, copywriters, creative directors, content strategists, editors, videographers, photographers and producers, and handles all creative concepts, production, editing, distribution and performance analysis, working closely with you the whole way.</p>
-    <p class="s rv">Our goal isn't simply to create content. It's to build a recognizable brand, capture attention, cultivate an audience, and turn that attention into measurable growth.</p>
-  </div>
-</div></section>
-<section class="sec ct" id="brief"><div class="wrap ct-g">
+CT_BODY = f'''<section class="sec ct" id="brief"><div class="wrap ct-g">
   <div class="ct-l">
     <p class="k">Contact</p>
-    <h2 class="ph-t ct-t">Let's <em>talk.</em></h2>
+    <h1 class="split ph-t ct-t">Let's <em>talk.</em></h1>
     <p class="lede">Tell us what your brand needs. It takes about a minute, and it goes straight to our team.</p>
-    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Package</dt><dd data-b="need">Not chosen yet</dd></div><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
+    <p class="ct-mail">Or email us at <a href="mailto:partnerships@lamenee.com">partnerships@lamenee.com</a></p>
+    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Budget</dt><dd data-b="budget">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
   </div>
   <form class="wiz" id="wiz" novalidate>
     <div class="wz-head"><p class="wz-n" id="wzn">Step 1 of 4</p><div class="wz-bar"><i id="wzbar"></i></div></div>
-    <fieldset class="wz" data-s="0"><legend>Which package interests you?</legend><div class="opts2">{pk_opts}</div></fieldset>
-    <fieldset class="wz" data-s="1"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips">{chips}</div></fieldset>
+    <fieldset class="wz" data-s="0"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips">{chips}</div></fieldset>
+    <fieldset class="wz" data-s="1"><legend>What's your monthly budget?</legend><div class="opts2">{bud_opts}</div></fieldset>
     <fieldset class="wz" data-s="2"><legend>When do you want to start?</legend><div class="opts2">{whens}</div></fieldset>
     <fieldset class="wz" data-s="3"><legend>Your details</legend><div class="fgrid">
       <label>Name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
@@ -580,7 +535,6 @@ CT_BODY = f'''<section class="pgh pkh" id="packages"><div class="wrap">
     <div class="wz-done" id="wzdone" hidden><p class="dn-t">Thank you.</p><p>Your brief is on its way to the LAMENEE team. We will be in touch soon.</p></div>
   </form>
 </div></section>
-<section class="band"><p>Built to capture attention. <em>Designed to drive growth.</em></p></section>
 '''
 CT_CSS = r'''
 .pk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;align-items:stretch}
@@ -607,7 +561,8 @@ CT_CSS = r'''
 .inc li::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-bottom:14px}
 .mp-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
 .mp .s{color:rgba(246,239,232,.75);max-width:600px}
-.ct{padding-top:120px}.ct-t{font-size:clamp(3.4rem,8vw,7rem)!important}
+.ct{padding-top:clamp(130px,17vh,180px)}.ct-t{font-size:clamp(3.4rem,8vw,7rem)!important;margin-top:16px!important}
+.ct-mail{margin:18px 0 0!important;color:var(--mut)}.ct-mail a{color:var(--ink);text-underline-offset:4px}.ct-mail a:hover{color:var(--rose)}
 .wz-err{margin:14px 0 0!important;color:var(--rose)}
 .band{background:var(--ink);color:var(--cream);text-align:center;padding:90px max(22px,env(safe-area-inset-left))}
 .band p{margin:0 auto!important;max-width:20ch;font:300 clamp(2.2rem,5vw,4.4rem)/1.05 var(--serif)!important}.band em{color:var(--rose2)}
@@ -661,31 +616,28 @@ CT_CSS = r'''
 @media (max-width:560px){.opts2,.fgrid{grid-template-columns:1fr}}
 '''
 CT_JS = r'''
-  var wiz=$('#wiz'),steps=$$('.wz',wiz),cur=0,bar=$('#wzbar'),wn=$('#wzn'),bk=$('#wzb'),fw=$('#wzf'),bs={need:$('[data-b="need"]'),fmt:$('[data-b="fmt"]'),when:$('[data-b="when"]')};
+  var wiz=$('#wiz'),steps=$$('.wz',wiz),cur=0,bar=$('#wzbar'),wn=$('#wzn'),bk=$('#wzb'),fw=$('#wzf'),bs={fmt:$('[data-b="fmt"]'),budget:$('[data-b="budget"]'),when:$('[data-b="when"]')};
   function val(n){var c=wiz.querySelector('input[name="'+n+'"]:checked');return c?c.value:''}
   function fmts(){return $$('input[name="fmt"]:checked',wiz).map(function(i){return i.value})}
-  function ok(){if(cur===0)return !!val('need');if(cur===1)return true;if(cur===2)return !!val('when');
+  function ok(){if(cur===0)return true;if(cur===1)return !!val('budget');if(cur===2)return !!val('when');
     var e=wiz.elements;return !!(e.name.value.trim()&&e.email.value.trim()&&e.email.checkValidity())}
-  function sum(){var n=val('need'),f=fmts(),w=val('when');
-    bs.need.textContent=n||'Not chosen yet';bs.need.classList.toggle('set',!!n);
+  function sum(){var f=fmts(),b=val('budget'),w=val('when');
     bs.fmt.textContent=f.length?f.join(', '):'Not chosen yet';bs.fmt.classList.toggle('set',!!f.length);
+    bs.budget.textContent=b?(b==='Not sure yet'?b:b+' per month'):'Not chosen yet';bs.budget.classList.toggle('set',!!b);
     bs.when.textContent=w||'Not chosen yet';bs.when.classList.toggle('set',!!w);
     $$('.opt2',wiz).forEach(function(l){l.classList.toggle('sel',$('input',l).checked)});fw.disabled=!ok()}
   function go(i,back){steps.forEach(function(s){s.classList.remove('on','back')});cur=i;if(back)steps[cur].classList.add('back');steps[cur].classList.add('on');
     bar.style.width=((cur+1)/steps.length*100)+'%';wn.textContent='Step '+(cur+1)+' of '+steps.length;bk.style.visibility=cur?'visible':'hidden';
     fw.textContent=cur===steps.length-1?'Send brief':'Next';
     sum();var f=$('input[type="text"],input:not([type]),input[type="email"]',steps[cur]);if(f&&fine)setTimeout(function(){f.focus({preventScroll:true})},300)}
-  wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===0||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
+  wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===1||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
   var sending=false;
   fw.addEventListener('click',function(){if(!ok()||sending)return;if(cur<steps.length-1){go(cur+1);return}
-    var e=wiz.elements,d={package:val('need'),formats:fmts().join(', ')||'-',start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
+    var e=wiz.elements,d={formats:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
     sending=true;fw.textContent='Sending...';$('#wzerr').hidden=true;
-    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.package+')',d).then(function(sent){sending=false;
+    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.budget+')',d).then(function(sent){sending=false;
       if(!sent){fw.textContent='Send brief';$('#wzerr').hidden=false;return}
       steps.forEach(function(s){s.classList.remove('on')});$('.wz-nav',wiz).hidden=true;$('.wz-head',wiz).hidden=true;$('#wzdone').hidden=false})});
-  /* "Choose" on a package card picks it in the brief and goes there */
-  $$('[data-pk]').forEach(function(b){b.addEventListener('click',function(){var r=wiz.querySelector('input[name="need"][value="'+b.dataset.pk+'"]');if(r)r.checked=true;go(1);
-    $('#brief').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})});
   bk.addEventListener('click',function(){if(cur>0)go(cur-1,true)});
   wiz.addEventListener('submit',function(e){e.preventDefault();fw.click()});
   go(0);
@@ -752,4 +704,4 @@ page("lamenee-talent", "Talent | LAMENEE", "Creators, comedians, models, hosts a
 page("lamenee-work", "Work | LAMENEE", "Every format, made and managed in one place. Trusted by Novig.", WK_BODY, WK_CSS, WK_JS)
 page("lamenee-about", "About | LAMENEE", "A full service social media marketing, creative production and talent agency. One point of contact for everything creative.", AB_BODY, AB_CSS, AB_JS)
 page("lamenee-careers", "Careers | LAMENEE", "Join LAMENEE: street interviewers, cinematic photographers, short form and long form video editors.", CR_BODY, CR_CSS, CR_JS)
-page("lamenee-contact", "Packages and Contact | LAMENEE", "LAMENEE packages, from 60+ to 180+ short form videos a month, and custom packages. Tell us what your brand needs.", CT_BODY, CT_CSS, CT_JS)
+page("lamenee-contact", "Contact | LAMENEE", "Tell LAMENEE what your brand needs, or email partnerships@lamenee.com.", CT_BODY, CT_CSS, CT_JS)

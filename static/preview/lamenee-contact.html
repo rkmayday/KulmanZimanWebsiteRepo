@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Packages and Contact | LAMENEE</title>
+<title>Contact | LAMENEE</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="zs-credit" content="off">
 <script>try{if(sessionStorage.getItem('lam-in'))document.documentElement.classList.add('seen');sessionStorage.setItem('lam-in','1')}catch(e){}</script>
-<meta name="description" content="LAMENEE packages, from 60+ to 180+ short form videos a month, and custom packages. Tell us what your brand needs.">
+<meta name="description" content="Tell LAMENEE what your brand needs, or email partnerships@lamenee.com.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap">
 <style>
@@ -34,7 +34,7 @@ h2 em,h1 em{font-style:italic}
 @media (max-width:760px){.nav ul{display:none}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{height:166svh;position:relative}
+.hero{height:100svh;position:relative}
 .hero .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .wall{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;contain:layout style}
@@ -74,7 +74,7 @@ h2 em,h1 em{font-style:italic}
 .nums .k{color:rgba(246,239,232,.55)}
 .ng{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px;position:relative}
 /* a soft warm light that breathes behind the big number (the rose cursor spotlight is off here) */
-.lead{position:relative}.lead::before{content:"";position:absolute;left:-12%;top:-30%;width:120%;aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,226,200,.16),rgba(246,226,200,.05) 55%,transparent 75%);animation:breathe 6s ease-in-out infinite alternate}
+.lead{position:relative}
 @keyframes breathe{from{transform:scale(.92);opacity:.7}to{transform:scale(1.06);opacity:1}}
 .lead b{background:linear-gradient(180deg,#fff 0%,#f6efe8 55%,#cdbfae 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nums::before{display:none!important}
@@ -97,7 +97,7 @@ h2 em,h1 em{font-style:italic}
 .phil p.s{max-width:560px;color:var(--mut);margin:34px 0 0}
 /* build your crew */
 .crew{background:var(--cream2);padding:120px 0}
-.crew .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
+.crew .g{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font:500 14px var(--sans);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
 .chip:hover{transform:translateY(-2px);border-color:var(--ink)}
@@ -242,7 +242,7 @@ h2 em,h1 em{font-style:italic}
 .cta h2{max-width:16ch;margin:18px auto 0}
 .cta form{max-width:620px;margin:46px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 .cta label{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.cta input,.cta textarea{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+.cta input,.cta textarea,.cta select{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
 .cta .full{grid-column:1/-1}.cta textarea{min-height:120px;resize:vertical}
 .cta .btn{justify-self:start}.cta .sent{grid-column:1/-1;margin:0;color:var(--ink);font:300 1.3rem var(--serif);font-style:italic}
 .cta .note{grid-column:1/-1;margin:0;font-size:12px;color:var(--mut)}
@@ -266,7 +266,7 @@ h2 em{color:var(--rose)}.studio h2 em,.nums h2 em{color:var(--rose2)}
 
 /* fancy type: paragraphs in the serif, labels stay in the thin caps; headings rise in letter by letter */
 p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{font-family:var(--serif);font-weight:500;font-size:1.12em}
-.cta input,.cta textarea{font-family:var(--serif);font-size:19px}
+.cta input,.cta textarea,.cta select{font-family:var(--serif);font-size:19px}
 h2{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}
 h2 .ch2{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}
 h2.in .ch2,h2.rv.in .ch2{opacity:1;transform:none;filter:none}
@@ -366,7 +366,6 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 .trust .tb{margin:0;color:rgba(246,239,232,.55)}
 .nvimg{height:clamp(26px,3vw,36px);width:auto;filter:brightness(0) invert(1);opacity:.92}
 .press{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 24px;border-radius:18px;border:1px solid rgba(246,239,232,.14);text-decoration:none;color:var(--cream);transition:border-color .3s,background .3s}
-.press:hover{border-color:var(--rose2);background:rgba(246,239,232,.04)}
 .press .pf{font:600 1.9rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
 .press .pt{flex:1;font:400 1.2rem/1.3 var(--serif);color:rgba(246,239,232,.8)}
 .press .pa{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose2)}
@@ -397,6 +396,57 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 html.blend-on,html.blend-on *{cursor:none!important}
 html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]){cursor:text!important}
 @media (hover:none),(pointer:coarse){.blend-cursor{display:none}}
+/* Dec 8 call */
+/* the changing word in the tagline (like Sports Culture's headline): its box eases to each word's width */
+.swap{display:inline-grid;vertical-align:top;justify-items:start;color:var(--rose);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.swap span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(55%) skewY(5deg);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.swap span.on{opacity:1;transform:none}
+.swap span.out{opacity:0;transform:translateY(-55%) skewY(-5deg)}
+@media (prefers-reduced-motion:reduce){.swap span{transition:none}}
+/* what we do: a sliding row of the same cards as the opening wall */
+.phil{padding-bottom:0}
+.cardrow{margin-top:64px;padding-bottom:110px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cr-t{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.cardrow .reel{width:clamp(150px,15vw,210px);box-shadow:none}
+.cardrow .reel .w{font-size:clamp(1.3rem,1.9vw,1.75rem)}
+.cardrow.off .cr-t,.cardrow.off .reel .bar i{animation-play-state:paused}
+/* gone viral: their real videos, tap to play */
+.vids{background:var(--ink);color:var(--cream);padding:120px 0 110px;overflow:hidden}
+.vids .k{color:rgba(246,239,232,.55)}.vids h2 em{color:var(--rose2)}
+.vids p.s{color:rgba(246,239,232,.7);max-width:520px;margin:22px 0 0}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.vnav{display:flex;gap:10px;flex:none}
+.vb{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,239,232,.3);background:transparent;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.vb:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.vb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:46px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px));scroll-padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px))}
+.vrow::-webkit-scrollbar{display:none}
+.vc{position:relative;flex:none;width:clamp(210px,22vw,280px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:0;padding:0;background:#1c1916;color:#f6efe8;cursor:pointer;scroll-snap-align:start;text-align:left;font:inherit}
+.vc img,.vc iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;border:0}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,transparent 60%,rgba(0,0,0,.75));pointer-events:none;transition:opacity .3s}
+.vn{position:absolute;z-index:1;left:16px;top:16px;font:500 11px var(--sans);letter-spacing:.2em}
+.vt{position:absolute;z-index:1;left:16px;right:16px;bottom:18px;font:300 1.45rem/1.08 var(--serif);font-style:italic}
+.vp{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;translate:-50% -50%;border-radius:50%;background:rgba(246,239,232,.92);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vp::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #0b0b0b;border-top:11px solid transparent;border-bottom:11px solid transparent}
+@media (hover:hover){.vc:hover .vp{transform:scale(1.1)}}
+.vc.on::after,.vc.on .vn,.vc.on .vt,.vc.on .vp{display:none}
+@media (max-width:760px){.vb{width:44px;height:44px}.vc{width:68vw}}
+/* complete flexibility: steps, like Sports Culture's production playbook */
+.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;margin-top:56px;counter-reset:fs}
+.fstep{position:relative;padding:26px 18px 0 0}
+.fstep::before{counter-increment:fs;content:"0" counter(fs);display:block;font:500 11px var(--sans);letter-spacing:.2em;color:var(--rose);margin-bottom:14px}
+.fstep::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--rose),rgba(180,35,60,.12))}
+.fstep b{display:block;font:400 1.7rem/1.1 var(--serif)}
+.fstep span{display:block;margin-top:6px;color:var(--mut);font:400 1.05rem/1.35 var(--serif)}
+.flex .two{margin-top:70px;gap:22px 60px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt2h{border-top:1px solid var(--line);padding-top:26px}
+.opt2h .k{color:var(--rose)}.opt2h h3{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;margin:12px 0 12px}.opt2h p:not(.k){margin:0;color:var(--mut)}
+.fbtn{margin-top:40px}
+@media (max-width:860px){.fsteps{grid-template-columns:1fr 1fr;gap:30px 18px}}
+@media (max-width:760px){.flex .two{grid-template-columns:1fr}}
+.cta select{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink);-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -446,7 +496,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
 .cta2 h2 em{color:var(--rose2)}
 .cta2 .btn{background:var(--cream);color:var(--ink)}
-/* "Start a project" buttons: calm, no movement, just a color change on hover */
+/* "Work with us" buttons: calm, no movement, just a color change on hover */
 .btn.calm{transition:background .3s,color .3s}
 .btn.calm:hover{transform:none!important;box-shadow:none!important;background:#2b2622}
 .cta2 .btn.calm:hover,footer .btn.calm:hover{background:#fff;color:var(--ink)}
@@ -482,7 +532,8 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .inc li::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-bottom:14px}
 .mp-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
 .mp .s{color:rgba(246,239,232,.75);max-width:600px}
-.ct{padding-top:120px}.ct-t{font-size:clamp(3.4rem,8vw,7rem)!important}
+.ct{padding-top:clamp(130px,17vh,180px)}.ct-t{font-size:clamp(3.4rem,8vw,7rem)!important;margin-top:16px!important}
+.ct-mail{margin:18px 0 0!important;color:var(--mut)}.ct-mail a{color:var(--ink);text-underline-offset:4px}.ct-mail a:hover{color:var(--rose)}
 .wz-err{margin:14px 0 0!important;color:var(--rose)}
 .band{background:var(--ink);color:var(--cream);text-align:center;padding:90px max(22px,env(safe-area-inset-left))}
 .band p{margin:0 auto!important;max-width:20ch;font:300 clamp(2.2rem,5vw,4.4rem)/1.05 var(--serif)!important}.band em{color:var(--rose2)}
@@ -537,45 +588,20 @@ h1 .wd{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee">Home</a></li><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-careers">Careers</a></li><li><a href="/preview/lamenee-contact" aria-current="page">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/preview/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-about" style="--i:3">About</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-careers" style="--i:5">Careers</a><a href="/preview/lamenee-contact" style="--i:6" aria-current="page">Contact</a></nav></div>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/preview/lamenee" aria-label="LAMENEE home"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/preview/lamenee">Home</a></li><li><a href="/preview/lamenee-services">Services</a></li><li><a href="/preview/lamenee-talent">Talent</a></li><li><a href="/preview/lamenee-about">About</a></li><li><a href="/preview/lamenee-work">Work</a></li><li><a href="/preview/lamenee-careers">Careers</a></li><li><a href="/preview/lamenee-contact" aria-current="page">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/preview/lamenee#contact">Work with us</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/preview/lamenee" style="--i:0">Home</a><a href="/preview/lamenee-services" style="--i:1">Services</a><a href="/preview/lamenee-talent" style="--i:2">Talent</a><a href="/preview/lamenee-about" style="--i:3">About</a><a href="/preview/lamenee-work" style="--i:4">Work</a><a href="/preview/lamenee-careers" style="--i:5">Careers</a><a href="/preview/lamenee-contact" style="--i:6" aria-current="page">Contact</a></nav></div>
 <main id="top">
-<section class="pgh pkh" id="packages"><div class="wrap">
-  <p class="k">Packages</p>
-  <h1 class="split ph-t">Pick your <em>package.</em></h1>
-  <p class="lede">All packages are based on monthly pricing and execution. Every one is a starting point, tailored to your brand, your audience and your goals.</p>
-  <div class="pk-g"><article class="pk"><div class="pk-top"><h3>LAMENEE 1</h3></div>
-  <p class="pk-p"><b>$26,000</b><span>per month</span></p><ul class="pk-l"><li><b>180+</b> short form videos (6+ posts a day)</li><li><b>2</b> cinematic videos</li><li><b>3</b> full podcasts, 30+ podcast clips</li><li><b>4</b> photo shoots</li><li class="pk-all">Plus everything included in every package</li></ul>
-  <button type="button" class="btn ghost" data-pk="LAMENEE 1">Choose LAMENEE 1</button></article><article class="pk pop"><div class="pk-top"><h3>LAMENEE 2</h3><span class="pk-tag">Most popular</span></div>
-  <p class="pk-p"><b>$12,500</b><span>per month</span></p><ul class="pk-l"><li><b>90+</b> short form videos (3+ posts a day)</li><li><b>1</b> cinematic video</li><li><b>1</b> full podcast, 10+ podcast clips</li><li><b>2</b> photo shoots</li><li class="pk-all">Plus everything included in every package</li></ul>
-  <button type="button" class="btn" data-pk="LAMENEE 2">Choose LAMENEE 2</button></article><article class="pk"><div class="pk-top"><h3>LAMENEE 3</h3></div>
-  <p class="pk-p"><b>$5,000</b><span>per month</span></p><ul class="pk-l"><li><b>60+</b> short form videos (2+ posts a day)</li><li class="pk-all">Plus everything included in every package</li></ul>
-  <button type="button" class="btn ghost" data-pk="LAMENEE 3">Choose LAMENEE 3</button></article></div>
-  <div class="pk-c rv"><div><p class="k">Custom packages</p><h3>Built around <em>your goals.</em></h3><p>Tell us what you're looking for, and we'll create a strategy that will reach your goals. Services, production frequency, deliverables and creative direction can all be adjusted.</p></div>
-    <button type="button" class="btn" data-pk="Custom package">Build a custom package</button></div>
-</div></section>
-<section class="sec incs"><div class="wrap">
-  <p class="k rv">Included in every package</p><h2 class="rv">Everything, <em>end to end.</em></h2>
-  <ul class="inc rv"><li>Models, creators, actors, comedians, talent provided</li><li>Content ideation and strategy</li><li>Professional filming using multiple high end camera systems and drone footage capabilities</li><li>Full video editing</li><li>Hooks, captions and thumbnails</li><li>Trend based and viral content concepts</li><li>Street interviews and on site activations</li><li>Script and hook development</li><li>Experience focused content</li><li>Fast content turnaround</li><li>Ready to post deliverables</li><li>Ongoing creative support</li><li>Exotic boats and cars content capabilities</li><li>Custom UGC and skit content</li><li>Influencer and celebrity collaboration concepts and contacts</li><li>End to end production</li></ul>
-</div></section>
-<section class="sec dark mp"><div class="wrap mp-g">
-  <div><p class="k rv">More than a package</p><h2 class="rv">A <em>partnership.</em></h2></div>
-  <div>
-    <p class="s rv">Our most popular packages are designed for brands looking to build a consistent presence, increase visibility, and turn viral videos into a substantial number of new customers.</p>
-    <p class="s rv">Every client gets an approach tailored to their brand, audience, industry and goals. Every team includes social media managers, copywriters, creative directors, content strategists, editors, videographers, photographers and producers, and handles all creative concepts, production, editing, distribution and performance analysis, working closely with you the whole way.</p>
-    <p class="s rv">Our goal isn't simply to create content. It's to build a recognizable brand, capture attention, cultivate an audience, and turn that attention into measurable growth.</p>
-  </div>
-</div></section>
 <section class="sec ct" id="brief"><div class="wrap ct-g">
   <div class="ct-l">
     <p class="k">Contact</p>
-    <h2 class="ph-t ct-t">Let's <em>talk.</em></h2>
+    <h1 class="split ph-t ct-t">Let's <em>talk.</em></h1>
     <p class="lede">Tell us what your brand needs. It takes about a minute, and it goes straight to our team.</p>
-    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Package</dt><dd data-b="need">Not chosen yet</dd></div><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
+    <p class="ct-mail">Or email us at <a href="mailto:partnerships@lamenee.com">partnerships@lamenee.com</a></p>
+    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Budget</dt><dd data-b="budget">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
   </div>
   <form class="wiz" id="wiz" novalidate>
     <div class="wz-head"><p class="wz-n" id="wzn">Step 1 of 4</p><div class="wz-bar"><i id="wzbar"></i></div></div>
-    <fieldset class="wz" data-s="0"><legend>Which package interests you?</legend><div class="opts2"><label class="opt2"><input type="radio" name="need" value="LAMENEE 1"><span class="ot">LAMENEE 1</span><span class="od">$26,000 per month</span></label><label class="opt2"><input type="radio" name="need" value="LAMENEE 2"><span class="ot">LAMENEE 2</span><span class="od">$12,500 per month · Most popular</span></label><label class="opt2"><input type="radio" name="need" value="LAMENEE 3"><span class="ot">LAMENEE 3</span><span class="od">$5,000 per month</span></label><label class="opt2"><input type="radio" name="need" value="Custom package"><span class="ot">Custom package</span><span class="od">Built around your goals</span></label></div></fieldset>
-    <fieldset class="wz" data-s="1"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips"><label class="fc"><input type="checkbox" name="fmt" value="Street interviews"><span>Street interviews</span></label><label class="fc"><input type="checkbox" name="fmt" value="UGC skits"><span>UGC skits</span></label><label class="fc"><input type="checkbox" name="fmt" value="Cinematic videos"><span>Cinematic videos</span></label><label class="fc"><input type="checkbox" name="fmt" value="Podcasts"><span>Podcasts</span></label><label class="fc"><input type="checkbox" name="fmt" value="Lifestyle brand content"><span>Lifestyle brand content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Company culture content"><span>Company culture content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Entertainment content"><span>Entertainment content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Product content"><span>Product content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Drone footage"><span>Drone footage</span></label><label class="fc"><input type="checkbox" name="fmt" value="Photo shoots"><span>Photo shoots</span></label><label class="fc"><input type="checkbox" name="fmt" value="Creator collabs"><span>Creator collabs</span></label><label class="fc"><input type="checkbox" name="fmt" value="Exotic boats and cars"><span>Exotic boats and cars</span></label></div></fieldset>
+    <fieldset class="wz" data-s="0"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips"><label class="fc"><input type="checkbox" name="fmt" value="Street interviews"><span>Street interviews</span></label><label class="fc"><input type="checkbox" name="fmt" value="UGC skits"><span>UGC skits</span></label><label class="fc"><input type="checkbox" name="fmt" value="Cinematic videos"><span>Cinematic videos</span></label><label class="fc"><input type="checkbox" name="fmt" value="Podcasts"><span>Podcasts</span></label><label class="fc"><input type="checkbox" name="fmt" value="Lifestyle brand content"><span>Lifestyle brand content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Company culture content"><span>Company culture content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Entertainment content"><span>Entertainment content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Product content"><span>Product content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Drone footage"><span>Drone footage</span></label><label class="fc"><input type="checkbox" name="fmt" value="Photo shoots"><span>Photo shoots</span></label><label class="fc"><input type="checkbox" name="fmt" value="Creator collabs"><span>Creator collabs</span></label><label class="fc"><input type="checkbox" name="fmt" value="Exotic boats and cars"><span>Exotic boats and cars</span></label></div></fieldset>
+    <fieldset class="wz" data-s="1"><legend>What's your monthly budget?</legend><div class="opts2"><label class="opt2"><input type="radio" name="budget" value="Not sure yet"><span class="ot">Not sure yet</span></label><label class="opt2"><input type="radio" name="budget" value="Under $5,000"><span class="ot">Under $5,000</span><span class="od">per month</span></label><label class="opt2"><input type="radio" name="budget" value="$5,000 to $10,000"><span class="ot">$5,000 to $10,000</span><span class="od">per month</span></label><label class="opt2"><input type="radio" name="budget" value="$10,000 to $25,000"><span class="ot">$10,000 to $25,000</span><span class="od">per month</span></label><label class="opt2"><input type="radio" name="budget" value="$25,000+"><span class="ot">$25,000+</span><span class="od">per month</span></label></div></fieldset>
     <fieldset class="wz" data-s="2"><legend>When do you want to start?</legend><div class="opts2"><label class="opt2"><input type="radio" name="when" value="As soon as possible"><span class="ot">As soon as possible</span></label><label class="opt2"><input type="radio" name="when" value="This month"><span class="ot">This month</span></label><label class="opt2"><input type="radio" name="when" value="Next month"><span class="ot">Next month</span></label><label class="opt2"><input type="radio" name="when" value="Just exploring"><span class="ot">Just exploring</span></label></div></fieldset>
     <fieldset class="wz" data-s="3"><legend>Your details</legend><div class="fgrid">
       <label>Name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
@@ -586,10 +612,9 @@ h1 .wd{display:inline-block;white-space:nowrap}
     <div class="wz-done" id="wzdone" hidden><p class="dn-t">Thank you.</p><p>Your brief is on its way to the LAMENEE team. We will be in touch soon.</p></div>
   </form>
 </div></section>
-<section class="band"><p>Built to capture attention. <em>Designed to drive growth.</em></p></section>
 
 </main>
-<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee-contact">Start a project</a></div></div></footer>
+<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee#contact">Work with us</a></div></div></footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
@@ -602,31 +627,28 @@ h1 .wd{display:inline-block;white-space:nowrap}
     for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',reduce||i<p*ws.length*1.15)})}
   lit();addEventListener('scroll',lit,{passive:true});
   
-  var wiz=$('#wiz'),steps=$$('.wz',wiz),cur=0,bar=$('#wzbar'),wn=$('#wzn'),bk=$('#wzb'),fw=$('#wzf'),bs={need:$('[data-b="need"]'),fmt:$('[data-b="fmt"]'),when:$('[data-b="when"]')};
+  var wiz=$('#wiz'),steps=$$('.wz',wiz),cur=0,bar=$('#wzbar'),wn=$('#wzn'),bk=$('#wzb'),fw=$('#wzf'),bs={fmt:$('[data-b="fmt"]'),budget:$('[data-b="budget"]'),when:$('[data-b="when"]')};
   function val(n){var c=wiz.querySelector('input[name="'+n+'"]:checked');return c?c.value:''}
   function fmts(){return $$('input[name="fmt"]:checked',wiz).map(function(i){return i.value})}
-  function ok(){if(cur===0)return !!val('need');if(cur===1)return true;if(cur===2)return !!val('when');
+  function ok(){if(cur===0)return true;if(cur===1)return !!val('budget');if(cur===2)return !!val('when');
     var e=wiz.elements;return !!(e.name.value.trim()&&e.email.value.trim()&&e.email.checkValidity())}
-  function sum(){var n=val('need'),f=fmts(),w=val('when');
-    bs.need.textContent=n||'Not chosen yet';bs.need.classList.toggle('set',!!n);
+  function sum(){var f=fmts(),b=val('budget'),w=val('when');
     bs.fmt.textContent=f.length?f.join(', '):'Not chosen yet';bs.fmt.classList.toggle('set',!!f.length);
+    bs.budget.textContent=b?(b==='Not sure yet'?b:b+' per month'):'Not chosen yet';bs.budget.classList.toggle('set',!!b);
     bs.when.textContent=w||'Not chosen yet';bs.when.classList.toggle('set',!!w);
     $$('.opt2',wiz).forEach(function(l){l.classList.toggle('sel',$('input',l).checked)});fw.disabled=!ok()}
   function go(i,back){steps.forEach(function(s){s.classList.remove('on','back')});cur=i;if(back)steps[cur].classList.add('back');steps[cur].classList.add('on');
     bar.style.width=((cur+1)/steps.length*100)+'%';wn.textContent='Step '+(cur+1)+' of '+steps.length;bk.style.visibility=cur?'visible':'hidden';
     fw.textContent=cur===steps.length-1?'Send brief':'Next';
     sum();var f=$('input[type="text"],input:not([type]),input[type="email"]',steps[cur]);if(f&&fine)setTimeout(function(){f.focus({preventScroll:true})},300)}
-  wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===0||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
+  wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===1||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
   var sending=false;
   fw.addEventListener('click',function(){if(!ok()||sending)return;if(cur<steps.length-1){go(cur+1);return}
-    var e=wiz.elements,d={package:val('need'),formats:fmts().join(', ')||'-',start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
+    var e=wiz.elements,d={formats:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
     sending=true;fw.textContent='Sending...';$('#wzerr').hidden=true;
-    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.package+')',d).then(function(sent){sending=false;
+    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.budget+')',d).then(function(sent){sending=false;
       if(!sent){fw.textContent='Send brief';$('#wzerr').hidden=false;return}
       steps.forEach(function(s){s.classList.remove('on')});$('.wz-nav',wiz).hidden=true;$('.wz-head',wiz).hidden=true;$('#wzdone').hidden=false})});
-  /* "Choose" on a package card picks it in the brief and goes there */
-  $$('[data-pk]').forEach(function(b){b.addEventListener('click',function(){var r=wiz.querySelector('input[name="need"][value="'+b.dataset.pk+'"]');if(r)r.checked=true;go(1);
-    $('#brief').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})});
   bk.addEventListener('click',function(){if(cur>0)go(cur-1,true)});
   wiz.addEventListener('submit',function(e){e.preventDefault();fw.click()});
   go(0);
