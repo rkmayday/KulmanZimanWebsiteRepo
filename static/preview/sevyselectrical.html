@@ -82,16 +82,10 @@ main,footer{position:relative;z-index:1}
 .hero h1 .ln{display:block;padding-bottom:.06em}
 .hero h1 em{font-style:normal;color:var(--volt)}
 .hero h1 .wd{white-space:nowrap}
-.nl{color:rgba(255,255,255,.07);text-shadow:none}
-em .nl{color:rgba(255,194,26,.08)}
-.ready .nl{animation:ignite 1.5s var(--d) both}
-.ready em .nl{animation-name:igniteY}
+.nl{color:#fff}
+em .nl{color:var(--volt)}
 .zap .ready .nl,.ready.zap .nl,body.zap .nl{animation:zap .55s var(--z) both}
 body.zap em .nl{animation-name:zapY}
-@keyframes ignite{0%,8%{color:rgba(255,255,255,.07);text-shadow:none}10%,14%{color:#fff;text-shadow:0 0 26px rgba(255,255,255,.55)}16%,30%{color:rgba(255,255,255,.12);text-shadow:none}
-  32%,36%{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.6)}38%,46%{color:rgba(255,255,255,.2);text-shadow:none}50%{color:#fff;text-shadow:0 0 40px rgba(255,255,255,.7)}100%{color:#fff;text-shadow:0 0 0 transparent}}
-@keyframes igniteY{0%,8%{color:rgba(255,194,26,.08);text-shadow:none}10%,14%{color:#ffd65a;text-shadow:0 0 30px rgba(255,194,26,.8)}16%,30%{color:rgba(255,194,26,.14);text-shadow:none}
-  32%,36%{color:#ffd65a;text-shadow:0 0 34px rgba(255,194,26,.85)}38%,46%{color:rgba(255,194,26,.24);text-shadow:none}50%{color:#ffe28a;text-shadow:0 0 50px rgba(255,194,26,1)}100%{color:var(--volt);text-shadow:0 0 0 transparent}}
 @keyframes zap{0%{color:#fff;text-shadow:0 0 60px #fff}20%{color:rgba(255,255,255,.15);text-shadow:none}40%{color:#fff;text-shadow:0 0 40px rgba(255,255,255,.8)}55%{color:rgba(255,255,255,.3);text-shadow:none}100%{color:#fff;text-shadow:0 0 0 transparent}}
 @keyframes zapY{0%{color:#fff3c2;text-shadow:0 0 70px var(--volt)}20%{color:rgba(255,194,26,.18);text-shadow:none}40%{color:#ffe28a;text-shadow:0 0 50px var(--volt)}55%{color:rgba(255,194,26,.3);text-shadow:none}100%{color:var(--volt);text-shadow:0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.nl,em .nl{animation:none!important}.nl{color:#fff}em .nl{color:var(--volt)}}

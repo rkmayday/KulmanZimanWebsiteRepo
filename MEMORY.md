@@ -54,7 +54,7 @@ Last updated: Dec 5, 2026 (after v522).
    npm install
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
-- **Latest version: v543.**
+- **Latest version: v544.**
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
@@ -248,6 +248,7 @@ Last updated: Dec 5, 2026 (after v522).
 - v541 (Dec 8) Sevy's: Ryder 'it needs some more color'. Added electric blue (--arc #3d7bff, Why section is a deep blue gradient) and copper orange (--hot #ff6a1a, Service area section is an orange gradient, How It Works dots), Services section is full yellow, quote tiles have yellow/blue/orange icons, background glows now yellow + orange + blue.
 - v542 (Dec 8) Sevy's: Ryder said the glow on the headline text looked odd (a hazy box, from a resting text-shadow clipped by .ln overflow:hidden). Now the glow only flashes during the neon flicker and ends at none; .ln no longer clips. LESSON: no resting text-shadow glows on big type. Phone made friendlier: hero CTAs full-width, shorter pinned sections (190/180/170vh), tighter section padding, services list without tags and smaller titles, hint hidden, footer padded above the call bar.
 - v543 (Dec 8) Sevy's: Ryder said letters looked cut all over the site and the SHOP fill had a cut edge. Cause: headings too tight (letter-spacing -.045 to -.055em, line-height .82 to .95), so glyphs touched, words ran together and descenders hit the next line; SHOP's yellow fill was clipped at the box edge. Fix: headings letter-spacing about -.02 to -.03em, word-spacing .04 to .06em, line-height 1.0 to 1.14; fill clip-path extends -.2em past the sides. LESSON: never go tighter than about -.03em / line-height 1 on heavy Archivo headings.
+- v544 (Dec 8) Sevy's: Ryder 'take away the lights flicker at the start'. The headline no longer flickers on at load (shows solid right away). Tapping a dark section still sends a surge (flash + quick flicker); he did not ask to remove that.
 
 - Dec 6 OUTREACH: 2 helper agents found 24 NJ small businesses with weak sites + verified public emails (leads/outreach-2026-12-06.md, 20 picked + 5 backups). Sent 1-6 (plus Stanley + A.G.G. earlier) via Apple Mail AppleScript; Mail froze repeatedly (ryder@zimansites.com is on Amazon mail, MX inbound-smtp.us-east-1.amazonaws.com; IMAP Drafts APPEND refused). Ryder was furious about manual work. Plan (tonight): make a free Gmail (zimansites@gmail.com or similar), connect Gmail connector on claude.ai, send 7-20 from it at 20-30/day; drop the 'you use a Gmail address' critiques when sending from Gmail. Longer term: Google Workspace for zimansites.com. Environment network is now UNRESTRICTED (Ryder approved Dec 6). Ercham: owner ignored the license/take-down message; DMCA text to Vercel given, parent should file. Whop store slug is still kulman-ziman (reviews: whop.com/kulman-ziman/reviews/). Marketing before/after images for HD in marketing/.
 - v524 (Dec 7) Pricing page package cards (.tier) now glow navy on hover exactly like the home price cards (.zh-pk): rules at the end of assets/zs-pages.css (Ryder: 'the packages are NOT interactive').
