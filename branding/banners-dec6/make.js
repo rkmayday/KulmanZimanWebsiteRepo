@@ -53,7 +53,7 @@ const pages = {
       <div class="brand" style="font-size:22px">${logo}<span>Ziman Sites</span></div>
       <h1 style="font-size:52px;margin-top:22px">Websites people<br><em>remember.</em></h1>
     </div>
-    <div class="mono" style="position:absolute;left:340px;bottom:40px;font-size:13px;color:var(--mut)">${who}</div>
+    <div class="mono" style="position:absolute;left:340px;bottom:40px;font-size:13px;line-height:1.7;color:var(--mut)">${who}</div>
     ${sheet(WORK.slice(0, 4), { x: 690, y: 104, w: 846, cols: 4, gap: 18, cs: 10 })}
     <div class="mono" style="position:absolute;left:690px;bottom:40px;right:48px;display:flex;justify-content:space-between;font-size:12px;color:rgba(244,243,239,.7)"><span>Custom built. No templates.</span><span style="color:var(--wh)">zimansites.com</span></div>` },
   // LinkedIn company cover 1128x191. The logo sits over the bottom-left.
@@ -86,12 +86,13 @@ const pages = {
   const out = [];
   const jobs = [
     ['linkedin-ryder', 'Founder · Ryder Ziman', 2],
-    ['linkedin-charlie', 'Ziman Sites team', 2, 'linkedin-ryder'],
+    ['linkedin-charlie', 'Charlie Lambrou<br>Head of Client Relations', 2, 'linkedin-ryder'],
     ['linkedin-company', '', 2],
     ['whop-banner', '', 3],
     ['whop-icon', '', 1],
   ];
-  for (const [name, who, scale, base] of jobs) {
+  const only = process.argv[2];   // e.g. node make.js linkedin-charlie (only that banner)
+  for (const [name, who, scale, base] of jobs.filter(j => !only || j[0] === only)) {
     const p = pages[base || name];
     const pg = await b.newPage({ viewport: { width: p.w, height: p.h }, deviceScaleFactor: scale });
     await pg.setContent(`<!doctype html><html><head><meta charset="utf-8">${fonts}<style>${CSS}</style></head><body style="width:${p.w}px;height:${p.h}px">${p.body(who)}</body></html>`);
