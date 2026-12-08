@@ -10,6 +10,10 @@ const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto
 const fav = (src, pos = 'center') => `<span class="fav" style="background-image:url(${src});background-position:${pos}"></span>`;
 const row = (icon, a, b) => `<div class="row">${icon}<span class="a">${a}</span><span class="b">${b}</span></div>`;
 const glass = `<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6" stroke="#5a5e68" stroke-width="2" fill="none"/><path d="M13 13l5 5" stroke="#5a5e68" stroke-width="2" stroke-linecap="round"/></svg>`;
+// node profile2.js -> Ryder's banner; node profile2.js charlie -> Charlie's (Dec 8: his row points at /portfolio)
+const ME = process.argv[2] === 'charlie'
+  ? { who: ['zimansites.com/portfolio', 'Charlie Lambrou, Head of Client Relations'], out: 'linkedin-charlie-browser.png' }
+  : { who: ['zimansites.com/ryderziman', 'Ryder Ziman, Founder'], out: 'linkedin-ryder-browser.png' };
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>*{margin:0;box-sizing:border-box}
@@ -65,7 +69,7 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
         <span class="t">zimansites<span>.com</span></span><span class="caret"></span></div>
       <div class="drop">
         <div class="row hi">${glass}<span class="a">zimansites.com</span><span class="b">Custom websites, built to order</span></div>
-        ${row(glass, 'zimansites.com/ryderziman', 'Ryder Ziman, Founder')}
+        ${row(glass, ME.who[0], ME.who[1])}
       </div>
     </div>
     <div class="go"><svg width="20" height="20" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" stroke="#f4f3ef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>No templates</div>
@@ -78,5 +82,5 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1584, height: 396 }, deviceScaleFactor: 3 });
   await p.setContent(html); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-  await p.screenshot({ path: path.join(__dirname, 'linkedin-ryder-browser.png') }); await b.close(); console.log('ok');
+  await p.screenshot({ path: path.join(__dirname, ME.out) }); await b.close(); console.log('ok');
 })();
