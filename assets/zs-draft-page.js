@@ -80,9 +80,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const ld = $('.ld'), root = document.documentElement; let real = 0, shown = 0, finished = !root.classList.contains('loading'); const tStart = performance.now();
   if (finished) { ld && ld.remove(); setTimeout(() => dispatchEvent(new Event('zs:shown')), 0); }
   $$('.nav .brand').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('zs-in'); } catch (e) {} }));
-  addEventListener('zs:progress', e => { real = Math.max(real, e.detail); });
-  addEventListener('load', () => { if (root.classList.contains('zs-no3d')) real = 1; });
-  setTimeout(() => { real = 1; }, 4000);   // never hold anyone on the loader longer than this
+  // the loader waits for EVERYTHING on the page (Ryder, Dec 9: "all the stuff loads AFTER the loading screen"): the 3D scene,
+  // every image (lazy ones are fetched now, while the loader is up), the fonts and the page's own load event
+  let p3 = 0, fontsOK = false, loaded = false; const imgs = finished ? [] : [...document.images];
+  imgs.forEach(im => { if (im.loading === 'lazy') im.loading = 'eager'; if (!im.complete) { im.addEventListener('load', upd, { once: true }); im.addEventListener('error', upd, { once: true }); } });
+  function upd() { const n = imgs.filter(im => im.complete).length + (fontsOK ? 1 : 0) + (loaded ? 1 : 0), pa = n / (imgs.length + 2);
+    real = Math.max(real, Math.min(p3, pa)); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fontsOK = true; upd(); }); else fontsOK = true;
+  addEventListener('zs:progress', e => { p3 = Math.max(p3, e.detail); upd(); });
+  addEventListener('load', () => { loaded = true; if (root.classList.contains('zs-no3d')) p3 = 1; upd(); });
+  if (document.readyState === 'complete') { loaded = true; if (root.classList.contains('zs-no3d')) p3 = 1; }
+  setTimeout(() => { real = 1; }, 9000);   // never hold anyone on the loader longer than this (a very slow connection)
   const finish = () => { if (finished) return; finished = true; try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} root.classList.remove('loading'); ld.classList.add('out'); scrollTo(0, 0);
     dispatchEvent(new Event('zs:shown')); setTimeout(() => ld.remove(), 1100); };
   let lastL = 0; const tickL = now => { const minT = Math.min(1, (now - tStart) / 900), dt = Math.min(.1, lastL ? (now - lastL) / 1000 : .016); lastL = now;
