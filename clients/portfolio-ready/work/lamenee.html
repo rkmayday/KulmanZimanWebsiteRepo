@@ -95,6 +95,17 @@ h2 em,h1 em{font-style:italic}
 .phil .big{font:300 clamp(2.2rem,5vw,4.4rem)/1.08 var(--serif);max-width:20ch;margin:22px 0 0}
 .phil .big span{opacity:.16;transition:opacity .4s}.phil .big span.on{opacity:1}
 .phil p.s{max-width:560px;color:var(--mut);margin:34px 0 0}
+/* "Why social media? The numbers don't lie." (Brandon, Dec 9): stat cards, dark and cream in turn, each with its source */
+.why{padding:110px 0 120px}
+.why h2{margin:20px 0 0;max-width:18ch}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:54px}
+.wc{background:var(--cream2);color:var(--ink);border-radius:24px;padding:34px 30px 30px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.wc.d{background:var(--ink);color:var(--cream)}
+.wc b{font:400 clamp(3.4rem,5.6vw,4.8rem)/.9 var(--serif);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;color:var(--rose)}.wc.d b{color:var(--cream)}
+.wc p{margin:0;font-size:17px;line-height:1.5}
+.wc .src{margin-top:auto;padding-top:6px;font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+.wc.d .src{color:rgba(246,239,232,.6)}.wc .src:hover{color:var(--rose)}.wc.d .src:hover{color:var(--rose2)}
+@media (max-width:640px){.why{padding:80px 0 90px}.wg{margin-top:36px;gap:14px}.wc{padding:28px 24px 24px}}
 /* build your crew */
 .crew{background:var(--cream2);padding:120px 0}
 .crew .g{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
@@ -538,6 +549,16 @@ h1 .wd{display:inline-block;white-space:nowrap}
 </div>
   <div class="cardrow rv" aria-hidden="true"><div class="cr-t" id="crt"></div></div>
 </section>
+
+<section class="why" id="why" aria-label="Why social media"><div class="wrap">
+  <p class="k">By the numbers</p>
+  <h2>Why social media? The numbers <em>don't lie.</em></h2>
+  <div class="wg">
+    <div class="wc d"><b>#1</b><p>Short-form video ranks highest among content formats for reported marketing ROI.</p><a class="src" href="https://www.hubspot.com/marketing-statistics" target="_blank" rel="noopener">HubSpot, 2026</a></div>
+    <div class="wc"><b>85%</b><p>Of surveyed consumers have been convinced to make a purchase by watching a video.</p><a class="src" href="https://wyzowl.com/video-marketing-statistics/" target="_blank" rel="noopener">Wyzowl, 2026</a></div>
+    <div class="wc d"><b>5.25X</b><p>As many consumers prefer learning about products through short videos as through written articles.</p><a class="src" href="https://wyzowl.com/video-marketing-statistics/" target="_blank" rel="noopener">Wyzowl, 2026</a></div>
+  </div>
+</div></section>
 
 <section class="vids" id="videos"><div class="wrap">
   <div class="vh"><div><p class="k rv">Gone viral</p><h2 class="rv">Our top <em>ten.</em></h2></div>

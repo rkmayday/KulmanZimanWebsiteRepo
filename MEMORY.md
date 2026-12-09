@@ -56,6 +56,7 @@ Last updated: Dec 5, 2026 (after v522).
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
 - **Latest version: v560.**
+- (Dec 9) LAMENEE, Brandon's notes: (1) 'Work with us' now stays in the top right on PHONES too (it was hidden under 560px; make_pages.py SHARED_CSS). (2) NEW 'By the numbers' section on Home after What we do (#why, make.py): 'Why social media? The numbers don't lie.' 3 stat cards with sources, from Brandon's screenshot, checked: #1 short-form video top ROI format (HubSpot State of Marketing 2026: 49%), 85% convinced to buy by a video (Wyzowl 2026), 5.25X prefer short video over articles (Wyzowl 2026: 63% vs 12%). His 4th card ('40%+ ... Gen Z') was cut off in the screenshot: add it when Ryder sends the rest. Still open: the TikTok note. make-portfolio-clients.py now copies sub-folders (lamenee-img/reels); running it also re-shoots/rewrites OTHER clients' copies, so revert those if only one client changed.
 - **PAY FIRST (Ryder, Dec 9, every new client from now on):** a client pays before the full site is built. A free home-page preview is fine to win the deal, but the full build only starts once payment is in (Jason went quiet for a week on 3 finished, unpaid sites).
 
 ## The site (mono theme)
