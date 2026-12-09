@@ -634,6 +634,15 @@ def build(preview=False, theme="royal"):
             html = with_order(html, "/")
             (out_dir / f"{live}.html").write_text(html)
             print("live", live, "<-", draft)
+        # zimansites.com/update2: the new home page under review (Dec 9). noindex until Ryder makes it the home.
+        up = out_dir / "samples" / "zs-update2.html"
+        if up.exists():
+            html = up.read_text()
+            for l2, d2 in LINKS(LSWAP):
+                html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + (mm.group(2) if mm.group(2) == '#' else '"'), html)
+            html = html.replace('href="/samples/zs-update2"', 'href="/update2"')
+            (out_dir / "update2.html").write_text(with_order(html, "/"))
+            print("live update2 <- zs-update2")
     # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
     # with links between pages, to the demos and to the assets rewritten for the root folder
     if preview:
