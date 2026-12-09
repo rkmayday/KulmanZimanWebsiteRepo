@@ -257,6 +257,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   .ctas .btn{height:48px;padding:0 16px;font-size:11.5px}
   .corner.bl{display:none}
   .corner.br{bottom:16px;font-size:10.5px}
+  .corner.br.off{visibility:hidden}
   .cm{display:none}
   .hud-r{left:var(--pad);right:var(--pad);top:74px;bottom:auto;width:auto;height:auto;background:none;box-shadow:none;padding:0}
   .scen{font-size:10.5px}
@@ -363,7 +364,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
     </div>
 
     <div class="corner bl lbl" id="cornerBL">Ops rooms &middot; <b>Leeds</b> / <b>Columbus</b><br>Scroll: a Tuesday at 02:13</div>
-    <div class="corner br lbl">UTC <b id="utc">--:--:--</b><br>Line open</div>
+    <div class="corner br lbl" id="cornerBR">UTC <b id="utc">--:--:--</b><br>Line open</div>
   </div>
 </section>
 
@@ -684,7 +685,7 @@ measures.push(layoutField, sizeGL);
 const field = $('#field'), heroCopy = $('#heroCopy'), heroFade = $('#heroFade'), hud = $('#hud'), miniH = $('#miniH');
 const railEl = $('#rail'); let heroH = 400;
 measures.push(() => { heroH = heroCopy.offsetHeight; hudR.offsetWidth0 = hudR.offsetWidth; });
-const mark = $('#mark'), br = $('#br'), tcV = $('#tcV'), wall = $('#wall'), railFill = $('#railFill'), cornerBL = $('#cornerBL'), disc = $('#disclaim');
+const mark = $('#mark'), br = $('#br'), tcV = $('#tcV'), wall = $('#wall'), railFill = $('#railFill'), cornerBL = $('#cornerBL'), cornerBR = $('#cornerBR'), disc = $('#disclaim');
 const INTRO = .1; const hostsEl = $('#hosts'), hudR = $('#scenario');
 let hudOn = null, markOn = null;
 let lastSec = -1, curStep = -1, markIso = false;
@@ -695,7 +696,7 @@ stage(field, p => {
   // no fading text: the hero copy slides off the top, the incident HUD slides in from the side and the bottom
   const out = eio(seg(p, 0, INTRO * .8)), inn = eio(seg(p, mob ? INTRO * .8 : INTRO * .45, INTRO));
   heroCopy.style.transform = out >= 1 ? 'translate3d(0,-200vh,0)' : `translate3d(0,${(-out * (vh * .2 + heroH)).toFixed(1)}px,0)`;
-  const hOn = inn > 0; if (hOn !== hudOn) { hudOn = hOn; hud.classList.toggle('on', hOn); hostsEl.classList.toggle('on', hOn); cornerBL.style.visibility = hOn ? 'hidden' : ''; }
+  const hOn = inn > 0; if (hOn !== hudOn) { hudOn = hOn; hud.classList.toggle('on', hOn); hostsEl.classList.toggle('on', hOn); cornerBL.style.visibility = hOn ? 'hidden' : ''; cornerBR.classList.toggle('off', hOn); }
   if (hOn) {
     hudR.style.transform = mob ? `translate3d(0,${((1 - inn) * -(vh * .5)).toFixed(1)}px,0)` : `translate3d(${((1 - inn) * (hudR.offsetWidth0 + vw * .06)).toFixed(1)}px,0,0)`;
     railEl.style.transform = `translate3d(0,${((1 - inn) * 140).toFixed(1)}px,0)`;
