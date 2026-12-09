@@ -227,11 +227,14 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .hero .conc{background-image:url(/newsamples/img/grain/concrete-m.webp)}
   .hud .tl,.hud .tr{top:66px}
   .hud .tr{display:none}
-  .pcd{display:flex!important;flex-direction:column;gap:4px;left:var(--pad);top:112px}
-  .pcd b{font-family:var(--mono);font-weight:500;font-size:34px;line-height:1;color:var(--acid);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .pcd{display:flex!important;flex-direction:column;align-items:flex-end;gap:3px;right:var(--pad);top:66px;text-align:right}
+  .pcd span{display:none}
+  .pcd b{font-family:var(--mono);font-weight:500;font-size:15px;line-height:1.2;color:var(--acid);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .pcd::before{content:"Drops in";font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .slit .cs,.slit .x1{display:none}
   .look .hd{flex-wrap:wrap}
   .look .sub{order:3;width:100%;color:var(--dim);font-size:15px}
-  .hud .tl{right:var(--pad);display:flex;justify-content:space-between;line-height:1.7}
+  .hud .tl{right:auto;display:flex;flex-direction:column;line-height:1.7}
   .fig{height:auto;width:118vw;aspect-ratio:1200/1500}
   .hud .bl{left:0;right:0;bottom:0;max-width:none;padding:60px var(--pad) 18px;background:linear-gradient(transparent,rgba(12,12,11,.9) 45%)}
   .hud .bl p{font-size:26px}
@@ -241,7 +244,6 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .mob .btn{flex:1;padding:14px 10px}
   .slit{font-size:10px;letter-spacing:.1em;gap:8px;left:12px;right:12px}
   .slit .lbl{padding:7px 10px;gap:8px}
-  .slit .x{display:none}
   .tape{height:150px}
   .look{height:auto}
   .look .pin{position:relative;height:auto}
@@ -300,7 +302,7 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
       <span class="half bot" aria-hidden="true"><span>GRAIN</span></span>
     </h1>
     <div class="fig" id="fig"><img src="/newsamples/img/grain/man.webp" alt="A model in a sculpted black denim top and sunglasses, hands in his pockets" width="1200" height="1500"></div>
-    <div class="slit" id="slit" aria-hidden="true"><span class="lbl"><span>Drop 07</span><span class="x"><i>/</i></span><span>Concrete Season</span><span class="x"><i>/</i></span><span>Fri 18.12 / 12:00 CET</span></span></div>
+    <div class="slit" id="slit" aria-hidden="true"><span class="lbl"><span>Drop 07</span><span class="x x1"><i>/</i></span><span class="cs">Concrete Season</span><span class="x"><i>/</i></span><span>Fri 18.12 / 12:00 CET</span></span></div>
     <div class="hud">
       <div class="tl mono"><span>Drop <b>07</b> / Concrete Season</span><span>11 pieces / no restocks</span></div>
       <div class="pcd"><span class="mono">Drops Fri 18.12 / 12:00 CET</span><b id="pcd">00:00:00:00</b></div>
@@ -503,20 +505,24 @@ function layoutHero() {
   let fs = 100 * vw * (phone ? .94 : .96) / w100;
   if (!phone) fs = Math.min(fs, vh * .56 / .78);
   halves.forEach(h => h.firstChild.style.fontSize = fs + 'px');
-  // figure box
-  let fw, fh, fleft, ftop;
-  if (phone) { fw = Math.min(vw * 1.25, vh * .76 * 1200 / 1500); fh = fw * 1500 / 1200; }
-  else { fh = vh * .97; fw = fh * 1200 / 1500; }
-  ftop = vh - fh; fleft = (vw - fw) / 2 + (phone ? vw * .04 : 0);
-  [fig].forEach(f => { f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.left = fleft + 'px'; f.style.top = ftop + 'px'; f.style.bottom = 'auto'; });
-  // the word: cap height is ~.74em of the 1.0 line; place its centre at the chest (0.56 of the figure)
-  const lineH = fs; const half = lineH / 2;
-  const hh = Math.round(half);
+  const lineH = fs, half = lineH / 2, hh = Math.round(half);
   halves.forEach((h, i) => { h.style.height = (hh + 1 - i) + 'px'; h.firstChild.style.transform = `translateY(${-i * hh}px)`; });
   W.gap = phone ? 46 : 70;
-  const cy = ftop + fh * (phone ? .47 : .5);
-  word.style.top = Math.round(cy - half) + 'px';
-  slit.style.top = Math.round(cy - half + hh - W.gap / 2) + 'px';
+  let fw, fh, fleft, ftop, wtop;
+  if (phone) {
+    // masthead: the word sits high, the head rises in front of its lower half, the figure fills to the bottom edge
+    wtop = Math.round(Math.max(112, vh * .135));
+    fh = (vh - wtop - fs * .52) / .96; fw = fh * 1200 / 1500;
+    ftop = vh - fh; fleft = (vw - fw) / 2;
+    slit.style.top = Math.round(wtop + hh + W.gap / 2) + 'px';
+  } else {
+    fh = vh * .97; fw = fh * 1200 / 1500; ftop = vh - fh; fleft = (vw - fw) / 2;
+    wtop = Math.round(ftop + fh * .5 - half);
+    slit.style.top = Math.round(wtop + hh - W.gap / 2) + 'px';
+  }
+  fig.style.width = fw + 'px'; fig.style.height = fh + 'px'; fig.style.left = fleft + 'px'; fig.style.top = ftop + 'px'; fig.style.bottom = 'auto';
+  word.style.top = wtop + 'px';
+  W.phone = phone;
   W.fs = fs; W.half = half;
 }
 
@@ -617,11 +623,12 @@ function render(now) {
     if (heroVis) {
       const t = ease(cur);
       const dy = t * W.gap;
-      halves[0].style.transform = `translate3d(0,${(-dy).toFixed(2)}px,0)`;
+      if (W.phone) halves[1].style.transform = `translate3d(0,${dy.toFixed(2)}px,0)`;
+      else halves[0].style.transform = `translate3d(0,${(-dy).toFixed(2)}px,0)`;
       const so2 = seg(cur, .45, .9);
       slit.style.opacity = so2.toFixed(3);
       slit.style.transform = `scaleX(${(.92 + so2 * .08).toFixed(4)})`;
-      const s = 1 + cur * .05;
+      const s = 1 + cur * (W.phone ? .05 : .02);
       const fy = 0;
       fig.style.transform = `translate3d(0,${fy}vh,0) scale(${s.toFixed(4)})`;
       conc.style.transform = `translate3d(0,${(cur * -3).toFixed(2)}vh,0) scale(${(1.06 - cur * .06).toFixed(4)})`;
@@ -658,7 +665,7 @@ reel.addEventListener('scroll', () => {
 function start() {
   initDev();
   measure();
-  if (RM) { words.forEach(w => w.classList.add('on')); slit.style.opacity = 1; return; }
+  if (RM) { words.forEach(w => w.classList.add('on')); slit.style.opacity = 1; if (W.phone) halves[1].style.transform = `translateY(${W.gap}px)`; else halves[0].style.transform = `translateY(${-W.gap}px)`; return; }
   requestAnimationFrame(render);
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
