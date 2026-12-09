@@ -30,6 +30,13 @@
   const measureWork = () => {
     if (!work || !track) return;
     if (!FINE) { work.style.height = ''; return; }   // phones: the row is a native swipe (Ryder, Dec 2: the scripted row lagged)
+    // short windows: shrink the cards until the whole row, words and "Open live demo" included, fits the pinned screen (Ryder, Dec 9)
+    if (wpin) { track.style.removeProperty('--ch'); work.classList.remove('zh-tight');
+      const over = () => Math.max(...[...track.querySelectorAll('.zh-card')].map(c => c.getBoundingClientRect().bottom)) - wpin.getBoundingClientRect().bottom + 8;
+      const fit = min => { for (let i = 0; i < 10; i++) { const o = over(); if (o <= 0) return true;
+        const ch = parseFloat(getComputedStyle(track.querySelector('.zh-shot')).height); if (ch <= min) return false;
+        track.style.setProperty('--ch', Math.max(min, ch - 2 * o - 1) + 'px'); } return over() <= 0; };   // the row is centred: shrinking by o only gains o/2
+      if (!fit(190)) { work.classList.add('zh-tight'); track.style.removeProperty('--ch'); fit(120); } }   // very short windows: the one-line description steps aside first
     const last = track.lastElementChild, pad = parseFloat(getComputedStyle(track).paddingLeft) || 22;
     workOver = Math.max(0, last.offsetLeft + last.offsetWidth + pad - innerWidth);
     // the row rests with one whole card in view, so no words sit cut off at the screen's edge (Ryder, Dec 9)
