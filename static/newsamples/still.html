@@ -573,7 +573,7 @@ function inArch(px, py, w, h) { // point relative to arch centre, arch unscaled 
 }
 function heroGeo() {
   const W = hpin.clientWidth, H = hpin.clientHeight, phone = W < 860;
-  const w0 = phone ? Math.round(Math.min(W * .56, H * .27)) : Math.round(Math.min(W * .235, H * .43)), h0 = Math.round(w0 * 1.45);
+  const w0 = phone ? Math.round(Math.min(W * .5, H * .24)) : Math.round(Math.min(W * .235, H * .43)), h0 = Math.round(w0 * (phone ? 1.62 : 1.45));
   const cx = W / 2, cy = phone ? Math.round(H * .365) : Math.round(H * .5);
   // smallest scale whose arch covers all four corners
   let lo = 1, hi = 40;
@@ -588,9 +588,9 @@ function heroGeo() {
   Object.assign(archImg.style, { width: dw + 'px', height: dh + 'px', left: cx - fx * dw + 'px', top: cy - fy * dh + 'px' });
   const hs = w0 * 2.2; Object.assign(halo.style, { width: hs + 'px', height: hs + 'px', left: cx - hs / 2 + 'px', top: cy - hs / 2 + 'px' });
   // wordmark around the arch
-  const fs = phone ? Math.min(W * .245, H * .12) : Math.min(W * .2, H * .36);
+  const fs = phone ? Math.min(W * .205, H * .1) : Math.min(W * .2, H * .36);
   mark.style.fontSize = fs + 'px'; mark.style.top = cy + 'px'; mark.style.transform = 'translateY(-54%)';
-  slot.style.width = (w0 + (phone ? -Math.round(w0 * .2) : W * .05)) + 'px';
+  slot.style.width = (w0 + (phone ? 12 : W * .05)) + 'px';
   breathEl.style.top = phone ? (cy + h0 / 2 + 22) + 'px' : ''; if (phone) breathEl.style.bottom = 'auto'; else breathEl.style.bottom = '';
   hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - vh) * .86);
 }
