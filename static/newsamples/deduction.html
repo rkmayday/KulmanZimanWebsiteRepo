@@ -71,9 +71,10 @@ mark{background:none;color:inherit}
 .code .tag{color:#b49cff}
 .code .at{color:#ff9a6b}
 .code .st{color:#6fdcaa}
-.code,.code .tag,.code .at,.code .st,.code .n{transition:color .35s}
-.code.light{color:var(--ink)}.code.light .tag{color:var(--tag)}.code.light .at{color:var(--attr)}.code.light .st{color:var(--str)}.code.light .n{color:var(--cm)}
-.pane{transform-origin:50% 0}
+.code .l,.code .tag,.code .at,.code .st,.code .n{transition:color .3s}
+.code .l.light{color:var(--ink)}.code .l.light .tag{color:var(--tag)}.code .l.light .at{color:var(--attr)}.code .l.light .st{color:var(--str)}.code .l.light .n{color:var(--cm)}
+.pane{transform-origin:50% 0;transition:box-shadow .4s}
+.pane.go{box-shadow:0 0 0 1px rgba(22,21,29,.9)}
 .code .w{display:inline-block;text-indent:0;will-change:transform}
 .code .caret{display:inline-block;width:.55ch;height:1.05em;background:var(--marker);vertical-align:-.15em;margin-left:2px;animation:caret 1s steps(2) infinite}
 @keyframes caret{50%{opacity:0}}
@@ -718,10 +719,12 @@ function heroGeo() {
     pr.k = pr.S.h / pr.O.h;
     // stagger: reading order, headline a touch earlier
     const order = i / n;
-    pr.t0 = pr.b === 'h' ? .04 + (i % 4) * .025 : pr.b === 'k' ? .08 + order * .08 : pr.b === 'p' ? .12 + order * .26 : .4;
+    pr.t0 = pr.b === 'h' ? .1 + (i % 4) * .025 : pr.b === 'k' ? .12 + order * .08 : pr.b === 'p' ? .16 + order * .24 : .42;
     pr.t1 = pr.t0 + (pr.b === 'h' ? .26 : .2);
     pr.arc = pr.b === 'h' ? -40 : -14;
   });
+  pane.style.transform = ''; const pr0 = pane.getBoundingClientRect(); HG.paneH = pr0.height;
+  HG.lines = codeLines.map(l => { const r = l.getBoundingClientRect(); return r.top - pr0.top + r.height * .5; });
   HG.boxImg = rel(imgtok.getBoundingClientRect(), base); HG.f = rel(frame_.getBoundingClientRect(), base);
   HG.boxA = rel(atok.getBoundingClientRect(), base); HG.a = rel(obg.getBoundingClientRect(), base);
   hero.dataset.stopY = stopY();
@@ -735,7 +738,7 @@ function morphBox(el, from, to, t) {
   el.style.transform = `translate3d(${x}px,${y}px,0) scale(${sx},${sy})`;
   return [sx, sy];
 }
-let lastLive = null, lastLight = null; const code = $('#code');
+let lastLive = null, lastGo = null; const code = $('#code'), codeLines = $$('#code .l'), litL = codeLines.map(() => null);
 function heroRender(p) {
   for (const pr of pairs) {
     const t = eio(seg(p, pr.t0, pr.t1)), arc = Math.sin(Math.PI * t) * pr.arc;
@@ -765,10 +768,11 @@ function heroRender(p) {
   atok.style.opacity = 1 - seg(p, .4, .48);
   // editor pane dissolves
   // the dark editor rolls up like a blind; the code is left on paper in light colours
-  const pf = eio(seg(p, .025, .15));
-  pane.style.transform = `scaleY(${1 - pf})`; pane.style.opacity = 1 - seg(p, .12, .16);
-  const light = p > .03; if (light !== lastLight) { code.classList.toggle('light', light); lastLight = light; }
-  dots.style.opacity = 1 - seg(p, .3, .6); pane.style.transform = `scale(${1 + pf * .04})`;
+  const pf = eio(seg(p, .02, .13)), edge = HG.paneH * (1 - pf);
+  pane.style.transform = `scaleY(${1 - pf})`; pane.style.opacity = 1 - seg(p, .11, .14);
+  const go = p > .01; if (go !== lastGo) { pane.classList.toggle('go', go); lastGo = go; }
+  codeLines.forEach((l, i) => { const on = edge < HG.lines[i]; if (on !== litL[i]) { l.classList.toggle('light', on); litL[i] = on; } });
+  dots.style.opacity = 1 - seg(p, .3, .6);
   tabs.style.opacity = 1 - seg(p, .01, .07);
   hhint.style.opacity = 1 - seg(p, .02, .12);
   // the highlighter goes over "learn this."
