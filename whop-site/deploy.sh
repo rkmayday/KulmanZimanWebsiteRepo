@@ -4,7 +4,9 @@ cd "$(dirname "$0")"
 echo "Installing..."; npm install --silent >/dev/null 2>&1 || npm install || exit 1
 whop apps deploy --app app_JdRDs81kkoj3CZ 2>&1 | tee /tmp/zs-deploy.log
 ID=$(grep -o 'apbu_[A-Za-z0-9]*' /tmp/zs-deploy.log | tail -1)
-[ -z "$ID" ] && { echo "Upload failed (see above)."; exit 1; }
+# Whop's deploy output doesn't always print the build id: take the newest build from Whop's list
+[ -z "$ID" ] && ID=$(whop apps builds list --app_id app_JdRDs81kkoj3CZ --format json --token-limit 400 2>/dev/null | grep -o 'apbu_[A-Za-z0-9]*' | head -1)
+[ -z "$ID" ] && { echo "Could not find the uploaded build (see above)."; exit 1; }
 echo "Uploaded $ID. Making it live (Whop can take a few minutes, just leave this open)..."
 for i in $(seq 1 40); do
   OUT=$(whop apps builds promote "$ID" 2>&1); CODE=$?
