@@ -94,29 +94,39 @@
   // Pages set data-stop to the point on their timeline where that happens.
   const STOP = Math.min(HOLD, parseFloat(stage.dataset.stop) || .76);
   let lastMb = null, VH = innerHeight;   // screen height, kept steady while a phone's address bar slides in and out
-  const read = () => {
-    const r = stage.getBoundingClientRect(), range = Math.max(1, r.height - (VH - nh));
-    target = clamp((nh - r.top) / range);
-    // after the reveal, the scene speeds up gradually into normal scrolling (no jolt at the hand-off)
-    const H = (1 - HOLD) * range, h = clamp(target - HOLD, 0, 1 - HOLD) * range;
+  // the stage's place on the page is measured only when something can move it (load, fonts, resize, the stage itself
+  // changing size): a scroll then only reads scrollY, so no scroll frame ever has to wait for a fresh layout (phone lag)
+  let sTop = 0, sH = 0;
+  const measure = () => {
+    const r = stage.getBoundingClientRect(); sTop = r.top + scrollY; sH = r.height;
+    const range = Math.max(1, sH - (VH - nh));
     // from the stop at the headline, the scene moves exactly with the page: no slow or dead scroll at all
     const trackH = Math.round(HOLD * range + pin.offsetHeight);           // the pin lets go exactly at the hold point
     if (track.__h !== trackH) { track.__h = trackH; track.style.height = trackH + 'px'; }
     // the next section follows right behind the headline (no empty band)
-    const mb = Math.round(-(r.height - trackH)); if (mb !== lastMb) { lastMb = mb; stage.style.marginBottom = mb + 'px'; }
-    stage.dataset.stopY = Math.round(scrollY + r.top - nh + STOP * range); stage.dataset.stopUp = '1';   // also stops here on the way back up
+    const mb = Math.round(-(sH - trackH)); if (mb !== lastMb) { lastMb = mb; stage.style.marginBottom = mb + 'px'; }
+    const sy = String(Math.round(sTop - nh + STOP * range));
+    if (stage.dataset.stopY !== sy) stage.dataset.stopY = sy;
+    if (stage.dataset.stopUp !== '1') stage.dataset.stopUp = '1';   // also stops here on the way back up
+  };
+  const read = () => {
+    const range = Math.max(1, sH - (VH - nh));
+    target = clamp((nh - (sTop - scrollY)) / range);
     kick();
   };
+  const remeasure = () => { measure(); read(); };
   addEventListener('scroll', read, { passive: true });
-  stage.__refreshStop = read;                                   // smooth.js asks for a fresh stop point before every wheel step
-  if (window.ResizeObserver) new ResizeObserver(read).observe(stage);   // e.g. the 3D version makes the stage taller after it loads
-  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw || Math.abs(innerHeight - VH) > (matchMedia('(hover: hover) and (pointer: fine)').matches ? 0 : 160)) { lw = innerWidth; VH = innerHeight; nh = navH(); read(); } });
+  stage.__refreshStop = remeasure;                              // smooth.js asks for a fresh stop point before every wheel step
+  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(stage);   // e.g. the 3D version makes the stage taller after it loads
+  addEventListener('load', remeasure); document.fonts && document.fonts.ready.then(remeasure);
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw || Math.abs(innerHeight - VH) > (matchMedia('(hover: hover) and (pointer: fine)').matches ? 0 : 160)) { lw = innerWidth; VH = innerHeight; nh = navH(); remeasure(); } });
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; kick(); }, { passive: true });
   // phones: a gentle tilt follows the device instead of a cursor (only where allowed without a prompt)
   addEventListener('deviceorientation', e => { if (e.gamma == null) return; tmx = clamp(e.gamma / 60, -.5, .5); tmy = clamp((e.beta - 45) / 90, -.5, .5); kick(); }, { passive: true });
   let onScreen = true;
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) kick(); }).observe(stage);
-  const set = (k, v) => stage.style.setProperty(k, v);
+  // only what changed is written: an unchanged variable would still restyle the whole stage every frame
+  const vals = {}, set = (k, v) => { if (vals[k] !== v) { vals[k] = v; stage.style.setProperty(k, v); } };
   const kick = () => { if (!running && onScreen) { running = true; last = 0; requestAnimationFrame(frame); } };
   function frame(now) {
     const dt = last ? now - last : 16.7; last = now;
@@ -129,7 +139,7 @@
     set('--mx', mx.toFixed(4)); set('--my', my.toFixed(4));
     if (i < 1 || Math.abs(target - prog) > .0004 || Math.abs(tmx - mx) > .001 || Math.abs(tmy - my) > .001) requestAnimationFrame(frame); else running = false;
   }
-  read(); prog = target; kick();
+  remeasure(); prog = target; kick();
 
   // the top-left logo replays the opening, like the Ziman Sites logo does on the main site: a frame closes in,
   // the logo pops up in a badge, and the page opens again from the top with its animation
