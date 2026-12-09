@@ -76,7 +76,9 @@ SHARED_CSS = r'''
 .mmenu.on a{transform:none;opacity:1}
 .mmenu a[aria-current="page"]{color:var(--rose);font-style:italic}
 @media (max-width:1000px){.nav ul{display:none}.menu-btn{display:block}}
-@media (max-width:560px){.nav .nav-cta{display:none}}
+/* Brandon (Dec 9): "Work with us" stays in the top right while you scroll, on phones too (it was hidden there) */
+@media (max-width:560px){.nav .wrap{gap:10px}.nav .nav-cta{min-height:44px;padding:0 14px;font-size:10px;letter-spacing:.12em;white-space:nowrap}}
+@media (max-width:350px){.nav .nav-cta{padding:0 11px;letter-spacing:.08em}}
 /* full footer */
 footer{padding:84px 0 calc(40px + env(safe-area-inset-bottom))}
 footer .wrap{align-items:flex-start;gap:44px 70px}

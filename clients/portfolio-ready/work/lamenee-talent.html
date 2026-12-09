@@ -34,7 +34,7 @@ h2 em,h1 em{font-style:italic}
 @media (max-width:760px){.nav ul{display:none}}
 /* hero: a tilted wall of vertical videos (their kind of work) streams past; the wordmark sits in a pool of light in front.
    Scrolling flattens the wall and flies into the middle screen, then the page carries on. */
-.hero{height:204svh;position:relative}
+.hero{height:100svh;position:relative}
 .hero .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .wall{position:absolute;inset:-30% -20%;display:flex;gap:clamp(12px,1.6vw,22px);justify-content:center;perspective:1400px;
   transform:rotateX(28deg) rotateZ(-11deg) scale(1.05);transform-origin:50% 45%;contain:layout style}
@@ -74,7 +74,7 @@ h2 em,h1 em{font-style:italic}
 .nums .k{color:rgba(246,239,232,.55)}
 .ng{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-top:34px;position:relative}
 /* a soft warm light that breathes behind the big number (the rose cursor spotlight is off here) */
-.lead{position:relative}.lead::before{content:"";position:absolute;left:-12%;top:-30%;width:120%;aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,226,200,.16),rgba(246,226,200,.05) 55%,transparent 75%);animation:breathe 6s ease-in-out infinite alternate}
+.lead{position:relative}
 @keyframes breathe{from{transform:scale(.92);opacity:.7}to{transform:scale(1.06);opacity:1}}
 .lead b{background:linear-gradient(180deg,#fff 0%,#f6efe8 55%,#cdbfae 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nums::before{display:none!important}
@@ -97,7 +97,7 @@ h2 em,h1 em{font-style:italic}
 .phil p.s{max-width:560px;color:var(--mut);margin:34px 0 0}
 /* build your crew */
 .crew{background:var(--cream2);padding:120px 0}
-.crew .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
+.crew .g{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start;margin-top:46px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font:500 14px var(--sans);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
 .chip:hover{transform:translateY(-2px);border-color:var(--ink)}
@@ -242,7 +242,7 @@ h2 em,h1 em{font-style:italic}
 .cta h2{max-width:16ch;margin:18px auto 0}
 .cta form{max-width:620px;margin:46px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 .cta label{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.cta input,.cta textarea{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+.cta input,.cta textarea,.cta select{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
 .cta .full{grid-column:1/-1}.cta textarea{min-height:120px;resize:vertical}
 .cta .btn{justify-self:start}.cta .sent{grid-column:1/-1;margin:0;color:var(--ink);font:300 1.3rem var(--serif);font-style:italic}
 .cta .note{grid-column:1/-1;margin:0;font-size:12px;color:var(--mut)}
@@ -266,7 +266,7 @@ h2 em{color:var(--rose)}.studio h2 em,.nums h2 em{color:var(--rose2)}
 
 /* fancy type: paragraphs in the serif, labels stay in the thin caps; headings rise in letter by letter */
 p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{font-family:var(--serif);font-weight:500;font-size:1.12em}
-.cta input,.cta textarea{font-family:var(--serif);font-size:19px}
+.cta input,.cta textarea,.cta select{font-family:var(--serif);font-size:19px}
 h2{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}
 h2 .ch2{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}
 h2.in .ch2,h2.rv.in .ch2{opacity:1;transform:none;filter:none}
@@ -366,7 +366,6 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 .trust .tb{margin:0;color:rgba(246,239,232,.55)}
 .nvimg{height:clamp(26px,3vw,36px);width:auto;filter:brightness(0) invert(1);opacity:.92}
 .press{display:flex;align-items:center;gap:22px;margin-top:26px;padding:20px 24px;border-radius:18px;border:1px solid rgba(246,239,232,.14);text-decoration:none;color:var(--cream);transition:border-color .3s,background .3s}
-.press:hover{border-color:var(--rose2);background:rgba(246,239,232,.04)}
 .press .pf{font:600 1.9rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
 .press .pt{flex:1;font:400 1.2rem/1.3 var(--serif);color:rgba(246,239,232,.8)}
 .press .pa{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose2)}
@@ -397,6 +396,57 @@ html.seen:has(.hero) .nav{animation-delay:.3s}
 html.blend-on,html.blend-on *{cursor:none!important}
 html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]){cursor:text!important}
 @media (hover:none),(pointer:coarse){.blend-cursor{display:none}}
+/* Dec 8 call */
+/* the changing word in the tagline (like Sports Culture's headline): its box eases to each word's width */
+.swap{display:inline-grid;vertical-align:top;justify-items:start;color:var(--rose);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.swap span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(55%) skewY(5deg);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.swap span.on{opacity:1;transform:none}
+.swap span.out{opacity:0;transform:translateY(-55%) skewY(-5deg)}
+@media (prefers-reduced-motion:reduce){.swap span{transition:none}}
+/* what we do: a sliding row of the same cards as the opening wall */
+.phil{padding-bottom:0}
+.cardrow{margin-top:64px;padding-bottom:110px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cr-t{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.cardrow .reel{width:clamp(150px,15vw,210px);box-shadow:none}
+.cardrow .reel .w{font-size:clamp(1.3rem,1.9vw,1.75rem)}
+.cardrow.off .cr-t,.cardrow.off .reel .bar i{animation-play-state:paused}
+/* gone viral: their real videos, tap to play */
+.vids{background:var(--ink);color:var(--cream);padding:120px 0 110px;overflow:hidden}
+.vids .k{color:rgba(246,239,232,.55)}.vids h2 em{color:var(--rose2)}
+.vids p.s{color:rgba(246,239,232,.7);max-width:520px;margin:22px 0 0}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.vnav{display:flex;gap:10px;flex:none}
+.vb{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,239,232,.3);background:transparent;color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.vb:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.vb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:46px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px));scroll-padding-inline:max(22px,calc((100vw - 1180px) / 2 + 22px))}
+.vrow::-webkit-scrollbar{display:none}
+.vc{position:relative;flex:none;width:clamp(210px,22vw,280px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:0;padding:0;background:#1c1916;color:#f6efe8;cursor:pointer;scroll-snap-align:start;text-align:left;font:inherit}
+.vc img,.vc iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;border:0}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,transparent 60%,rgba(0,0,0,.75));pointer-events:none;transition:opacity .3s}
+.vn{position:absolute;z-index:1;left:16px;top:16px;font:500 11px var(--sans);letter-spacing:.2em}
+.vt{position:absolute;z-index:1;left:16px;right:16px;bottom:18px;font:300 1.45rem/1.08 var(--serif);font-style:italic}
+.vp{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;translate:-50% -50%;border-radius:50%;background:rgba(246,239,232,.92);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vp::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #0b0b0b;border-top:11px solid transparent;border-bottom:11px solid transparent}
+@media (hover:hover){.vc:hover .vp{transform:scale(1.1)}}
+.vc.on::after,.vc.on .vn,.vc.on .vt,.vc.on .vp{display:none}
+@media (max-width:760px){.vb{width:44px;height:44px}.vc{width:68vw}}
+/* complete flexibility: steps, like Sports Culture's production playbook */
+.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;margin-top:56px;counter-reset:fs}
+.fstep{position:relative;padding:26px 18px 0 0}
+.fstep::before{counter-increment:fs;content:"0" counter(fs);display:block;font:500 11px var(--sans);letter-spacing:.2em;color:var(--rose);margin-bottom:14px}
+.fstep::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--rose),rgba(180,35,60,.12))}
+.fstep b{display:block;font:400 1.7rem/1.1 var(--serif)}
+.fstep span{display:block;margin-top:6px;color:var(--mut);font:400 1.05rem/1.35 var(--serif)}
+.flex .two{margin-top:70px;gap:22px 60px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt2h{border-top:1px solid var(--line);padding-top:26px}
+.opt2h .k{color:var(--rose)}.opt2h h3{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;margin:12px 0 12px}.opt2h p:not(.k){margin:0;color:var(--mut)}
+.fbtn{margin-top:40px}
+@media (max-width:860px){.fsteps{grid-template-columns:1fr 1fr;gap:30px 18px}}
+@media (max-width:760px){.flex .two{grid-template-columns:1fr}}
+.cta select{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink);-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -414,7 +464,9 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 .mmenu.on a{transform:none;opacity:1}
 .mmenu a[aria-current="page"]{color:var(--rose);font-style:italic}
 @media (max-width:1000px){.nav ul{display:none}.menu-btn{display:block}}
-@media (max-width:560px){.nav .nav-cta{display:none}}
+/* Brandon (Dec 9): "Work with us" stays in the top right while you scroll, on phones too (it was hidden there) */
+@media (max-width:560px){.nav .wrap{gap:10px}.nav .nav-cta{min-height:44px;padding:0 14px;font-size:10px;letter-spacing:.12em;white-space:nowrap}}
+@media (max-width:350px){.nav .nav-cta{padding:0 11px;letter-spacing:.08em}}
 /* full footer */
 footer{padding:84px 0 calc(40px + env(safe-area-inset-bottom))}
 footer .wrap{align-items:flex-start;gap:44px 70px}
@@ -446,7 +498,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
 .cta2 h2 em{color:var(--rose2)}
 .cta2 .btn{background:var(--cream);color:var(--ink)}
-/* "Start a project" buttons: calm, no movement, just a color change on hover */
+/* "Work with us" buttons: calm, no movement, just a color change on hover */
 .btn.calm{transition:background .3s,color .3s}
 .btn.calm:hover{transform:none!important;box-shadow:none!important;background:#2b2622}
 .cta2 .btn.calm:hover,footer .btn.calm:hover{background:#fff;color:var(--ink)}
@@ -492,7 +544,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 </head>
 <body>
 <script>(function(){var f=window.fetch;function note(){var t=document.getElementById('zs-note');if(!t){t=document.createElement('div');t.id='zs-note';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483001;padding:12px 16px;border-radius:12px;background:#0a0a0c;color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 20px 50px -10px rgba(0,0,0,.7);max-width:86vw;text-align:center';document.body.appendChild(t)}t.textContent='This is a portfolio copy by Ziman Sites: the form is switched off, nothing was sent.';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},6000)}window.fetch=function(u){if(/formsubmit|form-off/i.test(String(u&&u.url||u))){note();return Promise.resolve(new Response('{"success":"false"}',{status:200,headers:{'Content-Type':'application/json'}}))}return f.apply(this,arguments)};if(navigator.sendBeacon){var b=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u){if(/formsubmit|form-off/i.test(String(u))){note();return true}return b.apply(null,arguments)}}})();</script>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/work/lamenee" aria-label="LAMENEE home"><img src="/work/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/work/lamenee">Home</a></li><li><a href="/work/lamenee-services">Services</a></li><li><a href="/work/lamenee-talent" aria-current="page">Talent</a></li><li><a href="/work/lamenee-about">About</a></li><li><a href="/work/lamenee-work">Work</a></li><li><a href="/work/lamenee-careers">Careers</a></li><li><a href="/work/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/work/lamenee-contact">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/work/lamenee" style="--i:0">Home</a><a href="/work/lamenee-services" style="--i:1">Services</a><a href="/work/lamenee-talent" style="--i:2" aria-current="page">Talent</a><a href="/work/lamenee-about" style="--i:3">About</a><a href="/work/lamenee-work" style="--i:4">Work</a><a href="/work/lamenee-careers" style="--i:5">Careers</a><a href="/work/lamenee-contact" style="--i:6">Contact</a></nav></div>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/work/lamenee" aria-label="LAMENEE home"><img src="/work/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"></a><nav aria-label="Main"><ul><li><a href="/work/lamenee">Home</a></li><li><a href="/work/lamenee-services">Services</a></li><li><a href="/work/lamenee-talent" aria-current="page">Talent</a></li><li><a href="/work/lamenee-about">About</a></li><li><a href="/work/lamenee-work">Work</a></li><li><a href="/work/lamenee-careers">Careers</a></li><li><a href="/work/lamenee-contact">Contact</a></li></ul></nav><a class="btn nav-cta calm" href="/work/lamenee#contact">Work with us</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header><div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="/work/lamenee" style="--i:0">Home</a><a href="/work/lamenee-services" style="--i:1">Services</a><a href="/work/lamenee-talent" style="--i:2" aria-current="page">Talent</a><a href="/work/lamenee-about" style="--i:3">About</a><a href="/work/lamenee-work" style="--i:4">Work</a><a href="/work/lamenee-careers" style="--i:5">Careers</a><a href="/work/lamenee-contact" style="--i:6">Contact</a></nav></div>
 <main id="top">
 <section class="pgh tl-hero"><div class="wrap">
   <p class="k">Talent</p>
@@ -508,9 +560,9 @@ h1 .wd{display:inline-block;white-space:nowrap}
     <div class="role rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><p class="k">On camera</p><h3>Your talent</h3><p>Models, actors, comedians, influencers, sports stars, dancers and more, depending on what fits your brand.</p></div>
   </div>
 </div></section>
-<section class="cta2"><div class="wrap"><p class="k rv">One point of contact</p><h2 class="rv">Your whole crew, <em>one call away.</em></h2><a class="btn rv calm" href="/work/lamenee-contact">Start a project</a></div></section>
+<section class="cta2"><div class="wrap"><p class="k rv">One point of contact</p><h2 class="rv">Your whole crew, <em>one call away.</em></h2><a class="btn rv calm" href="/work/lamenee#contact">Work with us</a></div></section>
 </main>
-<footer><div class="wrap"><div class="fb"><img src="/work/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/work/lamenee">Home</a><a href="/work/lamenee-services">Services</a><a href="/work/lamenee-talent">Talent</a><a href="/work/lamenee-about">About</a><a href="/work/lamenee-work">Work</a><a href="/work/lamenee-careers">Careers</a><a href="/work/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/work/lamenee-contact">Start a project</a></div></div></footer>
+<footer><div class="wrap"><div class="fb"><img src="/work/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/work/lamenee">Home</a><a href="/work/lamenee-services">Services</a><a href="/work/lamenee-talent">Talent</a><a href="/work/lamenee-about">About</a><a href="/work/lamenee-work">Work</a><a href="/work/lamenee-careers">Careers</a><a href="/work/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/work/lamenee#contact">Work with us</a></div></div></footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
@@ -533,9 +585,6 @@ h1 .wd{display:inline-block;white-space:nowrap}
   var fb=$$('.filters button'),rcs=$$('.rc');
   fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var f=b.dataset.f;
     rcs.forEach(function(c,i){c.style.transitionDelay=(i*22)+'ms';c.classList.toggle('dim',f!=='all'&&c.dataset.c!==f)})})});
-  if(fine&&!reduce)rcs.forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.transitionDelay='0ms';
-      c.style.setProperty('--tx',(((e.clientX-r.left)/r.width-.5)*12).toFixed(2)+'deg');c.style.setProperty('--ty',((.5-(e.clientY-r.top)/r.height)*12).toFixed(2)+'deg')});
-    c.addEventListener('pointerleave',function(){c.style.setProperty('--tx','0deg');c.style.setProperty('--ty','0deg')})});
 
 })();
 </script>
@@ -552,31 +601,8 @@ h1 .wd{display:inline-block;white-space:nowrap}
   window.lamSend=function(subject,data){var b={_subject:subject,_template:'table',_captcha:'false'};for(var k in data)b[k]=data[k];
     return fetch('/work/form-off/partnerships@lamenee.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
       .then(function(r){return r.ok}).catch(function(){return false})};
-  if(!fine||reduce)return;
-  /* custom cursor: the same one as zimansites.com (a dot that inverts what it is over, a hollow ring over anything clickable) */
-  var cur=document.createElement('div'),html=document.documentElement,x=0,y=0,cx=0,cy=0,raf=0,on=false;cur.className='blend-cursor';cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
-  function tick(){cx+=(x-cx)*.4;cy+=(y-cy)*.4;cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';raf=Math.abs(x-cx)+Math.abs(y-cy)>.2?requestAnimationFrame(tick):0}
-  function show(v){if(v!==on){on=v;cur.classList.toggle('on',v);html.classList.toggle('blend-on',v)}}
-  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){cx=x;cy=y;show(true)}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
-  var HOT='a,button,summary,label,select,[role=button],.ft,.tcd,.ring-wrap,.pk,input[type=range],input[type=checkbox],input[type=radio]';
-  document.addEventListener('pointerover',function(e){var t=e.target instanceof Element?e.target:null;cur.classList.toggle('big',!!(t&&t.closest(HOT)));
-    cur.classList.toggle('text',!!(t&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]')))},{passive:true});
-  html.addEventListener('mouseleave',function(){show(false)});addEventListener('blur',function(){show(false)});
-  addEventListener('pointerdown',function(){cur.classList.add('down')},{passive:true});addEventListener('pointerup',function(){cur.classList.remove('down')},{passive:true});
-  /* hover glow: a soft rose light follows the pointer inside a box */
-  [].forEach.call(document.querySelectorAll('.ft,.opt,.card,.rc,.opt2,.pk,.role,.wd2,.dp,.press,.inc li'),function(b){b.classList.add('gl');if(getComputedStyle(b).position==='static')b.style.position='relative';
-    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--gx',(e.clientX-r.left)+'px');b.style.setProperty('--gy',(e.clientY-r.top)+'px')})});
-  /* smooth scrolling for mouse wheels and trackpads (computers only) */
-  var ty=scrollY,cy=scrollY,srun=false,mine=false;
-  function sstep(){cy+=(ty-cy)*.11;if(Math.abs(ty-cy)<.6){cy=ty;srun=false}mine=true;scrollTo(0,cy);if(srun)requestAnimationFrame(sstep)}
-  addEventListener('wheel',function(e){if(e.ctrlKey||document.documentElement.classList.contains('menu-open'))return;
-    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){var oy=getComputedStyle(n).overflowY;if((oy==='auto'||oy==='scroll')&&n.scrollHeight>n.clientHeight+1)return}
-    e.preventDefault();if(!srun){ty=cy=scrollY}var d=e.deltaY*(e.deltaMode===1?36:e.deltaMode===2?innerHeight:1);
-    ty=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,ty+d));if(!srun){srun=true;requestAnimationFrame(sstep)}},{passive:false});
-  addEventListener('scroll',function(){if(mine){mine=false;return}if(!srun){ty=cy=scrollY}},{passive:true});
-  /* magnetic buttons */
-  [].forEach.call(document.querySelectorAll('.btn'),function(b){if(b.closest('.hero,.wz-nav')||b.classList.contains('calm'))return;b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
-    b.addEventListener('pointerleave',function(){b.style.transform=''})});
+  /* Ryder, Dec 2: nothing follows the mouse on this site: no custom cursor, no magnetic buttons, no pointer glows,
+     no smooth-scroll takeover. Normal pointer and normal scrolling. Hover effects stay put. */
 })();
 </script>
 <script>

@@ -98,6 +98,14 @@ def build_copy(c):
         dst.mkdir()
         used = "".join((out / f"{n}.html").read_text() for n in names.values())
         for f in sorted((PREVIEW / old).iterdir()):
+            if f.is_dir():                                   # a sub-folder (e.g. lamenee-img/reels): keep the pictures the pages use
+                (dst / f.name).mkdir(exist_ok=True)
+                for g in sorted(f.iterdir()):
+                    if not (g.is_file() and g.name in used): continue
+                    if g.suffix in (".webp", ".jpg", ".png"): shrink(g, dst / f.name / g.name, c.get("width", 900), c.get("quality", 56))
+                    else: shutil.copy(g, dst / f.name / g.name)
+                    total += (dst / f.name / g.name).stat().st_size
+                continue
             keep = f.name in used or (c.get("keep_photos") and re.match(r"cover-", f.name))
             if c.get("keep_photos") and re.match(r"m\d+-\d+\.webp", f.name):
                 keep = int(re.search(r"-(\d+)\.webp", f.name).group(1)) <= c["keep_photos"]
