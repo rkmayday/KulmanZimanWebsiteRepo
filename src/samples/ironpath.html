@@ -3,337 +3,956 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ironpath is a fictional strength gym: a sample concept site built by Ziman Sites.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#08090a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2308090a'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='10' transform='rotate(-90 50 50)'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='78 100'/%3E%3Ccircle cx='50' cy='50' r='22' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='62 100'/%3E%3Ccircle cx='50' cy='50' r='10' stroke='%23c6ff3d' pathLength='100' stroke-dasharray='88 100'/%3E%3C/g%3E%3C/svg%3E">
-<title>Ironpath — Sample Strength Gym Site</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ASSETS}}sample2.css">
+<title>Ironpath | Strength Gym and Barbell Coaching, Pittsburgh</title>
+<meta name="description" content="Ironpath is a strength gym in Pittsburgh's Strip District. Every heavy set is filmed, traced and read by a coach. Memberships, small-group coaching, a weekly schedule and a free first session.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Cpath d='M32 52 C30 42 35 34 32 24 C30 18 33 14 32 10' fill='none' stroke='%23ff2a4f' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='52' r='6' fill='%23ebe7de'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,700;125,800;125,900&family=Martian+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/ironpath/pull.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="/newsamples/img/ironpath/pull-m.webp" media="(max-width: 700px)">
 <style>
-:root{--bg:#08090a;--bg2:#0f1112;--fg:#eef1ec;--mut:rgba(238,241,236,.6);--line:rgba(238,241,236,.12);--acc:#c6ff3d;--on-acc:#0b0d06;--panel:rgba(18,20,21,.7);--glass:rgba(14,16,17,.6);
-  --display:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--hw:900;color-scheme:dark}
-body{background:var(--bg)}
-h1,h2{font-stretch:118%;text-transform:uppercase;letter-spacing:-.02em}
-h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.92}
-.brand{font:900 18px/1 var(--display);font-stretch:125%;letter-spacing:.04em;text-transform:uppercase}
-.brand svg{width:26px;height:26px}
-/* ===== opening: three rings, one per phase of the 12-week block (Build, Load, Peak). One scroll closes them, then they move aside as the headline lands ===== */
-:root{--steel:#d9ddd6}
-.brand svg{width:28px;height:28px}
-.ip-rings{display:block;width:min(100%,470px);aspect-ratio:1;margin:0 auto;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ip-rings svg{width:100%;height:100%;overflow:visible}
-/* the groove each ring runs in: dark iron with a thin lit edge, the phase name engraved in it */
-.ip-rings .grv{fill:none;stroke:#141617;stroke-width:34}
-.ip-rings .edge{fill:none;stroke:rgba(238,241,236,.07);stroke-width:1}
-.ip-rings .eng{font:600 11px var(--mono);letter-spacing:.32em;fill:rgba(238,241,236,.28);text-transform:uppercase}
-/* the ring itself: polished bar steel with knurling, shown only as far as the progress mask reaches */
-.ip-rings .bar{fill:none;stroke-width:26}
-.ip-rings .knurl{fill:none;stroke:rgba(10,12,12,.55);stroke-width:12;stroke-dasharray:1.6 2.4}
-.ip-rings .collar{fill:var(--acc);stroke:#0b0d06;stroke-width:3}
-.ip-rings .lit{filter:drop-shadow(0 0 calc(var(--g,0) * 16px) rgba(198,255,61,.75))}
-.ip-rings .stamp{font:600 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.34)}
-.ip-rings .stamp .nm{font:900 17px var(--display);font-stretch:125%;letter-spacing:.12em;fill:var(--acc)}
-.ip-rings .mid{font:500 15px var(--mono);letter-spacing:.2em;fill:rgba(238,241,236,.55);text-anchor:middle}
-.ip-rings .wk{font:900 58px var(--display);font-stretch:125%;fill:var(--fg);text-anchor:middle}
-.ip-legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:clamp(14px,2vw,28px);white-space:nowrap;margin-top:clamp(16px,3vh,28px)}
-.ip-legend div{display:grid;grid-template-columns:22px auto;column-gap:12px;align-items:center;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.ip-legend i{grid-row:span 2;font:600 13px var(--mono);font-style:normal;color:var(--acc)}
-.ip-legend b{font:900 clamp(14px,1.3vw,18px) var(--display);font-stretch:125%;letter-spacing:0;color:var(--fg)}
-@media (max-width:760px){.ip-legend{display:none}}
-/* ===== opening (shared pieces): the gym light, the floor glow, the outlined word and the phase readout ===== */
-.ip-load{text-align:center;margin-bottom:clamp(10px,2vh,20px);font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,236,.55);white-space:nowrap}
-.ip-load b{color:var(--acc);font-weight:600;font-size:1.5em;letter-spacing:.04em;margin-left:10px}
-.ip-scene{position:absolute;inset:0;pointer-events:none}
-.ip-scene canvas{position:absolute;inset:0;width:100%;height:100%}
-.ip-beam{position:absolute;left:50%;top:-10%;width:min(80vw,900px);height:100%;transform:translateX(-50%);opacity:calc(.35 + var(--i,1) * .4);
-  background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(198,255,61,.08) 172deg,rgba(255,255,255,.13) 180deg,rgba(198,255,61,.08) 188deg,transparent 200deg)}
-.ip-floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:radial-gradient(50% 42% at 50% 52%,rgba(198,255,61,.1),transparent 100%);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 55%,transparent 92%);mask-image:linear-gradient(transparent,#000 25%,#000 55%,transparent 92%)}
-/* the first screen: headline and buttons show at once, the rings close on their own beside it (Dec 3, Ryder: no scrolling
-   through an animation to get to the page). Tap or click the rings to play the block again */
-.ip-hero{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - var(--navh,68px));display:grid;align-items:center;padding-block:clamp(36px,6vh,72px)}
-.ip-hero-in{position:relative;z-index:2;width:min(1180px,100%);margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
-.ip-hero .copy{width:auto;padding:0;justify-items:start;text-align:left;opacity:1;transform:none;pointer-events:auto}
-.ip-hero .copy > *{max-width:560px}
-.ip-hero .copy h1{font-size:clamp(2.8rem,6.4vw,6rem);line-height:.88}
-.ip-hero .copy h1 em{color:var(--acc);font-style:normal}
-.ip-hero .copy .lede{margin:0}
-.ip-hero .copy .actions{justify-content:flex-start}
-.ip-gauge{min-width:0}
-/* on load: the headline lifts in line by line while the first ring starts */
-.ip-copy > *{animation:ipUp .8s cubic-bezier(.2,.8,.2,1) both}
-.ip-copy > :nth-child(2){animation-delay:.08s}.ip-copy > :nth-child(3){animation-delay:.2s}.ip-copy > :nth-child(4){animation-delay:.3s}
-.ip-gauge{animation:ipIn 1s cubic-bezier(.2,.8,.2,1) .1s both}
-@keyframes ipUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes ipIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@media (max-width:760px){
-  .ip-hero{align-items:start;padding-block:10px 32px}
-  .ip-hero-in{grid-template-columns:1fr;gap:18px}
-  .ip-gauge{order:-1}
-  .ip-rings{width:min(50vw,27svh)}
-  .ip-load{margin-bottom:8px;font-size:11px}
-  .ip-hero .copy{gap:16px}
-  .ip-hero .copy h1{font-size:clamp(2.4rem,11vw,3.4rem)}
+:root{
+  --ink:#0a0b0d; --ink2:#131518; --ink3:#1c1f23; --line:rgba(235,231,222,.14);
+  --chalk:#ebe7de; --chalk2:#dfdad0; --chalk3:#cfc9bc; --steel:#8d9196; --mute:#5f6368;
+  --trace:#ff2a4f; --trace-d:#d9163a;
+  --disp:'Archivo', 'Arial Black', sans-serif; --mono:'Martian Mono', ui-monospace, monospace; --body:'Schibsted Grotesk', system-ui, sans-serif;
+  --gut:clamp(16px, 4.4vw, 64px);
 }
-@media (prefers-reduced-motion:reduce){.ip-copy > *,.ip-gauge{animation:none}}
-.tag{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
-.tag::before{content:"";width:8px;height:8px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
-/* ===== numbers ===== */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
-.stats div{padding:28px 22px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0}
-.stats b{display:block;font:900 clamp(2.4rem,4.6vw,4rem)/1 var(--display);font-stretch:125%;color:var(--fg)}
-.stats span{color:var(--mut);font-size:.9rem}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
-/* ===== the method: three phases, a progress rail fills as you scroll ===== */
-.method{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px)}
-.method .head{position:sticky;top:calc(var(--navh) + 30px);align-self:start}
-@media (max-width:860px){.method{grid-template-columns:minmax(0,1fr)}.method .head{position:static}}
-.phases{position:relative;display:grid;gap:16px;padding-left:34px}
-.phases::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.phases::after{content:"";position:absolute;left:8px;top:6px;width:2px;height:calc(var(--rail,0) * (100% - 12px));background:var(--acc);box-shadow:0 0 12px var(--acc)}
-.ph{position:relative;padding:26px;border-radius:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s,transform .4s}
-.ph::before{content:"";position:absolute;left:-33px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);transition:background .4s,box-shadow .4s}
-.ph.on{box-shadow:inset 0 0 0 1px rgba(198,255,61,.5)}
-.ph.on::before{background:var(--acc);box-shadow:0 0 14px var(--acc)}
-.ph small{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-.ph h3{font:900 1.6rem/1 var(--display);font-stretch:118%;text-transform:uppercase;margin:10px 0 8px}
-.ph p{color:var(--mut)}
-.wk{display:flex;gap:4px;margin-top:16px}.wk i{flex:1;height:6px;border-radius:3px;background:rgba(238,241,236,.1)}.wk i.f{background:var(--acc)}
-/* ===== plan builder ===== */
-.builder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
-@media (max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}}
-.bcard{padding:clamp(22px,3vw,32px);border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:20px;align-content:start}
-.opt{display:grid;gap:10px}
-.opt > span{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{padding:11px 16px;border:0;border-radius:12px;cursor:pointer;font:700 14px var(--body);color:var(--fg);background:rgba(238,241,236,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s,box-shadow .25s}
-.chips button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);box-shadow:0 0 24px -6px var(--acc)}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{display:grid;gap:6px;align-content:start;min-height:150px;padding:10px 8px;border-radius:14px;background:rgba(238,241,236,.04);box-shadow:inset 0 0 0 1px var(--line);font-size:.78rem}
-.day b{font:700 10px var(--mono);letter-spacing:.12em;color:var(--mut)}
-.day.train{background:linear-gradient(180deg,rgba(198,255,61,.14),rgba(198,255,61,.03));box-shadow:inset 0 0 0 1px rgba(198,255,61,.35)}
-.day.train b{color:var(--acc)}
-.day em{font-style:normal;font-weight:700;line-height:1.25}
-.day span{color:var(--mut);line-height:1.3}
-.day.pop{animation:dayIn .5s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
-@keyframes dayIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
-@media (max-width:640px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
-.sum{display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--mut);font-size:.9rem}
-.sum b{color:var(--fg);font-size:1.4rem;font-family:var(--display);display:block}
-/* ===== memberships ===== */
-.tiers .tier .price{font-stretch:118%}
-.tiers .tier.best{background:linear-gradient(180deg,rgba(198,255,61,.12),transparent)}
-.tier .btn{background:var(--acc);color:var(--on-acc)}
-.tier:not(.best) .btn{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
-/* ===== join ===== */
-.join{position:relative;overflow:hidden;border-radius:32px;padding:clamp(32px,6vw,80px);background:radial-gradient(80% 120% at 100% 0%,rgba(198,255,61,.18),transparent 60%),var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
-.join h2{max-width:12ch}
-.join form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.join input{flex:1 1 220px;height:52px;padding:0 18px;border:0;border-radius:14px;font:500 15px var(--body);color:var(--fg);background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line)}
-.join input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-/* ===== drifting boxes behind the page (they light up near the cursor; nothing moves toward it) ===== */
-.ip-drift{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s}
-.ip-drift.on{opacity:1}
-main .sec,.foot{position:relative;z-index:1}
-/* cards are solid so the boxes pass behind them */
-.ph,.bcard{background:#111314}.tier{background:var(--bg)}.tiers .tier.best{background:linear-gradient(180deg,rgba(198,255,61,.12),transparent),var(--bg)}
-/* cards float slowly */
-@keyframes ipDrift{0%,100%{translate:0 0}50%{translate:0 -9px}}
-.drift{animation:ipDrift var(--dt,8s) ease-in-out var(--dd,0s) infinite}
-/* glowing hover: a lime ring, a soft outer glow, and a light that follows the cursor inside the card */
-.glow{position:relative;transition:box-shadow .35s,background-color .35s}
-.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(260px circle at var(--lx,50%) var(--ly,50%),rgba(198,255,61,.16),transparent 65%)}
-.glow:hover::after{opacity:1}
-.ph.glow:hover,.bcard.glow:hover,.day.glow:hover,.join.glow:hover{box-shadow:inset 0 0 0 1px rgba(198,255,61,.6),0 0 40px -8px rgba(198,255,61,.45)}
-.tier.glow:hover{box-shadow:inset 0 0 0 1px rgba(198,255,61,.6),0 0 46px -10px rgba(198,255,61,.5)}
-.stats div{transition:background-color .35s}
-.stats div.glow:hover{background:rgba(198,255,61,.04)}
-.stats div.glow:hover b{color:var(--acc);text-shadow:0 0 24px rgba(198,255,61,.55)}
-@media (hover:hover){
-  .btn{transition:box-shadow .3s,background-color .3s,color .3s,opacity .3s}
-  .btn:hover{transform:none;box-shadow:0 0 0 1px var(--acc),0 0 30px -2px rgba(198,255,61,.7)}
-  .btn.ghost:hover,.tier:not(.best) .btn:hover{box-shadow:inset 0 0 0 1px var(--acc),0 0 26px -4px rgba(198,255,61,.6);color:var(--acc)}
-  .chips button:hover{box-shadow:inset 0 0 0 1px rgba(198,255,61,.7),0 0 20px -4px rgba(198,255,61,.55)}
-  .lift:hover{translate:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{font-family:var(--body);color:var(--ink);background:var(--chalk);overflow-x:clip;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:22px;height:2px;background:var(--trace)}
+.disp{font-family:var(--disp);font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:0;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--trace);color:#fff}
+.btn-red:hover{background:var(--trace-d)}
+.btn-ghost{border:1px solid rgba(235,231,222,.4);color:var(--chalk)}
+.btn-ghost:hover{background:var(--chalk);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--chalk)}
+.btn .ar{display:inline-block;transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut);color:var(--chalk);transition:color .3s, background .3s, transform .4s}
+.nav.solid{background:rgba(235,231,222,.94);color:var(--ink);box-shadow:0 1px 0 rgba(10,11,13,.08)}
+.nav.ink{background:rgba(10,11,13,.9)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:17px;letter-spacing:.02em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--trace);box-shadow:0 0 0 3px rgba(255,42,79,.22)}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;transition:opacity .2s}
+.nav ul a:hover{opacity:1}
+.nav .btn{height:40px;padding:0 18px;font-size:11px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:250vh;background:var(--ink);color:var(--chalk)}
+.pin{position:sticky;top:0;height:calc(var(--vh,1vh)*100);overflow:hidden;background:var(--ink)}
+.cam{position:absolute;left:0;top:0;transform-origin:50% 60%;will-change:transform}
+.cam img{position:absolute;left:0;top:0;width:100%;height:100%;user-select:none}
+.cam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;background:linear-gradient(0deg,var(--ink),rgba(10,11,13,0))}
+.cam::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14%;z-index:1;background:linear-gradient(90deg,var(--ink),rgba(10,11,13,0))}
+#tr{position:absolute;pointer-events:none;z-index:2}
+.ret{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;z-index:3}
+.ret b{position:absolute;width:13px;height:13px;border:2px solid var(--trace)}
+.ret b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.ret b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.ret b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.ret b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.ret .dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--trace);box-shadow:0 0 14px 3px rgba(255,42,79,.7)}
+.ret .ping{position:absolute;inset:6px;border:1px solid var(--trace);border-radius:50%;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.ret .tag{position:absolute;left:62px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:var(--trace);padding:3px 7px;border-radius:3px}
+.ret.flip .tag{left:auto;right:62px}
+.vig{position:absolute;left:0;top:0;width:100vw;height:100vh;z-index:1;pointer-events:none;background:linear-gradient(180deg, rgba(10,11,13,.0) 0%, rgba(10,11,13,0) 55%, rgba(10,11,13,.75) 100%), radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(10,11,13,.6))}
+.hud{position:absolute;pointer-events:none;color:rgba(235,231,222,.78)}
+.hud-tl{left:var(--gut);top:96px}
+.hud-tr{right:var(--gut);top:96px;text-align:right}
+.rec{display:inline-flex;align-items:center;gap:8px}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--trace);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.h1wrap{position:absolute;left:var(--gut);right:var(--gut);top:clamp(150px, 19vh, 176px)}
+.h1{position:relative;font-family:var(--disp);font-stretch:125%;font-weight:900;line-height:1.04;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;font-size:118px}
+.h1 .ln{display:block}
+.h1 .ol{display:block;color:var(--chalk)}
+.h1 .ol .ln span{color:var(--trace)}
+.kick-h{margin-bottom:14px;color:rgba(235,231,222,.75)}
+.hbot{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(22px, 4.5vh, 44px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.hcopy{max-width:430px}
+.hcopy .sm{display:none}
+.hcopy p{font-size:18px;line-height:1.5;color:rgba(235,231,222,.86);margin-bottom:22px}
+.hcopy .row{display:flex;gap:12px;flex-wrap:wrap}
+.panel{width:min(372px, 34vw);background:rgba(10,11,13,.66);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;color:var(--chalk)}
+.panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:rgba(235,231,222,.7)}
+.lights{display:flex;gap:7px;align-items:center}
+.lights b{width:12px;height:12px;border-radius:50%;background:#2a2d31;position:relative}
+.lights b::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.75);opacity:0;transition:opacity .25s}
+.lights b.on::after{opacity:1}
+.lights em{font-style:normal;margin-left:6px;color:rgba(235,231,222,.6)}
+.lights.good em{color:#fff}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.reads div{border-top:1px solid var(--line);padding-top:8px}
+.reads small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,231,222,.55)}
+.reads b{font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:0}
+.reads b u{text-decoration:none;font-family:var(--mono);font-weight:400;font-size:10px;margin-left:3px;color:rgba(235,231,222,.6)}
+#vg{display:block;width:100%;height:64px}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.wrap{padding:0 var(--gut);max-width:1500px;margin:0 auto}
+.s-pad{padding:clamp(88px, 12vw, 170px) 0}
+
+/* manifesto */
+.mani{background:var(--chalk)}
+.mani .kick{margin-bottom:36px}
+.mtext{font-family:var(--body);font-weight:500;font-size:clamp(29px, 4.15vw, 62px);line-height:1.17;letter-spacing:0;max-width:1240px}
+.mtext .hl{color:var(--trace-d)}
+.pill{display:inline-block;height:.8em;width:1.7em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;background:#999}
+.pill img{width:100%;height:100%;object-fit:cover}
+.mfoot{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px, 8vw, 110px);border-top:1px solid rgba(10,11,13,.18);padding-top:22px}
+.mfoot b{display:block;font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:clamp(22px, 2.3vw, 34px);line-height:1.1;margin-bottom:6px}
+.mfoot span{font-size:15px;color:#4a4d52}
+
+/* coaching stage */
+.coach{height:420vh;background:var(--ink);color:var(--chalk)}
+.coach .pin{background:var(--ink)}
+.cgrid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;padding:110px var(--gut) 48px;gap:clamp(24px, 4vw, 72px);align-items:center}
+.ctext{position:relative;height:100%}
+.ctext .kick{position:absolute;top:0;left:0;color:rgba(235,231,222,.7)}
+.chap{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);visibility:hidden}
+.chap.on{visibility:visible}
+.chap .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--trace);margin-bottom:18px}
+.chap h3{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(40px, 5.6vw, 96px);line-height:1;text-transform:uppercase;margin-bottom:22px}
+.chap h4{font-family:var(--body);font-weight:500;font-size:clamp(20px, 1.7vw, 26px);line-height:1.3;margin-bottom:14px}
+.chap p{font-size:17px;color:rgba(235,231,222,.72);max-width:470px}
+.cnote{margin-top:24px;display:inline-flex;gap:10px;align-items:center;border:1px dashed rgba(255,42,79,.6);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ffd2da}
+.cprog{position:absolute;left:0;bottom:0;display:flex;gap:6px;align-items:center}
+.cprog b{width:40px;height:3px;background:rgba(235,231,222,.18);position:relative;overflow:hidden}
+.cprog b i{position:absolute;inset:0;background:var(--trace);transform-origin:0 50%;transform:scaleX(0)}
+.cprog span{margin-left:12px;color:rgba(235,231,222,.6)}
+.cphoto{position:relative;height:100%;max-height:760px;border-radius:18px;overflow:hidden;background:#111}
+.cphoto .ph{position:absolute;inset:0;opacity:0}
+.cphoto .ph img{width:100%;height:100%;object-fit:cover}
+.cphoto .ph:first-child{opacity:1}
+.cphoto .lab{position:absolute;left:16px;top:16px;right:16px;display:flex;justify-content:space-between;color:#fff;z-index:3}
+.cphoto .lab i{display:inline-block;width:7px;height:7px;background:var(--trace);border-radius:50%;margin-right:8px;animation:blink 1.1s steps(2) infinite}
+.cphoto .path{position:absolute;z-index:2;width:3px;border-radius:3px;background:var(--trace);box-shadow:0 0 12px rgba(255,42,79,.8);transform-origin:50% 100%;transform:scaleY(0)}
+.cphoto .card{position:absolute;z-index:3;left:16px;right:16px;bottom:16px;background:rgba(10,11,13,.78);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px}
+.cphoto .card div{flex:1}
+.cphoto .card small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,231,222,.55)}
+.cphoto .card b{font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+
+/* memberships */
+.mem{background:var(--chalk2)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px, 5vw, 70px);flex-wrap:wrap}
+.shead h2{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(40px, 6vw, 100px);line-height:1;text-transform:uppercase}
+.shead h2 span{color:var(--trace-d)}
+.shead p{max-width:400px;color:#3d4045}
+.toggle{display:inline-flex;background:rgba(10,11,13,.08);border-radius:999px;padding:4px;position:relative;margin-top:18px}
+.toggle button{position:relative;z-index:1;height:40px;padding:0 18px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:color .3s}
+.toggle button.on{color:var(--chalk)}
+.toggle .knob{position:absolute;top:4px;left:4px;height:40px;border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--chalk);border-radius:18px;padding:28px 26px 26px;display:flex;flex-direction:column;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.plan:hover{transform:translateY(-4px)}
+.plan.feat{background:var(--ink);color:var(--chalk)}
+.plan .nm{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.plan .nm b{font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:21px;text-transform:uppercase}
+.plan .badge{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--trace);color:#fff;border-radius:999px;padding:4px 10px}
+.price{display:flex;align-items:flex-start;gap:4px;font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
+.price .cur{font-size:26px;margin-top:6px}
+.odo{display:inline-flex}
+.odo .d{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.odo .d span{display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.odo .d span i{display:block;font-style:normal;height:1em}
+.per{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:10px 0 24px;min-height:18px}
+.plan ul{list-style:none;border-top:1px solid rgba(10,11,13,.14);padding-top:16px;margin-bottom:28px;flex:1}
+.plan.feat ul{border-color:var(--line)}
+.plan li{display:flex;gap:12px;padding:7px 0;font-size:15.5px;line-height:1.4}
+.plan li::before{content:"";flex:0 0 12px;height:2px;margin-top:10px;background:var(--trace)}
+.plan .btn{justify-content:space-between;width:100%}
+.plan:not(.feat) .btn{background:var(--ink);color:var(--chalk)}
+.mnote{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;color:#4a4d52}
+
+/* plate math */
+.plate{background:var(--chalk)}
+.pgrid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px, 5vw, 90px);align-items:start}
+.pgrid h2{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(38px, 4.6vw, 76px);line-height:1;text-transform:uppercase;margin:24px 0 22px}
+.pgrid h2 span{color:var(--trace-d)}
+.pgrid > div > p{color:#3d4045;max-width:420px}
+.calc{background:var(--ink);color:var(--chalk);border-radius:20px;padding:clamp(20px, 3vw, 36px)}
+.calc .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.calc .kg{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(56px, 7vw, 104px);line-height:1;font-variant-numeric:tabular-nums}
+.calc .kg small{font-size:.32em;margin-left:6px;font-weight:500;color:rgba(235,231,222,.6)}
+.calc .lb{color:rgba(235,231,222,.6);text-align:right}
+.calc .lb b{display:block;font-family:var(--disp);font-stretch:125%;font-size:22px;color:var(--chalk);font-weight:700}
+.range{width:100%;-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:6px 0 4px}
+.range::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg, var(--trace) var(--f,30%), rgba(235,231,222,.18) var(--f,30%))}
+.range::-moz-range-track{height:4px;border-radius:4px;background:rgba(235,231,222,.18)}
+.range::-moz-range-progress{height:4px;background:var(--trace)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--chalk);margin-top:-12px;border:6px solid var(--trace)}
+.range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--chalk);border:6px solid var(--trace)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 24px}
+.quick button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.06em;transition:background .2s,color .2s}
+.quick button:hover{background:var(--chalk);color:var(--ink)}
+.side{border-top:1px solid var(--line);padding-top:16px}
+.side .mono{color:rgba(235,231,222,.55);margin-bottom:12px;display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 10px;border-radius:10px;font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:16px;animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.chip i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.15)}
+@keyframes pop{from{transform:translateY(10px) scale(.85);opacity:0}}
+.c25{background:#d72638;color:#fff}.c20{background:#1f4fd6;color:#fff}.c15{background:#f2c418;color:#111}.c10{background:#1c8a4a;color:#fff}.c5{background:#f2efe8;color:#111}.c2{background:#3a3d42;color:#fff}.c1{background:#a8acb2;color:#111}
+.calc .foot{margin-top:18px;color:rgba(235,231,222,.55);font-size:14px}
+
+/* schedule */
+.sched{background:var(--ink);color:var(--chalk)}
+.sched .shead p{color:rgba(235,231,222,.7)}
+.open{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-top:18px}
+.open i{width:8px;height:8px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 4px rgba(55,214,122,.2)}
+.open.shut i{background:var(--steel);box-shadow:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.filters button.on{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{background:var(--ink2);border-radius:14px;padding:14px 10px 10px;min-height:340px}
+.day h5{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,231,222,.6);margin:0 4px 12px;display:flex;justify-content:space-between}
+.day.today{background:var(--ink3);box-shadow:inset 0 0 0 1px rgba(255,42,79,.5)}
+.day.today h5{color:var(--trace)}
+.sess{display:block;width:100%;text-align:left;border-radius:10px;padding:10px 10px 9px;margin-bottom:6px;background:rgba(235,231,222,.05);border-left:3px solid var(--c, var(--steel));transition:opacity .3s, background .2s, transform .2s}
+.sess:hover{background:rgba(235,231,222,.11);transform:translateY(-1px)}
+.sess b{display:block;font-family:var(--disp);font-stretch:125%;font-size:13px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.sess span{display:block;font-size:13px;line-height:1.3;margin-top:2px}
+.sess small{display:block;font-size:12px;color:rgba(235,231,222,.5);margin-top:2px}
+.sess.off{opacity:.12}
+.k-basics{--c:#f2c418}.k-club{--c:var(--trace)}.k-women{--c:#b58cff}.k-meet{--c:#37d67a}.k-open{--c:#8d9196}
+.daytabs{display:none}
+.slegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:rgba(235,231,222,.6);font-size:14px}
+.slegend span{display:inline-flex;align-items:center;gap:8px}
+.slegend i{width:10px;height:10px;border-radius:2px;background:var(--c)}
+
+/* trial */
+.trial{background:var(--ink);color:var(--chalk);overflow:hidden}
+.trial .bg{position:absolute;inset:0;opacity:.55}
+.trial .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.trial .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, var(--ink) 18%, rgba(10,11,13,.4) 60%, rgba(10,11,13,.1))}
+.tgrid{position:relative;display:grid;grid-template-columns:1fr minmax(0, 560px);gap:clamp(30px, 6vw, 110px);align-items:center}
+.tgrid h2{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:clamp(44px, 6.8vw, 116px);line-height:1;text-transform:uppercase;margin:24px 0}
+.tgrid h2 span{color:var(--trace)}
+.tgrid .lead{font-size:19px;color:rgba(235,231,222,.8);max-width:460px}
+.tlist{list-style:none;margin-top:28px;display:grid;gap:10px}
+.tlist li{display:flex;gap:14px;align-items:baseline;color:rgba(235,231,222,.85)}
+.tlist li b{font-family:var(--mono);font-size:11px;color:var(--trace);font-weight:500}
+.form{background:var(--chalk);color:var(--ink);border-radius:22px;padding:clamp(20px, 2.6vw, 34px);position:relative;overflow:hidden}
+.form h3{font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:22px;text-transform:uppercase;margin-bottom:4px}
+.form .sub{font-size:14px;color:#55585d;margin-bottom:20px}
+.flabel{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#55585d;margin:16px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,11,13,.2);font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.opts button.on{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
+.opts.days button{height:56px;padding:0 12px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1;min-width:60px}
+.opts.days button small{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.opts.days button b{font-family:var(--disp);font-stretch:125%;font-size:17px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.fields input{height:50px;border-radius:12px;border:1px solid rgba(10,11,13,.2);background:#f6f3ec;padding:0 14px;font-size:16px;width:100%;transition:border-color .2s}
+.fields input:focus{outline:none;border-color:var(--ink)}
+.fields input.bad{border-color:var(--trace)}
+.form .btn{width:100%;justify-content:center;margin-top:16px}
+.fsmall{font-size:12.5px;color:#66696e;margin-top:10px;text-align:center}
+.done{position:absolute;inset:0;background:var(--ink);color:var(--chalk);padding:clamp(22px, 3vw, 36px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;pointer-events:none}
+.form.sent .done{visibility:visible;pointer-events:auto}
+.done .lights{margin-bottom:22px}
+.done .lights b::after{transition:opacity .2s}
+.done h4{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(26px, 2.6vw, 36px);line-height:1.05;text-transform:uppercase;margin-bottom:16px}
+.done p{color:rgba(235,231,222,.78);margin-bottom:8px}
+.done .tk{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done .tk small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,231,222,.5)}
+.done .tk b{font-weight:600}
+.done button{margin-top:20px;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid;color:rgba(235,231,222,.7)}
+
+/* visit */
+.visit{background:var(--chalk)}
+.vgrid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px, 4vw, 70px);align-items:stretch}
+.vphoto{border-radius:20px;overflow:hidden;position:relative;min-height:520px}
+.vphoto img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.vphoto .tagline{position:absolute;left:18px;bottom:18px;background:var(--chalk);border-radius:999px;padding:8px 14px}
+.vinfo h2{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(36px, 4.2vw, 68px);line-height:1;text-transform:uppercase;margin:22px 0 28px}
+.vrow{display:grid;grid-template-columns:120px 1fr;gap:16px;border-top:1px solid rgba(10,11,13,.16);padding:16px 0;font-size:16px}
+.vrow .mono{color:#66696e;padding-top:3px}
+.vrow a{border-bottom:1px solid rgba(10,11,13,.3)}
+
+/* footer */
+footer{background:var(--ink);color:var(--chalk);padding:clamp(70px, 9vw, 120px) 0 26px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:clamp(50px, 7vw, 90px)}
+.fgrid h4{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(235,231,222,.5);margin-bottom:14px}
+.fgrid a{display:block;padding:3px 0;color:rgba(235,231,222,.85);transition:color .2s}
+.fgrid a:hover{color:var(--trace)}
+.fgrid p{color:rgba(235,231,222,.7);max-width:340px}
+.big{font-family:var(--disp);font-stretch:125%;font-weight:900;line-height:.9;text-transform:uppercase;white-space:nowrap;letter-spacing:0;font-size:16vw;padding-bottom:.06em}
+.big span{color:var(--trace)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:20px;font-size:12px;color:rgba(235,231,222,.42)}
+.legal a:hover{color:var(--chalk)}
+
+/* reveal */
+.vphoto.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
+.vphoto.rv.in{opacity:1;transform:none}
+
+/* ---------- phone ---------- */
+@media (max-width: 860px){
+  body{font-size:16px}
+  .nav ul{display:none}
+  .nav{padding:14px 16px}
+  .hud-tl,.hud-tr{top:72px}
+  .hud-tr .hide-m{display:none}
+  .hbot{flex-direction:column;align-items:stretch;gap:14px}
+  .panel{width:100%;padding:12px 14px 10px;border-radius:12px}
+  .reads b{font-size:18px}
+  #vg{height:44px}
+  .hcopy{max-width:none}
+  .hcopy p{font-size:16px;margin-bottom:12px;text-shadow:0 1px 3px rgba(10,11,13,.9),0 0 18px rgba(10,11,13,.85)}
+  .hcopy .lg{display:none}.hcopy .sm{display:block}.hcopy .btn .sm{display:inline}
+  #vg{height:36px}
+  .reads{margin-bottom:6px}
+  .hud-tl .k3{display:none}
+  .hcopy .btn{height:48px;flex:1;justify-content:center;padding:0 14px}
+  .mfoot{grid-template-columns:1fr 1fr;gap:22px 16px}
+  .coach{height:440vh}
+  .cgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:74px 16px 18px;gap:14px;align-items:stretch}
+  .cphoto{order:-1;height:calc(var(--vh,1vh)*38);border-radius:14px}
+  .cphoto .card{padding:10px 12px}
+  .cphoto .card b{font-size:15px}
+  .ctext .kick{display:none}
+  .chap{top:0;transform:none}
+  .chap .no{margin-bottom:10px}
+  .chap h3{font-size:clamp(34px, 10.5vw, 46px);margin-bottom:12px}
+  .chap h4{font-size:18px;margin-bottom:8px}
+  .chap p{font-size:15px}
+  .cnote{margin-top:14px;font-size:10px}
+  .plans{grid-template-columns:1fr}
+  .plan .nm{margin-bottom:22px}
+  .price{font-size:56px}
+  .pgrid,.tgrid,.vgrid{grid-template-columns:1fr}
+  .week{display:block}
+  .day{display:none;min-height:0;padding:10px 0 0;background:none;box-shadow:none !important}
+  .day.show{display:block}
+  .day h5{display:none}
+  .sess{padding:14px 14px;display:grid;grid-template-columns:64px 1fr;column-gap:12px;margin-bottom:8px}
+  .sess b{grid-row:span 2;font-size:15px;padding-top:2px}
+  .sess span{margin:0;font-size:15px}
+  .daytabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+  .daytabs button{height:56px;border-radius:12px;background:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(235,231,222,.65)}
+  .daytabs button b{font-family:var(--disp);font-stretch:125%;font-size:16px;color:var(--chalk)}
+  .daytabs button.on{background:var(--chalk);color:var(--ink)}
+  .daytabs button.on b{color:var(--ink)}
+  .daytabs button.td::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--trace);margin-top:3px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto}
+  .trial .bg{opacity:.35}
+  .trial .bg::after{background:linear-gradient(180deg, rgba(10,11,13,.3), var(--ink) 70%)}
+  .fields{grid-template-columns:1fr}
+  .vphoto{min-height:300px}
+  .vrow{grid-template-columns:92px 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid > div:first-child{grid-column:1 / -1}
 }
-@media (prefers-reduced-motion:reduce){.drift{animation:none}}
+@media (prefers-reduced-motion: reduce){
+  .hero{height:auto}.hero .pin{position:relative;height:calc(var(--vh,1vh)*100)}
+  .coach{height:auto}.coach .pin{position:relative;height:auto}
+  .rm .cgrid{position:relative}
+  .vphoto.rv{opacity:1;transform:none}
+  .ret .ping,.rec i,.cphoto .lab i{animation:none}
+}
+.rm .coach .pin{overflow:visible}
+.rm .cgrid{display:block;padding:90px var(--gut) 60px}
+.rm .ctext{height:auto}
+.rm .chap{position:relative;transform:none;top:auto;visibility:visible;margin-bottom:56px}
+.rm .ctext .kick{position:relative;margin-bottom:30px}
+.rm .cprog{display:none}
+.rm .cphoto{height:420px}
 </style>
 </head>
-<body id="top">
-<header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div><div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Ironpath home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="10" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="41" stroke="#c6ff3d" stroke-opacity=".18"/><circle cx="50" cy="50" r="41" stroke="#c6ff3d" pathLength="100" stroke-dasharray="80 100"/><circle cx="50" cy="50" r="26" stroke="#c6ff3d" stroke-opacity=".18"/><circle cx="50" cy="50" r="26" stroke="#c6ff3d" pathLength="100" stroke-dasharray="60 100"/><circle cx="50" cy="50" r="11" stroke="#c6ff3d" stroke-opacity=".18"/><circle cx="50" cy="50" r="11" stroke="#c6ff3d" pathLength="100" stroke-dasharray="40 100"/></g></svg><span>Ironpath</span></a>
-  <nav aria-label="Main"><ul class="links"><li><a href="#method">Method</a></li><li><a href="#plan">Your plan</a></li><li><a href="#join">Memberships</a></li></ul></nav>
-  <div class="actions"><a class="btn sm" href="#join">Free first week</a><button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
-</div></header>
-<nav class="drawer" aria-label="Mobile"><a href="#method">Method</a><a href="#plan">Your plan</a><a href="#join">Memberships</a><a class="btn" href="#join">Free first week</a></nav>
-<main>
-<section class="ip-hero" aria-label="Ironpath">
-  <div class="ip-scene" aria-hidden="true"><div class="ip-beam"></div><div class="ip-floor"></div></div>
-  <div class="ip-hero-in">
-    <div class="copy ip-copy">
-      <p class="tag">Strength gym · Austin, TX</p>
-      <h1>Get <em>strong</em>. On a plan.</h1>
-      <p class="lede">Coached strength training in 12-week blocks. You always know what to lift, and you can see yourself getting stronger.</p>
-      <div class="actions"><a class="btn" href="#plan">Build your plan</a><a class="btn ghost" href="#join">Free first week</a></div>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Ironpath home"><i></i>IRONPATH</a>
+  <ul>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#memberships">Memberships</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="btn btn-red" href="#trial">Free session</a>
+</nav>
+
+<main id="top">
+<!-- ============ HERO: the rep ============ -->
+<section class="hero" id="hero" aria-label="Ironpath">
+  <div class="pin" id="hpin">
+    <div class="cam" id="cam">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/newsamples/img/ironpath/pull-m.webp" width="1800" height="1938">
+        <img id="himg" src="/newsamples/img/ironpath/pull.webp" width="2400" height="1600" alt="A lifter crouched over a loaded barbell in a dark gym, about to pull">
+      </picture>
+      <div class="vig" id="vig"></div>
+      <canvas id="tr" aria-hidden="true"></canvas>
+      <div class="ret" id="ret" aria-hidden="true"><b></b><b></b><b></b><b></b><span class="ping"></span><span class="dot"></span><span class="tag" id="rtag">BAR 0.00 m/s</span></div>
     </div>
-    <div class="ip-gauge">
-      <div class="ip-load" aria-hidden="true">Phase <b>Build</b></div>
-      <button class="ip-rings" type="button" aria-label="Three rings, one per phase of the 12-week block: Build, Load and Peak. Play again"><svg viewBox="-22 -22 444 444" aria-hidden="true">
-    <defs><linearGradient id="ipSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcf8"/><stop offset=".22" stop-color="#9da39b"/><stop offset=".4" stop-color="#eef1ea"/><stop offset=".58" stop-color="#6d736c"/><stop offset=".78" stop-color="#e3e7df"/><stop offset="1" stop-color="#8a9088"/></linearGradient>
-    <path id="ipName" d="M200 -6 a206 206 0 1 1 -.01 0"/><path id="ipEng0" d="M200 30 a170 170 0 1 1 -.01 0"/>
-    <mask id="ipM0" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="170" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
-    <path id="ipEng1" d="M200 74 a126 126 0 1 1 -.01 0"/>
-    <mask id="ipM1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="126" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
-    <path id="ipEng2" d="M200 118 a82 82 0 1 1 -.01 0"/>
-    <mask id="ipM2" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle class="prog" cx="200" cy="200" r="82" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/></mask>
-    </defs>
-    <text class="stamp" dy="5"><textPath href="#ipName" textLength="1285" lengthAdjust="spacing"><tspan class="nm">IRONPATH</tspan> · STRENGTH GYM · AUSTIN, TX · <tspan class="nm">IRONPATH</tspan> · STRENGTH GYM · AUSTIN, TX · </textPath></text><circle class="grv" cx="200" cy="200" r="170"/><circle class="edge" cx="200" cy="200" r="187"/><circle class="edge" cx="200" cy="200" r="153"/><text class="eng" dy="4"><textPath href="#ipEng0" startOffset="3%">Build · Weeks 1–4</textPath></text><g class="lit" mask="url(#ipM0)"><circle class="bar" cx="200" cy="200" r="170" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="170"/></g><circle class="collar" cx="200" cy="30" r="9"/>
-    <circle class="grv" cx="200" cy="200" r="126"/><circle class="edge" cx="200" cy="200" r="143"/><circle class="edge" cx="200" cy="200" r="109"/><text class="eng" dy="4"><textPath href="#ipEng1" startOffset="3%">Load · Weeks 5–8</textPath></text><g class="lit" mask="url(#ipM1)"><circle class="bar" cx="200" cy="200" r="126" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="126"/></g><circle class="collar" cx="200" cy="74" r="9"/>
-    <circle class="grv" cx="200" cy="200" r="82"/><circle class="edge" cx="200" cy="200" r="99"/><circle class="edge" cx="200" cy="200" r="65"/><text class="eng" dy="4"><textPath href="#ipEng2" startOffset="3%">Peak · Weeks 9–12</textPath></text><g class="lit" mask="url(#ipM2)"><circle class="bar" cx="200" cy="200" r="82" stroke="url(#ipSteel)"/><circle class="knurl" cx="200" cy="200" r="82"/></g><circle class="collar" cx="200" cy="118" r="9"/>
-    <text class="mid" x="201.9" y="179.4">WEEK</text><text class="wk" x="200" y="233.4">1</text></svg></button>
-      <div class="ip-legend"><div><i>01</i>Build<b>Weeks 1–4</b></div><div><i>02</i>Load<b>Weeks 5–8</b></div><div><i>03</i>Peak<b>Weeks 9–12</b></div></div>
+
+    <div class="hud hud-tl mono" aria-hidden="true">
+      <span class="rec"><i></i>Platform 03</span><br>
+      <span class="hide-m">Conventional deadlift<br></span><span class="k3">180 kg, set 3</span>
+    </div>
+    <div class="hud hud-tr mono" aria-hidden="true">
+      <span id="tc">00:00.00</span><br>
+      <span class="hide-m">Strip District, Pittsburgh<br></span><span id="repn">Rep 1 of 1</span>
+    </div>
+
+    <div class="h1wrap" id="h1wrap">
+      <h1 class="h1" id="h1">
+        <span class="ol" aria-hidden="true"><span class="ln" data-l="1">Leave a</span><span class="ln" data-l="2"><span>path.</span></span></span>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Leave a path.</span>
+      </h1>
+    </div>
+
+    <div class="hbot">
+      <div class="hcopy" id="hcopy">
+        <p class="lg">A strength gym where every heavy set is filmed, traced and read by a coach. You get stronger because someone is watching how the bar moves, not just how much is on it.</p>
+        <p class="sm">Every heavy set filmed, traced and read by a coach.</p>
+        <div class="row"><a class="btn btn-red" href="#trial"><span class="lg">Book a free session</span><span class="sm">Free session</span> <span class="ar">→</span></a><a class="btn btn-ghost" href="#memberships"><span class="lg">Memberships</span><span class="sm">Prices</span></a></div>
+      </div>
+      <div class="panel" id="panel" aria-hidden="true">
+        <div class="top mono"><span>Bar path, live</span><span class="lights" id="lights"><b></b><b></b><b></b><em id="lem">Judging</em></span></div>
+        <div class="reads">
+          <div><small>Height</small><b id="rh">0<u>cm</u></b></div>
+          <div><small>Velocity</small><b id="rv">0.00<u>m/s</u></b></div>
+          <div><small>Peak</small><b id="rp">0.00<u>m/s</u></b></div>
+        </div>
+        <canvas id="vg"></canvas>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-label="In numbers"><div class="wrap">
-  <div class="stats rv"><div><b data-n="12">12</b><span>weeks a block</span></div><div><b data-n="3">3</b><span>to 5 sessions a week</span></div><div><b data-n="60">60</b><span>minutes, start to finish</span></div><div><b data-n="1">1</b><span>coach who knows your numbers</span></div></div>
-</div></section>
-
-<section class="sec" id="method"><div class="wrap method">
-  <div class="head"><p class="tag">The method</p><h2 style="margin-top:16px">Three phases. Every block.</h2><p class="lede" style="margin-top:18px">Each 12-week block moves through the same three phases, so the work always adds up.</p></div>
-  <div class="phases">
-    <div class="ph"><small>Weeks 1–4</small><h3>Build</h3><p>Higher reps, perfect technique, and the base your heavier weeks stand on.</p><div class="wk"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="ph"><small>Weeks 5–8</small><h3>Load</h3><p>Fewer reps, more weight. Your coach adds weight week by week from what you actually lifted.</p><div class="wk"><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="ph"><small>Weeks 9–12</small><h3>Peak</h3><p>Heavy singles and a test week. You leave with new numbers and a plan for the next block.</p><div class="wk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
-  </div>
-</div></section>
-
-<section class="sec" id="plan"><div class="wrap">
-  <div class="head"><p class="tag">Your plan</p><h2>Build your week.</h2><p class="lede">Pick a goal and how many days you can train. Your first week appears below.</p></div>
-  <div class="builder">
-    <div class="bcard">
-      <div class="opt"><span>Goal</span><div class="chips" id="goal"><button aria-pressed="true" data-v="strength">Get stronger</button><button aria-pressed="false" data-v="muscle">Build muscle</button><button aria-pressed="false" data-v="fit">Get fitter</button></div></div>
-      <div class="opt"><span>Days a week</span><div class="chips" id="days"><button aria-pressed="false" data-v="3">3</button><button aria-pressed="true" data-v="4">4</button><button aria-pressed="false" data-v="5">5</button></div></div>
-      <div class="opt"><span>Experience</span><div class="chips" id="lvl"><button aria-pressed="true" data-v="new">New to lifting</button><button aria-pressed="false" data-v="exp">Lifted before</button></div></div>
-      <div class="sum" id="sum"></div>
-      <a class="btn" href="#join" data-toast="Plan saved! (This is a sample site, so nothing was saved.)">Start this plan free</a>
+<!-- ============ MANIFESTO ============ -->
+<section class="mani s-pad" id="about">
+  <div class="wrap">
+    <div class="kick mono">01 / What we do differently</div>
+    <p class="mtext" id="mtext">Most gyms count your reps. We watch how they move. Every heavy set on our floor is filmed <span class="pill"><img src="/newsamples/img/ironpath/grip.webp" alt="" width="1600" height="2400" loading="lazy"></span> and traced, then read by a coach who knows your numbers, your history and the knee that complains every February. <em class="hl">One cue at a time.</em> Weight goes on <span class="pill"><img src="/newsamples/img/ironpath/chalk.webp" alt="" width="480" height="640" loading="lazy"></span> when the path is clean, not before.</p>
+    <div class="mfoot rv">
+      <div><b>12</b><span>lifting platforms, each with its own camera stand</span></div>
+      <div><b>6</b><span>lifters at most per coach in a group session</span></div>
+      <div><b>0.5 kg</b><span>smallest plate on the floor, calibrated</span></div>
+      <div><b>5 to 23</b><span>open hours, every day of the year but two</span></div>
     </div>
-    <div class="bcard"><div class="week" id="week" aria-live="polite"></div></div>
   </div>
-</div></section>
+</section>
 
-<section class="sec" id="join"><div class="wrap">
-  <div class="head center"><p class="tag">Memberships</p><h2>Pick your pace.</h2><p class="lede">No contracts. Your first week is free on every plan.</p></div>
-  <div class="tiers">
-    <div class="tier"><small class="mono">Open gym</small><h3>Self-guided</h3><p class="price">$59<small>/month</small></p><ul><li>24/7 gym access</li><li>Your plan in the app</li><li>Monthly check-in</li></ul><a class="btn" href="#join-form">Start free</a></div>
-    <div class="tier best"><small class="mono">Most popular</small><h3>Coached</h3><p class="price">$149<small>/month</small></p><ul><li>Everything in Self-guided</li><li>Coach-run group sessions</li><li>Weights set from your numbers</li></ul><a class="btn" href="#join-form">Start free</a></div>
-    <div class="tier"><small class="mono">One to one</small><h3>Private</h3><p class="price">$299<small>/month</small></p><ul><li>Everything in Coached</li><li>One-to-one sessions</li><li>Nutrition guidance</li></ul><a class="btn" href="#join-form">Start free</a></div>
+<!-- ============ COACHING STAGE ============ -->
+<section class="coach" id="coaching" aria-label="How coaching works">
+  <div class="pin">
+    <div class="cgrid">
+      <div class="ctext">
+        <div class="kick mono">02 / How coaching works</div>
+        <article class="chap"><div class="no">01 / 04 · Film</div><h3>We film<br>it.</h3><h4>A phone on a stand at every platform.</h4><p>Your top sets are recorded and sent to your coach the same evening. They stay in your log, so you can put last spring's squat next to today's and see what changed.</p><div class="cnote">Coach's card: "Camera at hip height, side on."</div></article>
+        <article class="chap"><div class="no">02 / 04 · Trace</div><h3>We trace<br>the bar.</h3><h4>The end of the bar, tracked frame by frame.</h4><p>A clean deadlift is close to a straight line. A drift forward of three centimetres is where your back starts doing your legs' job. The trace shows it before you feel it.</p><div class="cnote">Coach's card: "Bar drifts 3 cm at the knee."</div></article>
+        <article class="chap"><div class="no">03 / 04 · Cue</div><h3>One cue.<br>Not ten.</h3><h4>The single fix that matters this week.</h4><p>Your coach writes one cue on your card and that is the whole job for the session. Then we film the next heavy set and check if the line got straighter.</p><div class="cnote">Coach's card: "Push the floor away."</div></article>
+        <article class="chap"><div class="no">04 / 04 · Load</div><h3>Then we<br>add weight.</h3><h4>Heavier when the path is clean. Not before.</h4><p>Two sessions with a clean line at a weight, and the bar gets 2.5 kg heavier. Slow, boring, and the reason our members keep adding to their numbers in year three.</p><div class="cnote">Coach's card: "Clean twice. Add 2.5."</div></article>
+        <div class="cprog" aria-hidden="true"><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><span class="mono" id="cnum">01 / 04</span></div>
+      </div>
+      <div class="cphoto" id="cphoto">
+        <div class="ph"><img src="/newsamples/img/ironpath/squat.webp" width="1600" height="2000" alt="A man holding a back squat at the bottom position" loading="lazy" style="object-position:50% 35%"></div>
+        <div class="ph"><img src="/newsamples/img/ironpath/hinge.webp" width="1600" height="2400" alt="A woman setting up a deadlift, side on" loading="lazy" style="object-position:30% 70%"></div>
+        <div class="ph"><img src="/newsamples/img/ironpath/brace.webp" width="2000" height="1335" alt="A lifter bracing under a barbell, seen from behind" loading="lazy"></div>
+        <div class="ph"><img src="/newsamples/img/ironpath/grip.webp" width="1600" height="2400" alt="A chalked hand gripping a worn barbell" loading="lazy" style="object-position:50% 70%"></div>
+        <div class="lab mono"><span><i></i>Review</span><span id="clab">Squat, 140 kg</span></div>
+        <div class="card mono" aria-hidden="true">
+          <div><small>Drift</small><b id="cd">4.1 cm</b></div>
+          <div><small>Mean speed</small><b id="cs">0.41 m/s</b></div>
+          <div><small>Next set</small><b id="cn">Film</b></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="join rv" id="join-form" style="margin-top:clamp(40px,6vw,70px)">
-    <p class="tag">Free first week</p><h2 style="margin-top:14px">Lift with us this week.</h2>
-    <form><input type="text" placeholder="Your name" required><input type="email" placeholder="Email" required><button class="btn" type="submit">Claim my free week</button></form>
+</section>
+
+<!-- ============ MEMBERSHIPS ============ -->
+<section class="mem s-pad" id="memberships">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kick mono">03 / Memberships</div>
+        <h2 style="margin-top:22px">Pick your<br><span>bar.</span></h2>
+      </div>
+      <div>
+        <p>Every membership starts with a free coached session. No joining fee, no contract you cannot leave: 30 days' notice and you are out.</p>
+        <div class="toggle" id="toggle" role="tablist" aria-label="Billing"><span class="knob" id="knob"></span><button class="on" data-b="m" role="tab" aria-selected="true">Monthly</button><button data-b="b" role="tab" aria-selected="false">12-week block, save 10%</button></div>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <div class="nm"><b>Open floor</b></div>
+        <div class="price"><span class="cur">$</span><span class="odo" data-m="72" data-b="194"></span></div>
+        <div class="per" data-m="per month" data-b="per 12 weeks, $65 a month">per month</div>
+        <ul><li>Floor open 5:00 to 23:00, every day</li><li>12 platforms, 8 racks, calibrated plates</li><li>Chalk, belts and bands on the house</li><li>One bar-path review with a coach each month</li></ul>
+        <a class="btn" href="#trial">Start free <span class="ar">→</span></a>
+      </div>
+      <div class="plan feat rv">
+        <div class="nm"><b>Small group</b><span class="badge">Most members</span></div>
+        <div class="price"><span class="cur">$</span><span class="odo" data-m="189" data-b="510"></span></div>
+        <div class="per" data-m="per month" data-b="per 12 weeks, $170 a month">per month</div>
+        <ul><li>Three coached sessions a week, six lifters at most</li><li>A written 12-week program, adjusted every Sunday</li><li>Video and trace review after every heavy day</li><li>Everything in Open floor</li></ul>
+        <a class="btn btn-red" href="#trial">Book a free session <span class="ar">→</span></a>
+      </div>
+      <div class="plan rv">
+        <div class="nm"><b>One to one</b></div>
+        <div class="price"><span class="cur">$</span><span class="odo" data-m="340" data-b="918"></span></div>
+        <div class="per" data-m="per month" data-b="per 12 weeks, $306 a month">per month</div>
+        <ul><li>Eight private sessions a month with one coach</li><li>A program built around your meet or your goal</li><li>Weekly check-in call with your trace history</li><li>Everything in Small group</li></ul>
+        <a class="btn" href="#trial">Meet a coach <span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="mnote mono"><span>Students and first responders: 15% off</span><span>Day pass: $18</span><span>Pause up to 8 weeks a year</span></div>
   </div>
-</div></section>
+</section>
+
+<!-- ============ PLATE MATH ============ -->
+<section class="plate s-pad" id="plates">
+  <div class="wrap pgrid">
+    <div class="rv">
+      <div class="kick mono">04 / Plate math</div>
+      <h2>Load the<br>bar <span>right.</span></h2>
+      <p>Every rack on our floor has this chart taped to the upright. Here is the same thing, without the chalk smudges. Pick a number and we will tell you what goes on each side, with competition collars.</p>
+    </div>
+    <div class="calc rv" id="calc">
+      <div class="top">
+        <div class="kg"><span id="kg">140</span><small>kg</small></div>
+        <div class="lb mono">Same as<b id="lbs">309 lb</b></div>
+      </div>
+      <label class="mono" for="rng" style="color:rgba(235,231,222,.55)">Target weight, bar and collars included</label>
+      <input class="range" type="range" id="rng" min="25" max="320" step="2.5" value="140">
+      <div class="quick" id="quick"><button data-k="60">60</button><button data-k="100">100</button><button data-k="140">140</button><button data-k="180">180</button><button data-k="225">225</button><button data-k="272.5">272.5</button></div>
+      <div class="side">
+        <div class="mono"><span>Each side, inside to outside</span><span id="per">57.5 kg a side</span></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <p class="foot">20 kg bar and two 2.5 kg collars. Red 25, blue 20, yellow 15, green 10, white 5.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="sched s-pad" id="schedule">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kick mono">05 / This week on the floor</div>
+        <h2 style="margin-top:22px">The<br>schedule.</h2>
+      </div>
+      <div>
+        <p>Coached sessions run 75 minutes: warm-up, the main lift on camera, then accessories. Open floor runs alongside everything.</p>
+        <div class="open mono" id="open"><i></i><span id="openT">Checking the door</span></div>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Everything</button><button data-f="basics">Barbell basics</button><button data-f="club">Strength club</button><button data-f="women">Women's strength</button><button data-f="meet">Meet prep</button><button data-f="open">Coach on the floor</button>
+    </div>
+    <div class="daytabs" id="daytabs"></div>
+    <div class="week" id="week"></div>
+    <div class="slegend"><span class="k-basics"><i></i>Barbell basics: new lifters, the four big lifts</span><span class="k-club"><i></i>Strength club: programmed group training</span><span class="k-women"><i></i>Women's strength</span><span class="k-meet"><i></i>Meet prep: for lifters with a date</span><span class="k-open"><i></i>Coach on the floor: drop-in form checks</span></div>
+  </div>
+</section>
+
+<!-- ============ FREE SESSION ============ -->
+<section class="trial s-pad" id="trial">
+  <div class="bg"><img src="/newsamples/img/ironpath/approach.webp" width="2200" height="1467" alt="" loading="lazy"></div>
+  <div class="wrap tgrid">
+    <div class="rv">
+      <div class="kick mono">06 / Your first session</div>
+      <h2>First one's<br><span>on us.</span></h2>
+      <p class="lead">Seventy-five minutes with a coach, one lift on camera and your first trace to take home. No card needed, no sales talk at the end.</p>
+      <ul class="tlist"><li><b>01</b>Flat shoes and clothes you can squat in</li><li><b>02</b>We have the chalk, the belts and the water</li><li><b>03</b>Never touched a barbell? That is the best place to start</li></ul>
+    </div>
+    <form class="form rv" id="form" novalidate>
+      <h3>Book a free session</h3>
+      <p class="sub">Pick a time and we will hold a spot on a platform.</p>
+      <span class="flabel">What brings you in</span>
+      <div class="opts" id="goal"><button type="button" class="on">Get stronger</button><button type="button">Learn the lifts</button><button type="button">Train for a meet</button><button type="button">Coming back after a break</button></div>
+      <span class="flabel">Day</span>
+      <div class="opts days" id="tdays"></div>
+      <span class="flabel">Time</span>
+      <div class="opts" id="ttimes"></div>
+      <div class="fields">
+        <input id="fname" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name">
+        <input id="fcontact" type="text" placeholder="Phone or email" autocomplete="email" aria-label="Phone or email">
+      </div>
+      <button class="btn btn-red" type="submit">Hold my spot <span class="ar">→</span></button>
+      <p class="fsmall">Demo form: nothing is sent anywhere.</p>
+      <div class="done" id="done" aria-live="polite">
+        <div class="lights" id="dl"><b></b><b></b><b></b><em class="mono">Good lift</em></div>
+        <h4 id="dh">See you Thursday.</h4>
+        <p id="dp">Your spot is held.</p>
+        <div class="tk"><div><small>When</small><b id="dw">Thu 18:00</b></div><div><small>Coach</small><b id="dc">Dana</b></div><div><small>Where</small><b>Platform 03</b></div><div><small>Bring</small><b>Flat shoes</b></div></div>
+        <button type="button" id="again">Change the time</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit s-pad" id="visit">
+  <div class="wrap vgrid">
+    <div class="vphoto rv"><img id="vimg" src="/newsamples/img/ironpath/floor.webp" width="1800" height="1200" alt="The Ironpath floor: racks, benches and platforms under a steel roof" loading="lazy"><span class="tagline mono">The floor, 11,000 sq ft</span></div>
+    <div class="vinfo rv">
+      <div class="kick mono">07 / Find us</div>
+      <h2>An old rail<br>shed in the<br>Strip.</h2>
+      <div class="vrow"><span class="mono">Address</span><span>2150 Smallman Street<br>Pittsburgh, PA 15222</span></div>
+      <div class="vrow"><span class="mono">Hours</span><span>Every day 5:00 to 23:00<br>Front desk staffed 6:00 to 21:00</span></div>
+      <div class="vrow"><span class="mono">Parking</span><span>Free lot behind the building, entrance on 22nd</span></div>
+      <div class="vrow"><span class="mono">Talk to us</span><span><a href="tel:+14125550142">(412) 555-0142</a><br><a href="mailto:floor@ironpath.example">floor@ironpath.example</a></span></div>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="foot"><div class="wrap"><span>© Ironpath Strength · a fictional brand</span><span>Demo website by Ziman Sites</span></div></footer>
-<script src="{{ASSETS}}sample2.js" defer></script>
-<script src="{{ASSETS}}smooth.js" defer></script>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" style="margin-bottom:14px"><i></i>IRONPATH</a><p>A strength gym and barbell coaching floor in Pittsburgh's Strip District.</p></div>
+      <div><h4>Train</h4><a href="#coaching">Coaching</a><a href="#memberships">Memberships</a><a href="#plates">Plate math</a></div>
+      <div><h4>Floor</h4><a href="#schedule">Schedule</a><a href="#trial">Free session</a><a href="#visit">Visit</a></div>
+      <div><h4>Say hello</h4><a href="tel:+14125550142">(412) 555-0142</a><a href="mailto:floor@ironpath.example">floor@ironpath.example</a></div>
+    </div>
+    <div class="big" id="big" aria-hidden="true">Ironpath<span>.</span></div>
+    <div class="legal"><span>© 2026 Ironpath Strength. A fictional gym.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
 <script>
-// Ironpath: three rings (Build, Load, Peak) that close on load beside the headline, the method rail, and the week builder
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ---------- the rings: on load they close one by one (Build, Load, Peak) beside the headline; a tap plays it again ----------
-  const rings = $('.ip-rings'), load = $('.ip-load b');
-  if (rings) {
-    const arcs = $$('.ip-rings .prog'), caps = $$('.ip-rings .collar'), RAD = [170, 126, 82], wk = $('.ip-rings .wk'), PH = ['Build', 'Load', 'Peak'];
-    const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-    let shownW = 0, shownPh = '', t0 = 0, raf = 0;
-    const DUR = 3000, DELAY = 350;
-    const set = a => {
-      // the outer ring closes first, then the middle, then the inner (each one is a phase of the block)
-      const e = [0, 1, 2].map(k => ss((a - k * .3) / .4));
-      arcs.forEach((c, k) => { c.setAttribute('stroke-dasharray', (e[k] * 100).toFixed(2) + ' 100'); c.style.opacity = e[k] > .01 ? 1 : 0; });
-      // a lime collar rides the front of each ring, like the collar that locks plates on a bar
-      caps.forEach((c, k) => { const t = (e[k] * 360 - 90) * Math.PI / 180; c.setAttribute('cx', (200 + RAD[k] * Math.cos(t)).toFixed(2)); c.setAttribute('cy', (200 + RAD[k] * Math.sin(t)).toFixed(2)); c.style.opacity = e[k] > .01 ? 1 : 0; });
-      const week = Math.max(1, Math.min(12, Math.round((e[0] + e[1] + e[2]) * 4)));
-      if (week !== shownW) { shownW = week; wk.textContent = week; }
-      const ph = e[2] > .995 ? 'Block done' : PH[e[1] >= 1 ? 2 : e[0] >= 1 ? 1 : 0];
-      if (ph !== shownPh && load) { shownPh = ph; load.textContent = ph; }
-      rings.style.setProperty('--g', ss((a - .9) / .1).toFixed(3));   // all three closed: they glow
-    };
-    const frame = now => { const a = Math.max(0, Math.min(1, (now - t0 - DELAY) / DUR)); set(a); if (a < 1) raf = requestAnimationFrame(frame); };
-    const play = () => { cancelAnimationFrame(raf); if (reduce) { set(1); return; } set(0); t0 = performance.now(); raf = requestAnimationFrame(frame); };
-    rings.addEventListener('click', () => { if (shownPh === 'Block done' || reduce) play(); });
-    // the top-left logo plays it again too
-    const brand = $('.nav .brand');
-    brand && brand.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); play(); });
-    play();
+(() => {
+const R = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - t, 3), eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+if (RM) R.classList.add('rm');
+let vw = innerWidth, vh = innerHeight;
+R.style.setProperty('--vh', vh * .01 + 'px');
+const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+
+/* ---------- engine: one loop, cached measurements ---------- */
+const stages = [];
+const addStage = (el, render, onMeasure) => { const s = { el, render, onMeasure, top: 0, h: 0, cur: -1, last: -2 }; stages.push(s); return s; };
+let raf = 0, dirty = true;
+function measure() {
+  if (innerWidth !== vw || !touch) { vw = innerWidth; vh = innerHeight; R.style.setProperty('--vh', vh * .01 + 'px'); }
+  for (const s of stages) { s.top = absTop(s.el); s.h = s.el.offsetHeight; s.onMeasure && s.onMeasure(); }
+  dirty = true; kick();
+}
+function frame() {
+  raf = 0; const y = scrollY; let moving = false;
+  for (const s of stages) {
+    const inView = y + vh > s.top - 60 && y < s.top + s.h + 60;
+    if (!inView && !dirty) continue;
+    const p = clamp((y - s.top) / Math.max(1, s.h - vh));
+    if (s.cur < 0 || touch || RM) s.cur = p; else { s.cur += (p - s.cur) * .14; if (Math.abs(p - s.cur) < .0004) s.cur = p; else moving = true; }
+    if (s.cur !== s.last || dirty) { s.render(s.cur, y); s.last = s.cur; }
   }
-  // ---------- counting stats, and the method rail ----------
-  const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target);
-    en.target.querySelectorAll('[data-n]').forEach(b => { const to = +b.dataset.n, t0 = performance.now(); const st = n => { const k = Math.min(1, (n - t0) / 1100); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }); }), { threshold: .4 });
-  $$('.stats').forEach(s => io.observe(s));
-  const ph = $('.phases'), phs = $$('.ph');
-  const rail = () => { const r = ph.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height)); ph.style.setProperty('--rail', p.toFixed(3));
-    phs.forEach(x => x.classList.toggle('on', x.getBoundingClientRect().top < innerHeight * .6)); };
-  addEventListener('scroll', rail, { passive: true }); rail();
-  // ---------- the week builder ----------
-  const W = { strength: [['Squat', '5×5 heavy'], ['Bench', '5×5 heavy'], ['Deadlift', '3×5 heavy'], ['Press', '5×5'], ['Accessories', 'Back + core']],
-              muscle: [['Upper', 'Chest + back'], ['Lower', 'Legs + glutes'], ['Push', 'Shoulders + arms'], ['Pull', 'Back + arms'], ['Legs', 'Volume day']],
-              fit: [['Circuit', 'Full body'], ['Engine', 'Row + bike'], ['Strength', 'Big lifts'], ['Circuit', 'Kettlebells'], ['Mobility', 'Stretch + core']] };
-  const PAT = { 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4] }, DN = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-  const st = { goal: 'strength', days: 4, lvl: 'new' };
-  const draw = () => { const days = PAT[st.days]; let k = 0;
-    $('#week').innerHTML = DN.map((d, i) => { const on = days.includes(i); if (!on) return `<div class="day pop" style="--d:${i * .04}s"><b>${d}</b><span>Rest</span></div>`;
-      const [w, s] = W[st.goal][k++ % 5]; return `<div class="day train pop" style="--d:${i * .04}s"><b>${d}</b><em>${w}</em><span>${s}</span></div>`; }).join('');
-    const mins = st.days * 60, sets = st.days * (st.lvl === 'new' ? 14 : 18);
-    $('#sum').innerHTML = `<span><b>${st.days}</b>sessions</span><span><b>${mins}</b>minutes a week</span><span><b>${sets}</b>working sets</span>`; };
-  [['goal', 'goal'], ['days', 'days'], ['lvl', 'lvl']].forEach(([id, key]) => $$(`#${id} button`).forEach(b => b.addEventListener('click', () => {
-    $$(`#${id} button`).forEach(o => o.setAttribute('aria-pressed', String(o === b))); st[key] = key === 'days' ? +b.dataset.v : b.dataset.v; draw(); })));
-  draw();
-  // ---------- drifting boxes behind the page, floating cards, and glowing hover (nothing moves toward the cursor) ----------
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!reduce) $$('.ph, .bcard').forEach((c, i) => { c.classList.add('drift'); c.style.setProperty('--dt', (7 + (i * 1.7) % 3).toFixed(2) + 's'); c.style.setProperty('--dd', (-i * 1.3) + 's'); });
-  if (fine) {
-    const glowAll = () => $$('.ph, .bcard, .tier, .day, .stats > div, .join').forEach(c => c.classList.add('glow'));
-    glowAll();
-    const wk = $('#week'); if (wk) new MutationObserver(glowAll).observe(wk, { childList: true });
-    // the light inside a card follows the cursor
-    addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.glow'); if (!c) return; const r = c.getBoundingClientRect();
-      c.style.setProperty('--lx', (e.clientX - r.left) + 'px'); c.style.setProperty('--ly', (e.clientY - r.top) + 'px'); }, { passive: true });
+  dirty = false;
+  if (moving) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+addEventListener('scroll', kick, { passive: true });
+
+/* ---------- nav colour by section (cached tops) ---------- */
+const nav = $('#nav');
+const darkSecs = ['#hero', '#coaching', '#schedule', '#trial'].map(s => $(s));
+let navZones = [];
+function navMeasure() { navZones = darkSecs.map(el => [absTop(el), absTop(el) + el.offsetHeight]); }
+function navUpdate(y) {
+  const probe = y + 34;
+  const dark = navZones.some(([a, b]) => probe >= a && probe < b);
+  const inHero = probe < navZones[0][1] - 10;
+  nav.classList.toggle('solid', !dark);
+  nav.classList.toggle('ink', dark && !inHero);
+}
+
+/* ---------- HERO: the rep ---------- */
+const hero = $('#hero'), pin = $('#hpin'), cam = $('#cam'), img = $('#himg'), cv = $('#tr'), ctx = cv.getContext('2d');
+const ret = $('#ret'), rtag = $('#rtag'), h1 = $('#h1'), h1wrap = $('#h1wrap'), lem = $('#lem');
+const lights = $('#lights'), lb = $$('#lights b');
+const tc = $('#tc'), repn = $('#repn'), vg = $('#vg'), vctx = vg.getContext('2d');
+// live readouts: write a text node only when its value changes (no innerHTML per frame)
+const rhN = $('#rh').firstChild, rvN = $('#rv').firstChild, rpN = $('#rp').firstChild;
+const setT = (n, v) => { if (n.__v !== v) { n.__v = v; if (n.nodeType === 3) n.nodeValue = v; else n.textContent = v; } };
+
+// velocity profile of one heavy conventional pull (relative), integrated to height
+const VK = [[0, 0], [.08, .34], [.24, .58], [.4, .4], [.5, .43], [.7, .78], [.86, .5], [1, 0]];
+const vraw = t => { for (let i = 1; i < VK.length; i++) if (t <= VK[i][0]) { const [a, va] = VK[i - 1], [b, vb] = VK[i]; const k = (t - a) / (b - a); return va + (vb - va) * (.5 - .5 * Math.cos(Math.PI * k)); } return 0; };
+const N = 240, TRAVEL = 0.6, DUR = 1.92; // metres, seconds
+const VS = [], HS = [0];
+for (let i = 0; i <= N; i++) VS.push(vraw(i / N));
+for (let i = 1; i <= N; i++) HS.push(HS[i - 1] + (VS[i] + VS[i - 1]) / 2);
+const HMAX = HS[N]; for (let i = 0; i <= N; i++) HS[i] /= HMAX;
+const VSCALE = TRAVEL / (DUR * (HMAX / N)); // relative -> m/s
+const at = (arr, t) => { const f = clamp(t) * N, i = Math.floor(f), k = f - i; return i >= N ? arr[N] : arr[i] + (arr[i + 1] - arr[i]) * k; };
+const PEAK = Math.max(...VS) * VSCALE;
+const driftX = h => Math.sin(h * Math.PI) * -0.11 + Math.sin(h * Math.PI * 2.2) * 0.05; // in units of the path height, tiny S
+
+const textW = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+let G = { W: 0, H: 0, iw: 1920, ih: 1280, s: 1, ox: 0, oy: 0, sx: 0, sy: 0, len: 0, phone: false, cvx: 0, cvy: 0, cw: 0, ch: 0, dpr: 1, vw: 0, vhh: 0 };
+function heroGeo() {
+  const W = pin.clientWidth, H = pin.clientHeight, phone = W <= 700;
+  const iw = phone ? 1040 : 1920, ih = phone ? 1120 : 1280;
+  // headline: fit to width
+  h1.style.fontSize = '100px';
+  const lines = $$('.ol .ln', h1), allL = $$('.ln', h1);
+  allL.forEach(l => { l.style.display = ''; l.style.marginRight = ''; });
+  if (phone) {
+    const w = Math.max(...lines.map(l => textW(l)));
+    h1.style.fontSize = Math.min(100 * (W - 32) / w, H * .1) + 'px';
+    h1wrap.style.top = '128px';
+  } else {
+    // one line on wide screens
+    allL.forEach((l, i) => { l.style.display = 'inline'; if (i % 2 === 0) l.style.marginRight = '.28em'; });
+    const w = textW($('.ol', h1));
+    h1.style.fontSize = Math.min(100 * (W - 2 * parseFloat(getComputedStyle(h1wrap).left)) / w, H * .17) * .995 + 'px';
+    h1wrap.style.top = '';
   }
-  {
-    const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.className = 'ip-drift'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
-    let W = 0, H = 0, dpr = 1, px = -999, py = -999, boxes = [], last = 0, on = false;
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    const make = () => { const n = innerWidth < 760 ? 16 : 30; boxes = Array.from({ length: n }, (_, i) => { const z = rnd(.25, 1);
-      return { x: rnd(0, W), y: rnd(0, H + 240), s: (i % 7 === 0 ? rnd(4, 7) : rnd(14, 74)) * (.55 + z * .6), z, vx: rnd(-6, 6), vy: -rnd(5, 16) * z, a: rnd(0, 6.3), va: rnd(-.25, .25), fill: i % 7 === 0 || i % 5 === 0, h: 0 }; }); };
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; make(); };
-    size(); let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; size(); } });
-    if (fine) { addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true }); document.addEventListener('pointerleave', () => { px = py = -999; }); }
-    const rr = (x, y, w, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + w, r); g.arcTo(x + w, y + w, x, y + w, r); g.arcTo(x, y + w, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-    const draw = now => { const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); const sy = scrollY, spanY = H + 240, spanX = W + 160;
-      boxes.forEach(b => { if (!reduce) { b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; }
-        const y = (((b.y - sy * b.z * .35) % spanY) + spanY) % spanY - 120, x = ((b.x % spanX) + spanX) % spanX - 80;
-        // near the cursor a box lights up
-        const d = Math.hypot(x - px, y - py), tgt = Math.max(0, 1 - d / 230); b.h += (tgt - b.h) * Math.min(1, dt * 8 || 1);
-        g.save(); g.translate(x, y); g.rotate(b.a); g.shadowColor = 'rgba(198,255,61,.9)'; g.shadowBlur = 26 * b.h;
-        rr(-b.s / 2, -b.s / 2, b.s, Math.min(6, b.s * .18));
-        if (b.fill) { g.fillStyle = 'rgba(198,255,61,' + (b.s < 10 ? .25 + b.h * .6 : .03 + b.h * .14).toFixed(3) + ')'; g.fill(); }
-        g.lineWidth = 1.2; g.strokeStyle = 'rgba(198,255,61,' + Math.min(1, .06 + .1 * b.z + b.h * .65).toFixed(3) + ')'; g.stroke(); g.restore(); }); };
-    // only after the opening has played
-    const stg = $('.ip-hero');
-    const tick = now => { if (!on) return; draw(now); if (!reduce || fine) requestAnimationFrame(tick); };
-    const vis = () => { const v = !stg || stg.getBoundingClientRect().bottom < innerHeight * .55; if (v !== on) { on = v; cv.classList.toggle('on', v); if (v) { last = 0; requestAnimationFrame(tick); } } };
-    addEventListener('scroll', () => { vis(); if (reduce && !fine && on) draw(performance.now()); }, { passive: true }); vis();
-  }
+  let s, ox, oy, barY = 0, h1b = 0;
+  if (phone) {
+    // bar sits just above the hero copy (never on the text), photo still covers the bottom
+    // head to bar spans a third of the screen; black above holds the headline
+    const pr = pin.getBoundingClientRect();
+    h1b = h1.getBoundingClientRect().bottom - pr.top;
+    barY = Math.min(H * .655, $('#hcopy').getBoundingClientRect().top - pr.top - 34);
+    s = Math.max(W * 1.18 / iw, (H * .34) / (.55 * ih)); oy = barY - .69 * ih * s;
+    ox = W / 2 - .52 * iw * s;
+  } else { s = Math.max(W / iw, (H * .98) / ih); ox = W * .39 - .262 * iw * s; oy = H * .07; if (oy + ih * s < H) oy = H - ih * s; }
+  Object.assign(cam.style, { width: iw * s + 'px', height: ih * s + 'px', transform: `translate3d(${ox}px,${oy}px,0)` });
+  Object.assign($('#vig').style, { left: -ox + 'px', top: -oy + 'px', width: W + 'px', height: H + 'px' });
+  // tracked point (image fractions): desktop the right plate hub, phone the lifter's right hand on the bar
+  const pt = phone ? [.644, .69] : [.262, .728];
+  // phone: the path stops short of the headline
+  const len = phone ? Math.min(.44 * ih * s, barY - h1b - 32) : .3 * ih * s;
+  G = { W, H, iw, ih, s, ox, oy, phone, sx: pt[0] * iw * s, sy: pt[1] * ih * s, len, dpr: Math.min(devicePixelRatio || 1, phone ? 1.5 : 2) };
+  // trace canvas only covers the path's box
+  const pad = 40, cwid = len * .4 + pad * 2;
+  G.cvx = G.sx - cwid / 2; G.cvy = G.sy - len - pad; G.cw = cwid; G.ch = len + pad * 2;
+  Object.assign(cv.style, { left: G.cvx + 'px', top: G.cvy + 'px', width: G.cw + 'px', height: G.ch + 'px' });
+  cv.width = Math.round(G.cw * G.dpr); cv.height = Math.round(G.ch * G.dpr);
+  ret.classList.toggle('flip', phone ? G.sx + ox > W * .5 : G.sx + ox > W - 200);
+  cam.style.transformOrigin = `${G.sx}px ${G.sy - G.len * .5}px`;
+  // velocity graph canvas
+  G.vw = vg.clientWidth; G.vhh = vg.clientHeight;
+  vg.width = Math.round(G.vw * G.dpr); vg.height = Math.round(G.vhh * G.dpr);
+  hero.dataset.stopY = stopY();
+}
+const stopY = () => Math.round(absTop(hero) + (hero.offsetHeight - innerHeight) * .84);
+hero.__refreshStop = () => { hero.dataset.stopY = stopY(); };
+
+function drawTrace(h) {
+  const d = G.dpr; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, G.cw, G.ch);
+  const x0 = G.sx - G.cvx, y0 = G.sy - G.cvy, L = G.len;
+  // ruler ticks every 10 cm
+  ctx.fillStyle = 'rgba(235,231,222,.35)';
+  for (let k = 0; k <= 6; k++) { const yy = y0 - L * k / 6; ctx.fillRect(x0 - (G.phone ? 26 : 30), yy, k % 3 === 0 ? 12 : 7, 1); }
+  if (h <= 0.001) return;
+  const pts = []; const steps = Math.max(2, Math.round(80 * h));
+  for (let i = 0; i <= steps; i++) { const hh = h * i / steps; pts.push([x0 + driftX(hh) * L * .5, y0 - hh * L]); }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(255,42,79,.22)'; ctx.lineWidth = 10; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+  ctx.strokeStyle = '#ff2a4f'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#fff';
+  for (let k = 1; k <= 5; k++) { const hh = k / 6; if (hh > h) break; ctx.beginPath(); ctx.arc(x0 + driftX(hh) * L * .5, y0 - hh * L, 2.2, 0, 6.3); ctx.fill(); }
+  return pts[pts.length - 1];
+}
+function drawGraph(t) {
+  const d = G.dpr, w = G.vw, h = G.vhh; vctx.setTransform(d, 0, 0, d, 0, 0); vctx.clearRect(0, 0, w, h);
+  vctx.fillStyle = 'rgba(235,231,222,.12)'; for (let k = 0; k <= 4; k++) vctx.fillRect(0, Math.round(h - 1 - (h - 6) * k / 4), w, 1);
+  vctx.strokeStyle = 'rgba(235,231,222,.22)'; vctx.lineWidth = 1.5; vctx.beginPath();
+  for (let i = 0; i <= N; i += 3) { const x = w * i / N, y = h - 2 - (h - 8) * VS[i] / .8; i ? vctx.lineTo(x, y) : vctx.moveTo(x, y); } vctx.stroke();
+  if (t <= 0) return;
+  vctx.strokeStyle = '#ff2a4f'; vctx.lineWidth = 2; vctx.beginPath();
+  const n = Math.round(N * t);
+  for (let i = 0; i <= n; i++) { const x = w * i / N, y = h - 2 - (h - 8) * VS[i] / .8; i ? vctx.lineTo(x, y) : vctx.moveTo(x, y); } vctx.stroke();
+  const x = w * n / N, y = h - 2 - (h - 8) * VS[n] / .8; vctx.fillStyle = '#fff'; vctx.beginPath(); vctx.arc(x, y, 3, 0, 6.3); vctx.fill();
+}
+let lastLights = -1;
+function heroRender(p) {
+  const t = seg(p, .05, .6);           // the rep, scroll = time
+  const h = at(HS, t), v = at(VS, t) * VSCALE;
+  // camera: a slow push toward the bar
+  // desktop: a slow push toward the bar. Phones keep the photo still (no re-scaling a full-screen layer every frame)
+  const z = G.phone ? 1 : 1 + .05 * eio(seg(p, 0, .7));
+  const ct = `translate3d(${G.ox}px,${G.oy}px,0) scale(${z.toFixed(4)})`; if (ct !== G.ct) { G.ct = ct; cam.style.transform = ct; }
+  const tip = drawTrace(h) || [G.sx - G.cvx, G.sy - G.cvy];
+  ret.style.transform = `translate3d(${tip[0] + G.cvx}px,${tip[1] + G.cvy}px,0)`;
+  setT(rtag, t >= 1 ? 'LOCKOUT' : `BAR ${v.toFixed(2)} m/s`);
+  drawGraph(t);
+  setT(rhN, String(Math.round(h * TRAVEL * 100)));
+  setT(rvN, v.toFixed(2));
+  let pk = 0; for (let i = 0, n = Math.round(N * t); i <= n; i++) pk = Math.max(pk, VS[i]);
+  setT(rpN, (pk * VSCALE).toFixed(2));
+  const secs = t * DUR; setT(tc, `00:0${Math.floor(secs)}.${String(Math.floor((secs % 1) * 100)).padStart(2, '0')}`);
+  // judges' lights
+  const nl = p < .62 ? 0 : p < .655 ? 1 : p < .69 ? 2 : 3;
+  if (nl !== lastLights) { lb.forEach((b, i) => b.classList.toggle('on', i < nl)); lights.classList.toggle('good', nl === 3); repn.textContent = nl === 3 ? 'Good lift' : 'Rep 1 of 1'; lem.textContent = nl === 3 ? 'Good lift' : 'Judging'; lastLights = nl; }
+  navUpdate(scrollY);
+}
+addStage(hero, heroRender, heroGeo);
+
+/* ---------- coaching stage ---------- */
+const coach = $('#coaching'), chaps = $$('.chap'), phs = $$('#cphoto .ph'), bars = $$('.cprog b i');
+const cnum = $('#cnum'), clab = $('#clab'), cd = $('#cd'), cs = $('#cs'), cn = $('#cn');
+const CDATA = [['Squat, 140 kg', '4.1 cm', '0.41 m/s', 'Film'], ['Deadlift, 125 kg', '3.0 cm', '0.38 m/s', 'Trace'], ['Squat, 92.5 kg', '1.6 cm', '0.47 m/s', 'Same cue'], ['Pull, 182.5 kg', '0.9 cm', '0.44 m/s', '+2.5 kg']];
+let curC = -1;
+addStage(coach, (p) => {
+  const n = chaps.length, f = clamp(p * 1.02) * n;
+  phs.forEach((ph, i) => {
+    const local = f - i; const inn = i === 0 ? 1 : seg(local, -.1, .15);
+    ph.style.opacity = inn; ph.firstElementChild.style.transform = `scale(${1.12 - .12 * clamp(local / 1.2)})`;
+  });
+  bars.forEach((b, i) => b.style.transform = `scaleX(${clamp(f - i)})`);
+  const ci = Math.min(n - 1, Math.floor(f));
+  if (ci !== curC) { curC = ci; chaps.forEach((c, i) => c.classList.toggle('on', i === ci)); cnum.textContent = `0${ci + 1} / 0${n}`; const d = CDATA[ci]; clab.textContent = d[0]; cd.textContent = d[1]; cs.textContent = d[2]; cn.textContent = d[3]; }
 });
+
+/* ---------- visit photo parallax ---------- */
+const vimg = $('#vimg');
+addStage($('#visit'), (p) => { vimg.style.transform = `translate3d(0,${(p - .5) * -40}px,0)`; });
+
+/* ---------- footer wordmark fit ---------- */
+const big = $('#big');
+function fitBig() { big.style.fontSize = '100px'; const w = textW(big); big.style.fontSize = (100 * big.clientWidth / w) * .99 + 'px'; }
+
+/* ---------- memberships: odometer + toggle ---------- */
+const odos = $$('.odo');
+function buildOdo(el, val) {
+  const s = String(val);
+  if (el.children.length !== s.length) el.innerHTML = s.split('').map(() => '<span class="d"><span>' + '0123456789'.split('').map(x => `<i>${x}</i>`).join('') + '</span></span>').join('');
+  [...el.children].forEach((d, i) => d.firstElementChild.style.transform = `translateY(${-(+s[i])}em)`);
+  el.setAttribute('aria-label', '$' + s);
+}
+let bill = 'm';
+function setBill(b) {
+  bill = b; odos.forEach(o => buildOdo(o, o.dataset[b]));
+  $$('.per').forEach(p => p.textContent = p.dataset[b]);
+  const btns = $$('#toggle button'); btns.forEach(x => { x.classList.toggle('on', x.dataset.b === b); x.setAttribute('aria-selected', x.dataset.b === b); });
+  const on = btns.find(x => x.dataset.b === b), knob = $('#knob');
+  knob.style.width = on.offsetWidth + 'px'; knob.style.transform = `translateX(${on.offsetLeft - 4}px)`;
+}
+$('#toggle').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setBill(b.dataset.b); });
+
+/* ---------- plate math ---------- */
+const PL = [[25, 'c25'], [20, 'c20'], [15, 'c15'], [10, 'c10'], [5, 'c5'], [2.5, 'c2'], [1.25, 'c1'], [0.5, 'c1'], [0.25, 'c1']];
+const rng = $('#rng'), kgEl = $('#kg'), lbs = $('#lbs'), chips = $('#chips'), per = $('#per');
+let lastSide = '';
+function plates() {
+  const kg = +rng.value; kgEl.textContent = kg % 1 ? kg.toFixed(1) : kg;
+  lbs.textContent = Math.round(kg * 2.20462) + ' lb';
+  rng.style.setProperty('--f', ((kg - 25) / (320 - 25) * 100) + '%');
+  let side = (kg - 25) / 2; per.textContent = (side % 1 ? side.toFixed(2).replace(/0$/, '') : side) + ' kg a side';
+  const out = []; for (const [w, c] of PL) while (side >= w - 1e-6) { out.push([w, c]); side -= w; }
+  const key = out.map(x => x[0]).join(',');
+  if (key === lastSide) return; lastSide = key;
+  chips.innerHTML = out.length ? out.map(([w, c], i) => `<span class="chip ${c}" style="animation-delay:${i * 40}ms"><i></i>${w}</span>`).join('') : '<span class="mono" style="color:rgba(235,231,222,.6);padding-top:14px">Empty bar with collars. Nothing to load.</span>';
+}
+rng.addEventListener('input', plates);
+$('#quick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; rng.value = b.dataset.k; plates(); });
+
+/* ---------- schedule (Pittsburgh time) ---------- */
+const TZ = 'America/New_York';
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYSL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const KN = { basics: 'Barbell basics', club: 'Strength club', women: "Women's strength", meet: 'Meet prep', open: 'Coach on the floor' };
+const WEEK = [
+  [['06:00', 'club', 'Marcus'], ['07:15', 'open', 'Dana'], ['12:00', 'basics', 'Priya'], ['17:30', 'club', 'Marcus'], ['18:45', 'women', 'Dana'], ['20:00', 'basics', 'Leo']],
+  [['06:00', 'basics', 'Leo'], ['12:00', 'club', 'Priya'], ['17:00', 'open', 'Marcus'], ['18:00', 'meet', 'Dana'], ['19:15', 'club', 'Leo']],
+  [['06:00', 'club', 'Marcus'], ['07:15', 'women', 'Priya'], ['12:00', 'basics', 'Leo'], ['17:30', 'club', 'Dana'], ['18:45', 'basics', 'Marcus']],
+  [['06:00', 'basics', 'Priya'], ['12:00', 'open', 'Leo'], ['17:00', 'women', 'Dana'], ['18:00', 'basics', 'Dana'], ['19:15', 'meet', 'Marcus']],
+  [['06:00', 'club', 'Leo'], ['12:00', 'club', 'Priya'], ['17:30', 'open', 'Marcus'], ['18:30', 'club', 'Dana']],
+  [['08:00', 'basics', 'Priya'], ['09:30', 'club', 'Marcus'], ['11:00', 'meet', 'Dana'], ['12:30', 'women', 'Priya']],
+  [['09:00', 'open', 'Leo'], ['10:30', 'basics', 'Leo'], ['16:00', 'club', 'Dana']]
+];
+function nowPgh() {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', day: 'numeric', hour12: false }).formatToParts(new Date());
+  const g = t => (parts.find(p => p.type === t) || {}).value;
+  let hh = g('hour'); if (hh === '24') hh = '00';
+  return { dow: DAYS.indexOf(g('weekday')), hm: `${hh}:${g('minute')}`, day: +g('day') };
+}
+const NOW = nowPgh(), today = NOW.dow < 0 ? 0 : NOW.dow;
+const dates = DAYS.map((_, i) => { const d = new Date(); d.setDate(d.getDate() + (i - today)); return d.getDate(); });
+const endT = t => { const [h, m] = t.split(':').map(Number), x = h * 60 + m + 75; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
+$('#week').innerHTML = WEEK.map((day, i) => `<div class="day${i === today ? ' today show' : ''}" data-d="${i}"><h5><span>${DAYS[i]}</span><span>${i === today ? 'Today' : dates[i]}</span></h5>` +
+  day.map(s => `<button type="button" class="sess k-${s[1]}" data-k="${s[1]}" data-book="${i}|${s[0]}"><b>${s[0]}</b><span>${KN[s[1]]}</span><small>with ${s[2]} · until ${endT(s[0])}</small></button>`).join('') + '</div>').join('');
+$('#daytabs').innerHTML = DAYS.map((d, i) => `<button type="button" data-d="${i}" class="${i === today ? 'on td' : ''}">${d.slice(0, 2)}<b>${dates[i]}</b></button>`).join('');
+$('#daytabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#daytabs button').forEach(x => x.classList.toggle('on', x === b)); $$('.day').forEach(d => d.classList.toggle('show', d.dataset.d === b.dataset.d)); });
+$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#filters button').forEach(x => x.classList.toggle('on', x === b)); const f = b.dataset.f; $$('.sess').forEach(s => s.classList.toggle('off', f !== 'all' && s.dataset.k !== f)); });
+function openState() {
+  const n = nowPgh(), open = n.hm >= '05:00' && n.hm < '23:00';
+  $('#open').classList.toggle('shut', !open);
+  $('#openT').textContent = open ? `Open now, ${n.hm} in Pittsburgh. Closes at 23:00` : `Closed, ${n.hm} in Pittsburgh. Opens at 5:00`;
+}
+openState(); setInterval(openState, 30000);
+
+/* ---------- free session form ---------- */
+const tdays = $('#tdays'), ttimes = $('#ttimes');
+const upcoming = []; for (let k = 0; k < 7 && upcoming.length < 5; k++) { const d = (today + k) % 7; const list = WEEK[d].filter(s => s[1] === 'basics' || s[1] === 'open' || s[1] === 'women').filter(s => k > 0 || s[0] > NOW.hm); if (list.length) upcoming.push({ k, d, list }); }
+let pickD = 0, pickT = 0;
+function renderDays() {
+  tdays.innerHTML = upcoming.map((u, i) => { const dt = new Date(); dt.setDate(dt.getDate() + u.k); return `<button type="button" class="${i === pickD ? 'on' : ''}" data-i="${i}"><small>${u.k === 0 ? 'Today' : u.k === 1 ? 'Tmrw' : DAYS[u.d]}</small><b>${dt.getDate()}</b></button>`; }).join('');
+  ttimes.innerHTML = upcoming[pickD].list.map((s, i) => `<button type="button" class="${i === pickT ? 'on' : ''}" data-i="${i}">${s[0]} · ${s[1] === 'women' ? "Women's" : s[1] === 'open' ? 'Floor' : 'Basics'}</button>`).join('');
+}
+renderDays();
+tdays.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pickD = +b.dataset.i; pickT = 0; renderDays(); });
+ttimes.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pickT = +b.dataset.i; $$('button', ttimes).forEach(x => x.classList.toggle('on', x === b)); });
+$('#goal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#goal button').forEach(x => x.classList.toggle('on', x === b)); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-book]'); if (!s) return;
+  const [d, t] = s.dataset.book.split('|'); const ui = upcoming.findIndex(u => u.d === +d);
+  if (ui >= 0) { pickD = ui; const ti = upcoming[ui].list.findIndex(x => x[0] === t); pickT = ti >= 0 ? ti : 0; renderDays(); }
+  $('#trial').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+});
+const form = $('#form'), fname = $('#fname'), fcontact = $('#fcontact');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+  [fname, fcontact].forEach(i => { const bad = i.value.trim().length < 2; i.classList.toggle('bad', bad); if (bad) ok = false; });
+  if (!ok) { (fname.value.trim().length < 2 ? fname : fcontact).focus(); return; }
+  const u = upcoming[pickD], s = u.list[pickT];
+  const when = u.k === 0 ? 'today' : u.k === 1 ? 'tomorrow' : DAYSL[u.d];
+  $('#dh').textContent = `See you ${when}, ${fname.value.trim().split(' ')[0]}.`;
+  $('#dp').textContent = `${KN[s[1]]} at ${s[0]} with ${s[2]}. Your platform is held until ten minutes after the start. We will text a reminder the evening before.`;
+  $('#dw').textContent = `${DAYS[u.d]} ${s[0]}`; $('#dc').textContent = s[2];
+  form.classList.add('sent');
+  const dl = $$('#dl b'); dl.forEach(b => b.classList.remove('on')); $('#dl').classList.remove('good');
+  dl.forEach((b, i) => setTimeout(() => { b.classList.add('on'); if (i === 2) $('#dl').classList.add('good'); }, 350 + i * 260));
+});
+$('#again').addEventListener('click', () => form.classList.remove('sent'));
+
+/* ---------- reveals ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+/* ---------- init ---------- */
+function all() { navMeasure(); fitBig(); measure(); navUpdate(scrollY); setBill(bill); }
+plates();
+let roT = 0;
+new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(all, 60); }).observe(document.body);
+addEventListener('scroll', () => navUpdate(scrollY), { passive: true });
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(all);
+all();
+})();
 </script>
 </body>
 </html>

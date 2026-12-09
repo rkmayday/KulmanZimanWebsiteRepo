@@ -3,399 +3,756 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Afterglow Detailing is a fictional car detailing business: a sample concept site built by Ziman Sites.">
-<meta name="theme-color" content="#0a0b0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0b0c'/%3E%3Cpath d='M14 66V52q0-6 5-7l7-7q2-2 5-2h36l12 9 14 2q5 1 5 6v9q0 4-4 4H14z' fill='none' stroke='%23ff7a1a' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='66' r='8' fill='%230a0b0c' stroke='%23ff2e88' stroke-width='5'/%3E%3Ccircle cx='72' cy='66' r='8' fill='%230a0b0c' stroke='%23ffd21f' stroke-width='5'/%3E%3C/svg%3E">
-<title>Afterglow Detailing — Sample Detailing Site</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<title>Afterglow Detailing | Paint correction and ceramic, Denver</title>
+<meta name="description" content="Afterglow Detailing machine-polishes swirls and haze out of your clear coat, then protects it with ceramic. Studio in RiNo, Denver, or mobile to your driveway. Packages from $189.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Crect x='29' y='8' width='6' height='48' rx='3' fill='%23f4f5ff'/%3E%3Crect x='14' y='8' width='4' height='48' rx='2' fill='%232e3cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Onest:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/afterglow/panel.webp" media="(min-width:1001px), (orientation:landscape)">
+<link rel="preload" as="image" href="/newsamples/img/afterglow/panel-m.webp" media="(max-width:1000px) and (orientation:portrait)">
 <style>
-/* Layout: Miami modern. Bright white space, ocean aqua and a sunset accent, big rounded photo frames, bold wide headlines. */
 :root{
-  --bg:#0a0b0c; --bg2:#101213; --card:#16181a; --line:#27292b;
-  --ink:#ffffff; --ink2:#d9dcde; --ink3:#a6abaf;
-  --pink:#ff2e88; --red:#ff3b3b; --orange:#ff7a1a; --yellow:#ffd21f;
-  --neon:linear-gradient(90deg,#ff2e88,#ff3b3b 35%,#ff7a1a 68%,#ffd21f);
-  --aqua:var(--orange); --aqua-soft:#2a1510; --sun:var(--pink); --sun2:var(--yellow);
-  --on-accent:#050605;
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  color-scheme:dark;
+  --ink:#0a0b0d;--ink2:#121418;--ink3:#1b1e24;--chalk:#ecedf0;--white:#f8f8f6;--ultra:#2e3cff;--ultra2:#4b57ff;--ice:#aab3ff;--steel:#8a9099;--warm:#ffb98a;
+  --mute:rgba(10,11,13,.62);--line:rgba(10,11,13,.14);--dmute:rgba(248,248,246,.64);--dline:rgba(248,248,246,.14);
+  --disp:"Syne",system-ui,sans-serif;--sans:"Onest",system-ui,sans-serif;--mono:"Azeret Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.4vw,52px);--vh:1vh;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 520px at 85% -10%,rgba(255,46,136,.16),transparent 60%),radial-gradient(700px 480px at -10% 30%,rgba(255,122,26,.10),transparent 60%),var(--bg);background-repeat:no-repeat;color:var(--ink);font:500 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ink);-webkit-text-size-adjust:100%}
+body{background:var(--chalk);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip}
 img{display:block;max-width:100%}
-.wrap{width:min(1200px,100%);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-wrap:balance;margin:0;line-height:1.05}
-h2{font-size:clamp(1.9rem,4vw,3.1rem)}
-p{margin:0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
-.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--neon)}
-.sun{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,59,59,.45))}
-:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.02}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:2px solid var(--ultra2);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:15.5px;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.btn.u{background:var(--ultra);color:#fff}
+.btn.u:hover{background:var(--ultra2)}
+.btn.w{box-shadow:inset 0 0 0 1.5px rgba(248,248,246,.5);color:var(--white)}
+.btn.w:hover{background:var(--white);color:var(--ink)}
+.btn.k{background:var(--ink);color:var(--white)}
+.btn.k:hover{background:var(--ultra)}
+.btn svg{width:14px;height:14px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
 
-/* demo strip + header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-.demo{background:var(--bg2);color:var(--ink3);border-bottom:1px solid var(--line);text-align:center;font:600 .82rem/1.4 var(--body);padding:8px 16px}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand .mark{width:64px;height:auto;filter:drop-shadow(0 0 8px rgba(255,46,136,.55));transition:filter .3s}
-.brand:hover .mark{filter:drop-shadow(0 0 14px rgba(255,90,40,.85))}
-.brand .wm{display:flex;flex-direction:column;line-height:1}
-.brand .wm b{font:800 1.08rem var(--display);letter-spacing:.06em;color:#fff}
-.brand .wm span{font:800 .58rem var(--body);letter-spacing:.42em;margin-top:5px;background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:26px;align-items:center;font:700 .95rem var(--body)}
-.links a{text-decoration:none;color:var(--ink2)}
-.links a:hover{color:var(--ink)}
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font:800 .95rem var(--body);text-decoration:none;border:0;cursor:pointer;
-  transition:transform .3s var(--ease),box-shadow .35s var(--ease)}
-.btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .3s;
-  background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.45),transparent 60%)}
-.btn:hover{transform:translateY(-2px)}
-.btn:hover::after{opacity:1}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.sun-b{background:var(--neon);color:#050605;box-shadow:0 0 0 1px rgba(255,210,31,.45),0 0 22px -2px rgba(255,46,136,.6),0 12px 30px -14px var(--orange)}
-.btn.sun-b:hover{box-shadow:0 0 0 1px rgba(255,225,120,.8),0 0 38px 2px rgba(255,59,59,.7),0 16px 40px -14px var(--orange)}
-.btn.line{background:rgba(255,46,136,.08);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pink),0 0 18px -4px rgba(255,46,136,.6)}
-.btn.line:hover{background:rgba(255,46,136,.16);box-shadow:inset 0 0 0 1.5px var(--pink),0 0 32px 0 rgba(255,46,136,.65)}
-@media (max-width:780px){.links a:not(.btn){display:none}.links .btn{padding:11px 18px}}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut);color:var(--white);transition:background .35s,color .35s}
+.hd.solid{background:rgba(10,11,13,.9)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{display:flex;gap:4px;align-items:stretch;height:24px}
+.logo i::before,.logo i::after{content:"";width:4px;border-radius:2px;background:var(--ultra2)}
+.logo i::after{width:6px;background:var(--white)}
+.logo b{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+.logo span{color:rgba(248,248,246,.74);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-left:12px;border-left:1px solid var(--dline)}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{transition:color .2s}.nav a:hover{color:var(--ice)}
+.hd .btn{padding:11px 18px;font-size:14.5px;white-space:nowrap;gap:0}
 
 /* hero */
-.hero{position:relative;min-height:min(80vh,740px);display:grid;align-items:center;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2;filter:saturate(.85) brightness(.85)}
-/* the text sits on calm, nearly solid dark on the left; the photo shows through on the right */
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,11,12,.97) 0%,rgba(10,11,12,.9) 34%,rgba(10,11,12,.45) 62%,rgba(10,11,12,.2) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
-@media (max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(10,11,12,.55) 0%,rgba(10,11,12,.86) 55%,var(--bg) 100%)}}
-.hero .wrap{padding-block:clamp(56px,9vw,110px);display:grid;gap:0;justify-items:start}
-.hero h1{font-size:clamp(2.4rem,6vw,5rem);max-width:12ch;margin-top:16px}
-.hero .lede{margin-top:20px;max-width:46ch;color:var(--ink);opacity:.9;font-size:clamp(1.05rem,1.4vw,1.2rem)}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero{position:relative;height:calc(var(--vh)*230);background:var(--ink);color:var(--white)}
+.pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip}
+.pin>picture,.pin>canvas{position:absolute;inset:0;width:100%;height:100%}
+.pin>picture img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.pin>canvas{opacity:0;transition:opacity .6s}
+.pin.gl>canvas{opacity:1}
+.pin.gl.fixed>canvas{visibility:hidden}
+.pin::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 18% 34%,rgba(10,11,13,.72),transparent 75%),linear-gradient(180deg,rgba(10,11,13,.55),transparent 22%,transparent 62%,rgba(10,11,13,.8));pointer-events:none}
+.lamp{position:absolute;top:0;bottom:0;left:0;width:0;z-index:2;pointer-events:none;will-change:transform}
+.lamp span{position:absolute;top:84px;left:10px;white-space:nowrap;color:var(--white);background:rgba(10,11,13,.55);border:1px solid var(--dline);border-radius:999px;padding:5px 10px}
+.hcopy{position:absolute;z-index:3;left:var(--gut);top:clamp(110px,17vh,170px);max-width:min(900px,64vw)}
+.hcopy .kick{display:block;color:var(--dmute);margin-bottom:22px}
+.hero h1{font-size:clamp(46px,6.4vw,104px);font-weight:700;line-height:.98;letter-spacing:0}
+.hero h1 em{font-style:normal;color:var(--ice)}
+.hbot{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(24px,5vh,46px);display:flex;justify-content:space-between;align-items:end;gap:28px}
+.hbot p{max-width:440px;color:rgba(248,248,246,.8);font-size:16.5px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meter{width:min(330px,28vw);background:rgba(10,11,13,.62);border:1px solid var(--dline);border-radius:18px;padding:16px 18px}
+.meter .t{display:flex;justify-content:space-between;color:var(--dmute);margin-bottom:10px}
+.gu{display:flex;align-items:baseline;gap:10px;font-family:var(--disp);font-weight:700;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.gu small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dmute);font-weight:400}
+.scale{position:relative;height:22px;margin:12px 0 4px}
+.scale::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:linear-gradient(90deg,#3a3d44,var(--ultra2) 70%,#fff)}
+.scale i{position:absolute;left:0;top:3px;width:2px;height:16px;background:#fff;box-shadow:0 0 8px #fff;will-change:transform}
+.scale b{position:absolute;top:24px;font-family:var(--mono);font-size:9px;font-weight:400;color:var(--dmute)}
+.meter dl{display:grid;grid-template-columns:1fr auto;margin-top:22px}
+.meter dt,.meter dd{padding:8px 0;border-top:1px solid var(--dline);font-size:14px}
+.meter dt{color:var(--dmute)}
+.meter dd{font-family:var(--mono);font-size:12.5px;text-align:right}
 
-section{padding-block:clamp(64px,9vw,120px)}
-.head{display:grid;gap:14px;margin-bottom:clamp(32px,5vw,52px);max-width:720px}
-.head p:not(.eyebrow){color:var(--ink2);font-size:1.08rem}
-
-/* before / after */
-.band{background:var(--bg2)}
-.ba{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;border-radius:28px;user-select:none;touch-action:pan-y;background:var(--line);box-shadow:0 30px 60px -36px rgba(11,29,42,.6)}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ba .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
-.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff}
-.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;color:#0b1d2a;display:grid;place-items:center;font:800 1.1rem var(--body);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.ba .tag{position:absolute;top:16px;padding:7px 14px;border-radius:999px;font:800 .82rem var(--body);letter-spacing:.04em}
-.ba .tag.l{left:16px;background:#3b2f22;color:#fff}.ba .tag.r{right:16px;background:var(--aqua);color:#fff}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.note{margin-top:14px;color:var(--ink3);font-size:.9rem}
-.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ba-card{position:relative;margin:0;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .35s,box-shadow .35s}
-.ba-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.ba-card .tag{position:absolute;top:16px;left:16px;padding:7px 14px;border-radius:999px;font:800 .82rem var(--body)}
-.ba-card .tag.l{background:#3a3d40;color:#fff}.ba-card .tag.r{background:var(--neon);color:#050605}
-.ba-card.after{border-color:rgba(255,122,26,.55);box-shadow:0 0 0 1px rgba(255,46,136,.35),0 0 50px -14px rgba(255,46,136,.55)}
-@media (hover:hover){.ba-card:hover img{transform:scale(1.04)}}
-@media (max-width:640px){.ba-pair{grid-template-columns:1fr}}
-
-/* services */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.svc article{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;display:grid;gap:12px;align-content:start;transition:transform .3s var(--ease),box-shadow .3s}
-.svc article:hover{transform:translateY(-6px);border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 0 34px -6px rgba(255,122,26,.5)}
-.svc .ico{width:46px;height:46px;border-radius:14px;background:var(--aqua-soft);display:grid;place-items:center}
-.svc .ico svg{width:24px;height:24px;stroke:var(--aqua);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.svc h3{font-size:1.2rem}
-.svc p{color:var(--ink2);font-size:.98rem}
-.svc ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;font-size:.95rem;color:var(--ink2)}
-.svc li{display:flex;gap:8px}
-.svc li::before{content:"✓";color:var(--aqua);font-weight:800}
-.svc .price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--ink3);font-size:.9rem}
-.svc .price b{color:var(--ink);font-size:1rem}
-.svc article.star{background:linear-gradient(160deg,#2a1420,#16181a);border-color:rgba(255,46,136,.6);color:#fff;box-shadow:0 0 30px -8px rgba(255,46,136,.5)}
-.svc article.star p,.svc article.star ul,.svc article.star .price{color:#c9dbe2}
-.svc article.star .price{border-color:rgba(255,255,255,.18)}
-.svc article.star .price b{color:#fff}
-.svc article.star .ico{background:rgba(47,211,221,.18)}
-.pop{justify-self:start;padding:5px 12px;border-radius:999px;background:var(--neon);color:#050605;font:800 .75rem var(--body);letter-spacing:.04em}
-@media (max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.svc{grid-template-columns:1fr}}
-
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);gap:14px}
-.gal figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:var(--line)}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.gal figure:hover img{transform:scale(1.06)}
-.gal figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#0b1d2a;font:800 .78rem var(--body)}
-.g1{grid-column:span 3;grid-row:span 2}.g2,.g3{grid-column:span 3}.g4,.g5,.g6{grid-column:span 2}
-@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.g1{grid-column:span 2;grid-row:span 2}.g2,.g3,.g4,.g5{grid-column:span 1}.g6{grid-column:span 2}}
+/* statement */
+.state{padding:clamp(90px,14vh,170px) 0 clamp(70px,10vh,120px)}
+.state .big{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.4vw,70px);line-height:1.08;letter-spacing:0;max-width:1200px}
+.state .big em{font-style:normal;color:var(--ultra)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(50px,8vh,90px)}
+.facts div{border-top:2px solid var(--ink);padding-top:16px}
+.facts b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(22px,2vw,30px);margin:8px 0 6px;line-height:1.1}
+.facts span{color:var(--mute);font-size:15.5px}
 
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:8px;transition:border-color .3s,box-shadow .3s}
-.steps div:hover{border-color:var(--red);box-shadow:0 0 28px -8px rgba(255,59,59,.55)}
-.steps div::before{counter-increment:s;content:counter(s);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--neon);color:#050605;font:800 1rem var(--display)}
-.steps b{font:800 1.05rem var(--display)}
-.steps span{color:var(--ink2);font-size:.98rem}
-@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.proc{position:relative;height:calc(var(--vh)*420);background:var(--ink);color:var(--white)}
+.ppin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:90px var(--gut) 40px;max-width:1440px;margin:0 auto}
+.pcopy{position:relative;height:min(460px,60vh)}
+.pcopy .count{display:flex;align-items:baseline;gap:12px;margin-bottom:26px}
+.pcopy .count b{font-family:var(--disp);font-size:56px;line-height:1;font-weight:700;display:inline-block;height:56px;overflow:hidden}
+.pcopy .count b span{display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pcopy .count small{color:var(--dmute)}
+.step{position:absolute;left:0;right:0;top:90px;visibility:hidden;pointer-events:none}
+.step.on{visibility:visible;pointer-events:auto}
+.step h3{font-size:clamp(36px,3.8vw,60px);letter-spacing:0}
+.step p{color:rgba(248,248,246,.74);margin:18px 0 20px;max-width:440px}
+.step ul{list-style:none;display:grid;gap:0;max-width:440px}
+.step li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--dline);font-size:15px}
+.step li span:last-child{font-family:var(--mono);font-size:12px;color:var(--ice);text-align:right}
+.rail{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rail i{height:3px;background:var(--dline);border-radius:2px;overflow:hidden}
+.rail i b{display:block;height:100%;background:var(--white);transform-origin:0 50%;transform:scaleX(0)}
+.frame{position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;background:var(--ink3)}
+.layer{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.layer>div{position:absolute;inset:0;will-change:transform}
+.layer img{width:100%;height:100%;object-fit:cover}
+.frame .tag{position:absolute;z-index:5;left:14px;bottom:14px;background:rgba(10,11,13,.7);border-radius:999px;padding:7px 12px;color:var(--white)}
+.frame .gtag{position:absolute;z-index:5;right:14px;top:14px;background:var(--white);color:var(--ink);border-radius:999px;padding:7px 12px}
+
+/* packages */
+.pack{padding:clamp(90px,13vh,160px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:clamp(34px,5vh,56px)}
+.sec-h h2{font-size:clamp(46px,6.6vw,108px);letter-spacing:0}
+.sec-h h2 em{font-style:normal;color:var(--ultra)}
+.sec-h p{max-width:420px;color:var(--mute)}
+.size{display:inline-flex;position:relative;padding:5px;border-radius:999px;background:#fff;box-shadow:0 1px 0 var(--line)}
+.size button{position:relative;z-index:1;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:color .3s}
+.size button[aria-checked=true]{color:#fff}
+.size .knob{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10px);border-radius:999px;background:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-4px)}
+.card.ft{background:var(--ultra);color:#fff}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .badge{background:var(--white);color:var(--ultra);border-radius:999px;padding:5px 10px}
+.card h3{font-size:clamp(30px,2.6vw,40px)}
+.card .lede{color:var(--mute);font-size:15.5px;min-height:3.1em}
+.card.ft .lede{color:rgba(255,255,255,.8)}
+.price{display:flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:700;font-size:clamp(46px,4vw,60px);line-height:1}
+.price small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:400}
+.odo{display:inline-block;height:1.04em;line-height:1.04em;overflow:hidden;vertical-align:top;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.odo>span{display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.odo>span>span{display:block;height:1.04em;text-align:center}
+.card ul{list-style:none;flex:1}
+.card li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.card.ft li{border-color:rgba(255,255,255,.2)}
+.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:currentColor;opacity:.5}
+.card .time{display:flex;justify-content:space-between;color:var(--mute)}
+.card.ft .time{color:rgba(255,255,255,.75)}
+.card .btn{width:100%}
+.card.ft .btn{background:#fff;color:var(--ultra)}
+.card.ft .btn:hover{background:var(--ink);color:#fff}
+.addons{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;margin-top:16px}
+.addons figure{border-radius:24px;overflow:hidden;position:relative;min-height:300px}
+.addons figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.addons .list{background:#fff;border-radius:24px;padding:28px}
+.addons h3{font-size:28px;margin-bottom:12px}
+.addons .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.addons .grid div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.addons .grid div span:last-child{font-family:var(--mono);font-size:13px}
 
 /* service area */
-.area{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
-.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.towns span{padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:700 .9rem var(--body);color:var(--ink);transition:background .25s,border-color .25s}
-.towns span:hover{background:var(--aqua-soft);border-color:var(--yellow);box-shadow:0 0 18px -4px rgba(255,210,31,.6)}
-.map{aspect-ratio:1;max-width:100%;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.map svg{width:100%;height:100%;display:block}
-@media (max-width:860px){.area{grid-template-columns:1fr}}
+.area{background:var(--ultra);color:#fff;padding:clamp(90px,13vh,160px) 0;overflow:hidden}
+.agrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center}
+.area h2{font-size:clamp(46px,6vw,98px);letter-spacing:0}
+.area p.l{color:rgba(255,255,255,.82);margin:20px 0 30px;max-width:480px}
+.zones{display:grid;gap:0;max-width:520px}
+.zones div{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.25)}
+.zones i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.zones div:nth-child(1) i{background:#fff}
+.zones div:nth-child(2) i{background:rgba(255,255,255,.45)}
+.zones span:last-child{font-family:var(--mono);font-size:12.5px}
+.zip{display:flex;gap:8px;margin-top:26px;max-width:520px}
+.zip input{flex:1;min-width:0;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:14px 20px;color:#fff;font-size:16px}
+.zip input::placeholder{color:rgba(255,255,255,.6)}
+.zip .btn{background:#fff;color:var(--ultra)}
+.zres{min-height:26px;margin-top:12px;font-weight:500}
+.map{position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:center}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(.6);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.ring.r1{width:38%;height:38%;background:rgba(255,255,255,.16)}
+.ring.r2{width:70%;height:70%;border-style:solid;background:rgba(255,255,255,.07);transition-delay:.12s}
+.ring.r3{width:100%;height:100%;border-style:dashed;transition-delay:.24s}
+.in .ring{transform:translate(-50%,-50%) scale(1);opacity:1}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.hub b{display:block;width:16px;height:16px;border-radius:50%;background:#fff;margin:0 auto 8px;box-shadow:0 0 0 8px rgba(255,255,255,.2)}
+.hub span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.pt{position:absolute;font-size:13px;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%)}
+.pt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px}
+.pt.hit{background:#fff;color:var(--ultra);padding:3px 9px;border-radius:999px}
+.zl{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--ultra);padding:2px 8px;white-space:nowrap}
 
 /* booking */
-.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
-form{position:relative;isolation:isolate;transition:transform .5s var(--ease),box-shadow .4s,border-color .4s;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -40px rgba(11,29,42,.5)}
-form .full{grid-column:1/-1}
-form::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(340px circle at var(--fx,50%) var(--fy,50%),rgba(255,122,26,.16),transparent 65%)}
-form.lit{border-color:rgba(255,46,136,.65);box-shadow:0 0 0 1px rgba(255,122,26,.4),0 0 44px -10px rgba(255,46,136,.6),0 30px 60px -40px rgba(0,0,0,.8);transition:transform .15s linear,box-shadow .4s,border-color .4s}
-form.lit::before{opacity:1}
-label{display:grid;gap:6px;font:700 .85rem var(--body);color:var(--ink)}
-input,select,textarea{font:500 1rem var(--body);color:var(--ink);background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua);background:var(--card);box-shadow:0 0 18px -4px rgba(255,122,26,.6)}
-textarea{min-height:100px;resize:vertical}
-.done{grid-column:1/-1;padding:14px 16px;border-radius:14px;background:var(--aqua-soft);color:var(--ink);font-weight:700}
-@media (max-width:860px){.book .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
-footer{padding-block:34px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--ink3);font-size:.9rem;font-weight:600}
-.nav .btn{white-space:nowrap}
-@media (max-width:430px){.nav .btn{padding:10px 15px;font-size:.86rem}.brand{gap:8px}.brand .mark{width:48px}.brand .wm b{font-size:.9rem;letter-spacing:.04em}.brand .wm span{font-size:.5rem;letter-spacing:.32em}}
-/* closing call-to-action, FAQ, "Get a quote" links */
-.book-cta{display:grid;justify-items:start;gap:12px;align-self:center}
-.book-cta p{color:var(--ink3);font-size:.92rem}
-.price a{font-weight:800;color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;transition:color .2s}
-@media (hover:hover){.price a:hover{color:var(--orange)}}
-.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
-.faq{display:grid;gap:10px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px;transition:border-color .3s,box-shadow .3s}
-.faq details[open]{border-color:rgba(255,46,136,.5);box-shadow:0 0 34px -14px rgba(255,46,136,.55)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:700 1.02rem var(--body)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--bg2);color:var(--orange);font:800 1.2rem/1 var(--body);transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 18px;color:var(--ink2)}
-@media (max-width:860px){.faq-wrap{grid-template-columns:1fr}}
-/* booking pop-up: the form in the middle of the screen, the page blurred behind it */
-.bk-modal{width:min(640px,calc(100% - 28px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
-.bk-modal::backdrop{background:rgba(6,7,8,.55);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);opacity:0;transition:opacity .22s}
-.bk-modal.open::backdrop{opacity:1}
-.bk-box{position:relative;max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(22px,4vw,34px);border-radius:28px;background:var(--bg);border:1px solid var(--line);
-  box-shadow:0 0 0 1px rgba(255,46,136,.25),0 0 80px -30px rgba(255,46,136,.6),0 40px 100px -30px rgba(0,0,0,.8);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .22s,transform .3s var(--ease)}
-.bk-modal.open .bk-box{opacity:1;transform:none}
-.bk-box h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:10px 0 6px}
-.bk-lede{color:var(--ink3);margin-bottom:18px}
-.bk-box form{padding:0;border:0;background:none;box-shadow:none}
-.bk-x{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:1.5rem;line-height:1;color:var(--ink);background:var(--card)}
-@media (hover:hover){.bk-x:hover{border-color:var(--pink)}}
-html:has(.bk-modal[open]){overflow:hidden}
-@media (max-width:560px){.bk-box{padding:20px 16px 16px}.bk-box form{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.bk-box,.bk-modal::backdrop{transition:none}html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-.demo{display:flex;align-items:center;justify-content:center;gap:18px;background:#f5f4f2;color:#0a0b0c;border:0;font:500 13px/1.2 var(--body);padding:9px 16px;white-space:nowrap;overflow:hidden}
-.demo b{font-weight:800}.demo i{font-style:normal}.demo a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:640px){.demo{font-size:11.5px;gap:10px;justify-content:space-between}.demo span{overflow:hidden;text-overflow:ellipsis}.demo a{flex:none}}
-@media (max-width:520px){.demo .ds-x{display:none}}
+.book{padding:clamp(90px,13vh,160px) 0;background:var(--chalk)}
+.bgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.bintro h2{font-size:clamp(44px,5.4vw,88px);letter-spacing:0}
+.bintro p{color:var(--mute);margin:18px 0 26px;max-width:400px}
+.bintro figure{border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:var(--ink)}
+.bintro figure img{width:100%;height:100%;object-fit:cover}
+.form{background:#fff;border-radius:26px;padding:clamp(22px,3vw,40px);display:grid;gap:22px}
+.fl{display:grid;gap:10px}
+.fl>span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;font-weight:500;transition:background .2s,color .2s,box-shadow .2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:68px;padding:10px 0;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:center;transition:background .2s,color .2s}
+.days button b{display:block;font-family:var(--disp);font-size:24px;line-height:1.1}
+.days button small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.days button[aria-pressed=true]{background:var(--ultra);color:#fff;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--chalk);font-size:16px}
+.form textarea{min-height:90px;resize:vertical}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.sum b{font-family:var(--disp);font-size:30px}
+.sum small{display:block;color:var(--mute);font-size:14px}
+.ticket{display:none;background:var(--ink);color:#fff;border-radius:26px;padding:clamp(26px,3vw,44px)}
+.ticket h3{font-size:clamp(34px,3.4vw,52px);margin:10px 0 14px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;column-gap:24px;margin:20px 0}
+.ticket dt,.ticket dd{padding:11px 0;border-top:1px solid var(--dline)}
+.ticket dt{color:var(--dmute)}.ticket dd{text-align:right;font-family:var(--mono);font-size:13px}
+.sent .form{display:none}.sent .ticket{display:block}
+
+/* footer */
+.foot{background:var(--ink);color:var(--white);padding:clamp(60px,9vh,100px) 0 28px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dmute);margin-bottom:12px}
+.fcols a,.fcols p{display:block;color:rgba(248,248,246,.86);font-size:15.5px;line-height:1.9}
+.fcols a:hover{color:var(--ice)}
+.fw{margin:clamp(40px,6vh,70px) 0 0;text-align:center}
+.fbig{display:table;margin:0 auto;font-family:var(--disp);font-weight:800;font-size:14vw;line-height:.9;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(248,248,246,.45);font-size:13px;border-top:1px solid var(--dline);padding-top:18px;margin-top:clamp(22px,3vw,40px);position:relative}
+.base a:hover{color:var(--white)}
+
+@media (max-width:1000px){
+  .nav{display:none}
+  .logo span{display:none}
+  .lg{display:none}
+  .hcopy{max-width:none;right:var(--gut);top:92px}
+  .pin::after{background:linear-gradient(180deg,rgba(10,11,13,.86) 8%,rgba(10,11,13,.5) 34%,transparent 52%,rgba(10,11,13,.55) 68%,rgba(10,11,13,.92) 92%)}
+  .lamp span{top:44%}
+  .hero h1{font-size:clamp(44px,12.4vw,64px)}
+  .hcopy .kick{margin-bottom:14px}
+  .hbot{flex-direction:column;align-items:stretch;gap:16px}
+  .hbot p{font-size:15.5px}
+  .meter{width:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;padding:12px 14px}
+  .meter .t{grid-column:1/-1;margin-bottom:4px}
+  .gu{font-size:44px}
+  .meter dl{display:none}
+  .scale{margin:0}
+  .scale b{display:none}
+  .btns .btn{flex:1;padding:14px 12px}
+  .facts{grid-template-columns:1fr 1fr;row-gap:28px}
+  .ppin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:22px;padding:76px var(--gut) 24px}
+  .frame{order:-1;aspect-ratio:1/1}
+  .pcopy{height:auto;min-height:0}
+  .pcopy .count{margin-bottom:0}
+  .pcopy .count b{font-size:38px;height:38px}
+  .step{top:52px}
+  .step h3{font-size:30px}
+  .step p{margin:10px 0 0;font-size:15.5px}
+  .step ul li:nth-child(3){display:none}
+  .step ul{margin-top:14px}
+  .cards{grid-template-columns:1fr}
+  .card .lede{min-height:0}
+  .addons{grid-template-columns:1fr}
+  .addons figure{min-height:220px}
+  .addons .grid{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr}
+  .map{order:2;max-width:440px}
+  .bgrid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .fcols{grid-template-columns:1fr 1fr}
+  .fcols>div:first-child{grid-column:1/-1}
+  .size{width:100%}.size button{flex:1;padding:11px 6px;font-size:14px}
+}
+@media (max-width:420px){.pt{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero{height:calc(var(--vh)*100)}
+  .lamp{display:none}
+  .proc{height:auto}.ppin{position:relative;height:auto}
+}
 </style>
 </head>
 <body>
-<div class="demo"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Afterglow Detailing home"><svg class="mark" viewBox="0 0 84 40" aria-hidden="true"><defs><linearGradient id="lg-neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e88"/><stop offset=".38" stop-color="#ff3b3b"/><stop offset=".7" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd21f"/></linearGradient></defs><path d="M5 30V19.5Q5 15.2 8.4 14.4L13.2 9.4Q14.4 8.2 16.2 8.2H47.6L56.2 14.8L72.6 16.4Q77.2 17 77.2 21V27Q77.2 30 74.4 30H70.4A7.4 7.4 0 0 0 55.6 30H26.4A7.4 7.4 0 0 0 11.6 30Z" fill="#0a0b0c" stroke="url(#lg-neon)" stroke-width="2.4" stroke-linejoin="round"/><path d="M13.6 14.6L17.2 10.8H46.8L52.4 14.6Z" fill="none" stroke="url(#lg-neon)" stroke-width="1.7" stroke-linejoin="round"/><path d="M31.5 11v3.4" stroke="url(#lg-neon)" stroke-width="1.7" stroke-linecap="round"/><circle cx="19" cy="30" r="5.6" fill="#0a0b0c" stroke="url(#lg-neon)" stroke-width="2.4"/><circle cx="19" cy="30" r="2" fill="url(#lg-neon)"/><circle cx="63" cy="30" r="5.6" fill="#0a0b0c" stroke="url(#lg-neon)" stroke-width="2.4"/><circle cx="63" cy="30" r="2" fill="url(#lg-neon)"/><path d="M71 1.4l1.5 4.1 4.1 1.5-4.1 1.5L71 12.6l-1.5-4.1-4.1-1.5 4.1-1.5z" fill="#fff"/></svg><span class="wm"><b>AFTERGLOW</b><span>DETAILING</span></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="#services">Services</a><a href="#area">Service area</a>
-      <a class="btn sun-b" href="#book" data-pop>Book now</a>
-    </nav>
-  </div>
+<header class="hd" id="hd">
+  <a class="logo" href="#top" aria-label="Afterglow Detailing, home"><i></i><b>Afterglow</b><span>Detailing &#183; Denver</span></a>
+  <nav class="nav" aria-label="Main"><a href="#process">Process</a><a href="#packages">Packages</a><a href="#area">Service area</a><a href="#book">Book</a></nav>
+  <a class="btn u hbk" href="#book">Book<span class="lg">&nbsp;a detail</span></a>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <img class="hero-bg" src="{{ASSETS}}afterglow/hero-wash.webp" alt="A detailer hand-washing a black Porsche in thick foam" fetchpriority="high">
-    <div class="wrap">
-      <p class="eyebrow">Car detailing · Monmouth County, NJ</p>
-      <h1>Your car, <span class="sun">better than new.</span></h1>
-      <p class="lede">Hand-done detailing for Range Rovers, G-Wagons and every car you care about.</p>
-      <div class="ctas"><a class="btn sun-b" href="#book">Book a detail</a><a class="btn line" href="#services">See services</a></div>
+<section class="hero" id="hero" aria-label="Afterglow Detailing">
+  <div class="pin" id="pin">
+    <picture><source media="(max-width:1000px) and (orientation:portrait)" srcset="/newsamples/img/afterglow/panel-m.webp" width="924" height="2000"><img id="heroImg" src="/newsamples/img/afterglow/panel.webp" width="2400" height="1600" alt="Black car door and side mirror with the sky reflected in the glass and paint" fetchpriority="high"></picture>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="lamp" id="lamp" aria-hidden="true"><span class="mono">Inspection lamp &#183; 6500K</span></div>
+    <div class="hcopy">
+      <span class="kick mono">Paint correction &#183; Ceramic &#183; Interiors</span>
+      <h1>Bring back the <em>reflection.</em></h1>
     </div>
-  </section>
+    <div class="hbot">
+      <div>
+        <p>We machine-polish the swirls, haze and car-wash scratches out of your clear coat, then lock it in with ceramic. One car at a time, in our RiNo studio or your driveway.</p>
+        <div class="btns"><a class="btn u" href="#book">Book a detail <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a><a class="btn w" href="#packages">See packages</a></div>
+      </div>
+      <div class="meter" aria-label="Gloss reading">
+        <div class="t mono"><span>Panel 04 &#183; driver door</span><span id="mstate">Before</span></div>
+        <div class="gu"><span id="gu">38</span><small>GU at 60&#176;</small></div>
+        <div class="scale"><i id="needle"></i><b style="left:0">0</b><b style="left:46%">50</b><b style="right:0">100</b></div>
+        <dl><dt>Swirls removed</dt><dd id="sw">0%</dd><dt>Clear coat</dt><dd>118 &#181;m</dd><dt>Taken off</dt><dd id="off">0.0 &#181;m</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Services</p><h2>Pick your <span class="sun">detail.</span></h2><p>Every job is done by hand. Prices depend on your car's size and condition, so each one starts with a quick quote.</p></div>
-      <div class="svc">
-        <article>
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/></svg></div>
-          <h3>Wash &amp; Protect</h3><p>A safe hand wash and fresh protection.</p>
-          <ul><li>Foam pre-wash</li><li>Two-bucket hand wash</li><li>Wheels &amp; tires</li><li>Spray sealant</li></ul>
-          <div class="price">Pricing<a href="#book" data-svc="Wash &amp; Protect">Get a quote <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article>
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 18V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M3 18h18M8 14h8"/></svg></div>
-          <h3>Interior Reset</h3><p>Seats, carpets and every surface.</p>
-          <ul><li>Deep vacuum</li><li>Leather clean &amp; condition</li><li>Stain steam</li><li>Glass inside &amp; out</li></ul>
-          <div class="price">Pricing<a href="#book" data-svc="Interior Reset">Get a quote <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="star">
-          <span class="pop">Most popular</span>
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
-          <h3>Full Detail</h3><p>Inside and out, the whole car.</p>
-          <ul><li>Everything in Wash &amp; Protect</li><li>Everything in Interior Reset</li><li>Clay bar treatment</li><li>Engine bay wipe-down</li></ul>
-          <div class="price">Pricing<a href="#book" data-svc="Full Detail">Get a quote <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article>
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 16l6-6 4 4 6-6M14 8h6v6"/></svg></div>
-          <h3>Polish &amp; Coat</h3><p>Swirls out, lasting gloss in.</p>
-          <ul><li>Paint inspection</li><li>Machine polish</li><li>Ceramic coating option</li><li>Water-beading finish</li></ul>
-          <div class="price">Pricing<a href="#book" data-svc="Polish &amp; Coat">Get a quote <span aria-hidden="true">→</span></a></div>
-        </article>
-      </div>
+<section class="state" aria-label="What we do">
+  <div class="wrap">
+    <span class="mono" style="display:block;margin-bottom:26px;color:var(--mute)">01 &#183; The short version</span>
+    <p class="big" id="big">Most cars don't need new paint. They need the top <em>two microns</em> of clear coat taken off properly, by someone with a paint gauge, a good lamp and no reason to rush.</p>
+    <div class="facts">
+      <div><span class="mono">Pace</span><b>One car at a time</b><span>Nobody else's car is waiting on yours.</span></div>
+      <div><span class="mono">Measured</span><b>Every panel gauged</b><span>Readings before and after, printed for you.</span></div>
+      <div><span class="mono">Where</span><b>Studio or driveway</b><span>RiNo studio, or our van brings water and power.</span></div>
+      <div><span class="mono">Coatings</span><b>Registered to you</b><span>Ceramic warranty in your name, not ours.</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">The cars we love</p><h2>Built for <span class="sun">luxury.</span></h2></div>
-      <div class="gal">
-        <figure class="g1"><img src="{{ASSETS}}afterglow/g-wagon.webp" alt="Silver Mercedes G-Wagon" loading="lazy"><figcaption>G-Class</figcaption></figure>
-        <figure class="g2"><img src="{{ASSETS}}afterglow/amg-gt.webp" alt="Grey Mercedes-AMG GT" loading="lazy"><figcaption>AMG GT</figcaption></figure>
-        <figure class="g3"><img src="{{ASSETS}}afterglow/bmw-7.webp" alt="Grey BMW 7 Series" loading="lazy"><figcaption>7 Series</figcaption></figure>
-        <figure class="g4"><img src="{{ASSETS}}afterglow/garage.webp" alt="A car in a dark garage" loading="lazy"><figcaption>Garage finish</figcaption></figure>
-        <figure class="g5"><img src="{{ASSETS}}afterglow/engine.webp" alt="A clean engine bay" loading="lazy"><figcaption>Engine bay</figcaption></figure>
-        <figure class="g6"><img src="{{ASSETS}}afterglow/panamera.webp" alt="Black Porsche Panamera on the road" loading="lazy"><figcaption>Panamera</figcaption></figure>
-      </div>
+<section class="proc" id="process" aria-label="The process">
+  <div class="ppin">
+    <div class="pcopy">
+      <div class="count"><b><span id="cnt">01<br>02<br>03<br>04</span></b><small class="mono">/ 04 &#183; The process</small></div>
+      <div class="step on" data-s="0"><h3>Foam and decontaminate</h3><p>Snow foam, a two-bucket hand wash, then iron remover and clay to pull out what washing leaves behind. You can't polish over grit.</p><ul><li><span>pH-neutral foam, 10 min dwell</span><span>Wash</span></li><li><span>Iron fallout remover</span><span>Decon</span></li><li><span>Synthetic clay, every panel</span><span>Smooth</span></li></ul></div>
+      <div class="step" data-s="1"><h3>Measure, then correct</h3><p>We gauge the clear coat on every panel, then machine-polish under the lamp until the swirls are gone. We stop well before the paint gets thin.</p><ul><li><span>Paint depth readings</span><span>12 per car</span></li><li><span>Compound, then finish polish</span><span>2 stages</span></li><li><span>Panel wipe and re-inspect</span><span>6500K lamp</span></li></ul></div>
+      <div class="step" data-s="2"><h3>Reset the interior</h3><p>Vents, seams and stitching by brush. Leather cleaned and conditioned, fabric steamed and extracted, glass done twice.</p><ul><li><span>Steam and hot water extraction</span><span>Fabric</span></li><li><span>pH-balanced leather care</span><span>Leather</span></li><li><span>Streak-free glass, both sides</span><span>Glass</span></li></ul></div>
+      <div class="step" data-s="3"><h3>Protect and cure</h3><p>Ceramic coating goes on panel by panel and cures overnight under infrared. Water beads, dirt lets go, and the gloss you just paid for stays.</p><ul><li><span>Ceramic coating, 2 layers</span><span>5 years</span></li><li><span>Wheels, glass and trim coated</span><span>Included</span></li><li><span>Infrared cure, overnight</span><span>12 h</span></li></ul></div>
+      <div class="rail"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
-  </section>
+    <div class="frame" id="frame">
+      <div class="layer" style="z-index:1"><div><img src="/newsamples/img/afterglow/foam.webp" width="1400" height="1400" alt="A black Mercedes covered in snow foam" loading="lazy"></div></div>
+      <div class="layer" style="z-index:2"><div><img src="/newsamples/img/afterglow/polish.webp" width="1600" height="698" alt="A detailer machine-polishing a car's hood with an orbital polisher" loading="lazy"></div></div>
+      <div class="layer" style="z-index:3"><div><img src="/newsamples/img/afterglow/interior.webp" width="1500" height="843" alt="A gloved hand brushing dust out of a dashboard" loading="lazy"></div></div>
+      <div class="layer" style="z-index:4"><div><img src="/newsamples/img/afterglow/sedan.webp" width="1600" height="1000" alt="A black sedan in profile, its paint catching a line of light" loading="lazy"></div></div>
+      <span class="tag mono" id="ftag">Step 01 &#183; Wash</span>
+      <span class="gtag mono" id="gtag">Gloss 38 GU</span>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">How it works</p><h2>Booked in <span class="sun">minutes.</span></h2></div>
-      <div class="steps">
-        <div><b>Request</b><span>Tell us your car, your town and what it needs.</span></div>
-        <div><b>Quote</b><span>Get a price based on size and condition.</span></div>
-        <div><b>Detail</b><span>Every step done by hand, never rushed.</span></div>
-        <div><b>Enjoy</b><span>Drive away in a car that looks brand new.</span></div>
+<section class="pack" id="packages" aria-label="Packages">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Three ways <em>back.</em></h2>
+      <p>Fixed prices by vehicle size, no surprises at pickup. Not sure which one you need? Book an inspection: 20 minutes under the lamp, free.</p>
+    </div>
+    <div class="size" role="radiogroup" aria-label="Vehicle size" id="size">
+      <span class="knob" id="knob"></span>
+      <button role="radio" aria-checked="true" data-i="0">Coupe &amp; sedan</button>
+      <button role="radio" aria-checked="false" data-i="1">SUV<span class="lg"> &amp; crossover</span></button>
+      <button role="radio" aria-checked="false" data-i="2">Truck &amp; van</button>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="top"><span class="mono">01 &#183; Maintenance</span></div>
+        <h3>Refresh</h3>
+        <p class="lede">A proper wash and interior reset for a car that's already in good shape.</p>
+        <div class="price"><span class="pv" data-p="189,219,249"></span><small>USD</small></div>
+        <ul><li>Foam, hand wash, wheels and arches</li><li>Iron decon and clay</li><li>Interior vacuum, wipe-down, glass</li><li>Spray sealant, about 3 months</li></ul>
+        <div class="time mono"><span>About 3 hours</span><span>Studio or mobile</span></div>
+        <a class="btn k" href="#book" data-pick="Refresh">Book Refresh</a>
+      </article>
+      <article class="card">
+        <div class="top"><span class="mono">02 &#183; One-step</span></div>
+        <h3>Correct</h3>
+        <p class="lede">Takes out most of the swirls and wash marks in one polishing stage.</p>
+        <div class="price"><span class="pv" data-p="640,720,820"></span><small>USD</small></div>
+        <ul><li>Everything in Refresh</li><li>Paint depth readings, every panel</li><li>One-step machine polish, about 70% of defects</li><li>12-month paint sealant</li></ul>
+        <div class="time mono"><span>1 day</span><span>Studio only</span></div>
+        <a class="btn k" href="#book" data-pick="Correct">Book Correct</a>
+      </article>
+      <article class="card ft">
+        <div class="top"><span class="mono">03 &#183; The full glow</span><span class="badge mono">Our favourite</span></div>
+        <h3>Afterglow</h3>
+        <p class="lede">Two-stage correction and a five-year ceramic. The mirror, and it stays.</p>
+        <div class="price"><span class="pv" data-p="1450,1650,1890"></span><small>USD</small></div>
+        <ul><li>Everything in Correct</li><li>Two-stage correction, 90% or better</li><li>5-year ceramic, wheels off and coated</li><li>Glass coating, leather and fabric protection</li></ul>
+        <div class="time mono"><span>2 days</span><span>Studio, infrared cure</span></div>
+        <a class="btn" href="#book" data-pick="Afterglow">Book Afterglow</a>
+      </article>
+    </div>
+    <div class="addons">
+      <figure><img src="/newsamples/img/afterglow/wheel.webp" width="1100" height="1467" alt="A gloved hand cleaning a tire with a soft brush" loading="lazy"></figure>
+      <div class="list">
+        <h3>Add-ons</h3>
+        <div class="grid">
+          <div><span>Wheels-off ceramic</span><span>$260</span></div>
+          <div><span>Headlight restoration</span><span>$120</span></div>
+          <div><span>Engine bay detail</span><span>$85</span></div>
+          <div><span>Pet hair removal</span><span>from $60</span></div>
+          <div><span>Odour and ozone treatment</span><span>$90</span></div>
+          <div><span>Ceramic top-up, yearly</span><span>$175</span></div>
+          <div><span>Water spot removal, glass</span><span>$70</span></div>
+          <div><span>Trim restoration</span><span>$95</span></div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band" id="area">
-    <div class="wrap area">
-      <div class="head" style="margin:0"><p class="eyebrow">Service area</p><h2>All over <span class="sun">Monmouth County.</span></h2>
-        <p>Based in Monmouth County, New Jersey. Not sure we cover your town? Just ask when you book.</p>
-        <div class="towns"><span>Rumson</span><span>Red Bank</span><span>Holmdel</span><span>Colts Neck</span><span>Middletown</span><span>Fair Haven</span><span>Marlboro</span><span>Manalapan</span><span>Freehold</span><span>Spring Lake</span><span>Sea Girt</span><span>Long Branch</span></div>
+<section class="area" id="area" aria-label="Service area">
+  <div class="wrap agrid">
+    <div>
+      <span class="mono" style="color:rgba(255,255,255,.75)">03 &#183; Service area</span>
+      <h2 style="margin-top:16px">We come to you.</h2>
+      <p class="l">The van carries its own water, power and lamp, so a Refresh can happen in your driveway or office garage. Corrections and coatings happen in the studio, where the light and the dust are under control.</p>
+      <div class="zones">
+        <div><i></i><span>Zone 1 &#183; within 8 miles of RiNo</span><span>Free</span></div>
+        <div><i></i><span>Zone 2 &#183; 8 to 16 miles</span><span>+$25</span></div>
+        <div><i></i><span>Zone 3 &#183; 16 to 25 miles</span><span>+$45</span></div>
       </div>
-      <div class="map">
-        <svg viewBox="0 0 400 400" role="img" aria-label="Map of Monmouth County, New Jersey, with the main towns marked">
-          <rect width="400" height="400" fill="var(--card)"/>
-          <defs><linearGradient id="map-neon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset=".45" stop-color="#ff3b3b"/><stop offset=".75" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd21f"/></linearGradient></defs>
-          <path d="M117.5 187.6 L124.6 183.9 L124.3 178.2 L130.6 169.8 L131.8 168.2 L140.5 159.1 L206.6 72.9 L207.0 73.1 L207.6 73.4 L214.0 76.7 L215.7 80.9 L215.6 82.2 L214.5 83.0 L215.2 84.3 L217.7 82.1 L221.7 80.8 L223.0 79.5 L224.7 76.7 L231.0 71.4 L231.0 72.1 L230.9 75.5 L230.0 76.4 L230.7 77.2 L233.4 74.6 L234.8 75.8 L235.2 76.8 L236.2 76.1 L236.6 76.0 L239.3 77.2 L241.3 76.5 L241.8 76.7 L242.1 76.2 L246.5 74.7 L248.0 72.8 L248.7 72.1 L250.0 71.7 L251.0 72.0 L252.3 72.9 L254.0 74.3 L255.4 75.3 L256.5 76.1 L259.2 77.5 L273.2 82.4 L279.0 85.4 L287.4 92.4 L292.8 94.9 L313.0 99.8 L316.8 100.0 L318.3 94.5 L320.1 79.5 L313.1 65.7 L307.4 60.8 L307.4 59.5 L309.2 58.1 L312.6 58.8 L318.2 63.0 L326.6 81.3 L327.3 101.5 L330.0 125.0 L330.0 140.1 L327.1 171.2 L325.0 184.0 L319.3 210.6 L308.3 255.8 L301.4 284.0 L299.5 296.6 L300.6 297.9 L263.5 275.0 L206.9 292.8 L187.7 255.0 L118.1 252.4 L46.9 311.9 L30.0 274.2 L80.4 200.7 L91.8 201.9 L117.5 187.6 Z" fill="var(--aqua-soft)" stroke="url(#map-neon)" stroke-width="2.4" stroke-linejoin="round" style="filter:drop-shadow(0 0 8px rgba(255,59,59,.5))"/>
-          <g fill="var(--yellow)" style="filter:drop-shadow(0 0 4px rgba(255,210,31,.8))"><circle cx="316.4" cy="125.0" r="4.5"/><circle cx="284.8" cy="140.7" r="4.5"/><circle cx="226.5" cy="142.0" r="4.5"/><circle cx="259.9" cy="110.4" r="4.5"/><circle cx="231.4" cy="178.9" r="4.5"/><circle cx="182.8" cy="196.3" r="4.5"/><circle cx="196.2" cy="161.0" r="4.5"/><circle cx="319.8" cy="168.1" r="4.5"/><circle cx="310.2" cy="221.7" r="4.5"/><circle cx="302.3" cy="264.6" r="4.5"/></g>
-          <g fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700"><text x="324.4" y="123.0" text-anchor="start">Rumson</text><text x="292.8" y="146.7" text-anchor="start">Red Bank</text><text x="218.5" y="146.0" text-anchor="end">Holmdel</text><text x="251.9" y="114.4" text-anchor="end">Middletown</text><text x="239.4" y="182.9" text-anchor="start">Colts Neck</text><text x="174.8" y="200.3" text-anchor="end">Freehold</text><text x="188.2" y="165.0" text-anchor="end">Marlboro</text><text x="311.8" y="172.1" text-anchor="end">Long Branch</text><text x="302.2" y="225.7" text-anchor="end">Asbury Park</text><text x="294.3" y="268.6" text-anchor="end">Spring Lake</text></g>
-          <text x="386" y="215" fill="var(--aqua)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" letter-spacing="3" text-anchor="middle" transform="rotate(90 386 215)">ATLANTIC OCEAN</text>
-          <text x="22" y="386" fill="var(--ink3)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="2">MONMOUTH COUNTY, NJ</text>
-        </svg>
-      </div>
+      <form class="zip" id="zipf" novalidate><label class="mono" for="zipi" style="position:absolute;left:-9999px">ZIP code</label><input id="zipi" inputmode="numeric" maxlength="5" placeholder="Your ZIP, e.g. 80206" autocomplete="postal-code"><button class="btn" type="submit">Check</button></form>
+      <p class="zres" id="zres" aria-live="polite"></p>
     </div>
-  </section>
+    <div class="map" id="map" aria-hidden="true">
+      <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
+      <span class="zl" style="top:1%">Zone 3 &#183; +$45</span><span class="zl" style="top:16%">Zone 2 &#183; +$25</span><span class="zl" style="top:32%">Zone 1 &#183; free</span>
+      <div class="hub"><b></b><span>Studio</span><span>3350 Brighton Blvd</span></div>
+      <span class="pt" data-z="1" style="left:35%;top:47%">Highlands</span>
+      <span class="pt" data-z="1" style="left:60%;top:58%">Cap Hill</span>
+      <span class="pt" data-z="1" style="left:63%;top:40%">Park Hill</span>
+      <span class="pt" data-z="2" style="left:22%;top:58%">Lakewood</span>
+      <span class="pt" data-z="2" style="left:80%;top:52%">Aurora</span>
+      <span class="pt" data-z="2" style="left:28%;top:29%">Arvada</span>
+      <span class="pt" data-z="2" style="left:54%;top:79%">Englewood</span>
+      <span class="pt" data-z="3" style="left:9%;top:40%">Golden</span>
+      <span class="pt" data-z="3" style="left:46%;top:93%">Littleton</span>
+      <span class="pt" data-z="3" style="left:79%;top:85%">Centennial</span>
+      <span class="pt" data-z="3" style="left:38%;top:8%">Broomfield</span>
+      <span class="pt" data-z="3" style="left:90%;top:24%">Brighton</span>
+    </div>
+  </div>
+</section>
 
-  <section class="band" id="faq">
-    <div class="wrap faq-wrap">
-      <div class="head"><p class="eyebrow">Questions</p><h2>Good to <span class="sun">know.</span></h2><p>The things people ask before their first detail.</p></div>
-      <div class="faq">
-        <details><summary>How long does a detail take?</summary><p>A Wash &amp; Protect takes about two hours. A Full Detail takes most of a day, and Polish &amp; Coat can take one to two days, depending on your paint.</p></details>
-        <details><summary>Do you come to me?</summary><p>Yes. We bring our own water and power, so we can work in your driveway or garage anywhere in our service area.</p></details>
-        <details><summary>Is it safe for ceramic-coated or wrapped cars?</summary><p>Yes. We use pH-neutral soaps, clean microfiber for every panel and no brushes on the paint, so coatings, wraps and PPF stay protected.</p></details>
-        <details><summary>How do I get a price?</summary><p>Tap "Book now", tell us your car and what it needs, and we'll reply with a quote. Prices depend on the car's size and condition.</p></details>
-        <details><summary>What if it rains on the day?</summary><p>We'll move your appointment to the next clear day at no cost, or work under cover if your garage has room.</p></details>
-        <details><summary>How often should I get my car detailed?</summary><p>A full detail every three to four months keeps most cars looking new, with a wash every couple of weeks in between.</p></details>
+<section class="book" id="book" aria-label="Book a detail">
+  <div class="wrap bgrid">
+    <div class="bintro">
+      <span class="mono" style="color:var(--mute)">04 &#183; Book</span>
+      <h2 style="margin-top:16px">Pick a day. We'll bring the lamp.</h2>
+      <p>Send a request and we confirm by text within two hours, 8 to 6. A $50 deposit holds Correct and Afterglow days; Refresh is paid on the day.</p>
+      <figure><img src="/newsamples/img/afterglow/sedan.webp" width="1600" height="1000" alt="" loading="lazy"></figure>
+    </div>
+    <div id="bookwrap">
+      <form class="form" id="form" novalidate>
+        <div class="fl"><span>Package</span><div class="chips" id="pk"><button type="button" aria-pressed="false">Refresh</button><button type="button" aria-pressed="false">Correct</button><button type="button" aria-pressed="true">Afterglow</button><button type="button" aria-pressed="false">Free inspection</button></div></div>
+        <div class="fl"><span>Vehicle</span><div class="chips" id="vs"><button type="button" aria-pressed="true">Coupe &amp; sedan</button><button type="button" aria-pressed="false">SUV &amp; crossover</button><button type="button" aria-pressed="false">Truck &amp; van</button></div></div>
+        <div class="fl"><span>Day</span><div class="days" id="days"></div></div>
+        <div class="fl"><span>Where</span><div class="chips" id="wh"><button type="button" aria-pressed="true">Studio, RiNo</button><button type="button" aria-pressed="false">My driveway</button></div></div>
+        <div class="two"><label class="fl"><span>Name</span><input id="nm" autocomplete="name" placeholder="Jordan Reyes"></label><label class="fl"><span>Mobile</span><input id="ph" inputmode="tel" autocomplete="tel" placeholder="(720) 555 0142"></label></div>
+        <label class="fl"><span>Car and anything we should know</span><textarea id="nt" placeholder="2019 Audi A5, black. Automatic car wash swirls, a scratch on the rear bumper."></textarea></label>
+        <div class="sum"><div><small>Estimate</small><b id="est">$1,450</b></div><button class="btn u" type="submit">Request this day <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h11M8 3l4 4-4 4"/></svg></button></div>
+      </form>
+      <div class="ticket" role="status">
+        <span class="mono" style="color:var(--ice)">Request received</span>
+        <h3 id="tk">See you soon.</h3>
+        <p style="color:var(--dmute)">We'll text you within two hours to confirm the time. Nothing is charged until then.</p>
+        <dl id="tdl"></dl>
+        <button class="btn w" id="again" type="button">Make another request</button>
       </div>
     </div>
-  </section>
-
-  <section class="book" id="book">
-    <div class="wrap">
-      <div class="head" style="margin:0"><p class="eyebrow">Book a detail</p><h2>Let's make it <span class="sun">shine.</span></h2>
-        <p>Send your details and Afterglow Detailing will get back to you with a quote and a time that works.</p>
-      </div>
-      <form id="bk" novalidate>
-          <label for="bk-name">Name<input id="bk-name" name="name" autocomplete="name" required></label>
-          <label for="bk-phone">Phone<input id="bk-phone" name="phone" type="tel" autocomplete="tel" required></label>
-          <label for="bk-car">Vehicle<input id="bk-car" name="car" placeholder="e.g. 2023 Range Rover Sport"></label>
-          <label for="bk-town">Town<input id="bk-town" name="town" placeholder="e.g. Rumson"></label>
-          <label for="bk-svc" class="full">Service<select id="bk-svc" name="svc"><option>Full Detail</option><option>Wash &amp; Protect</option><option>Interior Reset</option><option>Polish &amp; Coat</option><option>Not sure yet</option></select></label>
-          <label for="bk-msg" class="full">Anything else?<textarea id="bk-msg" name="msg" placeholder="Condition, timing, special requests"></textarea></label>
-          <button class="btn sun-b full" type="submit">Request a quote</button>
-          <p class="done" id="bk-done" hidden>Thanks! This is a demo, so nothing was sent. On the live site this goes straight to Afterglow Detailing.</p>
-        </form>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<dialog class="bk-modal" id="bk-modal" aria-labelledby="bk-title">
-  <div class="bk-box">
-    <button class="bk-x" type="button" aria-label="Close">&times;</button>
-    <p class="eyebrow">Book a detail</p>
-    <h2 id="bk-title">Let's make it <span class="sun">shine.</span></h2>
-    <p class="bk-lede">Send your details and we'll reply with a quote and a time that works.</p>
-    <form id="bkm" novalidate>
-        <label for="bkm-name">Name<input id="bkm-name" name="name" autocomplete="name" required></label>
-        <label for="bkm-phone">Phone<input id="bkm-phone" name="phone" type="tel" autocomplete="tel" required></label>
-        <label for="bkm-car">Vehicle<input id="bkm-car" name="car" placeholder="e.g. 2023 Range Rover Sport"></label>
-        <label for="bkm-town">Town<input id="bkm-town" name="town" placeholder="e.g. Rumson"></label>
-        <label for="bkm-svc" class="full">Service<select id="bkm-svc" name="svc"><option>Full Detail</option><option>Wash &amp; Protect</option><option>Interior Reset</option><option>Polish &amp; Coat</option><option>Not sure yet</option></select></label>
-        <label for="bkm-msg" class="full">Anything else?<textarea id="bkm-msg" name="msg" placeholder="Condition, timing, special requests"></textarea></label>
-        <button class="btn sun-b full" type="submit">Request a quote</button>
-        <p class="done" id="bkm-done" hidden>Thanks! This is a demo, so nothing was sent. On the live site this goes straight to Afterglow Detailing.</p>
-      </form>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Afterglow Detailing</h4><p style="max-width:360px">Paint correction, ceramic coating and interior detailing. One car at a time, Denver metro.</p></div>
+      <div><h4>Studio</h4><p>3350 Brighton Blvd<br>Denver, CO 80216</p></div>
+      <div><h4>Hours</h4><p>Mon to Sat, 8 to 6<br>Sunday closed</p></div>
+      <div><h4>Contact</h4><a href="mailto:book@afterglowdetail.co">book@afterglowdetail.co</a><a href="#packages">Packages</a><a href="#area">Service area</a></div>
+    </div>
+    <div class="fw" aria-hidden="true"><div class="fbig" id="fbig">Afterglow</div></div>
+    <div class="base"><span>&#169; Afterglow Detailing, Denver</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
   </div>
-</dialog>
+</footer>
 
-<footer><div class="wrap"><span>© Afterglow Detailing · Monmouth County, NJ</span><span>Demo website by Ziman Sites</span></div></footer>
-
+<script src="/assets/smooth.js" defer></script>
 <script>
 (() => {
-  // the quote form: a soft light follows the cursor and the card tilts and drifts toward it (computers with a mouse only)
-  const qf = document.getElementById('bk');
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let raf = 0, ev = null;
-    const apply = () => { raf = 0; const r = qf.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-      qf.style.setProperty('--fx', (x * 100).toFixed(1) + '%'); qf.style.setProperty('--fy', (y * 100).toFixed(1) + '%');
-      qf.style.transform = `perspective(1100px) rotateX(${((.5 - y) * 5).toFixed(2)}deg) rotateY(${((x - .5) * 6).toFixed(2)}deg) translate(${((x - .5) * 10).toFixed(1)}px,${((y - .5) * 8 - 4).toFixed(1)}px)`; };
-    qf.addEventListener('pointerenter', () => qf.classList.add('lit'));
-    qf.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(apply); });
-    qf.addEventListener('pointerleave', () => { qf.classList.remove('lit'); qf.style.transform = ''; });
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const eio = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const root = document.documentElement;
+  let vh = innerHeight, vw = innerWidth, lastW = innerWidth;
+  root.style.setProperty('--vh', vh / 100 + 'px');
+  const pin = $('#pin'), cv = $('#gl');
+  const sizeBtns = $$('#size button'), knob = $('#knob'); let size = 0;
+
+  /* ---------- hero shader: the inspection lamp corrects the paint as it passes ---------- */
+  let gl = null, U = {}, ready = false, lampX = RM ? 1.2 : .36;
+  function initGL() {
+    try { gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
+    if (!gl) return;
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    const fs = (coarse ? '#define LITE\n' : '') + `precision highp float;
+    uniform sampler2D tx;uniform vec2 res,img;uniform float lamp,tm,foc;varying vec2 v;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    #ifdef LITE
+    float n(vec2 p){return h(floor(p));}
+    #else
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+    #endif
+    void main(){
+      float ra=res.x/res.y,ia=img.x/img.y;vec2 uv=v;
+      if(ra>ia){uv.y=(v.y-.5)*(ia/ra)+.5;}else{float s=ra/ia;uv.x=(v.x-.5)*s+clamp(foc,s*.5,1.-s*.5);}
+      float dx=v.x-lamp,ax=abs(dx)*ra;
+      vec3 glow=(exp(-ax*160.)*.95+exp(-ax*18.)*.16+exp(-ax*4.)*.05)*vec3(.92,.95,1.);
+      vec3 c=texture2D(tx,vec2(uv.x,1.-uv.y)).rgb;
+      float l=dot(c,vec3(.299,.587,.114));
+      if(dx<0.)glow+=exp(dx*ra*4.5)*.09*vec3(1.,.64,.4)*(.35+l*1.4);
+      if(dx<-.004){gl_FragColor=vec4(glow,0.);return;}
+      vec3 bad=mix(c,vec3(l),.4)*.8+vec3(.06,.06,.065);
+      vec2 p=(v-vec2(lamp,.56))*vec2(ra,1.);
+      float r=length(p),a=atan(p.y,p.x);
+      float k=r*230.,id=floor(k),fr=fract(k);
+      float line=1.-smoothstep(.06,.26,abs(fr-.5));
+      float arc=smoothstep(.55,.7,n(vec2(a*(5.+h(vec2(id,1.))*14.)+id*1.7,id*.31)));
+      float on=step(.5,h(vec2(id,3.)));
+      float near=exp(-r*r*5.);
+      #ifdef LITE
+      float sw=line*arc*on*(.06+.5*near)*.78;
+      #else
+      float sw=line*arc*on*(.06+.5*near)*(.55+.45*n(vec2(a*3.,tm*.3)));
+      bad+=(h(v*res+tm)-.5)*.03;
+      #endif
+      bad+=sw*vec3(.86,.9,1.);
+      float m=smoothstep(-.004,.004,dx);
+      gl_FragColor=vec4(bad*m+glow,m);
+    }`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; return; }
+    gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['res', 'img', 'lamp', 'tm', 'foc'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+    // the texture is the same picture the <img> shows (phone crop on phones), so both line up exactly
+    const im = $('#heroImg');
+    const onIm = () => {
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform2f(U.img, im.naturalWidth, im.naturalHeight);
+      ready = true; sizeGL(); draw(performance.now()); pin.classList.add('gl'); kick();
+    };
+    if (im.complete && im.naturalWidth) setTimeout(onIm); else im.addEventListener('load', onIm, { once: true });
   }
-  // glowing buttons: a light follows the cursor across each one
-  document.querySelectorAll('.btn').forEach(b => b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect();
-    b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
-  // the top-right "Book now" opens the form in a pop-up; the other booking links scroll to the form at the bottom
-  const dlg = document.getElementById('bk-modal');
-  const pickSvc = (id, name) => { const sel = document.getElementById(id); if (name) [...sel.options].forEach(o => { if (o.text === name) sel.value = o.value; }); };
-  const closeBk = () => { dlg.classList.remove('open'); setTimeout(() => dlg.open && dlg.close(), 220); };
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="#book"]'); if (!a) return;
-    if (a.hasAttribute('data-pop')) { e.preventDefault(); e.stopPropagation(); document.getElementById('bkm-done').hidden = true;
-      dlg.showModal(); requestAnimationFrame(() => dlg.classList.add('open')); setTimeout(() => document.getElementById('bkm-name').focus({ preventScroll: true }), 60); }
-    else pickSvc('bk-svc', a.dataset.svc);
-  }, true);
-  dlg.querySelector('.bk-x').addEventListener('click', closeBk);
-  dlg.addEventListener('click', e => { if (e.target === dlg) closeBk(); });
-  dlg.addEventListener('cancel', e => { e.preventDefault(); closeBk(); });
-  // booking (demo), both forms: check the two required fields, then show the confirmation
-  for (const k of ['bk', 'bkm']) document.getElementById(k).addEventListener('submit', e => { e.preventDefault();
-    for (const id of [k + '-name', k + '-phone']) { const el = document.getElementById(id); if (!el.value.trim()) { el.focus(); el.setCustomValidity('Please fill this in.'); el.reportValidity(); el.addEventListener('input', () => el.setCustomValidity(''), { once: true }); return; } }
-    document.getElementById(k + '-done').hidden = false; });
+  function sizeGL() {
+    if (!gl) return;
+    const d = coarse ? 1 : Math.min(1.5, devicePixelRatio || 1);   // full-screen shader: 1x on phones
+    const w = Math.round(pin.offsetWidth * d), h = Math.round(pin.offsetHeight * d);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h); gl.uniform2f(U.res, w, h); gl.uniform1f(U.foc, .6);
+  }
+  function draw(now) {
+    if (!ready) return;
+    gl.uniform1f(U.lamp, lampX); gl.uniform1f(U.tm, now / 1000);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  if (!RM) initGL();
+
+  /* ---------- stages ---------- */
+  const hero = { el: $('#hero'), top: 0, h: 0, p: 0, cur: 0 };
+  const proc = { el: $('#process'), top: 0, h: 0, p: 0, cur: 0 };
+  const big = { el: $('#big'), top: 0, h: 0 };
+  const lamp = $('#lamp'), needle = $('#needle');
+  const layers = $$('#frame .layer'), steps = $$('.step'), rails = $$('.rail b');
+  let scaleW = 0;
+  function measure() {
+    if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; root.style.setProperty('--vh', vh / 100 + 'px'); }
+    vw = innerWidth;
+    for (const s of [hero, proc, big]) { s.top = absTop(s.el); s.h = s.el.offsetHeight; }
+    scaleW = needle.parentElement.offsetWidth;
+    sizeGL();
+    hero.el.dataset.stopY = Math.round(hero.top + .86 * (hero.h - vh));
+    // fit the footer wordmark
+    ['#fbig'].forEach(id => { const f = $(id); f.style.fontSize = '100px'; const pc = getComputedStyle(f.parentElement.parentElement); const cw = f.parentElement.parentElement.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); f.style.fontSize = Math.floor(100 * cw / f.offsetWidth * .99) + 'px'; });
+    sizeKnob();
+    dirty = true;
+  }
+  hero.el.__refreshStop = () => { hero.el.dataset.stopY = Math.round(absTop(hero.el) + .86 * (hero.el.offsetHeight - innerHeight)); };
+
+  let lastGu = -1, lastStep = -1;
+  function renderHero(t) {
+    const e = ease(seg(t, 0, .84));
+    lampX = RM ? 1.2 : .36 + (1.14 - .36) * e;
+    lamp.style.transform = `translate3d(${lampX * vw}px,0,0)`;
+    lamp.style.visibility = lampX > 1.02 ? 'hidden' : 'visible';
+    const gu = Math.round(38 + 56 * e);
+    if (gu !== lastGu) {
+      lastGu = gu; $('#gu').textContent = gu;
+      $('#sw').textContent = Math.round(96 * e) + '%';
+      $('#off').textContent = (2.1 * e).toFixed(1) + ' µm';
+      $('#mstate').textContent = e > .99 ? 'After' : e > .01 ? 'Correcting' : 'Before';
+    }
+    needle.style.transform = `translate3d(${(gu / 100) * scaleW}px,0,0)`;
+  }
+  function renderProc(t) {
+    const n = layers.length;
+    for (let i = 1; i < n; i++) {
+      const a = i / n, w = eio(seg(t, a - .08, a + .02));
+      const x = (1 - w) * 100;
+      layers[i].style.transform = `translate3d(0,${x}%,0)`;
+      layers[i].firstElementChild.style.transform = `translate3d(0,${-x}%,0) scale(${1.12 - .12 * w})`;
+    }
+    const si = Math.min(n - 1, Math.floor(t * n + .0001));
+    if (si !== lastStep) {
+      lastStep = si;
+      steps.forEach((s, i) => s.classList.toggle('on', i === si));
+      $('#cnt').style.transform = `translateY(${-si * 25}%)`;
+      $('#ftag').textContent = 'Step 0' + (si + 1) + ' · ' + ['Wash', 'Correct', 'Interior', 'Protect'][si];
+      $('#gtag').textContent = 'Gloss ' + [38, 71, 71, 94][si] + ' GU';
+    }
+    rails.forEach((r, i) => r.style.transform = `scaleX(${clamp(t * n - i, 0, 1)})`);
+  }
+
+  let dirty = true, raf = 0, lastLit = -1;
+  const hd = $('#hd');
+  function frame(now) {
+    raf = 0; const y = scrollY; let moving = false;
+    hero.p = clamp((y - hero.top) / Math.max(1, hero.h - vh), 0, 1);
+    hero.cur = (coarse || RM) ? hero.p : hero.cur + (hero.p - hero.cur) * .1;
+    if (Math.abs(hero.p - hero.cur) > 1e-4) moving = true; else hero.cur = hero.p;
+    const hv = y < hero.top + hero.h;
+    if (hv && (dirty || moving)) renderHero(hero.cur);
+    const fixed = lampX >= 1.1; pin.classList.toggle('fixed', fixed);
+    // phones: draw only when the scroll moves the lamp; computers keep the slow shimmer going
+    if (hv && ready && !fixed && (!coarse || dirty || moving)) { draw(now); if (!coarse) moving = true; }
+    hd.classList.toggle('solid', y > hero.h - vh * .9);
+    if (!RM) {
+      proc.p = clamp((y - proc.top) / Math.max(1, proc.h - vh), 0, 1);
+      proc.cur = coarse ? proc.p : proc.cur + (proc.p - proc.cur) * .14;
+      if (Math.abs(proc.p - proc.cur) > 1e-4) moving = true; else proc.cur = proc.p;
+      if (y + vh > proc.top && y < proc.top + proc.h) renderProc(proc.cur);
+    }
+    dirty = false;
+    if (moving) kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
+  new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+  document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  measure(); kick();
+  if (RM) { renderProc(1); layers.forEach(l => l.style.transform = 'none'); }
+
+  /* ---------- packages: size switch + odometer prices ---------- */
+  const fmt = v => '$' + v.toLocaleString('en-US');
+  function odoBuild(el, str) {
+    el.textContent = ''; el.setAttribute('aria-label', str);
+    for (const ch of str) {
+      if (/\d/.test(ch)) {
+        const o = document.createElement('span'); o.className = 'odo'; o.setAttribute('aria-hidden', 'true');
+        const col = document.createElement('span'); for (let i = 0; i < 10; i++) { const d = document.createElement('span'); d.textContent = i; col.appendChild(d); }
+        col.style.transform = `translateY(${-ch * 1.04}em)`; o.appendChild(col); el.appendChild(o);
+      } else { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = ch; el.appendChild(s); }
+    }
+  }
+  function odoSet(el, str) {
+    const cols = [...el.querySelectorAll('.odo>span')], dg = str.replace(/\D/g, '');
+    if (cols.length !== dg.length) return odoBuild(el, str);
+    cols.forEach((c, i) => { c.style.transform = `translateY(${-dg[i] * 1.04}em)`; if (DW) c.parentElement.style.width = DW[dg[i]] + 'em'; }); el.setAttribute('aria-label', str);
+  }
+  let DW = null;
+  function digitWidths() {
+    const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    pvs[0].appendChild(probe); DW = [];
+    for (let d = 0; d < 10; d++) { probe.textContent = String(d).repeat(10); DW.push(probe.offsetWidth / 10 / parseFloat(getComputedStyle(probe).fontSize)); }
+    probe.remove(); pvs.forEach(el => odoSet(el, fmt(price(el, size))));
+  }
+  const pvs = $$('.pv'), price = (el, i) => +el.dataset.p.split(',')[i];
+  pvs.forEach(el => odoBuild(el, fmt(price(el, 0))));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(digitWidths);
+  function sizeKnob() { const b = sizeBtns[size]; knob.style.width = b.offsetWidth + 'px'; knob.style.transform = `translateX(${b.offsetLeft}px)`; }
+  function setSize(i) {
+    size = i; sizeBtns.forEach((b, j) => b.setAttribute('aria-checked', j === i)); sizeKnob();
+    pvs.forEach(el => odoSet(el, fmt(price(el, i))));
+    $$('#vs button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); est();
+  }
+  sizeBtns.forEach((b, i) => b.addEventListener('click', () => setSize(i)));
+
+  /* ---------- service area ---------- */
+  const map = $('#map');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { map.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(map);
+  const Z1 = [80202, 80203, 80204, 80205, 80206, 80207, 80209, 80210, 80211, 80212, 80216, 80218, 80220, 80238, 80239, 80246];
+  const Z2 = [80002, 80003, 80004, 80005, 80010, 80011, 80012, 80014, 80033, 80110, 80113, 80214, 80215, 80219, 80221, 80222, 80223, 80224, 80226, 80227, 80230, 80231, 80232, 80235, 80236, 80237, 80247];
+  const Z3 = [80020, 80021, 80023, 80111, 80112, 80120, 80121, 80122, 80123, 80127, 80128, 80134, 80138, 80401, 80403, 80601, 80602, 80031, 80015, 80016];
+  $('#zipf').addEventListener('submit', e => {
+    e.preventDefault();
+    const z = +$('#zipi').value.trim(), r = $('#zres');
+    $$('.pt').forEach(p => p.classList.remove('hit'));
+    if (!/^\d{5}$/.test($('#zipi').value.trim())) { r.textContent = 'Five digits, please. Try 80206.'; return; }
+    const zone = Z1.includes(z) ? 1 : Z2.includes(z) ? 2 : Z3.includes(z) ? 3 : 0;
+    if (!zone) { r.textContent = z + ' is outside our mobile area, but the RiNo studio is open to you.'; return; }
+    r.textContent = z + ' is in Zone ' + zone + ': ' + ['', 'no travel fee.', '$25 travel fee.', '$45 travel fee.'][zone];
+    $$(`.pt[data-z="${zone}"]`).forEach(p => p.classList.add('hit'));
+  });
+
+  /* ---------- booking ---------- */
+  const PR = { Refresh: [189, 219, 249], Correct: [640, 720, 820], Afterglow: [1450, 1650, 1890], 'Free inspection': [0, 0, 0] };
+  const pressed = id => $(`#${id} [aria-pressed=true]`).textContent;
+  function est() {
+    const p = pressed('pk'), i = $$('#vs button').findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    const v = PR[p][i]; $('#est').textContent = v ? fmt(v) : 'Free';
+  }
+  ['pk', 'vs', 'wh'].forEach(id => $('#' + id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (id === 'vs') setSize($$('#vs button').indexOf(b)); else est();
+  }));
+  const days = $('#days'), DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  for (let d = 1, c = 0; c < 12; d++) {
+    const dt = new Date(); dt.setDate(dt.getDate() + d); if (dt.getDay() === 0) continue;
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', c === 1);
+    b.dataset.l = DN[dt.getDay()] + ' ' + MN[dt.getMonth()] + ' ' + dt.getDate();
+    b.innerHTML = `<small>${DN[dt.getDay()]}</small><b>${dt.getDate()}</b><small>${MN[dt.getMonth()]}</small>`;
+    days.appendChild(b); c++;
+  }
+  days.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#days button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    $$('#pk button').forEach(x => x.setAttribute('aria-pressed', x.textContent === a.dataset.pick)); est();
+  }));
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const nm = $('#nm').value.trim(), wrap = $('#bookwrap');
+    $('#tk').textContent = nm ? 'Thanks, ' + nm.split(' ')[0] + '.' : 'See you soon.';
+    const rows = [['Request', 'AG-' + (2400 + Math.floor(Math.random() * 500))], ['Package', pressed('pk')], ['Vehicle', pressed('vs')], ['Day', $('#days [aria-pressed=true]').dataset.l], ['Where', pressed('wh')], ['Estimate', $('#est').textContent]];
+    const dl = $('#tdl'); dl.textContent = '';
+    rows.forEach(([a, b]) => { const dt = document.createElement('dt'); dt.textContent = a; const dd = document.createElement('dd'); dd.textContent = b; dl.append(dt, dd); });
+    wrap.classList.add('sent');
+  });
+  $('#again').addEventListener('click', () => $('#bookwrap').classList.remove('sent'));
+  est();
 })();
 </script>
-<script src="{{ASSETS}}smooth.js" defer></script>
 </body>
 </html>
