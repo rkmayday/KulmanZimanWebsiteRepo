@@ -95,25 +95,25 @@ h1.go .mark::before{transform:scaleX(1)}
 .obj .box{animation:lock 1.4s ease-in-out infinite}
 @keyframes lock{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:.55}}
 .tag{position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;display:grid;gap:0;width:max-content;justify-items:start}
-.tag>span{grid-area:1/1;display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.tag>span{grid-area:1/1;display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase}
 .tag .q{background:var(--ink);color:var(--chalk)}
 .tag .q::before{content:"";width:6px;height:6px;border-radius:50%;background:#e2483d}
-.tag .a{background:var(--lime);color:var(--ink);opacity:0;transform:translateY(6px)}
+.tag .a{background:var(--lime);color:var(--ink);visibility:hidden}
 .tag .a b{font-weight:400;background:var(--ink);color:var(--lime);padding:2px 5px;border-radius:3px}
 .obj.up .tag{top:auto;bottom:100%;margin:0 0 8px}
 .obj.rt .tag{left:auto;right:0;justify-items:end}
 .obj.done .box{animation:none}
 .obj.done .box i{border-color:var(--lime)}
-.obj.done .tag .q{opacity:0;transform:translateY(-6px)}
-.obj.done .tag .a{opacity:1;transform:none}
+.obj.done .tag .q{visibility:hidden}
+.obj.done .tag .a{visibility:visible}
 .obj.off{display:none}
 .feed{display:grid;min-height:118px}
 .feed>*{grid-area:1/1;align-self:start}
-.onshift{transition:opacity .4s}
+.onshift.off{visibility:hidden}
 .log{display:grid;gap:6px;justify-items:start}
-.log span{background:var(--paper);box-shadow:0 0 0 1px var(--line);color:var(--ink);padding:6px 10px;border-radius:7px;font-family:var(--mono);font-size:11px;letter-spacing:.02em;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.log span{background:var(--paper);box-shadow:0 0 0 1px var(--line);color:var(--ink);padding:6px 10px;border-radius:7px;font-family:var(--mono);font-size:11px;letter-spacing:.02em;visibility:hidden}
 .log span em{font-style:normal;background:var(--ink);color:var(--lime);padding:1px 4px;border-radius:3px;margin-right:4px}
-.log span.on{opacity:1;transform:none}
+.log span.on{visibility:visible}
 .count{position:absolute;right:12px;bottom:12px;z-index:3;background:var(--paper);border-radius:10px;padding:10px 12px;text-align:right}
 .count b{display:block;font-family:var(--disp);font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .count .mono{color:var(--mut);font-size:9.5px}
@@ -140,15 +140,14 @@ h1.go .mark::before{transform:scaleX(1)}
 .chores li{display:flex;align-items:baseline;gap:clamp(14px,2vw,30px);border-top:1px solid var(--line);padding:clamp(10px,1.4vw,18px) 0}
 .chores li:last-child{border-bottom:1px solid var(--line)}
 .chores .n{color:var(--mut);width:70px;flex:none}
-.chores .t{position:relative;font-family:var(--disp);font-weight:500;font-size:clamp(26px,4.4vw,72px);line-height:1.04;letter-spacing:0;transition:color .5s}
+.chores .t{position:relative;font-family:var(--disp);font-weight:500;font-size:clamp(26px,4.4vw,72px);line-height:1.04;letter-spacing:0}
 .chores .t::after{content:"";position:absolute;left:-.04em;right:-.04em;top:55%;height:.12em;background:var(--ink);transform-origin:left;transform:scaleX(var(--s,0))}
-.chores li.x .t{color:#a3a59c}
-.chores .who{margin-left:auto;align-self:center;opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.chores .who{margin-left:auto;align-self:center;visibility:hidden;display:flex;gap:8px;align-items:center;white-space:nowrap}
 .chores .who b{background:var(--lime);padding:5px 8px;border-radius:6px;font-weight:400}
-.chores li.x .who{opacity:1;transform:none}
+.chores li.x .who{visibility:visible}
 .shifts .end{font-family:var(--disp);font-weight:600;font-size:clamp(30px,3.8vw,58px);line-height:1.08;letter-spacing:0}
 @media (min-width:701px){.chores .t{white-space:nowrap}}
-@media (max-width:700px){.chores .n{width:34px}.chores .who{display:none}.chores .t::after{display:none}.chores li.x .t{color:#8f9188;text-decoration:line-through;text-decoration-thickness:.07em;text-decoration-color:var(--ink)}}
+@media (max-width:700px){.chores .n{width:34px}.chores .who{display:none}.chores .t::after{display:none}.chores li.x .t{text-decoration:line-through;text-decoration-thickness:.07em;text-decoration-color:var(--ink)}}
 
 /* ---------- agents ---------- */
 .agents{background:var(--chalk);padding:clamp(90px,11vw,150px) 0}
@@ -157,8 +156,7 @@ h1.go .mark::before{transform:scaleX(1)}
 .ahead p{max-width:420px;color:#3b3e37}
 .agrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
 .rows{border-top:1px solid var(--line)}
-.arow{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;padding:22px 0;border-bottom:1px solid var(--line);transition:opacity .35s}
-.rows.has .arow:not(.on){opacity:.42}
+.arow{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;padding:22px 0;border-bottom:1px solid var(--line)}
 .arow .n{color:var(--mut)}
 .arow h3{font-family:var(--disp);font-weight:600;font-size:clamp(30px,3.6vw,56px);line-height:1.02;letter-spacing:0}
 .arow p{grid-column:2;color:#3b3e37;font-size:16.5px;margin-top:-6px}
@@ -241,8 +239,7 @@ h1.go .mark::before{transform:scaleX(1)}
 .rule.on .sw::after{transform:translateX(22px);background:var(--ink)}
 .chat{position:sticky;top:100px;background:var(--moss);border-radius:24px;padding:22px;border:1px solid var(--lined)}
 .chat .top{display:flex;justify-content:space-between;color:#a5ab9c;padding-bottom:14px;border-bottom:1px solid var(--lined)}
-.bub{margin-top:18px;background:var(--chalk);color:var(--ink);border-radius:18px 18px 18px 4px;padding:18px 20px;max-width:92%;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
-.bub.swap{opacity:0;transform:translateY(10px)}
+.bub{margin-top:18px;background:var(--chalk);color:var(--ink);border-radius:18px 18px 18px 4px;padding:18px 20px;max-width:92%}
 .bub .who{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:var(--mut)}
 .bub .who b{background:var(--ink);color:var(--lime);padding:2px 6px;border-radius:4px;font-weight:400}
 .bub p{font-size:17px;line-height:1.45}
@@ -365,7 +362,7 @@ h1.go .mark::before{transform:scaleX(1)}
     <div class="panel" id="panel" aria-label="An example business seen the way Synthra sees it: a clothing studio where an owner is on the phone at her laptop">
       <div class="lay" id="lay">
         <canvas id="dith" aria-hidden="true"></canvas>
-        <div class="reveal" id="rv"><div class="inner" id="rvi"><img class="photo" id="photo" src="/newsamples/img/synthra/hero.webp" alt="The owner of a small clothing studio on the phone at her laptop, a rail of coats beside her" width="1200" height="675" fetchpriority="high"></div></div>
+        <div class="reveal" id="rv"><div class="inner" id="rvi"><img class="photo" id="photo" src="/newsamples/img/synthra/hero.webp" alt="The owner of a small clothing studio on the phone at her laptop, a rail of coats beside her" width="2400" height="1350" fetchpriority="high"></div></div>
         <div class="scan" id="scan"><span class="t mono" id="scant">Reading 09:14</span></div>
       </div>
       <div class="pbar mono"><span class="live">Marlo Studio, Leeds</span><span class="hide-s">Example business</span><span id="pclock">Tue 09:14</span></div>
@@ -620,7 +617,7 @@ addStage(hero, p => {
   let n = 0;
   objs.forEach(o => { const d = y > o.cy; if (d !== o.done) { o.done = d; o.el.classList.toggle('done', d); } if (d && !o.off) n++; });
   const total = objs.filter(o => !o.off).length;
-  if (n !== lastCnt) { lastCnt = n; cnt.textContent = n; cnt.parentNode.lastChild.textContent = '/' + total; const sh = Math.round(n / Math.max(1, total) * logs.length); logs.forEach((l, i) => l.classList.toggle('on', i < sh)); onshift.style.opacity = sh ? 0 : 1; }
+  if (n !== lastCnt) { lastCnt = n; cnt.textContent = n; cnt.parentNode.lastChild.textContent = '/' + total; const sh = Math.round(n / Math.max(1, total) * logs.length); logs.forEach((l, i) => l.classList.toggle('on', i < sh)); onshift.classList.toggle('off', sh > 0); }
   const mins = 14 + Math.floor(k * 26), t = `Reading 09:${String(mins).padStart(2, '0')}`; if (t !== lastT) { scant.textContent = t; lastT = t; }
 }, panelGeo);
 requestAnimationFrame(() => setTimeout(() => h1.classList.add('go'), 350));
@@ -638,7 +635,7 @@ addStage(chores, (p, y) => {
 const endMark = $('.shifts .end .mark');
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.style.setProperty('--mk', 1); }), { threshold: .8 }).observe(endMark);
 endMark.style.setProperty('--mk', RM ? 1 : 0);
-$$('.dleft .mark, .rules .mark').forEach(m => { m.style.setProperty('--mk', RM ? 1 : 0); new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) m.style.setProperty('--mk', 1); }), { threshold: .9 }).observe(m); });
+// .dleft and .rules marks sit on dark backgrounds with ink text, so their marker is always fully drawn
 
 /* ---------- agents ---------- */
 const AG = [
@@ -648,7 +645,7 @@ const AG = [
   { n: 'Inbox', d: 'Sorts the email and writes the replies.', img: 'inbox', alt: 'A designer typing at her laptop between rails of clothes', log: [['08:15', 'Sorted 41 emails into five piles'], ['08:20', 'Drafted 6 replies in your tone of voice'], ['16:40', 'Answered 8 "where is my order" emails']], rule: 'Holds anything sent after 8pm until the morning.' }
 ];
 const rows = $('#rows'), acard = $('#acard');
-const cardHTML = (a, i) => `<div class="ph">${AG.map((b, j) => `<img src="/newsamples/img/synthra/${b.img}.webp" alt="${b.alt}" width="720" height="${b.img === 'stock' ? 720 : b.img === 'ledger' ? 480 : 405}" loading="lazy" class="${j === i ? 'on' : ''}">`).join('')}<span class="lbl mono">${a.n} · on shift</span></div><div class="body"><h4>${a.n}'s Tuesday</h4><ul class="slog">${a.log.map(l => `<li><span class="mono">${l[0]}</span><span>${l[1]}</span></li>`).join('')}</ul><div class="rule"><b>Rule</b><span>${a.rule}</span></div></div>`;
+const cardHTML = (a, i) => `<div class="ph">${AG.map((b, j) => `<img src="/newsamples/img/synthra/${b.img}.webp" alt="${b.alt}" width="1700" height="${b.img === 'stock' ? 1700 : b.img === 'ledger' ? 1133 : 956}" loading="lazy" class="${j === i ? 'on' : ''}">`).join('')}<span class="lbl mono">${a.n} · on shift</span></div><div class="body"><h4>${a.n}'s Tuesday</h4><ul class="slog">${a.log.map(l => `<li><span class="mono">${l[0]}</span><span>${l[1]}</span></li>`).join('')}</ul><div class="rule"><b>Rule</b><span>${a.rule}</span></div></div>`;
 rows.innerHTML = AG.map((a, i) => `<button class="arow" type="button" data-i="${i}" aria-expanded="false"><span class="n mono">0${i + 1}</span><h3>${a.n}</h3><span class="ar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><p>${a.d}</p></button><div class="amob"><div class="acard">${cardHTML(a, i)}</div></div>`).join('');
 let curA = -1;
 function setA(i) {
@@ -695,7 +692,7 @@ function show(i, instant) {
   const r = RULES[i], m = r.on ? r.yes : r.no;
   $$('.rule', rlist).forEach((b, j) => b.classList.toggle('cur', j === i));
   const put = () => { bwho.textContent = m[0]; bmeta.textContent = m[1]; btxt.textContent = m[2]; acts.style.display = m[3] ? '' : 'none'; acts.classList.remove('done'); bub.classList.remove('swap'); };
-  if (instant) put(); else { bub.classList.add('swap'); setTimeout(put, 220); }
+  put();
 }
 rlist.addEventListener('click', e => { const b = e.target.closest('.rule'); if (!b) return; const i = +b.dataset.i; RULES[i].on = !RULES[i].on; b.classList.toggle('on', RULES[i].on); b.setAttribute('aria-checked', RULES[i].on); show(i); });
 acts.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bres.textContent = b.classList.contains('y') ? '✓ Approved. Done in the background.' : 'Declined. It will tell them politely.'; acts.classList.add('done'); });

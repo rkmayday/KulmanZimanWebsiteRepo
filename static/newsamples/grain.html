@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>GRAIN | Drop 07, Concrete Season</title>
-<meta name="description" content="GRAIN is an independent streetwear label from Rotterdam. Eleven pieces a season in 640 gsm cotton, cut in Porto. Drop 07, Concrete Season, goes live Friday 18 December at 12:00 CET.">
+<meta name="description" content="GRAIN is an independent streetwear label from Rotterdam. Eleven pieces a season in 640 gsm cotton, cut in Porto. New drops go live on Fridays at 12:00 CET, starting with Drop 07, Concrete Season.">
 <meta name="theme-color" content="#0c0c0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0b'/%3E%3Ctext x='32' y='50' font-family='Arial Black,Arial' font-weight='900' font-size='48' text-anchor='middle' fill='%23d4ff2a'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,14 +53,12 @@ button{cursor:pointer}
 .hero .conc{position:absolute;inset:-4%;background:url(/newsamples/img/grain/concrete.webp) center/cover;will-change:transform}
 .hero .conc::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%, transparent, rgba(12,12,11,.65))}
 .fig{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1200/1500;transform-origin:50% 100%;will-change:transform}
-.fig img{position:absolute;inset:0;width:100%;height:100%}
+.fig img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:stand 1.8s cubic-bezier(.2,.7,.1,1) both}
+@keyframes stand{from{transform:translate3d(0,4%,0) scale(1.05)}to{transform:none}}
 .word{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .half{position:relative;overflow:hidden;will-change:transform}
 .half span{display:block;font-family:var(--disp);font-weight:900;color:var(--acid);line-height:1;white-space:nowrap;letter-spacing:0}
-.slit{position:absolute;left:var(--pad);right:var(--pad);top:50%;height:20px;margin-top:-10px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,28px);opacity:0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);white-space:nowrap;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.slit::before,.slit::after{content:"";flex:1;height:1px;background:var(--acid);opacity:.9}
-.slit .lbl{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);background:var(--ink);padding:8px 16px;border:1px solid var(--acid)}
-.slit i{font-style:normal;color:var(--acid)}
+.slit{position:absolute;left:var(--pad);right:var(--pad);top:50%;height:2px;margin-top:-1px;background:var(--acid);transform:scaleX(0);pointer-events:none}
 .hud{position:absolute;inset:0;pointer-events:none}
 .hud > *{position:absolute;pointer-events:auto}
 .hud .tl{top:76px;left:var(--pad);line-height:1.8;display:flex;flex-direction:column}
@@ -83,7 +81,6 @@ button{cursor:pointer}
 .cross{position:absolute;width:14px;height:14px;pointer-events:none}
 .cross::before,.cross::after{content:"";position:absolute;background:var(--bone);opacity:.7}
 .cross::before{left:6px;top:0;width:1px;height:14px}.cross::after{top:6px;left:0;height:1px;width:14px}
-#dev{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 /* marquee */
 .tape{position:relative;height:clamp(150px,16vw,220px);background:var(--ink);overflow:hidden}
@@ -92,7 +89,7 @@ button{cursor:pointer}
 .band span{font-family:var(--disp);font-weight:900;font-size:clamp(36px,4.6vw,66px);line-height:1;text-transform:uppercase;padding:.16em .3em;display:inline-flex;align-items:center;gap:.6em}
 .band span::after{content:"";width:.22em;height:.22em;background:currentColor;transform:rotate(45deg)}
 .b1{top:16%;background:var(--acid);color:var(--ink);transform:rotate(-2.2deg)}
-.b2{top:52%;background:var(--ink);color:transparent;-webkit-text-stroke:1.2px var(--bone);transform:rotate(1.6deg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.b2{top:52%;background:var(--coal);color:var(--bone);transform:rotate(1.6deg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .b2 span::after{background:var(--bone)}
 .b2 .run{animation-direction:reverse;animation-duration:46s}
 @keyframes run{to{transform:translateX(-50%)}}
@@ -103,9 +100,7 @@ button{cursor:pointer}
 .mani .lab{display:flex;flex-direction:column;gap:6px;color:var(--dim)}
 .mani .lab b{color:var(--acid);font-weight:500}
 .say{font-family:var(--disp);font-weight:800;font-size:clamp(38px,5.2vw,84px);line-height:1;text-transform:uppercase;letter-spacing:0}
-.say .w{color:rgba(232,230,223,.16);transition:color .3s}
-.say .w.on{color:var(--bone)}
-.say .w.on.hl{color:var(--acid)}
+.say .hl{color:var(--acid)}
 .rules{grid-column:2;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
 .rules div{padding:20px 20px 0 0}
 .rules div + div{padding-left:20px;border-left:1px solid var(--line)}
@@ -196,10 +191,18 @@ button{cursor:pointer}
 .join input::placeholder{color:rgba(232,230,223,.45)}
 .join .btn{padding:0 22px}
 .join .ok{position:absolute;inset:-1px;background:var(--acid);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
-.join .ok span{opacity:0;transition:opacity .3s .45s}
+.join .ok span{visibility:hidden;transition:visibility 0s .5s}
 .join.sent .ok{transform:none}
-.join.sent .ok span{opacity:1}
+.join.sent .ok span{visibility:visible}
 .drop .note{margin-top:16px;color:var(--dim)}
+.livebox{display:none}
+.drop.live .clock,.drop.live .when,.drop.live .lab{display:none}
+.drop.live .livebox{display:flex;flex-direction:column;align-items:center;gap:22px;margin-bottom:46px}
+.livebox b{font-family:var(--disp);font-weight:900;font-size:clamp(76px,13vw,220px);line-height:.92;text-transform:uppercase;color:var(--acid)}
+.livebox b i{font-style:normal;color:var(--bone);display:block}
+.livebox .mono{color:var(--bone)}
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acid);margin-right:10px;vertical-align:1px;animation:ld 1.2s infinite}
+@keyframes ld{50%{transform:scale(.55)}}
 
 footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 .fw{font-family:var(--disp);font-weight:900;line-height:.9;text-transform:uppercase;white-space:nowrap;color:var(--bone);text-align:center;padding-top:.04em}
@@ -231,7 +234,6 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .pcd span{display:none}
   .pcd b{font-family:var(--mono);font-weight:500;font-size:15px;line-height:1.2;color:var(--acid);letter-spacing:.02em;font-variant-numeric:tabular-nums}
   .pcd::before{content:"Drops in";font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
-  .slit .cs,.slit .x1{display:none}
   .look .hd{flex-wrap:wrap}
   .look .sub{order:3;width:100%;color:var(--dim);font-size:15px}
   .hud .tl{right:auto;display:flex;flex-direction:column;line-height:1.7}
@@ -242,8 +244,7 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .hud .br{display:none}
   .mob{display:flex!important;gap:8px;margin-top:16px}
   .mob .btn{flex:1;padding:14px 10px}
-  .slit{font-size:10px;letter-spacing:.1em;gap:8px;left:12px;right:12px}
-  .slit .lbl{padding:7px 10px;gap:8px}
+  .slit{left:12px;right:12px}
   .tape{height:150px}
   .look{height:auto}
   .look .pin{position:relative;height:auto}
@@ -279,8 +280,7 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .look{height:auto}.look .pin{position:relative;height:auto}
   .reel{overflow-x:auto}
   .band .run{animation:none}
-  .say .w{color:var(--bone)}
-  #dev{display:none}
+  .fig img{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -301,18 +301,17 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
       <span class="half top" aria-hidden="true"><span>GRAIN</span></span>
       <span class="half bot" aria-hidden="true"><span>GRAIN</span></span>
     </h1>
+    <div class="slit" id="slit" aria-hidden="true"></div>
     <div class="fig" id="fig"><img src="/newsamples/img/grain/man.webp" alt="A model in a sculpted black denim top and sunglasses, hands in his pockets" width="1200" height="1500"></div>
-    <div class="slit" id="slit" aria-hidden="true"><span class="lbl"><span>Drop 07</span><span class="x x1"><i>/</i></span><span class="cs">Concrete Season</span><span class="x"><i>/</i></span><span>Fri 18.12 / 12:00 CET</span></span></div>
     <div class="hud">
       <div class="tl mono"><span>Drop <b>07</b> / Concrete Season</span><span>11 pieces / no restocks</span></div>
-      <div class="pcd"><span class="mono">Drops Fri 18.12 / 12:00 CET</span><b id="pcd">00:00:00:00</b></div>
+      <div class="pcd"><span class="mono" id="pcdl">Next drop</span><b id="pcd">--:--:--:--</b></div>
       <div class="tr mono"><span>GRN.AW26.07</span><br><span>Rotterdam / Porto</span></div>
       <div class="bl"><p>Heavy cotton. Cut in Porto. Gone when it's gone.</p><small class="mono">Shot on concrete, Keilehaven, Rotterdam</small>
         <div class="mob"><a class="btn" href="#drop"><span>Notify me</span></a><a class="btn line" href="#lookbook"><span>Lookbook</span></a></div></div>
-      <div class="br"><div class="mini"><span>Drops in</span><b id="mini">00:00:00:00</b></div><div style="display:flex;gap:8px"><a class="btn line" href="#lookbook"><span>See the lookbook</span></a><a class="btn" href="#drop"><span>Notify me</span></a></div></div>
+      <div class="br"><div class="mini"><span id="minil">Drops in</span><b id="mini">--:--:--:--</b></div><div style="display:flex;gap:8px"><a class="btn line" href="#lookbook"><span>See the lookbook</span></a><a class="btn" href="#drop"><span>Notify me</span></a></div></div>
       <i class="cross" style="left:calc(var(--pad) - 7px);top:56%"></i><i class="cross" style="right:calc(var(--pad) - 7px);top:56%"></i>
     </div>
-    <canvas id="dev" aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -368,14 +367,15 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 
 <section class="drop" id="drop" aria-label="Drop countdown">
   <div class="bg" id="dropbg"></div>
-  <p class="lab mono">Drop 07 / Concrete Season goes live in</p>
+  <p class="lab mono" id="droplab">Drop 07 / Concrete Season goes live in</p>
+  <div class="livebox" id="livebox"><span class="mono"><i class="livedot"></i><span id="liven">Drop 07 / Concrete Season</span></span><b>Drop is<i>live.</i></b><a class="btn" href="#lookbook"><span>Shop the drop</span></a><span class="mono" style="color:var(--dim)" id="liveuntil">Open until Sunday 12:00 CET or until it sells out</span></div>
   <div class="clock" aria-live="off">
-    <div><b id="dd">00</b><span>Days</span></div><div class="c">:</div>
-    <div><b id="dh">00</b><span>Hours</span></div><div class="c">:</div>
-    <div><b id="dm">00</b><span>Min</span></div><div class="c">:</div>
-    <div><b id="ds">00</b><span>Sec</span></div>
+    <div><b id="dd">--</b><span>Days</span></div><div class="c">:</div>
+    <div><b id="dh">--</b><span>Hours</span></div><div class="c">:</div>
+    <div><b id="dm">--</b><span>Min</span></div><div class="c">:</div>
+    <div><b id="ds">--</b><span>Sec</span></div>
   </div>
-  <h2>Friday 18 December, 12:00 CET. The list gets the link ten minutes early.</h2>
+  <h2 class="when" id="when">Friday 18 December, 12:00 CET. The list gets the link ten minutes early.</h2>
   <form class="join" id="join" novalidate>
     <label for="em" class="mono" style="position:absolute;left:-9999px">Email</label>
     <input id="em" type="email" placeholder="you@email.com" autocomplete="email" required>
@@ -409,8 +409,37 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 let vh = innerHeight, vw = innerWidth, lastW = vw;
 document.documentElement.style.setProperty('--vh', vh / 100 + 'px');
 
+/* drop schedule: Drop 07 is Friday 18 December 2026, 12:00 in Amsterdam; then a drop every Friday at 12:00.
+   A drop stays live for 48 hours, then the clock rolls to the next Friday. Computed live from the clock, never negative. */
+const TZ = 'Europe/Amsterdam', FIRST = Date.UTC(2026, 11, 18, 11, 0, 0), WEEK = 6048e5, LIVE = 48 * 36e5;
+const p2 = n => String(n).padStart(2, '0');
+let zfmt = null; try { zfmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); } catch (e) {}
+function offAt(t) { // Amsterdam UTC offset in ms at instant t (CET 1 h, CEST 2 h)
+  if (!zfmt) return 36e5;
+  try { const q = {}; zfmt.formatToParts(new Date(t)).forEach(x => q[x.type] = +x.value);
+    const o = Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute, q.second) - Math.floor(t / 1000) * 1000;
+    return isFinite(o) && Math.abs(o) < 864e5 ? o : 36e5; } catch (e) { return 36e5; }
+}
+function dropAt(n) { // instant of drop n (n >= 7): Friday 12:00 local time, n - 7 weeks after Drop 07
+  const d = new Date(FIRST + (n - 7) * WEEK + 36e5);
+  const noon = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12);
+  let t = noon - offAt(noon - 36e5); t = noon - offAt(t); return t;
+}
+function dropState(now) {
+  if (!(now >= FIRST)) return { live: false, n: 7, t: FIRST };
+  let n = 7 + Math.floor((now - FIRST + 72e5) / WEEK), t = dropAt(n);   // +2 h covers summer time, when drops land an hour earlier in UTC
+  if (t > now && n > 7) { n--; t = dropAt(n); }
+  if (now - t < LIVE) return { live: true, n, t };
+  const nt = dropAt(n + 1);
+  return nt > now ? { live: false, n: n + 1, t: nt } : { live: true, n: n + 1, t: nt };
+}
+const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const local = t => { const o = offAt(t), d = new Date(t + o); return { d, zone: o > 36e5 ? 'CEST' : 'CET' }; };
+const dropName = n => 'Drop ' + p2(n) + (n === 7 ? ' / Concrete Season' : '');
+
 /* marquee content */
-const t1 = ['Drop 07', 'Concrete Season', '11 pieces', 'No restocks', 'Fri 18.12 / 12:00 CET', '640 gsm'];
+const L0 = local(dropState(Date.now()).t);
+const t1 = ['Drop 07', 'Concrete Season', '11 pieces', 'No restocks', `Fridays / 12:00 ${L0.zone}`, '640 gsm'];
 const t2 = ['Cut in Porto', 'Heavy cotton', 'Made once', 'Run of 300', 'Rotterdam'];
 document.querySelectorAll('.band .run').forEach((r, i) => { const arr = i ? t2 : t1; const one = arr.map(x => `<span>${x}</span>`).join(''); r.innerHTML = one + one + one + one; });
 const tape = $('#tape');
@@ -469,30 +498,40 @@ padd.addEventListener('click', () => { addToBag(padd, 'GRN-07-01 / ' + pcol + ' 
 const join = $('#join');
 join.addEventListener('submit', e => { e.preventDefault(); const v = $('#em').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('#em').focus(); join.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; } join.classList.add('sent'); });
 
-/* countdown */
-const DROP = Date.UTC(2026, 11, 18, 11, 0, 0);
-const el = { pcd: $('#pcd'), d: $('#dd'), h: $('#dh'), m: $('#dm'), s: $('#ds'), mini: $('#mini') };
-const p2 = n => String(n).padStart(2, '0');
+/* countdown: always to the next drop; flips to a live state at zero, rolls on after the live window */
+const el = { pcd: $('#pcd'), pcdl: $('#pcdl'), d: $('#dd'), h: $('#dh'), m: $('#dm'), s: $('#ds'), mini: $('#mini'), minil: $('#minil'), lab: $('#droplab'), when: $('#when'), drop: $('#drop'), liven: $('#liven'), until: $('#liveuntil') };
+let lastKey = '';
 function tick() {
-  let ms = Math.max(0, DROP - Date.now());
-  const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); ms -= m * 6e4; const s = Math.floor(ms / 1e3);
-  el.d.textContent = p2(d); el.h.textContent = p2(h); el.m.textContent = p2(m); el.s.textContent = p2(s);
-  el.mini.textContent = el.pcd.textContent = `${p2(d)}:${p2(h)}:${p2(m)}:${p2(s)}`;
-}
-tick(); setInterval(tick, 1000);
-
-/* manifesto split */
-const say = $('#say');
-(function split(node, hl) {
-  for (const n of [...node.childNodes]) {
-    if (n.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t)); else { const s = document.createElement('span'); s.className = 'w' + (hl ? ' hl' : ''); s.textContent = t; frag.appendChild(s); } });
-      n.replaceWith(frag);
-    } else if (n.nodeType === 1) split(n, n.classList.contains('hl'));
+  const now = Date.now(), st = dropState(now);
+  const key = (st.live ? 'L' : 'C') + st.n;
+  if (key !== lastKey) {
+    lastKey = key;
+    el.drop.classList.toggle('live', st.live);
+    if (st.live) {
+      const e = local(st.t + LIVE);
+      el.liven.textContent = dropName(st.n);
+      el.until.textContent = `Open until ${DAYN[e.d.getUTCDay()]} ${p2(e.d.getUTCHours())}:00 ${e.zone}, or until it sells out`;
+      el.lab.textContent = dropName(st.n) + ' is live now';
+      el.minil.textContent = dropName(st.n).split(' / ')[0];
+      el.mini.textContent = el.pcd.textContent = 'Live now';
+      el.pcdl.textContent = 'Drop ' + p2(st.n);
+    } else {
+      const L = local(st.t);
+      el.lab.textContent = dropName(st.n) + ' goes live in';
+      el.when.textContent = `${DAYN[L.d.getUTCDay()]} ${L.d.getUTCDate()} ${MON[L.d.getUTCMonth()]}, ${p2(L.d.getUTCHours())}:${p2(L.d.getUTCMinutes())} ${L.zone}. The list gets the link ten minutes early.`;
+      el.minil.textContent = 'Drop ' + p2(st.n) + ' in';
+      el.pcdl.textContent = 'Drop ' + p2(st.n) + ' in';
+    }
   }
-})(say, false);
-const words = [...say.querySelectorAll('.w')];
+  if (!st.live) {
+    let sec = Math.max(0, Math.ceil((st.t - now) / 1000));
+    const d = Math.floor(sec / 86400); sec -= d * 86400; const h = Math.floor(sec / 3600); sec -= h * 3600; const m = Math.floor(sec / 60); sec -= m * 60;
+    el.d.textContent = p2(d); el.h.textContent = p2(h); el.m.textContent = p2(m); el.s.textContent = p2(sec);
+    el.mini.textContent = el.pcd.textContent = `${p2(d)}:${p2(h)}:${p2(m)}:${p2(sec)}`;
+  }
+  setTimeout(tick, 1000 - (Date.now() % 1000) + 8);
+}
+tick();
 
 /* hero layout */
 const hero = $('#hero'), fig = $('#fig'), word = $('#word'), halves = [...word.querySelectorAll('.half')], slit = $('#slit'), conc = $('#conc');
@@ -526,59 +565,6 @@ function layoutHero() {
   W.fs = fs; W.half = half;
 }
 
-/* develop shader (the signature) */
-const dev = $('#dev');
-let gl = null, uni = {}, devP = 0, devStart = 0, devDone = false;
-function initDev() {
-  if (RM) { dev.remove(); return; }
-  try { gl = dev.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) {}
-  if (!gl) { dev.remove(); return; }
-  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision mediump float;varying vec2 v;uniform vec2 uRes;uniform float uP,uTime,uCell,uFig;
-  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  void main(){
-    vec2 fc=v*uRes; vec2 cell=floor(fc/uCell);
-    float g=h(cell);
-    vec2 q=fc/uRes.y;
-    float clump=n(q*6.)*.6+n(q*17.)*.4;
-    float dc=length((v-vec2(.5,.62))*vec2(uRes.x/uRes.y,1.));
-    float field=g*.45+clump*.4+dc*.35*uFig;
-    float th=uP*1.35-.12;
-    float undev=step(th,field);
-    float edge=(1.-smoothstep(0.,.06,abs(field-th)))*step(.55,h(cell+7.3));
-    float residue=step(.985,h(cell+floor(uTime*24.)))*.18*(1.-undev);
-    vec3 col=mix(vec3(.047),vec3(.83,1.,.165),edge);
-    float a=max(undev,edge*step(.02,uP)*(1.-step(1.,uP)));
-    a=max(a,residue);
-    col=mix(col,vec3(.91,.9,.87),residue*(1.-undev)*(1.-edge)/max(a,.001)*.6);
-    gl_FragColor=vec4(col*a,a);
-  }`;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-  try {
-    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uP', 'uTime', 'uCell', 'uFig'].forEach(k => uni[k] = gl.getUniformLocation(pr, k));
-  } catch (e) { gl = null; dev.remove(); return; }
-  sizeDev();
-}
-function sizeDev() {
-  if (!gl) return;
-  const phone = vw < 700;
-  const dpr = phone ? 1 : Math.min(devicePixelRatio || 1, 1.5);
-  dev.width = Math.round(vw * dpr); dev.height = Math.round(vh * dpr);
-  gl.viewport(0, 0, dev.width, dev.height);
-  gl.uniform2f(uni.uRes, dev.width, dev.height);
-  gl.uniform1f(uni.uCell, Math.max(2, Math.round(2.5 * dpr)));
-  gl.uniform1f(uni.uFig, 1);
-}
-function drawDev(p, time) {
-  gl.uniform1f(uni.uP, p); gl.uniform1f(uni.uTime, time);
-  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-}
-
 /* measure */
 const offTop = e => { let t = 0; while (e) { t += e.offsetTop; e = e.offsetParent; } return t; };
 const M = {};
@@ -590,59 +576,42 @@ function measure() {
   layoutHero();
   M.hero = { top: offTop(hero), h: hero.offsetHeight };
   M.look = { top: offTop(look), h: look.offsetHeight, tw: reel.scrollWidth, pinned: getComputedStyle(look.querySelector('.pin')).position === 'sticky' && vw >= 700 };
-  M.say = { top: offTop(say), h: say.offsetHeight };
   M.drop = { top: offTop(dropbg.parentNode) };
   hero.dataset.stopY = Math.round(M.hero.top + M.hero.h - vh);
   fwEl.style.fontSize = '100px'; fwEl.style.fontSize = (100 * fwEl.parentNode.clientWidth / fwEl.offsetWidth * .99) + 'px';
-  sizeDev();
-  dirty = true;
+  dirty = true; kick();
 }
 hero.__refreshStop = () => { hero.dataset.stopY = Math.round(offTop(hero) + hero.offsetHeight - innerHeight); };
 
-/* loop */
-let dirty = true, cur = 0, heroVis = true, solid = false, lastIdx = -1;
+/* loop: one rAF, only while the page scrolls or the eased hero is still settling */
+let dirty = true, cur = 0, heroVis = true, solid = false, lastIdx = -1, raf = 0;
+const kick = () => { if (!raf) raf = requestAnimationFrame(render); };
 new IntersectionObserver(es => es.forEach(e => heroVis = e.isIntersecting)).observe(hero);
-addEventListener('scroll', () => dirty = true, { passive: true });
+addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
 new ResizeObserver(() => measure()).observe(document.body);
-function render(now) {
-  // develop
-  if (gl && !devDone) {
-    if (!devStart) devStart = now;
-    const p = clamp((now - devStart - 250) / 2000, 0, 1);
-    devP = p < 1 ? p : 1;
-    drawDev(devP === 1 ? 1.2 : 0.02 + devP * .98, now / 1000);
-    if (devP === 1) { devDone = true; drawDev(1.2, 0); if (vw < 700) dev.style.display = 'none'; }
-  } else if (gl && devDone && heroVis && vw >= 700) {
-    drawDev(1.2, now / 1000); // faint live grain residue on computers
-  }
+function render() {
+  raf = 0;
   const y = scrollY;
   const hp = clamp((y - M.hero.top) / (M.hero.h - vh), 0, 1);
   cur = coarse ? hp : cur + (hp - cur) * .12;
   const moving = Math.abs(hp - cur) > 1e-4;
+  if (!moving) cur = hp;
   if (dirty || moving) {
     if (heroVis) {
       const t = ease(cur);
       const dy = t * W.gap;
       if (W.phone) halves[1].style.transform = `translate3d(0,${dy.toFixed(2)}px,0)`;
       else halves[0].style.transform = `translate3d(0,${(-dy).toFixed(2)}px,0)`;
-      const so2 = seg(cur, .45, .9);
-      slit.style.opacity = so2.toFixed(3);
-      slit.style.transform = `scaleX(${(.92 + so2 * .08).toFixed(4)})`;
+      slit.style.transform = `scaleX(${ease(seg(cur, .35, .9)).toFixed(4)})`;
       const s = 1 + cur * (W.phone ? .05 : .02);
-      const fy = 0;
-      fig.style.transform = `translate3d(0,${fy}vh,0) scale(${s.toFixed(4)})`;
+      fig.style.transform = `scale(${s.toFixed(4)})`;
       conc.style.transform = `translate3d(0,${(cur * -3).toFixed(2)}vh,0) scale(${(1.06 - cur * .06).toFixed(4)})`;
     }
-    // manifesto
-    const sp = clamp((y + vh * .75 - M.say.top) / (M.say.h + vh * .15), 0, 1);
-    const n = Math.round(sp * words.length);
-    for (let i = 0; i < words.length; i++) { const on = i < n; if (words[i]._on !== on) { words[i]._on = on; words[i].classList.toggle('on', on); } }
     // lookbook
     if (M.look.pinned) {
       const lp = clamp((y - M.look.top) / (M.look.h - vh), 0, 1);
       const travel = Math.max(0, M.look.tw - vw);
-      const e2 = lp;
-      reel.style.transform = `translate3d(${(-e2 * travel).toFixed(1)}px,0,0)`;
+      reel.style.transform = `translate3d(${(-lp * travel).toFixed(1)}px,0,0)`;
       lprog.style.transform = `scaleX(${lp.toFixed(4)})`;
       const idx = clamp(Math.round(lp * 6) + 1, 1, 7);
       if (idx !== lastIdx) { lastIdx = idx; lnum.textContent = p2(idx) + ' / 07'; }
@@ -652,7 +621,7 @@ function render(now) {
     if (so !== solid) { solid = so; nav.classList.toggle('solid', so); }
     dirty = false;
   }
-  requestAnimationFrame(render);
+  if (moving) kick();
 }
 /* phone lookbook counter from native horizontal scroll */
 reel.addEventListener('scroll', () => {
@@ -663,10 +632,9 @@ reel.addEventListener('scroll', () => {
 }, { passive: true });
 
 function start() {
-  initDev();
   measure();
-  if (RM) { words.forEach(w => w.classList.add('on')); slit.style.opacity = 1; if (W.phone) halves[1].style.transform = `translateY(${W.gap}px)`; else halves[0].style.transform = `translateY(${-W.gap}px)`; return; }
-  requestAnimationFrame(render);
+  if (RM) { slit.style.transform = 'none'; if (W.phone) halves[1].style.transform = `translateY(${W.gap}px)`; else halves[0].style.transform = `translateY(${-W.gap}px)`; return; }
+  kick();
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 start();

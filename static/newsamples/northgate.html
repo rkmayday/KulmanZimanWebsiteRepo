@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/newsamples/img/northgate/hero.webp" imagesrcset="/newsamples/img/northgate/hero-s.webp 1000w, /newsamples/img/northgate/hero.webp 2000w" imagesizes="100vw">
+<link rel="preload" as="image" href="/newsamples/img/northgate/hero.webp" media="(min-width: 821px), (orientation: landscape)">
+<link rel="preload" as="image" href="/newsamples/img/northgate/hero-m.webp" media="(max-width: 820px) and (orientation: portrait)">
 <style>
 :root{
   --ivory:#f3eee4; --ivory2:#e9e2d3; --ivory3:#ddd4c1; --ink:#22251c; --muted:#6c695c; --olive:#2b3021; --mid:#1c2018;
@@ -35,7 +36,6 @@ button,input,select{font:inherit;color:inherit}
 .nav{position:fixed;left:0;right:0;top:0;z-index:60;height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);color:var(--ivory);transition:color .5s,background .5s,border-color .5s;border-bottom:1px solid transparent}
 .nav.dark{color:var(--ink)}
 .nav ul{transition:opacity .6s}
-.nav.gated ul{opacity:0;pointer-events:none}
 .nav.solid{background:rgba(243,238,228,.95);color:var(--ink);border-color:rgba(180,143,85,.35)}
 .logo{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:.32em;display:flex;align-items:center;gap:14px}
 .logo i{display:inline-block;width:18px;height:22px;border:1px solid currentColor;position:relative;opacity:.9}
@@ -51,61 +51,32 @@ button,input,select{font:inherit;color:inherit}
 .btn:hover::before{transform:none}
 .btn.solid{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
 
-/* ---------- hero: the gate ---------- */
-.hero{position:relative;height:calc(var(--vh) * 230);background:var(--mid)}
-.hero .pin{position:sticky;top:0;height:calc(var(--vh) * 100);overflow:clip}
-.hphoto{position:absolute;inset:0;transform-origin:50% 62%;will-change:transform}
-.hphoto .kb{position:absolute;inset:0;animation:kb 7s cubic-bezier(.2,.7,.2,1) both}
-.hphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-@keyframes kb{from{transform:scale(1.1)}to{transform:none}}
-.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,24,30,.3) 0%,rgba(28,24,30,.06) 30%,rgba(28,32,24,0) 55%,rgba(20,24,16,.58) 100%);pointer-events:none}
-.hcopy{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 6vh);color:var(--ivory);text-shadow:0 2px 24px rgba(30,20,20,.25)}
-.hcopy .eyebrow{display:flex;align-items:center;gap:16px;color:var(--ivory)}
+/* ---------- hero: the shutters open on the view ---------- */
+.hero{position:relative;height:calc(var(--vh) * 200);background:var(--mid)}
+.hero .pin{position:sticky;top:0;height:calc(var(--vh) * 100);overflow:clip;background:var(--mid)}
+.hphoto{position:absolute;inset:0;transform-origin:52% 46%;will-change:transform}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,16,.42) 0%,rgba(20,22,16,0) 22%,rgba(20,22,16,0) 46%,rgba(18,20,14,.5) 70%,rgba(16,18,12,.82) 100%);pointer-events:none}
+.shut{position:absolute;inset:0;pointer-events:none}
+.shut i{position:absolute;left:0;top:0;height:100%;background:var(--mid);transform-origin:0 0;will-change:transform}
+.shut i.sd{width:100%}
+.shut.done i{visibility:hidden;will-change:auto}
+.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;color:var(--ivory);z-index:3}
+.hcopy{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px 40px;padding-bottom:30px}
+.hcopy .eyebrow{grid-column:1/-1;display:flex;align-items:center;gap:16px;color:var(--gold2)}
 .hcopy .eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
-.hcopy h1{font-family:var(--serif);font-weight:300;font-size:clamp(54px,7.4vw,128px);line-height:1.0;letter-spacing:0;margin-top:22px;color:var(--ivory)}
+.hcopy h1{font-family:var(--serif);font-weight:300;font-size:min(7.2vw,13.4vh,124px);line-height:1.0;letter-spacing:0;color:var(--ivory);text-shadow:0 2px 30px rgba(12,14,10,.35)}
 .hcopy h1 .ln{display:block}
 .hcopy h1 em{font-style:italic;font-weight:300;color:#f1d9a6}
-.hbar{position:absolute;left:var(--pad);right:var(--pad);bottom:32px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;color:var(--ivory);border-top:1px solid rgba(211,182,124,.6);padding-top:18px}
+.hcopy .note{max-width:21em;font-size:15px;line-height:1.55;color:rgba(243,238,228,.86);padding-bottom:.9em}
+.hbar{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;border-top:1px solid rgba(211,182,124,.6);padding-top:18px}
 .hbar .facts{display:flex;gap:46px}
 .hbar .facts div{display:flex;flex-direction:column;gap:4px}
 .hbar .facts .eyebrow{font-size:10px;color:var(--gold2)}
 .hbar .facts p{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.1}
 .hbar .btn{color:var(--ivory)}
-.hcopy .ln,.hcopy .eyebrow,.hbar{will-change:transform,opacity}
-
-.gate{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 50%;pointer-events:none;z-index:5}
-.door{position:absolute;top:0;bottom:0;width:50.2%;transform-style:flat;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.door.l{left:0;transform-origin:0 50%}
-.door.r{right:0;transform-origin:100% 50%}
-.door .in{position:absolute;inset:0;background:linear-gradient(90deg,#20251a,#2a3021 60%,#2e3424);animation:part 1.9s .35s cubic-bezier(.65,0,.25,1) both}
-.door.r .in{background:linear-gradient(270deg,#20251a,#2a3021 60%,#2e3424)}
-.door.l .in{--x:-1.7vw}.door.r .in{--x:1.7vw}
-@keyframes part{from{transform:none}to{transform:translate3d(var(--x),0,0)}}
-.door .mould{position:absolute;border:1px solid var(--hair)}
-.door .m1{left:9%;right:9%;top:14%;height:25%}
-.door .m2{left:9%;right:9%;top:61%;bottom:10%}
-.door .glow{position:absolute;top:0;bottom:0;width:34%;pointer-events:none}
-.door.l .glow{right:0;background:linear-gradient(270deg,rgba(226,196,140,.2),rgba(226,196,140,.05) 30%,transparent)}
-.door.r .glow{left:0;background:linear-gradient(90deg,rgba(226,196,140,.2),rgba(226,196,140,.05) 30%,transparent)}
-.door .rule{display:none}
-.door.l .rule{left:9%}.door.r .rule{right:9%}
-.door .m1::after,.door .m2::after{content:"";position:absolute;inset:14px;border:1px solid rgba(180,143,85,.28)}
-.door .pull{display:none}
-.door.l .pull{right:3.2%}.door.r .pull{left:3.2%}
-.door .edge{position:absolute;top:0;bottom:0;width:1px;background:var(--gold);opacity:.7}
-.door.l .edge{right:0}.door.r .edge{left:0}
-.door .wm{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--serif);font-weight:400;color:var(--gold2);font-size:min(9.6vw,170px);letter-spacing:.14em;line-height:1;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.door.l .wm{right:8%;margin-right:-.14em}
-.door.r .wm{left:8%}
-.door .lab{position:absolute;bottom:4.2%;color:rgba(211,182,124,.85)}
-.door.l .lab{left:9%}.door.r .lab{right:9%;text-align:right}
-.door .top{position:absolute;top:calc(var(--nav) + 8px);color:rgba(211,182,124,.7)}
-.door.l .top{left:9%}.door.r .top{right:9%}
-.door .dk{position:absolute;inset:0;background:#0d0f0a;opacity:0}
-.cue{position:absolute;left:50%;bottom:4.2%;transform:translateX(-50%);z-index:6;color:var(--ivory);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s;text-shadow:0 1px 10px rgba(0,0,0,.4)}
-.cue i{width:1px;height:34px;background:linear-gradient(var(--gold2),transparent);transform-origin:top;animation:cue 2.2s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-.cue.off{opacity:0}
+.hcopy .mob{display:none}
+.hmeta{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 12px);display:flex;justify-content:space-between;color:rgba(243,238,228,.78);z-index:3;font-size:10px}
 
 /* ---------- intro ---------- */
 .intro{padding:170px 0 150px;position:relative}
@@ -117,8 +88,6 @@ button,input,select{font:inherit;color:inherit}
 .intro .cols div{border-top:1px solid var(--hair);padding-top:20px}
 .intro .cols h4{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.15}
 .intro .cols p{margin-top:10px;color:var(--muted);font-size:15.5px}
-.rv{opacity:0;transform:translate3d(0,30px,0);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
 
 /* ---------- featured: Larkspur House ---------- */
 .feat{height:calc(var(--vh) * 560);background:var(--mid);color:var(--ivory)}
@@ -130,9 +99,7 @@ button,input,select{font:inherit;color:inherit}
 .fstage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,20,14,.35),transparent 22%,transparent 70%,rgba(17,20,14,.55));pointer-events:none}
 .froom{position:absolute;left:34px;bottom:30px;right:34px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .froom .nm{position:relative;height:1.15em;font-family:var(--serif);font-size:clamp(30px,2.8vw,46px);font-weight:300;font-style:italic;flex:1}
-.froom .nm span{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;transform:translateY(40%);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.froom .nm span.on{opacity:1;transform:none}
-.froom .nm span.out{transform:translateY(-40%)}
+.froom .nm span{position:absolute;left:0;bottom:0;white-space:nowrap}
 .froom .ct{font-size:11px;letter-spacing:.22em;color:var(--gold2)}
 .ftop{position:absolute;left:34px;right:34px;top:calc(var(--nav) + 4px);z-index:2;display:flex;justify-content:space-between;color:rgba(243,238,228,.8)}
 .ledger{display:flex;flex-direction:column;padding:calc(var(--nav) + 26px) var(--pad) 34px 54px;min-height:0;position:relative}
@@ -158,9 +125,8 @@ button,input,select{font:inherit;color:inherit}
 .odo .c{display:inline-block;width:.24em}
 .odo small{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:0 0 .9em 16px}
 .rooms{list-style:none;margin-top:14px;border-top:1px solid rgba(180,143,85,.3)}
-.rooms li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid rgba(180,143,85,.18);font-size:15.5px;color:rgba(243,238,228,.42);transition:color .5s}
+.rooms li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid rgba(180,143,85,.18);font-size:15.5px;color:var(--ivory)}
 .rooms li span:first-child{font-size:11px;letter-spacing:.12em;padding-top:2px}
-.rooms li.on{color:rgba(243,238,228,.92)}
 .rooms li.on span:first-child{color:var(--gold2)}
 .rooms li.cur span:nth-child(2)::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold2);margin-left:10px;vertical-align:middle}
 
@@ -197,14 +163,13 @@ button,input,select{font:inherit;color:inherit}
 .coast h2 em{font-style:italic;color:#8a6a33}
 .coast .lede{margin-top:20px;max-width:30em;color:var(--muted);font-size:16px}
 .towns{margin-top:54px;border-top:1px solid var(--hair)}
-.town{display:grid;grid-template-columns:48px 1fr auto;gap:0 16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);cursor:pointer;outline:none}
+.town{display:grid;grid-template-columns:48px 1fr auto;gap:0 16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--hair);cursor:pointer;outline:none}
 .town .n{font-size:11px;letter-spacing:.18em;color:var(--muted)}
-.town h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.7vw,44px);line-height:1.05;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .4s;color:rgba(43,48,33,.45)}
+.town h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.7vw,44px);line-height:1.05;transition:transform .6s cubic-bezier(.2,.8,.2,1);color:var(--olive)}
 .town .dr{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.town p{grid-column:2/4;max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:15.5px;transition:opacity .5s}
+.town p{grid-column:2/4;color:var(--muted);font-size:15.5px;margin-top:8px}
 .town.on h3{color:var(--olive);transform:translateX(10px);font-style:italic}
 .town.on .n{color:var(--gold)}
-.town.on p{max-height:none;opacity:1;margin-top:8px}
 .tview{position:sticky;top:calc(var(--nav) + 30px);aspect-ratio:4/4.7;overflow:hidden;background:var(--ivory3)}
 .tview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .tview img.on{opacity:1;transform:none}
@@ -254,29 +219,21 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
   .nav ul,.nav .tel{display:none}
   .logo{font-size:17px;letter-spacing:.26em;gap:11px}
   .nav .btn{height:38px;padding:0 15px;font-size:10px;letter-spacing:.18em}
-  .hero{height:calc(var(--vh) * 210)}
-  .hphoto img{object-position:53% 50%}
-  .hcopy{top:calc(var(--nav) + 4vh)}
-  .hcopy h1{font-size:min(13.6vw,64px);line-height:1.02;margin-top:16px}
+  .hero{height:calc(var(--vh) * 175)}
+  .hfoot{bottom:20px}
+  .hcopy{grid-template-columns:1fr;padding-bottom:20px;gap:14px}
+  .hcopy h1{font-size:min(13.4vw,60px);line-height:1.02}
+  .hcopy .note,.hcopy .dsk{display:none}
+  .hcopy .mob{display:inline}
   .hcopy .eyebrow{font-size:10px;letter-spacing:.2em;gap:12px}
   .hcopy .eyebrow::before{width:26px}
-  .hbar{grid-template-columns:1fr;bottom:22px;gap:18px;padding-top:14px}
+  .hbar{grid-template-columns:1fr;gap:16px;padding-top:14px}
   .hbar .facts{gap:0;justify-content:space-between}
   .hbar .facts p{font-size:20px}
   .hbar .facts .eyebrow{font-size:9px;letter-spacing:.16em}
-  .hbar .btn{justify-content:center;height:48px;background:rgba(28,32,24,.35)}
-  .door .wm{font-size:min(16vw,72px);letter-spacing:.12em;writing-mode:vertical-rl;top:50%;line-height:1}
-  .door.l .wm{right:10%;margin:0;transform:translateY(-50%) rotate(180deg)}
-  .door.r .wm{left:10%;transform:translateY(-50%)}
-  .door .m1{top:12%;bottom:12%;height:auto}
-  .door.l .m1{left:12%;right:54%}.door.r .m1{left:54%;right:12%}
-  .door .m2,.door .rule{display:none}
-  .door .m1::after{inset:8px}
-  .door .pull{display:none}
-  .door .lab{font-size:9px;letter-spacing:.16em;bottom:5%}
-  .door .top{display:none}
-  .door .pull{height:9%}
-  .cue{bottom:12.5%}
+  .hbar .btn{justify-content:center;height:48px}
+  .hmeta{top:calc(var(--nav) + 6px);font-size:9px;letter-spacing:.16em}
+  .hmeta span:last-child{display:none}
   .intro{padding:100px 0 90px}
   .intro .grid{grid-template-columns:1fr}
   .intro .eyebrow,.intro .big,.intro .cols{grid-column:1/-1}
@@ -358,19 +315,18 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   .hero{height:calc(var(--vh) * 100)}
-  .gate,.cue{display:none}
+  .shut{display:none}
   .feat{height:auto}
   .feat .pin{position:relative;height:calc(var(--vh) * 100)}
   .houses{height:auto !important}
   .houses .pin{position:relative;height:auto;padding:110px 0}
   .track{transform:none !important;width:auto;overflow-x:auto}
-  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<header class="nav gated" id="nav">
+<header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Northgate, top of page"><i></i>NORTHGATE</a>
   <ul class="eyebrow">
     <li><a href="#featured">Featured</a></li>
@@ -381,52 +337,40 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
 </header>
 
 <main id="top">
-<!-- HERO: the gate opens on the first scroll -->
+<!-- HERO: shutters part on the view, one scroll opens it to the whole coast -->
 <section class="hero" id="hero" aria-label="Northgate Private Estates">
   <div class="pin">
-    <div class="hphoto" id="hphoto"><div class="kb"><img src="/newsamples/img/northgate/hero.webp" srcset="/newsamples/img/northgate/hero-s.webp 1000w, /newsamples/img/northgate/hero.webp 2000w" sizes="100vw" alt="A cedar-shingled house with a tall lookout tower behind the dunes at sunset" fetchpriority="high"></div></div>
+    <div class="hphoto" id="hphoto"><picture><source media="(max-width: 820px) and (orientation: portrait)" srcset="/newsamples/img/northgate/hero-m.webp"><img src="/newsamples/img/northgate/hero.webp" width="2400" height="1600" alt="A cedar-shingled house with a tall lookout tower behind the dunes at sunset" fetchpriority="high"></picture></div>
     <div class="hshade"></div>
-    <div class="hcopy" id="hcopy">
-      <div class="eyebrow">Private estates, North Shore, Massachusetts</div>
-      <h1><span class="ln">The coast,</span><span class="ln">shown <em>privately.</em></span></h1>
-    </div>
-    <div class="hbar" id="hbar">
-      <div class="facts">
-        <div><span class="eyebrow">Offered now</span><p>Seven houses</p></div>
-        <div><span class="eyebrow">From</span><p>$5.45M</p></div>
-        <div><span class="eyebrow">Shown</span><p>By appointment</p></div>
+    <div class="shut" id="shut" aria-hidden="true"></div>
+    <div class="hmeta eyebrow" aria-hidden="true"><span>42.57&deg; N, 70.77&deg; W</span><span>Shown by appointment since 1994</span></div>
+    <div class="hfoot" id="hfoot">
+      <div class="hcopy" id="hcopy">
+        <div class="eyebrow"><span>Private estates<span class="dsk">, North Shore, Massachusetts</span><span class="mob">, North Shore</span></span></div>
+        <h1><span class="ln">The coast,</span><span class="ln">shown <em>privately.</em></span></h1>
+        <p class="note">Seven houses between Nahant and Cape Ann, each one walked through in person with a partner. Most never reach the open market.</p>
       </div>
-      <a class="btn" href="#featured">See Larkspur House</a>
+      <div class="hbar" id="hbar">
+        <div class="facts">
+          <div><span class="eyebrow">Offered now</span><p>Seven houses</p></div>
+          <div><span class="eyebrow">From</span><p>$5.45M</p></div>
+          <div><span class="eyebrow">Shown</span><p>By appointment</p></div>
+        </div>
+        <a class="btn" href="#featured">See Larkspur House</a>
+      </div>
     </div>
-    <div class="gate" id="gate" aria-hidden="true">
-      <div class="door l"><div class="in">
-        <span class="glow"></span><span class="mould m1"></span><span class="mould m2"></span><span class="rule"></span><span class="pull"></span><span class="edge"></span>
-        <span class="eyebrow top">Est. 1994</span>
-        <span class="wm">NORTH</span>
-        <span class="eyebrow lab">Private estates</span>
-        <span class="dk"></span>
-      </div></div>
-      <div class="door r"><div class="in">
-        <span class="glow"></span><span class="mould m1"></span><span class="mould m2"></span><span class="rule"></span><span class="pull"></span><span class="edge"></span>
-        <span class="eyebrow top">Manchester-by-the-Sea</span>
-        <span class="wm">GATE</span>
-        <span class="eyebrow lab">North Shore, MA</span>
-        <span class="dk"></span>
-      </div></div>
-    </div>
-    <div class="cue eyebrow" id="cue"><span>Scroll to enter</span><i></i></div>
   </div>
 </section>
 
 <!-- INTRO -->
 <section class="intro" id="about">
   <div class="wrap grid">
-    <div class="eyebrow rv">The house</div>
-    <p class="big rv">Northgate is a small brokerage for the houses that rarely reach the open market. We take on a few at a time, we know every one of them <em>room by room</em>, and every showing is in person with one of the two partners.</p>
+    <div class="eyebrow">The house</div>
+    <p class="big">Northgate is a small brokerage for the houses that rarely reach the open market. We take on a few at a time, we know every one of them <em>room by room</em>, and every showing is in person with one of the two partners.</p>
     <div class="cols">
-      <div class="rv"><h4>Shown, never toured</h4><p>No open houses and no crowds. One family at a time, for as long as the house takes.</p></div>
-      <div class="rv"><h4>Discreet by default</h4><p>Several of our houses are never published. Ask, and we will tell you what is quietly available.</p></div>
-      <div class="rv"><h4>Local for three decades</h4><p>From Nahant to Cape Ann. We know the tides, the moorings and the zoning boards.</p></div>
+      <div ><h4>Shown, never toured</h4><p>No open houses and no crowds. One family at a time, for as long as the house takes.</p></div>
+      <div ><h4>Discreet by default</h4><p>Several of our houses are never published. Ask, and we will tell you what is quietly available.</p></div>
+      <div ><h4>Local for three decades</h4><p>From Nahant to Cape Ann. We know the tides, the moorings and the zoning boards.</p></div>
     </div>
   </div>
 </section>
@@ -435,13 +379,13 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
 <section class="feat" id="featured">
   <div class="pin">
     <div class="fstage" id="fstage">
-      <div class="ph" style="transform-origin:72% 58%"><img src="/newsamples/img/northgate/f1.webp" alt="Larkspur House, a shingle-style house on a granite seawall above the water" loading="lazy" width="1600" height="847" style="object-position:78% 50%"></div>
-      <div class="ph" style="transform-origin:50% 60%"><img src="/newsamples/img/northgate/f2.webp" alt="Great room and kitchen under a vaulted timber ceiling" loading="lazy" width="1100" height="1956"></div>
-      <div class="ph" style="transform-origin:50% 55%"><img src="/newsamples/img/northgate/f4.webp" alt="Library with leather armchairs facing a glass door to the water" loading="lazy" width="1400" height="934"></div>
-      <div class="ph" style="transform-origin:45% 45%"><img src="/newsamples/img/northgate/f5.webp" alt="Primary suite with a wall of windows over the sea at dusk" loading="lazy" width="1600" height="1066"></div>
-      <div class="ph" style="transform-origin:70% 60%"><img src="/newsamples/img/northgate/f6.webp" alt="The view from the point across open water and a rocky shore" loading="lazy" width="1600" height="1066"></div>
+      <div class="ph" style="transform-origin:72% 58%"><img src="/newsamples/img/northgate/f1.webp" alt="Larkspur House, a shingle-style house on a granite seawall above the water" loading="lazy" width="1271" height="1271" ></div>
+      <div class="ph" style="transform-origin:50% 60%"><img src="/newsamples/img/northgate/f2.webp" alt="Great room and kitchen under a vaulted timber ceiling" loading="lazy" width="1300" height="1300"></div>
+      <div class="ph" style="transform-origin:50% 55%"><img src="/newsamples/img/northgate/f4.webp" alt="Library with leather armchairs facing a glass door to the water" loading="lazy" width="1300" height="1300"></div>
+      <div class="ph" style="transform-origin:45% 45%"><img src="/newsamples/img/northgate/f5.webp" alt="Primary suite with a wall of windows over the sea at dusk" loading="lazy" width="1300" height="1300"></div>
+      <div class="ph" style="transform-origin:70% 60%"><img src="/newsamples/img/northgate/f6.webp" alt="The view from the point across open water and a rocky shore" loading="lazy" width="1300" height="1300"></div>
       <div class="ftop eyebrow"><span>Walk through</span><span id="fct">Room 01 of 05</span></div>
-      <div class="froom"><div class="nm" id="fnm"><span class="on">The approach</span><span>The great room</span><span>The library</span><span>The primary suite</span><span>The point</span></div></div>
+      <div class="froom"><div class="nm"><span id="fnm">The approach</span></div></div>
     </div>
     <div class="ledger">
       <div class="eyebrow"><span>Featured house</span><span>No. 01 of 07</span></div>
@@ -478,12 +422,12 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
       <div class="ctr eyebrow"><span id="hcount">01</span><span class="bar"><i id="hbarI"></i></span><span>06</span></div>
     </div>
     <div class="track" id="track">
-      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l2.webp" alt="White shingle house with a private dock on a quiet harbor" loading="lazy" width="900" height="600"><span class="tag">New this month</span></div><div class="meta"><h3>Harbor House</h3><span class="pr">$11,400,000</span><span class="tw">Manchester-by-the-Sea</span><span class="sp">6 bd / 1.9 ac</span></div></article>
-      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l1.webp" alt="Stone and shingle house on the edge of the water in autumn" loading="lazy" width="900" height="675"><span class="tag">Waterfront</span></div><div class="meta"><h3>Stonecroft</h3><span class="pr">$9,200,000</span><span class="tw">Marblehead Neck</span><span class="sp">5 bd / 1.2 ac</span></div></article>
-      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l5.webp" alt="Yellow manor house at the end of a long meadow under a pink dusk sky" loading="lazy" width="900" height="993"><span class="tag u">Under agreement</span></div><div class="meta"><h3>Hollis Manor</h3><span class="pr">$16,900,000</span><span class="tw">Hamilton</span><span class="sp">9 bd / 22 ac</span></div></article>
-      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l4.webp" alt="Shingle house behind dune grass above the beach" loading="lazy" width="900" height="675"><span class="tag">Beachfront</span></div><div class="meta"><h3>Dune House</h3><span class="pr">$8,300,000</span><span class="tw">Ipswich, on Crane Beach</span><span class="sp">5 bd / 2.4 ac</span></div></article>
-      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l3.webp" alt="White house on top of a granite cliff over dark water" loading="lazy" width="900" height="600"><span class="tag">Headland</span></div><div class="meta"><h3>Gull Rock</h3><span class="pr">$6,850,000</span><span class="tw">Nahant</span><span class="sp">4 bd / 0.9 ac</span></div></article>
-      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l6.webp" alt="Coastal house with a long wooden walkway through marsh grass" loading="lazy" width="900" height="1350"><span class="tag">Marsh and sea</span></div><div class="meta"><h3>Eastpoint</h3><span class="pr">$5,450,000</span><span class="tw">Gloucester</span><span class="sp">4 bd / 3.1 ac</span></div></article>
+      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l2.webp" alt="White shingle house with a private dock on a quiet harbor" loading="lazy" width="960" height="960"><span class="tag">New this month</span></div><div class="meta"><h3>Harbor House</h3><span class="pr">$11,400,000</span><span class="tw">Manchester-by-the-Sea</span><span class="sp">6 bd / 1.9 ac</span></div></article>
+      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l1.webp" alt="Stone and shingle house on the edge of the water in autumn" loading="lazy" width="960" height="960"><span class="tag">Waterfront</span></div><div class="meta"><h3>Stonecroft</h3><span class="pr">$9,200,000</span><span class="tw">Marblehead Neck</span><span class="sp">5 bd / 1.2 ac</span></div></article>
+      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l5.webp" alt="Yellow manor house at the end of a long meadow under a pink dusk sky" loading="lazy" width="960" height="960"><span class="tag u">Under agreement</span></div><div class="meta"><h3>Hollis Manor</h3><span class="pr">$16,900,000</span><span class="tw">Hamilton</span><span class="sp">9 bd / 22 ac</span></div></article>
+      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l4.webp" alt="Shingle house behind dune grass above the beach" loading="lazy" width="960" height="960"><span class="tag">Beachfront</span></div><div class="meta"><h3>Dune House</h3><span class="pr">$8,300,000</span><span class="tw">Ipswich, on Crane Beach</span><span class="sp">5 bd / 2.4 ac</span></div></article>
+      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l3.webp" alt="White house on top of a granite cliff over dark water" loading="lazy" width="960" height="960"><span class="tag">Headland</span></div><div class="meta"><h3>Gull Rock</h3><span class="pr">$6,850,000</span><span class="tw">Nahant</span><span class="sp">4 bd / 0.9 ac</span></div></article>
+      <article class="lcard"><div class="im"><img src="/newsamples/img/northgate/l6.webp" alt="Coastal house with a long wooden walkway through marsh grass" loading="lazy" width="960" height="960"><span class="tag">Marsh and sea</span></div><div class="meta"><h3>Eastpoint</h3><span class="pr">$5,450,000</span><span class="tw">Gloucester</span><span class="sp">4 bd / 3.1 ac</span></div></article>
       <div class="lcard endcard"><p>Some of our houses are <em>never published.</em> Tell us what you are looking for.</p><a class="btn" href="#viewing">Ask us privately</a></div>
     </div>
     <div class="swipe eyebrow"><span>Swipe for more</span><span>06 houses</span></div>
@@ -497,17 +441,17 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
       <h2>Four harbours <em>we know by name.</em></h2>
       <p class="lede">The North Shore runs from a rocky island twenty minutes from Logan to the granite headlands of Cape Ann. Each town keeps a different hour.</p>
       <div class="towns" id="towns">
-        <div class="town on" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t1.webp" alt="Aerial view of a calm bay with moored boats and a wooden pier" loading="lazy" width="1000" height="562"><span class="n eyebrow">01</span></div><span class="n">01</span><h3>Manchester-by-the-Sea</h3><span class="dr">50 min by train</span><p>Singing Beach, a working harbour and a village you can walk in ten minutes. Our office is on Union Street.</p></div>
-        <div class="town" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t2.webp" alt="Houses on a hillside at dusk with one window lit" loading="lazy" width="1000" height="667"><span class="n eyebrow">02</span></div><span class="n">02</span><h3>Marblehead</h3><span class="dr">40 min to Boston</span><p>Narrow lanes, sea captains' houses and the busiest sailing harbour on the coast. Moorings change hands slowly.</p></div>
-        <div class="town" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t3.webp" alt="Aerial view of surf breaking on dark coastal rocks" loading="lazy" width="1000" height="749"><span class="n eyebrow">03</span></div><span class="n">03</span><h3>Nahant</h3><span class="dr">20 min to Logan</span><p>A rocky island at the end of a causeway. Ocean on both sides and the city skyline across the water.</p></div>
-        <div class="town" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t4.webp" alt="Misty coastal cliffs with trees above the sea" loading="lazy" width="900" height="1159"><span class="n eyebrow">04</span></div><span class="n">04</span><h3>Cape Ann</h3><span class="dr">70 min to Boston</span><p>Granite headlands, morning fog and the clear northern light that painters came for. Larger land, fewer neighbours.</p></div>
+        <div class="town on" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t1.webp" alt="Aerial view of a calm bay with moored boats and a wooden pier" loading="lazy" width="960" height="1130"><span class="n eyebrow">01</span></div><span class="n">01</span><h3>Manchester-by-the-Sea</h3><span class="dr">50 min by train</span><p>Singing Beach, a working harbour and a village you can walk in ten minutes. Our office is on Union Street.</p></div>
+        <div class="town" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t2.webp" alt="Houses on a hillside at dusk with one window lit" loading="lazy" width="960" height="1129"><span class="n eyebrow">02</span></div><span class="n">02</span><h3>Marblehead</h3><span class="dr">40 min to Boston</span><p>Narrow lanes, sea captains' houses and the busiest sailing harbour on the coast. Moorings change hands slowly.</p></div>
+        <div class="town" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t3.webp" alt="Aerial view of surf breaking on dark coastal rocks" loading="lazy" width="960" height="1130"><span class="n eyebrow">03</span></div><span class="n">03</span><h3>Nahant</h3><span class="dr">20 min to Logan</span><p>A rocky island at the end of a causeway. Ocean on both sides and the city skyline across the water.</p></div>
+        <div class="town" tabindex="0"><div class="thumb"><img src="/newsamples/img/northgate/t4.webp" alt="Misty coastal cliffs with trees above the sea" loading="lazy" width="960" height="1130"><span class="n eyebrow">04</span></div><span class="n">04</span><h3>Cape Ann</h3><span class="dr">70 min to Boston</span><p>Granite headlands, morning fog and the clear northern light that painters came for. Larger land, fewer neighbours.</p></div>
       </div>
     </div>
     <div class="tview" id="tview" aria-hidden="true">
-      <img class="on" src="/newsamples/img/northgate/t1.webp" alt="" loading="lazy" width="1000" height="562">
-      <img src="/newsamples/img/northgate/t2.webp" alt="" loading="lazy" width="1000" height="667">
-      <img src="/newsamples/img/northgate/t3.webp" alt="" loading="lazy" width="1000" height="749">
-      <img src="/newsamples/img/northgate/t4.webp" alt="" loading="lazy" width="900" height="1159">
+      <img class="on" src="/newsamples/img/northgate/t1.webp" alt="" loading="lazy" width="960" height="1130">
+      <img src="/newsamples/img/northgate/t2.webp" alt="" loading="lazy" width="960" height="1129">
+      <img src="/newsamples/img/northgate/t3.webp" alt="" loading="lazy" width="960" height="1130">
+      <img src="/newsamples/img/northgate/t4.webp" alt="" loading="lazy" width="960" height="1130">
       <div class="cap eyebrow"><span id="tcap">Manchester-by-the-Sea</span><span id="tno">01 / 04</span></div>
     </div>
   </div>
@@ -515,8 +459,8 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
 
 <!-- PRIVATE VIEWING -->
 <section class="viewing" id="viewing">
-  <div class="bg" id="vbg"><img src="/newsamples/img/northgate/end.webp" alt="" loading="lazy" width="1800" height="1200"></div>
-  <div class="vcard rv" id="vcard">
+  <div class="bg" id="vbg"><img src="/newsamples/img/northgate/end.webp" alt="" loading="lazy" width="1920" height="1280"></div>
+  <div class="vcard" id="vcard">
     <div class="eyebrow">Private viewing</div>
     <h2>Come and stand <em>in the rooms.</em></h2>
     <p>Tell us which house, and when suits you. A partner will call to arrange it, usually within one working day.</p>
@@ -580,19 +524,73 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
   /* ---- form ---- */
   $('#vform').addEventListener('submit', e => { e.preventDefault(); $('#vcard').classList.add('sent'); });
 
-  /* ---- reveal on enter ---- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.rv').forEach(el => io.observe(el));
-
   if (rm) { $('#nav').classList.add('dark'); $$('.rooms li').forEach(li => li.classList.add('on')); return; }
 
-  const hero = $('#hero'), hphoto = $('#hphoto'), doors = $$('.door'), darks = $$('.door .dk'), cue = $('#cue'), nav = $('#nav');
-  const lines = $$('#hcopy .ln'), heyebrow = $('#hcopy .eyebrow'), hbar = $('#hbar');
-  const feat = $('#featured'), fph = $$('#fstage .ph'), fnm = $$('#fnm span'), rooms = $$('#rooms li'), fct = $('#fct'), curroom = $('#curroom');
+  const hero = $('#hero'), hphoto = $('#hphoto'), shut = $('#shut'), hfoot = $('#hfoot'), nav = $('#nav');
+  const feat = $('#featured'), fph = $$('#fstage .ph'), fnm = $('#fnm'), fnames = ['The approach', 'The great room', 'The library', 'The primary suite', 'The point'], rooms = $$('#rooms li'), fct = $('#fct'), curroom = $('#curroom');
   const roomNames = rooms.map(li => li.children[1].textContent);
   const houses = $('#houses'), track = $('#track'), hcount = $('#hcount'), hbarI = $('#hbarI');
   const cards = $$('.lcard .im img');
   const viewing = $('#viewing'), vbg = $('#vbg');
+  /* hero geometry: the windows, measured once per resize */
+  const H = { n: 0, W: 0, H: 0, L0: [], w0: 0, t0: [], b0: 0, mid: [], tc: [], bc: [], ml: [], sl: null, sr: null, baseW: 0 };
+  function buildShut() {
+    const n = phone() ? 3 : 6;
+    H.W = innerWidth; H.H = vh;
+    if (n !== H.n) {
+      H.n = n; shut.innerHTML = '';
+      const mk = c => { const i = document.createElement('i'); i.className = c; shut.appendChild(i); return i; };
+      H.tc = []; H.bc = []; H.ml = [];
+      for (let k = 0; k < n; k++) { H.tc.push(mk('tc')); H.bc.push(mk('bc')); }
+      for (let k = 1; k < n; k++) H.ml.push(mk('ml'));
+      H.sl = mk('sd'); H.sr = mk('sd');
+    }
+    const W = H.W, pad = phone() ? 20 : 48, gap = phone() ? 8 : 14;
+    H.baseW = W / n;
+    [...H.tc, ...H.bc, ...H.ml].forEach(e => e.style.width = H.baseW + 'px');
+    H.sl.style.width = H.sr.style.width = W + 'px';
+    const navH = phone() ? 62 : 72;
+    const top = navH + (phone() ? 30 : 44), bot = hfoot.offsetTop - (phone() ? 20 : 30);
+    const bandH = Math.max(80, bot - top);
+    H.w0 = (W - 2 * pad - (n - 1) * gap) / n;
+    H.L0 = []; H.t0 = []; H.mid = [];
+    const steps = phone() ? [.2, 0, .2] : [.36, .18, 0, 0, .18, .36];
+    for (let k = 0; k < n; k++) {
+      H.L0.push(pad + k * (H.w0 + gap));
+      const t = top + steps[k] * bandH * .55; H.t0.push(t); H.mid.push(t + (bot - t) * .5);
+    }
+    H.b0 = bot;
+  }
+  const t0 = performance.now(); let introDone = false;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function drawHero(p, now) {
+    const n = H.n, W = H.W, Hh = H.H, wf = W / n;
+    const eh = eio(seg(p, 0, .82));
+    let allOpen = true, intro = 1;
+    const R = [], L = [];
+    for (let k = 0; k < n; k++) {
+      const dc = Math.abs(k - (n - 1) / 2) / ((n - 1) / 2 || 1);         // 0 centre, 1 edge
+      const it = introDone ? 1 : eo(clamp((now - t0 - 250 - dc * 260) / 1500));
+      if (it < 1) intro = 0;
+      const e = eio(seg(p, dc * .16, dc * .16 + .78));
+      if (e < 1) allOpen = false;
+      const top = lerp(lerp(H.mid[k], H.t0[k], it), 0, e), bot = lerp(lerp(H.mid[k], H.b0, it), Hh, e);
+      const l = lerp(H.L0[k], k * wf, eh), r = lerp(H.L0[k] + H.w0, (k + 1) * wf, eh);
+      L.push(l); R.push(r);
+      const sx = ((r - l + 2) / H.baseW).toFixed(4);
+      H.tc[k].style.transform = 'translate3d(' + (l - 1).toFixed(2) + 'px,' + (top - Hh).toFixed(2) + 'px,0) scaleX(' + sx + ')';
+      H.bc[k].style.transform = 'translate3d(' + (l - 1).toFixed(2) + 'px,' + bot.toFixed(2) + 'px,0) scaleX(' + sx + ')';
+    }
+    for (let k = 1; k < n; k++) { const a = R[k - 1], b = L[k]; H.ml[k - 1].style.transform = 'translate3d(' + (a - .5).toFixed(2) + 'px,0,0) scaleX(' + (b - a < .4 ? 0 : (b - a + 1) / H.baseW).toFixed(4) + ')'; }
+    H.sl.style.transform = 'translate3d(' + (L[0] - W).toFixed(2) + 'px,0,0)';
+    H.sr.style.transform = 'translate3d(' + R[n - 1].toFixed(2) + 'px,0,0)';
+    shut.classList.toggle('done', allOpen && eh >= 1);
+    const ie = introDone ? 1 : eo(clamp((now - t0) / 2400));
+    hphoto.style.transform = 'scale(' + (1 + .1 * (1 - eo(p)) + .05 * (1 - ie)).toFixed(4) + ')';
+    if (!introDone && intro && ie >= 1) introDone = true;
+    return !introDone;
+  }
+
   const G = { hero: 0, heroH: 0, feat: 0, featH: 0, houses: 0, housesH: 0, trackW: 0, view: 0, viewH: 0, cardX: [], cardW: 0 };
   const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
 
@@ -609,6 +607,7 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
     G.houses = docTop(houses); G.housesH = houses.offsetHeight;
     G.view = docTop(viewing); G.viewH = viewing.offsetHeight;
     hero.dataset.stopY = Math.round(G.hero + G.heroH - vh);
+    buildShut();
     kick();
   }
   hero.__refreshStop = () => { hero.dataset.stopY = Math.round(G.hero + G.heroH - vh); };
@@ -621,29 +620,13 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
     queued = false;
     const y = scrollY;
 
-    /* hero: the gate swings open, the estate settles, the headline arrives */
-    if (y < G.hero + G.heroH) {
+    /* hero: the shutters part, then open onto the whole view */
+    if (y < G.hero + G.heroH && H.n) {
       const p = clamp((y - G.hero) / Math.max(1, G.heroH - vh));
-      const d = eio(seg(p, 0, .66));
-      const ang = 92 * d;
-      doors[0].style.transform = `rotateY(${ang.toFixed(2)}deg)`;
-      doors[1].style.transform = `rotateY(${(-ang).toFixed(2)}deg)`;
-      const vis = d < .999 ? 'visible' : 'hidden';
-      doors[0].style.visibility = doors[1].style.visibility = vis;
-      darks[0].style.opacity = darks[1].style.opacity = (d * .75).toFixed(3);
-      hphoto.style.transform = `scale(${(1.2 - .2 * eo(seg(p, 0, .9))).toFixed(4)})`;
-      const hl = [seg(p, .36, .74), seg(p, .44, .82)];
-      heyebrow.style.opacity = seg(p, .3, .6).toFixed(3);
-      heyebrow.style.transform = `translate3d(0,${(1 - eo(seg(p, .3, .6))) * 20}px,0)`;
-      lines.forEach((l, i) => { const t = eo(hl[i]); l.style.opacity = hl[i].toFixed(3); l.style.transform = `translate3d(0,${((1 - t) * 0.45).toFixed(3)}em,0)`; });
-      const b = eo(seg(p, .6, .95));
-      hbar.style.opacity = b.toFixed(3); hbar.style.transform = `translate3d(0,${((1 - b) * 26).toFixed(1)}px,0)`;
-      cue.classList.toggle('off', p > .03);
-      var navState = '';
+      if (drawHero(p, performance.now())) kick();
     }
     const ns = y > G.hero + G.heroH - 80 ? 'solid' : '';
-    nav.classList.toggle('gated', y < G.hero + (G.heroH - vh) * .3);
-    if (ns !== lastNav) { nav.classList.toggle('dark', ns === 'dark'); nav.classList.toggle('solid', ns === 'solid'); lastNav = ns; }
+    if (ns !== lastNav) { nav.classList.toggle('solid', ns === 'solid'); lastNav = ns; }
 
     /* featured: walk through the house, room by room */
     if (y > G.feat - vh && y < G.feat + G.featH) {
@@ -653,13 +636,13 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
         const a = i / N, b = (i + 1) / N;
         const inn = i === 0 ? 1 : seg(p, a - .06, a + .04);
         const drift = seg(p, a - .06, b + .04);
-        const s = (i === 0 ? 1.04 : 1.12 - .08 * eo(inn)) + .1 * drift;
+        const s = (i === 0 ? 1.02 : 1.07 - .05 * eo(inn)) + .05 * drift;
         fph[i].style.opacity = inn.toFixed(3);
         fph[i].style.transform = `scale(${s.toFixed(4)})`;
       }
       const idx = Math.min(N - 1, Math.floor(p * N + .02));
       if (idx !== lastRoom) {
-        fnm.forEach((s, k) => { s.classList.toggle('on', k === idx); s.classList.toggle('out', k < idx); });
+        fnm.textContent = fnames[idx];
         rooms.forEach((li, k) => { li.classList.toggle('on', k <= idx); li.classList.toggle('cur', k === idx); });
         fct.textContent = 'Room 0' + (idx + 1) + ' of 0' + N;
         curroom.textContent = roomNames[idx];

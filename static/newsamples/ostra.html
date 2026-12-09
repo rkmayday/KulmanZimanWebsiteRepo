@@ -31,8 +31,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .co{color:var(--coral)}
 
 /* header */
-.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px var(--gut);transition:background .5s,padding .5s}
-.hd.solid{background:rgba(8,19,28,.94);padding-top:12px;padding-bottom:12px}
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gut);transition:background-color .5s}
+.hd.solid{background:rgba(8,19,28,.94)}
 .logo{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:0;font-variation-settings:"SOFT" 100,"opsz" 144;display:flex;align-items:baseline;gap:12px}
 .logo small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
 .nav{display:flex;gap:30px}
@@ -53,31 +53,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #caustic{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2s}
 #caustic.on{opacity:1}
 .h-word{position:absolute;left:0;right:0;top:39%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-weight:300;font-style:italic;font-size:min(27vw,50vh);line-height:1;letter-spacing:0;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--pearl);white-space:nowrap;pointer-events:none}
-.h-word span{display:inline-block;will-change:transform,opacity}
-.h-word .in{display:inline-block;animation:wordIn 1.8s cubic-bezier(.16,.8,.2,1) both}
-.h-word span:nth-child(2) .in{animation-delay:.07s}.h-word span:nth-child(3) .in{animation-delay:.14s}.h-word span:nth-child(4) .in{animation-delay:.21s}.h-word span:nth-child(5) .in{animation-delay:.28s}
-@keyframes wordIn{from{opacity:0;transform:translateY(.18em)}to{opacity:1;transform:none}}
+.h-word span{display:inline-block;will-change:transform}
+.h-word .in{display:inline-block}
 .h-oyster{position:absolute;left:50%;top:44%;width:min(39vw,64vh);margin-left:calc(min(39vw,64vh) / -2);will-change:transform}
 .h-oyster .float{animation:bob 7s ease-in-out infinite}
-.h-oyster img{width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:oyIn 2.2s .2s cubic-bezier(.16,.8,.2,1) both}
+.h-oyster img{position:relative;width:100%;height:auto;animation:oyIn 2.2s .2s cubic-bezier(.16,.8,.2,1) both}
+.h-oyster .float::before{content:"";position:absolute;left:8%;right:8%;top:30%;bottom:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(2,8,14,.62),rgba(2,8,14,.3) 55%,rgba(2,8,14,0));animation:oyIn 2.2s .2s cubic-bezier(.16,.8,.2,1) both}
+.h-oyster .float{position:relative}
 @keyframes oyIn{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(-1.2%) rotate(-.6deg)}50%{transform:translateY(1.2%) rotate(.6deg)}}
-.h-copy{position:absolute;left:var(--gut);bottom:42px;max-width:min(470px,29vw);animation:fade 1.6s .7s both}
+.h-copy{position:absolute;left:var(--gut);bottom:42px;max-width:min(470px,29vw)}
 .h-copy .mono{color:var(--coral);display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .h-copy .mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
 .h-copy h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.4vw,60px);line-height:1.02;letter-spacing:0;font-variation-settings:"SOFT" 100,"opsz" 144}
 .h-copy h1 em{font-weight:400;margin-left:.04em}
 .h-copy .ctas{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.tide{position:absolute;right:var(--gut);bottom:42px;width:300px;animation:fade 1.6s .9s both}
+.tide{position:absolute;right:var(--gut);bottom:42px;width:300px}
 .tide .row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:9px 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .tide .row b{font-weight:400;color:var(--pearl)}
 .tide svg{display:block;width:100%;height:46px;margin-bottom:6px;overflow:visible}
 .tide .now{fill:var(--coral)}
 .tide .cap{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:10px;display:block}
-.h-tag{position:absolute;right:var(--gut);top:110px;text-align:right;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.8;animation:fade 1.6s 1s both}
+.h-tag{position:absolute;right:var(--gut);top:110px;text-align:right;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.8}
 .h-tag b{color:var(--pearl);font-weight:400}
-.h-left{position:absolute;left:var(--gut);top:110px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.8;animation:fade 1.6s 1s both}
+.h-left{position:absolute;left:var(--gut);top:110px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.8}
 .h-left b{color:var(--pearl);font-weight:400}
 
 /* wave edges */
@@ -92,11 +91,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .manifesto{padding:16vh var(--gut) 14vh;max-width:1400px;margin:0 auto}
 .manifesto .mono{color:#b0432b;margin-bottom:36px;display:block}
 .words{font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(30px,3.9vw,62px);line-height:1.14;letter-spacing:0}
-.words .w{opacity:.14;transition:opacity .45s}
-.words .w.on{opacity:1}
 .words em{font-style:italic;color:#c2452a}
-.pill{display:inline-block;height:.74em;width:1.66em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .05em;opacity:.2;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transform:scale(.8)}
-.pill.on{opacity:1;transform:none}
+.pill{display:inline-block;height:.74em;width:1.66em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .05em;}
 .pill img{width:100%;height:100%;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10vh;border-top:1px solid rgba(8,19,28,.18);padding-top:26px}
 .facts div{font-size:15px;color:rgba(8,19,28,.68)}
@@ -176,6 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- ROOM ---------- */
 .room{position:relative;height:110vh;overflow:hidden}
 .room .bg{position:absolute;left:0;right:0;top:-8%;height:116%;will-change:transform}
+.room .bg picture{display:block;width:100%;height:100%}
 .room .bg img{width:100%;height:100%;object-fit:cover}
 .room .shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(8,19,28,.1) 22%,rgba(8,19,28,.1) 60%,rgba(8,19,28,.92) 100%)}
 .room .txt{position:absolute;left:var(--gut);right:var(--gut);bottom:10vh;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
@@ -371,9 +368,9 @@ html.rm #hero{height:100vh}
     <p>We print the menu at four in the afternoon, after the boats are in. If the swell keeps Rosa in harbour, there is no urchin course, and we tell you so when you sit down.</p>
   </div>
   <div class="prow">
-    <figure class="f1"><div class="ph"><img class="par" data-par="-0.05" src="/newsamples/img/ostra/nets.webp" width="1000" height="1500" alt="Fishermen hauling nets through the shallows at dawn" loading="lazy"></div><figcaption><b>Dawn, Carril</b><span>06:10</span></figcaption></figure>
-    <figure class="f2"><div class="ph"><img class="par" data-par="0.04" src="/newsamples/img/ostra/boat.webp" width="1600" height="1200" alt="A small boat with two people on the still water of the ría" loading="lazy"></div><figcaption><b>Rosa's boat off O Grove</b><span>07:40</span></figcaption></figure>
-    <figure class="f3"><div class="ph"><img class="par" data-par="-0.07" src="/newsamples/img/ostra/chef.webp" width="1000" height="1500" alt="The chef plating a course with tweezers" loading="lazy"></div><figcaption><b>The pass, Ostra</b><span>21:20</span></figcaption></figure>
+    <figure class="f1"><div class="ph"><img class="par" data-par="-0.05" src="/newsamples/img/ostra/nets.webp" width="800" height="1200" alt="Fishermen hauling nets through the shallows at dawn" loading="lazy"></div><figcaption><b>Dawn, Carril</b><span>06:10</span></figcaption></figure>
+    <figure class="f2"><div class="ph"><img class="par" data-par="0.04" src="/newsamples/img/ostra/boat.webp" width="1200" height="900" alt="A small boat with two people on the still water of the ría" loading="lazy"></div><figcaption><b>Rosa's boat off O Grove</b><span>07:40</span></figcaption></figure>
+    <figure class="f3"><div class="ph"><img class="par" data-par="-0.07" src="/newsamples/img/ostra/chef.webp" width="800" height="1200" alt="The chef plating a course with tweezers" loading="lazy"></div><figcaption><b>The pass, Ostra</b><span>21:20</span></figcaption></figure>
   </div>
   <div class="chef">
     <div><blockquote>“I cook what came in on the morning tide, and I serve it before the evening one turns.”</blockquote><p class="who"><b>Xoán Mariño</b>, chef and owner, born two streets from the harbour</p></div>
@@ -389,7 +386,7 @@ html.rm #hero{height:100vh}
 
 <!-- ============ ROOM ============ -->
 <section class="room" id="room">
-  <div class="bg" id="roomBg"><img src="/newsamples/img/ostra/room.webp" width="1800" height="1138" alt="The dining room at night, glasses set on dark tables beside a tall window" loading="lazy"></div>
+  <div class="bg" id="roomBg"><picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/newsamples/img/ostra/room-m.webp"><img src="/newsamples/img/ostra/room.webp" width="2400" height="1520" alt="The dining room at night, glasses set on dark tables beside a tall window" loading="lazy"></picture></div>
   <div class="shade"></div>
   <div class="txt"><h2>Twenty-two seats and <em class="it">one window</em> onto the ría.</h2><p>A granite fisherman's house from 1887, a single sitting, and no music after the second course. You will hear the water.</p></div>
 </section>
@@ -426,7 +423,7 @@ html.rm #hero{height:100vh}
 </main>
 
 <footer class="ft">
-  <div class="bg"><img src="/newsamples/img/ostra/water.webp" width="2000" height="1200" alt="" loading="lazy"></div>
+  <div class="bg"><img src="/newsamples/img/ostra/water.webp" width="1800" height="1080" alt="" loading="lazy"></div>
   <div class="in">
     <div class="cols">
       <div><b>Ostra</b><p>A seafood restaurant in a fisherman's house on the Ría de Arousa. One sitting a night, timed to the tide.</p></div>
@@ -532,7 +529,7 @@ html.rm #hero{height:100vh}
       ${i ? `<div class="edge"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><g fill="${c.bg}"><use href="#wv"/><use href="#wv" x="1440"/></g><g class="foam"><use href="#wvf"/><use href="#wvf" x="1440"/></g></svg></div>` : ''}
       <div class="clip" style="background:${c.bg}">${i ? '<div class="glow"></div>' : ''}<div class="content">
         <div class="course">
-          <div class="plate"><div class="ring"></div><div class="disc"><img src="/newsamples/img/ostra/course-${c.img}.webp" width="1000" height="1000" alt="${c.gl}: ${c.en}" ${i ? 'loading="lazy"' : ''}></div><span class="num">${c.n}</span></div>
+          <div class="plate"><div class="ring"></div><div class="disc"><img src="/newsamples/img/ostra/course-${c.img}.webp" width="1060" height="1060" alt="${c.gl}: ${c.en}" ${i ? 'loading="lazy"' : ''}></div><span class="num">${c.n}</span></div>
           <div class="ctext"><div class="when"><span>${c.time}</span><i></i><span>Tide ${c.h.toFixed(1)} m</span></div><h3>${c.gl}</h3><div class="en">${c.en}</div><p>${c.p}</p>
             <div class="src"><div>From<b>${c.from}</b></div><div>Distance<b>${c.km}</b></div><div>Course<b>${i + 1} of ${N}</b></div></div></div>
         </div>
@@ -554,7 +551,7 @@ html.rm #hero{height:100vh}
   hero.render = p => {
     const k = eio(seg(p, 0, .95));
     hOy.style.transform = `translate3d(0,${-k * (phone() ? 4 : 9)}vh,0) scale(${1 + k * .16}) rotate(${-k * 5}deg)`;
-    hWord.forEach((s, j) => { s.style.transform = `translate3d(${(j - 2) * k * (phone() ? 3 : 5)}vw,${-k * 4}vh,0)`; s.style.opacity = (1 - k * .82).toFixed(3); });
+    hWord.forEach((s, j) => { s.style.transform = `translate3d(${(j - 2) * k * (phone() ? 3 : 5)}vw,${-k * 4}vh,0)`; });
     hCopy.style.transform = `translate3d(0,${-k * 30}px,0)`;
   };
   menu.render = p => {
@@ -569,7 +566,6 @@ html.rm #hero{height:100vh}
       // the panel being covered sinks a little
       const next = i < N - 1 ? eio(seg(T, i + .08, i + .8)) : 0;
       P.course.style.transform = next ? `translate3d(0,${-next * 6}vh,0) scale(${1 - next * .06})` : '';
-      P.course.style.opacity = (1 - next * .55).toFixed(3);
       const local = clamp(T - i + 1, 0, 2);
       P.disc.style.transform = `rotate(${(local - 1) * 14}deg)`;
     }
@@ -614,8 +610,6 @@ html.rm #hero{height:100vh}
       if (dirty || prev !== s.cur) s.render(s.cur);
     }
     if (!RM) {
-      const wp = clamp((y + vh * .8 - wTop) / (wH + vh * .1)), lit = Math.floor(wp * wItems.length);
-      if (lit !== wLit) { wItems.forEach((w, i) => w.classList.toggle('on', i < lit)); wLit = lit; }
       for (const o of pars) if (y + vh > o.top && y < o.top + o.h) { const c = (y + vh - o.top) / (vh + o.h) - .5; o.el.style.transform = `translate3d(0,${c * o.k * 200}%,0) scale(1.12)`; }
       if (y + vh > roomTop && y < roomTop + roomH) { const c = (y + vh - roomTop) / (vh + roomH) - .5; roomBg.style.transform = `translate3d(0,${c * -12}%,0)`; }
     }

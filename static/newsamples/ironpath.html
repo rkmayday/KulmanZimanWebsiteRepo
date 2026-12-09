@@ -60,8 +60,8 @@ button{cursor:pointer;background:none;border:0}
 .cam img{position:absolute;left:0;top:0;width:100%;height:100%;user-select:none}
 .cam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;background:linear-gradient(0deg,var(--ink),rgba(10,11,13,0))}
 .cam::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14%;z-index:1;background:linear-gradient(90deg,var(--ink),rgba(10,11,13,0))}
-#tr{position:absolute;pointer-events:none}
-.ret{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none}
+#tr{position:absolute;pointer-events:none;z-index:2}
+.ret{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;z-index:3}
 .ret b{position:absolute;width:13px;height:13px;border:2px solid var(--trace)}
 .ret b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
 .ret b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
@@ -266,8 +266,8 @@ section{position:relative}
 .fields input.bad{border-color:var(--trace)}
 .form .btn{width:100%;justify-content:center;margin-top:16px}
 .fsmall{font-size:12.5px;color:#66696e;margin-top:10px;text-align:center}
-.done{position:absolute;inset:0;background:var(--ink);color:var(--chalk);padding:clamp(22px, 3vw, 36px);display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s}
-.form.sent .done{opacity:1;pointer-events:auto}
+.done{position:absolute;inset:0;background:var(--ink);color:var(--chalk);padding:clamp(22px, 3vw, 36px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;pointer-events:none}
+.form.sent .done{visibility:visible;pointer-events:auto}
 .done .lights{margin-bottom:22px}
 .done .lights b::after{transition:opacity .2s}
 .done h4{font-family:var(--disp);font-weight:800;font-size:clamp(26px, 2.6vw, 36px);line-height:1.05;text-transform:uppercase;margin-bottom:16px}
@@ -316,7 +316,7 @@ footer{background:var(--ink);color:var(--chalk);padding:clamp(70px, 9vw, 120px) 
   .reads b{font-size:18px}
   #vg{height:44px}
   .hcopy{max-width:none}
-  .hcopy p{font-size:16px;margin-bottom:12px}
+  .hcopy p{font-size:16px;margin-bottom:12px;text-shadow:0 1px 3px rgba(10,11,13,.9),0 0 18px rgba(10,11,13,.85)}
   .hcopy .lg{display:none}.hcopy .sm{display:block}.hcopy .btn .sm{display:inline}
   #vg{height:36px}
   .reads{margin-bottom:6px}
@@ -714,24 +714,6 @@ let G = { W: 0, H: 0, iw: 1920, ih: 1280, s: 1, ox: 0, oy: 0, sx: 0, sy: 0, len:
 function heroGeo() {
   const W = pin.clientWidth, H = pin.clientHeight, phone = W <= 700;
   const iw = phone ? 1040 : 1920, ih = phone ? 1120 : 1280;
-  let s, ox, oy;
-  if (phone) {
-    // bar sits at 64% of the screen height, photo still covers the bottom
-    // head to bar spans a third of the screen; black above holds the headline
-    s = Math.max(W * 1.18 / iw, (H * .34) / (.55 * ih)); oy = H * .655 - .69 * ih * s;
-    ox = W / 2 - .52 * iw * s;
-  } else { s = Math.max(W / iw, (H * .98) / ih); ox = W * .39 - .262 * iw * s; oy = H * .07; if (oy + ih * s < H) oy = H - ih * s; }
-  Object.assign(cam.style, { width: iw * s + 'px', height: ih * s + 'px', transform: `translate3d(${ox}px,${oy}px,0)` });
-  // tracked point (image fractions): desktop the right plate hub, phone the lifter's right hand on the bar
-  const pt = phone ? [.644, .69] : [.262, .728];
-  const len = (phone ? .44 : .3) * ih * s;
-  G = { W, H, iw, ih, s, ox, oy, phone, sx: pt[0] * iw * s, sy: pt[1] * ih * s, len, dpr: Math.min(devicePixelRatio || 1, phone ? 1.5 : 2) };
-  // trace canvas only covers the path's box
-  const pad = 40, cwid = len * .4 + pad * 2;
-  G.cvx = G.sx - cwid / 2; G.cvy = G.sy - len - pad; G.cw = cwid; G.ch = len + pad * 2;
-  Object.assign(cv.style, { left: G.cvx + 'px', top: G.cvy + 'px', width: G.cw + 'px', height: G.ch + 'px' });
-  cv.width = Math.round(G.cw * G.dpr); cv.height = Math.round(G.ch * G.dpr);
-  ret.classList.toggle('flip', phone ? G.sx + ox > W * .5 : G.sx + ox > W - 200);
   // headline: fit to width
   h1.style.fontSize = '100px';
   const lines = $$('.ol .ln', h1), allL = $$('.ln', h1);
@@ -747,6 +729,28 @@ function heroGeo() {
     h1.style.fontSize = Math.min(100 * (W - 2 * parseFloat(getComputedStyle(h1wrap).left)) / w, H * .17) * .995 + 'px';
     h1wrap.style.top = '';
   }
+  let s, ox, oy, barY = 0, h1b = 0;
+  if (phone) {
+    // bar sits just above the hero copy (never on the text), photo still covers the bottom
+    // head to bar spans a third of the screen; black above holds the headline
+    const pr = pin.getBoundingClientRect();
+    h1b = h1.getBoundingClientRect().bottom - pr.top;
+    barY = Math.min(H * .655, $('#hcopy').getBoundingClientRect().top - pr.top - 34);
+    s = Math.max(W * 1.18 / iw, (H * .34) / (.55 * ih)); oy = barY - .69 * ih * s;
+    ox = W / 2 - .52 * iw * s;
+  } else { s = Math.max(W / iw, (H * .98) / ih); ox = W * .39 - .262 * iw * s; oy = H * .07; if (oy + ih * s < H) oy = H - ih * s; }
+  Object.assign(cam.style, { width: iw * s + 'px', height: ih * s + 'px', transform: `translate3d(${ox}px,${oy}px,0)` });
+  // tracked point (image fractions): desktop the right plate hub, phone the lifter's right hand on the bar
+  const pt = phone ? [.644, .69] : [.262, .728];
+  // phone: the path stops short of the headline
+  const len = phone ? Math.min(.44 * ih * s, barY - h1b - 18) : .3 * ih * s;
+  G = { W, H, iw, ih, s, ox, oy, phone, sx: pt[0] * iw * s, sy: pt[1] * ih * s, len, dpr: Math.min(devicePixelRatio || 1, phone ? 1.5 : 2) };
+  // trace canvas only covers the path's box
+  const pad = 40, cwid = len * .4 + pad * 2;
+  G.cvx = G.sx - cwid / 2; G.cvy = G.sy - len - pad; G.cw = cwid; G.ch = len + pad * 2;
+  Object.assign(cv.style, { left: G.cvx + 'px', top: G.cvy + 'px', width: G.cw + 'px', height: G.ch + 'px' });
+  cv.width = Math.round(G.cw * G.dpr); cv.height = Math.round(G.ch * G.dpr);
+  ret.classList.toggle('flip', phone ? G.sx + ox > W * .5 : G.sx + ox > W - 200);
   cam.style.transformOrigin = `${G.sx}px ${G.sy - G.len * .5}px`;
   // velocity graph canvas
   G.vw = vg.clientWidth; G.vhh = vg.clientHeight;
@@ -788,8 +792,9 @@ function heroRender(p) {
   const t = seg(p, .05, .6);           // the rep, scroll = time
   const h = at(HS, t), v = at(VS, t) * VSCALE;
   // camera: a slow push toward the bar
-  const z = 1 + .05 * eio(seg(p, 0, .7));
-  cam.style.transform = `translate3d(${G.ox}px,${G.oy}px,0) scale(${z})`;
+  // desktop: a slow push toward the bar. Phones keep the photo still (no re-scaling a full-screen layer every frame)
+  const z = G.phone ? 1 : 1 + .05 * eio(seg(p, 0, .7));
+  const ct = `translate3d(${G.ox}px,${G.oy}px,0) scale(${z.toFixed(4)})`; if (ct !== G.ct) { G.ct = ct; cam.style.transform = ct; }
   const tip = drawTrace(h) || [G.sx - G.cvx, G.sy - G.cvy];
   ret.style.transform = `translate3d(${tip[0] + G.cvx}px,${tip[1] + G.cvy}px,0)`;
   setT(rtag, t >= 1 ? 'LOCKOUT' : `BAR ${v.toFixed(2)} m/s`);

@@ -65,6 +65,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 .cupwrap img,.cupwrap canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .cupwrap canvas{opacity:0;transition:opacity .5s}
 .cupwrap.gl canvas{opacity:1}
+.cupwrap.gl.still canvas{visibility:hidden}
 .ring{position:absolute;left:50%;top:50%;width:calc(var(--D)*1.24);height:calc(var(--D)*1.24);margin:calc(var(--D)*-.62) 0 0 calc(var(--D)*-.62);pointer-events:none}
 .ring svg{width:100%;height:100%;animation:spin 70s linear infinite;overflow:visible}
 .ring text{font-family:var(--mono);font-size:6.1px;letter-spacing:.22em;fill:var(--esp);text-transform:uppercase}
@@ -96,16 +97,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 .pour dd{font-family:var(--mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
 .bar{height:4px;border-radius:2px;background:rgba(34,23,15,.12);margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--cherry);transform-origin:0 50%;transform:scaleX(0)}
-.hint{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:var(--esp);transition:opacity .4s}
+.hint{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:var(--esp)}
 .hint i{width:1px;height:26px;background:var(--esp);transform-origin:50% 0;animation:drop 1.8s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:50% 0}51%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
-.done .hint{opacity:0}
+.done .hint{visibility:hidden}
 
 /* ---------- room (light-up) ---------- */
 .room{background:var(--cream);padding:clamp(90px,14vh,170px) 0 clamp(80px,12vh,140px)}
 .room .lead{font-family:var(--serif);font-size:clamp(30px,4.3vw,66px);line-height:1.12;letter-spacing:0;max-width:1240px}
-.room .lead .w{opacity:.14;transition:opacity .35s}
-.room .lead .w.on{opacity:1}
 .pill{display:inline-block;height:.78em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;background:var(--sky)}
 .pill img{width:100%;height:100%;object-fit:cover}
 .room .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px,8vh,96px);border-top:1px solid var(--line);padding-top:22px}
@@ -155,33 +154,32 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 .slot{height:calc(var(--vh)*88)}
 .slot:last-child{height:auto}
 .bean{position:sticky;top:calc(88px + var(--i)*16px);border-radius:28px;min-height:min(calc(var(--vh)*72),640px);padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);transform-origin:50% 0;overflow:hidden}
-.bean .shade{position:absolute;inset:0;background:var(--esp);opacity:0;pointer-events:none}
 .b1{background:var(--cherry);color:var(--cream)}
 .b2{background:var(--sky);color:var(--esp)}
 .b3{background:var(--esp);color:var(--cream)}
-.bean .no{display:flex;justify-content:space-between;opacity:.8}
+.bean .no{display:flex;justify-content:space-between}
 .bean h3{font-size:clamp(48px,6.6vw,108px);margin:18px 0 12px}
-.bean .orig{font-size:clamp(17px,1.4vw,20px);opacity:.86;max-width:440px}
+.bean .orig{font-size:clamp(17px,1.4vw,20px);max-width:440px}
 .notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .notes span{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.2px currentColor;font-size:14.5px;font-weight:500}
 .bside{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .specs{display:grid;grid-template-columns:auto 1fr;column-gap:0}
 .specs dd{padding-left:16px}
 .specs dt,.specs dd{padding:11px 0;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
-.specs dt{opacity:.7;font-size:14.5px}
+.specs dt{font-size:14.5px}
 .specs dd{text-align:right;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding-top:13px}
 .lvl{display:inline-flex;gap:4px;vertical-align:middle}
 .lvl i{width:16px;height:8px;border-radius:4px;box-shadow:inset 0 0 0 1.2px currentColor}
 .lvl i.f{background:currentColor}
 .grind{display:flex;gap:6px;flex-wrap:wrap}
-.grind button{padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.2px currentColor;font-size:14px;font-weight:600;opacity:.75;transition:opacity .2s,background .2s,color .2s}
-.grind button[aria-pressed=true]{opacity:1;background:currentColor}
+.grind button{padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.2px currentColor;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.grind button[aria-pressed=true]{background:currentColor}
 .b1 .grind button[aria-pressed=true]{color:var(--cream)}.b1 .grind button[aria-pressed=true] span{color:var(--cherry)}
 .b2 .grind button[aria-pressed=true] span{color:var(--sky)}
 .b3 .grind button[aria-pressed=true] span{color:var(--esp)}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .buy .pr{font-family:var(--serif);font-size:clamp(34px,3vw,46px);line-height:1}
-.buy .pr small{font-family:var(--sans);font-size:14px;opacity:.75;margin-left:6px}
+.buy .pr small{font-family:var(--sans);font-size:14px;margin-left:6px}
 .buy button{padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px;background:var(--cream);color:var(--esp);transition:transform .25s}
 .b2 .buy button{background:var(--esp);color:var(--cream)}
 .buy button:hover{transform:translateY(-2px)}
@@ -235,7 +233,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 /* ---------- footer ---------- */
 .ft{background:var(--esp);color:var(--cream);padding:clamp(60px,9vh,100px) 0 28px;overflow:hidden}
 .fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
-.fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.55);margin-bottom:12px}
+.fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.78);margin-bottom:12px}
 .fcols a,.fcols p{display:block;color:rgba(246,241,231,.86);font-size:15.5px;line-height:1.9}
 .fcols a:hover{color:var(--butter)}
 .fbig{display:table;margin-left:auto!important;margin-right:auto!important;font-family:var(--serif);font-size:15vw;line-height:1;letter-spacing:0;white-space:nowrap;margin:clamp(40px,6vh,70px) 0 10px;text-align:center;color:var(--cream)}
@@ -312,7 +310,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
   .roast{height:auto}.rpin{position:relative;height:auto;padding:140px 0 90px}
   .track{width:auto;flex-wrap:wrap;row-gap:40px}
   .rtemp,.rprog{display:none}
-  .room .lead .w{opacity:1}
 }
 </style>
 </head>
@@ -339,7 +336,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
       <div class="word w2" aria-hidden="true"><span id="w2">Roast</span></div>
       <div class="cupwrap" id="cup">
         <div class="cupshadow"></div>
-        <img src="/newsamples/img/ember-roast/cup.webp" width="800" height="800" alt="A flat white with rosetta latte art, seen from above in a brown ceramic cup">
+        <img src="/newsamples/img/ember-roast/cup.webp" width="1900" height="1900" alt="A flat white with rosetta latte art, seen from above in a brown ceramic cup">
         <canvas id="cupgl" aria-hidden="true"></canvas>
 
       </div>
@@ -369,7 +366,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 <section class="room" aria-label="The room">
   <div class="wrap">
     <span class="mono" style="display:block;margin-bottom:28px;color:var(--mute)">01 &#183; The room</span>
-    <p class="lead" id="lead">Twelve seats, one long bar <span class="pill"><img src="/newsamples/img/ember-roast/counter.webp" alt="" width="720" height="960" loading="lazy"></span> and a five-kilo roaster <span class="pill"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="720" height="1078" loading="lazy"></span> you can hear from the sidewalk on Tuesdays. Croissants come from the bakery two doors down <span class="pill"><img src="/newsamples/img/ember-roast/croissant.webp" alt="" width="720" height="960" loading="lazy"></span> and they are gone by ten.</p>
+    <p class="lead" id="lead">Twelve seats, one long bar <span class="pill"><img src="/newsamples/img/ember-roast/counter.webp" alt="" width="600" height="800" loading="lazy"></span> and a five-kilo roaster <span class="pill"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="1200" height="1796" loading="lazy"></span> you can hear from the sidewalk on Tuesdays. Croissants come from the bakery two doors down <span class="pill"><img src="/newsamples/img/ember-roast/croissant.webp" alt="" width="600" height="800" loading="lazy"></span> and they are gone by ten.</p>
     <div class="meta">
       <div><span class="mono">Espresso</span><b>From 7:00</b><span>Every weekday morning</span></div>
       <div><span class="mono">Roaster</span><b>5 kg drum</b><span>Tuesday &amp; Friday</span></div>
@@ -387,7 +384,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
     </div>
     <div class="bgrid">
       <figure class="bphoto">
-        <img src="/newsamples/img/ember-roast/shot.webp" width="720" height="1080" alt="Espresso running from a bottomless portafilter into a yellow cup" loading="lazy">
+        <img src="/newsamples/img/ember-roast/shot.webp" width="1200" height="1500" alt="Espresso running from a bottomless portafilter into a yellow cup" loading="lazy">
         <figcaption class="cap"><b>Ossington Blend</b>60% Brazil Cerrado, 40% Ethiopia Guji. Pulled at 18 g in, 36 g out, 27 seconds.</figcaption>
       </figure>
       <div>
@@ -435,7 +432,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
     </div>
     <div class="stack" id="stack">
       <div class="slot"><article class="bean b1" style="--i:0">
-        <div class="art"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="720" height="1078" loading="lazy"></div>
+        <div class="art"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="1200" height="1796" loading="lazy"></div>
         <div style="position:relative">
           <div class="no mono"><span>No. 01 &#183; House</span><span>Roasted Fri</span></div>
           <h3>Ossington Blend</h3>
@@ -447,8 +444,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
           <div class="grind" role="group" aria-label="Grind"><button aria-pressed="true"><span>Whole bean</span></button><button aria-pressed="false"><span>Espresso</span></button><button aria-pressed="false"><span>Filter</span></button></div>
           <div class="buy"><span class="pr">$19<small>CAD</small></span><button data-add="Ossington Blend, 340 g" data-price="19">Add to pickup</button></div>
         </div>
-        <div class="shade"></div>
-      </article></div>
+              </article></div>
       <div class="slot"><article class="bean b2" style="--i:1">
         <div style="position:relative">
           <div class="no mono"><span>No. 02 &#183; Single origin</span><span>Roasted Tue</span></div>
@@ -461,8 +457,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
           <div class="grind" role="group" aria-label="Grind"><button aria-pressed="true"><span>Whole bean</span></button><button aria-pressed="false"><span>Espresso</span></button><button aria-pressed="false"><span>Filter</span></button></div>
           <div class="buy"><span class="pr">$22<small>CAD</small></span><button data-add="Huila, Colombia, 300 g" data-price="22">Add to pickup</button></div>
         </div>
-        <div class="shade"></div>
-      </article></div>
+              </article></div>
       <div class="slot"><article class="bean b3" style="--i:2">
         <div style="position:relative">
           <div class="no mono"><span>No. 03 &#183; Single origin</span><span>Roasted Tue</span></div>
@@ -475,8 +470,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
           <div class="grind" role="group" aria-label="Grind"><button aria-pressed="true"><span>Whole bean</span></button><button aria-pressed="false"><span>Espresso</span></button><button aria-pressed="false"><span>Filter</span></button></div>
           <div class="buy"><span class="pr">$24<small>CAD</small></span><button data-add="Sidama, Ethiopia, 300 g" data-price="24">Add to pickup</button></div>
         </div>
-        <div class="shade"></div>
-      </article></div>
+              </article></div>
     </div>
   </div>
 </section>
@@ -489,7 +483,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
         <h2>Tuesday and Friday, the room smells like <em>toast.</em></h2>
         <p>The roaster sits behind the pastry case. We fire it at 6:30 and run six batches before ten. Doors are open: bring your coffee to the back and watch one come out.</p>
       </div>
-      <div class="rphoto"><img src="/newsamples/img/ember-roast/roaster.webp" width="720" height="1078" alt="Freshly roasted coffee beans turning in the cooling tray of a drum roaster" loading="lazy"></div>
+      <div class="rphoto"><img src="/newsamples/img/ember-roast/roaster.webp" width="1200" height="1796" alt="Freshly roasted coffee beans turning in the cooling tray of a drum roaster" loading="lazy"></div>
       <div class="phase"><div class="tm">0:00</div><h3>Charge</h3><p>Five kilos of green coffee drop into a drum at 200&#176;C. The beans pull the heat down fast.</p><span class="mono">Bean temp 200&#176;C</span></div>
       <div class="phase"><div class="tm">4:30</div><h3>Drying</h3><p>Grassy, like hay. The beans turn yellow and the moisture leaves.</p><span class="mono">Bean temp 150&#176;C</span></div>
       <div class="phase"><div class="tm">7:10</div><h3>Browning</h3><p>Sugars caramelise. The room starts to smell like bread crust.</p><span class="mono">Bean temp 180&#176;C</span></div>
@@ -504,7 +498,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 
 <section class="visit" id="visit" aria-label="Visit">
   <div class="wrap vgrid">
-    <div class="vphoto" id="vphoto"><img src="/newsamples/img/ember-roast/awning.webp" width="720" height="1086" alt="Morning sun through a striped awning onto a coffee bar counter" loading="lazy"><span class="tag mono">Ossington &amp; Dundas</span></div>
+    <div class="vphoto" id="vphoto"><img src="/newsamples/img/ember-roast/awning.webp" width="1200" height="1810" alt="Morning sun through a striped awning onto a coffee bar counter" loading="lazy"><span class="tag mono">Ossington &amp; Dundas</span></div>
     <div>
       <span class="mono" style="color:var(--esp2)">03 &#183; Visit</span>
       <h2 style="margin-top:16px">Three doors from <em>home.</em></h2>
@@ -600,7 +594,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
   function sizeGL() {
     if (!gl) return;
     const d = Math.min(coarse ? 1.5 : 2, devicePixelRatio || 1);
-    const px = Math.min(1100, Math.round(cupEl.offsetWidth * d));
+    const px = Math.min(1200, Math.round(cupEl.offsetWidth * d));
     if (cv.width !== px) { cv.width = cv.height = px; }
     gl.viewport(0, 0, px, px);
   }
@@ -616,22 +610,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
   const roast = { el: $('#roast'), top: 0, h: 0, p: 0, cur: 0 };
   const lead = { el: $('#lead'), top: 0, h: 0 };
   const track = $('#track'); let trackW = 0;
-  const slots = $$('.slot').map(s => ({ el: s, card: s.querySelector('.bean'), shade: s.querySelector('.shade'), top: 0 }));
+  const slots = $$('.slot').map(s => ({ el: s, card: s.querySelector('.bean'), top: 0 }));
   const vph = { el: $('#vphoto'), top: 0, h: 0 };
   const W1 = $('#w1'), W2 = $('#w2'), ring = $('#ring'), pin = $('#pin');
-  const words = $$('#lead .w');
   let mobile = innerWidth <= 900, D = 0, o0 = 0, o1 = 0;
-
-  // split the lead paragraph into words (keep the image pills)
-  (function split() {
-    const p = $('#lead'); const out = [];
-    p.childNodes.forEach(n => {
-      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) out.push(document.createTextNode(t)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; out.push(s); } });
-      else { n.classList.add('w'); out.push(n); }
-    });
-    p.textContent = ''; out.forEach(n => p.appendChild(n));
-  })();
-  const leadWords = $$('#lead .w');
 
   function measure() {
     if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; root.style.setProperty('--vh', vh / 100 + 'px'); }
@@ -703,7 +685,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
     if (Math.abs(hero.p - hero.cur) > 1e-4) moving = true; else hero.cur = hero.p;
     heroVisible = y < hero.top + hero.h;
     if (heroVisible && (dirty || moving)) renderHero(hero.cur);
-    if (heroVisible && glReady && (twist > .001 || dirty || moving)) { drawCup(now); if (twist > .001) moving = true; }
+    if (heroVisible && glReady && (twist > .001 || dirty || moving)) { drawCup(now); if (twist > .001 && !coarse) moving = true; }
+    if (glReady) cupEl.classList.toggle('still', twist <= .001);
     pin.classList.toggle('paused', !heroVisible);
     hd.classList.toggle('solid', y > vh * .6);
     // roast reel
@@ -712,16 +695,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
       roast.cur = coarse ? roast.p : roast.cur + (roast.p - roast.cur) * .14;
       if (Math.abs(roast.p - roast.cur) > 1e-4) moving = true; else roast.cur = roast.p;
       if (y + vh > roast.top && y < roast.top + roast.h) renderRoast(roast.cur);
-      // lead light-up
-      const lp = clamp((y + vh * .78 - lead.top) / (lead.h + vh * .2), 0, 1);
-      const n = Math.round(lp * leadWords.length * 1.15);
-      if (n !== lastLit) { lastLit = n; leadWords.forEach((w, i) => w.classList.toggle('on', i < n)); }
       // bean stack
       for (let i = 0; i < slots.length - 1; i++) {
         const nx = slots[i + 1].top;
         const k = clamp((y + vh - nx) / (vh * .8), 0, 1);
         slots[i].card.style.transform = `scale(${1 - .05 * k})`;
-        slots[i].shade.style.opacity = (k * .32).toFixed(3);
       }
       // visit photo parallax
       if (y + vh > vph.top && y < vph.top + vph.h) {
@@ -738,7 +716,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
   document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
   measure(); kick();
-  if (RM) { leadWords.forEach(w => w.classList.add('on')); }
 
   /* ---------- open now (Toronto time) ---------- */
   (function hours() {

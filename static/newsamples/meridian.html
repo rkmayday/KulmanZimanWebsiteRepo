@@ -16,7 +16,7 @@
 <style>
 :root{
   --ink:#0a0907;--ink2:#13100c;--ink3:#1b1712;
-  --champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.62);--faint:rgba(239,232,218,.34);
+  --champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.62);--faint:rgba(239,232,218,.52);
   --line:rgba(216,195,154,.28);
   --serif:"Bodoni Moda",Didot,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;
   --gut:clamp(16px,3.2vw,48px);
@@ -75,19 +75,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .h-copy .eyebrow::before{content:"";width:38px;height:1px;background:var(--champ)}
 .h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,8.4vw,150px);line-height:.98;letter-spacing:0;font-variation-settings:"opsz" 96}
 .h1 .ln{display:block;padding-bottom:.04em}
-.h1 .ln > span{display:inline-block;animation:rise 1.5s cubic-bezier(.16,.8,.2,1) both}
-.h1 .ln:nth-child(2) > span{animation-delay:.12s}.h1 .ln:nth-child(3) > span{animation-delay:.24s}
+.h1 .ln > span{display:inline-block}
 .h1 .it{padding-right:.06em}
-@keyframes rise{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
-.h-sub{margin-top:30px;max-width:440px;color:var(--mute);font-size:17px;animation:fade 1.6s .6s both}
-.h-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;animation:fade 1.6s .8s both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.h-second{position:absolute;left:var(--gut);bottom:15vh;width:min(560px,40vw);opacity:0}
+.h-sub{margin-top:30px;max-width:440px;color:var(--mute);font-size:17px}
+.h-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.h-second{position:absolute;left:var(--gut);bottom:15vh;width:min(560px,40vw);transform:translate3d(0,calc(100% + 15vh + 60px),0)}
 .h-second p{font-family:var(--serif);font-size:clamp(26px,2.4vw,40px);line-height:1.2;letter-spacing:0}
 .h-second p em{color:var(--champ)}
 .h-second .mono{color:var(--champ);margin-bottom:18px;display:block}
 /* instrument strip */
-.inst{position:absolute;left:var(--gut);right:var(--gut);bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:var(--mute);animation:fade 1.6s 1s both}
+.inst{position:absolute;left:var(--gut);right:var(--gut);bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:var(--mute)}
 .clock{display:flex;align-items:center;gap:18px}
 .clock .t{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ivory);font-variant-numeric:tabular-nums}
 .beats{display:flex;gap:5px}
@@ -102,11 +99,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .manifesto{padding:22vh var(--gut) 20vh;max-width:1360px;margin:0 auto}
 .manifesto .mono{color:var(--champ);margin-bottom:40px;display:block}
 .words{font-family:var(--serif);font-size:clamp(30px,4vw,64px);line-height:1.16;letter-spacing:0}
-.words .w{opacity:.16;transition:opacity .5s}
-.words .w.on{opacity:1}
 .words em{color:var(--champ)}
-.pill{display:inline-block;height:.74em;width:1.7em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;border:1px solid rgba(216,195,154,.4);opacity:.25;transition:opacity .5s}
-.pill.on{opacity:1}
+.pill{display:inline-block;height:.74em;width:1.7em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;border:1px solid rgba(216,195,154,.4)}
 .pill img{width:100%;height:100%;object-fit:cover}
 .m-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:12vh;border-top:1px solid var(--line);padding-top:28px}
 .m-meta div{color:var(--mute);font-size:14px}
@@ -137,7 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px),#000 calc(100% - 1px),transparent 100%)}
 .mag{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--champ);white-space:nowrap}
 .cards{position:absolute;left:0;top:0;z-index:5}
-.card{position:absolute;width:340px;opacity:0;will-change:transform,opacity}
+.card{position:absolute;width:340px;visibility:hidden;will-change:transform}
 .card .lead{position:absolute;top:0;height:1px;background:rgba(216,195,154,.7)}
 .card .box{padding:24px 26px 22px;background:linear-gradient(180deg,rgba(13,11,8,.9),rgba(13,11,8,.82));border:1px solid rgba(216,195,154,.2)}
 .card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
@@ -322,10 +316,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 html.rm #hero,html.rm #anatomy{height:auto}
 html.rm #hero .pin{height:100vh}
 html.rm .pin{position:relative}
-html.rm .words .w,html.rm .pill{opacity:1}
 html.rm #aPin{height:auto;overflow:visible;padding-bottom:12vh}
 html.rm .cards{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:0 var(--gut);margin-top:100vh}
-html.rm .card{position:relative;opacity:1!important;transform:none!important;width:auto!important}
+html.rm .card{position:relative;visibility:visible!important;transform:none!important;width:auto!important}
 html.rm .card .lead{display:none!important}
 </style>
 </head>
@@ -344,8 +337,8 @@ html.rm .card .lead{display:none!important}
     <div class="h-photo" id="hPhoto">
       <div class="zoom">
         <picture>
-          <source media="(max-width:700px)" srcset="/newsamples/img/meridian/hero-m.webp" width="900" height="1569">
-          <img src="/newsamples/img/meridian/hero.webp" width="2200" height="1457" alt="Macro photograph of a hand-finished watch movement: the balance jewel, a gold wheel and ruby jewels in polished steel" fetchpriority="high">
+          <source media="(max-width:700px)" srcset="/newsamples/img/meridian/hero-m.webp" width="1100" height="1917">
+          <img src="/newsamples/img/meridian/hero.webp" width="2400" height="1590" alt="Macro photograph of a hand-finished watch movement: the balance jewel, a gold wheel and ruby jewels in polished steel" fetchpriority="high">
         </picture>
         <div class="beat" aria-hidden="true"><i class="ring2"></i><i class="ring"></i><i class="lead"></i><span class="tag">Balance, beating<b>4 Hz · live</b></span></div>
       </div>
@@ -375,7 +368,7 @@ html.rm .card .lead{display:none!important}
 <!-- ================= MANIFESTO ================= -->
 <section class="manifesto" id="manifesto">
   <span class="mono">01 · The house</span>
-  <p class="words" id="words">We make one calibre <span class="pill"><img src="/newsamples/img/meridian/pill-wheel.webp" alt="" width="240" height="120" loading="lazy"></span> by hand, in a farmhouse above Le Brassus. Each Meridian is assembled, adjusted and cased by <em>a single watchmaker</em>, who engraves their name <span class="pill"><img src="/newsamples/img/meridian/pill-jewel.webp" alt="" width="240" height="120" loading="lazy"></span> under the balance. It takes eleven weeks. <em>We do not hurry it.</em></p>
+  <p class="words" id="words">We make one calibre <span class="pill"><img src="/newsamples/img/meridian/pill-wheel.webp" alt="" width="360" height="180" loading="lazy"></span> by hand, in a farmhouse above Le Brassus. Each Meridian is assembled, adjusted and cased by <em>a single watchmaker</em>, who engraves their name <span class="pill"><img src="/newsamples/img/meridian/pill-jewel.webp" alt="" width="360" height="180" loading="lazy"></span> under the balance. It takes eleven weeks. <em>We do not hurry it.</em></p>
   <div class="m-meta">
     <div><b>M.01</b>Our only calibre, hand-wound, 31 jewels</div>
     <div><b>72 h</b>Power reserve from a single barrel</div>
@@ -387,12 +380,12 @@ html.rm .card .lead{display:none!important}
 <!-- ================= ANATOMY (signature loupe) ================= -->
 <section class="stage" id="anatomy" data-stage="anatomy">
   <div class="pin" id="aPin">
-    <div class="a-base" id="aBase"><img src="/newsamples/img/meridian/anatomy.webp" width="2400" height="1480" alt="Calibre M.01 movement seen from the bridge side" loading="lazy"></div>
+    <div class="a-base" id="aBase"><img src="/newsamples/img/meridian/anatomy.webp" width="3600" height="2220" alt="Calibre M.01 movement seen from the bridge side" loading="lazy"></div>
     <div class="a-dim"></div>
     <div class="a-head"><span class="mono">02 · Anatomy</span><h2>Look <span class="it">closer.</span></h2><p>Scroll the loupe across Calibre M.01. Every part you pass was finished by hand, including the ones no one will ever see.</p></div>
     <div class="a-count"><div class="n" id="aN">01<em> / 05</em></div><div class="a-ticks" id="aTicks"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
     <div class="loupe" id="loupe" aria-hidden="true">
-      <div class="lens" id="lens"><img id="lensImg" src="/newsamples/img/meridian/anatomy.webp" alt="" width="2400" height="1480" loading="lazy"></div>
+      <div class="lens" id="lens"><img id="lensImg" src="/newsamples/img/meridian/anatomy.webp" alt="" width="3600" height="2220" loading="lazy"></div>
       <div class="scale" id="lscale"></div>
       <div class="mag" id="lmag">× 2.5 · 10 mm loupe</div>
     </div>
@@ -424,7 +417,7 @@ html.rm .card .lead{display:none!important}
 
 <!-- ================= DIAL ================= -->
 <section class="dial" id="dial">
-  <div class="bg" id="dialBg"><img src="/newsamples/img/meridian/dial.webp" width="1800" height="1200" alt="Black and white close-up of a minimal dial with polished baton indices" loading="lazy"></div>
+  <div class="bg" id="dialBg"><img src="/newsamples/img/meridian/dial.webp" width="2400" height="1600" alt="Black and white close-up of a minimal dial with polished baton indices" loading="lazy"></div>
   <div class="shade"></div>
   <div class="q"><span class="mono">04 · The dial</span><blockquote>Twelve indices. Each one polished by hand, <em>for an afternoon.</em></blockquote><p>Our dials are made two valleys over, by a workshop of four. We send the indices back if we can see the brush in them.</p></div>
 </section>
@@ -432,7 +425,7 @@ html.rm .card .lead{display:none!important}
 <!-- ================= ATELIER ================= -->
 <section class="atelier" id="atelier">
   <div class="at-photos">
-    <div class="a1"><img class="par" data-par="-0.06" src="/newsamples/img/meridian/atelier-1.webp" width="1400" height="1050" alt="A watchmaker wearing a loupe examines a movement at the bench" loading="lazy"></div>
+    <div class="a1"><img class="par" data-par="-0.06" src="/newsamples/img/meridian/atelier-1.webp" width="1500" height="1125" alt="A watchmaker wearing a loupe examines a movement at the bench" loading="lazy"></div>
     <div class="a2"><img class="par" data-par="0.05" src="/newsamples/img/meridian/atelier-2.webp" width="900" height="1200" alt="Hands holding a fine screwdriver over a movement" loading="lazy"></div>
   </div>
   <div class="at-copy">
@@ -446,11 +439,11 @@ html.rm .card .lead{display:none!important}
     </div>
   </div>
 </section>
-<div class="at-wide"><img class="par" data-par="0.08" src="/newsamples/img/meridian/atelier-3.webp" width="1800" height="1020" alt="A movement held in a brass movement holder on a blue tray" loading="lazy"><span class="cap mono">Calibre M.01 on the bench, week seven</span></div>
+<div class="at-wide"><img class="par" data-par="0.08" src="/newsamples/img/meridian/atelier-3.webp" width="1800" height="1800" alt="A movement held in a brass movement holder on a blue tray" loading="lazy"><span class="cap mono">Calibre M.01 on the bench, week seven</span></div>
 
 <!-- ================= APPOINTMENT ================= -->
 <section class="appt" id="appointment">
-  <div class="bg"><img src="/newsamples/img/meridian/float.webp" width="2000" height="1299" alt="A watch movement floating in darkness" loading="lazy"></div>
+  <div class="bg"><img src="/newsamples/img/meridian/float.webp" width="2400" height="1559" alt="A watch movement floating in darkness" loading="lazy"></div>
   <div class="in">
     <div>
       <span class="mono" style="color:var(--champ)">06 · Visit</span>
@@ -515,27 +508,6 @@ html.rm .card .lead{display:none!important}
   }
   tick(); setInterval(tick, 62);
 
-  /* ---------- words light up ---------- */
-  const words = $('#words');
-  (function split() {
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(t => {
-            if (!t) return;
-            if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
-            else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s); }
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1 && !n.classList.contains('pill')) walk(n);
-      });
-    };
-    walk(words);
-  })();
-  const wItems = [...words.querySelectorAll('.w, .pill')];
-  let wTop = 0, wH = 0, wLit = -1;
-
   /* ---------- stage registry ---------- */
   const stages = {};
   $$('[data-stage]').forEach(el => stages[el.dataset.stage] = { el, top: 0, h: 0, p: 0, cur: 0 });
@@ -548,11 +520,11 @@ html.rm .card .lead{display:none!important}
     hPhoto.style.transform = `scale(${1 + k * .55})`;
     hDark.style.opacity = (k * .42).toFixed(3);
     const out = seg(p, .05, .45);
-    hCopy.style.opacity = (1 - out).toFixed(3);
-    hCopy.style.transform = `translate3d(0,${(vw > 700 ? -46 : 0)}%,0) translate3d(0,${-out * 60}px,0)`;
+    const oe = eio(out);
+    hCopy.style.transform = `translate3d(0,${(vw > 700 ? -46 : 0)}%,0) translate3d(0,${-oe * hero.outY}px,0)`;
+    hCopy.style.pointerEvents = oe > .5 ? 'none' : '';
     const inn = eo(seg(p, .45, .88));
-    hSecond.style.opacity = inn.toFixed(3);
-    hSecond.style.transform = `translate3d(0,${(1 - inn) * 40}px,0)`;
+    hSecond.style.transform = `translate3d(0,${(1 - inn) * hero.inY}px,0)`;
   };
 
   /* anatomy loupe */
@@ -594,9 +566,9 @@ html.rm .card .lead{display:none!important}
     const tv = i0 + e;
     const act = Math.round(tv);
     cards.forEach((c, i) => {
-      const d = Math.abs(tv - i), o = clamp(1 - d * 2.6);
-      c.style.opacity = o.toFixed(3);
-      if (o <= 0) return;
+      const d = Math.abs(tv - i), o = clamp(1 - d * 2.6), on = i === act;
+      if (on !== c.__on) { c.__on = on; c.style.visibility = on ? 'visible' : 'hidden'; }
+      if (!on) return;
       const lead = c.firstElementChild;
       if (phone) {
         c.style.transform = `translate3d(${(W - A.cw) / 2}px,${oy + dh + 18 + (1 - o) * 16}px,0)`;
@@ -652,7 +624,7 @@ html.rm .card .lead{display:none!important}
     measureCollection();
     Object.values(stages).forEach(s => { s.top = absTop(s.el); s.h = s.el.offsetHeight; });
     measureAnatomy();
-    wTop = absTop(words); wH = words.offsetHeight;
+    hero.outY = hCopy.offsetTop + hCopy.offsetHeight + 60; hero.inY = vh - hSecond.offsetTop + 40;
     pars.forEach(o => { o.top = absTop(o.el.parentElement); o.h = o.el.parentElement.offsetHeight; });
     dialTop = absTop(dialSec); dialH = dialSec.offsetHeight;
     fitWord();
@@ -676,9 +648,6 @@ html.rm .card .lead{display:none!important}
     }
     // words
     if (!RM) {
-      const wp = clamp((y + vh * .78 - wTop) / (wH + vh * .1));
-      const lit = Math.floor(wp * wItems.length);
-      if (lit !== wLit) { wItems.forEach((w, i) => w.classList.toggle('on', i < lit)); wLit = lit; }
       for (const o of pars) { if (y + vh > o.top && y < o.top + o.h) { const c = (y + vh - o.top) / (vh + o.h) - .5; o.el.style.transform = `translate3d(0,${c * o.k * 100 * 2}%,0) scale(1.06)`; } }
       if (y + vh > dialTop && y < dialTop + dialH) { const c = (y + vh - dialTop) / (vh + dialH) - .5; dialBg.style.transform = `translate3d(0,${c * -14}%,0)`; }
     }

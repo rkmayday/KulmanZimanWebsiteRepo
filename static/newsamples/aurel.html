@@ -58,18 +58,16 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .hpin canvas,.hpin .poster{position:absolute;inset:0;width:100%;height:100%}
 .hpin .poster{object-fit:cover;object-position:46% 40%}
 .hpin canvas{display:block}
+.hvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 72% 80% at 50% 50%,rgba(0,0,0,0) 34%,rgba(0,0,0,.12) 70%,rgba(0,0,0,.24) 100%)}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,10,.55),rgba(12,11,10,0) 22%,rgba(12,11,10,0) 52%,rgba(12,11,10,.55) 100%)}
 .noise{position:absolute;inset:0;pointer-events:none}
-.nz{position:absolute;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#f6f1e9;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.nz{position:absolute;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#f6f1e9}
 .nz b{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;background:rgba(246,241,233,.92);color:#12100d;padding:3px 6px 2px;border-radius:2px}
-.nz span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
-.cue .tag{text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.nz span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;background:rgba(12,11,10,.62);padding:3px 6px 2px;border-radius:2px}
+.cue .tag{background:rgba(12,11,10,.62);padding:4px 8px 3px;border-radius:2px}
 .nz::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 0 3px rgba(255,90,60,.25)}
-.nz .j{display:flex;gap:8px;align-items:center;animation:jit .32s steps(2) infinite}
-.nz:nth-child(2n) .j{animation-duration:.27s}.nz:nth-child(3n) .j{animation-duration:.41s}
-@keyframes jit{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,.5px)}100%{transform:translate(0,0)}}
-.nz.gone{opacity:0;transform:scale(.85)}
-.nz.gone .j{animation:none}
+.nz .j{display:flex;gap:8px;align-items:center}
+.nz.gone{visibility:hidden}
 
 .hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 4px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
 .h1{position:relative;font-family:var(--disp);font-weight:700;font-size:clamp(52px,8.6vw,150px);line-height:.98;letter-spacing:0;color:var(--bone)}
@@ -77,13 +75,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .h1 .l2{padding-left:.9em}
 .h1 em{font-weight:300;letter-spacing:0;font-size:1.08em;color:var(--bone);transition:color 1s}
 .h1.calm em{color:var(--gold)}
-.h1 .ghost{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
-.h1 .ghost.r{color:#ff3b30}.h1 .ghost.r em{color:#ff3b30}
-.h1 .ghost.c{color:#20d0ff}.h1 .ghost.c em{color:#20d0ff}
-.h1 .ghost .in{display:block;animation:jit2 .22s steps(2) infinite}
-.h1 .ghost.c .in{animation-duration:.31s;animation-direction:reverse}
-@keyframes jit2{0%{transform:translate(-.028em,.006em)}33%{transform:translate(.034em,-.012em)}66%{transform:translate(-.014em,.02em)}100%{transform:translate(.02em,0)}}
-.h1.calm .ghost .in{animation:none}
 .hside{display:grid;gap:14px;justify-items:end;text-align:right;padding-bottom:10px}
 .meter{display:grid;gap:4px;justify-items:end}
 .meter .num{font-family:var(--disp);font-weight:600;font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px}
@@ -95,7 +86,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .hsub{max-width:330px;font-size:16px;line-height:1.45;color:rgba(246,241,233,.82)}
 .hmeta{position:absolute;top:84px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(246,241,233,.72)}
 .hmeta .r{text-align:right}
-.cue{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s}
+.cue{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cue.off{visibility:hidden}
 .cue .ring{width:clamp(220px,25vw,360px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(212,168,85,.65);display:grid;place-items:center;animation:spin 30s linear infinite}
 .cue .tag{position:absolute;left:var(--tl,0);top:var(--ty,150px);transform:translateX(var(--tx,-50%));white-space:nowrap;color:var(--gold-l);display:flex;gap:10px;align-items:center}
 .cue .tag i{display:block;width:1px;height:22px;background:var(--gold);transform-origin:top;animation:drip 1.8s cubic-bezier(.6,0,.4,1) infinite}
@@ -103,7 +95,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:860px){
   .hcopy{grid-template-columns:1fr;gap:18px;bottom:22px}
-  .h1{font-size:clamp(46px,14.2vw,92px)}
+  .h1{font-size:clamp(42px,13vw,92px)}
   .h1 .l2{padding-left:0}
   .hside{justify-items:start;text-align:left;grid-template-columns:auto 1fr;align-items:end;gap:18px;padding-bottom:0}
   .meter{justify-items:start}
@@ -119,8 +111,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .kick{display:flex;align-items:center;gap:12px;color:var(--clay-d);margin-bottom:34px}
 .kick::before{content:"";width:28px;height:1px;background:currentColor}
 .lit{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.2vw,64px);line-height:1.12;letter-spacing:0;max-width:1180px}
-.lit .w{opacity:.16;transition:opacity .35s}
-.lit .w.on{opacity:1}
 .lit em{font-weight:300;color:var(--clay-d)}
 .lit .pic{display:inline-block;height:.82em;aspect-ratio:2.1/1;border-radius:999px;overflow:hidden;vertical-align:-.1em;margin:0 .08em;background:#2a2520}
 .lit .pic img{width:100%;height:100%;object-fit:cover}
@@ -142,8 +132,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .pt .dot{font-size:0;color:transparent;position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 5px rgba(246,241,233,.28);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .pt .ln{position:absolute;left:0;top:0;height:1px;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
 .pt.on .dot{transform:scale(1)}
-.call{position:absolute;width:250px;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.call.on{opacity:1;transform:none}
+.call{position:absolute;width:250px;color:var(--ink);visibility:hidden}
+.call.on{visibility:visible}
 .call .mono{color:#5b4639;display:block;margin-bottom:6px}
 .call h3{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.12;letter-spacing:0}
 .call p{font-size:15px;line-height:1.4;margin-top:6px;color:rgba(18,16,13,.75)}
@@ -157,7 +147,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
   .pt .ln{display:none}
   .pt .dot{transform:scale(1);display:grid;place-items:center;width:26px;height:26px;left:-13px;top:-13px;background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:10px;font-style:normal}
   .calls{display:grid;gap:22px;grid-template-columns:1fr 1fr;margin-top:24px}
-  .call{position:relative;width:auto;opacity:1;transform:none;text-align:left!important}
+  .call{position:relative;width:auto;visibility:visible;text-align:left!important}
   .call h3{font-size:18px}
 }
 @media (max-width:480px){.calls{grid-template-columns:1fr}}
@@ -221,7 +211,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .soot{position:relative;background:#070707;overflow:hidden}
 .soot .imgw{position:relative;height:clamp(560px,100vh,980px)}
 .soot img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;will-change:transform}
-.soot .word{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:var(--disp);font-weight:800;line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(236,211,160,.45);white-space:nowrap;will-change:transform;pointer-events:none}
 .soot .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
 .soot h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4.2vw,64px);line-height:1.02;letter-spacing:0;max-width:640px}
 .soot h2 em{color:var(--gold)}
@@ -312,8 +301,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .rm .hero{height:100vh}
 .rm .anat,.rm .week{height:auto}
 .rm .apin,.rm .wpin{position:relative;height:auto;min-height:100vh;padding:110px var(--pad) 80px}
-.rm .nz .j,.rm .h1 .ghost,.rm .cue{display:none}
-.rm .lit .w{opacity:1}
+.rm .cue{display:none}
 </style>
 </head>
 <body>
@@ -328,7 +316,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 <!-- HERO -->
 <section class="hero" id="hero" aria-label="Aurel One">
   <div class="hpin" id="hpin">
-    <img class="poster" id="poster" src="/newsamples/img/aurel/hero.webp" alt="A commuter on a subway platform wearing over-ear headphones, seen from behind" width="1200" height="800" fetchpriority="high">
+    <img class="poster" id="poster" src="/newsamples/img/aurel/hero.webp" alt="A commuter on a subway platform wearing over-ear headphones, seen from behind" width="2400" height="1600" fetchpriority="high">
+    <div class="hvig"></div>
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="shade"></div>
     <div class="noise" id="noise" aria-hidden="true">
@@ -345,8 +334,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
       <h1 class="h1" id="h1">
         <span class="sr">Turn the city down. </span>
         <span aria-hidden="true"><span class="l">Turn the city</span><span class="l l2"><em>down.</em></span></span>
-        <span class="ghost r" aria-hidden="true"><span class="in"><span class="l">Turn the city</span><span class="l l2"><em>down.</em></span></span></span>
-        <span class="ghost c" aria-hidden="true"><span class="in"><span class="l">Turn the city</span><span class="l l2"><em>down.</em></span></span></span>
       </h1>
       <div class="hside">
         <div class="meter" id="meter">
@@ -364,7 +351,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 <section class="state" id="quiet">
   <div class="wrap">
     <div class="kick mono">01 · What quiet should feel like</div>
-    <p class="lit" id="lit">Most noise cancelling feels like pressure, like your ears are holding their breath. Aurel One listens through eight microphones <span class="pic"><img src="/newsamples/img/aurel/window.webp" alt="" width="720" height="405" loading="lazy"></span> and answers each sound with its exact opposite, so the train, the vent and the stranger's call fold into nothing, and what is left is <em>your music</em> <span class="pic"><img src="/newsamples/img/aurel/bench.webp" alt="" width="720" height="480" loading="lazy"></span> at the volume you meant.</p>
+    <p class="lit" id="lit">Most noise cancelling feels like pressure, like your ears are holding their breath. Aurel One listens through eight microphones <span class="pic"><img src="/newsamples/img/aurel/window.webp" alt="" width="2000" height="1125" loading="lazy"></span> and answers each sound with its exact opposite, so the train, the vent and the stranger's call fold into nothing, and what is left is <em>your music</em> <span class="pic"><img src="/newsamples/img/aurel/bench.webp" alt="" width="1800" height="1200" loading="lazy"></span> at the volume you meant.</p>
     <div class="sfoot mono"><span>Adaptive cancelling, tuned 200 times a second</span><span>No hiss in quiet rooms</span><span>Pressure relief vent in each cup</span></div>
   </div>
 </section>
@@ -375,7 +362,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
     <div class="atitle"><div class="kick mono" style="color:#5b4639">02 · The build</div><h2>Built to <em>disappear</em> on your head.</h2><p>252 grams, steel where it bends, soft where it touches. Scroll to take it apart.</p></div>
     <div class="acount"><b id="acn">00</b><span class="mono">of 04 details</span></div>
     <div class="prod" id="prod">
-      <div class="ph" id="ph"><img src="/newsamples/img/aurel/product.webp" alt="Aurel One headphones in Soot standing on a clay coloured backdrop" width="760" height="961" loading="lazy"></div>
+      <div class="ph" id="ph"><img src="/newsamples/img/aurel/product.webp" alt="Aurel One headphones in Soot standing on a clay coloured backdrop" width="1360" height="1720" loading="lazy"></div>
       <div class="pt" data-x=".55" data-y=".235" data-side="r" data-ly=".08"><i class="ln"></i><i class="dot">1</i></div>
       <div class="pt" data-x=".2" data-y=".62" data-side="l" data-ly=".7"><i class="ln"></i><i class="dot">2</i></div>
       <div class="pt" data-x=".8" data-y=".55" data-side="r" data-ly=".42"><i class="ln"></i><i class="dot">3</i></div>
@@ -399,9 +386,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
     </div>
     <div class="mgrid">
       <div class="mph" id="mph">
-        <img src="/newsamples/img/aurel/bench.webp" alt="Someone in headphones sitting on a bench by the beach at dusk" width="720" height="480" loading="lazy">
-        <img src="/newsamples/img/aurel/window.webp" alt="A man in white headphones looking out of a bright window" width="720" height="405" loading="lazy">
-        <img class="on" src="/newsamples/img/aurel/commute.webp" alt="A commuter in orange headphones waiting as a train pulls in" width="720" height="480" loading="lazy">
+        <img src="/newsamples/img/aurel/bench.webp" alt="Someone in headphones sitting on a bench by the beach at dusk" width="1800" height="1200" loading="lazy">
+        <img src="/newsamples/img/aurel/window.webp" alt="A man in white headphones looking out of a bright window" width="2000" height="1125" loading="lazy">
+        <img class="on" src="/newsamples/img/aurel/commute.webp" alt="A commuter in orange headphones waiting as a train pulls in" width="1800" height="1200" loading="lazy">
         <span class="tagm mono" id="mtag">Sealed · the commute</span>
       </div>
       <div class="mcard">
@@ -435,8 +422,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 <!-- SOOT -->
 <section class="soot" id="soot">
   <div class="imgw">
-    <img id="sootimg" src="/newsamples/img/aurel/soot.webp" alt="Aurel One headphones in Soot lying flat on black paper" width="1200" height="800" loading="lazy">
-    <div class="word" id="sword" aria-hidden="true">SOOT</div>
+    <img id="sootimg" src="/newsamples/img/aurel/soot.webp" alt="Aurel One headphones in Soot lying flat on black paper" width="2200" height="1468" loading="lazy">
     <div class="top mono"><span>Edition 01</span><span>One finish</span></div>
     <div class="txt"><h2>One finish, made properly: <em>Soot.</em></h2><p>Matte black that does not fingerprint, cushions you can replace with a twist, and a case that is a soft felt pouch instead of a brick.</p></div>
   </div>
@@ -571,7 +557,7 @@ addStage(document.body, (p, y) => {
 
 /* ---------- HERO: the quiet wave (abstract WebGL over a real photo) ---------- */
 const hero = $('#hero'), hpin = $('#hpin'), cv = $('#gl'), poster = $('#poster'), h1 = $('#h1'), dbEl = $('#db'), meter = $('#meter'), mstate = $('#mstate'), cue = $('#cue');
-const ghosts = $$('.ghost', h1), noiseEls = $$('.nz').map(el => ({ el, fx: +el.dataset.x, fy: +el.dataset.y, gone: false, x: 0, y: 0 }));
+const noiseEls = $$('.nz').map(el => ({ el, fx: +el.dataset.x, fy: +el.dataset.y, gone: false, x: 0, y: 0 }));
 const phone = () => vw < 860;
 const FOCUS = [.455, .40];           // the listener's head in the photo (0-1)
 let G = null, heroP = 0, heroVis = true, quietR = 0, loudK = 1, W = 0, H = 0, C = [0, 0], diag = 1;
@@ -598,22 +584,20 @@ void main(){
   vec3 lc=mix(vec3(lum),c,.55)*vec3(.9,1.,1.1)*(1.+.09*sin(t*53.)+.05*sin(t*31.));
   lc=(lc-.5)*1.12+.5;
   lc+=(h(px*.73+fract(t*7.))-.5)*.16;
-  vec3 qc=pow(c,vec3(.94))*vec3(1.07,1.,.88);
-  vec3 col=mix(qc,lc,L);
+  float vig=smoothstep(1.15,.25,length((v-.5)*vec2(1.,.9)));
+  lc*=mix(1.,vig,.45);
   vec3 gold=vec3(.83,.66,.33);
   float on=step(.001,r)*(1.-smoothstep(1.05,1.2,r));
   float ring=exp(-pow((d-r)/.0032,2.));
   float glow=exp(-abs(d-r)/.035)*.22;
   float ahead=clamp(1.-(d-r)/.16,0.,1.)*step(r,d);
   float rip=max(sin((d-r)*190.-t*7.),0.)*ahead*ahead*.13;
-  col+=gold*(ring*.95+glow+rip)*on*loud;
-  float vig=smoothstep(1.15,.25,length((v-.5)*vec2(1.,.9)));
-  col*=mix(1.,vig,.45);
-  gl_FragColor=vec4(col,1.);
+  // premultiplied: the sharp photo shows through where it is quiet, the ring light is added on top
+  gl_FragColor=vec4(lc*L+gold*(ring*.95+glow+rip)*on*loud,L);
 }`;
 function initGL() {
   if (RM) return null;
-  let gl; try { gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' }); } catch (e) {}
+  let gl; try { gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) {}
   if (!gl) return null;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
   const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS); if (!vs || !fs) return null;
@@ -630,12 +614,12 @@ function initGL() {
 }
 function heroGeo() {
   W = hpin.clientWidth; H = hpin.clientHeight; diag = Math.hypot(W, H);
-  const iw = 1200, ih = 800, s = Math.max(W / iw, H / ih), sw = iw * s, sh = ih * s;
+  const iw = 2400, ih = 1600, s = Math.max(W / iw, H / ih), sw = iw * s, sh = ih * s;
   const ox = clamp(W * .5 - FOCUS[0] * sw, W - sw, 0), oy = clamp(H * (phone() ? .4 : .42) - FOCUS[1] * sh, H - sh, 0);
   C = [ox + FOCUS[0] * sw, oy + FOCUS[1] * sh];
   poster.style.objectPosition = `${(-ox / Math.max(1, sw - W)) * 100 || 50}% ${(-oy / Math.max(1, sh - H)) * 100 || 50}%`;
   if (G) {
-    const k = touch || phone() ? .7 : Math.min(devicePixelRatio || 1, 1.5); G.scale = k;
+    const k = touch || phone() ? .5 : Math.min(devicePixelRatio || 1, 1.5); G.scale = k;
     cv.width = Math.round(W * k); cv.height = Math.round(H * k);
     const { gl, U } = G; gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.isz, sw * k, sh * k); gl.uniform2f(U.ioff, ox * k, oy * k);
@@ -653,7 +637,9 @@ G = initGL();
 if (G) {
   const im = new Image(); im.decoding = 'async';
   im.onload = () => { const { gl } = G;
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); G.ready = true; cv.style.opacity = 1; poster.style.visibility = 'hidden'; kick(); };
+    const tw = touch || phone() ? 1024 : 1600, c2 = document.createElement('canvas');
+    c2.width = tw; c2.height = Math.round(tw * im.naturalHeight / im.naturalWidth); c2.getContext('2d').drawImage(im, 0, 0, c2.width, c2.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c2); G.ready = true; cv.style.opacity = 1; kick(); };
   im.src = poster.currentSrc || poster.src;
   cv.style.opacity = 0;
 } else cv.style.display = 'none';
@@ -667,9 +653,8 @@ function heroState(p) {
   const db = Math.round(86 - 65 * eo(seg(p, .05, .66)));
   if (db !== lastDb) { dbEl.textContent = db; lastDb = db; }
   const c = p > .44; if (c !== calm) { calm = c; h1.classList.toggle('calm', c); meter.classList.toggle('calm', c); mstate.textContent = c ? 'Quiet on' : 'Quiet off'; }
-  const gk = RM ? 0 : (1 - seg(p, .18, .5)) * .85;
-  ghosts.forEach(g => g.style.opacity = gk.toFixed(3));
-  cue.style.opacity = (1 - seg(p, 0, .08)).toFixed(3);
+  const cueOff = p > .02; if (cueOff !== cue.__off) { cue.__off = cueOff; cue.classList.toggle('off', cueOff); }
+  const cvOn = loudK > 0; if (G && cvOn !== cv.__on) { cv.__on = cvOn; cv.style.visibility = cvOn ? '' : 'hidden'; }
   for (const n of noiseEls) {
     const d = Math.hypot(n.x - C[0], n.y - C[1]) / diag, g = quietR > d;
     if (g !== n.gone) { n.gone = g; n.el.classList.toggle('gone', g); }
@@ -686,31 +671,11 @@ function heroDraw(now) {
   gl.uniform1f(U.loud, loudK);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
-const heroStage = addStage(hero, p => { heroP = p; heroState(p); if (G && G.ready && loudK <= 0) heroDraw(performance.now()); }, heroGeo);
+const heroStage = addStage(hero, p => { heroP = p; heroState(p); }, heroGeo);
 const heroTick = now => heroDraw(now);
 new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis && G && !RM) { tickers.add(heroTick); kick(); } else tickers.delete(heroTick); }).observe(hpin);
 // once fully quiet, nothing moves: stop the loop until it gets loud again
 setInterval(() => { if (!G || RM) return; if (loudK <= 0 && heroVis) tickers.delete(heroTick); else if (heroVis && !tickers.has(heroTick)) { tickers.add(heroTick); kick(); } }, 250);
-
-/* ---------- statement: words light up with scroll ---------- */
-const lit = $('#lit');
-(function split(node) {
-  for (const ch of [...node.childNodes]) {
-    if (ch.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      ch.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s); } });
-      node.replaceChild(frag, ch);
-    } else if (ch.nodeType === 1 && ch.tagName === 'EM') { ch.classList.add('w'); }
-    else if (ch.nodeType === 1 && ch.classList.contains('pic')) { ch.classList.add('w'); }
-  }
-})(lit);
-const words = $$('.w', lit); let litN = -1;
-addStage(lit, (p, y) => {
-  const top = absTopLit, k = clamp((y + vh * .82 - top) / (lit.offsetHeight * .9 + vh * .25));
-  const n = RM ? words.length : Math.round(k * words.length);
-  if (n !== litN) { words.forEach((w, i) => w.classList.toggle('on', i < n)); litN = n; }
-}, () => { absTopLit = absTop(lit); }, true);
-let absTopLit = 0;
 
 /* ---------- anatomy: leader lines ---------- */
 const anat = $('#build'), prod = $('#prod'), ph = $('#ph'), pts = $$('.pt', prod), calls = $$('.call'), acn = $('#acn');
@@ -778,12 +743,11 @@ addStage($('#week'), p => {
 });
 
 /* ---------- soot parallax ---------- */
-const soot = $('#soot'), sootimg = $('#sootimg'), sword = $('#sword');
+const soot = $('#soot'), sootimg = $('#sootimg');
 addStage(soot, (p, y) => {
   const k = clamp((y + vh - soot._t) / (soot._h + vh));
   sootimg.style.transform = `translate3d(0,${(-k * 15).toFixed(2)}%,0)`;
-  sword.style.transform = `translate3d(${((.5 - k) * 18).toFixed(2)}%,-50%,0)`;
-}, () => { soot._t = absTop(soot); soot._h = soot.offsetHeight; sword.style.fontSize = Math.min(vw * .22, 400) + 'px'; }, true);
+}, () => { soot._t = absTop(soot); soot._h = soot.offsetHeight; }, true);
 
 /* ---------- pre-order ---------- */
 const odo = $('#odo'), opts = $$('.opt'), oform = $('#oform'), ocard = $('#ocard'), oerr = $('#oerr');

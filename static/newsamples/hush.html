@@ -36,13 +36,13 @@ em{font-style:italic}
 .brand b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:0;line-height:1}
 .brand b i{color:var(--butter);font-weight:300}
 .hd.solid .brand b i{color:var(--cob2)}
-.brand span{opacity:.7}
+.brand span{}
 .nav{display:flex;gap:30px;font-size:14.5px}
-.nav a{position:relative;padding:4px 0;opacity:.86}
+.nav a{position:relative;padding:4px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .nav a:hover::after{transform:scaleX(1)}
 .hd-r{display:flex;align-items:center;gap:18px}
-.open{display:flex;align-items:center;gap:8px;opacity:.85}
+.open{display:flex;align-items:center;gap:8px}
 .open i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
 .open.on i{background:#7FE0B5;box-shadow:0 0 0 4px rgba(127,224,181,.18)}
 .pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:14.5px;transition:transform .3s, background-color .3s, color .3s}
@@ -56,15 +56,19 @@ em{font-style:italic}
 /* ---------- hero ---------- */
 .hero{position:relative;height:calc(var(--vh) * 210);background:var(--cob)}
 .hero .pin{position:sticky;top:0;height:calc(var(--vh) * 100);overflow:clip;background:radial-gradient(120% 90% at 0% 100%, #262D7C 0%, rgba(38,45,124,0) 60%), var(--cob)}
-.wave{position:absolute;top:84px;right:var(--g);bottom:var(--g);width:52vw;transform-origin:50% 50%}
+.wave{position:absolute;top:84px;right:var(--g);bottom:var(--g);width:52vw;transform-origin:50% 50%;will-change:transform}
 .wave canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wave .still{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:26px;visibility:hidden}
+.wave.settled .still,.rm .wave .still{visibility:visible}
 .wave .lab{position:absolute;color:var(--por);display:flex;gap:10px;align-items:center;z-index:2;background:rgba(16,19,63,.62);border-radius:99px;padding:7px 12px}
 .wave .tl{top:18px;left:20px}
 .wave .tr{top:18px;right:20px}
 .wave .tl i{width:6px;height:6px;border-radius:50%;background:var(--coral);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
-.wave .hz{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;color:rgba(238,240,248,.62);z-index:2;transition:opacity .4s}
-.wave .chip{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(238,240,248,.94);color:var(--ink);border-radius:16px;padding:14px 18px 14px 16px;display:flex;gap:14px;align-items:center;max-width:min(380px, calc(100% - 40px));opacity:0;transform:translate3d(0,14px,0)}
+.wave .hz{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;color:rgba(238,240,248,.78);z-index:2}
+.wave .hz.off,.cue.off{visibility:hidden}
+.wave .chip{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(238,240,248,.94);color:var(--ink);border-radius:16px;padding:14px 18px 14px 16px;display:flex;gap:14px;align-items:center;max-width:min(380px, calc(100% - 40px));visibility:hidden;transform:translate3d(0,16px,0);transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.wave .chip.on{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .chip .dot{flex:none;width:38px;height:38px;border-radius:50%;background:var(--cob);display:grid;place-items:center}
 .chip .dot svg{width:18px;height:18px}
 .chip b{display:block;font-weight:600;font-size:14px;line-height:1.3}
@@ -74,13 +78,9 @@ em{font-style:italic}
 .kick::before{content:"";width:28px;height:1px;background:currentColor}
 h1{font-family:var(--serif);font-weight:300;font-size:clamp(54px, 7.4vw, 124px);line-height:1;letter-spacing:0;font-variation-settings:'opsz' 72}
 h1 .ln{display:block;padding-bottom:.06em}
-h1 .ln>span{display:inline-block;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
-h1 .ln:nth-child(2)>span{animation-delay:.12s}
 h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
-@keyframes rise{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
-.h-p{max-width:430px;margin:24px 0 0;font-size:16.5px;color:rgba(238,240,248,.8);animation:fade 1.2s .35s both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.meter{display:flex;align-items:flex-end;gap:18px;margin:30px 0 30px;padding-top:20px;border-top:1px solid rgba(238,240,248,.16);animation:fade 1.2s .5s both}
+.h-p{max-width:430px;margin:24px 0 0;font-size:16.5px;color:rgba(238,240,248,.86)}
+.meter{display:flex;align-items:flex-end;gap:18px;margin:30px 0 30px;padding-top:20px;border-top:1px solid rgba(238,240,248,.16)}
 .db{font-family:var(--serif);font-weight:300;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:0;min-width:1.15em}
 .db small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin-left:6px;color:var(--butter)}
 .mright{flex:1;min-width:0}
@@ -89,7 +89,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .ticks i{flex:1;height:100%;background:rgba(238,240,248,.14);border-radius:2px;transition:background-color .2s}
 .ticks i.on{background:var(--butter)}
 .ticks i.hot{background:var(--coral)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade 1.2s .6s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
 .cue{position:absolute;left:50%;bottom:52px;z-index:3;transform:translateX(-50%);color:var(--por);background:rgba(16,19,63,.62);border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
 .cue i{display:block;width:1px;height:12px;background:var(--butter);animation:cue 1.6s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -100,11 +100,8 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .manif .mono{color:var(--mut);margin-bottom:34px;display:flex;gap:12px;align-items:center}
 .manif .mono::before{content:"";width:28px;height:1px;background:currentColor}
 .words{font-family:var(--serif);font-weight:300;font-size:clamp(29px, 3.7vw, 58px);line-height:1.17;letter-spacing:0}
-.words .w{opacity:.16;transition:opacity .35s}
-.words .w.on{opacity:1}
 .words em{color:var(--cob2)}
-.words .ipill{display:inline-block;height:.8em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;opacity:.16;transition:opacity .35s}
-.words .ipill.on{opacity:1}
+.words .ipill{display:inline-block;height:.8em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em}
 .words .ipill img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- section heads ---------- */
@@ -117,14 +114,13 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 /* ---------- four quiets (sticky stack) ---------- */
 .quiets{padding:20px 0 60px}
 .stack{padding:0 var(--g);max-width:1440px;margin:0 auto}
-.card{position:sticky;height:min(76vh, 640px);margin-bottom:40px;border-radius:30px;overflow:hidden;transform-origin:50% 0}
+.card{position:sticky;height:min(76vh, 640px);margin-bottom:40px;border-radius:30px;overflow:hidden;transform-origin:50% 0;will-change:transform}
 .card .in{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr}
-.card .shade{position:absolute;inset:0;background:var(--cob3);opacity:0;pointer-events:none;z-index:3}
 .card .txt{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between}
 .card .top{display:flex;justify-content:space-between;align-items:center}
 .card .big{font-family:var(--serif);font-weight:300;font-size:clamp(40px, 4.6vw, 76px);line-height:1;letter-spacing:0;margin:18px 0 22px}
 .card .big em{font-weight:300}
-.card p{max-width:430px;font-size:16.5px;opacity:.82}
+.card p{max-width:430px;font-size:16.5px}
 .card .spec{display:flex;gap:34px;margin-top:28px;padding-top:20px;border-top:1px solid currentColor;border-color:rgba(127,127,160,.3)}
 .card .spec div{display:flex;flex-direction:column;gap:6px}
 .card .spec b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
@@ -179,10 +175,11 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .clock{font-family:var(--serif);font-weight:300;font-size:clamp(76px, 9vw, 150px);line-height:.9;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--cob)}
 .clock small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:14px}
 .rail{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--por3)}
-.rail li{list-style:none;display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--por3);color:var(--mut);transition:color .3s}
+.rail li{list-style:none;display:flex;gap:16px;align-items:center;padding:11px 0 11px 14px;border-bottom:1px solid var(--por3);color:var(--ink);position:relative}
+.rail li::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--por3);transition:background-color .3s,transform .3s}
+.rail li.on::before{background:var(--cob2);transform:scale(1.4)}
 .rail li b{font-family:var(--mono);font-weight:400;font-size:10.5px;width:46px}
 .rail li span{font-size:14.5px}
-.rail li.on{color:var(--ink)}
 .rail li.on b{color:var(--cob2)}
 .frame{position:relative;height:min(calc(var(--vh) * 74), 760px);aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--por2)}
 .layer{position:absolute;inset:0;overflow:hidden}
@@ -191,7 +188,8 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .layer:not(:first-child){border-radius:48% 48% 0 0 / 9% 9% 0 0}
 .frame .stamp{position:absolute;right:16px;top:16px;z-index:9;background:var(--por);color:var(--ink);border-radius:999px;padding:8px 14px}
 .vcopy{position:relative;align-self:center;height:340px}
-.vc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.vc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
+.vc.on{visibility:visible}
 .vc .mono{color:var(--cob2);margin-bottom:18px}
 .vc h3{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.2vw,50px);line-height:1.04;letter-spacing:0;margin-bottom:18px}
 .vc h3 em{color:var(--cob2)}
@@ -238,18 +236,19 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .day span{display:block;font-size:11px;color:var(--mut)}
 .day.sel{background:var(--cob);border-color:var(--cob);color:var(--por)}
 .day.sel small,.day.sel span{color:rgba(238,240,248,.7)}
-.day:disabled{opacity:.4;cursor:default}
+.day:disabled{cursor:default;background:var(--por2);color:var(--mut)}
+.day:disabled small,.day:disabled span{color:var(--mut)}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .time{height:50px;border:1px solid var(--por3);background:#fff;border-radius:14px;font-variant-numeric:tabular-nums;font-size:15px;transition:border-color .25s, background-color .25s}
 .time:hover:not(:disabled){border-color:var(--ink)}
-.time:disabled{background:transparent;color:var(--mut);text-decoration:line-through;cursor:default;opacity:.6}
+.time:disabled{background:transparent;color:var(--mut);text-decoration:line-through;cursor:default}
 .time.sel{background:var(--cob);color:var(--por);border-color:var(--cob)}
 .tgroup{margin-bottom:16px}
 .tgroup .mono{color:var(--mut);margin-bottom:10px;display:block}
 .fnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--por3)}
 .fnav .back{font-size:14px;color:var(--ink2)}
 .fnav .back:disabled{opacity:0;pointer-events:none}
-.fnav .pill.d:disabled{opacity:.3;cursor:default;transform:none}
+.fnav .pill.d:disabled{background:var(--por3);color:var(--ink2);cursor:default;transform:none}
 /* ticket */
 .ticket{position:sticky;top:100px;background:var(--butter2);color:var(--ink);border-radius:26px;padding:28px 28px 24px;overflow:hidden}
 .tk-wave{position:relative}
@@ -261,15 +260,15 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .tline{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed rgba(18,21,61,.22);font-size:15px}
 .tline .mono{color:var(--mut);padding-top:3px}
 .tline span:last-child{text-align:right;font-weight:500;transition:opacity .3s}
-.tline span.empty{color:var(--mut);font-weight:400;opacity:.7}
+.tline span.empty{color:var(--mut);font-weight:400}
 .tk-wave{display:flex;align-items:center;gap:3px;height:58px;margin:22px 0 18px;border-top:2px dashed rgba(18,21,61,.2);padding-top:20px}
 .tk-wave i{flex:1;height:100%;background:var(--cob);border-radius:3px;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .tk-foot{display:flex;justify-content:space-between;align-items:center}
 .tk-foot .code{font-family:var(--mono);font-size:13px;letter-spacing:.12em}
-.stampd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--cob);color:var(--cob);padding:6px 10px;border-radius:8px;transform:rotate(-6deg) scale(1.4);opacity:0;transition:opacity .4s, transform .5s cubic-bezier(.2,1.4,.4,1)}
-.ticket.done .stampd{opacity:1;transform:rotate(-6deg) scale(1)}
+.stampd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--cob);color:var(--cob);padding:6px 10px;border-radius:8px;transform:rotate(-6deg) scale(1.4);visibility:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.ticket.done .stampd{visibility:visible;transform:rotate(-6deg) scale(1)}
 .conf{display:none}
-.conf.show{display:block;animation:fade .6s both}
+.conf.show{display:block}
 .conf h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.2vw,48px);line-height:1.04;letter-spacing:0;margin-bottom:16px}
 .conf h3 em{color:var(--cob2)}
 .conf p{color:var(--ink2);max-width:460px;margin-bottom:12px}
@@ -324,6 +323,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
   .hero{height:calc(var(--vh) * 190)}
   .wave{top:64px;left:16px;right:16px;bottom:auto;width:auto;height:calc(var(--vh) * 41)}
   .wave .tl{top:14px;left:14px}.wave .tr{top:14px;right:14px}
+  .wave .still{border-radius:20px}
   .wave .hz{left:14px;right:14px;bottom:12px}
   .wave .hz span:nth-child(even){display:none}
   .wave .chip{left:12px;right:12px;bottom:12px;max-width:none;padding:11px 14px 11px 12px;border-radius:14px}
@@ -405,13 +405,10 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 /* reduced motion: final states, no pinning */
 .rm .hero{height:auto}
 .rm .hero .pin{position:relative;height:calc(var(--vh) * 100)}
-.rm .wave .chip{opacity:1;transform:none}
+.rm .wave .chip{visibility:visible;transform:none}
 .rm .visit{height:auto !important}
 .rm .visit .pin{position:relative;height:auto;grid-template-columns:1fr}
 .rm .frame,.rm .vcopy{display:none}
-.rm .rail li{color:var(--ink)}
-.rm .words .w,.rm .words .ipill{opacity:1}
-.rm h1 .ln>span,.rm .h-p,.rm .meter,.rm .ctas{animation:none}
 .rm .card{position:relative}
 .rmlist{display:none}
 .rm .rmlist{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -440,7 +437,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
         <span class="dot"><svg viewBox="0 0 18 18" fill="none" stroke="#F3D77F" stroke-width="1.5"><path d="M3 11V9a6 6 0 0 1 12 0v2"/><rect x="2" y="10" width="3.5" height="5" rx="1.5"/><rect x="12.5" y="10" width="3.5" height="5" rx="1.5"/></svg></span>
         <span><b>Room 2, right now: 31 dB</b><span>Noise-cancelling headphones, your own playlist and a weighted blanket. Every chair, every visit.</span></span>
       </div>
-      <img src="/newsamples/img/hush/hero.webp" alt="A woman resting with her eyes closed and headphones on" width="1300" height="1462" id="heroImg" style="display:none">
+      <img src="/newsamples/img/hush/hero.webp" alt="A woman resting with her eyes closed and headphones on" width="2200" height="2475" id="heroImg" class="still">
     </div>
     <div class="h-copy">
       <div class="kick mono">Dental studio · Larkin Street, San Francisco</div>
@@ -457,16 +454,16 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 
 <section class="manif" aria-label="Why we built Hush">
   <div class="mono">The idea</div>
-  <p class="words" id="words">Most people are not afraid of dentists. They are afraid of the <em>noise</em>, the long wait under a ceiling tile, the bill nobody mentioned and the lecture about flossing. So we built a studio without them: tea <span class="ipill"><img src="/newsamples/img/hush/tea.webp" alt="" width="900" height="1125" loading="lazy"></span> instead of a waiting room, headphones <span class="ipill"><img src="/newsamples/img/hush/hero.webp" alt="" width="1300" height="1462" loading="lazy"></span> in every chair, and every price said <em>out loud</em> before you sit down.</p>
+  <p class="words" id="words">Most people are not afraid of dentists. They are afraid of the <em>noise</em>, the long wait under a ceiling tile, the bill nobody mentioned and the lecture about flossing. So we built a studio without them: tea <span class="ipill"><img src="/newsamples/img/hush/tea.webp" alt="" width="1200" height="1500" loading="lazy"></span> instead of a waiting room, headphones <span class="ipill"><img src="/newsamples/img/hush/hero.webp" alt="" width="2200" height="2475" loading="lazy"></span> in every chair, and every price said <em>out loud</em> before you sit down.</p>
 </section>
 
 <section class="quiets" id="quiet">
   <div class="sh"><div><span class="no mono">01 · Four things we turned down</span><h2>Quiet, <em>on purpose.</em></h2></div><p>Nothing here is a gimmick. Each one is a rule the whole studio runs on, written into how we book, how we price and how we treat.</p></div>
   <div class="stack" id="stack">
-    <article class="card c1"><div class="in"><div class="txt"><div><div class="top mono"><span>01 / 04</span><span>The noise</span></div><h3 class="big">Rooms you could <em>nap</em> in.</h3><p>Acoustic panels in every treatment room, quiet electric handpieces, and noise-cancelling headphones with your own playlist. Most people stop hearing the work after a minute.</p></div><div class="spec mono"><div>Room level<b>31 dB</b></div><div>Typical clinic<b>70 to 90</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/chair.webp" alt="A relaxed patient smiling in a treatment chair" width="900" height="1125" loading="lazy"></div></div><div class="shade"></div></article>
-    <article class="card c2"><div class="in"><div class="txt"><div><div class="top mono"><span>02 / 04</span><span>The surprise bill</span></div><h3 class="big">The price, <em>before</em> the chair.</h3><p>Every treatment has a published range. Before we start, you get the exact figure in writing, with what your insurance covers already worked out. If it changes mid-visit, we stop and ask.</p></div><div class="spec mono"><div>Written quote<b>Always</b></div><div>Surprise fees<b>None</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/scan.webp" alt="A dentist showing a patient his scan on a tablet" width="900" height="1125" loading="lazy"></div></div><div class="shade"></div></article>
-    <article class="card c3"><div class="in"><div class="txt"><div><div class="top mono"><span>03 / 04</span><span>The wait</span></div><h3 class="big">On time, or it is <em>on us.</em></h3><p>We book fewer people per hour so we can keep to the clock. If we keep you waiting more than ten minutes past your time, that visit costs you nothing.</p></div><div class="spec mono"><div>Max wait<b>10 min</b></div><div>Waiting room<b>A tea bar</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/tea.webp" alt="A hand holding a cup of tea with lemon and rosemary" width="900" height="1125" loading="lazy"></div></div><div class="shade"></div></article>
-    <article class="card c4"><div class="in"><div class="txt"><div><div class="top mono"><span>04 / 04</span><span>The lecture</span></div><h3 class="big">Your scan, <em>not a sermon.</em></h3><p>We show you your own 3D scan on a screen and talk it through like adults. You leave with a plan, a bamboo brush and no guilt about the floss.</p></div><div class="spec mono"><div>Scan time<b>4 min</b></div><div>Goopy trays<b>Zero</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/kit.webp" alt="A bamboo toothbrush handed over next to its case" width="900" height="1125" loading="lazy"></div></div><div class="shade"></div></article>
+    <article class="card c1"><div class="in"><div class="txt"><div><div class="top mono"><span>01 / 04</span><span>The noise</span></div><h3 class="big">Rooms you could <em>nap</em> in.</h3><p>Acoustic panels in every treatment room, quiet electric handpieces, and noise-cancelling headphones with your own playlist. Most people stop hearing the work after a minute.</p></div><div class="spec mono"><div>Room level<b>31 dB</b></div><div>Typical clinic<b>70 to 90</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/chair.webp" alt="A relaxed patient smiling in a treatment chair" width="1200" height="1500" loading="lazy"></div></div></article>
+    <article class="card c2"><div class="in"><div class="txt"><div><div class="top mono"><span>02 / 04</span><span>The surprise bill</span></div><h3 class="big">The price, <em>before</em> the chair.</h3><p>Every treatment has a published range. Before we start, you get the exact figure in writing, with what your insurance covers already worked out. If it changes mid-visit, we stop and ask.</p></div><div class="spec mono"><div>Written quote<b>Always</b></div><div>Surprise fees<b>None</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/scan.webp" alt="A dentist showing a patient his scan on a tablet" width="1200" height="1500" loading="lazy"></div></div></article>
+    <article class="card c3"><div class="in"><div class="txt"><div><div class="top mono"><span>03 / 04</span><span>The wait</span></div><h3 class="big">On time, or it is <em>on us.</em></h3><p>We book fewer people per hour so we can keep to the clock. If we keep you waiting more than ten minutes past your time, that visit costs you nothing.</p></div><div class="spec mono"><div>Max wait<b>10 min</b></div><div>Waiting room<b>A tea bar</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/tea.webp" alt="A hand holding a cup of tea with lemon and rosemary" width="1200" height="1500" loading="lazy"></div></div></article>
+    <article class="card c4"><div class="in"><div class="txt"><div><div class="top mono"><span>04 / 04</span><span>The lecture</span></div><h3 class="big">Your scan, <em>not a sermon.</em></h3><p>We show you your own 3D scan on a screen and talk it through like adults. You leave with a plan, a bamboo brush and no guilt about the floss.</p></div><div class="spec mono"><div>Scan time<b>4 min</b></div><div>Goopy trays<b>Zero</b></div></div></div><div class="ph"><img src="/newsamples/img/hush/kit.webp" alt="A bamboo toothbrush handed over next to its case" width="1200" height="1500" loading="lazy"></div></div></article>
   </div>
 </section>
 
@@ -589,6 +586,8 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
   /* ---------- HERO: the waveform that becomes the picture ---------- */
   const wave = $('#wave'), cv = $('#wcv'), ctx = cv.getContext('2d'), img = $('#heroImg');
   let imgOk = false, cw = 0, ch = 0, dpr = 1, N = 56, seeds = [], wt = 0, heroK = RM ? 1 : 0, heroVis = true, waveRun = false;
+  // the photo is scaled once into an offscreen canvas at the canvas size, so each frame is a 1:1 copy
+  const off = document.createElement('canvas'), octx = off.getContext('2d'); let offOk = false;
   const ticksEl = $('#ticks'); const NT = 26; ticksEl.innerHTML = '<i></i>'.repeat(NT); const ticks = [...ticksEl.children];
   function mkSeeds() {
     seeds = []; let r = 7;
@@ -599,11 +598,20 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
       seeds.push({ env, f1: 5 + rnd() * 9, f2: 1.5 + rnd() * 3, p1: rnd() * 6.28, p2: rnd() * 6.28, spike: rnd() > .82 ? .25 + rnd() * .2 : 0 });
     }
   }
+  function prescale() {
+    offOk = false; if (!imgOk || !cv.width) return;
+    const W = cv.width, H = cv.height; off.width = W; off.height = H;
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+    octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
+    octx.drawImage(img, (W - iw) / 2, (H - ih) * .3, iw, ih); offOk = true;
+  }
+  // the canvas is light while the bars move (phones 1.5x); once the picture has settled the real <img> sits on top at full sharpness
   function sizeWave() {
-    N = phone() ? 22 : 40; mkSeeds();
-    dpr = Math.min(devicePixelRatio || 1, phone() ? 1.5 : 1.75);
+    const n = phone() ? 22 : 40; if (n !== N) { N = n; mkSeeds(); }
     cw = wave.clientWidth; ch = wave.clientHeight;
-    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    dpr = Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2);
+    const w = Math.round(cw * dpr), h = Math.round(ch * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; prescale(); }
   }
   function drawWave() {
     if (!cw) return;
@@ -636,10 +644,8 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
       if (g > .02) caps.push(x, y, bw, h);
     }
     ctx.save(); ctx.clip();
-    if (imgOk) {
-      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-      const sc = 1 + .06 * (1 - ke);
-      ctx.drawImage(img, (W - iw * sc) / 2, (H - ih * sc) * .3, iw * sc, ih * sc);
+    if (offOk) {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(off, 0, 0); ctx.restore();
     } else { ctx.fillStyle = '#F8E9B8'; ctx.fillRect(0, 0, W, H); }
     if (g > .01) { ctx.fillStyle = `rgba(26,31,92,${(.28 * g).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
     ctx.restore();
@@ -658,8 +664,10 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     wt += dt * lerp(1, .12, heroK);
     drawWave(); requestAnimationFrame(waveLoop);
   }
-  function kickWave() { if (!waveRun && heroK < .999 && !RM) { waveRun = true; lastT = 0; requestAnimationFrame(waveLoop); } else if (heroK >= .999 || RM) drawWave(); }
-  const onImg = () => { imgOk = true; drawWave(); };
+  function kickWave() {
+    if (!waveRun && heroK < .999 && !RM) { waveRun = true; lastT = 0; requestAnimationFrame(waveLoop); }
+  }
+  const onImg = () => { imgOk = true; prescale(); drawWave(); };
   if (img.complete && img.naturalWidth) onImg(); else img.addEventListener('load', onImg);
   new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis) kickWave(); }).observe(wave);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kickWave(); });
@@ -675,23 +683,13 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     }
     const lab = k < .3 ? (phone() ? 'Drill, typical clinic' : 'A high-speed drill, typical clinic') : k < .72 ? (phone() ? 'Headphones on' : 'Quieter handpiece, headphones on') : 'Your chair at Hush';
     if (lab !== lastLab) { lastLab = lab; mLab.textContent = lab; wState.textContent = k < .3 ? 'Input: clinic drill' : k < .72 ? 'Turning it down' : 'Input: Room 2'; }
-    const c = eo(seg(k, .8, 1));
-    chip.style.opacity = c.toFixed(3); chip.style.transform = `translate3d(0,${(1 - c) * 14}px,0)`;
-    hz.style.opacity = (1 - seg(k, .5, .85)).toFixed(3); cue.style.opacity = (1 - seg(k, .02, .25)).toFixed(3);
+    wave.classList.toggle('settled', k >= .999);
+    // labels switch, they never fade
+    chip.classList.toggle('on', k > .86); hz.classList.toggle('off', k > .6); cue.classList.toggle('off', k > .08);
   }
 
-  /* ---------- manifesto words ---------- */
-  const words = $('#words');
-  (function walk(node) {
-    [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); } }); n.replaceWith(f); }
-      else if (n.nodeType === 1 && !n.classList.contains('ipill')) walk(n);
-    });
-  })(words);
-  const wItems = [...words.querySelectorAll('.w,.ipill')]; let wTop = 0, wH = 0, wLit = -1;
-
   /* ---------- quiets stack ---------- */
-  const cards = $$('#stack .card').map(el => ({ el, shade: el.querySelector('.shade'), h: 0, top: 0, st: 0 }));
+  const cards = $$('#stack .card').map(el => ({ el, h: 0, top: 0, st: 0 }));
   let stackTop = 0;
 
   /* ---------- prices ---------- */
@@ -750,11 +748,11 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     { m: 52, img: 'kit', label: 'Plan', h: 'Your plan, <em>priced in writing.</em>', p: 'If anything needs doing, you get the options and the exact cost on paper, insurance already worked out. Then a bamboo brush and the door.', f: 'Out on the hour, every time' }
   ];
   const NV = V.length;
-  $('#frame').innerHTML = V.map((v, i) => `<div class="layer" style="z-index:${i + 1}"><div class="li"><img src="/newsamples/img/hush/${v.img}.webp" alt="" width="900" height="1125" ${i ? 'loading="lazy"' : ''}></div></div>`).join('') + '<span class="stamp mono" id="vStamp">Step 1 of 5</span>';
+  $('#frame').innerHTML = V.map((v, i) => `<div class="layer" style="z-index:${i + 1}"><div class="li"><img src="/newsamples/img/hush/${v.img}.webp" alt="" width="1200" height="1500" ${i ? 'loading="lazy"' : ''}></div></div>`).join('') + '<span class="stamp mono" id="vStamp">Step 1 of 5</span>';
   $('#vcopy').innerHTML = V.map((v, i) => `<div class="vc"><span class="mono">${String(v.m).padStart(2, '0')} min · ${v.label}</span><h3>${v.h}</h3><p>${v.p}</p><span class="fact"><i></i>${v.f}</span></div>`).join('');
   $('#rail').innerHTML = V.map(v => `<li><b>${String(v.m).padStart(2, '0')}:00</b><span>${v.label}</span></li>`).join('');
   $('#vdots').innerHTML = '<i></i>'.repeat(NV);
-  $('#rmlist').innerHTML = V.map(v => `<div><img src="/newsamples/img/hush/${v.img}.webp" alt="" width="900" height="1125" loading="lazy"><span class="mono">${String(v.m).padStart(2, '0')} min · ${v.label}</span><h3 class="serif" style="font-weight:300;font-size:30px;line-height:1.1;margin:8px 0">${v.h}</h3><p>${v.p}</p></div>`).join('');
+  $('#rmlist').innerHTML = V.map(v => `<div><img src="/newsamples/img/hush/${v.img}.webp" alt="" width="1200" height="1500" loading="lazy"><span class="mono">${String(v.m).padStart(2, '0')} min · ${v.label}</span><h3 class="serif" style="font-weight:300;font-size:30px;line-height:1.1;margin:8px 0">${v.h}</h3><p>${v.p}</p></div>`).join('');
   const layers = $$('#frame .layer').map(el => ({ el, li: el.querySelector('.li'), img: el.querySelector('img') }));
   const vcs = $$('#vcopy .vc'), railLi = $$('#rail li'), vdots = $$('#vdots i'), clock = $('#clock'), vStamp = $('#vStamp');
   const clockTxt = clock.firstChild; let lastClock = '', lastIdx = -1;
@@ -775,10 +773,6 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     for (let i = 0; i < NV; i++) {
       const nx = i < NV - 1 ? eio(seg(TT, i + .15, i + .9)) : 0;
       layers[i].img.style.transform = `scale(${(1.08 - .08 * eo(seg(TT, i - .9, i + .2)) + nx * .06).toFixed(4)})`;
-      const inn = i === 0 ? 1 : eo(seg(TT, i - .45, i - .1)), out = i < NV - 1 ? seg(TT, i + .1, i + .45) : 0, o = Math.min(inn, 1 - out);
-      vcs[i].style.opacity = o.toFixed(3);
-      vcs[i].style.transform = `translate3d(0,${((1 - inn) * 30 - out * 30).toFixed(1)}px,0)`;
-      vcs[i].style.visibility = o < .01 ? 'hidden' : 'visible';
     }
     const i0 = Math.floor(TT), f = eio(seg(TT - i0, .1, .9)), i1 = Math.min(NV - 1, i0 + 1);
     const mins = lerp(V[i0].m, V[i1].m, f) + (TT >= NV - 1 ? 0 : 0);
@@ -786,7 +780,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     const txt = String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
     if (txt !== lastClock) { lastClock = txt; clockTxt.nodeValue = txt; }
     const idx = Math.round(i0 + f);
-    if (idx !== lastIdx) { lastIdx = idx; railLi.forEach((l, j) => l.classList.toggle('on', j === idx)); vdots.forEach((d, j) => d.classList.toggle('on', j === idx)); vStamp.textContent = 'Step ' + (idx + 1) + ' of ' + NV; }
+    if (idx !== lastIdx) { lastIdx = idx; vcs.forEach((v, j) => v.classList.toggle('on', j === idx)); railLi.forEach((l, j) => l.classList.toggle('on', j === idx)); vdots.forEach((d, j) => d.classList.toggle('on', j === idx)); vStamp.textContent = 'Step ' + (idx + 1) + ' of ' + NV; }
   } };
   const hero = stages.hero;
   hero.el.__refreshStop = () => { hero.el.dataset.stopY = Math.round(absTop(hero.el) + hero.el.offsetHeight - innerHeight); };
@@ -802,18 +796,20 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     if (!RM) stages.visit.el.style.height = ((NV - 1 + .35) * .8 * vh + vh * 1.2) + 'px';
     else stages.visit.el.style.height = 'auto';
     for (const k in stages) { const s = stages[k]; s.top = absTop(s.el); s.h = s.el.offsetHeight; }
-    wTop = absTop(words); wH = words.offsetHeight;
     stackTop = absTop($('#stack'));
     const st0 = phone() ? 70 : 96; let acc = 0;
     cards.forEach((c, i) => { c.st = st0 + i * (phone() ? 10 : 16); c.el.style.top = c.st + 'px'; c.h = c.el.offsetHeight; c.top = stackTop + acc; acc += c.h + parseFloat(getComputedStyle(c.el).marginBottom); });
     fitw.style.fontSize = '100px'; fitw.style.fontSize = Math.min(100 * (fit.clientWidth - 2) / fitw.offsetWidth, 420) + 'px';
     sizeWave(); drawWave(); placeKnob();
     hero.el.__refreshStop();
-    dirty = true;
+    dirty = true; kick();
   }
 
-  let solid = null;
+  let solid = null, raf = 0;
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', kick, { passive: true });
   function frame() {
+    raf = 0;
     const y = scrollY; let moving = false;
     if (!RM) for (const k in stages) {
       const s = stages[k], p = clamp((y - s.top) / Math.max(1, s.h - vh));
@@ -824,28 +820,25 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
       if (dirty || prev !== s.cur) s.render(s.cur);
     }
     if (!RM) {
-      const wp = clamp((y + vh * .78 - wTop) / (wH + vh * .05)), lit = Math.floor(wp * wItems.length);
-      if (lit !== wLit) { wItems.forEach((w, i) => w.classList.toggle('on', i < lit)); wLit = lit; }
-      // stacked cards: the one being covered shrinks and darkens
+      // stacked cards: the one being covered shrinks back (text stays at full strength)
       for (let i = 0; i < cards.length - 1; i++) {
         const c = cards[i], n = cards[i + 1];
         const start = n.top - vh, end = n.top - n.st;
-        if (y < start - 10 && !dirty) { if (c.d) { c.el.style.transform = ''; c.shade.style.opacity = 0; c.d = 0; } continue; }
+        if (y < start - 10 && !dirty) { if (c.d) { c.el.style.transform = ''; c.d = 0; } continue; }
         const t = clamp((y - start) / (end - start));
         if (t === c.d && !dirty) continue; c.d = t;
-        c.el.style.transform = `scale(${(1 - t * .05).toFixed(4)})`; c.shade.style.opacity = (t * .38).toFixed(3);
+        c.el.style.transform = `scale(${(1 - t * .05).toFixed(4)})`;
       }
     }
     const s = y > hero.top + hero.h - 80;
     if (s !== solid) { solid = s; hd.classList.toggle('solid', s); }
     dirty = false;
-    requestAnimationFrame(frame);
+    if (moving) kick();
   }
-  if (RM) { heroK = 1; heroUI(1); }
+  if (RM) { heroK = 1; heroUI(1); vcs.forEach(v => v.classList.add('on')); }
   new ResizeObserver(() => measure()).observe(document.body);
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
-  requestAnimationFrame(frame);
 
   /* ---------- booking ---------- */
   const REASONS = [

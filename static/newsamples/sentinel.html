@@ -61,21 +61,15 @@ img{display:block;max-width:100%}
 .kick{display:flex;align-items:center;gap:12px;color:var(--fg-2);margin-bottom:26px}
 .kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,211,162,.14)}
 .h1{font:800 clamp(64px,8.4vw,150px)/1 var(--disp);text-transform:uppercase;letter-spacing:0}
-.h1{visibility:hidden}.h1.vis{visibility:visible}
 .h1 .ln{display:block;white-space:nowrap;width:max-content}
-.h1 .ch{display:inline-block;text-align:center}
-.h1 .ch.s{color:var(--sig)}
-.h1 .ch.scr{color:var(--dim)}
+.h1 .s{color:var(--sig)}
 .sub{margin-top:28px;max-width:31em;color:var(--fg-2);font-size:18.5px}
 .ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-.hero-fade{will-change:opacity,transform}
-.fi{opacity:0;transform:translate3d(0,12px,0);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
-.ready .fi{opacity:1;transform:none}
-.ready .fi.d1{transition-delay:.9s}.ready .fi.d2{transition-delay:1.1s}.ready .fi.d3{transition-delay:1.3s}
 
 /* HUD for the incident */
-.hud{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
-.hud-r{position:absolute;right:var(--pad);top:96px;bottom:118px;width:min(30vw,440px);display:flex;flex-direction:column;background:rgba(7,9,11,.86);box-shadow:inset 0 0 0 1px var(--line);padding:22px 22px 0}
+.hud{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.hud.on{visibility:visible}
+.hud-r{position:absolute;right:var(--pad);top:96px;bottom:118px;width:min(30vw,440px);display:flex;flex-direction:column;background:rgba(7,9,11,.94);box-shadow:inset 0 0 0 1px var(--line);padding:22px 22px 0;will-change:transform}
 .scen{display:flex;justify-content:space-between;color:var(--muted)}
 .tc{display:flex;align-items:baseline;gap:10px;margin-top:14px;font:800 clamp(64px,6.4vw,104px)/1 var(--disp);letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .tc .t{font-size:.42em;color:var(--sig);letter-spacing:.04em}
@@ -83,24 +77,25 @@ img{display:block;max-width:100%}
 .clockline{color:var(--muted);margin-top:8px}
 .clockline b{color:var(--fg);font-weight:500}
 .log{position:relative;margin-top:22px;flex:1;min-height:0;overflow:hidden;border-top:1px solid var(--line)}
-.lr{display:grid;grid-template-columns:56px 84px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font:400 13px/1.4 var(--mono);color:var(--fg-2);opacity:0;transform:translate3d(-10px,0,0);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.lr.on{opacity:1;transform:none}
+.lr{display:grid;grid-template-columns:56px 84px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font:400 13px/1.4 var(--mono);color:var(--fg-2);visibility:hidden}
+.lr.on{visibility:visible}
 .lr .tg{font-weight:600;letter-spacing:.08em;color:var(--sig)}
 .lr .tg.g{color:var(--ok)}
 .lr .tm{color:var(--muted)}
 .lr.cur{color:var(--fg)}
-.rail{position:absolute;left:var(--pad);right:var(--pad);bottom:44px;height:46px}
+.rail{position:absolute;left:var(--pad);right:var(--pad);bottom:44px;height:46px;will-change:transform}
 .rail .tr{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-2)}
 .rail .fill{position:absolute;left:0;right:0;top:-.5px;height:2px;background:var(--sig);transform-origin:left;transform:scaleX(0);will-change:transform}
 .rail .st{position:absolute;top:-4px;transform:translateX(-4px)}
 .rail .st i{display:block;width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--dim);transition:box-shadow .3s,background-color .3s}
-.rail .st span{position:absolute;left:0;top:18px;white-space:nowrap;color:var(--muted);transition:color .3s}
+.rail .st span{position:absolute;left:0;top:18px;white-space:nowrap;color:var(--fg-2)}
 .rail .st.on i{background:var(--sig);box-shadow:none}
 .rail .st.on span{color:var(--fg)}
 .rail .st.g.on i{background:var(--ok)}
 .rail .st:last-child span{left:auto;right:-4px}
 .rail .st:nth-child(4) span{top:-26px}
-.mark{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;opacity:0}
+.mark{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;visibility:hidden}
+.mark.on{visibility:visible}
 .mark .br{position:absolute;left:-60px;top:-110px;width:120px;height:210px;will-change:transform}
 .mark .br i{position:absolute;width:16px;height:16px;border:0 solid var(--sig)}
 .mark .br i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.mark .br i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
@@ -110,11 +105,12 @@ img{display:block;max-width:100%}
 .mark.iso .br i{border-color:var(--ok)}
 .mark.iso .tag{box-shadow:inset 2px 0 0 var(--ok)}
 .mark.iso .tag b{color:var(--ok)}
-.hosts{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
-.hosts span{position:absolute;left:var(--pad);font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.06em;transform:translateY(-50%);white-space:nowrap;transition:color .3s}
+.hosts{position:absolute;left:0;top:0;pointer-events:none;visibility:hidden}
+.hosts.on{visibility:visible}
+.hosts span{position:absolute;left:var(--pad);font:400 10.5px/1 var(--mono);color:var(--fg-2);letter-spacing:.06em;transform:translateY(-50%);white-space:nowrap;background:var(--bg);padding:2px 4px}
 .hosts span.hot{color:var(--sig)}
-.disclaim{position:absolute;left:var(--pad);bottom:12px;color:var(--dim);font:400 11px/1.3 var(--mono);opacity:0}
-.mini-h{position:absolute;left:var(--pad);top:96px;opacity:0;font:800 34px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;will-change:opacity}
+.disclaim{position:absolute;left:var(--pad);bottom:12px;color:var(--muted);font:400 11px/1.3 var(--mono)}
+.mini-h{position:absolute;left:var(--pad);top:96px;font:800 34px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;will-change:transform}
 .mini-h span{color:var(--sig)}
 .mini-h small{display:block;font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--muted);margin-top:10px}
 
@@ -128,9 +124,7 @@ img{display:block;max-width:100%}
 
 /* manifesto */
 .mani p{font:600 clamp(30px,3.9vw,60px)/1.16 var(--sans);letter-spacing:0;max-width:22em}
-.mani .wd{opacity:.13;transition:opacity .3s}
-.mani .wd.on{opacity:1}
-.mani .wd.h.on{color:var(--sig)}
+.mani .h{color:var(--sig)}
 
 /* console */
 .console{margin-top:60px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono)}
@@ -241,13 +235,10 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 .f-cols a{display:block;color:var(--fg-2);padding:4px 0;font-size:15px}.f-cols a:hover{color:var(--fg)}
 .f-cols a.logo{font-size:24px;color:var(--fg);padding:0}
 .f-cols p{color:var(--muted);max-width:26em;font-size:15px}
-.wordmark{font:900 var(--wm,20vw)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:var(--bg-3);-webkit-text-stroke:1px var(--line-2);padding:.04em 0}
+.wordmark{font:900 var(--wm,20vw)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:#2B3338;padding:.04em 0}
 .f-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font:400 12px/1.4 var(--mono);color:var(--muted)}
 .zs{opacity:.7;font-size:11px}
 
-.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 
 /* ---------- phone ---------- */
 @media (max-width:759px){
@@ -274,7 +265,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   .log{flex:none;height:96px;margin-top:12px}
   .lr{position:absolute;left:0;right:0;top:0;grid-template-columns:52px 1fr;grid-template-rows:auto auto;gap:4px 10px;border-bottom:0;padding:12px 0 0;font-size:13px}
   .lr .tg{grid-column:2}.lr .tm{grid-row:1}.lr .tx{grid-column:2}
-  .lr:not(.cur){opacity:0!important}
+  .lr:not(.cur){visibility:hidden}
   .rail{bottom:46px}
   .rail .st span{display:none}
   .rail .st.cur span{display:block;left:50%;transform:translateX(-50%)}
@@ -328,7 +319,6 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){
   .field{height:auto}
   .field .pin{position:relative;height:calc(var(--vh)*100)}
-  .fi,.rv{opacity:1;transform:none;transition:none}
   .stream-in,.btn .dot,.line-open i,.c-bar .l i{animation:none}
 }
 </style>
@@ -350,11 +340,11 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
     <span class="cm a"></span><span class="cm b"></span><span class="cm c"></span><span class="cm d"></span>
 
     <div class="hero-copy" id="heroCopy">
-      <p class="kick lbl fi"><i></i>Managed detection and response &middot; 24/7</p>
+      <p class="kick lbl"><i></i>Managed detection and response &middot; 24/7</p>
       <h1 class="h1" id="h1" aria-label="The night shift for your network."><span class="ln">The night shift</span><span class="ln">for your network<span class="s">.</span></span></h1>
       <div class="hero-fade" id="heroFade">
-        <p class="sub fi d1">Sentinel watches the laptops, servers and cloud accounts of companies with 200 to 2,000 people, around the clock. When something moves that shouldn't, we act in seconds and tell you in plain English.</p>
-        <div class="ctas fi d2"><a class="btn btn-s" href="#engage">Talk to an analyst</a><a class="btn btn-o" href="#incident"><span class="dot"></span>+1 (888) 555-0142</a></div>
+        <p class="sub">Sentinel watches the laptops, servers and cloud accounts of companies with 200 to 2,000 people, around the clock. When something moves that shouldn't, we act in seconds and tell you in plain English.</p>
+        <div class="ctas"><a class="btn btn-s" href="#engage">Talk to an analyst</a><a class="btn btn-o" href="#incident"><span class="dot"></span>+1 (888) 555-0142</a></div>
       </div>
     </div>
 
@@ -386,7 +376,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   <div class="eyebrow lbl"><b>02</b><span>The ops console</span></div>
   <h2 class="h2">What we see<br>at <span class="s">02:13</span>.</h2>
   <p class="lead">The same console our analysts work from is yours, too. Every alert, every action we take and why, in one place you can open from your phone.</p>
-  <div class="console rv" id="con">
+  <div class="console" id="con">
     <div class="c-bar"><div class="l"><i></i>SENTINEL OPS / NORTHWIND FREIGHT</div><div class="c-tabs"><span class="on">Overview</span><span>Hosts</span><span>Identity</span><span>Cloud</span></div><div class="r"><span class="hide">UTC <b id="conClock">02:13:44</b></span><span class="demo">Demo data</span></div></div>
     <div class="c-grid">
       <div class="pn p-stream"><h5><span>Event stream</span><b>412 / min</b></h5><div class="stream"><div class="stream-in" id="stream"></div></div></div>
@@ -413,22 +403,22 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   <div class="eyebrow lbl"><b>03</b><span>Services</span></div>
   <h2 class="h2">Six ways<br>we <span class="s">stand watch</span>.</h2>
   <div class="svc">
-    <article class="sv rv"><div class="n lbl"><b>S/01</b><span>Core</span></div><h3>Managed detection and response</h3><p>Analysts on your endpoints, identity and cloud, 24 hours a day, with agreed authority to isolate and contain.</p><div class="inc">Includes <b>monthly review</b>, playbooks, on-call lead</div></article>
-    <article class="sv rv d1"><div class="n lbl"><b>S/02</b><span>Retainer</span></div><h3>Incident response</h3><p>A named responder and pre-agreed hours, so the worst day of your year starts with a plan, not a procurement form.</p><div class="inc">Includes <b>tabletop exercise</b> twice a year</div></article>
-    <article class="sv rv d2"><div class="n lbl"><b>S/03</b><span>Project</span></div><h3>Penetration testing</h3><p>People who break in for a living try your apps, network and offices, then sit with your team to fix what they found.</p><div class="inc">Includes <b>free retest</b> within 60 days</div></article>
-    <article class="sv rv"><div class="n lbl"><b>S/04</b><span>Project</span></div><h3>Cloud posture review</h3><p>A line-by-line read of your cloud accounts: who can do what, what is open to the internet, and what nobody remembers creating.</p><div class="inc">Includes <b>fix list</b> ranked by risk</div></article>
-    <article class="sv rv d1"><div class="n lbl"><b>S/05</b><span>Ongoing</span></div><h3>Phishing drills</h3><p>Realistic tests built from the scams hitting your industry this month, and short lessons for whoever clicks.</p><div class="inc">Includes <b>quarterly report</b> for the board</div></article>
-    <article class="sv rv d2"><div class="n lbl"><b>S/06</b><span>Advisory</span></div><h3>Fractional security lead</h3><p>A senior security lead for two days a month: policy, insurance questionnaires, audits and the board slide.</p><div class="inc">Includes <b>SOC 2 and ISO 27001</b> prep</div></article>
+    <article class="sv"><div class="n lbl"><b>S/01</b><span>Core</span></div><h3>Managed detection and response</h3><p>Analysts on your endpoints, identity and cloud, 24 hours a day, with agreed authority to isolate and contain.</p><div class="inc">Includes <b>monthly review</b>, playbooks, on-call lead</div></article>
+    <article class="sv"><div class="n lbl"><b>S/02</b><span>Retainer</span></div><h3>Incident response</h3><p>A named responder and pre-agreed hours, so the worst day of your year starts with a plan, not a procurement form.</p><div class="inc">Includes <b>tabletop exercise</b> twice a year</div></article>
+    <article class="sv"><div class="n lbl"><b>S/03</b><span>Project</span></div><h3>Penetration testing</h3><p>People who break in for a living try your apps, network and offices, then sit with your team to fix what they found.</p><div class="inc">Includes <b>free retest</b> within 60 days</div></article>
+    <article class="sv"><div class="n lbl"><b>S/04</b><span>Project</span></div><h3>Cloud posture review</h3><p>A line-by-line read of your cloud accounts: who can do what, what is open to the internet, and what nobody remembers creating.</p><div class="inc">Includes <b>fix list</b> ranked by risk</div></article>
+    <article class="sv"><div class="n lbl"><b>S/05</b><span>Ongoing</span></div><h3>Phishing drills</h3><p>Realistic tests built from the scams hitting your industry this month, and short lessons for whoever clicks.</p><div class="inc">Includes <b>quarterly report</b> for the board</div></article>
+    <article class="sv"><div class="n lbl"><b>S/06</b><span>Advisory</span></div><h3>Fractional security lead</h3><p>A senior security lead for two days a month: policy, insurance questionnaires, audits and the board slide.</p><div class="inc">Includes <b>SOC 2 and ISO 27001</b> prep</div></article>
   </div>
 </section>
 
 <section class="people" id="people">
-  <div class="ppl-img"><img id="pplImg" src="/newsamples/img/sentinel/nightdesk.webp" alt="Two people working late at lit desks in a dark office" width="1600" height="900" loading="lazy"><div class="scan"></div>
+  <div class="ppl-img"><img id="pplImg" src="/newsamples/img/sentinel/nightdesk.webp" alt="Two people working late at lit desks in a dark office" width="2400" height="1350" loading="lazy"><div class="scan"></div>
     <div class="ppl-copy"><div class="eyebrow lbl"><b>04</b><span>The team</span></div><h2 class="h2">Every alert lands<br>with a <span class="s">person</span>.</h2></div>
   </div>
   <div class="ppl-row">
-    <div class="portrait rv"><img src="/newsamples/img/sentinel/analyst.webp" alt="An analyst at a desk with three monitors of code and logs" width="900" height="1125" loading="lazy"><div class="cap lbl"><span>Night shift, Leeds</span><span>02:13</span></div></div>
-    <div class="rv d1">
+    <div class="portrait"><img src="/newsamples/img/sentinel/analyst.webp" alt="An analyst at a desk with three monitors of code and logs" width="1400" height="1750" loading="lazy"><div class="cap lbl"><span>Night shift, Leeds</span><span>02:13</span></div></div>
+    <div>
       <p class="lead" style="margin-top:0">No ticket queue, no outsourced first line. The analyst who picks up your alert can see your whole estate, knows your playbook, and is allowed to act on it. If they wake you up, it's because a decision needs you.</p>
       <div class="facts">
         <div><b>Two rooms</b><p>Leeds and Columbus hand over twice a day, so every shift is a day shift for someone.</p></div>
@@ -444,11 +434,11 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   <div class="eyebrow lbl"><b>05</b><span>Engagement</span></div>
   <h2 class="h2">Watching in<br><span class="s">ten working days</span>.</h2>
   <div class="steps">
-    <div class="stp rv"><span class="lbl">Days 1 to 10</span><h3>Connect</h3><p>A light agent on laptops and servers, read-only connectors for cloud and identity. Your IT team spends about a day on it.</p></div>
-    <div class="stp rv d1"><span class="lbl">Days 11 to 30</span><h3>Tune</h3><p>We learn what normal looks like for you, quiet the noise, and agree the playbooks: what we do alone, and when we call.</p></div>
-    <div class="stp rv d2"><span class="lbl">Day 31 onwards</span><h3>Watch</h3><p>Around the clock, every day of the year. A monthly review with your lead, and a write-up for every case we close.</p></div>
+    <div class="stp"><span class="lbl">Days 1 to 10</span><h3>Connect</h3><p>A light agent on laptops and servers, read-only connectors for cloud and identity. Your IT team spends about a day on it.</p></div>
+    <div class="stp"><span class="lbl">Days 11 to 30</span><h3>Tune</h3><p>We learn what normal looks like for you, quiet the noise, and agree the playbooks: what we do alone, and when we call.</p></div>
+    <div class="stp"><span class="lbl">Day 31 onwards</span><h3>Watch</h3><p>Around the clock, every day of the year. A monthly review with your lead, and a write-up for every case we close.</p></div>
   </div>
-  <div class="price-line rv"><div class="big">From <span>$11</span> per device / month</div><p>All-in for detection and response, including the console, the monthly review and containment. Minimum 200 devices. No setup fee.</p></div>
+  <div class="price-line"><div class="big">From <span>$11</span> per device / month</div><p>All-in for detection and response, including the console, the monthly review and containment. Minimum 200 devices. No setup fee.</p></div>
 </section>
 
 <section class="cta" id="incident">
@@ -489,50 +479,18 @@ root.style.setProperty('--vh', vh / 100 + 'px');
 const pageTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
 const pad2 = n => String(n).padStart(2, '0');
 
-/* ---------- decode: glyphs settle left to right, widths reserved ---------- */
+/* ---------- headline fit (shown solid from the first frame) ---------- */
 const GL = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#/<>=+';
 function fitH1(el) {
-  if (mob) el.innerHTML = '<span class="ln">The night</span><span class="ln">shift for</span><span class="ln">your network<span class="s">.</span></span>';
+  el.innerHTML = mob ? '<span class="ln">The night</span><span class="ln">shift for</span><span class="ln">your network<span class="s">.</span></span>' : '<span class="ln">The night shift</span><span class="ln">for your network<span class="s">.</span></span>';
   el.style.fontSize = '';
   const cs = parseFloat(getComputedStyle(el).fontSize), ls = [...el.querySelectorAll('.ln')];
   const widest = Math.max(...ls.map(l => l.offsetWidth)), avail = el.parentElement.clientWidth;
   el.style.fontSize = Math.min(cs * avail * .985 / widest, mob ? cs * 1.4 : cs) + 'px';
 }
-function decode(el, dur, delay) {
-  fitH1(el);
-  const lines = [...el.querySelectorAll('.ln')];
-  const chars = [];
-  lines.forEach(ln => {
-    const nodes = [...ln.childNodes]; ln.innerHTML = '';
-    nodes.forEach(n => {
-      const txt = n.textContent, isS = n.nodeType === 1;
-      for (const c of txt) {
-        const s = document.createElement('span'); s.className = 'ch' + (isS ? ' s' : ''); s.textContent = c === ' ' ? ' ' : c;
-        ln.appendChild(s); if (c !== ' ') chars.push({ s, c });
-      }
-    });
-  });
-  // lock widths so random glyphs never shift the line
-  chars.forEach(o => { o.w = o.s.getBoundingClientRect().width; });
-  chars.forEach(o => { o.s.style.width = o.w + 'px'; });
-  if (RM) return;
-  const N = chars.length, t0 = performance.now() + delay;
-  chars.forEach(o => { o.s.textContent = GL[(Math.random() * GL.length) | 0]; o.s.classList.add('scr'); });
-  let lastSwap = 0;
-  const step = now => {
-    const k = (now - t0) / dur; let done = 0;
-    const swap = now - lastSwap > 55; if (swap) lastSwap = now;
-    chars.forEach((o, i) => {
-      const at = i / N * .75;
-      if (k > at + .25) { if (!o.d) { o.d = 1; o.s.textContent = o.c; o.s.classList.remove('scr'); } done++; }
-      else if (swap) o.s.textContent = GL[(Math.random() * GL.length) | 0];
-    });
-    if (done < N) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-function scramble(el, text, dur = 420) {
-  if (RM) { el.textContent = text; return; }
+function scramble(el, text) {
+  // round 3: labels swap straight to their final text (no scrambled glyphs)
+  el.textContent = text; return;
   const t0 = performance.now();
   const step = now => {
     const k = clamp((now - t0) / dur), n = Math.floor(k * text.length);
@@ -654,7 +612,8 @@ function buildBuffers() {
 let dpr = 1;
 function sizeGL() {
   if (!gl) return;
-  dpr = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
+  // full-screen canvas: 1x on phones (lines stay smooth through MSAA), at most 2x on computers
+  dpr = Math.min(devicePixelRatio || 1, mob ? 1 : 2);
   const w = cv.clientWidth, h = cv.clientHeight;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   gl.viewport(0, 0, cv.width, cv.height);
@@ -666,7 +625,6 @@ let glRaf = 0, glVis = true, lastDraw = 0;
 function draw(now) {
   glRaf = 0;
   if (!gl || !glVis || document.hidden) return;
-  if (mob && now - lastDraw < 32) { glRaf = requestAnimationFrame(draw); return; }
   lastDraw = now;
   const t = RM ? 4 : (now - t0) / 1000;
   const intro = RM ? 1 : eo(clamp(t / 1.6));
@@ -724,27 +682,27 @@ measures.push(layoutField, sizeGL);
 
 /* the field: hero intro (0 to INTRO), then 47 seconds of a Tuesday */
 const field = $('#field'), heroCopy = $('#heroCopy'), heroFade = $('#heroFade'), hud = $('#hud'), miniH = $('#miniH');
+const railEl = $('#rail'); let heroH = 400;
+measures.push(() => { heroH = heroCopy.offsetHeight; hudR.offsetWidth0 = hudR.offsetWidth; });
 const mark = $('#mark'), br = $('#br'), tcV = $('#tcV'), wall = $('#wall'), railFill = $('#railFill'), cornerBL = $('#cornerBL'), disc = $('#disclaim');
-const INTRO = .1; const hostsEl = $('#hosts');
+const INTRO = .1; const hostsEl = $('#hosts'), hudR = $('#scenario');
+let hudOn = null, markOn = null;
 let lastSec = -1, curStep = -1, markIso = false;
 stage(field, p => {
   if (RM) return;
   const a = eio(seg(p, 0, INTRO));
   // hero copy steps back; the field slides under the incident
-  if (mob) {
-    heroCopy.style.transform = `translate3d(0,${-a * vh * .12}px,0)`;
-    heroCopy.style.opacity = 1 - seg(p, .01, INTRO * .8);
-  } else {
-    heroCopy.style.transform = `translate3d(0,${-a * vh * .06}px,0) scale(${1 - a * .12})`;
-    heroCopy.style.opacity = 1 - seg(p, INTRO * .35, INTRO * .95);
-  }
-  heroFade.style.opacity = 1 - seg(p, 0, INTRO * .5);
-  cornerBL.style.opacity = 1 - seg(p, 0, INTRO * .5);
-  hud.style.opacity = seg(p, INTRO * .6, INTRO);
-  miniH.style.opacity = seg(p, INTRO * .7, INTRO) * (1 - seg(p, .985, 1));
+  // no fading text: the hero copy slides off the top, the incident HUD slides in from the side and the bottom
+  const out = eio(seg(p, 0, INTRO * .8)), inn = eio(seg(p, mob ? INTRO * .8 : INTRO * .45, INTRO));
+  heroCopy.style.transform = out >= 1 ? 'translate3d(0,-200vh,0)' : `translate3d(0,${(-out * (vh * .2 + heroH)).toFixed(1)}px,0)`;
+  const hOn = inn > 0; if (hOn !== hudOn) { hudOn = hOn; hud.classList.toggle('on', hOn); hostsEl.classList.toggle('on', hOn); cornerBL.style.visibility = hOn ? 'hidden' : ''; }
+  if (hOn) {
+    hudR.style.transform = mob ? `translate3d(0,${((1 - inn) * -(vh * .5)).toFixed(1)}px,0)` : `translate3d(${((1 - inn) * (hudR.offsetWidth0 + vw * .06)).toFixed(1)}px,0,0)`;
+    railEl.style.transform = `translate3d(0,${((1 - inn) * 140).toFixed(1)}px,0)`;
+    miniH.style.transform = `translate3d(${((1 - inn) * -(vw * .5)).toFixed(1)}px,0,0)`;
+  } else miniH.style.transform = 'translate3d(-100vw,0,0)';
   S.cx = mob ? .5 : .66 - a * .3;
   S.calm = a;
-  hostsEl.style.opacity = seg(p, INTRO * .6, INTRO);
   // the incident clock
   const T = seg(p, INTRO + .02, .94) * TEND;
   const sec = Math.floor(T);
@@ -768,8 +726,7 @@ stage(field, p => {
   // bracket on the spike
   const ka = KA();
   const mx = S.spx * vw, my = F.top + ka * F.sp - F.amp * (mob ? 1.15 : 1.25) * (1 - S.iso * .7);
-  const show = seg(T, 2, 5) * (1 - seg(p, .97, 1));
-  mark.style.opacity = show;
+  const show = T >= 2 && p < .985; if (show !== markOn) { markOn = show; mark.classList.toggle('on', show); }
   mark.style.transform = `translate3d(${mx}px,${my}px,0)`;
   const tight = 1.9 - eio(seg(T, 4, 19)) * .9 + eio(seg(T, 31, 36)) * .25;
   br.style.transform = `scale(${tight})`;
@@ -779,24 +736,10 @@ stage(field, p => {
     scramble($('#mtagB'), iso ? 'ISOLATED' : 'BEACON', 360);
     $('#mtagT').textContent = iso ? 'fin-lt-014 off the network at 02:13:38' : 'fin-lt-014 → 203.0.113.44 every 30 s';
   }
-  disc.style.opacity = seg(p, INTRO, INTRO + .04);
   startGL();
 });
 field.__refreshStop = () => { field.dataset.stopY = Math.round(pageTop(field) + (field.offsetHeight - innerHeight) * INTRO); };
 if (!RM) field.__refreshStop();
-
-/* ---------- manifesto ---------- */
-const mp = $('#maniP');
-(function split() {
-  const out = [];
-  mp.childNodes.forEach(n => {
-    const hot = n.nodeType === 1;
-    n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) out.push(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'wd' + (hot ? ' h' : ''); s.textContent = w; out.push(s); } });
-  });
-  mp.innerHTML = ''; out.forEach(n => mp.appendChild(n));
-})();
-const words = $$('#maniP .wd'); let lit = -1;
-stage($('#mani'), p => { const n = Math.round(clamp(p * 1.25 + .05) * words.length); if (n === lit) return; lit = n; words.forEach((w, i) => w.classList.toggle('on', i < n)); });
 
 /* ---------- console content ---------- */
 const EV = [
@@ -836,9 +779,7 @@ stage($('#incident'), p => { ctaBg.style.transform = `translate3d(0,${(p - .5) *
 const wm = $('#wm');
 measures.push(() => { wm.style.setProperty('--wm', '100px'); const w = $('#wmIn').offsetWidth; wm.style.setProperty('--wm', Math.floor(100 * wm.clientWidth / w * .99) + 'px'); });
 
-/* ---------- reveal + nav ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
-$$('.rv').forEach(el => io.observe(el));
+/* ---------- nav ---------- */
 const nav = $('#nav'); let solid = false;
 measures.push(() => { nav.__end = pageTop(field) + field.offsetHeight - vh; });
 addEventListener('scroll', () => { const s = scrollY > (nav.__end || 0); if (s !== solid) { solid = s; nav.classList.toggle('solid', s); } }, { passive: true });
@@ -846,11 +787,9 @@ addEventListener('scroll', () => { const s = scrollY > (nav.__end || 0); if (s !
 /* ---------- go ---------- */
 measure();
 new ResizeObserver(() => measure()).observe(document.body);
-let decoded = false; const goDecode = () => { if (decoded) return; decoded = true; decode($('#h1'), 1300, 100); $('#h1').classList.add('vis'); };
-if (document.fonts) { document.fonts.ready.then(goDecode); setTimeout(goDecode, 1800); } else goDecode();
-if (document.fonts) document.fonts.ready.then(measure);
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
-if (RM) { words.forEach(w => w.classList.add('on')); $$('.rv').forEach(e => e.classList.add('in')); }
+fitH1($('#h1'));
+if (document.fonts) document.fonts.ready.then(() => { fitH1($('#h1')); measure(); });
+if (RM) { hud.classList.add('on'); hostsEl.classList.add('on'); }
 startGL();
 })();
 </script>

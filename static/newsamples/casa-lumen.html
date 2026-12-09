@@ -64,15 +64,13 @@ em{font-style:italic}
 .wall{position:absolute;inset:0;background:
   radial-gradient(120% 90% at 20% 0%, #F1E8DA 0%, rgba(241,232,218,0) 60%),
   linear-gradient(180deg,#E9DFCF 0%,#E3D6C2 100%)}
-.wall:after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
+.wall:after{content:"";position:absolute;inset:0;opacity:.42;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 .sun{position:absolute;top:-10%;height:130%;width:34vw;will-change:transform}
 .sun .slats{position:absolute;inset:0;transform:skewX(-22deg);
   background:repeating-linear-gradient(180deg, rgba(255,248,230,0) 0px, rgba(255,247,228,.92) 9px, rgba(255,247,228,.92) 25px, rgba(255,248,230,0) 34px, rgba(255,248,230,0) 46px);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
-  animation:breathe 9s ease-in-out infinite alternate}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
 .sun .glow{position:absolute;inset:-10% -30%;background:radial-gradient(50% 45% at 50% 55%, rgba(255,226,160,.55), rgba(255,226,160,0) 70%);transform:skewX(-22deg)}
-@keyframes breathe{from{opacity:.78}to{opacity:1}}
 .sun.s1{left:2vw}.sun.s2{left:64vw;width:28vw}
 .arch{position:absolute;left:0;top:0;overflow:hidden;will-change:transform;background:#cfe0e8;
   box-shadow:inset 0 0 0 1px rgba(43,33,24,.08)}
@@ -80,12 +78,12 @@ em{font-style:italic}
 .arch .ph img{width:100%;height:100%;object-fit:cover}
 .arch .dawn{position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,186,140,.55) 0%, rgba(255,214,170,.25) 45%, rgba(255,214,170,0) 75%)}
 .arch .shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,24,38,.3) 0%, rgba(14,24,38,0) 20%, rgba(14,24,38,0) 42%, rgba(14,24,38,.66) 100%),linear-gradient(90deg, rgba(14,24,38,.28) 0%, rgba(14,24,38,0) 50%)}
-.sill{position:absolute;left:0;top:0;height:10px;background:linear-gradient(180deg,#F6F0E6,#D6C6AE);border-radius:2px;box-shadow:0 14px 24px -10px rgba(60,40,20,.35)}
-.word{position:absolute;left:0;top:0;font-family:var(--serif);font-weight:400;line-height:1;white-space:nowrap;color:var(--ink);will-change:transform,opacity;letter-spacing:0}
+.sill{position:absolute;left:0;top:0;height:10px;transform-origin:0 0;will-change:transform,opacity;background:linear-gradient(180deg,#F6F0E6,#D6C6AE);border-radius:2px;box-shadow:0 14px 24px -10px rgba(60,40,20,.35)}
+.word{position:absolute;left:0;top:0;font-family:var(--serif);font-weight:400;line-height:1;white-space:nowrap;color:var(--ink);will-change:transform;letter-spacing:0}
 .word.w2{font-style:italic;color:var(--terra)}
 .word small{display:block;font-family:var(--sans);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);margin-top:1.1em}
 .word.w1 small{text-align:right}
-.corner{position:absolute;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--ink2);will-change:opacity}
+.corner{position:absolute;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
 .corner.bl{left:var(--pad);bottom:26px}.corner.br{right:var(--pad);bottom:26px;text-align:right}
 .hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
 .hint span{display:block;width:1px;height:38px;background:linear-gradient(var(--ink2),transparent);animation:drip 2.4s ease-in-out infinite;transform-origin:top}
@@ -96,7 +94,8 @@ em{font-style:italic}
 .hero-copy .k:before{content:"";width:28px;height:1px;background:var(--lemon)}
 .hero-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.3vw,108px);line-height:1.02;letter-spacing:0;margin:18px 0 28px;text-shadow:0 2px 30px rgba(10,20,30,.25)}
 .hero-copy h1 em{color:var(--lemon)}
-.hero-copy h1 .ln{display:block;will-change:transform,opacity}
+.hero-copy h1 .ln{display:block}
+.hero-copy .ln{will-change:transform}
 .book-strip{display:flex;align-items:stretch;background:var(--lime);color:var(--ink);border-radius:999px;padding:6px;max-width:720px;box-shadow:0 20px 60px -20px rgba(0,0,0,.45)}
 .book-strip .f{padding:9px 24px;border-right:1px solid rgba(43,33,24,.12);display:flex;flex-direction:column;justify-content:center;min-width:0}
 .book-strip .f:last-of-type{border-right:0}
@@ -136,11 +135,8 @@ em{font-style:italic}
 .sun.s3{left:58vw;top:6%;height:90%;width:30vw;opacity:.75}
 #intro .lab{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;color:var(--ink2)}
 .lead{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.15vw,66px);line-height:1.16;letter-spacing:0;max-width:1240px}
-.lead .w{opacity:.17;transition:opacity .35s ease}
-.lead .w.on{opacity:1}
 .lead em{color:var(--terra)}
-.ipill{display:inline-block;height:.78em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .08em;opacity:.25;transform:scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.ipill.on{opacity:1;transform:none}
+.ipill{display:inline-block;height:.78em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .08em}
 .ipill img{width:100%;height:100%;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(64px,8vw,120px);border-top:1px solid rgba(43,33,24,.16)}
 .facts div{padding:22px 22px 0 0}
@@ -180,7 +176,8 @@ em{font-style:italic}
 .bigclock .sep{display:inline-block;width:.3em;text-align:center;transform:translateY(-.06em)}
 .bigclock .ampm{font-family:var(--sans);font-size:13px;letter-spacing:.2em;font-weight:500;margin:0 0 1.6em 14px;color:rgba(255,255,255,.75);text-transform:uppercase}
 .chaps{position:absolute;right:var(--pad);bottom:clamp(40px,8vh,80px);width:min(400px,34vw)}
-.chap{position:absolute;left:0;right:0;bottom:0;opacity:0;will-change:transform,opacity}
+.chap{position:absolute;left:0;right:0;bottom:0;visibility:hidden}
+.chap.on{visibility:visible}
 .chap .n{color:var(--lemon)}
 .chap h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,3.8vw,58px);line-height:1.04;margin:14px 0 16px}
 .chap p{font-size:16px;color:rgba(255,255,255,.88)}
@@ -259,8 +256,8 @@ em{font-style:italic}
 #table{background:var(--terra);color:#FBF4EA;position:relative;overflow:clip}
 .band{white-space:nowrap;padding:26px 0;border-bottom:1px solid rgba(251,244,234,.22);overflow:hidden}
 .band .row{display:inline-flex;animation:marq 48s linear infinite;will-change:transform}
-.band span{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5vw,78px);line-height:1.15;padding-right:.6em;color:transparent;-webkit-text-stroke:1px rgba(251,244,234,.7)}
-.band span b{font-weight:400;color:var(--lemon);-webkit-text-stroke:0;font-style:normal;padding-right:.6em}
+.band span{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5vw,78px);line-height:1.15;padding-right:.6em;color:#FBF4EA}
+.band span b{font-weight:400;color:var(--lemon);font-style:normal;padding-right:.6em}
 @keyframes marq{to{transform:translateX(-50%)}}
 .tgrid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,6vw,110px);padding:clamp(80px,10vw,150px) var(--pad)}
 .tcol-img{position:relative}
@@ -346,9 +343,7 @@ em{font-style:italic}
 
 /* ---------- FOOTER ---------- */
 footer{position:relative;color:#fff;background:var(--night);overflow:clip}
-footer .fbg{position:absolute;inset:0}
-footer .fbg img{width:100%;height:100%;object-fit:cover;opacity:.72}
-footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,24,38,.86) 0%, rgba(14,24,38,.3) 45%, rgba(14,24,38,.9) 100%)}
+footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 18%, rgba(242,200,75,.16), rgba(242,200,75,0) 70%),radial-gradient(90% 70% at 10% 100%, rgba(31,94,134,.55), rgba(31,94,134,0) 70%),linear-gradient(180deg,#0E1826 0%,#13243A 55%,#0B1421 100%)}
 .fin{position:relative;padding:clamp(90px,11vw,150px) var(--pad) 26px}
 .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
 .fcols .sec-h{color:#fff;font-size:clamp(40px,4.2vw,68px)}
@@ -363,9 +358,6 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
 .fbase a:hover{color:#fff}
 @media (max-width:799px){.fcols{grid-template-columns:1fr 1fr}.fcols > div:first-child{grid-column:1/-1}}
 
-/* ---------- reveal ---------- */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.rv.on{opacity:1;transform:none}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -375,9 +367,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
   #day .pin{position:relative;height:auto;min-height:calc(var(--vh)*100);padding:120px var(--pad) 60px}
   #day .dial,#day .bigclock,#day .rail{display:none}
   #day .chaps{position:relative;inset:auto;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
-  #day .chap{position:relative;opacity:1!important;transform:none!important}
-  .rv{opacity:1;transform:none}
-  .lead .w,.ipill{opacity:1;transform:none}
+  #day .chap{position:relative;visibility:visible}
 }
 </style>
 </head>
@@ -402,11 +392,14 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     <div class="sun s1" aria-hidden="true"><div class="glow"></div><div class="slats"></div></div>
     <div class="sun s2" aria-hidden="true"><div class="glow"></div><div class="slats"></div></div>
     <div class="sill" aria-hidden="true"></div>
+    <div class="corner bl" id="cbl">40°37′ N · 14°29′ E<br>Altitude 64 m above the sea</div>
+    <div class="corner br" id="cbr">Here it is <span class="clock" id="liveClock">--:--</span><br>Sun up at 05:44 in July</div>
+    <div class="hint k" id="hint" style="color:var(--ink2)">Scroll, the sun is up<span></span></div>
     <div class="arch" id="arch">
       <div class="ph" id="archPh">
         <picture>
           <source media="(max-width: 699px)" srcset="/newsamples/img/casa-lumen/hero-m.webp">
-          <img src="/newsamples/img/casa-lumen/hero.webp" alt="The coast seen from a terrace: pastel houses stacked down the cliff to a turquoise harbour" width="1800" height="1125" fetchpriority="high">
+          <img src="/newsamples/img/casa-lumen/hero.webp" alt="The coast seen from a terrace: pastel houses stacked down the cliff to a turquoise harbour" width="2400" height="1500" fetchpriority="high">
         </picture>
         <div class="shade" id="archShade"></div>
         <div class="dawn" id="archDawn"></div>
@@ -414,9 +407,6 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     </div>
     <div class="word w1" id="w1" aria-hidden="true">Casa<small>Albergo · since 1952</small></div>
     <div class="word w2" id="w2" aria-hidden="true">Lumen<small>Costiera, Marina di Lumen</small></div>
-    <div class="corner bl" id="cbl">40°37′ N · 14°29′ E<br>Altitude 64 m above the sea</div>
-    <div class="corner br" id="cbr">Here it is <span class="clock" id="liveClock">--:--</span><br>Sun up at 05:44 in July</div>
-    <div class="hint k" id="hint" style="color:var(--ink2)">Scroll, the sun is up<span></span></div>
     <div class="hero-copy" id="heroCopy">
       <div>
         <div class="k ln">Nine rooms · April to November</div>
@@ -441,22 +431,22 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
 <section id="intro">
   <div class="sun s3" aria-hidden="true" data-par=".22"><div class="glow"></div><div class="slats"></div></div>
   <div class="lab k"><span>01 · La casa</span><span>Marina di Lumen, Salerno</span></div>
-  <p class="lead" id="lead">We have nine rooms, one lemon grove <span class="ipill"><img src="/newsamples/img/casa-lumen/pill-lemon.webp" alt="" width="360" height="180" loading="lazy"></span> and a terrace that keeps the sun from the first espresso to the last glass of <em>Falanghina.</em> The sea <span class="ipill"><img src="/newsamples/img/casa-lumen/pill-sea.webp" alt="" width="360" height="180" loading="lazy"></span> is ninety-four steps down the rock <span class="ipill"><img src="/newsamples/img/casa-lumen/pill-rock.webp" alt="" width="360" height="180" loading="lazy"></span> and we have counted every one.</p>
+  <p class="lead" id="lead">We have nine rooms, one lemon grove <span class="ipill"><img src="/newsamples/img/casa-lumen/pill-lemon.webp" alt="" width="240" height="120" loading="lazy"></span> and a terrace that keeps the sun from the first espresso to the last glass of <em>Falanghina.</em> The sea <span class="ipill"><img src="/newsamples/img/casa-lumen/pill-sea.webp" alt="" width="240" height="120" loading="lazy"></span> is ninety-four steps down the rock <span class="ipill"><img src="/newsamples/img/casa-lumen/pill-rock.webp" alt="" width="240" height="120" loading="lazy"></span> and we have counted every one.</p>
   <div class="facts">
-    <div class="rv"><b>9</b><span>rooms, every one with a sea window</span></div>
-    <div class="rv"><b>94</b><span>steps cut into the cliff to our swimming rock</span></div>
-    <div class="rv"><b>1952</b><span>the year the Esposito family opened the doors</span></div>
-    <div class="rv"><b>2<i>h</i></b><span>a normal lunch here. Nobody will bring the bill early.</span></div>
+    <div><b>9</b><span>rooms, every one with a sea window</span></div>
+    <div><b>94</b><span>steps cut into the cliff to our swimming rock</span></div>
+    <div><b>1952</b><span>the year the Esposito family opened the doors</span></div>
+    <div><b>2<i>h</i></b><span>a normal lunch here. Nobody will bring the bill early.</span></div>
   </div>
 </section>
 
 <!-- THE DAY: a sundial that runs one summer day while you scroll -->
 <section class="stage" id="day" aria-label="A day at Casa Lumen">
   <div class="pin">
-    <div class="shot s0" id="sh0"><div class="in"><img src="/newsamples/img/casa-lumen/day-swim.webp" alt="A swimmer in clear turquoise water over pale rock" width="1400" height="1053" loading="lazy"></div></div>
-    <div class="shot s1" id="sh1"><div class="in"><img src="/newsamples/img/casa-lumen/day-lunch.webp" alt="A white table laid for lunch with lemons and leaves in dappled sun" width="1400" height="934" loading="lazy"></div></div>
-    <div class="shot s2" id="sh2"><div class="in"><img src="/newsamples/img/casa-lumen/day-gold.webp" alt="Terracotta houses and umbrella pines glowing above the sea at sunset" width="1400" height="1050" loading="lazy"></div></div>
-    <div class="shot s3" id="sh3"><div class="in"><img src="/newsamples/img/casa-lumen/day-night.webp" alt="The village lit up on the cliff after dusk" width="1400" height="936" loading="lazy"></div></div>
+    <div class="shot s0" id="sh0"><div class="in"><img src="/newsamples/img/casa-lumen/day-swim.webp" alt="A swimmer in clear turquoise water over pale rock" width="1920" height="1443" loading="lazy"></div></div>
+    <div class="shot s1" id="sh1"><div class="in"><img src="/newsamples/img/casa-lumen/day-lunch.webp" alt="A white table laid for lunch with lemons and leaves in dappled sun" width="1920" height="1280" loading="lazy"></div></div>
+    <div class="shot s2" id="sh2"><div class="in"><img src="/newsamples/img/casa-lumen/day-gold.webp" alt="Terracotta houses and umbrella pines glowing above the sea at sunset" width="1920" height="1440" loading="lazy"></div></div>
+    <div class="shot s3" id="sh3"><div class="in"><img src="/newsamples/img/casa-lumen/day-night.webp" alt="The village lit up on the cliff after dusk" width="1920" height="1283" loading="lazy"></div></div>
     <div class="dshade"></div>
     <div class="dial" id="dial" aria-hidden="true">
       <div class="arc dash" id="arc2"></div>
@@ -515,7 +505,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
         <div class="prog"><b id="rprog"></b></div>
       </div>
       <article class="room wide">
-        <figure><img src="/newsamples/img/casa-lumen/room-limone.webp" alt="A bed under a wall of blue and white hand-painted tiles" width="1100" height="734" loading="lazy"><span class="tag">3 rooms</span></figure>
+        <figure><img src="/newsamples/img/casa-lumen/room-limone.webp" alt="A bed under a wall of blue and white hand-painted tiles" width="1300" height="867" loading="lazy"><span class="tag">3 rooms</span></figure>
         <div class="meta"><div><h3>Camera <em>Limone</em></h3><p>22 m² · window onto the lemon grove · Vietri tiles over the bed</p></div><div class="price"><b><span class="eu">€</span>340</b><span>per night</span></div></div>
       </article>
       <article class="room tall">
@@ -523,7 +513,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
         <div class="meta"><div><h3>Camera <em>Maiolica</em></h3><p>26 m² · hand-painted floor · French balcony</p></div><div class="price"><b><span class="eu">€</span>380</b><span>per night</span></div></div>
       </article>
       <article class="room wide">
-        <figure><img src="/newsamples/img/casa-lumen/room-mare.webp" alt="A bedroom with floor-to-ceiling glass opening onto the sea" width="1100" height="825" loading="lazy"><span class="tag">2 rooms</span></figure>
+        <figure><img src="/newsamples/img/casa-lumen/room-mare.webp" alt="A bedroom with floor-to-ceiling glass opening onto the sea" width="1300" height="975" loading="lazy"><span class="tag">2 rooms</span></figure>
         <div class="meta"><div><h3>Camera <em>Mare</em></h3><p>30 m² · full-width glass · sea balcony with two loungers</p></div><div class="price"><b><span class="eu">€</span>460</b><span>per night</span></div></div>
       </article>
       <article class="room tall">
@@ -531,7 +521,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
         <div class="meta"><div><h3>Camera <em>Azzurra</em></h3><p>24 m² · linen and indigo · window seat over the bay</p></div><div class="price"><b><span class="eu">€</span>420</b><span>per night</span></div></div>
       </article>
       <article class="room wide">
-        <figure><img src="/newsamples/img/casa-lumen/room-tramonto.webp" alt="A desk lamp beside an open balcony door, the sea pale at sunset" width="1100" height="732" loading="lazy"><span class="tag">1 suite</span></figure>
+        <figure><img src="/newsamples/img/casa-lumen/room-tramonto.webp" alt="A desk lamp beside an open balcony door, the sea pale at sunset" width="1300" height="865" loading="lazy"><span class="tag">1 suite</span></figure>
         <div class="meta"><div><h3>Suite <em>Tramonto</em></h3><p>44 m² · west-facing · the last sun in the house</p></div><div class="price"><b><span class="eu">€</span>690</b><span>per night</span></div></div>
       </article>
       <div class="rend">
@@ -555,8 +545,8 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
   </div></div>
   <div class="tgrid">
     <div class="tcol-img">
-      <div class="main"><img data-par=".12" src="/newsamples/img/casa-lumen/table-pergola.webp" alt="A long table laid under the pergola above the garden" width="1400" height="934" loading="lazy"></div>
-      <div class="sub" data-par="-.08"><img src="/newsamples/img/casa-lumen/table-limoncello.webp" alt="Bottles of limoncello among fresh lemons on a painted plate" width="900" height="1350" loading="lazy"></div>
+      <div class="main"><img data-par=".12" src="/newsamples/img/casa-lumen/table-pergola.webp" alt="A long table laid under the pergola above the garden" width="1800" height="1201" loading="lazy"></div>
+      <div class="sub" data-par="-.08"><img src="/newsamples/img/casa-lumen/table-limoncello.webp" alt="Bottles of limoncello among fresh lemons on a painted plate" width="600" height="900" loading="lazy"></div>
     </div>
     <div class="tcopy">
       <div class="k" style="color:rgba(251,244,234,.75)">04 · La Tavola</div>
@@ -577,8 +567,8 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     </div>
   </div>
   <div class="tstrip">
-    <figure class="a rv"><img src="/newsamples/img/casa-lumen/table-harbour.webp" alt="A small round table with yellow chairs by the harbour" width="800" height="1422" loading="lazy"><figcaption>Coffee by the harbour</figcaption></figure>
-    <figure class="b rv"><img src="/newsamples/img/casa-lumen/table-night.webp" alt="Diners at lit tables outside at night" width="1100" height="880" loading="lazy"><figcaption>Dinner, 21:40</figcaption></figure>
+    <figure class="a"><img src="/newsamples/img/casa-lumen/table-harbour.webp" alt="A small round table with yellow chairs by the harbour" width="820" height="1458" loading="lazy"><figcaption>Coffee by the harbour</figcaption></figure>
+    <figure class="b"><img src="/newsamples/img/casa-lumen/table-night.webp" alt="Diners at lit tables outside at night" width="1150" height="920" loading="lazy"><figcaption>Dinner, 21:40</figcaption></figure>
   </div>
 </section>
 
@@ -613,7 +603,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
 </main>
 
 <footer>
-  <div class="fbg"><img src="/newsamples/img/casa-lumen/foot-night.webp" alt="" width="1500" height="938" loading="lazy"></div>
+  <div class="fbg" aria-hidden="true"></div>
   <div class="fin">
     <div class="fcols">
       <div><h2 class="sec-h">See you on the <em>terrace.</em></h2></div>
@@ -650,8 +640,11 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
   const H = { top: 0, h: 0, W: 0, AH: 0, s0: .2, phone: false, cx: 0, cy: 0, fs: 100, w1w: 0, w2w: 0, w1h: 0 };
   function measureHero() {
     H.top = absTop(hero); H.h = hero.offsetHeight; H.phone = vw < 700;
-    H.W = 1.6 * Math.max(vw, vh); H.AH = H.W * 1.4;
     H.cx = vw / 2; H.cy = vh * (H.phone ? .5 : .53);
+    // smallest arch that still covers the whole screen when fully open (a smaller layer is far cheaper to draw)
+    let W = vw; const ok = W => { const yc = H.cy - .2 * W; return H.cy + .7 * W >= vh && (yc <= 0 || Math.hypot(vw / 2, yc) <= W / 2); };
+    while (!ok(W)) W += 8;
+    H.W = Math.round(W * 1.08); H.AH = H.W * 1.4;
     H.dx = H.phone ? 0 : vw * .1; H.dy = H.phone ? 0 : vh * .26;
     const want = H.phone ? Math.min(vw * .56, 250) : Math.min(vw * .25, 380, vh * .46);
     H.s0 = want / H.W;
@@ -678,6 +671,10 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     w1.style.fontSize = w2.style.fontSize = H.fs + 'px';
     H.w1w = m1 * H.fs / 100; H.w2w = m2 * H.fs / 100; H.w1h = w1.offsetHeight; H.w2h = w2.offsetHeight;
     H.archTop0 = H.cy - ah / 2; H.archBot0 = H.cy + ah / 2; H.aw0 = aw; H.ah0 = ah;
+    sill.style.width = (H.W + 28) + 'px';
+    // hero copy lines rise in from below the fold: measure each line's resting place once
+    const pinTop = hero.firstElementChild.getBoundingClientRect().top;
+    H.lineOff = lines.map(l => { l.style.transform = 'none'; return vh - (l.getBoundingClientRect().top - pinTop) + 24; });
     hero.dataset.stopY = Math.round(H.top + .74 * (H.h - vh));
   }
   hero.__refreshStop = () => { hero.dataset.stopY = Math.round(H.top + .74 * (H.h - vh)); };
@@ -691,10 +688,8 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     dawn.style.opacity = 1 - seg(p, .1, .55);
     // sill under the window
     const aw = H.W * s, ah = H.AH * s, bottom = H.cy + ah / 2;
-    sill.style.width = (aw + 28) + 'px';
-    sill.style.transform = `translate3d(${H.cx - aw / 2 - 14}px,${H.cy + H.ah0 / 2}px,0) scaleX(1)`;
-    sill.style.opacity = 1 - seg(p, 0, .12);
-    const fade = 1 - seg(p, .12, .42);
+    const so = 1 - seg(p, 0, .12);
+    if (so > 0 || H.sillOn) { sill.style.transform = `translate3d(${H.cx - aw / 2 - 14}px,${H.cy + H.ah0 / 2}px,0) scaleX(${((aw + 28) / (H.W + 28)).toFixed(4)})`; sill.style.opacity = so; H.sillOn = so > 0; }
     if (H.phone) {
       const top = H.cy - ah / 2;
       w1.style.transform = `translate3d(${(vw - H.w1w) / 2}px,${top - H.w1h - 12}px,0)`;
@@ -705,47 +700,21 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
       w1.style.transform = `translate3d(${lx - H.w1w}px,${y}px,0)`;
       w2.style.transform = `translate3d(${rx}px,${y}px,0)`;
     }
-    w1.style.opacity = w2.style.opacity = fade;
-    hint.style.opacity = cbl.style.opacity = cbr.style.opacity = 1 - seg(p, 0, .1);
     suns[0].style.transform = `translate3d(${p * vw * .22}px,0,0)`;
     suns[1].style.transform = `translate3d(${p * vw * .16}px,0,0)`;
     lines.forEach((l, i) => {
-      const t = eo(seg(p, .5 + i * .045, .68 + i * .045));
-      l.style.opacity = t; l.style.transform = `translate3d(0,${(1 - t) * 40}px,0)`;
+      const t = eo(seg(p, .46 + i * .05, .7 + i * .05));
+      l.style.transform = t >= 1 ? 'none' : `translate3d(0,${((1 - t) * H.lineOff[i]).toFixed(1)}px,0)`;
     });
   }
 
-  /* ---- intro light-up ---- */
-  const lead = $('#lead'); const units = [];
-  (function split() {
-    const nodes = [...lead.childNodes]; lead.textContent = '';
-    nodes.forEach(n => {
-      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => {
-        if (!t) return; if (/^\s+$/.test(t)) { lead.appendChild(document.createTextNode(t)); return; }
-        const s = document.createElement('span'); s.className = 'w'; s.textContent = t; lead.appendChild(s); units.push(s);
-      });
-      else if (n.classList && n.classList.contains('ipill')) { lead.appendChild(n); units.push(n); }
-      else { // <em>
-        const e = n.cloneNode(false); n.textContent.split(/(\s+)/).forEach(t => {
-          if (!t) return; if (/^\s+$/.test(t)) { e.appendChild(document.createTextNode(t)); return; }
-          const s = document.createElement('span'); s.className = 'w'; s.textContent = t; e.appendChild(s); units.push(s);
-        }); lead.appendChild(e);
-      }
-    });
-  })();
-  const L = { top: 0, h: 0, n: -1 };
-  function renderLead(y) {
-    const p = clamp((y + vh * .82 - L.top) / (L.h + vh * .1));
-    const n = Math.round(p * units.length * 1.08);
-    if (n === L.n) return; L.n = n;
-    units.forEach((u, i) => u.classList.toggle('on', i < n));
-  }
+  const lead = $('#lead');
 
   /* ---- the day (sundial) ---- */
   const day = $('#day'), shots = [0, 1, 2, 3].map(i => $('#sh' + i)), shotIn = shots.map(s => s.querySelector('.in'));
   const chaps = $$('.chap'), railB = $$('.rail i b'), sunOrb = $('#sunOrb'), moonOrb = $('#moonOrb');
   const dial = $('#dial'), arc1 = $('#arc1'), arc2 = $('#arc2'), horizon = $('#horizon'), ticksEl = $('#ticks');
-  const D = { top: 0, h: 0, cx: 0, cy: 0, R: 0, last: '' };
+  const D = { top: 0, h: 0, cx: 0, cy: 0, R: 0, last: '', act: -1 };
   // keyframes: progress -> minutes since midnight
   const KF = [[0, 400], [.25, 630], [.5, 960], [.75, 1230], [1, 1410]];
   const timeAt = p => { for (let i = 1; i < KF.length; i++) if (p <= KF[i][0]) { const [a, ta] = KF[i - 1], [b, tb] = KF[i]; return ta + (tb - ta) * (p - a) / (b - a); } return 1410; };
@@ -796,16 +765,10 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
       shots[i].style.visibility = t <= 0 ? 'hidden' : 'visible';
     }
     shotIn[0].style.transform = `scale(${1 + .06 * seg(p, 0, .25)})`;
-    const q = p * 4;
-    chaps.forEach((c, i) => {
-      const u = q - i; let o;
-      if (u < 0) o = i === 0 ? 1 : seg(u, -.22, 0);
-      else o = i === 3 ? 1 : 1 - seg(u, .74, .9);
-      if (i > 0 && u < 0) o = seg(u, -.12, .06);
-      c.style.opacity = o; c.style.transform = `translate3d(0,${(1 - o) * (u < .5 ? 30 : -30)}px,0)`;
-      c.style.visibility = o < .01 ? 'hidden' : 'visible';
-      railB[i].style.transform = `scaleX(${clamp(u)})`;
-    });
+    const q = p * 4, act = Math.min(3, Math.max(0, Math.floor(q + .08)));
+    // one chapter at a time, always at full strength; it swaps while its photo wipes in
+    if (act !== D.act) { D.act = act; chaps.forEach((c, i) => c.classList.toggle('on', i === act)); }
+    chaps.forEach((c, i) => { railB[i].style.transform = `scaleX(${clamp(q - i)})`; });
   }
 
   /* ---- rooms (horizontal on desktop) ---- */
@@ -829,8 +792,6 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
   /* ---- parallax + reveals ---- */
   const pars = $$('[data-par]').map(el => ({ el, k: +el.dataset.par, c: 0 }));
   function measurePars() { pars.forEach(o => { o.el.style.transform = ''; o.c = absTop(o.el) + o.el.offsetHeight / 2; }); }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.rv').forEach(el => io.observe(el));
   // pause the marquee off screen
   const marq = $('#marq');
   new IntersectionObserver(es => es.forEach(e => { marq.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; })).observe(marq);
@@ -857,16 +818,14 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; root.style.setProperty('--vh', vh / 100 + 'px'); }
     vw = innerWidth;
     measureHero(); measureRooms(); measureDay(); measurePars(); fitWordmark();
-    L.top = absTop(lead); L.h = lead.offsetHeight; L.n = -1;
     measureNav();
     kick();
   }
   let raf = 0;
   function frame() {
     raf = 0; const y = scrollY;
-    if (reduce) { renderHero(.8); units.forEach(u => u.classList.add('on')); renderNav(y); return; }
+    if (reduce) { renderHero(1); renderNav(y); return; }
     const ph = clamp((y - H.top) / (H.h - vh)); if (y < H.top + H.h) renderHero(ph);
-    renderLead(y);
     if (y + vh > D.top && y < D.top + D.h) renderDay(clamp((y - D.top) / (D.h - vh)));
     if (R.on && y + vh > R.top && y < R.top + R.h) renderRooms(clamp((y - R.top) / (R.h - vh)));
     for (const o of pars) { const d = o.c - (y + vh / 2); if (Math.abs(d) < vh * 1.3) o.el.style.transform = `translate3d(0,${d * o.k * -1}px,0)`; }

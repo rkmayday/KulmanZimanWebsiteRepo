@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Onest:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/newsamples/img/afterglow/panel.webp">
+<link rel="preload" as="image" href="/newsamples/img/afterglow/panel.webp" media="(min-width:1001px), (orientation:landscape)">
+<link rel="preload" as="image" href="/newsamples/img/afterglow/panel-m.webp" media="(max-width:1000px) and (orientation:portrait)">
 <style>
 :root{
   --ink:#0a0b0d;--ink2:#121418;--ink3:#1b1e24;--chalk:#ecedf0;--white:#f8f8f6;--ultra:#2e3cff;--ultra2:#4b57ff;--ice:#aab3ff;--steel:#8a9099;--warm:#ffb98a;
@@ -48,18 +49,19 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 .logo i::before,.logo i::after{content:"";width:4px;border-radius:2px;background:var(--ultra2)}
 .logo i::after{width:6px;background:var(--white)}
 .logo b{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
-.logo span{opacity:.6;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-left:12px;border-left:1px solid var(--dline)}
+.logo span{color:rgba(248,248,246,.74);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding-left:12px;border-left:1px solid var(--dline)}
 .nav{display:flex;gap:28px;font-size:15px}
-.nav a{opacity:.8;transition:opacity .2s}.nav a:hover{opacity:1}
+.nav a{transition:color .2s}.nav a:hover{color:var(--ice)}
 .hd .btn{padding:11px 18px;font-size:14.5px;white-space:nowrap;gap:0}
 
 /* hero */
 .hero{position:relative;height:calc(var(--vh)*230);background:var(--ink);color:var(--white)}
 .pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip}
-.pin>img,.pin>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pin>img{filter:brightness(.92)}
+.pin>picture,.pin>canvas{position:absolute;inset:0;width:100%;height:100%}
+.pin>picture img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .pin>canvas{opacity:0;transition:opacity .6s}
 .pin.gl>canvas{opacity:1}
+.pin.gl.fixed>canvas{visibility:hidden}
 .pin::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 18% 34%,rgba(10,11,13,.72),transparent 75%),linear-gradient(180deg,rgba(10,11,13,.55),transparent 22%,transparent 62%,rgba(10,11,13,.8));pointer-events:none}
 .lamp{position:absolute;top:0;bottom:0;left:0;width:0;z-index:2;pointer-events:none;will-change:transform}
 .lamp span{position:absolute;top:84px;left:10px;white-space:nowrap;color:var(--white);background:rgba(10,11,13,.55);border:1px solid var(--dline);border-radius:999px;padding:5px 10px}
@@ -87,7 +89,6 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 .state{padding:clamp(90px,14vh,170px) 0 clamp(70px,10vh,120px)}
 .state .big{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.4vw,70px);line-height:1.08;letter-spacing:0;max-width:1200px}
 .state .big em{font-style:normal;color:var(--ultra)}
-.state .big .w{opacity:.14;transition:opacity .35s}.state .big .w.on{opacity:1}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(50px,8vh,90px)}
 .facts div{border-top:2px solid var(--ink);padding-top:16px}
 .facts b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(22px,2vw,30px);margin:8px 0 6px;line-height:1.1}
@@ -101,8 +102,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 .pcopy .count b{font-family:var(--disp);font-size:56px;line-height:1;font-weight:700;display:inline-block;height:56px;overflow:hidden}
 .pcopy .count b span{display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .pcopy .count small{color:var(--dmute)}
-.step{position:absolute;left:0;right:0;top:90px;opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.step.on{opacity:1;transform:none;pointer-events:auto}
+.step{position:absolute;left:0;right:0;top:90px;visibility:hidden;pointer-events:none}
+.step.on{visibility:visible;pointer-events:auto}
 .step h3{font-size:clamp(36px,3.8vw,60px);letter-spacing:0}
 .step p{color:rgba(248,248,246,.74);margin:18px 0 20px;max-width:440px}
 .step ul{list-style:none;display:grid;gap:0;max-width:440px}
@@ -138,7 +139,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 .card .lede{color:var(--mute);font-size:15.5px;min-height:3.1em}
 .card.ft .lede{color:rgba(255,255,255,.8)}
 .price{display:flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:700;font-size:clamp(46px,4vw,60px);line-height:1}
-.price small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:400;opacity:.6}
+.price small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:400}
 .odo{display:inline-block;height:1.04em;line-height:1.04em;overflow:hidden;vertical-align:top;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .odo>span{display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .odo>span>span{display:block;height:1.04em;text-align:center}
@@ -185,9 +186,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
 .hub b{display:block;width:16px;height:16px;border-radius:50%;background:#fff;margin:0 auto 8px;box-shadow:0 0 0 8px rgba(255,255,255,.2)}
 .hub span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.pt{position:absolute;font-size:13px;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s .5s}
+.pt{position:absolute;font-size:13px;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%)}
 .pt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px}
-.in .pt{opacity:1}
 .pt.hit{background:#fff;color:var(--ultra);padding:3px 9px;border-radius:999px}
 .zl{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--ultra);padding:2px 8px;white-space:nowrap}
 
@@ -231,8 +231,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 .fcols a:hover{color:var(--ice)}
 .fw{margin:clamp(40px,6vh,70px) 0 0;text-align:center}
 .fbig{display:table;margin:0 auto;font-family:var(--disp);font-weight:800;font-size:14vw;line-height:.9;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
-.fbig.mir{transform:scaleY(-1);opacity:.16;-webkit-mask-image:linear-gradient(0deg,#000,transparent 55%);mask-image:linear-gradient(0deg,#000,transparent 55%);margin-top:2px}
-.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(248,248,246,.45);font-size:13px;border-top:1px solid var(--dline);padding-top:18px;margin-top:-4vw;position:relative}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(248,248,246,.45);font-size:13px;border-top:1px solid var(--dline);padding-top:18px;margin-top:clamp(22px,3vw,40px);position:relative}
 .base a:hover{color:var(--white)}
 
 @media (max-width:1000px){
@@ -283,7 +282,6 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
   .hero{height:calc(var(--vh)*100)}
   .lamp{display:none}
   .proc{height:auto}.ppin{position:relative;height:auto}
-  .state .big .w{opacity:1}
 }
 </style>
 </head>
@@ -297,7 +295,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
 <main id="top">
 <section class="hero" id="hero" aria-label="Afterglow Detailing">
   <div class="pin" id="pin">
-    <img src="/newsamples/img/afterglow/panel.webp" width="1200" height="800" alt="Black car door and side mirror with the sky reflected in the glass and paint">
+    <picture><source media="(max-width:1000px) and (orientation:portrait)" srcset="/newsamples/img/afterglow/panel-m.webp" width="924" height="2000"><img id="heroImg" src="/newsamples/img/afterglow/panel.webp" width="2400" height="1600" alt="Black car door and side mirror with the sky reflected in the glass and paint" fetchpriority="high"></picture>
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="lamp" id="lamp" aria-hidden="true"><span class="mono">Inspection lamp &#183; 6500K</span></div>
     <div class="hcopy">
@@ -343,10 +341,10 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
       <div class="rail"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
     <div class="frame" id="frame">
-      <div class="layer" style="z-index:1"><div><img src="/newsamples/img/afterglow/foam.webp" width="900" height="1350" alt="A black Mercedes covered in snow foam" loading="lazy"></div></div>
-      <div class="layer" style="z-index:2"><div><img src="/newsamples/img/afterglow/polish.webp" width="1200" height="524" alt="A detailer machine-polishing a car's hood with an orbital polisher" loading="lazy"></div></div>
-      <div class="layer" style="z-index:3"><div><img src="/newsamples/img/afterglow/interior.webp" width="1100" height="619" alt="A gloved hand brushing dust out of a dashboard" loading="lazy"></div></div>
-      <div class="layer" style="z-index:4"><div><img src="/newsamples/img/afterglow/sedan.webp" width="1200" height="750" alt="A black sedan in profile, its paint catching a line of light" loading="lazy"></div></div>
+      <div class="layer" style="z-index:1"><div><img src="/newsamples/img/afterglow/foam.webp" width="1400" height="1400" alt="A black Mercedes covered in snow foam" loading="lazy"></div></div>
+      <div class="layer" style="z-index:2"><div><img src="/newsamples/img/afterglow/polish.webp" width="1600" height="698" alt="A detailer machine-polishing a car's hood with an orbital polisher" loading="lazy"></div></div>
+      <div class="layer" style="z-index:3"><div><img src="/newsamples/img/afterglow/interior.webp" width="1500" height="843" alt="A gloved hand brushing dust out of a dashboard" loading="lazy"></div></div>
+      <div class="layer" style="z-index:4"><div><img src="/newsamples/img/afterglow/sedan.webp" width="1600" height="1000" alt="A black sedan in profile, its paint catching a line of light" loading="lazy"></div></div>
       <span class="tag mono" id="ftag">Step 01 &#183; Wash</span>
       <span class="gtag mono" id="gtag">Gloss 38 GU</span>
     </div>
@@ -395,7 +393,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
       </article>
     </div>
     <div class="addons">
-      <figure><img src="/newsamples/img/afterglow/wheel.webp" width="720" height="960" alt="A gloved hand cleaning a tire with a soft brush" loading="lazy"></figure>
+      <figure><img src="/newsamples/img/afterglow/wheel.webp" width="1100" height="1467" alt="A gloved hand cleaning a tire with a soft brush" loading="lazy"></figure>
       <div class="list">
         <h3>Add-ons</h3>
         <div class="grid">
@@ -453,7 +451,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
       <span class="mono" style="color:var(--mute)">04 &#183; Book</span>
       <h2 style="margin-top:16px">Pick a day. We'll bring the lamp.</h2>
       <p>Send a request and we confirm by text within two hours, 8 to 6. A $50 deposit holds Correct and Afterglow days; Refresh is paid on the day.</p>
-      <figure><img src="/newsamples/img/afterglow/sedan.webp" width="1200" height="750" alt="" loading="lazy"></figure>
+      <figure><img src="/newsamples/img/afterglow/sedan.webp" width="1600" height="1000" alt="" loading="lazy"></figure>
     </div>
     <div id="bookwrap">
       <form class="form" id="form" novalidate>
@@ -485,7 +483,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
       <div><h4>Hours</h4><p>Mon to Sat, 8 to 6<br>Sunday closed</p></div>
       <div><h4>Contact</h4><a href="mailto:book@afterglowdetail.co">book@afterglowdetail.co</a><a href="#packages">Packages</a><a href="#area">Service area</a></div>
     </div>
-    <div class="fw" aria-hidden="true"><div class="fbig" id="fbig">Afterglow</div><div class="fbig mir" id="fmir">Afterglow</div></div>
+    <div class="fw" aria-hidden="true"><div class="fbig" id="fbig">Afterglow</div></div>
     <div class="base"><span>&#169; Afterglow Detailing, Denver</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
   </div>
 </footer>
@@ -510,20 +508,26 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
   /* ---------- hero shader: the inspection lamp corrects the paint as it passes ---------- */
   let gl = null, U = {}, ready = false, lampX = RM ? 1.2 : .36;
   function initGL() {
-    try { gl = cv.getContext('webgl', { antialias: false, alpha: false }); } catch (e) { gl = null; }
+    try { gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
     if (!gl) return;
     const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision highp float;
+    const fs = (coarse ? '#define LITE\n' : '') + `precision highp float;
     uniform sampler2D tx;uniform vec2 res,img;uniform float lamp,tm,foc;varying vec2 v;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    #ifdef LITE
+    float n(vec2 p){return h(floor(p));}
+    #else
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+    #endif
     void main(){
       float ra=res.x/res.y,ia=img.x/img.y;vec2 uv=v;
       if(ra>ia){uv.y=(v.y-.5)*(ia/ra)+.5;}else{float s=ra/ia;uv.x=(v.x-.5)*s+clamp(foc,s*.5,1.-s*.5);}
+      float dx=v.x-lamp,ax=abs(dx)*ra;
+      vec3 glow=(exp(-ax*160.)*.95+exp(-ax*18.)*.16+exp(-ax*4.)*.05)*vec3(.92,.95,1.);
       vec3 c=texture2D(tx,vec2(uv.x,1.-uv.y)).rgb;
       float l=dot(c,vec3(.299,.587,.114));
-      float dx=v.x-lamp;
-      vec3 good=pow(c,vec3(1.22))*1.2+vec3(.0,.004,.012);
+      if(dx<0.)glow+=exp(dx*ra*4.5)*.09*vec3(1.,.64,.4)*(.35+l*1.4);
+      if(dx<-.004){gl_FragColor=vec4(glow,0.);return;}
       vec3 bad=mix(c,vec3(l),.4)*.8+vec3(.06,.06,.065);
       vec2 p=(v-vec2(lamp,.56))*vec2(ra,1.);
       float r=length(p),a=atan(p.y,p.x);
@@ -532,15 +536,15 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
       float arc=smoothstep(.55,.7,n(vec2(a*(5.+h(vec2(id,1.))*14.)+id*1.7,id*.31)));
       float on=step(.5,h(vec2(id,3.)));
       float near=exp(-r*r*5.);
+      #ifdef LITE
+      float sw=line*arc*on*(.06+.5*near)*.78;
+      #else
       float sw=line*arc*on*(.06+.5*near)*(.55+.45*n(vec2(a*3.,tm*.3)));
-      bad+=sw*vec3(.86,.9,1.);
       bad+=(h(v*res+tm)-.5)*.03;
+      #endif
+      bad+=sw*vec3(.86,.9,1.);
       float m=smoothstep(-.004,.004,dx);
-      vec3 col=mix(good,bad,m);
-      float ax=abs(dx)*ra;
-      col+=(exp(-ax*160.)*.95+exp(-ax*18.)*.16+exp(-ax*4.)*.05)*vec3(.92,.95,1.);
-      if(dx<0.)col+=exp(dx*ra*4.5)*.09*vec3(1.,.64,.4)*(.35+l*1.4);
-      gl_FragColor=vec4(col,1.);
+      gl_FragColor=vec4(bad*m+glow,m);
     }`;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
@@ -549,8 +553,9 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     ['res', 'img', 'lamp', 'tm', 'foc'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
-    const im = new Image(); im.decoding = 'async';
-    im.onload = () => {
+    // the texture is the same picture the <img> shows (phone crop on phones), so both line up exactly
+    const im = $('#heroImg');
+    const onIm = () => {
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -558,11 +563,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
       gl.uniform2f(U.img, im.naturalWidth, im.naturalHeight);
       ready = true; sizeGL(); draw(performance.now()); pin.classList.add('gl'); kick();
     };
-    im.src = '/newsamples/img/afterglow/panel.webp';
+    if (im.complete && im.naturalWidth) setTimeout(onIm); else im.addEventListener('load', onIm, { once: true });
   }
   function sizeGL() {
     if (!gl) return;
-    const d = coarse ? Math.min(1.25, devicePixelRatio || 1) : Math.min(1.5, devicePixelRatio || 1);
+    const d = coarse ? 1 : Math.min(1.5, devicePixelRatio || 1);   // full-screen shader: 1x on phones
     const w = Math.round(pin.offsetWidth * d), h = Math.round(pin.offsetHeight * d);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h); gl.uniform2f(U.res, w, h); gl.uniform1f(U.foc, .6);
@@ -570,6 +575,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
   function draw(now) {
     if (!ready) return;
     gl.uniform1f(U.lamp, lampX); gl.uniform1f(U.tm, now / 1000);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   if (!RM) initGL();
@@ -580,15 +586,6 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
   const big = { el: $('#big'), top: 0, h: 0 };
   const lamp = $('#lamp'), needle = $('#needle');
   const layers = $$('#frame .layer'), steps = $$('.step'), rails = $$('.rail b');
-  (function split() {
-    const p = $('#big'); const out = [];
-    p.childNodes.forEach(n => {
-      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) out.push(document.createTextNode(t)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; out.push(s); } });
-      else { n.classList.add('w'); out.push(n); }
-    });
-    p.textContent = ''; out.forEach(n => p.appendChild(n));
-  })();
-  const bigWords = $$('#big .w');
   let scaleW = 0;
   function measure() {
     if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; root.style.setProperty('--vh', vh / 100 + 'px'); }
@@ -598,7 +595,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
     sizeGL();
     hero.el.dataset.stopY = Math.round(hero.top + .86 * (hero.h - vh));
     // fit the footer wordmark
-    ['#fbig', '#fmir'].forEach(id => { const f = $(id); f.style.fontSize = '100px'; const pc = getComputedStyle(f.parentElement.parentElement); const cw = f.parentElement.parentElement.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); f.style.fontSize = Math.floor(100 * cw / f.offsetWidth * .99) + 'px'; });
+    ['#fbig'].forEach(id => { const f = $(id); f.style.fontSize = '100px'; const pc = getComputedStyle(f.parentElement.parentElement); const cw = f.parentElement.parentElement.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); f.style.fontSize = Math.floor(100 * cw / f.offsetWidth * .99) + 'px'; });
     sizeKnob();
     dirty = true;
   }
@@ -609,7 +606,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
     const e = ease(seg(t, 0, .84));
     lampX = RM ? 1.2 : .36 + (1.14 - .36) * e;
     lamp.style.transform = `translate3d(${lampX * vw}px,0,0)`;
-    lamp.style.opacity = lampX > 1.02 ? 0 : 1;
+    lamp.style.visibility = lampX > 1.02 ? 'hidden' : 'visible';
     const gu = Math.round(38 + 56 * e);
     if (gu !== lastGu) {
       lastGu = gu; $('#gu').textContent = gu;
@@ -647,16 +644,15 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
     if (Math.abs(hero.p - hero.cur) > 1e-4) moving = true; else hero.cur = hero.p;
     const hv = y < hero.top + hero.h;
     if (hv && (dirty || moving)) renderHero(hero.cur);
-    if (hv && ready) { draw(now); if (lampX < 1.1) moving = true; }
+    const fixed = lampX >= 1.1; pin.classList.toggle('fixed', fixed);
+    // phones: draw only when the scroll moves the lamp; computers keep the slow shimmer going
+    if (hv && ready && !fixed && (!coarse || dirty || moving)) { draw(now); if (!coarse) moving = true; }
     hd.classList.toggle('solid', y > hero.h - vh * .9);
     if (!RM) {
       proc.p = clamp((y - proc.top) / Math.max(1, proc.h - vh), 0, 1);
       proc.cur = coarse ? proc.p : proc.cur + (proc.p - proc.cur) * .14;
       if (Math.abs(proc.p - proc.cur) > 1e-4) moving = true; else proc.cur = proc.p;
       if (y + vh > proc.top && y < proc.top + proc.h) renderProc(proc.cur);
-      const lp = clamp((y + vh * .8 - big.top) / (big.h + vh * .25), 0, 1);
-      const n = Math.round(lp * bigWords.length * 1.15);
-      if (n !== lastLit) { lastLit = n; bigWords.forEach((w, i) => w.classList.toggle('on', i < n)); }
     }
     dirty = false;
     if (moving) kick();
@@ -667,7 +663,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.
   document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
   measure(); kick();
-  if (RM) { bigWords.forEach(w => w.classList.add('on')); renderProc(1); layers.forEach(l => l.style.transform = 'none'); }
+  if (RM) { renderProc(1); layers.forEach(l => l.style.transform = 'none'); }
 
   /* ---------- packages: size switch + odometer prices ---------- */
   const fmt = v => '$' + v.toLocaleString('en-US');
