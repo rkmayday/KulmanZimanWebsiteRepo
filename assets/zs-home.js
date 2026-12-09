@@ -45,7 +45,7 @@
       story.classList.toggle('b', q > .46); const qs = q.toFixed(3); if (qs !== lastQ) { lastQ = qs; story.style.setProperty('--q', qs); } }
     if (work && track && FINE) {
       const r = work.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, workOver * RUN));
-      const tx = (-restAt(p)).toFixed(1); if (tx !== lastTx) { lastTx = tx; track.style.transform = `translate3d(${tx}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
+      const tx = (-p * workOver).toFixed(1); if (tx !== lastTx) { lastTx = tx; track.style.transform = `translate3d(${tx}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
     }
   };
   if (!FINE && track && wbar) { const bar = () => { const m = track.scrollWidth - track.clientWidth; wbar.style.transform = `scaleX(${m > 0 ? Math.min(1, track.scrollLeft / m).toFixed(3) : 0})`; };
