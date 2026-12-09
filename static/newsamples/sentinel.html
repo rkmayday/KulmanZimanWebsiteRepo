@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sentinel | The night shift for your network</title>
+<meta name="description" content="Sentinel is a 24/7 security operations team for mid-size companies. We watch your laptops, servers and cloud accounts around the clock and act in seconds when something moves that shouldn't.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307090B'/%3E%3Cpath d='M10 40h12l5-16 6 26 5-18 3 8h13' stroke='%23FF5A1F' stroke-width='4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090B; --bg-2:#0C1013; --bg-3:#12171B; --fg:#E7EBE9; --fg-2:#B9C0C2; --muted:#7B848A; --dim:#4A5258;
+  --sig:#FF5A1F; --sig-2:#FF8A5C; --ok:#5FD3A2; --line:rgba(231,235,233,.10); --line-2:rgba(231,235,233,.18);
+  --vh:1vh; --pad:clamp(18px,4vw,60px);
+  --disp:"Big Shoulders Display",Impact,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+.lbl{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sig{color:var(--sig)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 24px;font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:background-color .25s,color .25s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.btn-s{background:var(--sig);color:#0A0A0A}
+.btn-s:hover{background:#fff;transform:translateY(-2px)}
+.btn-o{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg)}
+.btn-o:hover{box-shadow:inset 0 0 0 1px var(--fg)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:ping 1.8s infinite}
+.btn-s .dot{background:#0A0A0A;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}80%,100%{box-shadow:0 0 0 10px rgba(255,90,31,0)}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background-color .3s,box-shadow .3s}
+.nav.solid{background:rgba(7,9,11,.92);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font:800 24px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;gap:30px}
+.nav nav a{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);transition:color .2s}
+.nav nav a:hover{color:var(--fg)}
+.nav .btn{height:40px;padding:0 16px;font-size:11.5px}
+
+/* the field stage */
+.field{position:relative;height:calc(var(--vh)*560)}
+.field .pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,9,11,.92) 0%,rgba(7,9,11,.55) 34%,rgba(7,9,11,0) 56%)}
+.corner{position:absolute;color:var(--muted);pointer-events:none}
+.corner.bl{left:var(--pad);bottom:24px}.corner.br{right:var(--pad);bottom:24px;text-align:right}
+.corner b{color:var(--fg);font-weight:500}
+.cm{position:absolute;width:14px;height:14px;border-color:var(--line-2);border-style:solid;pointer-events:none}
+.cm.a{left:calc(var(--pad) - 8px);top:84px;border-width:1px 0 0 1px}.cm.b{right:calc(var(--pad) - 8px);top:84px;border-width:1px 1px 0 0}
+.cm.c{left:calc(var(--pad) - 8px);bottom:14px;border-width:0 0 1px 1px}.cm.d{right:calc(var(--pad) - 8px);bottom:14px;border-width:0 1px 1px 0}
+
+.hero-copy{position:absolute;left:var(--pad);top:calc(var(--vh)*20);width:min(56vw,900px);transform-origin:0 0;will-change:transform}
+.kick{display:flex;align-items:center;gap:12px;color:var(--fg-2);margin-bottom:26px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,211,162,.14)}
+.h1{font:800 clamp(64px,8.4vw,150px)/1 var(--disp);text-transform:uppercase;letter-spacing:0}
+.h1{visibility:hidden}.h1.vis{visibility:visible}
+.h1 .ln{display:block;white-space:nowrap;width:max-content}
+.h1 .ch{display:inline-block;text-align:center}
+.h1 .ch.s{color:var(--sig)}
+.h1 .ch.scr{color:var(--dim)}
+.sub{margin-top:28px;max-width:31em;color:var(--fg-2);font-size:18.5px}
+.ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hero-fade{will-change:opacity,transform}
+.fi{opacity:0;transform:translate3d(0,12px,0);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ready .fi{opacity:1;transform:none}
+.ready .fi.d1{transition-delay:.9s}.ready .fi.d2{transition-delay:1.1s}.ready .fi.d3{transition-delay:1.3s}
+
+/* HUD for the incident */
+.hud{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
+.hud-r{position:absolute;right:var(--pad);top:96px;bottom:118px;width:min(30vw,440px);display:flex;flex-direction:column;background:rgba(7,9,11,.86);box-shadow:inset 0 0 0 1px var(--line);padding:22px 22px 0}
+.scen{display:flex;justify-content:space-between;color:var(--muted)}
+.tc{display:flex;align-items:baseline;gap:10px;margin-top:14px;font:800 clamp(64px,6.4vw,104px)/1 var(--disp);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.tc .t{font-size:.42em;color:var(--sig);letter-spacing:.04em}
+.tc #tcV{display:inline-block;min-width:3.2em}
+.clockline{color:var(--muted);margin-top:8px}
+.clockline b{color:var(--fg);font-weight:500}
+.log{position:relative;margin-top:22px;flex:1;min-height:0;overflow:hidden;border-top:1px solid var(--line)}
+.lr{display:grid;grid-template-columns:56px 84px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font:400 13px/1.4 var(--mono);color:var(--fg-2);opacity:0;transform:translate3d(-10px,0,0);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.lr.on{opacity:1;transform:none}
+.lr .tg{font-weight:600;letter-spacing:.08em;color:var(--sig)}
+.lr .tg.g{color:var(--ok)}
+.lr .tm{color:var(--muted)}
+.lr.cur{color:var(--fg)}
+.rail{position:absolute;left:var(--pad);right:var(--pad);bottom:44px;height:46px}
+.rail .tr{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-2)}
+.rail .fill{position:absolute;left:0;right:0;top:-.5px;height:2px;background:var(--sig);transform-origin:left;transform:scaleX(0);will-change:transform}
+.rail .st{position:absolute;top:-4px;transform:translateX(-4px)}
+.rail .st i{display:block;width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--dim);transition:box-shadow .3s,background-color .3s}
+.rail .st span{position:absolute;left:0;top:18px;white-space:nowrap;color:var(--muted);transition:color .3s}
+.rail .st.on i{background:var(--sig);box-shadow:none}
+.rail .st.on span{color:var(--fg)}
+.rail .st.g.on i{background:var(--ok)}
+.rail .st:last-child span{left:auto;right:-4px}
+.rail .st:nth-child(4) span{top:-26px}
+.mark{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;opacity:0}
+.mark .br{position:absolute;left:-60px;top:-110px;width:120px;height:210px;will-change:transform}
+.mark .br i{position:absolute;width:16px;height:16px;border:0 solid var(--sig)}
+.mark .br i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.mark .br i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+.mark .br i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.mark .br i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.mark .tag{position:absolute;left:72px;top:-110px;white-space:nowrap;font:500 12px/1.45 var(--mono);color:var(--fg);background:rgba(7,9,11,.9);box-shadow:inset 2px 0 0 var(--sig);padding:8px 12px}
+.mark .tag b{color:var(--sig);font-weight:600;letter-spacing:.08em}
+.mark.iso .br i{border-color:var(--ok)}
+.mark.iso .tag{box-shadow:inset 2px 0 0 var(--ok)}
+.mark.iso .tag b{color:var(--ok)}
+.hosts{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+.hosts span{position:absolute;left:var(--pad);font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.06em;transform:translateY(-50%);white-space:nowrap;transition:color .3s}
+.hosts span.hot{color:var(--sig)}
+.disclaim{position:absolute;left:var(--pad);bottom:12px;color:var(--dim);font:400 11px/1.3 var(--mono);opacity:0}
+.mini-h{position:absolute;left:var(--pad);top:96px;opacity:0;font:800 34px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;will-change:opacity}
+.mini-h span{color:var(--sig)}
+.mini-h small{display:block;font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--muted);margin-top:10px}
+
+/* sections */
+.sec{position:relative;padding:clamp(100px,12vw,180px) var(--pad)}
+.eyebrow{display:flex;gap:14px;align-items:center;color:var(--muted);margin-bottom:30px}
+.eyebrow b{color:var(--sig);font-weight:500}
+.h2{font:800 clamp(52px,7.2vw,124px)/1 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.h2 .s{color:var(--sig)}
+.lead{margin-top:26px;color:var(--fg-2);max-width:34em;font-size:19px}
+
+/* manifesto */
+.mani p{font:600 clamp(30px,3.9vw,60px)/1.16 var(--sans);letter-spacing:-.02em;max-width:22em}
+.mani .wd{opacity:.13;transition:opacity .3s}
+.mani .wd.on{opacity:1}
+.mani .wd.h.on{color:var(--sig)}
+
+/* console */
+.console{margin-top:60px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono)}
+.c-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.06em;flex-wrap:wrap}
+.c-bar .l{display:flex;align-items:center;gap:12px;color:var(--fg)}
+.c-bar .l i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.c-tabs{display:flex;gap:4px}
+.c-tabs span{padding:6px 10px;border-radius:2px}
+.c-tabs span.on{background:var(--bg-3);color:var(--fg);box-shadow:inset 0 -2px 0 var(--sig)}
+.c-bar .r{display:flex;gap:18px}
+.c-bar .r b{color:var(--fg);font-weight:500}
+.demo{color:var(--sig-2);border:1px solid rgba(255,90,31,.4);padding:3px 6px;font-size:10.5px;letter-spacing:.12em}
+.c-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto}
+.pn{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.pn h5{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.pn h5 b{color:var(--fg);font-weight:500}
+.p-stream{grid-row:1/3;position:relative;height:560px;overflow:hidden}
+.stream{position:relative;height:calc(100% - 26px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 85%,transparent)}
+.stream-in{animation:scrollUp 60s linear infinite}
+@keyframes scrollUp{to{transform:translate3d(0,-50%,0)}}
+.paused .stream-in,.paused .bars i{animation-play-state:paused}
+.ev{display:grid;grid-template-columns:62px 10px 1fr;gap:10px;align-items:baseline;padding:6px 0;font-size:12px;line-height:1.45;color:var(--fg-2)}
+.ev .t{color:var(--dim)}
+.ev i{width:6px;height:6px;border-radius:50%;background:var(--dim);transform:translateY(-1px)}
+.ev i.w{background:#E8B84A}.ev i.h{background:var(--sig)}.ev i.g{background:var(--ok)}
+.ev em{font-style:normal;color:var(--fg)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.bars i{flex:1;height:100%;background:var(--line-2);transform-origin:bottom;transform:scaleY(var(--h));}
+.bars i.h{background:var(--sig)}
+.bars-x{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--dim)}
+.sig-sum{display:flex;gap:22px;margin-top:16px;font-size:12px;color:var(--muted)}
+.sig-sum b{display:block;font:800 30px/1 var(--disp);color:var(--fg);margin-top:6px;letter-spacing:.02em}
+.case{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:12.5px}
+.case:first-of-type{border-top:0}
+.sev{font-size:10px;font-weight:600;letter-spacing:.1em;padding:4px 6px;border-radius:2px}
+.sev.h{background:rgba(255,90,31,.16);color:var(--sig-2)}.sev.m{background:rgba(232,184,74,.14);color:#E8B84A}.sev.l{background:rgba(95,211,162,.12);color:var(--ok)}
+.case small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.case .tmr{color:var(--fg);font-variant-numeric:tabular-nums}
+.p-cov{grid-column:2/4}
+.cov{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.cov div{background:var(--bg-2);padding:14px 14px 16px}
+.cov b{display:block;font:800 36px/1 var(--disp);letter-spacing:.02em;margin:10px 0 8px}
+.cov span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cov small{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fg-2)}
+.cov small i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.cov small i.w{background:#E8B84A}
+.c-foot{padding:12px 18px;font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;box-shadow:inset 0 0 0 1px var(--line)}
+.sv{position:relative;padding:34px 30px 36px;box-shadow:inset -1px -1px 0 var(--line);min-height:330px;display:flex;flex-direction:column;transition:background-color .35s}
+.sv::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--sig);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sv:hover{background:var(--bg-2)}
+.sv:hover::before{transform:scaleX(1)}
+.sv .n{display:flex;justify-content:space-between;color:var(--muted)}
+.sv .n b{color:var(--sig);font-weight:500}
+.sv h3{font:800 clamp(32px,2.8vw,44px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:44px 0 16px}
+.sv p{color:var(--fg-2);font-size:16px}
+.sv .inc{margin-top:auto;padding-top:24px;font:400 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+.sv .inc b{color:var(--fg);font-weight:500}
+
+/* people */
+.people{padding:0;position:relative;overflow:hidden}
+.ppl-img{position:relative;height:calc(var(--vh)*86);min-height:600px;overflow:hidden}
+.ppl-img img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.ppl-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,9,11,.15) 30%,rgba(7,9,11,.25) 60%,var(--bg) 100%)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 1px,transparent 1px 4px);z-index:1;pointer-events:none}
+.ppl-copy{position:absolute;left:var(--pad);bottom:calc(var(--vh)*10);z-index:2;max-width:760px}
+.ppl-row{display:grid;grid-template-columns:420px 1fr;gap:clamp(30px,5vw,90px);padding:40px var(--pad) clamp(40px,5vw,70px);align-items:start;position:relative;z-index:2}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.portrait .cap{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);box-shadow:0 0 0 1px var(--line);margin-top:40px}
+.facts div{background:var(--bg);padding:26px 24px}
+.facts b{display:block;font:800 44px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin-bottom:10px}
+.facts p{color:var(--fg-2);font-size:15.5px}
+
+/* engagement */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line-2)}
+.stp{position:relative;padding:44px 30px 0 0}
+.stp::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--sig)}
+.stp .lbl{color:var(--muted)}
+.stp h3{font:800 54px/1 var(--disp);text-transform:uppercase;margin:16px 0 14px}
+.stp p{color:var(--fg-2);max-width:24em}
+.price-line{margin-top:70px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price-line .big{font:800 clamp(40px,4vw,64px)/1 var(--disp);text-transform:uppercase}
+.price-line .big span{color:var(--sig)}
+.price-line p{color:var(--fg-2);max-width:30em;font-size:16px}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;padding:clamp(120px,14vw,200px) var(--pad);min-height:calc(var(--vh)*100)}
+.cta-bg{position:absolute;inset:-10% 0;background:url(/newsamples/img/sentinel/windows.webp) center/cover no-repeat;opacity:.34;will-change:transform}
+.cta::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 30% 50%,rgba(7,9,11,.45),var(--bg) 78%)}
+.cta-in{position:relative;z-index:2}
+.line-open{display:inline-flex;align-items:center;gap:12px;color:var(--fg);padding:9px 14px;box-shadow:inset 0 0 0 1px rgba(255,90,31,.45)}
+.line-open i{width:9px;height:9px;border-radius:50%;background:var(--sig);animation:ping 1.6s infinite}
+.cta h2{margin-top:30px}
+.phone{display:block;margin-top:34px;font:800 clamp(56px,10.5vw,190px)/1 var(--disp);letter-spacing:.01em;color:var(--sig);white-space:nowrap;transition:color .3s}
+.phone:hover{color:#fff}
+.cta-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:40px;flex-wrap:wrap}
+.cta-row p{max-width:32em;color:var(--fg-2)}
+
+footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
+.f-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding:30px 0 50px}
+.f-cols h5{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.f-cols a{display:block;color:var(--fg-2);padding:4px 0;font-size:15px}.f-cols a:hover{color:var(--fg)}
+.f-cols a.logo{font-size:24px;color:var(--fg);padding:0}
+.f-cols p{color:var(--muted);max-width:26em;font-size:15px}
+.wordmark{font:900 var(--wm,20vw)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:var(--bg-3);-webkit-text-stroke:1px var(--line-2);padding:.04em 0}
+.f-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font:400 12px/1.4 var(--mono);color:var(--muted)}
+.zs{opacity:.7;font-size:11px}
+
+.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ---------- phone ---------- */
+@media (max-width:759px){
+  body{font-size:16px}
+  .nav{height:60px}
+  .nav nav{display:none}
+  .logo{font-size:21px}.logo svg{width:25px;height:25px}
+  .nav .btn{height:38px;padding:0 13px;font-size:11px}
+  .field{height:calc(var(--vh)*540)}
+  .shade{background:linear-gradient(180deg,rgba(7,9,11,.9) 0%,rgba(7,9,11,.75) 48%,rgba(7,9,11,0) 66%)}
+  .hero-copy{top:84px;width:auto;right:var(--pad)}
+  .kick{margin-bottom:18px}
+  .h1{font-size:clamp(54px,17.2vw,84px)}
+  .sub{font-size:16px;margin-top:18px}
+  .ctas{margin-top:22px}
+  .ctas .btn{height:48px;padding:0 16px;font-size:11.5px}
+  .corner.bl{display:none}
+  .corner.br{bottom:16px;font-size:10.5px}
+  .cm{display:none}
+  .hud-r{left:var(--pad);right:var(--pad);top:74px;bottom:auto;width:auto;height:auto;background:none;box-shadow:none;padding:0}
+  .scen{font-size:10.5px}
+  .tc{font-size:72px;margin-top:6px}
+  .clockline{font-size:10.5px;margin-top:4px}
+  .log{flex:none;height:96px;margin-top:12px}
+  .lr{position:absolute;left:0;right:0;top:0;grid-template-columns:52px 1fr;grid-template-rows:auto auto;gap:4px 10px;border-bottom:0;padding:12px 0 0;font-size:13px}
+  .lr .tg{grid-column:2}.lr .tm{grid-row:1}.lr .tx{grid-column:2}
+  .lr:not(.cur){opacity:0!important}
+  .rail{bottom:46px}
+  .rail .st span{display:none}
+  .rail .st.cur span{display:block;left:50%;transform:translateX(-50%)}
+  .rail .st.first.cur span{left:0;transform:none}
+  .rail .st:last-child.cur span{left:auto;right:-4px;transform:none}
+  .hosts{display:none}
+  .mark .tag{left:-110px;top:-150px;font-size:11px;padding:7px 10px}
+  .mark .br{left:-44px;top:-80px;width:88px;height:150px}
+  .mini-h{display:none}
+  .disclaim{font-size:10px;right:var(--pad);bottom:10px}
+  .mani p{font-size:29px}
+  .console{margin:40px calc(var(--pad)*-1) 0}
+  .c-bar{padding:12px 14px}
+  .c-tabs,.c-bar .r .hide{display:none}
+  .c-grid{grid-template-columns:1fr}
+  .p-stream{grid-row:auto;height:300px}
+  .p-cov{grid-column:auto}
+  .cov{grid-template-columns:1fr 1fr}
+  .cov b{font-size:30px}
+  .pn{border-right:0}
+  .svc{grid-template-columns:1fr;margin-top:40px}
+  .sv{min-height:0;padding:26px 22px 28px}
+  .sv h3{margin:22px 0 12px;font-size:34px}
+  .ppl-img{height:calc(var(--vh)*82);min-height:520px}
+  .ppl-img img{object-position:62% center}
+  .ppl-row{grid-template-columns:1fr;margin-top:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{padding:20px 16px}
+  .facts b{font-size:34px}
+  .facts p{font-size:14px}
+  .steps{grid-template-columns:1fr;margin-top:40px;gap:36px}
+  .steps::before{left:5px;right:auto;top:8px;bottom:0;width:1px;height:auto}
+  .stp{padding:0 0 0 34px}
+  .stp::before{top:6px}
+  .stp h3{font-size:44px;margin:10px 0 8px}
+  .cta{min-height:0}
+  .phone{font-size:12.4vw}
+  .cta-row .btn{width:100%;justify-content:center}
+  .f-cols{grid-template-columns:1fr 1fr;gap:24px}
+  .f-cols>div:first-child{grid-column:1/-1}
+}
+@media (min-width:760px) and (max-width:1100px){
+  .nav nav{display:none}
+  .hud-r{width:38vw}
+  .c-grid{grid-template-columns:1fr 1fr}
+  .p-stream{grid-row:auto;grid-column:1/3;height:320px}
+  .p-cov{grid-column:1/3}
+  .svc{grid-template-columns:1fr 1fr}
+  .ppl-row{grid-template-columns:1fr 1.2fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .field{height:auto}
+  .field .pin{position:relative;height:calc(var(--vh)*100)}
+  .fi,.rv{opacity:1;transform:none;transition:none}
+  .stream-in,.btn .dot,.line-open i,.c-bar .l i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Sentinel home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Sentinel</a>
+  <nav aria-label="Main"><a href="#scenario">Scenario</a><a href="#console">Console</a><a href="#services">Services</a><a href="#people">Team</a><a href="#engage">Engagement</a></nav>
+  <a class="btn btn-s" href="#incident">Incident line</a>
+</header>
+
+<main id="top">
+<section class="field" id="field" aria-label="Sentinel introduction and incident scenario">
+  <div class="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="hosts" id="hosts" aria-hidden="true"></div>
+    <span class="cm a"></span><span class="cm b"></span><span class="cm c"></span><span class="cm d"></span>
+
+    <div class="hero-copy" id="heroCopy">
+      <p class="kick lbl fi"><i></i>Managed detection and response &middot; 24/7</p>
+      <h1 class="h1" id="h1" aria-label="The night shift for your network."><span class="ln">The night shift</span><span class="ln">for your network<span class="s">.</span></span></h1>
+      <div class="hero-fade" id="heroFade">
+        <p class="sub fi d1">Sentinel watches the laptops, servers and cloud accounts of companies with 200 to 2,000 people, around the clock. When something moves that shouldn't, we act in seconds and tell you in plain English.</p>
+        <div class="ctas fi d2"><a class="btn btn-s" href="#engage">Talk to an analyst</a><a class="btn btn-o" href="#incident"><span class="dot"></span>+1 (888) 555-0142</a></div>
+      </div>
+    </div>
+
+    <div class="mini-h" id="miniH" aria-hidden="true">The night shift<span>.</span><small>Scenario, not a recording</small></div>
+
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="hud-r" id="scenario">
+        <div class="scen lbl"><span>Scenario 01</span><span>Tue 02:13 UTC</span></div>
+        <div class="tc"><span class="t">T+</span><span id="tcV">00:00</span></div>
+        <div class="clockline lbl">Wall clock <b id="wall">02:13:07</b> &middot; analysts on shift <b>4</b></div>
+        <div class="log" id="log"></div>
+      </div>
+      <div class="mark" id="mark"><div class="br" id="br"><i></i><i></i><i></i><i></i></div><div class="tag" id="mtag"><b id="mtagB">BEACON</b><br><span id="mtagT">fin-lt-014 &rarr; 203.0.113.44 every 30 s</span></div></div>
+      <div class="rail" id="rail"><div class="tr"></div><div class="fill" id="railFill"></div></div>
+      <div class="disclaim" id="disclaim">An illustrative scenario showing how our playbooks run. Timings are an example, not a guarantee.</div>
+    </div>
+
+    <div class="corner bl lbl" id="cornerBL">Ops rooms &middot; <b>Leeds</b> / <b>Columbus</b><br>Scroll: a Tuesday at 02:13</div>
+    <div class="corner br lbl">UTC <b id="utc">--:--:--</b><br>Line open</div>
+  </div>
+</section>
+
+<section class="sec mani" id="mani">
+  <div class="eyebrow lbl"><b>01</b><span>Why we exist</span></div>
+  <p id="maniP">Attackers don't keep your office hours, so we don't either. Sentinel is a team of analysts in Leeds and Columbus who watch every sign-in, process and connection on your network, and who have your permission to <span class="h">pull the plug</span> when one of them is wrong.</p>
+</section>
+
+<section class="sec" id="console" style="padding-top:20px">
+  <div class="eyebrow lbl"><b>02</b><span>The ops console</span></div>
+  <h2 class="h2">What we see<br>at <span class="s">02:13</span>.</h2>
+  <p class="lead">The same console our analysts work from is yours, too. Every alert, every action we take and why, in one place you can open from your phone.</p>
+  <div class="console rv" id="con">
+    <div class="c-bar"><div class="l"><i></i>SENTINEL OPS / NORTHWIND FREIGHT</div><div class="c-tabs"><span class="on">Overview</span><span>Hosts</span><span>Identity</span><span>Cloud</span></div><div class="r"><span class="hide">UTC <b id="conClock">02:13:44</b></span><span class="demo">Demo data</span></div></div>
+    <div class="c-grid">
+      <div class="pn p-stream"><h5><span>Event stream</span><b>412 / min</b></h5><div class="stream"><div class="stream-in" id="stream"></div></div></div>
+      <div class="pn"><h5><span>Signals, last 24 h</span><b>1 escalated</b></h5><div class="bars" id="bars"></div><div class="bars-x"><span>02:00</span><span>08:00</span><span>14:00</span><span>20:00</span><span>now</span></div>
+        <div class="sig-sum"><div>Raw events<b>591k</b></div><div>Triaged<b>37</b></div><div>Escalated<b class="sig">1</b></div></div></div>
+      <div class="pn"><h5><span>Open cases</span><b>3</b></h5>
+        <div class="case"><span class="sev h">HIGH</span><div>Beaconing, fin-lt-014<small>Owner: night shift, Leeds</small></div><span class="tmr" data-s="37">00:37</span></div>
+        <div class="case"><span class="sev m">MED</span><div>Impossible travel, j.okafor<small>Awaiting user check-in</small></div><span class="tmr" data-s="1460">24:20</span></div>
+        <div class="case"><span class="sev l">LOW</span><div>New admin on build-03<small>Change ticket matched</small></div><span class="tmr" data-s="5222">1:27:02</span></div>
+      </div>
+      <div class="pn p-cov"><h5><span>Coverage</span><b>99.4% reporting</b></h5>
+        <div class="cov">
+          <div><span>Laptops</span><b>1,284</b><small><i class="w"></i>7 asleep, owners told</small></div>
+          <div><span>Servers</span><b>86</b><small><i></i>All reporting</small></div>
+          <div><span>Cloud accounts</span><b>14</b><small><i></i>All reporting</small></div>
+          <div><span>Mailboxes</span><b>1,402</b><small><i></i>All reporting</small></div>
+        </div></div>
+    </div>
+    <div class="c-foot">Northwind Freight is a made-up customer. Every number in this console is demo data.</div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="eyebrow lbl"><b>03</b><span>Services</span></div>
+  <h2 class="h2">Six ways<br>we <span class="s">stand watch</span>.</h2>
+  <div class="svc">
+    <article class="sv rv"><div class="n lbl"><b>S/01</b><span>Core</span></div><h3>Managed detection and response</h3><p>Analysts on your endpoints, identity and cloud, 24 hours a day, with agreed authority to isolate and contain.</p><div class="inc">Includes <b>monthly review</b>, playbooks, on-call lead</div></article>
+    <article class="sv rv d1"><div class="n lbl"><b>S/02</b><span>Retainer</span></div><h3>Incident response</h3><p>A named responder and pre-agreed hours, so the worst day of your year starts with a plan, not a procurement form.</p><div class="inc">Includes <b>tabletop exercise</b> twice a year</div></article>
+    <article class="sv rv d2"><div class="n lbl"><b>S/03</b><span>Project</span></div><h3>Penetration testing</h3><p>People who break in for a living try your apps, network and offices, then sit with your team to fix what they found.</p><div class="inc">Includes <b>free retest</b> within 60 days</div></article>
+    <article class="sv rv"><div class="n lbl"><b>S/04</b><span>Project</span></div><h3>Cloud posture review</h3><p>A line-by-line read of your cloud accounts: who can do what, what is open to the internet, and what nobody remembers creating.</p><div class="inc">Includes <b>fix list</b> ranked by risk</div></article>
+    <article class="sv rv d1"><div class="n lbl"><b>S/05</b><span>Ongoing</span></div><h3>Phishing drills</h3><p>Realistic tests built from the scams hitting your industry this month, and short lessons for whoever clicks.</p><div class="inc">Includes <b>quarterly report</b> for the board</div></article>
+    <article class="sv rv d2"><div class="n lbl"><b>S/06</b><span>Advisory</span></div><h3>Fractional security lead</h3><p>A senior security lead for two days a month: policy, insurance questionnaires, audits and the board slide.</p><div class="inc">Includes <b>SOC 2 and ISO 27001</b> prep</div></article>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <div class="ppl-img"><img id="pplImg" src="/newsamples/img/sentinel/nightdesk.webp" alt="Two people working late at lit desks in a dark office" width="1600" height="900" loading="lazy"><div class="scan"></div>
+    <div class="ppl-copy"><div class="eyebrow lbl"><b>04</b><span>The team</span></div><h2 class="h2">Every alert lands<br>with a <span class="s">person</span>.</h2></div>
+  </div>
+  <div class="ppl-row">
+    <div class="portrait rv"><img src="/newsamples/img/sentinel/analyst.webp" alt="An analyst at a desk with three monitors of code and logs" width="900" height="1125" loading="lazy"><div class="cap lbl"><span>Night shift, Leeds</span><span>02:13</span></div></div>
+    <div class="rv d1">
+      <p class="lead" style="margin-top:0">No ticket queue, no outsourced first line. The analyst who picks up your alert can see your whole estate, knows your playbook, and is allowed to act on it. If they wake you up, it's because a decision needs you.</p>
+      <div class="facts">
+        <div><b>Two rooms</b><p>Leeds and Columbus hand over twice a day, so every shift is a day shift for someone.</p></div>
+        <div><b>One lead</b><p>A named lead who knows your business and joins your monthly review.</p></div>
+        <div><b>Plain English</b><p>Every case closes with a short write-up anyone on your board can read.</p></div>
+        <div><b>Your call</b><p>Playbooks agreed in advance: what we contain alone, and what waits for you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="engage" style="padding-top:clamp(60px,8vw,120px)">
+  <div class="eyebrow lbl"><b>05</b><span>Engagement</span></div>
+  <h2 class="h2">Watching in<br><span class="s">ten working days</span>.</h2>
+  <div class="steps">
+    <div class="stp rv"><span class="lbl">Days 1 to 10</span><h3>Connect</h3><p>A light agent on laptops and servers, read-only connectors for cloud and identity. Your IT team spends about a day on it.</p></div>
+    <div class="stp rv d1"><span class="lbl">Days 11 to 30</span><h3>Tune</h3><p>We learn what normal looks like for you, quiet the noise, and agree the playbooks: what we do alone, and when we call.</p></div>
+    <div class="stp rv d2"><span class="lbl">Day 31 onwards</span><h3>Watch</h3><p>Around the clock, every day of the year. A monthly review with your lead, and a write-up for every case we close.</p></div>
+  </div>
+  <div class="price-line rv"><div class="big">From <span>$11</span> per device / month</div><p>All-in for detection and response, including the console, the monthly review and containment. Minimum 200 devices. No setup fee.</p></div>
+</section>
+
+<section class="cta" id="incident">
+  <div class="cta-bg" id="ctaBg" aria-hidden="true"></div>
+  <div class="cta-in">
+    <div class="line-open lbl"><i></i>Incident line open, 24/7</div>
+    <h2 class="h2">Under attack<br>right <span class="s">now</span>?</h2>
+    <a class="phone" href="tel:+18885550142">+1 (888) 555-0142</a>
+    <div class="cta-row"><p>Call and a responder picks up, day or night. You don't need to be a customer. We'll tell you what to unplug first and what to leave alone.</p><a class="btn btn-s" href="#engage">Or book a 30-minute call</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-cols">
+    <div><a class="logo" href="#top" style="margin-bottom:16px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Sentinel</a><p>A 24/7 security operations team for mid-size companies. A fictional firm, made for this demo.</p></div>
+    <div><h5>Services</h5><a href="#services">Detection and response</a><a href="#services">Incident response</a><a href="#services">Pen testing</a></div>
+    <div><h5>Company</h5><a href="#people">Team</a><a href="#engage">Engagement</a><a href="#console">Console</a></div>
+    <div><h5>Reach us</h5><a href="#incident">+1 (888) 555-0142</a><a href="#top">ops@sentinel.example</a></div>
+  </div>
+  <div class="wordmark" id="wm"><span id="wmIn">Sentinel</span></div>
+  <div class="f-base"><span>&copy; 2027 Sentinel. Demo content; not a real security provider.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - t, 3);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const root = document.documentElement;
+let vw = innerWidth, vh = innerHeight, mob = vw < 760;
+root.style.setProperty('--vh', vh / 100 + 'px');
+const pageTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+const pad2 = n => String(n).padStart(2, '0');
+
+/* ---------- decode: glyphs settle left to right, widths reserved ---------- */
+const GL = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#/<>=+';
+function fitH1(el) {
+  if (mob) el.innerHTML = '<span class="ln">The night</span><span class="ln">shift for</span><span class="ln">your network<span class="s">.</span></span>';
+  el.style.fontSize = '';
+  const cs = parseFloat(getComputedStyle(el).fontSize), ls = [...el.querySelectorAll('.ln')];
+  const widest = Math.max(...ls.map(l => l.offsetWidth)), avail = el.parentElement.clientWidth;
+  el.style.fontSize = Math.min(cs * avail * .985 / widest, mob ? cs * 1.4 : cs) + 'px';
+}
+function decode(el, dur, delay) {
+  fitH1(el);
+  const lines = [...el.querySelectorAll('.ln')];
+  const chars = [];
+  lines.forEach(ln => {
+    const nodes = [...ln.childNodes]; ln.innerHTML = '';
+    nodes.forEach(n => {
+      const txt = n.textContent, isS = n.nodeType === 1;
+      for (const c of txt) {
+        const s = document.createElement('span'); s.className = 'ch' + (isS ? ' s' : ''); s.textContent = c === ' ' ? ' ' : c;
+        ln.appendChild(s); if (c !== ' ') chars.push({ s, c });
+      }
+    });
+  });
+  // lock widths so random glyphs never shift the line
+  chars.forEach(o => { o.w = o.s.getBoundingClientRect().width; });
+  chars.forEach(o => { o.s.style.width = o.w + 'px'; });
+  if (RM) return;
+  const N = chars.length, t0 = performance.now() + delay;
+  chars.forEach(o => { o.s.textContent = GL[(Math.random() * GL.length) | 0]; o.s.classList.add('scr'); });
+  let lastSwap = 0;
+  const step = now => {
+    const k = (now - t0) / dur; let done = 0;
+    const swap = now - lastSwap > 55; if (swap) lastSwap = now;
+    chars.forEach((o, i) => {
+      const at = i / N * .75;
+      if (k > at + .25) { if (!o.d) { o.d = 1; o.s.textContent = o.c; o.s.classList.remove('scr'); } done++; }
+      else if (swap) o.s.textContent = GL[(Math.random() * GL.length) | 0];
+    });
+    if (done < N) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function scramble(el, text, dur = 420) {
+  if (RM) { el.textContent = text; return; }
+  const t0 = performance.now();
+  const step = now => {
+    const k = clamp((now - t0) / dur), n = Math.floor(k * text.length);
+    let s = text.slice(0, n);
+    for (let i = n; i < text.length; i++) s += text[i] === ' ' ? ' ' : GL[(Math.random() * GL.length) | 0];
+    el.textContent = s; if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- scenario script ---------- */
+const STEPS = [
+  { t: 0, tag: 'DETECT', tx: 'Sign-in to fin-lt-014 from a country this user has never visited' },
+  { t: 4, tag: 'FLAG', tx: 'Beaconing every 30 s to 203.0.113.44. Scored high.' },
+  { t: 11, tag: 'LATERAL', tx: 'fin-lt-014 tries the file server fs-02 with a borrowed token' },
+  { t: 19, tag: 'CONFIRM', tx: 'Analyst on shift confirms a hands-on-keyboard intrusion' },
+  { t: 31, tag: 'ISOLATE', tx: 'Laptop cut off the network. Sessions revoked.', g: 1 },
+  { t: 38, tag: 'CONTAIN', tx: 'Password reset, token killed. fs-02 untouched.', g: 1 },
+  { t: 47, tag: 'REPORT', tx: 'Plain-English write-up in your inbox before 07:00', g: 1 },
+];
+const TEND = 47;
+const logEl = $('#log');
+STEPS.forEach(s => {
+  const r = document.createElement('div'); r.className = 'lr';
+  r.innerHTML = `<span class="tm">+00:${pad2(s.t)}</span><span class="tg ${s.g ? 'g' : ''}">${s.tag}</span><span class="tx">${s.tx}</span>`;
+  logEl.appendChild(r); s.row = r;
+});
+const rail = $('#rail');
+STEPS.forEach((s, i) => {
+  const d = document.createElement('div'); d.className = 'st' + (s.g ? ' g' : '') + (i === 0 ? ' first' : ''); d.style.left = (s.t / TEND * 100) + '%';
+  d.innerHTML = `<i></i><span class="lbl">${s.tag.charAt(0) + s.tag.slice(1).toLowerCase()} &middot; ${pad2(s.t)}s</span>`;
+  rail.appendChild(d); s.dot = d;
+});
+
+/* ---------- field geometry (shared by WebGL + DOM markers) ---------- */
+let F = { N: 44, top: 0, sp: 0, amp: 0, margin: 0 };
+const KA = () => Math.round(F.N * (mob ? .52 : .56));       // the compromised host's line
+const HOSTS = ['dc-01', 'mail-gw', 'build-03', 'hr-lt-022', 'vpn-edge', 'fs-02', 'fin-lt-014', 'pos-17', 'wh-scan-4', 'dev-lt-101', 'crm-db', 'print-2'];
+function layoutField() {
+  F.N = mob ? 30 : 46;
+  const t = mob ? .5 : .30, b = mob ? .93 : .9;
+  F.top = vh * t; F.sp = (vh * (b - t)) / (F.N - 1); F.amp = mob ? vh * .13 : vh * .17; F.margin = mob ? 0 : vw * .0;
+  const hs = $('#hosts'); hs.innerHTML = '';
+  if (!mob) {
+    const ka = KA();
+    [ka - 13, ka - 8, ka - 4, ka - 2, ka, ka + 3, ka + 7, ka + 11, ka + 15].forEach((k, i) => {
+      if (k < 0 || k >= F.N) return;
+      const s = document.createElement('span'); s.textContent = k === ka ? 'fin-lt-014' : k === ka + 3 ? 'fs-02' : HOSTS[(i * 5) % HOSTS.length];
+      s.style.top = (F.top + k * F.sp) + 'px'; if (k === ka) s.id = 'hostA'; if (k === ka + 3) s.id = 'hostB'; hs.appendChild(s);
+    });
+  }
+}
+
+/* ---------- WebGL ridgelines ---------- */
+const cv = $('#gl');
+let gl = null, prog, U = {}, bufStrip, bufLine, NV = 0, ALOC = 0;
+const S = { calm: 0, cx: .66, spike: 0, spx: .42, lat: 0, iso: 0, sweep: 1 };
+(function init() {
+  try { gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+  if (!gl) return;
+  const vs = `precision highp float;
+attribute vec2 a;
+uniform vec2 uR;uniform float uK,uN,uT,uTop,uSp,uAmp,uCx,uW,uSpike,uSpX,uLat,uIso,uKA,uOff,uSweep,uMob,uCalm;
+varying float vO;varying float vB;
+vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec2 m289(vec2 x){return x-floor(x*(1./289.))*289.;}
+vec3 pm(vec3 x){return m289(((x*34.)+1.)*x);}
+float sn(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=m289(i);
+vec3 p=pm(pm(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;
+vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-.5;vec3 ox=floor(x+.5);vec3 a0=x-ox;m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}
+float bump(float x,float c,float w){float d=(x-c)/w;return exp(-d*d);}
+void main(){
+  float x=a.x;float k=uK;
+  float env=bump(x,uCx,uW)*.85+bump(x,uCx+uW*.9,uW*.45)*.35;
+  float n=sn(vec2(x*7.+uT*.10,k*.61))*.55+sn(vec2(x*19.-uT*.17,k*1.37+4.))*.28+sn(vec2(x*41.,k*2.1+uT*.3))*.08;
+  float base=max(n+.18,0.)*env*(1.-.5*uCalm);
+  float dk=k-uKA;
+  float isA=1.-step(.5,abs(dk));
+  float isL=(1.-step(.5,abs(dk-3.)))+(1.-step(.5,abs(dk+2.)))*.7;
+  float spike=isA*uSpike*(bump(x,uSpX,.012)*2.5+bump(x,uSpX+.028,.01)*1.4+bump(x,uSpX-.03,.016)*.6);
+  float lat=isL*uLat*(bump(x,uSpX+.06,.014)*1.3+bump(x,uSpX+.085,.01)*.7);
+  float iso=1.-uIso*(isA+isL>0.?1.:0.);
+  float hh=(base*(1.-.85*uIso*isA)+(spike+lat)*iso)*uAmp;
+  float y0=uTop+k*uSp;
+  float y=y0-hh+uOff;
+  if(a.y>.5) y=y0+1.5;
+  float X=x*uR.x;
+  gl_Position=vec4(X/uR.x*2.-1.,1.-2.*y/uR.y,0.,1.);
+  vO=clamp((spike+lat)*iso*2.2,0.,1.)+isA*uIso*.0;
+  vB=bump(x,uSweep,.05);
+}`;
+  const fs = `precision mediump float;
+uniform vec3 uCol;uniform float uA,uFill,uIsoA;varying float vO;varying float vB;
+void main(){
+  if(uFill>.5){gl_FragColor=vec4(.027,.035,.043,1.);return;}
+  vec3 sig=vec3(1.,.353,.122);
+  vec3 c=mix(uCol,sig,vO);
+  float a=uA+vB*.35+vO*.6;
+  c=mix(c,vec3(.373,.827,.635),uIsoA);
+  gl_FragColor=vec4(c*a+vec3(.027,.035,.043)*(1.-a),1.);
+}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw 0; }
+  catch (e) { gl = null; return; }
+  gl.useProgram(prog);
+  ALOC = gl.getAttribLocation(prog, 'a');
+  ['uR','uK','uN','uT','uTop','uSp','uAmp','uCx','uW','uSpike','uSpX','uLat','uIso','uKA','uOff','uSweep','uMob','uCalm','uCol','uA','uFill','uIsoA'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  bufStrip = gl.createBuffer(); bufLine = gl.createBuffer();
+})();
+function buildBuffers() {
+  if (!gl) return;
+  NV = mob ? 140 : 300;
+  const st = new Float32Array(NV * 4), ln = new Float32Array(NV * 2);
+  for (let i = 0; i < NV; i++) { const x = i / (NV - 1); st.set([x, 0, x, 1], i * 4); ln.set([x, 0], i * 2); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufStrip); gl.bufferData(gl.ARRAY_BUFFER, st, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufLine); gl.bufferData(gl.ARRAY_BUFFER, ln, gl.STATIC_DRAW);
+}
+let dpr = 1;
+function sizeGL() {
+  if (!gl) return;
+  dpr = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U.uR, w, h);
+  buildBuffers();
+}
+const t0 = performance.now();
+let glRaf = 0, glVis = true, lastDraw = 0;
+function draw(now) {
+  glRaf = 0;
+  if (!gl || !glVis || document.hidden) return;
+  if (mob && now - lastDraw < 32) { glRaf = requestAnimationFrame(draw); return; }
+  lastDraw = now;
+  const t = RM ? 4 : (now - t0) / 1000;
+  const intro = RM ? 1 : eo(clamp(t / 1.6));
+  gl.clearColor(.027, .035, .043, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U.uT, t); gl.uniform1f(U.uN, F.N); gl.uniform1f(U.uTop, F.top); gl.uniform1f(U.uSp, F.sp);
+  gl.uniform1f(U.uAmp, F.amp * intro); gl.uniform1f(U.uCx, S.cx); gl.uniform1f(U.uW, mob ? .2 : .15);
+  gl.uniform1f(U.uSpike, S.spike); gl.uniform1f(U.uSpX, S.spx); gl.uniform1f(U.uLat, S.lat); gl.uniform1f(U.uIso, S.iso); gl.uniform1f(U.uCalm, S.calm);
+  const ka = KA(); gl.uniform1f(U.uKA, ka);
+  gl.uniform1f(U.uSweep, ((t * .11) % 1.4) - .2);
+  const passes = Math.max(1, Math.round(dpr));
+  for (let k = 0; k < F.N; k++) {
+    gl.uniform1f(U.uK, k);
+    // fill (occludes the lines behind)
+    gl.uniform1f(U.uFill, 1); gl.uniform1f(U.uOff, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufStrip); gl.vertexAttribPointer(ALOC, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(ALOC);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, NV * 2);
+    // the line
+    const depth = k / (F.N - 1);
+    const isA = k === ka;
+    gl.uniform1f(U.uFill, 0);
+    gl.uniform3f(U.uCol, .91, .925, .914);
+    gl.uniform1f(U.uA, (.16 + depth * .44) * (isA && S.iso > .5 ? 1.4 : 1));
+    gl.uniform1f(U.uIsoA, isA ? S.iso * .9 : 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufLine); gl.vertexAttribPointer(ALOC, 2, gl.FLOAT, false, 0, 0);
+    for (let q = 0; q < passes; q++) { gl.uniform1f(U.uOff, q / dpr); gl.drawArrays(gl.LINE_STRIP, 0, NV); }
+  }
+  glRaf = requestAnimationFrame(draw);
+}
+const startGL = () => { if (gl && !glRaf) glRaf = requestAnimationFrame(draw); };
+if (gl) {
+  new IntersectionObserver(es => { glVis = es[0].isIntersecting; if (glVis) startGL(); }).observe($('#field'));
+  document.addEventListener('visibilitychange', startGL);
+}
+
+/* ---------- stages ---------- */
+const stages = [], measures = [];
+const stage = (el, render) => { const s = { el, render, top: 0, h: 0, last: -1 }; stages.push(s); return s; };
+function measure() {
+  if (innerWidth !== vw) { vw = innerWidth; vh = innerHeight; mob = vw < 760; root.style.setProperty('--vh', vh / 100 + 'px'); }
+  for (const s of stages) { s.top = pageTop(s.el); s.h = s.el.offsetHeight; s.last = -1; }
+  measures.forEach(f => f()); kick();
+}
+let raf = 0; const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+function frame() {
+  raf = 0; const y = scrollY;
+  for (const s of stages) {
+    const p = clamp((y - s.top) / Math.max(1, s.h - vh));
+    const vis = y + vh > s.top - 40 && y < s.top + s.h + 40;
+    if (!vis && (p === 0 || p === 1) && s.last === p) continue;
+    if (p !== s.last) { s.last = p; s.render(p); }
+  }
+}
+addEventListener('scroll', kick, { passive: true });
+measures.push(layoutField, sizeGL);
+
+/* the field: hero intro (0 to INTRO), then 47 seconds of a Tuesday */
+const field = $('#field'), heroCopy = $('#heroCopy'), heroFade = $('#heroFade'), hud = $('#hud'), miniH = $('#miniH');
+const mark = $('#mark'), br = $('#br'), tcV = $('#tcV'), wall = $('#wall'), railFill = $('#railFill'), cornerBL = $('#cornerBL'), disc = $('#disclaim');
+const INTRO = .1; const hostsEl = $('#hosts');
+let lastSec = -1, curStep = -1, markIso = false;
+stage(field, p => {
+  const a = eio(seg(p, 0, INTRO));
+  // hero copy steps back; the field slides under the incident
+  if (mob) {
+    heroCopy.style.transform = `translate3d(0,${-a * vh * .12}px,0)`;
+    heroCopy.style.opacity = 1 - seg(p, .01, INTRO * .8);
+  } else {
+    heroCopy.style.transform = `translate3d(0,${-a * vh * .06}px,0) scale(${1 - a * .12})`;
+    heroCopy.style.opacity = 1 - seg(p, INTRO * .35, INTRO * .95);
+  }
+  heroFade.style.opacity = 1 - seg(p, 0, INTRO * .5);
+  cornerBL.style.opacity = 1 - seg(p, 0, INTRO * .5);
+  hud.style.opacity = seg(p, INTRO * .6, INTRO);
+  miniH.style.opacity = seg(p, INTRO * .7, INTRO) * (1 - seg(p, .985, 1));
+  S.cx = mob ? .5 : .66 - a * .3;
+  S.calm = a;
+  hostsEl.style.opacity = seg(p, INTRO * .6, INTRO);
+  // the incident clock
+  const T = seg(p, INTRO + .02, .94) * TEND;
+  const sec = Math.floor(T);
+  if (sec !== lastSec) {
+    lastSec = sec; tcV.textContent = '00:' + pad2(sec);
+    const w = 13 * 60 + 7 + sec; wall.textContent = '02:' + pad2(Math.floor(w / 60) % 60) + ':' + pad2(w % 60);
+  }
+  railFill.style.transform = `scaleX(${T / TEND})`;
+  let cs = -1; STEPS.forEach((s, i) => { if (p > INTRO + .01 && T >= s.t) cs = i; });
+  if (cs !== curStep) {
+    curStep = cs;
+    STEPS.forEach((s, i) => { s.row.classList.toggle('on', i <= cs); s.row.classList.toggle('cur', i === cs); s.dot.classList.toggle('on', i <= cs); s.dot.classList.toggle('cur', i === cs); });
+    if (cs >= 0) scramble(STEPS[cs].row.querySelector('.tg'), STEPS[cs].tag, 380);
+    const ha = $('#hostA'), hb = $('#hostB');
+    if (ha) ha.classList.toggle('hot', cs >= 0 && cs < 4); if (hb) hb.classList.toggle('hot', cs >= 2 && cs < 4);
+  }
+  // shader state
+  S.spike = eo(seg(T, 0, 4)) * (p > INTRO ? 1 : 0);
+  S.lat = eo(seg(T, 11, 14));
+  S.iso = eio(seg(T, 31, 35));
+  // bracket on the spike
+  const ka = KA();
+  const mx = S.spx * vw, my = F.top + ka * F.sp - F.amp * (mob ? 1.15 : 1.25) * (1 - S.iso * .7);
+  const show = seg(T, 2, 5) * (1 - seg(p, .97, 1));
+  mark.style.opacity = show;
+  mark.style.transform = `translate3d(${mx}px,${my}px,0)`;
+  const tight = 1.9 - eio(seg(T, 4, 19)) * .9 + eio(seg(T, 31, 36)) * .25;
+  br.style.transform = `scale(${tight})`;
+  const iso = T >= 31;
+  if (iso !== markIso) {
+    markIso = iso; mark.classList.toggle('iso', iso);
+    scramble($('#mtagB'), iso ? 'ISOLATED' : 'BEACON', 360);
+    $('#mtagT').textContent = iso ? 'fin-lt-014 off the network at 02:13:38' : 'fin-lt-014 → 203.0.113.44 every 30 s';
+  }
+  disc.style.opacity = seg(p, INTRO, INTRO + .04);
+  startGL();
+});
+field.__refreshStop = () => { field.dataset.stopY = Math.round(pageTop(field) + (field.offsetHeight - innerHeight) * INTRO); };
+if (!RM) field.__refreshStop();
+
+/* ---------- manifesto ---------- */
+const mp = $('#maniP');
+(function split() {
+  const out = [];
+  mp.childNodes.forEach(n => {
+    const hot = n.nodeType === 1;
+    n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) out.push(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'wd' + (hot ? ' h' : ''); s.textContent = w; out.push(s); } });
+  });
+  mp.innerHTML = ''; out.forEach(n => mp.appendChild(n));
+})();
+const words = $$('#maniP .wd'); let lit = -1;
+stage($('#mani'), p => { const n = Math.round(clamp(p * 1.25 + .05) * words.length); if (n === lit) return; lit = n; words.forEach((w, i) => w.classList.toggle('on', i < n)); });
+
+/* ---------- console content ---------- */
+const EV = [
+  ['02:12:58', '', 'dns <em>build-03</em> resolved pkg mirror'], ['02:12:59', 'g', 'patch <em>pos-17</em> applied, reboot ok'],
+  ['02:13:01', '', 'auth <em>svc-backup</em> token refreshed'], ['02:13:03', 'w', 'auth <em>j.okafor</em> sign-in, new device'],
+  ['02:13:07', 'h', 'auth <em>fin-lt-014</em> sign-in from new country'], ['02:13:09', '', 'proc <em>dev-lt-101</em> node started'],
+  ['02:13:11', 'h', 'net <em>fin-lt-014</em> beacon to 203.0.113.44'], ['02:13:14', '', 'dns <em>mail-gw</em> mx lookup'],
+  ['02:13:18', 'h', 'smb <em>fin-lt-014</em> to fs-02, token reuse'], ['02:13:21', 'w', 'case <em>#4471</em> paged night shift'],
+  ['02:13:26', 'g', 'analyst <em>confirmed</em> intrusion, playbook B'], ['02:13:38', 'g', 'edr <em>fin-lt-014</em> isolated'],
+  ['02:13:40', 'g', 'idp <em>m.reyes</em> sessions revoked'], ['02:13:44', '', 'net <em>vpn-edge</em> keepalive'],
+  ['02:13:47', 'g', 'case <em>#4471</em> contained'], ['02:13:52', '', 'proc <em>crm-db</em> vacuum finished'],
+  ['02:13:55', '', 'dns <em>hr-lt-022</em> resolved update host'], ['02:14:01', 'w', 'mail <em>gateway</em> held 3 lookalike domains'],
+];
+const evHTML = EV.map(e => `<div class="ev"><span class="t">${e[0]}</span><i class="${e[1]}"></i><span>${e[2]}</span></div>`).join('');
+$('#stream').innerHTML = evHTML + evHTML;
+const bars = $('#bars'); let bh = '';
+for (let i = 0; i < 48; i++) { const h = .12 + .5 * Math.abs(Math.sin(i * .7) * Math.cos(i * .23)) + (i > 18 && i < 34 ? .2 : 0); bh += `<i class="${i === 45 ? 'h' : ''}" style="--h:${i === 45 ? .96 : h.toFixed(2)}"></i>`; }
+bars.innerHTML = bh;
+const tmrs = $$('.tmr').map(el => ({ el, s: +el.dataset.s }));
+const conClock = $('#conClock'), utc = $('#utc');
+let conBase = 13 * 60 + 44, ticks = 0;
+setInterval(() => {
+  ticks++;
+  tmrs.forEach(o => { const s = o.s + ticks, h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; o.el.textContent = (h ? h + ':' + pad2(m) : pad2(m)) + ':' + pad2(s % 60); });
+  const c = conBase + ticks; conClock.textContent = '02:' + pad2(Math.floor(c / 60) % 60) + ':' + pad2(c % 60);
+  const d = new Date(); utc.textContent = pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds());
+}, 1000);
+{ const d = new Date(); utc.textContent = pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()); }
+new IntersectionObserver(es => $('#con').classList.toggle('paused', !es[0].isIntersecting)).observe($('#con'));
+
+/* ---------- people + cta parallax ---------- */
+const pplImg = $('#pplImg'), ctaBg = $('#ctaBg');
+stage($('.ppl-img'), p => { pplImg.style.transform = `translate3d(0,${(p - .5) * -8}%,0)`; });
+stage($('#incident'), p => { ctaBg.style.transform = `translate3d(0,${(p - .5) * -6}%,0) scale(1.06)`; });
+
+/* ---------- footer wordmark ---------- */
+const wm = $('#wm');
+measures.push(() => { wm.style.setProperty('--wm', '100px'); const w = $('#wmIn').offsetWidth; wm.style.setProperty('--wm', Math.floor(100 * wm.clientWidth / w * .99) + 'px'); });
+
+/* ---------- reveal + nav ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
+$$('.rv').forEach(el => io.observe(el));
+const nav = $('#nav'); let solid = false;
+measures.push(() => { nav.__end = pageTop(field) + field.offsetHeight - vh; });
+addEventListener('scroll', () => { const s = scrollY > (nav.__end || 0); if (s !== solid) { solid = s; nav.classList.toggle('solid', s); } }, { passive: true });
+
+/* ---------- go ---------- */
+measure();
+new ResizeObserver(() => measure()).observe(document.body);
+let decoded = false; const goDecode = () => { if (decoded) return; decoded = true; decode($('#h1'), 1300, 100); $('#h1').classList.add('vis'); };
+if (document.fonts && !RM) { document.fonts.ready.then(goDecode); setTimeout(goDecode, 1800); } else goDecode();
+if (document.fonts) document.fonts.ready.then(measure);
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+if (RM) { words.forEach(w => w.classList.add('on')); $$('.rv').forEach(e => e.classList.add('in')); }
+startGL();
+})();
+</script>
+</body>
+</html>

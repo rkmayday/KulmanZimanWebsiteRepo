@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Meridian, Le Brassus | Hand-wound watches made to order</title>
+<meta name="description" content="Meridian is an independent watch manufacture above Le Brassus. One hand-wound calibre, assembled and adjusted by a single watchmaker. Five references, made to order. Viewings by appointment.">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0907'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d8c39a' stroke-width='2'/%3E%3Cpath d='M32 13v19l9 7' stroke='%23d8c39a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/meridian/hero.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="/newsamples/img/meridian/hero-m.webp" media="(max-width: 700px)">
+<style>
+:root{
+  --ink:#0a0907;--ink2:#13100c;--ink3:#1b1712;
+  --champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.62);--faint:rgba(239,232,218,.34);
+  --line:rgba(216,195,154,.28);
+  --serif:"Bodoni Moda",Didot,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;
+  --gut:clamp(16px,3.2vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory);-webkit-text-size-adjust:100%}
+body{background:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.it{font-style:italic;color:var(--champ)}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(10,9,7,.92);padding-top:14px;padding-bottom:14px;border-color:rgba(216,195,154,.12)}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:500;text-transform:uppercase}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mute);margin-top:2px}
+.nav{display:flex;gap:34px}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a:hover{color:var(--ivory)}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--champ);color:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .45s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--ink)}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.fill{background:var(--champ);color:var(--ink)}
+.btn.fill::before{background:var(--ivory)}
+.btn i{width:16px;height:1px;background:currentColor;display:inline-block;position:relative}
+.btn i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+
+/* ---------- stages ---------- */
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:calc(var(--vh,1vh)*100);overflow:hidden}
+
+/* ---------- hero ---------- */
+#hero{height:185vh}
+.h-photo{position:absolute;inset:0}
+.h-photo .zoom{position:absolute;inset:0;animation:settle 2.8s cubic-bezier(.2,.7,.1,1) both}
+.h-photo img{width:100%;height:100%;object-fit:cover;object-position:34% 40%}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+.h-shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(10,9,7,.0) 0%,rgba(10,9,7,.0) 38%,rgba(10,9,7,.55) 62%,rgba(10,9,7,.82) 100%),
+  linear-gradient(180deg,rgba(10,9,7,.7) 0%,rgba(10,9,7,0) 22%,rgba(10,9,7,0) 70%,rgba(10,9,7,.85) 100%),
+  radial-gradient(60% 50% at 0% 0%,rgba(10,9,7,.75),rgba(10,9,7,0) 70%)}
+.h-dark{position:absolute;inset:0;background:var(--ink);opacity:0}
+/* beat ring on the balance jewel */
+.beat{position:absolute;left:34.5%;top:40%;width:0;height:0}
+.beat .ring{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;border:1.5px solid var(--champ);box-shadow:0 0 18px rgba(216,195,154,.35);animation:beat .25s ease-out infinite alternate}
+.beat .ring2{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;border:1px dashed rgba(216,195,154,.35);animation:spin 40s linear infinite}
+@keyframes beat{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beat .lead{position:absolute;left:24px;top:-39px;width:100px;height:1px;background:rgba(216,195,154,.8);transform-origin:0 0;transform:rotate(-58deg)}
+.beat .tag{position:absolute;left:86px;top:-162px;white-space:nowrap;color:var(--champ);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;padding:6px 9px;background:rgba(10,9,7,.72);border-left:1px solid var(--champ)}
+.beat .tag b{display:block;color:var(--ivory);font-weight:400}
+.h-copy{position:absolute;right:var(--gut);top:50%;width:min(46vw,700px);transform:translateY(-46%)}
+.h-copy .eyebrow{color:var(--champ);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.h-copy .eyebrow::before{content:"";width:38px;height:1px;background:var(--champ)}
+.h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,8.4vw,150px);line-height:.98;letter-spacing:-.025em;font-variation-settings:"opsz" 96}
+.h1 .ln{display:block;padding-bottom:.04em}
+.h1 .ln > span{display:inline-block;animation:rise 1.5s cubic-bezier(.16,.8,.2,1) both}
+.h1 .ln:nth-child(2) > span{animation-delay:.12s}.h1 .ln:nth-child(3) > span{animation-delay:.24s}
+.h1 .it{padding-right:.06em}
+@keyframes rise{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+.h-sub{margin-top:30px;max-width:440px;color:var(--mute);font-size:17px;animation:fade 1.6s .6s both}
+.h-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;animation:fade 1.6s .8s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.h-second{position:absolute;left:var(--gut);bottom:15vh;width:min(560px,40vw);opacity:0}
+.h-second p{font-family:var(--serif);font-size:clamp(26px,2.4vw,40px);line-height:1.2;letter-spacing:-.01em}
+.h-second p em{color:var(--champ)}
+.h-second .mono{color:var(--champ);margin-bottom:18px;display:block}
+/* instrument strip */
+.inst{position:absolute;left:var(--gut);right:var(--gut);bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:var(--mute);animation:fade 1.6s 1s both}
+.clock{display:flex;align-items:center;gap:18px}
+.clock .t{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ivory);font-variant-numeric:tabular-nums}
+.beats{display:flex;gap:5px}
+.beats i{width:5px;height:5px;border-radius:50%;background:rgba(216,195,154,.22)}
+.beats i.on{background:var(--champ)}
+.inst .right{text-align:right}
+.scrollcue{display:inline-flex;align-items:center;gap:10px}
+.scrollcue span{width:1px;height:28px;background:linear-gradient(var(--champ),transparent);display:inline-block;animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:22vh var(--gut) 20vh;max-width:1360px;margin:0 auto}
+.manifesto .mono{color:var(--champ);margin-bottom:40px;display:block}
+.words{font-family:var(--serif);font-size:clamp(30px,4vw,64px);line-height:1.16;letter-spacing:-.015em}
+.words .w{opacity:.16;transition:opacity .5s}
+.words .w.on{opacity:1}
+.words em{color:var(--champ)}
+.pill{display:inline-block;height:.74em;width:1.7em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;border:1px solid rgba(216,195,154,.4);opacity:.25;transition:opacity .5s}
+.pill.on{opacity:1}
+.pill img{width:100%;height:100%;object-fit:cover}
+.m-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:12vh;border-top:1px solid var(--line);padding-top:28px}
+.m-meta div{color:var(--mute);font-size:14px}
+.m-meta b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,46px);color:var(--ivory);line-height:1.1;margin-bottom:6px;letter-spacing:-.01em}
+
+/* ---------- anatomy (loupe) ---------- */
+#anatomy{height:560vh}
+.a-base{position:absolute;left:0;top:0;will-change:transform}
+.a-base img{width:100%;height:100%}
+.a-dim{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,rgba(10,9,7,.62),rgba(10,9,7,.9));pointer-events:none}
+.a-head{position:absolute;left:var(--gut);top:110px;z-index:3;max-width:460px}
+.a-head .mono{color:var(--champ)}
+.a-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,76px);line-height:1;letter-spacing:-.02em;margin-top:14px}
+.a-head p{color:var(--mute);margin-top:16px;max-width:360px;font-size:15px}
+.a-count{position:absolute;right:var(--gut);top:118px;z-index:3;text-align:right}
+.a-count .n{font-family:var(--serif);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.a-count .n em{font-style:normal;color:var(--faint);font-size:.55em}
+.a-ticks{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.a-ticks i{width:22px;height:2px;background:rgba(216,195,154,.22)}
+.a-ticks i.on{background:var(--champ)}
+.loupe{position:absolute;left:0;top:0;z-index:4;will-change:transform}
+.lens{position:absolute;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(216,195,154,.75),0 0 0 9px rgba(10,9,7,.55),0 0 0 10px rgba(216,195,154,.25)}
+.lens img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(70% 70% at 30% 25%,rgba(255,250,235,.16),rgba(255,250,235,0) 45%),radial-gradient(closest-side,transparent 86%,rgba(0,0,0,.45));pointer-events:none}
+.scale{position:absolute;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from -1deg,rgba(216,195,154,.75) 0 .7deg,transparent .7deg 6deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px),#000 calc(100% - 1px),transparent 100%);
+          mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px),#000 calc(100% - 1px),transparent 100%)}
+.mag{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--champ);white-space:nowrap}
+.cards{position:absolute;left:0;top:0;z-index:5}
+.card{position:absolute;width:340px;opacity:0;will-change:transform,opacity}
+.card .lead{position:absolute;top:0;height:1px;background:rgba(216,195,154,.7)}
+.card .box{padding:24px 26px 22px;background:linear-gradient(180deg,rgba(13,11,8,.9),rgba(13,11,8,.82));border:1px solid rgba(216,195,154,.2)}
+.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:10px 0 12px;letter-spacing:-.01em}
+.card .big{font-family:var(--serif);font-size:72px;line-height:.95;letter-spacing:-.02em;color:var(--champ);font-style:italic}
+.card .big small{font-size:.38em;font-style:normal;color:var(--ivory);letter-spacing:0;margin-left:.2em}
+.card p{color:var(--mute);font-size:15px;margin-top:12px;line-height:1.55}
+.card dl{margin-top:16px;border-top:1px solid var(--line)}
+.card dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(216,195,154,.14);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.card dt{color:var(--faint);text-transform:uppercase}.card dd{color:var(--ivory)}
+
+/* ---------- collection ---------- */
+#collection{background:var(--ink2)}
+.c-track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:3vw;padding:0 var(--gut);will-change:transform}
+.c-intro{flex:0 0 min(30vw,460px);padding-right:2vw}
+.c-intro .mono{color:var(--champ)}
+.c-intro h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,88px);line-height:1;letter-spacing:-.02em;margin:18px 0 22px}
+.c-intro p{color:var(--mute);max-width:360px}
+.watch{flex:0 0 clamp(300px,26vw,420px);position:relative}
+.watch .ph{aspect-ratio:4/5;overflow:hidden;background:#000;position:relative}
+.watch .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.watch:hover .ph img{transform:scale(1.05)}
+.watch .ref{position:absolute;left:16px;top:14px;color:var(--ivory);opacity:.8}
+.watch .no{position:absolute;right:16px;top:12px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--champ)}
+.watch h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2vw,34px);line-height:1.1;margin-top:20px;letter-spacing:-.01em}
+.watch .spec{color:var(--mute);font-size:14px;margin-top:6px;min-height:44px}
+.watch .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.price{font-family:var(--mono);font-size:13px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.watch .row a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ)}
+.c-end{flex:0 0 clamp(300px,26vw,420px);aspect-ratio:4/5;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:32px;margin-bottom:116px}
+.c-end h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,2.6vw,46px);line-height:1.05;letter-spacing:-.01em}
+.c-end p{color:var(--mute);font-size:15px}
+.c-bar{position:absolute;left:var(--gut);right:var(--gut);bottom:34px;height:1px;background:rgba(216,195,154,.18)}
+.c-bar i{position:absolute;inset:0;background:var(--champ);transform-origin:0 0;transform:scaleX(0)}
+
+/* ---------- dial ---------- */
+.dial{position:relative;height:120vh;overflow:hidden}
+.dial .bg{position:absolute;left:0;right:0;top:-10%;height:120%;will-change:transform}
+.dial .bg img{width:100%;height:100%;object-fit:cover}
+.dial .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.88),rgba(10,9,7,.35) 55%,rgba(10,9,7,.1)),linear-gradient(180deg,var(--ink),rgba(10,9,7,0) 18%,rgba(10,9,7,0) 82%,var(--ink))}
+.dial .q{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);max-width:min(760px,62vw)}
+.dial .q .mono{color:var(--champ)}
+.dial blockquote{font-family:var(--serif);font-size:clamp(38px,4.6vw,80px);line-height:1.04;letter-spacing:-.02em;margin-top:22px}
+.dial blockquote em{color:var(--champ)}
+.dial .q p{color:var(--mute);margin-top:26px;max-width:420px}
+
+/* ---------- atelier ---------- */
+.atelier{padding:18vh var(--gut) 16vh;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:start;max-width:1500px;margin:0 auto}
+.at-photos{position:relative;padding-bottom:22%}
+.at-photos .a1{aspect-ratio:4/3;overflow:hidden}
+.at-photos .a2{position:absolute;right:-4%;bottom:0;width:44%;aspect-ratio:3/4;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);border:8px solid var(--ink)}
+.at-photos img{width:100%;height:100%;object-fit:cover}
+.at-photos .par{will-change:transform}
+.at-copy .mono{color:var(--champ)}
+.at-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.6vw,80px);line-height:1;letter-spacing:-.02em;margin:18px 0 26px}
+.at-copy > p{color:var(--mute);max-width:520px;font-size:17px}
+.steps{margin-top:44px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1fr auto;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step .n{font-family:var(--serif);font-style:italic;color:var(--champ);font-size:24px}
+.step h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+.step p{color:var(--mute);font-size:15px;margin-top:6px}
+.step .d{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--faint);white-space:nowrap;text-transform:uppercase}
+.at-wide{margin:0 var(--gut);height:70vh;overflow:hidden;position:relative}
+.at-wide img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.at-wide .cap{position:absolute;left:24px;bottom:20px;color:var(--ivory)}
+
+/* ---------- appointment ---------- */
+.appt{position:relative;padding:20vh var(--gut) 14vh;overflow:hidden;min-height:100vh}
+.appt .bg{position:absolute;inset:0}
+.appt .bg img{width:100%;height:100%;object-fit:cover;object-position:55% 40%}
+.appt .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(10,9,7,.55) 45%,rgba(10,9,7,0) 100%),linear-gradient(180deg,var(--ink),rgba(10,9,7,0) 25%)}
+.appt .in{position:relative;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.appt h2{font-family:var(--serif);font-weight:400;font-size:clamp(60px,8vw,140px);line-height:.96;letter-spacing:-.025em}
+.appt .lede{color:var(--mute);max-width:440px;margin-top:26px;font-size:17px}
+.salons{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:560px}
+.salons div{font-size:14px;color:var(--mute);line-height:1.7}
+.salons b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:8px}
+.book{align-self:end;background:rgba(19,16,12,.88);border:1px solid var(--line);padding:34px}
+.book h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.book .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin:26px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:10px 14px;border:1px solid rgba(216,195,154,.26);color:var(--mute);transition:border-color .3s,color .3s,background .3s}
+.chip:hover{border-color:var(--champ);color:var(--ivory)}
+.chip[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.chip small{display:block;font-size:10px;opacity:.7;letter-spacing:.12em;text-transform:uppercase}
+.book .sum{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.book .sum span{font-family:var(--serif);font-size:20px}
+.book .sum span em{color:var(--champ)}
+.book .ok{margin-top:16px;font-size:14px;color:var(--champ);min-height:22px}
+
+/* ---------- footer ---------- */
+.ft{padding:12vh var(--gut) 26px;border-top:1px solid rgba(216,195,154,.12);background:var(--ink)}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;color:var(--mute);font-size:14px;line-height:1.9}
+.ft .cols b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:10px}
+.ft .cols p{max-width:340px}
+.word span{display:inline-block}
+.word{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;white-space:nowrap;margin-top:12vh;color:var(--ivory);font-size:16vw;text-align:center}
+.ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.ft .base a:hover{color:var(--champ)}
+
+/* ---------- phone ---------- */
+@media (max-width:700px){
+  .nav{display:none}
+  .hd{padding:16px var(--gut)}
+  .hd .btn{padding:10px 14px;font-size:10px}
+  .brand{font-size:17px}
+  #hero{height:165vh}
+  .h-photo img{object-position:50% 33%}
+  .h-shade{background:linear-gradient(180deg,rgba(10,9,7,.75) 0%,rgba(10,9,7,0) 18%,rgba(10,9,7,0) 34%,rgba(10,9,7,.78) 56%,rgba(10,9,7,.97) 76%,var(--ink) 100%)}
+  .beat .ring{left:-30px;top:-30px;width:60px;height:60px}
+  .beat .ring2{left:-46px;top:-46px;width:92px;height:92px}
+  .beat .lead{left:16px;top:-25px;width:56px}
+  .beat .tag{left:50px;top:-104px;font-size:9.5px}
+  .h-copy{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:74px;transform:none}
+  .h-copy .eyebrow{margin-bottom:14px;font-size:9.5px}
+  .h1{font-size:clamp(54px,16.4vw,84px);line-height:.98}
+  .h-sub{font-size:14.5px;margin-top:16px;max-width:340px;line-height:1.55}
+  .h-cta{margin-top:20px;gap:10px;flex-wrap:nowrap}
+  .h-cta .btn{padding:12px 13px;font-size:9.5px;letter-spacing:.12em;gap:8px}
+  .h-cta .btn i{width:12px}
+  .h-second{left:var(--gut);right:var(--gut);width:auto;bottom:130px}
+  .h-second p{font-size:27px}
+  .inst{bottom:22px;font-size:10px}
+  .h-shade{background:linear-gradient(180deg,rgba(10,9,7,.75) 0%,rgba(10,9,7,0) 16%,rgba(10,9,7,0) 30%,rgba(10,9,7,.8) 50%,rgba(10,9,7,.97) 68%,var(--ink) 100%)!important}
+  .inst .right{display:none}
+  .clock{gap:12px}
+  .manifesto{padding:16vh var(--gut) 14vh}
+  .words{font-size:clamp(28px,8.4vw,38px);line-height:1.2}
+  .m-meta{grid-template-columns:1fr 1fr;gap:28px 18px;margin-top:9vh}
+  #anatomy{height:520vh}
+  .a-head{top:84px;right:var(--gut)}
+  .a-head h2{font-size:40px}
+  .a-head p{display:none}
+  .a-count{top:92px}
+  .a-count .n{font-size:28px}
+  .a-ticks i{width:12px}
+  .mag{display:none}
+  .card .box{padding:18px 18px 16px;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:end}
+  .card .k{grid-column:1/-1}
+  .card h3{font-size:25px;margin:6px 0 0}
+  .card .big{font-size:46px;text-align:right}
+  .card p{font-size:13.5px;margin-top:8px;grid-column:1/-1}
+  .card dl{display:none}
+  .c-track{position:relative;height:auto;padding:0 var(--gut) 8px;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;align-items:stretch;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .c-track::-webkit-scrollbar{display:none}
+  #collection{height:auto!important;padding:14vh 0 12vh}
+  #collection .pin{position:relative;height:auto;overflow:visible}
+  .c-intro{flex:none;padding:0 var(--gut) 34px}
+  .c-intro h2{font-size:48px}
+  .watch,.c-end{flex:0 0 78vw;scroll-snap-align:center}
+  .c-end{aspect-ratio:auto;margin-bottom:0;min-height:72vw}
+  .c-bar{display:none}
+  .dial{height:100vh}
+  .dial .shade{background:linear-gradient(180deg,var(--ink),rgba(10,9,7,.35) 22%,rgba(10,9,7,.55) 55%,var(--ink))}
+  .dial .q{max-width:none;right:var(--gut);top:auto;bottom:12vh;transform:none}
+  .dial blockquote{font-size:40px}
+  .atelier{grid-template-columns:1fr;padding:14vh var(--gut) 12vh;gap:48px}
+  .at-photos{padding-bottom:30%}
+  .at-photos .a2{right:0;width:48%;border-width:6px}
+  .at-copy h2{font-size:46px}
+  .step{grid-template-columns:44px 1fr}
+  .step .d{grid-column:2}
+  .at-wide{height:52vh;margin:0}
+  .appt{padding:16vh var(--gut) 10vh}
+  .appt .bg img{object-position:62% 30%}
+  .appt .bg::after{background:linear-gradient(180deg,rgba(10,9,7,.35),rgba(10,9,7,.75) 40%,var(--ink) 75%)}
+  .appt .in{grid-template-columns:1fr;gap:44px}
+  .appt h2{font-size:clamp(62px,19vw,92px)}
+  .salons{grid-template-columns:1fr 1fr;gap:20px}
+  .book{padding:24px 20px}
+  .ft .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .ft .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:1000px) and (min-width:701px){
+  .nav{display:none}
+  .h-copy{width:56vw}
+}
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+html.rm #hero,html.rm #anatomy{height:auto}
+html.rm #hero .pin{height:100vh}
+html.rm .pin{position:relative}
+html.rm .words .w,html.rm .pill{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a href="#hero" class="brand">Meridian<small>Le Brassus · Vallée de Joux</small></a>
+  <nav class="nav"><a href="#anatomy">Calibre</a><a href="#collection">Collection</a><a href="#atelier">Atelier</a><a href="#appointment">Visit</a></nav>
+  <a href="#appointment" class="btn">Book a viewing</a>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="stage" id="hero" data-stage="hero">
+  <div class="pin">
+    <div class="h-photo" id="hPhoto">
+      <div class="zoom">
+        <picture>
+          <source media="(max-width:700px)" srcset="/newsamples/img/meridian/hero-m.webp" width="900" height="1569">
+          <img src="/newsamples/img/meridian/hero.webp" width="2200" height="1457" alt="Macro photograph of a hand-finished watch movement: the balance jewel, a gold wheel and ruby jewels in polished steel" fetchpriority="high">
+        </picture>
+        <div class="beat" aria-hidden="true"><i class="ring2"></i><i class="ring"></i><i class="lead"></i><span class="tag">Balance, beating<b>4 Hz · live</b></span></div>
+      </div>
+    </div>
+    <div class="h-shade"></div>
+    <div class="h-dark" id="hDark"></div>
+
+    <div class="h-copy" id="hCopy">
+      <div class="eyebrow mono">Independent manufacture, since 1991</div>
+      <h1 class="h1"><span class="ln"><span>Time,</span></span><span class="ln"><span>kept by</span></span><span class="ln"><span class="it">hand.</span></span></h1>
+      <p class="h-sub">One hand-wound calibre, assembled and adjusted by a single watchmaker in a farmhouse above Le Brassus. Fewer than three hundred a year.</p>
+      <div class="h-cta"><a class="btn fill" href="#collection">See the collection <i></i></a><a class="btn" href="#anatomy">Inside the M.01</a></div>
+    </div>
+
+    <div class="h-second" id="hSecond">
+      <span class="mono">Calibre M.01 · under the jewel</span>
+      <p>The balance swings <em>eight times a second</em>. Ours is adjusted by hand until the watch keeps time to within two seconds a day.</p>
+    </div>
+
+    <div class="inst">
+      <div class="clock"><span class="mono">Le Brassus</span><span class="t" id="clk">00:00:00</span><span class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="right mono"><span class="scrollcue"><span></span>Scroll to look closer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto" id="manifesto">
+  <span class="mono">01 · The house</span>
+  <p class="words" id="words">We make one calibre <span class="pill"><img src="/newsamples/img/meridian/pill-wheel.webp" alt="" width="240" height="120" loading="lazy"></span> by hand, in a farmhouse above Le Brassus. Each Meridian is assembled, adjusted and cased by <em>a single watchmaker</em>, who engraves their name <span class="pill"><img src="/newsamples/img/meridian/pill-jewel.webp" alt="" width="240" height="120" loading="lazy"></span> under the balance. It takes eleven weeks. <em>We do not hurry it.</em></p>
+  <div class="m-meta">
+    <div><b>M.01</b>Our only calibre, hand-wound, 31 jewels</div>
+    <div><b>72 h</b>Power reserve from a single barrel</div>
+    <div><b>11 weeks</b>From first screw to final timing</div>
+    <div><b>±2 s</b>Daily rate, adjusted in five positions</div>
+  </div>
+</section>
+
+<!-- ================= ANATOMY (signature loupe) ================= -->
+<section class="stage" id="anatomy" data-stage="anatomy">
+  <div class="pin" id="aPin">
+    <div class="a-base" id="aBase"><img src="/newsamples/img/meridian/anatomy.webp" width="2400" height="1480" alt="Calibre M.01 movement seen from the bridge side" loading="lazy"></div>
+    <div class="a-dim"></div>
+    <div class="a-head"><span class="mono">02 · Anatomy</span><h2>Look <span class="it">closer.</span></h2><p>Scroll the loupe across Calibre M.01. Every part you pass was finished by hand, including the ones no one will ever see.</p></div>
+    <div class="a-count"><div class="n" id="aN">01<em> / 05</em></div><div class="a-ticks" id="aTicks"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="loupe" id="loupe" aria-hidden="true">
+      <div class="lens" id="lens"><img id="lensImg" src="/newsamples/img/meridian/anatomy.webp" alt="" width="2400" height="1480" loading="lazy"></div>
+      <div class="scale" id="lscale"></div>
+      <div class="mag" id="lmag">× 2.5 · 10 mm loupe</div>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card"><i class="lead"></i><div class="box"><span class="k">01 · Mainspring barrel</span><h3>Three days, one spring</h3><div class="big">72<small>hours</small></div><p>A single barrel with a Nivaflex spring. Wind the crown twenty-eight turns on Monday and the watch runs until Thursday.</p><dl><div><dt>Turns to full</dt><dd>28</dd></div><div><dt>Ratchet</dt><dd>Sunray, hand-brushed</dd></div></dl></div></article>
+      <article class="card"><i class="lead"></i><div class="box"><span class="k">02 · Crown wheel</span><h3>Wound by hand, on purpose</h3><div class="big">0<small>rotors</small></div><p>No automatic module, no weight on your wrist. The crown wheel teeth are cut and then polished one flank at a time.</p><dl><div><dt>Teeth</dt><dd>34, polished flanks</dd></div><div><dt>Thickness</dt><dd>4.2 mm movement</dd></div></dl></div></article>
+      <article class="card"><i class="lead"></i><div class="box"><span class="k">03 · Jewels</span><h3>Rubies where it wears</h3><div class="big">31<small>jewels</small></div><p>Synthetic rubies, set in polished chatons, at every pivot that turns. Each sink is bevelled and mirror polished by hand.</p><dl><div><dt>Setting</dt><dd>Gold chatons</dd></div><div><dt>Bevels</dt><dd>Hand, 45°</dd></div></dl></div></article>
+      <article class="card"><i class="lead"></i><div class="box"><span class="k">04 · Balance</span><h3>The heart, beating</h3><div class="big">4<small>Hz</small></div><p>28,800 vibrations an hour. A free-sprung balance with a Breguet overcoil, poised by our watchmaker before it goes in.</p><dl><div><dt>Frequency</dt><dd>28,800 vph</dd></div><div><dt>Hairspring</dt><dd>Breguet overcoil</dd></div></dl></div></article>
+      <article class="card"><i class="lead"></i><div class="box"><span class="k">05 · Regulation</span><h3>Adjusted in five positions</h3><div class="big">±2<small>sec / day</small></div><p>Twenty-one days on the timing machine, dial up, down and crown in three positions. Then the watchmaker signs it.</p><dl><div><dt>Positions</dt><dd>5</dd></div><div><dt>Timing</dt><dd>21 days</dd></div></dl></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COLLECTION ================= -->
+<section class="stage" id="collection" data-stage="collection">
+  <div class="pin">
+    <div class="c-track" id="cTrack">
+      <div class="c-intro"><span class="mono">03 · The collection</span><h2>Five references. <span class="it">Made to order.</span></h2><p>Every watch is built for one owner after a fitting at the atelier. Delivery in four to seven months. Prices include Swiss VAT.</p></div>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-1.webp" width="900" height="1125" alt="Rose gold chronograph with brown dial resting on dark stone" loading="lazy"><span class="ref mono">Ref. M.21.04</span><span class="no">i</span></div><h3>Ardoise Chronographe</h3><p class="spec">41 mm, 18k rose gold. Column-wheel chronograph, Calibre M.21.</p><div class="row"><span class="price">CHF 38,400</span><a href="#appointment">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-2.webp" width="900" height="1125" alt="Openworked skeleton watch showing its gold-toned wheels in a dark box" loading="lazy"><span class="ref mono">Ref. M.07.01</span><span class="no">ii</span></div><h3>Squelette</h3><p class="spec">40 mm, blackened steel. Openworked M.01S, Roman chapter ring.</p><div class="row"><span class="price">CHF 24,900</span><a href="#appointment">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-3.webp" width="900" height="1125" alt="Steel watch with black lacquer dial and date window on a leather strap" loading="lazy"><span class="ref mono">Ref. M.01.12</span><span class="no">iii</span></div><h3>Nuit Date</h3><p class="spec">39 mm, polished steel. Black lacquer dial, applied indices.</p><div class="row"><span class="price">CHF 14,600</span><a href="#appointment">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-4.webp" width="900" height="1125" alt="Steel watch with an ivory dial lit against deep blue" loading="lazy"><span class="ref mono">Ref. M.01.03</span><span class="no">iv</span></div><h3>Glacier</h3><p class="spec">38 mm, steel. Grand feu enamel dial, fired eleven times.</p><div class="row"><span class="price">CHF 17,200</span><a href="#appointment">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-5.webp" width="900" height="1125" alt="Black chronograph with rose gold bezel on a black bracelet" loading="lazy"><span class="ref mono">Ref. M.21.09</span><span class="no">v</span></div><h3>Tachymètre Noir</h3><p class="spec">43 mm, black steel, rose gold bezel. Tachymeter scale.</p><div class="row"><span class="price">CHF 29,800</span><a href="#appointment">Enquire</a></div></article>
+      <div class="c-end"><span class="mono" style="color:var(--champ)">vi · Pièce unique</span><div><h3>Or commission one that has never existed.</h3><p style="margin-top:14px">Your dial, your engraving, your case metal. Twelve unique pieces a year, from CHF 62,000.</p></div><a class="btn" href="#appointment">Start a commission <i></i></a></div>
+    </div>
+    <div class="c-bar"><i id="cBar"></i></div>
+  </div>
+</section>
+
+<!-- ================= DIAL ================= -->
+<section class="dial" id="dial">
+  <div class="bg" id="dialBg"><img src="/newsamples/img/meridian/dial.webp" width="1800" height="1200" alt="Black and white close-up of a minimal dial with polished baton indices" loading="lazy"></div>
+  <div class="shade"></div>
+  <div class="q"><span class="mono">04 · The dial</span><blockquote>Twelve indices. Each one polished by hand, <em>for an afternoon.</em></blockquote><p>Our dials are made two valleys over, by a workshop of four. We send the indices back if we can see the brush in them.</p></div>
+</section>
+
+<!-- ================= ATELIER ================= -->
+<section class="atelier" id="atelier">
+  <div class="at-photos">
+    <div class="a1"><img class="par" data-par="-0.06" src="/newsamples/img/meridian/atelier-1.webp" width="1400" height="1050" alt="A watchmaker wearing a loupe examines a movement at the bench" loading="lazy"></div>
+    <div class="a2"><img class="par" data-par="0.05" src="/newsamples/img/meridian/atelier-2.webp" width="900" height="1200" alt="Hands holding a fine screwdriver over a movement" loading="lazy"></div>
+  </div>
+  <div class="at-copy">
+    <span class="mono">05 · The atelier</span>
+    <h2>One watch, <span class="it">one pair of hands.</span></h2>
+    <p>There is no assembly line at Meridian. A watch is given to one of our watchmakers on its first day, and it does not leave their bench until it leaves the house.</p>
+    <div class="steps">
+      <div class="step"><span class="n">i.</span><div><h4>Finishing</h4><p>Bridges bevelled, Geneva stripes, black-polished screws. 140 hours of handwork.</p></div><span class="d">Weeks 1 to 5</span></div>
+      <div class="step"><span class="n">ii.</span><div><h4>Assembly</h4><p>186 components, assembled twice: once to test, once for good.</p></div><span class="d">Weeks 6 to 8</span></div>
+      <div class="step"><span class="n">iii.</span><div><h4>Timing &amp; signature</h4><p>21 days on the machine, then the watchmaker engraves their name under the balance.</p></div><span class="d">Weeks 9 to 11</span></div>
+    </div>
+  </div>
+</section>
+<div class="at-wide"><img class="par" data-par="0.08" src="/newsamples/img/meridian/atelier-3.webp" width="1800" height="1020" alt="A movement held in a brass movement holder on a blue tray" loading="lazy"><span class="cap mono">Calibre M.01 on the bench, week seven</span></div>
+
+<!-- ================= APPOINTMENT ================= -->
+<section class="appt" id="appointment">
+  <div class="bg"><img src="/newsamples/img/meridian/float.webp" width="2000" height="1299" alt="A watch movement floating in darkness" loading="lazy"></div>
+  <div class="in">
+    <div>
+      <span class="mono" style="color:var(--champ)">06 · Visit</span>
+      <h2 style="margin-top:18px">Your <span class="it">hour.</span></h2>
+      <p class="lede">See the watches, wind one, and meet the person who would build yours. Viewings last an hour and there is never more than one client in the room.</p>
+      <div class="salons">
+        <div><b>Atelier</b>Chemin des Places 4<br>1348 Le Brassus<br>Tue to Sat, 9:00 to 17:00</div>
+        <div><b>Salon</b>Rue du Rhône 48<br>1204 Genève<br>Mon to Sat, 10:00 to 18:30</div>
+      </div>
+    </div>
+    <div class="book" id="book">
+      <h3>Choose an hour</h3>
+      <span class="lbl">Where</span>
+      <div class="chips" id="where"><button class="chip" aria-pressed="true" data-v="Le Brassus">Le Brassus atelier</button><button class="chip" aria-pressed="false" data-v="Genève">Geneva salon</button><button class="chip" aria-pressed="false" data-v="video">By video</button></div>
+      <span class="lbl">Day</span>
+      <div class="chips" id="days"></div>
+      <span class="lbl">Hour</span>
+      <div class="chips" id="hours"><button class="chip" aria-pressed="false">10:00</button><button class="chip" aria-pressed="true">11:00</button><button class="chip" aria-pressed="false">14:00</button><button class="chip" aria-pressed="false">15:00</button><button class="chip" aria-pressed="false">16:00</button></div>
+      <div class="sum"><span id="sum">Le Brassus, <em>11:00</em></span><button class="btn fill" id="req" type="button">Request this hour <i></i></button></div>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="cols">
+    <div><b>Meridian SA</b><p>An independent manufacture in the Vallée de Joux. One calibre, five references, fewer than three hundred watches a year.</p></div>
+    <div><b>Watches</b><a href="#collection">Collection</a><br><a href="#anatomy">Calibre M.01</a><br><a href="#collection">Pièce unique</a></div>
+    <div><b>House</b><a href="#atelier">Atelier</a><br><a href="#dial">Dials</a><br><a href="#appointment">Visit</a></div>
+    <div><b>Contact</b><a href="mailto:atelier@meridian-watches.ch">atelier@meridian-watches.ch</a><br><a href="tel:+41218450000">+41 21 845 00 00</a></div>
+  </div>
+  <div class="word"><span id="word">Meridian</span></div>
+  <div class="base"><span>© Meridian SA, Le Brassus</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM) document.documentElement.classList.add('rm');
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const eo = t => 1 - Math.pow(1 - t, 3);
+  let vh = innerHeight, vw = innerWidth, lastW = innerWidth, dirty = true;
+  const setVH = () => document.documentElement.style.setProperty('--vh', (vh / 100) + 'px');
+  setVH();
+  const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+
+  /* ---------- live clock with 4 Hz beat ---------- */
+  const clk = $('#clk'), beats = $$('#beats i');
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  let lastS = '', lastB = -1;
+  function tick() {
+    const now = Date.now(), s = fmt.format(now);
+    if (s !== lastS) { clk.textContent = s; lastS = s; }
+    const b = Math.floor((now % 1000) / 125);
+    if (b !== lastB) { if (lastB >= 0) beats[lastB].classList.remove('on'); beats[b].classList.add('on'); lastB = b; }
+  }
+  tick(); setInterval(tick, 62);
+
+  /* ---------- words light up ---------- */
+  const words = $('#words');
+  (function split() {
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+            else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s); }
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.classList.contains('pill')) walk(n);
+      });
+    };
+    walk(words);
+  })();
+  const wItems = [...words.querySelectorAll('.w, .pill')];
+  let wTop = 0, wH = 0, wLit = -1;
+
+  /* ---------- stage registry ---------- */
+  const stages = {};
+  $$('[data-stage]').forEach(el => stages[el.dataset.stage] = { el, top: 0, h: 0, p: 0, cur: 0 });
+
+  /* hero */
+  const hero = stages.hero, hPhoto = $('#hPhoto'), hDark = $('#hDark'), hCopy = $('#hCopy'), hSecond = $('#hSecond');
+  hero.el.__refreshStop = () => { hero.el.dataset.stopY = Math.round(absTop(hero.el) + hero.el.offsetHeight - innerHeight); };
+  hero.render = p => {
+    const k = eio(seg(p, 0, .9));
+    hPhoto.style.transform = `scale(${1 + k * .55})`;
+    hDark.style.opacity = (k * .42).toFixed(3);
+    const out = seg(p, .05, .45);
+    hCopy.style.opacity = (1 - out).toFixed(3);
+    hCopy.style.transform = `translate3d(0,${(vw > 700 ? -46 : 0)}%,0) translate3d(0,${-out * 60}px,0)`;
+    const inn = eo(seg(p, .45, .88));
+    hSecond.style.opacity = inn.toFixed(3);
+    hSecond.style.transform = `translate3d(0,${(1 - inn) * 40}px,0)`;
+  };
+
+  /* anatomy loupe */
+  const an = stages.anatomy, aBase = $('#aBase'), loupe = $('#loupe'), lens = $('#lens'), lensImg = $('#lensImg'), lscale = $('#lscale'), lmag = $('#lmag');
+  const cards = $$('#cards .card'), aN = $('#aN'), aTicks = $$('#aTicks i');
+  const PTS = [[.27, .62], [.575, .36], [.482, .685], [.715, .482], [.867, .507]];
+  const IW = 2400, IH = 1480, MAG = 2.5;
+  let A = {};
+  function measureAnatomy() {
+    const W = vw, H = vh, phone = W <= 700;
+    let dw, dh, ox, oy;
+    if (phone) { dh = H * .44; dw = dh * IW / IH; oy = H * .2; ox = 0; }
+    else { const s = Math.max(W / IW, H / IH); dw = IW * s; dh = IH * s; ox = (W - dw) / 2; oy = (H - dh) / 2; }
+    const R = phone ? Math.round(W * .25) : Math.round(Math.min(W, H) * .2);
+    aBase.style.width = dw + 'px'; aBase.style.height = dh + 'px';
+    lens.style.width = lens.style.height = 2 * R + 'px'; lens.style.left = lens.style.top = -R + 'px';
+    lscale.style.width = lscale.style.height = 2 * R + 28 + 'px'; lscale.style.left = lscale.style.top = -R - 14 + 'px';
+    lmag.style.left = (-R * .72) + 'px'; lmag.style.top = (-R - 44) + 'px';
+    lensImg.style.width = dw * MAG + 'px'; lensImg.style.height = dh * MAG + 'px';
+    const cw = phone ? W - 32 : 340;
+    cards.forEach(c => { c.style.width = phone ? cw + 'px' : '340px'; });
+    A = { W, H, phone, dw, dh, ox, oy, R, cw };
+    // card heights
+    A.ch = cards.map(c => c.offsetHeight);
+  }
+  an.render = p => {
+    const { W, H, phone, dw, dh, ox, oy, R } = A; if (!dw) return;
+    const n = PTS.length;
+    const t = clamp(p * (n - 1 + .7) - .35, 0, n - 1);
+    const i0 = Math.floor(t), f = t - i0, i1 = Math.min(n - 1, i0 + 1);
+    const e = eio(seg(f, .32, .78));
+    const px = PTS[i0][0] + (PTS[i1][0] - PTS[i0][0]) * e, py = PTS[i0][1] + (PTS[i1][1] - PTS[i0][1]) * e;
+    let tx = 0;
+    let X = ox + px * dw, Y = oy + py * dh;
+    if (phone) { tx = clamp(W / 2 - X, W - dw, 0); X += tx; }
+    aBase.style.transform = `translate3d(${ox + tx}px,${oy}px,0)`;
+    loupe.style.transform = `translate3d(${X}px,${Y}px,0)`;
+    lensImg.style.transform = `translate3d(${R - px * dw * MAG}px,${R - py * dh * MAG}px,0)`;
+    const tv = i0 + e;
+    const act = Math.round(tv);
+    cards.forEach((c, i) => {
+      const d = Math.abs(tv - i), o = clamp(1 - d * 2.6);
+      c.style.opacity = o.toFixed(3);
+      if (o <= 0) return;
+      const lead = c.firstElementChild;
+      if (phone) {
+        c.style.transform = `translate3d(${(W - A.cw) / 2}px,${oy + dh + 18 + (1 - o) * 16}px,0)`;
+        lead.style.display = 'none';
+      } else {
+        const P = PTS[i], cx = ox + P[0] * dw, cy = oy + P[1] * dh;
+        const right = P[0] < .62, gap = 56;
+        const cardX = right ? cx + R + gap : cx - R - gap - 340;
+        const cardY = clamp(cy - 70, 190, H - A.ch[i] - 40);
+        c.style.transform = `translate3d(${cardX + (1 - o) * (right ? 24 : -24)}px,${cardY}px,0)`;
+        lead.style.display = 'block';
+        lead.style.width = (gap - 12) + 'px';
+        lead.style.left = right ? (-gap + 4) + 'px' : (340 + 8) + 'px';
+        lead.style.top = (cy - cardY) + 'px';
+      }
+    });
+    if (act !== A.act) { A.act = act; aN.innerHTML = String(act + 1).padStart(2, '0') + '<em> / 05</em>'; aTicks.forEach((k, i) => k.classList.toggle('on', i <= act)); }
+  };
+
+  /* collection reel */
+  const col = stages.collection, cTrack = $('#cTrack'), cBar = $('#cBar');
+  let cDist = 0;
+  function measureCollection() {
+    if (vw <= 700 || RM) { col.el.style.height = ''; cTrack.style.transform = ''; cDist = 0; return; }
+    cDist = Math.max(0, cTrack.scrollWidth - vw);
+    col.el.style.height = (cDist + vh * 1.15) + 'px';
+  }
+  col.render = p => {
+    if (!cDist) return;
+    const k = seg(p, .04, .96);
+    cTrack.style.transform = `translate3d(${-k * cDist}px,0,0)`;
+    cBar.style.transform = `scaleX(${k})`;
+  };
+
+  /* parallax bits */
+  const pars = $$('.par').map(el => ({ el, k: +el.dataset.par, top: 0, h: 0 }));
+  const dialBg = $('#dialBg'), dialSec = $('#dial'); let dialTop = 0, dialH = 0;
+
+  /* fit footer word */
+  const word = $('#word');
+  function fitWord() { const box = word.parentElement; box.style.fontSize = '100px'; const w = word.offsetWidth; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / w, 420) + 'px'; }
+
+  const beat = $('.beat'), hImg = $('#hPhoto img');
+  function placeBeat() {
+    const phone = vw <= 700, iw = phone ? 900 : 2200, ih = phone ? 1569 : 1457, jx = phone ? .4167 : .345, jy = .40, posX = phone ? .5 : .34, posY = phone ? .33 : .40;
+    const s = Math.max(vw / iw, vh / ih), dw = iw * s, dh = ih * s, X = (vw - dw) * posX + jx * dw, Y = (vh - dh) * posY + jy * dh;
+    beat.style.left = X + 'px'; beat.style.top = Y + 'px'; hPhoto.style.transformOrigin = `${X}px ${Y}px`;
+  }
+  function measure() {
+    placeBeat();
+    if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; setVH(); }
+    vw = innerWidth;
+    measureCollection();
+    Object.values(stages).forEach(s => { s.top = absTop(s.el); s.h = s.el.offsetHeight; });
+    measureAnatomy();
+    wTop = absTop(words); wH = words.offsetHeight;
+    pars.forEach(o => { o.top = absTop(o.el.parentElement); o.h = o.el.parentElement.offsetHeight; });
+    dialTop = absTop(dialSec); dialH = dialSec.offsetHeight;
+    fitWord();
+    hero.el.__refreshStop();
+    dirty = true;
+  }
+
+  const hd = $('#hd'); let solid = null;
+  function frame() {
+    const y = scrollY;
+    let moving = false;
+    if (!RM) for (const k in stages) {
+      const s = stages[k];
+      const p = clamp((y - s.top) / Math.max(1, s.h - vh));
+      const vis = y + vh > s.top - 50 && y < s.top + s.h + 50;
+      if (!vis && !dirty) { s.cur = p; continue; }
+      const prev = s.cur;
+      s.cur = coarse ? p : s.cur + (p - s.cur) * .14;
+      if (Math.abs(p - s.cur) < 1e-4) s.cur = p; else moving = true;
+      if (dirty || prev !== s.cur) s.render && s.render(s.cur);
+    }
+    // words
+    if (!RM) {
+      const wp = clamp((y + vh * .78 - wTop) / (wH + vh * .1));
+      const lit = Math.floor(wp * wItems.length);
+      if (lit !== wLit) { wItems.forEach((w, i) => w.classList.toggle('on', i < lit)); wLit = lit; }
+      for (const o of pars) { if (y + vh > o.top && y < o.top + o.h) { const c = (y + vh - o.top) / (vh + o.h) - .5; o.el.style.transform = `translate3d(0,${c * o.k * 100 * 2}%,0) scale(1.06)`; } }
+      if (y + vh > dialTop && y < dialTop + dialH) { const c = (y + vh - dialTop) / (vh + dialH) - .5; dialBg.style.transform = `translate3d(0,${c * -14}%,0)`; }
+    }
+    const sol = y > vh * .6;
+    if (sol !== solid) { hd.classList.toggle('solid', sol); solid = sol; }
+    dirty = false;
+    lastY = y;
+    if (moving) raf = requestAnimationFrame(frame); else raf = 0;
+  }
+  let raf = 0, lastY = -1;
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', kick, { passive: true });
+  new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+  addEventListener('resize', () => { measure(); kick(); });
+  document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
+  addEventListener('load', () => { measure(); kick(); });
+  measure(); kick();
+  if (RM) { an.render(0); }
+
+  /* ---------- appointment picker ---------- */
+  const days = $('#days');
+  const dfmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  let d = new Date(); let added = 0;
+  while (added < 5) { d = new Date(d.getTime() + 864e5); if (d.getDay() === 0) continue; const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.setAttribute('aria-pressed', added === 1 ? 'true' : 'false'); const parts = dfmt.format(d).split(' '); b.innerHTML = `<small>${parts[0].replace(',', '')}</small>${parts.slice(1).join(' ')}`; b.dataset.v = parts.slice(1).join(' '); days.appendChild(b); added++; }
+  const sum = $('#sum'), ok = $('#ok');
+  const pick = id => [...document.querySelectorAll(id + ' .chip')].find(c => c.getAttribute('aria-pressed') === 'true');
+  function update() {
+    const w = pick('#where'), dd = pick('#days'), h = pick('#hours');
+    sum.innerHTML = `${w.dataset.v === 'video' ? 'By video' : w.dataset.v}, ${dd ? dd.dataset.v : ''} <em>${h ? h.textContent : ''}</em>`;
+    ok.textContent = '';
+  }
+  ['#where', '#days', '#hours'].forEach(id => $(id).addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    $(id).querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false')); update();
+  }));
+  update();
+  $('#req').addEventListener('click', () => { ok.textContent = 'Held for you. Our concierge will confirm by email within the day.'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ostra, Cambados | A tasting menu timed to the tide</title>
+<meta name="description" content="Ostra is a twenty-two seat seafood restaurant on the Ría de Arousa in Cambados, Galicia. One sitting a night, six courses timed to the flood tide, everything caught within forty kilometres.">
+<meta name="theme-color" content="#08131c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308131c'/%3E%3Cpath d='M10 36c6-6 12 6 18 0s12 6 18 0 8-2 8-2' fill='none' stroke='%23ece5d8' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='20' r='5' fill='%23ff6b4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,50..100;1,9..144,300..600,50..100&family=Familjen+Grotesk:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/ostra/oyster.webp">
+<style>
+:root{
+  --ink:#08131c;--ink2:#0b1a26;--deep:#0e2231;--pearl:#ece5d8;--pearl2:#ddd4c3;--oyster:#a9a293;--coral:#ff6b4a;
+  --mute:rgba(236,229,216,.66);--faint:rgba(236,229,216,.36);--line:rgba(236,229,216,.16);
+  --serif:"Fraunces",Georgia,serif;--sans:"Familjen Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.2vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--pearl);-webkit-text-size-adjust:100%}
+body{background:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144}
+.it{font-style:italic}
+.co{color:var(--coral)}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px var(--gut);transition:background .5s,padding .5s}
+.hd.solid{background:rgba(8,19,28,.94);padding-top:12px;padding-bottom:12px}
+.logo{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.01em;font-variation-settings:"SOFT" 100,"opsz" 144;display:flex;align-items:baseline;gap:12px}
+.logo small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.nav{display:flex;gap:30px}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a:hover{color:var(--pearl)}
+.pillbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:13px 20px;border-radius:999px;background:var(--coral);color:#1a0b06;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.pillbtn:hover{transform:translateY(-2px);background:#ff8466}
+.pillbtn.ghost{background:transparent;color:var(--pearl);box-shadow:inset 0 0 0 1px rgba(236,229,216,.4)}
+.pillbtn.ghost:hover{background:rgba(236,229,216,.08)}
+.pillbtn .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:calc(var(--vh,1vh)*100);overflow:hidden}
+
+/* ---------- HERO ---------- */
+#hero{height:190vh}
+#hero .pin{background:radial-gradient(90% 70% at 50% 40%,#10283a 0%,#0a1b28 45%,var(--ink) 100%)}
+#caustic{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2s}
+#caustic.on{opacity:1}
+.h-word{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-weight:300;font-size:min(33vw,58vh);line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--pearl);white-space:nowrap;pointer-events:none}
+.h-word span{display:inline-block;will-change:transform,opacity}
+.h-word .in{display:inline-block;animation:wordIn 1.8s cubic-bezier(.16,.8,.2,1) both}
+.h-word span:nth-child(2) .in{animation-delay:.07s}.h-word span:nth-child(3) .in{animation-delay:.14s}.h-word span:nth-child(4) .in{animation-delay:.21s}.h-word span:nth-child(5) .in{animation-delay:.28s}
+@keyframes wordIn{from{opacity:0;transform:translateY(.18em)}to{opacity:1;transform:none}}
+.h-oyster{position:absolute;left:50%;top:58%;width:min(50vw,82vh);margin-left:calc(min(50vw,82vh) / -2);will-change:transform}
+.h-oyster .float{animation:bob 7s ease-in-out infinite}
+.h-oyster img{width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:oyIn 2.2s .2s cubic-bezier(.16,.8,.2,1) both}
+@keyframes oyIn{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(-1.2%) rotate(-.6deg)}50%{transform:translateY(1.2%) rotate(.6deg)}}
+.h-copy{position:absolute;left:var(--gut);bottom:42px;max-width:min(560px,44vw);animation:fade 1.6s .7s both}
+.h-copy .mono{color:var(--coral);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.h-copy .mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.h-copy h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,3.9vw,66px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.h-copy h1 em{font-weight:400}
+.h-copy .ctas{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.tide{position:absolute;right:var(--gut);bottom:42px;width:300px;animation:fade 1.6s .9s both}
+.tide .row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:9px 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tide .row b{font-weight:400;color:var(--pearl)}
+.tide svg{display:block;width:100%;height:46px;margin-bottom:6px;overflow:visible}
+.tide .now{fill:var(--coral)}
+.tide .cap{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:10px;display:block}
+.h-tag{position:absolute;right:var(--gut);top:110px;text-align:right;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.8;animation:fade 1.6s 1s both}
+.h-tag b{color:var(--pearl);font-weight:400}
+.h-left{position:absolute;left:var(--gut);top:110px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.8;animation:fade 1.6s 1s both}
+.h-left b{color:var(--pearl);font-weight:400}
+
+/* wave edges */
+.edge{position:absolute;left:0;bottom:100%;width:100%;height:56px;overflow:hidden;pointer-events:none}
+.edge svg{position:absolute;left:0;bottom:-1px;width:200%;height:100%;animation:drift 11s linear infinite}
+.edge.b svg{animation-duration:17s;animation-direction:reverse;opacity:.5}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* ---------- MANIFESTO (pearl) ---------- */
+.pearl{position:relative;z-index:5;background:var(--pearl);color:var(--ink);margin-top:-1px}
+.pearl .edge svg path{fill:var(--pearl)}
+.manifesto{padding:16vh var(--gut) 14vh;max-width:1400px;margin:0 auto}
+.manifesto .mono{color:#b0432b;margin-bottom:36px;display:block}
+.words{font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(30px,3.9vw,62px);line-height:1.14;letter-spacing:-.018em}
+.words .w{opacity:.14;transition:opacity .45s}
+.words .w.on{opacity:1}
+.words em{font-style:italic;color:#c2452a}
+.pill{display:inline-block;height:.74em;width:1.66em;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .05em;opacity:.2;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transform:scale(.8)}
+.pill.on{opacity:1;transform:none}
+.pill img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10vh;border-top:1px solid rgba(8,19,28,.18);padding-top:26px}
+.facts div{font-size:15px;color:rgba(8,19,28,.68)}
+.facts b{display:block;font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(40px,4vw,68px);line-height:1;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+
+/* ---------- TIDE MENU ---------- */
+#menu{background:var(--ink)}
+.panel{position:absolute;inset:0;will-change:transform}
+.panel .clip{position:absolute;inset:0;overflow:hidden}
+.panel .content{position:absolute;inset:0;will-change:transform}
+.panel .edge{height:70px}
+.panel .edge svg{animation-duration:9s}
+.panel .edge .foam{fill:none;stroke:rgba(236,229,216,.4);stroke-width:1.4}
+.course{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:0 var(--gut) 0 calc(var(--gut) + 110px);gap:5vw}
+.plate{position:relative;width:min(64vh,40vw);aspect-ratio:1;justify-self:center}
+.plate .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5);will-change:transform}
+.plate .disc img{width:100%;height:100%;object-fit:cover}
+.plate .ring{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(236,229,216,.18)}
+.plate .orbit{position:absolute;inset:-46px;border-radius:50%;pointer-events:none}
+.plate .orbit span{position:absolute;left:50%;top:0;transform-origin:0 calc(min(64vh,40vw) / 2 + 46px);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--faint)}
+.plate .num{position:absolute;left:-6%;top:-4%;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(70px,9vw,150px);line-height:1;color:var(--pearl);font-variation-settings:"SOFT" 100,"opsz" 144;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.ctext{max-width:520px}
+.ctext .when{display:flex;gap:16px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.ctext .when i{width:28px;height:1px;background:var(--coral)}
+.ctext h3{font-family:var(--serif);font-weight:300;font-size:clamp(54px,6vw,104px);line-height:1;letter-spacing:-.025em;margin:18px 0 6px;font-variation-settings:"SOFT" 100,"opsz" 144}
+.ctext .en{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(20px,1.7vw,28px);color:var(--pearl2);line-height:1.3}
+.ctext p{color:var(--mute);margin-top:20px;max-width:440px}
+.ctext .src{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.ctext .src div{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.ctext .src b{display:block;color:var(--pearl);font-weight:400;margin-top:4px}
+.m-head{position:absolute;left:calc(var(--gut) + 110px);right:var(--gut);top:96px;display:flex;justify-content:space-between;align-items:baseline;z-index:20;pointer-events:none}
+.m-head h2{font-family:var(--serif);font-weight:300;font-size:22px;font-variation-settings:"SOFT" 100,"opsz" 144}
+.m-head h2 em{color:var(--coral)}
+.m-head .mono{color:var(--mute)}
+.gauge{position:absolute;left:var(--gut);top:150px;bottom:60px;width:70px;z-index:20}
+.gauge .scale{position:absolute;left:0;top:0;bottom:0;width:100%}
+.gauge .tick{position:absolute;left:0;height:1px;background:rgba(236,229,216,.28)}
+.gauge .tick.mj{background:rgba(236,229,216,.6)}
+.gauge .tick span{position:absolute;left:30px;top:-7px;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em}
+.gauge .water{position:absolute;left:0;bottom:0;width:18px;height:100%;background:linear-gradient(180deg,rgba(255,107,74,.9),rgba(255,107,74,.25));transform-origin:50% 100%;transform:scaleY(.2);will-change:transform}
+.gauge .mark{position:absolute;left:0;bottom:0;width:100%;will-change:transform}
+.gauge .mark i{position:absolute;left:0;bottom:0;width:26px;height:2px;background:var(--coral)}
+.gauge .mark b{position:absolute;left:30px;bottom:-9px;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--pearl);background:var(--ink);padding:1px 4px;white-space:nowrap}
+.gauge .lbl{position:absolute;left:0;top:-30px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--coral);text-transform:uppercase;white-space:nowrap}
+.m-foot{position:absolute;left:calc(var(--gut) + 110px);right:var(--gut);bottom:26px;display:flex;justify-content:space-between;z-index:20;color:var(--faint);pointer-events:none}
+.dots{display:flex;gap:8px}
+.dots i{width:7px;height:7px;border-radius:50%;border:1px solid rgba(236,229,216,.4)}
+.dots i.on{background:var(--coral);border-color:var(--coral)}
+
+/* ---------- SOURCE ---------- */
+.source{position:relative;padding:20vh var(--gut) 18vh;max-width:1500px;margin:0 auto}
+.source .top{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}
+.source .mono{color:var(--coral)}
+.source h2{font-family:var(--serif);font-weight:300;font-size:clamp(52px,6.4vw,112px);line-height:.98;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;margin-top:16px}
+.source h2 em{color:var(--coral)}
+.source .top p{color:var(--mute);font-size:18px;max-width:520px}
+.prow{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:2.4vw;margin-top:12vh;align-items:start}
+.prow figure{position:relative}
+.prow .ph{overflow:hidden;border-radius:4px}
+.prow .ph img{width:100%;height:100%;object-fit:cover}
+.prow .f1 .ph{aspect-ratio:2/3}
+.prow .f2 .ph{aspect-ratio:4/3;margin-top:14vh}
+.prow .f3 .ph{aspect-ratio:2/3;margin-top:5vh}
+.prow figcaption{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:10px}
+.prow figcaption b{color:var(--pearl);font-weight:400}
+.par{will-change:transform}
+.chef{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:16vh;align-items:center}
+.chef blockquote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(30px,3vw,50px);line-height:1.16;letter-spacing:-.015em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.chef .who{margin-top:24px;color:var(--mute)}
+.chef .who b{color:var(--pearl);font-weight:500}
+.chef ul{list-style:none;border-top:1px solid var(--line)}
+.chef li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.chef li b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pearl);white-space:nowrap}
+
+/* ---------- ROOM ---------- */
+.room{position:relative;height:110vh;overflow:hidden}
+.room .bg{position:absolute;left:0;right:0;top:-8%;height:116%;will-change:transform}
+.room .bg img{width:100%;height:100%;object-fit:cover}
+.room .shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(8,19,28,.1) 22%,rgba(8,19,28,.1) 60%,rgba(8,19,28,.92) 100%)}
+.room .txt{position:absolute;left:var(--gut);right:var(--gut);bottom:10vh;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.room h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,6vw,104px);line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;max-width:900px}
+.room h2 em{color:var(--coral)}
+.room p{color:var(--mute);max-width:360px}
+
+/* ---------- RESERVE ---------- */
+.reserve{position:relative;background:var(--deep);z-index:5}
+.reserve .edge svg path{fill:var(--deep)}
+.reserve .in{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:16vh var(--gut) 14vh;max-width:1500px;margin:0 auto}
+.reserve .mono.k{color:var(--coral)}
+.reserve h2{font-family:var(--serif);font-weight:300;font-size:clamp(60px,7.6vw,132px);line-height:.96;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;margin-top:16px}
+.reserve h2 em{color:var(--coral)}
+.reserve .lede{color:var(--mute);max-width:440px;margin-top:24px;font-size:17px}
+.hours{margin-top:40px;border-top:1px solid var(--line);max-width:520px}
+.hours div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours div span:first-child{color:var(--mute)}
+.hours .closed{color:var(--faint)}
+.addr{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:520px;font-size:15px;color:var(--mute);line-height:1.7}
+.addr b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.bookcard{background:var(--pearl);color:var(--ink);border-radius:18px;padding:36px;align-self:start;position:relative;overflow:hidden}
+.bookcard h3{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1.05;font-variation-settings:"SOFT" 100,"opsz" 144}
+.bookcard .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(8,19,28,.55);margin:26px 0 12px}
+.stepper{display:flex;align-items:center;gap:18px}
+.stepper button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(8,19,28,.3);font-size:22px;line-height:1;transition:background .3s,color .3s}
+.stepper button:hover{background:var(--ink);color:var(--pearl)}
+.odo{display:inline-flex;font-family:var(--serif);font-size:56px;line-height:1;height:1em;overflow:hidden;font-variant-numeric:tabular-nums;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:300}
+.odo .col{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.odo .col span{height:1em;display:block}
+.stepper .g{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(8,19,28,.6)}
+.dchips{display:flex;gap:8px;flex-wrap:wrap}
+.dchip{padding:10px 13px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(8,19,28,.2);font-family:var(--mono);font-size:12px;text-align:center;min-width:62px;transition:background .3s,color .3s}
+.dchip small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.dchip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.dchip[aria-pressed=true]{background:var(--ink);color:var(--pearl);box-shadow:none}
+.total{margin-top:28px;padding-top:20px;border-top:1px solid rgba(8,19,28,.15);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.total .t{font-family:var(--serif);font-size:24px;font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144}
+.total .t small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(8,19,28,.55);margin-top:4px}
+.bookcard .ok{margin-top:14px;min-height:22px;color:#b0432b;font-size:14px}
+
+/* ---------- FOOTER ---------- */
+.ft{position:relative;overflow:hidden;background:var(--ink)}
+.ft .bg{position:absolute;inset:0;opacity:.55}
+.ft .bg img{width:100%;height:100%;object-fit:cover;animation:breathe 18s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-2%)}}
+.ft .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--deep),rgba(8,19,28,.3) 40%,rgba(8,19,28,.7))}
+.ft .in{position:relative;padding:14vh var(--gut) 24px}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;font-size:15px;color:var(--mute);line-height:1.9}
+.ft .cols b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+.ft .cols p{max-width:360px}
+.ft .word{text-align:center;margin-top:10vh;font-family:var(--serif);font-weight:300;line-height:1.04;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;white-space:nowrap;font-size:30vw}
+.ft .word span{display:inline-block}
+.ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.ft .base a:hover{color:var(--coral)}
+
+/* ---------- PHONE ---------- */
+@media (max-width:760px){
+  .nav{display:none}
+  .hd{padding:14px var(--gut)}
+  .logo{font-size:24px}.logo small{display:none}
+  .pillbtn{padding:11px 16px;font-size:10px}
+  #hero{height:170vh}
+  .h-word{top:31%;font-size:34vw}
+  .h-oyster{top:36%;width:96vw;margin-left:-48vw}
+  .h-left{top:76px;font-size:9.5px}
+  .h-tag{display:none}
+  .h-copy{max-width:none;right:var(--gut);bottom:118px}
+  .h-copy .mono{font-size:10px;margin-bottom:12px}
+  .h-copy h1{font-size:clamp(36px,10.6vw,48px)}
+  .h-copy .ctas{margin-top:20px}
+  .tide{left:var(--gut);right:var(--gut);width:auto;bottom:20px}
+  .tide svg,.tide .cap{display:none}
+  .tide .row:nth-of-type(n+3){display:none}
+  .tide .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  .manifesto{padding:12vh var(--gut) 10vh}
+  .words{font-size:clamp(28px,8.2vw,36px);line-height:1.2}
+  .facts{grid-template-columns:1fr 1fr;gap:26px 18px;margin-top:8vh}
+  .facts div:last-child{grid-column:1/-1}
+  .course{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;padding:132px var(--gut) 0;gap:30px}
+  .plate{width:min(70vw,40vh);justify-self:center}
+  .plate .orbit{display:none}
+  .plate .ring{inset:-10px}
+  .plate .num{left:-14%;top:-8%;font-size:64px}
+  .ctext h3{font-size:clamp(44px,13vw,60px);margin:12px 0 4px}
+  .ctext .en{font-size:19px}
+  .ctext p{font-size:14.5px;margin-top:12px;line-height:1.5}
+  .ctext .src{margin-top:14px;padding-top:12px;gap:18px}
+  .m-head{left:var(--gut);top:70px}
+  .m-head h2{font-size:18px}
+  .m-head .mono{font-size:9.5px}
+  .gauge{left:auto;right:var(--gut);top:118px;bottom:auto;height:calc(min(70vw,40vh) + 10px);width:36px}
+  .gauge .tick span{display:none}
+  .gauge .lbl{display:none}
+  .gauge .water{width:4px;left:auto;right:0}
+  .gauge .tick{left:auto;right:0;width:10px!important}
+  .gauge .tick.mj{width:16px!important}
+  .gauge .mark i{left:auto;right:0;width:20px}
+  .gauge .mark b{left:auto;right:24px;font-size:11px}
+  .m-foot{left:var(--gut);bottom:18px}
+  .m-foot .hint{display:none}
+  .source{padding:14vh var(--gut) 12vh}
+  .source .top{grid-template-columns:1fr;gap:24px}
+  .source .top p{font-size:16px}
+  .prow{grid-template-columns:1fr 1fr;gap:12px;margin-top:8vh}
+  .prow .f2{grid-column:1/-1;order:-1}
+  .prow .f2 .ph{margin-top:0}
+  .prow .f3 .ph{margin-top:10vh}
+  .chef{grid-template-columns:1fr;gap:40px;margin-top:12vh}
+  .room{height:90vh}
+  .room .txt{flex-direction:column;align-items:flex-start;gap:16px;bottom:7vh}
+  .reserve .in{grid-template-columns:1fr;padding:12vh var(--gut) 10vh;gap:48px}
+  .bookcard{padding:26px 20px}
+  .addr{grid-template-columns:1fr 1fr;gap:16px}
+  .ft .cols{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .ft .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:1100px) and (min-width:761px){.nav{display:none}.tide{width:250px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.rm .words .w,html.rm .pill{opacity:1;transform:none}
+html.rm #hero{height:100vh}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="wv" d="M0 40 C 60 20, 120 20, 180 40 S 300 60, 360 40 S 480 20, 540 40 S 660 60, 720 40 S 840 20, 900 40 S 1020 60, 1080 40 S 1200 20, 1260 40 S 1380 60, 1440 40 V 80 H 0 Z"/>
+    <path id="wvf" d="M0 40 C 60 20, 120 20, 180 40 S 300 60, 360 40 S 480 20, 540 40 S 660 60, 720 40 S 840 20, 900 40 S 1020 60, 1080 40 S 1200 20, 1260 40 S 1380 60, 1440 40"/>
+  </defs>
+</svg>
+
+<header class="hd" id="hd">
+  <a class="logo" href="#hero">Ostra<small>Cambados · Ría de Arousa</small></a>
+  <nav class="nav"><a href="#menu">Tide menu</a><a href="#source">The boats</a><a href="#room">The room</a><a href="#reserve">Hours</a></nav>
+  <a class="pillbtn" href="#reserve"><span class="dot"></span>Reserve</a>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="stage" id="hero" data-stage="hero">
+  <div class="pin">
+    <canvas id="caustic" aria-hidden="true"></canvas>
+    <div class="h-word" id="hWord" aria-hidden="true"><span><i class="in">O</i></span><span><i class="in">s</i></span><span><i class="in">t</i></span><span><i class="in">r</i></span><span><i class="in">a</i></span></div>
+    <div class="h-oyster" id="hOy"><div class="float"><img src="/newsamples/img/ostra/oyster.webp" width="1400" height="1096" alt="A freshly opened Arousa oyster, pearl white, on dark water" fetchpriority="high"></div></div>
+    <div class="h-left">Rúa do Peirao 7, Cambados<br><b>42.51° N · 8.81° W</b></div>
+    <div class="h-tag">Winter tide menu<br><b>Six courses · €165</b></div>
+    <div class="h-copy" id="hCopy">
+      <span class="mono">Seafood restaurant on the Ría de Arousa</span>
+      <h1>Dinner is served on <em class="it co">the tide.</em></h1>
+      <div class="ctas"><a class="pillbtn" href="#reserve"><span class="dot"></span>Reserve a table</a><a class="pillbtn ghost" href="#menu">See tonight's menu</a></div>
+    </div>
+    <div class="tide" id="tide">
+      <span class="cap">The ría tonight · live</span>
+      <svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path id="tCurve" d="" fill="none" stroke="rgba(236,229,216,.5)" stroke-width="1.2"/><circle id="tNow" class="now" r="4" cx="0" cy="0"/></svg>
+      <div class="rows">
+        <div class="row"><span>Water</span><b id="tLvl">2.4 m</b></div>
+        <div class="row"><span>Tide</span><b id="tDir">Rising</b></div>
+        <div class="row"><span>Next high</span><b id="tHigh">21:47</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="pearl" id="about">
+  <div class="edge"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#wv"/><use href="#wv" x="1440"/></svg></div>
+  <div class="manifesto">
+    <span class="mono">01 · What the ría gives</span>
+    <p class="words" id="words">Every morning at six, Rosa Lojo takes her boat <span class="pill"><img src="/newsamples/img/ostra/pill-boat.webp" alt="" width="240" height="120" loading="lazy"></span> out of the harbour at O Grove. What she brings back by noon is what we cook that night: oysters <span class="pill"><img src="/newsamples/img/ostra/pill-oyster.webp" alt="" width="240" height="120" loading="lazy"></span> from the Arousa rafts, urchins <span class="pill"><img src="/newsamples/img/ostra/pill-urchin.webp" alt="" width="240" height="120" loading="lazy"></span> from the rocks off Ons, razor clams from the Carril sands. <em>Nothing travels further than forty kilometres.</em></p>
+    <div class="facts">
+      <div><b>40 km</b>The furthest any ingredient travels to our kitchen</div>
+      <div><b>22 seats</b>One room, one long window, facing the ría</div>
+      <div><b>One sitting</b>Each night at 20:30, timed to the flood tide</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIDE MENU (signature) ============ -->
+<section class="stage" id="menu" data-stage="menu">
+  <div class="pin" id="mPin">
+    <div class="m-head"><h2>The winter tide <em class="it">menu</em></h2><span class="mono">December to February · €165 · pairing €95</span></div>
+    <div class="gauge" id="gauge"><span class="lbl">Ría, metres</span><div class="scale" id="gScale"></div><div class="water" id="gWater"></div><div class="mark" id="gMark"><i></i><b id="gVal">1.2 m</b></div></div>
+    <div id="panels"></div>
+    <div class="m-foot"><div class="dots" id="mDots"></div><span class="mono hint">The last course lands at high water</span></div>
+  </div>
+</section>
+
+<!-- ============ SOURCE ============ -->
+<section class="source" id="source">
+  <div class="top">
+    <div><span class="mono">02 · The boats</span><h2>The menu is <em class="it">caught</em>, not written.</h2></div>
+    <p>We print the menu at four in the afternoon, after the boats are in. If the swell keeps Rosa in harbour, there is no urchin course, and we tell you so when you sit down.</p>
+  </div>
+  <div class="prow">
+    <figure class="f1"><div class="ph"><img class="par" data-par="-0.05" src="/newsamples/img/ostra/nets.webp" width="1000" height="1500" alt="Fishermen hauling nets through the shallows at dawn" loading="lazy"></div><figcaption><b>Dawn, Carril</b><span>06:10</span></figcaption></figure>
+    <figure class="f2"><div class="ph"><img class="par" data-par="0.04" src="/newsamples/img/ostra/boat.webp" width="1600" height="1200" alt="A small boat with two people on the still water of the ría" loading="lazy"></div><figcaption><b>Rosa's boat off O Grove</b><span>07:40</span></figcaption></figure>
+    <figure class="f3"><div class="ph"><img class="par" data-par="-0.07" src="/newsamples/img/ostra/chef.webp" width="1000" height="1500" alt="The chef plating a course with tweezers" loading="lazy"></div><figcaption><b>The pass, Ostra</b><span>21:20</span></figcaption></figure>
+  </div>
+  <div class="chef">
+    <div><blockquote>“I cook what came in on the morning tide, and I serve it before the evening one turns.”</blockquote><p class="who"><b>Xoán Mariño</b>, chef and owner, born two streets from the harbour</p></div>
+    <ul>
+      <li><span>Oysters</span><b>Arousa rafts · 3 km</b></li>
+      <li><span>Razor clams</span><b>Carril sands · 9 km</b></li>
+      <li><span>Sea urchin</span><b>Illa de Ons · 25 km</b></li>
+      <li><span>Line-caught fish</span><b>O Grove · 14 km</b></li>
+      <li><span>Salt</span><b>Arousa salt flats · 6 km</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ROOM ============ -->
+<section class="room" id="room">
+  <div class="bg" id="roomBg"><img src="/newsamples/img/ostra/room.webp" width="1800" height="1138" alt="The dining room at night, glasses set on dark tables beside a tall window" loading="lazy"></div>
+  <div class="shade"></div>
+  <div class="txt"><h2>Twenty-two seats and <em class="it">one window</em> onto the ría.</h2><p>A granite fisherman's house from 1887, a single sitting, and no music after the second course. You will hear the water.</p></div>
+</section>
+
+<!-- ============ RESERVE ============ -->
+<section class="reserve" id="reserve">
+  <div class="edge"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#wv"/><use href="#wv" x="1440"/></svg></div>
+  <div class="in">
+    <div>
+      <span class="mono k">03 · Reserve</span>
+      <h2>Book the <em class="it">tide.</em></h2>
+      <p class="lede">Tables open sixty days ahead, at noon. We hold a €50 deposit per guest, returned in full if you cancel forty-eight hours before.</p>
+      <div class="hours">
+        <div><span>Wednesday to Saturday</span><span>Dinner, 20:30</span></div>
+        <div><span>Sunday</span><span>Lunch, 13:30</span></div>
+        <div><span>Monday and Tuesday</span><span class="closed">Closed, we are at sea</span></div>
+      </div>
+      <div class="addr">
+        <div><b>Find us</b>Rúa do Peirao 7<br>36630 Cambados, Pontevedra</div>
+        <div><b>Talk to us</b><a href="tel:+34986542107">+34 986 54 21 07</a><br><a href="mailto:mesa@ostra.gal">mesa@ostra.gal</a></div>
+      </div>
+    </div>
+    <div class="bookcard">
+      <h3>A table for</h3>
+      <span class="lbl">Guests</span>
+      <div class="stepper"><button type="button" id="minus" aria-label="Fewer guests">−</button><span class="odo" id="odo" aria-live="polite"></span><button type="button" id="plus" aria-label="More guests">+</button><span class="g" id="gword">guests</span></div>
+      <span class="lbl">Evening</span>
+      <div class="dchips" id="dchips"></div>
+      <div class="total"><div class="t" id="tot">€330<small>Tasting menu, before wine</small></div><button class="pillbtn" type="button" id="reqT" style="color:#1a0b06"><span class="dot"></span>Request a table</button></div>
+      <p class="ok" id="okT" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="bg"><img src="/newsamples/img/ostra/water.webp" width="2000" height="1200" alt="" loading="lazy"></div>
+  <div class="in">
+    <div class="cols">
+      <div><b>Ostra</b><p>A seafood restaurant in a fisherman's house on the Ría de Arousa. One sitting a night, timed to the tide.</p></div>
+      <div><b>Eat</b><a href="#menu">Tide menu</a><br><a href="#reserve">Reserve</a></div>
+      <div><b>Visit</b><a href="#room">The room</a><br><a href="#source">The boats</a></div>
+      <div><b>Hello</b><a href="mailto:mesa@ostra.gal">mesa@ostra.gal</a><br>+34 986 54 21 07</div>
+    </div>
+    <div class="word"><span id="fword">Ostra</span></div>
+    <div class="base"><span>© Ostra, Cambados</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM) document.documentElement.classList.add('rm');
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const eo = t => 1 - Math.pow(1 - t, 3);
+  let vh = innerHeight, vw = innerWidth, lastW = innerWidth, dirty = true;
+  const setVH = () => document.documentElement.style.setProperty('--vh', (vh / 100) + 'px'); setVH();
+  const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const phone = () => vw <= 760;
+
+  /* ---------- live tide (semi-diurnal model for the ría) ---------- */
+  const PERIOD = 12.4206 * 3600e3, REF = Date.UTC(2026, 11, 9, 9, 12), MEAN = 2.15, AMP = 1.55;
+  const lvl = t => MEAN + AMP * Math.cos(2 * Math.PI * (t - REF) / PERIOD);
+  const tf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false });
+  function tide() {
+    const now = Date.now(), L = lvl(now), rising = lvl(now + 6e5) > L;
+    let k = Math.ceil((now - REF) / PERIOD); const nextHigh = REF + k * PERIOD;
+    $('#tLvl').textContent = L.toFixed(1) + ' m'; $('#tDir').textContent = rising ? 'Rising' : 'Falling'; $('#tHigh').textContent = tf.format(nextHigh);
+    const span = 14 * 3600e3, t0 = now - span * .35; let d = '';
+    for (let i = 0; i <= 60; i++) { const t = t0 + span * i / 60, x = i * 5, y = 40 - (lvl(t) - .5) / 3.4 * 36; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    $('#tCurve').setAttribute('d', d);
+    const c = $('#tNow'); c.setAttribute('cx', 300 * .35); c.setAttribute('cy', (40 - (L - .5) / 3.4 * 36).toFixed(1));
+  }
+  tide(); setInterval(tide, 60000);
+
+  /* ---------- caustics shader (abstract light on water) ---------- */
+  const cv = $('#caustic');
+  const gl = !RM && cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+  let glOn = false, glVisible = true, glT0 = performance.now(), glLast = 0;
+  const glScale = () => phone() ? .32 : .5;
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;uniform vec2 r;uniform float t;
+    float band(vec2 p,float t){vec2 q=p;for(int k=0;k<3;k++){float f=float(k);q+=.55*vec2(sin(q.y*1.6+t*.8+f*1.7),cos(q.x*1.4-t*.65+f*2.3));}
+      float v=abs(sin(q.x)+sin(q.y))*.5;return pow(clamp(1.-v,0.,1.),7.);}
+    void main(){vec2 uv=gl_FragCoord.xy/r.y;vec2 c=gl_FragCoord.xy/r-.5;
+      float a=band(uv*3.2+vec2(0.,t*.05),t*.55)*.85+band(uv*5.6-vec2(t*.03,0.),t*.4+3.)*.5;
+      float vig=smoothstep(.95,.15,length(c*vec2(1.15,1.)));
+      float top=smoothstep(-.6,.5,c.y+.2);
+      vec3 col=mix(vec3(.18,.45,.55),vec3(.75,.9,.92),a);
+      float al=a*.42*vig*(.55+.45*top);
+      gl_FragColor=vec4(col*al,al);}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't');
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const size = () => { cv.width = Math.max(2, Math.round(vw * glScale())); cv.height = Math.max(2, Math.round(vh * glScale())); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); };
+      size(); addEventListener('resize', size);
+      new IntersectionObserver(es => { glVisible = es[0].isIntersecting; if (glVisible) loopGL(); }).observe(cv);
+      const draw = now => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, (now - glT0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      let running = false;
+      function loopGL() { if (running) return; running = true; const step = now => { if (!glVisible || document.hidden) { running = false; return; }
+          if (now - glLast > (phone() ? 50 : 30)) { draw(now); glLast = now; } requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) loopGL(); });
+      draw(performance.now()); cv.classList.add('on'); loopGL(); glOn = true;
+    }
+  }
+
+  /* ---------- words ---------- */
+  const words = $('#words');
+  (function walk(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); } }); n.replaceWith(f); }
+      else if (n.nodeType === 1 && !n.classList.contains('pill')) walk(n);
+    });
+  })(words);
+  const wItems = [...words.querySelectorAll('.w,.pill')]; let wTop = 0, wH = 0, wLit = -1;
+
+  /* ---------- tide menu panels ---------- */
+  const COURSES = [
+    { n: 'I', gl: 'Ostra', en: 'Arousa oyster, frozen seawater, finger lime', p: 'Opened at the pass and served on shaved seawater ice. Eat it in one, then drink what is left in the shell.', from: 'Arousa rafts', km: '3 km', time: '20:30', h: 1.2, img: 1, bg: '#0a1823' },
+    { n: 'II', gl: 'Ourizo', en: 'Sea urchin in its shell, cauliflower, toasted kombu', p: 'Hand-picked by divers off the Illa de Ons, only in the cold months, only on calm days.', from: 'Illa de Ons', km: '25 km', time: '20:55', h: 1.9, img: 2, bg: '#0c1d2a' },
+    { n: 'III', gl: 'Navalla', en: 'Razor clams, green almond, nasturtium, smoked pepper oil', p: 'Dug at low water from the Carril sands that morning, opened over embers for eight seconds.', from: 'Carril sands', km: '9 km', time: '21:20', h: 2.6, img: 3, bg: '#0e2231' },
+    { n: 'IV', gl: 'Vieira', en: 'Scallop, brown butter, cured roe, Padrón asparagus', p: 'A single diver-caught scallop, seared on one side only and finished with butter we brown to order.', from: 'Ría de Arousa', km: '5 km', time: '21:50', h: 3.1, img: 4, bg: '#102838' },
+    { n: 'V', gl: 'Peixe do día', en: 'The day\'s line-caught fish, grilled whole over vine cuttings', p: 'Whatever Rosa landed, grilled over albariño vine cuttings from the hill behind the church.', from: 'O Grove', km: '14 km', time: '22:20', h: 3.5, img: 5, bg: '#122d3e' },
+    { n: 'VI', gl: 'Sal', en: 'Sea-salt tart, buttermilk ice, wild fennel', p: 'Salt raked from the Arousa flats in August, a buttermilk ice, and fennel from the dunes.', from: 'Arousa salt flats', km: '6 km', time: '22:50', h: 3.8, img: 6, bg: '#153244' }
+  ];
+  const N = COURSES.length, pWrap = $('#panels');
+  pWrap.innerHTML = COURSES.map((c, i) => `
+    <div class="panel" style="z-index:${i + 1}">
+      ${i ? `<div class="edge"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><g fill="${c.bg}"><use href="#wv"/><use href="#wv" x="1440"/></g><g class="foam"><use href="#wvf"/><use href="#wvf" x="1440"/></g></svg></div>` : ''}
+      <div class="clip" style="background:${c.bg}"><div class="content">
+        <div class="course">
+          <div class="plate"><div class="ring"></div><div class="disc"><img src="/newsamples/img/ostra/course-${c.img}.webp" width="1000" height="1000" alt="${c.gl}: ${c.en}" ${i ? 'loading="lazy"' : ''}></div><span class="num">${c.n}</span></div>
+          <div class="ctext"><div class="when"><span>${c.time}</span><i></i><span>Tide ${c.h.toFixed(1)} m</span></div><h3>${c.gl}</h3><div class="en">${c.en}</div><p>${c.p}</p>
+            <div class="src"><div>From<b>${c.from}</b></div><div>Distance<b>${c.km}</b></div><div>Course<b>${i + 1} of ${N}</b></div></div></div>
+        </div>
+      </div></div>
+    </div>`).join('');
+  const panels = $$('#panels .panel').map(el => ({ el, clip: el.querySelector('.clip'), content: el.querySelector('.content'), disc: el.querySelector('.disc'), course: el.querySelector('.course') }));
+  $('#mDots').innerHTML = COURSES.map(() => '<i></i>').join(''); const mDots = $$('#mDots i');
+  // gauge ticks 0..4 m
+  const gScale = $('#gScale'); let gt = '';
+  for (let m = 0; m <= 40; m += 5) { const mj = m % 10 === 0; gt += `<div class="tick${mj ? ' mj' : ''}" style="bottom:${m / 40 * 100}%;width:${mj ? 26 : 14}px">${mj ? `<span>${(m / 10).toFixed(0)}</span>` : ''}</div>`; }
+  gScale.innerHTML = gt;
+  const gWater = $('#gWater'), gMark = $('#gMark'), gVal = $('#gVal'), gauge = $('#gauge'); let gH = 0, curIdx = -1;
+
+  /* ---------- stages ---------- */
+  const stages = {}; $$('[data-stage]').forEach(el => stages[el.dataset.stage] = { el, top: 0, h: 0, cur: 0 });
+  const hero = stages.hero, menu = stages.menu;
+  const hWord = $$('#hWord > span'), hOy = $('#hOy'), hCopy = $('#hCopy'), tideEl = $('#tide');
+  hero.el.__refreshStop = () => { hero.el.dataset.stopY = Math.round(absTop(hero.el) + hero.el.offsetHeight - innerHeight); };
+  hero.render = p => {
+    const k = eio(seg(p, 0, .95));
+    hOy.style.transform = `translate3d(0,${-k * (phone() ? 4 : 9)}vh,0) scale(${1 + k * .16}) rotate(${-k * 5}deg)`;
+    hWord.forEach((s, j) => { s.style.transform = `translate3d(${(j - 2) * k * (phone() ? 3 : 5)}vw,${-k * 4}vh,0)`; s.style.opacity = (1 - k * .82).toFixed(3); });
+    hCopy.style.transform = `translate3d(0,${-k * 30}px,0)`;
+  };
+  menu.render = p => {
+    if (RM) return;
+    const T = clamp(p * (N - 1 + .45) - .1, 0, N - 1);
+    for (let i = 0; i < N; i++) {
+      const P = panels[i];
+      let e = i === 0 ? 1 : eio(seg(T, i - .92, i - .2));
+      const y = (1 - e) * 100;
+      P.el.style.transform = `translate3d(0,${y}%,0)`;
+      P.content.style.transform = `translate3d(0,${-y}%,0)`;
+      // the panel being covered sinks a little
+      const next = i < N - 1 ? eio(seg(T, i + .08, i + .8)) : 0;
+      P.course.style.transform = next ? `translate3d(0,${-next * 6}vh,0) scale(${1 - next * .06})` : '';
+      P.course.style.opacity = (1 - next * .55).toFixed(3);
+      const local = clamp(T - i + 1, 0, 2);
+      P.disc.style.transform = `rotate(${(local - 1) * 14}deg)`;
+    }
+    // gauge
+    const i0 = Math.floor(T), f = T - i0, i1 = Math.min(N - 1, i0 + 1);
+    const ff = eio(seg(f, .08, .8));
+    const h = COURSES[i0].h + (COURSES[i1].h - COURSES[i0].h) * ff;
+    gWater.style.transform = `scaleY(${(h / 4).toFixed(4)})`;
+    gMark.style.transform = `translate3d(0,${-(h / 4) * gH}px,0)`;
+    const idx = Math.round(i0 + ff);
+    const label = h.toFixed(1) + ' m'; if (gVal.textContent !== label) gVal.textContent = label;
+    if (idx !== curIdx) { curIdx = idx; mDots.forEach((d, j) => d.classList.toggle('on', j <= idx)); }
+  };
+
+  const pars = $$('.par').map(el => ({ el, k: +el.dataset.par, top: 0, h: 0 }));
+  const roomBg = $('#roomBg'), room = $('#room'); let roomTop = 0, roomH = 0;
+  const fword = $('#fword');
+  function measure() {
+    if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; setVH(); }
+    vw = innerWidth;
+    if (!RM) menu.el.style.height = ((N - 1 + .45) * 0.95 * vh + vh * 1.35) + 'px';
+    else { menu.el.style.height = 'auto'; }
+    Object.values(stages).forEach(s => { s.top = absTop(s.el); s.h = s.el.offsetHeight; });
+    gH = gauge.offsetHeight;
+    wTop = absTop(words); wH = words.offsetHeight;
+    pars.forEach(o => { o.top = absTop(o.el.parentElement); o.h = o.el.parentElement.offsetHeight; });
+    roomTop = absTop(room); roomH = room.offsetHeight;
+    const box = fword.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / fword.offsetWidth, 520) + 'px';
+    hero.el.__refreshStop();
+    dirty = true;
+  }
+
+  const hd = $('#hd'); let solid = null, raf = 0;
+  function frame() {
+    const y = scrollY; let moving = false;
+    if (!RM) for (const k in stages) {
+      const s = stages[k], p = clamp((y - s.top) / Math.max(1, s.h - vh));
+      const vis = y + vh > s.top - 50 && y < s.top + s.h + 50;
+      if (!vis && !dirty) { s.cur = p; continue; }
+      const prev = s.cur; s.cur = coarse ? p : s.cur + (p - s.cur) * .14;
+      if (Math.abs(p - s.cur) < 1e-4) s.cur = p; else moving = true;
+      if (dirty || prev !== s.cur) s.render(s.cur);
+    }
+    if (!RM) {
+      const wp = clamp((y + vh * .8 - wTop) / (wH + vh * .1)), lit = Math.floor(wp * wItems.length);
+      if (lit !== wLit) { wItems.forEach((w, i) => w.classList.toggle('on', i < lit)); wLit = lit; }
+      for (const o of pars) if (y + vh > o.top && y < o.top + o.h) { const c = (y + vh - o.top) / (vh + o.h) - .5; o.el.style.transform = `translate3d(0,${c * o.k * 200}%,0) scale(1.12)`; }
+      if (y + vh > roomTop && y < roomTop + roomH) { const c = (y + vh - roomTop) / (vh + roomH) - .5; roomBg.style.transform = `translate3d(0,${c * -12}%,0)`; }
+    }
+    const sol = y > vh * .7; if (sol !== solid) { hd.classList.toggle('solid', sol); solid = sol; }
+    dirty = false;
+    raf = moving ? requestAnimationFrame(frame) : 0;
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', kick, { passive: true });
+  new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+  document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
+  addEventListener('load', () => { measure(); kick(); });
+  measure(); kick();
+  if (RM) { // static, readable menu
+    menu.el.style.height = 'auto'; $('#mPin').style.position = 'relative'; $('#mPin').style.height = 'auto';
+    panels.forEach(P => { P.el.style.position = 'relative'; P.el.style.height = '100vh'; });
+    gauge.style.display = 'none';
+  }
+
+  /* ---------- booking card ---------- */
+  let guests = 2; const odo = $('#odo');
+  odo.innerHTML = '<span class="col">' + [...Array(10)].map((_, i) => `<span>${i}</span>`).join('') + '</span>';
+  const col = odo.firstChild;
+  const dchips = $('#dchips'), df = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric' }); let d = new Date(), n = 0;
+  while (n < 6) { d = new Date(d.getTime() + 864e5); const wd = d.getDay(); if (wd === 1 || wd === 2) continue; const parts = df.format(d).split(' ');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dchip'; b.setAttribute('aria-pressed', n === 1 ? 'true' : 'false'); b.innerHTML = `<small>${parts[0]}</small>${parts[1]}`; b.dataset.v = df.format(d) + (wd === 0 ? ', lunch 13:30' : ', 20:30'); dchips.appendChild(b); n++; }
+  dchips.addEventListener('click', e => { const c = e.target.closest('.dchip'); if (!c) return; dchips.querySelectorAll('.dchip').forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false')); upd(); });
+  function upd() {
+    col.style.transform = `translateY(${-guests}em)`;
+    $('#gword').textContent = guests === 1 ? 'guest' : 'guests';
+    $('#tot').innerHTML = `€${(165 * guests).toLocaleString('en-GB')}<small>Tasting menu, before wine</small>`;
+    $('#okT').textContent = '';
+  }
+  $('#minus').addEventListener('click', () => { guests = Math.max(1, guests - 1); upd(); });
+  $('#plus').addEventListener('click', () => { guests = Math.min(8, guests + 1); upd(); });
+  upd();
+  $('#reqT').addEventListener('click', () => { const c = dchips.querySelector('[aria-pressed=true]'); $('#okT').textContent = `Requested: ${guests} ${guests === 1 ? 'guest' : 'guests'}, ${c ? c.dataset.v : ''}. We reply within the day.`; });
+})();
+</script>
+</body>
+</html>
