@@ -113,7 +113,7 @@ FSTEP_LIST = [("Strategy", "What to post, where and why"), ("Ideation", "Ideas b
               ("Delivery", "Ready to post, with hooks, captions and thumbnails"), ("Analytics", "What sells, fed into the next round")]
 FSTEPS = "".join(f'<div class="fstep"><b>{t}</b><span>{d}</span></div>' for t, d in FSTEP_LIST)
 BUDGET = ["Not sure yet", "Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+"]
-BUDGET_OPTS = "".join(f"<option>{b}</option>" for b in BUDGET)
+BUDGET_OPTS = '<option value="" selected disabled>Choose a range</option>' + "".join(f"<option>{b}</option>" for b in BUDGET)
 
 HTML = f'''<!doctype html>
 <html lang="en">
@@ -650,7 +650,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
     <label>Company<input name="company" autocomplete="organization"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Monthly budget<select name="budget">{BUDGET_OPTS}</select></label>
-    <label class="full">What does your brand need?<textarea name="msg"></textarea></label>
+    <label class="full">What does your brand need?<textarea name="msg" placeholder="Campaign dates, street interviewers, podcast, editor, goals"></textarea></label>
     <button class="btn" type="submit">Send</button>
     <p class="sent" role="status" aria-live="polite"></p>
     <p class="note">Goes straight to partnerships@lamenee.com</p>
