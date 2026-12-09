@@ -39,7 +39,7 @@ START = '''<div class="stp" role="dialog" aria-modal="true" aria-label="Choose y
     <a class="stp-card" href="https://whop.com/checkout/plan_kayas42uF3j2w/" style="--sd:.12s"><small>4–7 pages</small><b>Premium</b><span class="pr"><sup>$</sup>994</span><span class="ln">A full business site: services, about, gallery, pricing and more.</span><span class="go">Choose Premium →</span></a>
   </div>
   <a class="stp-add" data-direct href="https://whop.com/checkout/plan_BPpCHOeJEhkd4/"><span><small>Add-on · for sites we built</small><b>Website Care Plan</b><span class="ln">One change request a month. Cancel anytime.</span></span><span class="pr"><sup>$</sup>48<i>/mo</i></span></a>
-  <p class="stp-sub" style="margin-top:18px">Not sure which one? <a href="' + '{{S:zs-about}}' + '#contact">Send us a short brief</a> and we will recommend one before you pay.</p>
+  <p class="stp-sub" style="margin-top:18px">Not sure which one? <a href="' + '{{S:zs-about}}' + '#contact">Send us a short brief</a> and we will recommend one before you pay. Want to see it first? If you want, we will build a free 1-page preview of your site before you pay.</p>
 </div></div>'''
 TOGGLES = ('<button class="tg" data-tg="light" aria-pressed="false" aria-label="White mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">White mode</span><span class="sw"></span></button>'
            '<button class="tg" data-tg="cursor" aria-pressed="true" aria-label="Custom cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="lbl">Custom cursor</span><span class="sw"></span></button>')
@@ -217,6 +217,7 @@ def pricing():
       <div class="step" data-step="2"><em>03</em><span><b>Final delivery</b>After your final round of revisions, we polish and deliver the completed project.<i class="when" style="font-style:normal">Delivered on time, guaranteed</i></span></div>
     </div>
     <p class="note"><b>Full refund if we miss the deadline.</b> Applies when you reply to each feedback request within 72 hours. <a href="{link('legal')}#refund">Refund policy</a></p>
+    <p class="note"><b>Want to see it first?</b> If you want, we will build a free 1-page preview of your site before you pay. <a href="{link('about')}#contact">Ask for a preview</a></p>
   </div></div>
 </section>
 
@@ -260,6 +261,34 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
          ('afterglow', 'Afterglow', 'Service Businesses', '1 page · Starter $284', 'Neon buttons that glow under your cursor, a real map of the service area, and a booking pop-up that opens right over the page.', 20, '#ff2e63'),
          ('ironpath', 'Ironpath', 'Fitness &amp; Wellness', '1 page · Starter $284', 'The headline is up right away while three knurled steel rings close beside it, one for each phase of a 12-week block, plus a live week builder.', 27, '#a3e635'),
          ('deduction', 'Facet', 'Creators &amp; Education', '1 page · Starter $284', 'Real 4K footage of a glossy bubble plays as you scroll, all the way down the page. Plus a sideways project reel and a live-coding playground.', 20, '#67e8f9')]
+# Every demo, by package (Ryder, Dec 9: 21 demos, 7 per package). (slug, name, industry, package, pages, what it shows, shot version, accent, path)
+# The old demos live at /samples/<slug>; the new ones at /newsamples/<slug>. Page counts are the home page only until the extra pages are built.
+PKG = {'premium': 'Premium $994', 'pro': 'Professional $568', 'starter': 'Starter $284'}
+ALL = [
+  ('joule', 'Joule', 'Energy drinks', 'premium', 7, 'Real 3D cans on a glowing dock, a full shop with a cart and a build-your-own 12-pack.', 21, '#ff2e8a', 'samples'),
+  ('meridian', 'Meridian', 'Luxury watchmaker', 'premium', 1, 'One hand-wound calibre, assembled by a single watchmaker, five references made to order.', 1, '#c9a96b', 'newsamples'),
+  ('ostra', 'Ostra', 'Seafood restaurant', 'premium', 1, 'Six courses timed to the tide on the coast of Galicia, one sitting a night.', 1, '#7fb8c9', 'newsamples'),
+  ('northgate', 'Northgate', 'Luxury real estate', 'premium', 1, 'A few coastal estates on the North Shore, each shown in person by a partner.', 1, '#d8cbb0', 'newsamples'),
+  ('solstice', 'Solstice', 'Music festival', 'premium', 1, 'Three nights on a dry lake in Nevada, from sunset to the longest day of the year.', 1, '#ff7a3d', 'newsamples'),
+  ('casa-lumen', 'Casa Lumen', 'Boutique hotel', 'premium', 1, 'Nine rooms cut into a cliff above the sea, a terrace that follows the sun.', 1, '#e2b25c', 'newsamples'),
+  ('wildtrail', 'Wildtrail', 'Expedition travel', 'premium', 1, 'Small-group expeditions to Patagonia, Iceland, Namibia and the Himalaya.', 1, '#9fd46a', 'newsamples'),
+  ('halden', 'Halden', 'Architecture studio', 'pro', 1, 'Houses and cabins for the Norwegian coast, drawn to the millimetre.', 1, '#d9d4ca', 'newsamples'),
+  ('ledgerline', 'Ledgerline', 'Fintech', 'pro', 1, 'Your next 90 days of cash, drawn live so a short week shows up early.', 1, '#7cf0b4', 'newsamples'),
+  ('sentinel', 'Sentinel', 'Cybersecurity', 'pro', 1, 'A 24/7 security team that watches every laptop, server and cloud account.', 1, '#5ee1ff', 'newsamples'),
+  ('dew-theory', 'Dew Theory', 'Skincare', 'pro', 1, 'Serums with honest percentages on the label, measured in the lab.', 1, '#f2b8a8', 'newsamples'),
+  ('grain', 'GRAIN', 'Streetwear', 'pro', 1, 'A Rotterdam label dropping eleven heavyweight pieces a season.', 1, '#e8e8e8', 'newsamples'),
+  ('hush', 'Hush', 'Dental studio', 'pro', 1, 'Quiet rooms, prices said out loud, and visits that run on time.', 1, '#9cc7b5', 'newsamples'),
+  ('sete', 'Sete', 'Electric bikes', 'pro', 1, 'E-bikes built in Lisbon for seven hills: build yours or book a hill test.', 1, '#ffd23f', 'newsamples'),
+  ('still', 'Still', 'Pilates studio', 'starter', 1, 'Reformer, mat and breath classes for eight people at a time in Lisbon.', 1, '#c8b6a0', 'newsamples'),
+  ('aurel', 'Aurel', 'Headphones', 'starter', 1, 'Over-ear headphones that answer the city with its exact opposite.', 30, '#ececec', 'samples'),
+  ('synthra', 'Synthra', 'AI software', 'starter', 1, 'An AI agent company, with a live agent you can give tasks to.', 30, '#8f7bff', 'samples'),
+  ('ember-roast', 'Ember Roast', 'Coffee bar', 'starter', 1, 'A twelve-seat coffee bar in Toronto that roasts in the back room.', 30, '#d9884a', 'samples'),
+  ('afterglow', 'Afterglow', 'Car detailing', 'starter', 1, 'Paint correction and ceramic coating in Denver, or at your driveway.', 30, '#ff2e63', 'samples'),
+  ('ironpath', 'Ironpath', 'Strength gym', 'starter', 1, 'Every heavy set filmed, traced and read by a coach in Pittsburgh.', 30, '#a3e635', 'samples'),
+  ('deduction', 'Facet', 'Creative studio', 'starter', 1, 'A creative coding studio with a sideways reel and a live playground.', 30, '#67e8f9', 'samples'),
+]
+# the flow-through (tunnel): the top 2 of each package. Provisional until Ryder picks.
+FLOW = ['joule', 'meridian', 'ledgerline', 'grain', 'still', 'ironpath']
 # real clients only (paid and handed over): logo, name, their website, and our copy of the site we built
 # The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in
 # clients/portfolio-ready/ (see clients/make-portfolio-clients.py: `publish <slug>` lists one when its deal is complete).
@@ -293,6 +322,23 @@ PORT_CSS = '''
 .dc .go{font-weight:700;font-size:.92rem;color:var(--ac)}
 .dc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--lx,50%) var(--ly,50%),color-mix(in srgb,var(--ac) 22%,transparent),transparent 65%)}
 @media (hover:hover){.dc:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 60%,transparent),0 30px 70px -35px var(--ac)}.dc:hover::after{opacity:1}.dc:hover .shot img{transform:scale(1.06);object-position:50% 100%}}
+/* every demo: package tabs */
+.pk{margin-top:clamp(60px,10vh,110px)}
+.pk-h{font:800 clamp(2rem,4.4vw,3.8rem)/1 var(--d);letter-spacing:-.045em;text-align:center;margin-top:14px}
+.pk .lede{text-align:center;margin:14px auto 0}
+.pk-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px auto 0;padding:6px;width:max-content;max-width:100%;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.pk-tab{display:grid;justify-items:center;gap:2px;padding:10px 22px;border:0;border-radius:99px;background:transparent;color:var(--mut);cursor:pointer;font:inherit;transition:background .3s,color .3s}
+.pk-tab b{font:800 1.05rem/1.1 var(--d);letter-spacing:-.02em;color:inherit}
+.pk-tab span{font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.pk-tab[aria-selected="true"]{background:#fff;color:#050506}
+@media (hover:hover){.pk-tab:not([aria-selected="true"]):hover{color:#fff;background:rgba(255,255,255,.07)}}
+.pk-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pk-panel[data-off]{display:none}
+.pk-panel.in > .dc{animation:pkIn .6s cubic-bezier(.2,.8,.2,1) backwards}
+.pk-panel.in > .dc:nth-child(2){animation-delay:.05s}.pk-panel.in > .dc:nth-child(3){animation-delay:.1s}.pk-panel.in > .dc:nth-child(4){animation-delay:.15s}.pk-panel.in > .dc:nth-child(n+5){animation-delay:.2s}
+@keyframes pkIn{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.pk-panel.in > .dc{animation:none}}
+@media (max-width:520px){.pk-tab{padding:9px 14px}.pk-tab span{display:none}}
 .dc.wide{grid-column:1 / -1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:30px;padding:14px}
 .dc.wide b{font-size:clamp(2.2rem,4vw,3.4rem)}
 .dc.wide .meta{gap:12px}
@@ -342,16 +388,29 @@ html.light .clogo.mono{filter:none}
 def portfolio():
     li = ''.join(f'<li data-shot="{s}.jpg?v={v}" data-name="{n}" data-ind="{ind} · {size.split(" · ")[0]}" data-href="{s}"{" data-feat=\"1\"" if i == 0 else ""} data-desc="{d}"><a href="{{{{HOME}}}}samples/{s}"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="" loading="lazy">{n}</a></li>'
                  for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS[:4]))
-    cards = ''
-    for i, (s, n, ind, size, d, v, ac) in enumerate(DEMOS):
-        wide = i == 0
-        tag = '<span class="tag">★ Featured build</span>' if wide else ''
-        cards += (f'<a class="dc rv{" wide" if wide else ""}" style="--ac:{ac};--dl:{(i % 3) * .08:.2f}s" href="{{{{HOME}}}}samples/{s}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="{n} sample website" loading="lazy"></span>'
-                  f'<span class="meta">{tag}<small>{ind} · {size}</small><b>{n}</b><p>{d}</p><span class="go">{"Open the flagship" if wide else "Open sample"} →</span></span></a>')
+    by = {a[0]: a for a in ALL}
+    def lab(a): return f'{a[2]} · {a[4]} page{"s" if a[4] > 1 else ""} · {PKG[a[3]]}'
+    def href(a): return f'{{{{HOME}}}}{a[8]}/{a[0]}'
+    flow = [by[x] for x in FLOW]
     tunnel = ('<div class="tn"><div class="tn-pin"><div class="tn-view"><div class="tn-glow" aria-hidden="true"></div><div class="tn-world">'
-              + ''.join('<i class="tn-ring" aria-hidden="true"></i>' for _ in range(len(DEMOS) + 2))
-              + ''.join(f'<a class="tn-p" href="{{{{HOME}}}}samples/{s}" data-name="{n}" data-ind="{ind} · {size}" data-desc="{d}"><img src="{{{{ASSETS}}}}shots/{s}.jpg?v={v}" alt="{n} sample website" loading="lazy"><span>{n}</span></a>' for s, n, ind, size, d, v, ac in DEMOS)
-              + '</div></div><div class="tn-bar" aria-hidden="true">' + '<i></i>' * len(DEMOS) + '</div><div class="tn-cap" aria-live="polite"><div class="wrap"></div></div></div></div>')
+              + ''.join('<i class="tn-ring" aria-hidden="true"></i>' for _ in range(len(flow) + 2))
+              + ''.join(f'<a class="tn-p" href="{href(a)}" data-name="{a[1]}" data-ind="{lab(a)}" data-desc="{a[5]}"><img src="{{{{ASSETS}}}}shots/{a[0]}.jpg?v={a[6]}" alt="{a[1]} sample website" loading="lazy"><span>{a[1]}</span></a>' for a in flow)
+              + '</div></div><div class="tn-bar" aria-hidden="true">' + '<i></i>' * len(flow) + '</div><div class="tn-cap" aria-live="polite"><div class="wrap"></div></div></div></div>')
+    # every demo, by package: three tabs, seven cards each (the first one wide)
+    tabs = ''; panels = ''
+    for k, (key, pname) in enumerate(PKG.items()):
+        items = [a for a in ALL if a[3] == key]
+        tabs += (f'<button class="pk-tab" role="tab" id="pkt-{key}" aria-controls="pk-{key}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}">'
+                 f'<b>{pname.split(" ")[0]}</b><span>{pname.split(" ")[1]} · {len(items)} demos</span></button>')
+        cards = ''
+        for i, a in enumerate(items):
+            wide = i == 0
+            cards += (f'<a class="dc{" wide" if wide else ""}" style="--ac:{a[7]}" href="{href(a)}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{a[0]}-960.jpg?v={a[6]}" srcset="{{{{ASSETS}}}}shots/{a[0]}-480.jpg?v={a[6]} 480w, {{{{ASSETS}}}}shots/{a[0]}-960.jpg?v={a[6]} 960w, {{{{ASSETS}}}}shots/{a[0]}.jpg?v={a[6]} 1200w" sizes="(max-width:620px) 92vw, {"60vw" if wide else "31vw"}" alt="{a[1]} sample website" width="1200" height="750" loading="lazy"></span>'
+                      f'<span class="meta"><small>{a[2]} · {a[4]} page{"s" if a[4] > 1 else ""}</small><b>{a[1]}</b><p>{a[5]}</p><span class="go">Open {a[1]} →</span></span></a>')
+        panels += f'<div class="dgrid pk-panel" role="tabpanel" id="pk-{key}" aria-labelledby="pkt-{key}"{"" if k == 0 else " data-off"}>{cards}</div>'
+    every = (f'<div class="pk" id="every"><p class="k" style="display:flex;justify-content:center">Every demo</p><h3 class="pk-h" data-split>All {len(ALL)}, by package.</h3>'
+             f'<p class="lede">Pick a package to see every demo built at that level.</p>'
+             f'<div class="pk-tabs" role="tablist" aria-label="Packages">{tabs}</div>{panels}</div>')
     rows = ''.join(f'''<article class="crow rv">
       <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.{'svg' if (ROOT / f'assets/clients/{s}-logo.svg').exists() else 'webp'}" alt="{n} logo" loading="lazy">
         <h3>{n}</h3><p class="cab">{about}</p>
@@ -374,8 +433,9 @@ def portfolio():
 <section class="grid-sec wrap" id="demos"{K({"lx": 0, "ly": .6, "ls": .3, "lo": 0, "dust": .35}, at='top')}>
   <p class="k" style="display:flex;justify-content:center">All demos</p>
   <h2 style="margin-top:14px" data-split>Now see all of them.</h2>
-  <p class="lede">Each one-page demo is exactly what you get with the Starter package. Joule shows what a full Premium site can be.</p>
+  <p class="lede">Fly through two from each package first. Then browse every demo, sorted by package.</p>
   {tunnel}
+  {every}
 </section>
 
 <section class="cl-sec wrap" id="clients"{K({"lx": 0, "ly": .62, "ls": .3, "lry": 6.2, "lo": 0, "dust": .35})}>
@@ -402,6 +462,13 @@ document.addEventListener('DOMContentLoaded', () => {{
     c.addEventListener('pointermove', e => {{ const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%'); }});
     c.addEventListener('pointerleave', () => {{ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }}); }});
+  // every demo: package tabs (arrow keys move between them)
+  const tabs = [...document.querySelectorAll('.pk-tab')];
+  const pick = (t, focus) => {{ tabs.forEach(x => {{ const on = x === t, pn = document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; if (on) {{ pn.removeAttribute('data-off'); pn.classList.remove('in'); void pn.offsetWidth; pn.classList.add('in'); }} else pn.setAttribute('data-off', ''); }});
+    if (focus) t.focus(); dispatchEvent(new Event('zs:remeasure')); }};
+  tabs.forEach((t, i) => {{ t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {{ const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) {{ e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }} }}); }});
   // clients list: the big "what we made" box is lit where the pointer is
   if (fine) document.querySelectorAll('.cmade').forEach(c => c.addEventListener('pointermove', e => {{ const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }}));
 }});
@@ -497,7 +564,7 @@ def about():
   <div>
     <p class="k">Contact</p>
     <h2 style="margin-top:14px" data-split>Questions or a custom request? Write to us.</h2>
-    <p class="lede">Please contact us before you pay, or immediately after, so we can confirm your specifications and domain.</p>
+    <p class="lede">Please contact us before you pay, or immediately after, so we can confirm your specifications and domain. Want to see it first? If you want, we will build a free 1-page preview of your site before you pay.</p>
     <div class="mailbox"><a href="mailto:ryder@zimansites.com" id="mail">ryder@zimansites.com</a><button class="btn ghost" type="button" id="copy">Copy email</button></div>
     <div class="actions" style="margin-top:14px"><a class="btn ghost" href="{link('pricing')}">Packages from $284</a></div>
   </div>
