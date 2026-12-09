@@ -11,9 +11,9 @@ const P = [
   { slug: 'starter', n: '01', name: 'Starter', pages: '1 page', price: 284, line: 'One page that introduces your business and gets people in touch.',
     tabs: ['Home'], shots: ['aurel'] },
   { slug: 'professional', n: '02', name: 'Professional', pages: '2–3 pages', price: 568, best: true, line: 'A home page, your services and a contact or booking page.',
-    tabs: ['Home', 'Services', 'Contact'], shots: ['ironpath', 'afterglow', 'ember-roast'] },
+    tabs: ['Home', 'Services', 'Contact'], shots: ['dew-theory', 'still', 'grain'] },
   { slug: 'premium', n: '03', name: 'Premium', pages: '4–7 pages', price: 994, line: 'A full business site: services, about, gallery, pricing and more.',
-    tabs: ['Home', 'Services', 'About', 'Gallery', 'Pricing', 'Contact', 'FAQ'], shots: ['synthra', 'afterglow', 'ember-roast', 'ironpath', 'deduction', 'joule', 'aurel'] },
+    tabs: ['Home', 'Services', 'About', 'Gallery', 'Pricing', 'Contact', 'FAQ'], shots: ['solstice', 'casa-lumen', 'meridian', 'halden', 'ostra', 'ember-roast', 'joule'] },
   { slug: 'care-plan', n: 'Add-on', name: 'Care Plan', pages: 'Monthly', tag: 'Optional add-on', price: 48, per: 'per month<br>cancel anytime', line: 'One change request every month, so your site never goes stale.',
     tabs: ['Home'], shots: ['ember-roast'], req: true },
 ];

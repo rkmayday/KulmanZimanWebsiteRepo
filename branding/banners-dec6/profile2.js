@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '../..');
 const uri = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, f)).toString('base64');
-const S = { au: uri('assets/shots/aurel.jpg'), jo: uri('assets/shots/joule.jpg'), sy: uri('assets/shots/synthra.jpg'), af: uri('assets/shots/afterglow.jpg') };
+const S = { au: uri('assets/shots/aurel.jpg'), jo: uri('assets/shots/joule.jpg'), gr: uri('assets/shots/grain.jpg') };
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto;display:block"><path d="${LP}" fill="${c}"/></svg>`;
 const fav = (src, pos = 'center') => `<span class="fav" style="background-image:url(${src});background-position:${pos}"></span>`;
@@ -57,9 +57,8 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
     <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
     <div class="tabs">
       <div class="tab on"><span style="display:block;width:24px">${zs(13, '#f4f3ef')}</span>Ziman Sites</div>
-      <div class="tab">${fav(S.af)}Afterglow</div>
       <div class="tab">${fav(S.jo, '60% 50%')}Joule</div>
-      <div class="tab">${fav(S.sy, '30% 60%')}Synthra</div>
+      <div class="tab">${fav(S.gr, '50% 40%')}GRAIN</div>
       <div class="tab" style="background:#1c1f26;color:#e6e8ee">${fav(S.au)}Aurel</div>
     </div>
   </div>
@@ -82,5 +81,7 @@ body{width:1584px;height:396px;overflow:hidden;position:relative;font-family:'In
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1584, height: 396 }, deviceScaleFactor: 3 });
   await p.setContent(html); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  await p.evaluate(() => { const ts = [...document.querySelectorAll('.tab')], t = ts.pop(), k = document.querySelector('.peek'); if (!t || !k) return; // widen the middle tabs so the last tab sits over the preview card
+    const extra = k.getBoundingClientRect().left - t.getBoundingClientRect().left, mid = ts.slice(1); if (extra > 0) mid.forEach(m => { m.style.flex = 'none'; m.style.width = (m.getBoundingClientRect().width + extra / mid.length) + 'px'; }); });
   await p.screenshot({ path: path.join(__dirname, ME.out) }); await b.close(); console.log('ok');
 })();
