@@ -338,7 +338,7 @@ PORT_CSS = '''
 .pk-panel.in > .dc:nth-child(2){animation-delay:.05s}.pk-panel.in > .dc:nth-child(3){animation-delay:.1s}.pk-panel.in > .dc:nth-child(4){animation-delay:.15s}.pk-panel.in > .dc:nth-child(n+5){animation-delay:.2s}
 @keyframes pkIn{from{opacity:0;transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){.pk-panel.in > .dc{animation:none}}
-@media (max-width:520px){.pk-tab{padding:9px 14px}.pk-tab span{display:none}}
+@media (max-width:520px){.pk-tabs{flex-wrap:nowrap;gap:2px;padding:4px}.pk-tab{padding:9px 11px}.pk-tab b{font-size:.92rem}.pk-tab span{display:none}}
 .dc.wide{grid-column:1 / -1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:30px;padding:14px}
 .dc.wide b{font-size:clamp(2.2rem,4vw,3.4rem)}
 .dc.wide .meta{gap:12px}
@@ -397,19 +397,19 @@ def portfolio():
               + ''.join(f'<a class="tn-p" href="{href(a)}" data-name="{a[1]}" data-ind="{lab(a)}" data-desc="{a[5]}"><img src="{{{{ASSETS}}}}shots/{a[0]}.jpg?v={a[6]}" alt="{a[1]} sample website" loading="lazy"><span>{a[1]}</span></a>' for a in flow)
               + '</div></div><div class="tn-bar" aria-hidden="true">' + '<i></i>' * len(flow) + '</div><div class="tn-cap" aria-live="polite"><div class="wrap"></div></div></div></div>')
     # every demo, by package: three tabs, seven cards each (the first one wide)
+    def card(a, wide):
+        return (f'<a class="dc{" wide" if wide else ""}" style="--ac:{a[7]}" href="{href(a)}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{a[0]}-960.jpg?v={a[6]}" srcset="{{{{ASSETS}}}}shots/{a[0]}-480.jpg?v={a[6]} 480w, {{{{ASSETS}}}}shots/{a[0]}-960.jpg?v={a[6]} 960w, {{{{ASSETS}}}}shots/{a[0]}.jpg?v={a[6]} 1200w" sizes="(max-width:620px) 92vw, {"60vw" if wide else "31vw"}" alt="{a[1]} sample website" width="1200" height="750" loading="lazy"></span>'
+                f'<span class="meta"><small>{PKG[a[3]].split(" ")[0]} · {a[2]} · {a[4]} page{"s" if a[4] > 1 else ""}</small><b>{a[1]}</b><p>{a[5]}</p><span class="go">Open {a[1]} →</span></span></a>')
+    # an "All" tab first (Ryder, Dec 9), then one tab per package
+    groups = [('all', 'All', f'{len(ALL)} demos', ALL)] + [(key, pname.split(" ")[0], f'{pname.split(" ")[1]} · {len([a for a in ALL if a[3] == key])} demos', [a for a in ALL if a[3] == key]) for key, pname in PKG.items()]
     tabs = ''; panels = ''
-    for k, (key, pname) in enumerate(PKG.items()):
-        items = [a for a in ALL if a[3] == key]
+    for k, (key, name, sub, items) in enumerate(groups):
         tabs += (f'<button class="pk-tab" role="tab" id="pkt-{key}" aria-controls="pk-{key}" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}">'
-                 f'<b>{pname.split(" ")[0]}</b><span>{pname.split(" ")[1]} · {len(items)} demos</span></button>')
-        cards = ''
-        for i, a in enumerate(items):
-            wide = i == 0
-            cards += (f'<a class="dc{" wide" if wide else ""}" style="--ac:{a[7]}" href="{href(a)}"><span class="shot"><img src="{{{{ASSETS}}}}shots/{a[0]}-960.jpg?v={a[6]}" srcset="{{{{ASSETS}}}}shots/{a[0]}-480.jpg?v={a[6]} 480w, {{{{ASSETS}}}}shots/{a[0]}-960.jpg?v={a[6]} 960w, {{{{ASSETS}}}}shots/{a[0]}.jpg?v={a[6]} 1200w" sizes="(max-width:620px) 92vw, {"60vw" if wide else "31vw"}" alt="{a[1]} sample website" width="1200" height="750" loading="lazy"></span>'
-                      f'<span class="meta"><small>{a[2]} · {a[4]} page{"s" if a[4] > 1 else ""}</small><b>{a[1]}</b><p>{a[5]}</p><span class="go">Open {a[1]} →</span></span></a>')
+                 f'<b>{name}</b><span>{sub}</span></button>')
+        cards = ''.join(card(a, i == 0 and key != 'all') for i, a in enumerate(items))   # All: 21 = 7 even rows of 3
         panels += f'<div class="dgrid pk-panel" role="tabpanel" id="pk-{key}" aria-labelledby="pkt-{key}"{"" if k == 0 else " data-off"}>{cards}</div>'
     every = (f'<div class="pk" id="every"><p class="k" style="display:flex;justify-content:center">Every demo</p><h3 class="pk-h" data-split>All {len(ALL)}, by package.</h3>'
-             f'<p class="lede">Pick a package to see every demo built at that level.</p>'
+             f'<p class="lede">Browse all of them, or pick a package to see what each level gets you.</p>'
              f'<div class="pk-tabs" role="tablist" aria-label="Packages">{tabs}</div>{panels}</div>')
     rows = ''.join(f'''<article class="crow rv">
       <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.{'svg' if (ROOT / f'assets/clients/{s}-logo.svg').exists() else 'webp'}" alt="{n} logo" loading="lazy">
