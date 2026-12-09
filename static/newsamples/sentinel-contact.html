@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact and incident line | Sentinel</title>
+<meta name="description" content="Under attack right now? Call Sentinel's incident line, open 24/7. Planning ahead? Book a 30-minute call with an analyst from our Leeds or Columbus ops rooms.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307090B'/%3E%3Cpath d='M10 40h12l5-16 6 26 5-18 3 8h13' stroke='%23FF5A1F' stroke-width='4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090B; --bg-2:#0C1013; --bg-3:#12171B; --fg:#E7EBE9; --fg-2:#B9C0C2; --muted:#7B848A; --dim:#4A5258;
+  --sig:#FF5A1F; --sig-2:#FF8A5C; --ok:#5FD3A2; --line:rgba(231,235,233,.10); --line-2:rgba(231,235,233,.18);
+  --vh:1vh; --pad:clamp(18px,4vw,60px);
+  --disp:"Big Shoulders Display",Impact,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+.lbl{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sig{color:var(--sig)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 24px;font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:background-color .25s,color .25s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.btn-s{background:var(--sig);color:#0A0A0A}
+.btn-s:hover{background:#fff;transform:translateY(-2px)}
+.btn-o{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg)}
+.btn-o:hover{box-shadow:inset 0 0 0 1px var(--fg)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:ping 1.8s infinite}
+.btn-s .dot{background:#0A0A0A;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}80%,100%{box-shadow:0 0 0 10px rgba(255,90,31,0)}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background-color .3s,box-shadow .3s}
+.nav.solid{background:rgba(7,9,11,.92);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font:800 24px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;gap:30px}
+.nav nav a{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);transition:color .2s}
+.nav nav a:hover{color:var(--fg)}
+.nav .btn{height:40px;padding:0 16px;font-size:11.5px}
+.sec{position:relative;padding:clamp(100px,12vw,180px) var(--pad)}
+.eyebrow{display:flex;gap:14px;align-items:center;color:var(--muted);margin-bottom:30px}
+.eyebrow b{color:var(--sig);font-weight:500}
+.h2{font:800 clamp(52px,7.2vw,124px)/1 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.h2 .s{color:var(--sig)}
+.lead{margin-top:26px;color:var(--fg-2);max-width:34em;font-size:19px}
+footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
+.f-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding:30px 0 50px}
+.f-cols h5{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.f-cols a{display:block;color:var(--fg-2);padding:4px 0;font-size:15px}.f-cols a:hover{color:var(--fg)}
+.f-cols a.logo{font-size:24px;color:var(--fg);padding:0}
+.f-cols p{color:var(--muted);max-width:26em;font-size:15px}
+.wordmark{font:900 var(--wm,20vw)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:#2B3338;padding:.04em 0}
+.f-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font:400 12px/1.4 var(--mono);color:var(--muted)}
+.zs{opacity:.7;font-size:11px}
+.nav nav a[aria-current]{color:var(--fg)}
+.nav nav a{position:relative}
+.nav nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--sig)}
+.nr{display:flex;gap:8px;align-items:center}
+.menub{display:none;height:40px;padding:0 14px;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:none;border:0;box-shadow:inset 0 0 0 1px var(--line-2);border-radius:2px;cursor:pointer}
+.mnav{position:fixed;inset:0;z-index:58;background:var(--bg);padding:100px var(--pad) 30px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mopen{overflow:hidden}
+.mopen .nav{background:var(--bg)}
+.mnav a.mb{display:flex;justify-content:space-between;align-items:baseline;font:800 58px/1.1 var(--disp);text-transform:uppercase;border-bottom:1px solid var(--line);padding:8px 0}
+.mnav a.mb span{font:500 12px/1 var(--mono);color:var(--muted)}
+.mnav a[aria-current]{color:var(--sig)}
+.mnav p{color:var(--muted);font:400 13px/1.6 var(--mono)}
+@media (max-width:1100px){.nav nav{display:none}.menub{display:block}}
+@media (max-width:759px){body{font-size:16px}.nav{height:60px}.logo{font-size:21px}.logo svg{width:25px;height:25px}.nav .btn{height:38px;padding:0 12px;font-size:11px}.f-cols{grid-template-columns:1fr 1fr;gap:24px}.f-cols>div:first-child{grid-column:1/-1}}
+@media (max-width:380px){.nav .btn .hide{display:none}}
+
+.wrap{max-width:1320px;margin:0 auto}
+/* hero: the line */
+.chero{position:relative;min-height:min(100svh,900px);padding:130px var(--pad) 50px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.chero .bgimg{position:absolute;inset:-6% 0;background:url(/newsamples/img/sentinel/nightdesk.webp) center/cover;opacity:.2;will-change:transform}
+.chero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,11,.6),rgba(7,9,11,.2) 40%,var(--bg) 96%);pointer-events:none}
+.chero > *:not(.bgimg){position:relative;z-index:1}
+.open{display:flex;align-items:center;gap:12px;color:var(--fg-2)}
+.open i{position:relative;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.open i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--ok);animation:ping 2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes ping{from{transform:scale(1);opacity:1}to{transform:scale(3.4);opacity:0}}
+.chero h1{font:800 clamp(30px,3vw,44px)/1.05 var(--disp);text-transform:uppercase;margin:28px 0 6px;color:var(--fg-2)}
+.chero h1 .s{color:var(--sig)}
+.phone{display:block;font:900 clamp(64px,11.6vw,200px)/.92 var(--disp);color:var(--fg);white-space:nowrap;animation:up 1s cubic-bezier(.2,.8,.2,1) both;transition:color .25s}
+.phone:hover{color:var(--sig)}
+@keyframes up{from{transform:translate3d(0,40px,0)}to{transform:none}}
+.ekg{position:relative;height:110px;margin:18px calc(var(--pad) * -1) 0;overflow:hidden}
+.ekg .strip{position:absolute;left:0;top:0;height:100%;width:200%;display:flex;animation:ekg 5s linear infinite;will-change:transform}
+.ekg svg{width:50%;height:100%;flex:none}
+@keyframes ekg{to{transform:translate3d(-50%,0,0)}}
+.ekg .head{position:absolute;right:22%;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(7,9,11,0),var(--bg) 92%)}
+.ekg .dot{position:absolute;right:calc(22% + 30% - 6px);top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--sig);box-shadow:0 0 18px var(--sig)}
+.hrow{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:clamp(20px,4vw,64px);align-items:end;margin-top:18px}
+.hrow div span{display:block;color:var(--muted);margin-bottom:8px}
+.hrow div b{font:800 34px/1 var(--disp);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.hrow div b em{font-style:normal;color:var(--ok)}
+.hrow .ctas{justify-self:end;display:flex;gap:10px;flex-wrap:wrap}
+
+/* triage */
+.tri{display:grid;grid-template-columns:1fr 1.15fr;margin-top:56px;box-shadow:inset 0 0 0 1px var(--line)}
+.att{padding:clamp(24px,3vw,44px);box-shadow:inset 0 3px 0 var(--sig),inset -1px 0 0 var(--line);background:linear-gradient(180deg,rgba(255,90,31,.07),rgba(255,90,31,0) 60%)}
+.att h3,.plan h3{font:800 clamp(38px,3.6vw,56px)/1 var(--disp);text-transform:uppercase;margin:14px 0 12px}
+.att > p,.plan > p{color:var(--fg-2);max-width:32em}
+.att .btn{margin:22px 0 26px}
+.steps{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15.5px;color:var(--fg-2)}
+.steps input{appearance:none;width:22px;height:22px;margin-top:1px;box-shadow:inset 0 0 0 1px var(--line-2);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,box-shadow .2s}
+.steps input::after{content:"";width:6px;height:11px;border:solid #0A0A0A;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);margin-top:-3px;transition:transform .2s}
+.steps input:checked{background:var(--ok);box-shadow:none}
+.steps input:checked::after{transform:rotate(45deg) scale(1)}
+.steps b{display:block;color:var(--fg);font-weight:500}
+.steps input:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;color:var(--muted)}
+.prog .bar{flex:1;height:3px;background:var(--line-2);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--ok);transform-origin:left;transform:scaleX(0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.plan{padding:clamp(24px,3vw,44px);scroll-margin-top:80px}
+form{display:grid;gap:18px;margin-top:24px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f label{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.f input,.f select{width:100%;height:50px;background:var(--bg-2);border:0;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg);font:400 16px var(--sans);padding:0 14px;border-radius:0;transition:box-shadow .2s}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fg-2) 50%),linear-gradient(-45deg,transparent 50%,var(--fg-2) 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.f input:focus,.f select:focus{outline:0;box-shadow:inset 0 0 0 1px var(--sig)}
+.f.bad input,.f.bad select{box-shadow:inset 0 0 0 1px var(--sig)}
+.f .err{display:none;font-size:13px;color:var(--sig-2);margin-top:6px}
+.f.bad .err{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:44px;padding:0 14px;background:none;border:0;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg-2);font:500 12.5px/1 var(--mono);letter-spacing:.04em;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.chips button:hover{color:var(--fg)}
+.chips button.on{background:var(--sig);color:#0A0A0A;box-shadow:none}
+.chips button b{display:block;font:800 17px/1 var(--disp);margin-top:3px;letter-spacing:.02em}
+.days button{height:58px;min-width:64px}
+.tzn{font-size:13px;color:var(--muted);margin-top:8px}
+.done{display:none;padding:30px 0 0}
+.done .ref{display:inline-block;font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);padding:9px 11px;margin:18px 0}
+.done h4{font:800 46px/1 var(--disp);text-transform:uppercase;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.done p{color:var(--fg-2);max-width:32em}
+.plan.sent form{display:none}
+.plan.sent .done{display:block}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;background:var(--line);box-shadow:0 0 0 1px var(--line);margin-top:56px}
+.rooms > div{background:var(--bg);position:relative}
+.map{padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;overflow:hidden}
+.map svg{width:100%;height:auto;margin:16px 0}
+.map .arc{stroke-dasharray:4 6;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.room{padding:26px;display:flex;flex-direction:column}
+.room .ph{height:160px;margin:-26px -26px 22px;background-size:cover;background-position:center 30%;filter:grayscale(.3)}
+.room h3{font:800 44px/1 var(--disp);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.room h3 small{font:500 11px/1 var(--mono);letter-spacing:.12em;padding:6px 8px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted)}
+.room.live h3 small{background:var(--ok);color:#0A0A0A;box-shadow:none}
+.room .clock{font:800 64px/1 var(--disp);margin:18px 0 4px;font-variant-numeric:tabular-nums}
+.room .clock span{color:var(--muted);font-size:.42em;margin-left:6px}
+.room p{font-size:14.5px;color:var(--fg-2)}
+.shift{position:relative;height:28px;margin:auto 0 0;padding-top:30px}
+.shift .tr{position:relative;height:8px;background:var(--bg-3)}
+.shift .on{position:absolute;top:0;bottom:0;background:var(--sig)}
+.shift .now{position:absolute;top:-6px;width:2px;height:20px;background:var(--fg);transition:left .6s}
+.shift .sc{display:flex;justify-content:space-between;font:400 10.5px/1 var(--mono);color:var(--dim);margin-top:8px}
+
+/* other ways */
+.chan{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);box-shadow:0 0 0 1px var(--line);margin-top:56px}
+.chan a{background:var(--bg);padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;min-height:210px;transition:background-color .25s}
+.chan a:hover{background:var(--bg-2)}
+.chan a .lbl{color:var(--muted)}
+.chan a b{font:800 28px/1.05 var(--disp);text-transform:uppercase}
+.chan a p{font-size:14.5px;color:var(--fg-2)}
+.chan a span.go{margin-top:auto;font:500 13px/1 var(--mono);color:var(--sig);overflow-wrap:anywhere}
+.call{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;counter-reset:c}
+.call div{border-top:1px solid var(--line-2);padding-top:18px}
+.call div::before{counter-increment:c;content:"0" counter(c);display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--sig);margin-bottom:14px}
+.call b{display:block;font:800 26px/1.05 var(--disp);text-transform:uppercase;margin-bottom:8px}
+.call p{font-size:14.5px;color:var(--fg-2)}
+@media (max-width:1100px){.tri{grid-template-columns:1fr}.att{box-shadow:inset 0 3px 0 var(--sig),inset 0 -1px 0 var(--line)}.rooms{grid-template-columns:1fr 1fr}.map{grid-column:1/-1;min-height:0}.chan,.call{grid-template-columns:1fr 1fr}.hrow{grid-template-columns:repeat(3,auto)}.hrow .ctas{grid-column:1/-1;justify-self:start}}
+@media (max-width:759px){
+  .chero{padding:100px var(--pad) 40px;min-height:0}
+  .phone{font-size:clamp(40px,12.4vw,72px)}
+  .ekg{height:80px}
+  .hrow{grid-template-columns:1fr 1fr;gap:18px}
+  .hrow div:nth-child(3){grid-column:1/-1}
+  .hrow div b{font-size:26px}
+  .hrow .ctas .btn{flex:1;justify-content:center;padding:0 12px}
+  .fr{grid-template-columns:minmax(0,1fr)}
+  .rooms,.chan,.call{grid-template-columns:minmax(0,1fr)}
+  .room .clock{font-size:54px}
+  .chan a{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.open i::after,.phone,.ekg .strip,.map .arc,.done h4{animation:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="sentinel" aria-label="Sentinel home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg> Sentinel</a>
+  <nav aria-label="Pages"><a href="sentinel">Overview</a><a href="sentinel-services">Services</a><a href="sentinel-contact" aria-current="page">Contact</a></nav>
+  <div class="nr"><a class="btn btn-s" href="sentinel-contact#line">Incident <span class="hide">line</span></a><button class="menub" id="menub" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div><a class="mb" href="sentinel">Overview<span>01</span></a><a class="mb" href="sentinel-services">Services<span>02</span></a><a class="mb" href="sentinel-contact" aria-current="page">Contact<span>03</span></a></div>
+  <p>Incident line, 24/7: +1 (888) 555-0142<br>ops@sentinel.example</p>
+</nav>
+
+<main id="top">
+<section class="chero" aria-label="Incident line">
+  <div class="bgimg" id="hbg" aria-hidden="true"></div>
+  <div class="wrap" style="width:100%">
+    <p class="open lbl"><i></i><span>Line open &middot; a responder answers, day or night</span></p>
+    <h1>Under attack <span class="s">right now?</span> Call.</h1>
+    <a class="phone" href="tel:+18885550142">+1 (888) 555-0142</a>
+    <div class="ekg" aria-hidden="true"><div class="strip"><svg viewBox="0 0 800 110" preserveAspectRatio="none"><path d="M0 55h120l10-14 10 14h40l12 30 16-78 14 92 10-44h90l14-10 12 10h170l10-14 10 14h40l12 30 16-78 14 92 10-44h90l14-10 12 10h44" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 800 110" preserveAspectRatio="none"><path d="M0 55h120l10-14 10 14h40l12 30 16-78 14 92 10-44h90l14-10 12 10h170l10-14 10 14h40l12 30 16-78 14 92 10-44h90l14-10 12 10h44" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div><div class="head"></div></div>
+    <div class="hrow">
+      <div><span class="lbl">UTC now</span><b id="utc">00:00:00</b></div>
+      <div><span class="lbl">On shift</span><b id="onshift">Leeds</b></div>
+      <div><span class="lbl">Picks up in</span><b>Under <em>2 rings</em></b></div>
+      <div class="ctas"><a class="btn btn-s" href="tel:+18885550142">Call the line</a><a class="btn btn-o" href="#book">Book a call instead</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="line" aria-label="Which kind of call" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow lbl"><b>01</b><span>Two kinds of call</span></div>
+    <h2 class="h2">Tell us which<br>day <span class="s">you're having</span>.</h2>
+    <div class="tri">
+      <div class="att">
+        <span class="lbl" style="color:var(--sig)">Something is wrong</span>
+        <h3>Call first.<br>Then this list.</h3>
+        <p>You don't need to be a customer. While you wait for us to join, these five things help, and none of them destroy the evidence we'll need.</p>
+        <a class="btn btn-s" href="tel:+18885550142">+1 (888) 555-0142</a>
+        <ol class="steps" id="steps">
+          <li><label><input type="checkbox"><span><b>Don't switch anything off.</b>Unplug the network cable or turn off wifi instead. Memory holds clues a reboot wipes.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Write down the time.</b>When you first noticed, and what you saw. Photos of screens are fine.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Use a phone, not email.</b>If an account is compromised, assume someone is reading your inbox.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Don't pay or reply.</b>If there's a ransom note, leave it on screen and don't contact anyone in it.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Find your cyber insurance number.</b>Most policies want to hear within 24 hours. We'll talk to them with you.</span></label></li>
+        </ol>
+        <div class="prog lbl"><span id="pc">0 of 5 done</span><div class="bar"><i id="pb"></i></div></div>
+      </div>
+      <div class="plan" id="book">
+        <span class="lbl" style="color:var(--ok)">Planning ahead</span>
+        <h3>Book a 30-minute call</h3>
+        <p>With an analyst, not a salesperson. Bring your questions and a rough device count; we'll bring a straight answer on what you need and what you don't.</p>
+        <form id="form" novalidate>
+          <div class="fr">
+            <div class="f"><label for="fn">Your name</label><input id="fn" autocomplete="name" required><div class="err">Tell us who to ask for.</div></div>
+            <div class="f"><label for="fe">Work email</label><input id="fe" type="email" autocomplete="email" required><div class="err">That email doesn't look right.</div></div>
+          </div>
+          <div class="fr">
+            <div class="f"><label for="fc">Company</label><input id="fc" autocomplete="organization" required><div class="err">Which company is this for?</div></div>
+            <div class="f"><label for="fs">Interested in</label><select id="fs"><option value="0">Not sure yet</option><option value="1">Managed detection and response</option><option value="2">Incident response retainer</option><option value="3">Penetration testing</option><option value="4">Cloud posture review</option><option value="5">Phishing drills</option><option value="6">Fractional security lead</option></select></div>
+          </div>
+          <div class="f"><label>Roughly how many laptops and servers</label><div class="chips" id="dev"><button type="button" data-v="Under 200">Under 200</button><button type="button" data-v="200-500">200-500</button><button type="button" data-v="500-1,000">500-1,000</button><button type="button" data-v="1,000+">1,000+</button></div></div>
+          <div class="f"><label>Pick a day</label><div class="chips days" id="days"></div></div>
+          <div class="f" id="tf"><label>And a time</label><div class="chips" id="times"></div><p class="tzn" id="tzn"></p><div class="err">Pick a time that suits you.</div></div>
+          <button class="btn btn-s" type="submit" style="justify-content:center">Request this slot</button>
+        </form>
+        <div class="done" aria-live="polite"><h4>You're booked in.</h4><span class="ref" id="ref"></span><p id="donep"></p><p style="margin-top:14px;font-size:14px;color:var(--muted)">This is a demo, so nothing was sent. On a real site the invite lands in your inbox within a minute.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rooms" style="padding-top:0" aria-label="Ops rooms">
+  <div class="wrap">
+    <div class="eyebrow lbl"><b>02</b><span>Ops rooms</span></div>
+    <h2 class="h2">Two rooms,<br>one <span class="s">long day</span>.</h2>
+    <div class="rooms">
+      <div class="map">
+        <span class="lbl" style="color:var(--muted)">Handover twice a day, 07:00 and 19:00 UK</span>
+        <svg viewBox="0 0 400 200" aria-hidden="true" id="mapsvg"><g id="dots" fill="#2A3136"></g><path class="arc" d="M108 78Q170 18 236 58" fill="none" stroke="#FF5A1F" stroke-width="1.5"/><g id="pins"></g></svg>
+        <p style="color:var(--fg-2);font-size:15px;max-width:30em">Whoever is on shift has the same console, the same notes on your estate and the same authority to act. Your case doesn't wait for a timezone.</p>
+      </div>
+      <div class="room" id="r-leeds">
+        <div class="ph" style="background-image:url(/newsamples/img/sentinel/analyst.webp)"></div>
+        <h3>Leeds <small>Standby</small></h3>
+        <div class="clock"><b>--:--</b><span>UK</span></div>
+        <p>Covers 07:00 to 19:00 UK time. Wellington Place, Leeds.</p>
+        <div class="shift"><div class="tr"><div class="on"></div><div class="on"></div><div class="now"></div></div><div class="sc"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+      </div>
+      <div class="room" id="r-col">
+        <div class="ph" style="background-image:url(/newsamples/img/sentinel/windows.webp)"></div>
+        <h3>Columbus <small>Standby</small></h3>
+        <div class="clock"><b>--:--</b><span>ET</span></div>
+        <p>Covers 19:00 to 07:00 UK time. Short North, Columbus, Ohio.</p>
+        <div class="shift"><div class="tr"><div class="on"></div><div class="on"></div><div class="now"></div></div><div class="sc"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="when" style="padding-top:0" aria-label="When you call">
+  <div class="wrap">
+    <div class="eyebrow lbl"><b>03</b><span>When you call the line</span></div>
+    <h2 class="h2">What happens<br><span class="s">next</span>.</h2>
+    <div class="call">
+      <div><b>A person answers</b><p>A responder from whichever room is on shift. No menu, no ticket number first.</p></div>
+      <div><b>Ten questions</b><p>What you saw, when, and what is still connected. It takes about five minutes.</p></div>
+      <div><b>First moves</b><p>What to unplug, which accounts to lock, and who in your team needs to know now.</p></div>
+      <div><b>A plan in writing</b><p>Within the hour: what we think happened, what we'll do and what it will cost.</p></div>
+    </div>
+    <div class="chan">
+      <a href="mailto:ops@sentinel.example"><span class="lbl">Customers</span><b>Ops desk</b><p>Questions about an alert, your console or a case. Answered by your shift, any hour.</p><span class="go">ops@sentinel.example</span></a>
+      <a href="mailto:hello@sentinel.example"><span class="lbl">New business</span><b>Talk to us</b><p>Pricing, contracts or a proposal for your board. A reply within one working day.</p><span class="go">hello@sentinel.example</span></a>
+      <a href="mailto:security@sentinel.example"><span class="lbl">Researchers</span><b>Report a flaw</b><p>Found a weakness in our own systems? Tell us. We reply within 72 hours.</p><span class="go">security@sentinel.example</span></a>
+      <a href="sentinel-services"><span class="lbl">Still deciding</span><b>See the services</b><p>Six services, three plans and a calculator that gives you a number without a sales call.</p><span class="go">Services and pricing &rarr;</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="f-cols">
+    <div><a class="logo" href="sentinel" style="margin-bottom:16px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg> Sentinel</a><p>A 24/7 security operations team for mid-size companies. A fictional firm, made for this demo.</p></div>
+    <div><h5>Pages</h5><a href="sentinel">Overview</a><a href="sentinel-services">Services</a><a href="sentinel-contact">Contact</a></div>
+    <div><h5>Services</h5><a href="sentinel-services#s1">Detection and response</a><a href="sentinel-services#s2">Incident response</a><a href="sentinel-services#s3">Pen testing</a></div>
+    <div><h5>Reach us</h5><a href="tel:+18885550142">+1 (888) 555-0142</a><a href="mailto:ops@sentinel.example">ops@sentinel.example</a></div>
+  </div>
+  <div class="wordmark" id="wm"><span id="wmIn">Sentinel</span></div>
+  <div class="f-base"><span>&copy; 2027 Sentinel. Demo content; not a real security provider.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const p2 = n => String(n).padStart(2, '0');
+/* menu */
+const menub = $('#menub');
+function menu(o) { document.body.classList.toggle('mopen', o); menub.setAttribute('aria-expanded', o); menub.textContent = o ? 'Close' : 'Menu'; }
+menub.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+/* nav */
+const nav = $('#nav'); let navS = null;
+const navUpd = () => { const s = scrollY > 30; if (s !== navS) { navS = s; nav.classList.toggle('solid', s); } };
+addEventListener('scroll', navUpd, { passive: true }); navUpd();
+/* wordmark */
+const wm = $('#wm');
+const fitWm = () => { wm.style.setProperty('--wm', '100px'); const w = $('#wmIn').offsetWidth; wm.style.setProperty('--wm', Math.floor(100 * wm.clientWidth / w * .99) + 'px'); };
+document.fonts.ready.then(fitWm); addEventListener('resize', fitWm); fitWm();
+/* time in a zone */
+const zoneTime = (tz, d = new Date()) => { try { const p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short', hour12: false }).formatToParts(d); const g = t => (p.find(x => x.type === t) || {}).value; return { h: +g('hour') % 24, m: +g('minute'), s: +g('second'), wd: g('weekday') }; } catch (e) { return { h: d.getUTCHours(), m: d.getUTCMinutes(), s: d.getUTCSeconds(), wd: '' }; } };
+
+/* clocks and shifts */
+function tick() {
+  const now = new Date(), u = zoneTime('UTC', now), uk = zoneTime('Europe/London', now), et = zoneTime('America/New_York', now);
+  $('#utc').textContent = `${p2(u.h)}:${p2(u.m)}:${p2(u.s)}`;
+  const leeds = uk.h >= 7 && uk.h < 19;
+  $('#onshift').textContent = leeds ? 'Leeds' : 'Columbus';
+  const off = ((et.h - uk.h) + 24) % 24;
+  [[$('#r-leeds'), uk, leeds, 7, 19], [$('#r-col'), et, !leeds, (19 + off) % 24, (7 + off) % 24]].forEach(([el, t, live, a, b]) => {
+    $('.clock b', el).textContent = `${p2(t.h)}:${p2(t.m)}`;
+    el.classList.toggle('live', live); $('h3 small', el).textContent = live ? 'On shift' : 'Standby';
+    const [o1, o2] = $$('.on', el), seg = (n, x, w) => { n.style.left = x / 24 * 100 + '%'; n.style.width = w / 24 * 100 + '%'; };
+    if (a < b) { seg(o1, a, b - a); seg(o2, 0, 0); } else { seg(o1, a, 24 - a); seg(o2, 0, b); }
+    $('.now', el).style.left = ((t.h + t.m / 60) / 24 * 100) + '%';
+  });
+}
+tick(); setInterval(tick, 1000);
+
+/* dotted map */
+let d = ''; const land = (x, y) => (x > 40 && x < 150 && y > 30 && y < 120 && !(x > 120 && y > 90)) || (x > 90 && x < 140 && y > 120 && y < 180 && x - 90 > (y - 120) * .3) || (x > 190 && x < 300 && y > 30 && y < 90) || (x > 200 && x < 260 && y > 90 && y < 170 && x - 200 < 60 - (y - 90) * .5) || (x > 280 && x < 380 && y > 30 && y < 120);
+for (let y = 10; y < 196; y += 8) for (let x = 6; x < 396; x += 8) if (land(x, y)) d += `<circle cx="${x}" cy="${y}" r="1.6"/>`;
+$('#dots').innerHTML = d;
+$('#pins').innerHTML = [[108, 78, 'Columbus'], [236, 58, 'Leeds']].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="none" stroke="#FF5A1F" opacity=".5"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#FF5A1F"/><text x="${p[0] + 12}" y="${p[1] + 4}" fill="#E7EBE9" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1">${p[2].toUpperCase()}</text>`).join('');
+
+/* first-steps checklist */
+const steps = $$('#steps input');
+const sp = () => { const n = steps.filter(s => s.checked).length; $('#pc').textContent = `${n} of 5 done`; $('#pb').style.transform = `scaleX(${n / 5})`; };
+steps.forEach(s => s.addEventListener('change', sp));
+
+/* booking */
+const q = new URLSearchParams(location.search);
+if (q.get('svc')) $('#fs').value = q.get('svc');
+const dv = +q.get('dev'), devs = $$('#dev button');
+const pick = (wrap, b) => $$('button', wrap).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+['#dev', '#days', '#times'].forEach(s => $(s).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick($(s), b); if (s === '#days') drawTimes(); if (s === '#times') $('#tf').classList.remove('bad'); }));
+pick($('#dev'), dv ? devs[dv >= 1000 ? 3 : dv >= 500 ? 2 : 1] : devs[1]);
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const days = []; for (let i = 1; days.length < 6; i++) { const t = new Date(); t.setDate(t.getDate() + i); if (t.getDay() % 6) days.push(t); }
+$('#days').innerHTML = days.map((t, i) => `<button type="button" data-i="${i}">${DN[t.getDay()]}<b>${t.getDate()} ${MN[t.getMonth()]}</b></button>`).join('');
+pick($('#days'), $('#days button'));
+let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+function drawTimes() {
+  const i = +$('#days .on').dataset.i, taken = [(i * 3) % 8, (i * 5 + 2) % 8];
+  /* slots every hour from 13:00 to 21:00 UTC, shown in the visitor's own time */
+  $('#times').innerHTML = [13, 14, 15, 16, 17, 18, 19, 20].map((h, k) => { const t = new Date(days[i]); t.setUTCHours(h, 0, 0, 0); const lab = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    return taken.includes(k) ? '' : `<button type="button" data-t="${t.toISOString()}">${lab}</button>`; }).join('');
+  $('#tzn').textContent = 'Times shown in your timezone' + (tz ? ` (${tz.replace(/_/g, ' ')})` : '') + '. Slots that are gone are hidden.';
+}
+drawTimes();
+$('#form').addEventListener('submit', e => {
+  e.preventDefault(); let ok = true;
+  [['#fn', v => v.trim().length > 1], ['#fe', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())], ['#fc', v => v.trim().length > 1]].forEach(([s, f]) => { const bad = !f($(s).value); $(s).parentNode.classList.toggle('bad', bad); if (bad) ok = false; });
+  const t = $('#times .on'); $('#tf').classList.toggle('bad', !t); if (!t) ok = false;
+  if (!ok) { const f = $('.f.bad input, .f.bad button'); if (f) f.focus(); return; }
+  const when = new Date(t.dataset.t), nm = $('#fn').value.trim().split(' ')[0];
+  $('#ref').textContent = 'REF SN-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  $('#donep').textContent = `Thanks, ${nm}. ${when.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} at ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}, your time. An analyst will call ${$('#fc').value.trim()} about ${$('#fs').selectedOptions[0].text.toLowerCase()}, with ${$('#dev .on').dataset.v} devices in mind.`;
+  $('#book').classList.add('sent'); $('#book').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+});
+$$('#form input').forEach(i => i.addEventListener('input', () => i.parentNode.classList.remove('bad')));
+if (location.hash === '#book' || location.hash === '#line') setTimeout(() => $(location.hash).scrollIntoView(), 60);
+
+/* light parallax on the hero photo */
+if (!RM) { const bg = $('#hbg'); let raf = 0; addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const y = Math.min(scrollY, 900); bg.style.transform = `translate3d(0,${y * .18}px,0)`; }); }, { passive: true }); }
+})();
+</script>
+</body>
+</html>

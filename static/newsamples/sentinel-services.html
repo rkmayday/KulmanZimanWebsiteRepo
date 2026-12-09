@@ -366,7 +366,7 @@ const S = [
 /* radar: ticks + blips that ping when the sweep passes */
 const svg = $('.rings'); let t = ''; for (let i = 0; i < 72; i++) { const a = i * 5 * Math.PI / 180, r1 = i % 3 ? 96 : 92; t += `<line x1="${100 + Math.sin(a) * r1}" y1="${100 - Math.cos(a) * r1}" x2="${100 + Math.sin(a) * 99}" y2="${100 - Math.cos(a) * 99}"/>`; }
 svg.innerHTML = svg.innerHTML.replace('${TICKS}', t);
-$('#blips').innerHTML = S.map((s, i) => { const a = s.a * Math.PI / 180, r = [.36, .45, .38, .7, .52, .4][i] * 50; const x = 50 + Math.sin(a) * r, y = 50 - Math.cos(a) * r;
+$('#blips').innerHTML = S.map((s, i) => { const a = s.a * Math.PI / 180, r = [.36, .45, .38, .7, .36, .4][i] * 50; const x = 50 + Math.sin(a) * r, y = 50 - Math.cos(a) * r;
   return `<span class="blip${s.a > 180 ? ' l' : ''}" style="left:${x}%;top:${y}%"><i style="animation-delay:${(s.a / 360 * 6).toFixed(2)}s"></i><a href="#s${i + 1}" data-i="${i}"><b>S/0${i + 1}</b>${s.n.split(' ').slice(0, 2).join(' ').replace('and', '').trim()}</a></span>`; }).join('');
 
 /* explorer */
