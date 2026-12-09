@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Treatments and prices | Hush Dental Studio, San Francisco</title>
+<meta name="description" content="Every treatment at Hush Dental Studio explained in plain English: what happens, how long it takes, how quiet it is and what it costs. Build your own estimate with insurance, a payment plan or the Hush membership.">
+<meta name="theme-color" content="#1A1F5C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1F5C'/%3E%3Cg fill='%23F3D77F'%3E%3Crect x='13' y='26' width='5' height='12' rx='2.5'/%3E%3Crect x='22' y='18' width='5' height='28' rx='2.5'/%3E%3Crect x='31' y='12' width='5' height='40' rx='2.5'/%3E%3Crect x='40' y='20' width='5' height='24' rx='2.5'/%3E%3Crect x='49' y='28' width='5' height='8' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Onest:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/hush/kit.webp">
+<style>
+:root{
+  --cob:#1A1F5C; --cob2:#262D7C; --cob3:#10133F; --por:#EEF0F8; --por2:#E1E4F2; --por3:#D2D6EA;
+  --ink:#12153D; --ink2:#4A4E77; --mut:#6E7298; --butter:#F3D77F; --butter2:#F8E9B8; --coral:#FF8A6A;
+  --serif:'Newsreader', Georgia, serif; --sans:'Onest', system-ui, sans-serif; --mono:'Martian Mono', ui-monospace, monospace;
+  --g:clamp(16px, 3.2vw, 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--por);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+/* header (as the home page) */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);color:var(--por);transition:color .35s, background-color .35s, box-shadow .35s}
+.hd.solid{background:rgba(238,240,248,.94);color:var(--ink);box-shadow:0 1px 0 rgba(18,21,61,.08)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.brand b i{color:var(--butter);font-weight:300}
+.hd.solid .brand b i{color:var(--cob2)}
+.nav{display:flex;gap:30px;font-size:14.5px}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{font-weight:500}
+.hd-r{display:flex;align-items:center;gap:18px}
+.open{display:flex;align-items:center;gap:8px}
+.open i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.open.on i{background:#7FE0B5;box-shadow:0 0 0 4px rgba(127,224,181,.18)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:14.5px;transition:transform .3s, background-color .3s, color .3s;white-space:nowrap}
+.pill:hover{transform:translateY(-2px)}
+.pill.b{background:var(--butter);color:var(--ink)}
+.pill.l{border:1px solid rgba(238,240,248,.35);color:var(--por)}
+.pill.d{background:var(--ink);color:var(--por)}
+.pill .ar{display:inline-block;transition:transform .3s}
+.pill:hover .ar{transform:translateX(4px)}
+.mbtn{display:none;height:38px;padding:0 15px;border-radius:999px;border:1px solid currentColor;font-size:13.5px;align-items:center;gap:8px}
+.mbtn i{display:grid;gap:4px}.mbtn i::before,.mbtn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--cob3);color:var(--por);display:flex;flex-direction:column;padding:0 16px 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav .mtop{height:60px;display:flex;align-items:center;justify-content:space-between}
+.mnav nav{margin-top:26px;border-top:1px solid rgba(238,240,248,.14)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.1;padding:14px 0;border-bottom:1px solid rgba(238,240,248,.14)}
+.mnav nav a[aria-current]{color:var(--butter)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(238,240,248,.5)}
+.mnav .pill{margin-top:auto;justify-content:center}
+
+/* hero: the slats */
+.hero{position:relative;background:radial-gradient(110% 90% at 0% 100%, #262D7C 0%, rgba(38,45,124,0) 60%), var(--cob);color:var(--por);min-height:min(100vh, 900px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;padding:110px var(--g) clamp(36px,6vh,64px);overflow:clip}
+.kick{display:flex;gap:12px;align-items:center;color:var(--butter);margin-bottom:26px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(50px, 6.4vw, 108px);line-height:1;letter-spacing:0;font-variation-settings:'opsz' 72}
+h1 em{color:var(--butter);font-weight:300}
+.h-p{max-width:460px;margin:24px 0 30px;font-size:16.5px;color:rgba(238,240,248,.86)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hfacts{display:flex;gap:34px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(238,240,248,.16)}
+.hfacts b{display:block;font-family:var(--serif);font-weight:300;font-size:40px;line-height:1}
+.hfacts span{color:rgba(238,240,248,.7)}
+.slats{position:relative;align-self:stretch;min-height:520px;border-radius:26px;overflow:hidden;display:flex;background:var(--cob)}
+.sl{position:relative;flex:1;overflow:hidden}
+.sl img{position:absolute;top:0;height:100%;width:calc(var(--n) * 100%);left:calc(var(--i) * -100%);max-width:none;object-fit:cover;object-position:50% 40%}
+.sl::before,.sl::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--cob);z-index:1;will-change:transform}
+.sl::before{top:0;transform:translate3d(0,-101%,0);animation:capT 2.2s cubic-bezier(.45,0,.2,1) both;animation-delay:calc(var(--i) * 28ms)}
+.sl::after{bottom:0;transform:translate3d(0,101%,0);animation:capB 2.2s cubic-bezier(.45,0,.2,1) both;animation-delay:calc(var(--i) * 28ms)}
+.sl b{position:absolute;top:0;bottom:0;right:0;width:3px;background:var(--cob);z-index:2;transform-origin:100% 50%;animation:gap 2.2s cubic-bezier(.45,0,.2,1) both;animation-delay:calc(var(--i) * 28ms)}
+@keyframes capT{0%{transform:translate3d(0,calc(var(--a) * -100% + 10%),0)}22%{transform:translate3d(0,calc(var(--b) * -100% + 12%),0)}44%{transform:translate3d(0,calc(var(--a) * -60% - 30%),0)}100%{transform:translate3d(0,-101%,0)}}
+@keyframes capB{0%{transform:translate3d(0,calc(var(--a) * 100% - 10%),0)}22%{transform:translate3d(0,calc(var(--b) * 100% - 12%),0)}44%{transform:translate3d(0,calc(var(--a) * 60% + 30%),0)}100%{transform:translate3d(0,101%,0)}}
+@keyframes gap{0%,60%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.slats .lab{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;background:rgba(16,19,63,.62);border-radius:99px;padding:7px 12px;color:var(--por)}
+.slats .tl{top:18px;left:20px}.slats .tr{top:18px;right:20px}
+.slats .tl i{width:6px;height:6px;border-radius:50%;background:#7FE0B5}
+.slats .card{position:absolute;z-index:3;left:20px;bottom:20px;background:rgba(238,240,248,.95);color:var(--ink);border-radius:16px;padding:14px 18px;max-width:330px}
+.slats .card b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15}
+.slats .card span{font-size:13px;color:var(--ink2)}
+
+/* section heads */
+.sec{padding:clamp(90px,13vh,150px) 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding:0 var(--g);max-width:1440px;margin:0 auto 48px}
+.sh .no{color:var(--mut);margin-bottom:22px;display:block}
+.sh h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px, 5vw, 80px);line-height:1;letter-spacing:0}
+.sh h2 em{color:var(--cob2)}
+.sh p{max-width:440px;justify-self:end;color:var(--ink2);font-size:16.5px}
+
+/* explorer */
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:0 var(--g);max-width:1440px;margin:0 auto 22px}
+.cats button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--por3);font-size:14px;transition:background-color .25s, color .25s, border-color .25s}
+.cats button.on{background:var(--ink);color:var(--por);border-color:var(--ink)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;padding:0 var(--g);max-width:1440px;margin:0 auto;align-items:start}
+.tlist{border-top:1px solid var(--ink)}
+.tlist button{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 16px;text-align:left;padding:18px 14px 18px 0;border-bottom:1px solid var(--por3);position:relative;transition:padding .35s}
+.tlist button::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--cob);transform:scale(0);transition:transform .35s}
+.tlist button.on{padding-left:22px}
+.tlist button.on::before{transform:scale(1)}
+.tlist b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.tlist small{grid-column:1;color:var(--ink2);font-size:13.5px}
+.tlist .p{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--serif);font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tlist button.off{display:none}
+.detail{position:sticky;top:96px;background:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);overflow:hidden}
+.dtop{display:flex;justify-content:space-between;gap:16px;color:var(--mut);margin-bottom:16px}
+.detail h3{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,56px);line-height:1.02;letter-spacing:0}
+.detail h3 em{color:var(--cob2)}
+.detail .lede{color:var(--ink2);margin:14px 0 26px;max-width:520px;font-size:16.5px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+.dstats div{background:var(--por);border-radius:16px;padding:14px 16px}
+.dstats span{display:block;color:var(--mut)}
+.dstats b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-top:6px}
+.qm{display:flex;gap:3px;margin-top:10px;height:16px;align-items:flex-end}
+.qm i{flex:1;height:100%;border-radius:2px;background:var(--por3)}
+.qm i.on{background:var(--cob2)}
+.steps{list-style:none;counter-reset:s;margin-bottom:26px;border-top:1px solid var(--por2)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--por2);font-size:15.5px}
+.steps li::before{content:counter(s, decimal-leading-zero);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--cob2);padding-top:4px}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:18px;background:var(--butter2)}
+.dfoot .amt{font-family:var(--serif);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.dfoot .amt i{font-style:italic;font-size:20px;color:var(--mut);margin:0 6px}
+.dfoot small{display:block;color:var(--ink2);margin-top:6px}
+
+/* plan builder */
+.plan{background:var(--cob);color:var(--por);border-radius:40px 40px 0 0}
+.plan .sh .no{color:rgba(238,240,248,.55)}
+.plan .sh h2 em{color:var(--butter)}
+.plan .sh p{color:rgba(238,240,248,.72)}
+.pgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:0 var(--g);max-width:1440px;margin:0 auto;align-items:start}
+.picks{background:var(--por);color:var(--ink);border-radius:28px;padding:26px 28px}
+.picks h4,.est h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.pk{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--por3)}
+.pk b{font-weight:500;font-size:15.5px}
+.pk small{display:block;color:var(--ink2);font-size:12.5px}
+.pk .pp{font-family:var(--serif);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:110px;text-align:right}
+.qty{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--por3);background:#fff;font-size:16px;line-height:1;transition:border-color .25s, background-color .25s}
+.qty button:hover{border-color:var(--ink)}
+.qty span{min-width:14px;text-align:center}
+.pk.has{background:linear-gradient(90deg,rgba(243,215,127,.28),rgba(243,215,127,0) 70%)}
+.est{position:sticky;top:96px;background:var(--butter2);color:var(--ink);border-radius:28px;padding:26px 28px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border-radius:16px;padding:4px;margin-bottom:20px}
+.seg button{border-radius:12px;padding:10px 8px;font-size:13.5px;line-height:1.25;transition:background-color .25s,color .25s}
+.seg button.on{background:var(--cob);color:var(--por)}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(44px,4.4vw,68px);line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.big i{font-size:.45em;color:var(--mut);margin:0 .2em}
+.est .sub{color:var(--ink2);font-size:14px}
+.monthly{margin:20px 0;padding:16px 0;border-top:1px dashed rgba(18,21,61,.25);border-bottom:1px dashed rgba(18,21,61,.25)}
+.monthly .seg{grid-template-columns:repeat(4,1fr);margin:10px 0 10px}
+.monthly p{font-size:14px;color:var(--ink2)}
+.monthly p b{color:var(--ink);font-family:var(--serif);font-weight:400;font-size:22px}
+.est .row2{display:flex;gap:10px;flex-wrap:wrap}
+.est input{flex:1;min-width:180px;height:44px;border-radius:999px;border:1px solid rgba(18,21,61,.2);background:#fff;padding:0 18px;font-size:15px}
+.est input.bad{border-color:var(--coral)}
+.sent{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px}
+.sent.on{display:block}
+.empty{color:var(--mut);padding:18px 0;font-size:14.5px}
+
+/* comfort menu */
+.comfort{background:var(--cob);color:var(--por);padding-bottom:clamp(90px,12vh,140px)}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 var(--g);max-width:1440px;margin:0 auto}
+.cc{border-radius:24px;padding:24px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cob2);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cc:hover{transform:translateY(-4px)}
+.cc h5{font-family:var(--serif);font-weight:300;font-size:28px;line-height:1.08;margin:14px 0 10px}
+.cc p{font-size:14.5px;color:rgba(238,240,248,.78)}
+.cc .mono{color:var(--butter)}
+.cc .tag{align-self:flex-start;margin-top:18px;border-radius:999px;padding:6px 12px;background:rgba(238,240,248,.12)}
+.cc.ph{padding:0;overflow:hidden;position:relative;grid-row:span 2}
+.cc.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc.ph .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(16,19,63,.72);border-radius:16px;padding:14px 16px;font-size:14px}
+.cc.y{background:var(--butter);color:var(--ink)}.cc.y p{color:var(--ink2)}.cc.y .mono{color:var(--cob2)}.cc.y .tag{background:rgba(18,21,61,.08)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;max-width:1440px;margin:60px auto 0;padding:34px var(--g) 0;border-top:1px solid rgba(238,240,248,.14)}
+.cta p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.1;max-width:640px}
+.cta p em{color:var(--butter)}
+
+/* footer */
+.ft{background:var(--cob3);color:var(--por);padding:90px var(--g) 28px;overflow:hidden}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;max-width:1376px;margin:0 auto 40px}
+.ft-top p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.1;max-width:560px}
+.ft-top p em{color:var(--butter)}
+.fnav{display:flex;gap:26px;flex-wrap:wrap;max-width:1376px;margin:0 auto 30px;font-size:14.5px;color:rgba(238,240,248,.78)}
+.fnav a:hover,.fnav a[aria-current]{color:var(--butter)}
+.flat{height:60px;max-width:1376px;margin:0 auto;display:flex;align-items:center;gap:4px}
+.flat i{flex:1;height:4px;border-radius:4px;background:var(--butter);opacity:.85}
+.fit{max-width:1376px;margin:0 auto;white-space:nowrap;line-height:1}
+.fit span{display:inline-block;font-family:var(--serif);font-weight:300;padding-bottom:.12em}
+.fit span em{color:var(--butter)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1376px;margin:16px auto 0;padding-top:20px;border-top:1px solid rgba(238,240,248,.12);color:rgba(238,240,248,.5);font-size:12.5px}
+.legal a:hover{color:var(--por)}
+
+@media (max-width: 1100px){
+  .cgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 960px){
+  .nav,.open{display:none}
+  .mbtn{display:inline-flex}
+}
+@media (max-width: 760px){
+  .hd{height:60px}
+  .brand b{font-size:26px}
+  .brand span,.hd .pill{display:none}
+  .hero{grid-template-columns:1fr;padding:76px 16px 34px;min-height:0;gap:26px}
+  .slats{grid-row:1;min-height:0;height:46vh;border-radius:20px}
+  .slats .card{left:12px;right:12px;bottom:12px;max-width:none;padding:12px 14px}
+  .slats .card b{font-size:19px}
+  .slats .tr{display:none}
+  .kick{margin-bottom:16px}
+  h1{font-size:clamp(42px,11.6vw,56px)}
+  .h-p{font-size:15px;margin:16px 0 22px}
+  .ctas .pill{height:46px}
+  .hfacts{gap:22px;margin-top:26px}
+  .hfacts b{font-size:32px}
+  .sh{grid-template-columns:1fr;gap:16px;padding:0 16px;margin-bottom:30px}
+  .sh p{justify-self:start;font-size:15.5px}
+  .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{flex:none}
+  .ex{grid-template-columns:1fr;padding:0 16px;gap:18px}
+  .tlist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border:0;margin:0 -16px;padding:0 16px 4px}
+  .tlist::-webkit-scrollbar{display:none}
+  .tlist button{flex:none;width:auto;display:block;border:1px solid var(--por3);border-radius:16px;padding:10px 14px;background:#fff}
+  .tlist button.on{padding-left:14px;background:var(--cob);color:var(--por);border-color:var(--cob)}
+  .tlist button::before,.tlist small{display:none}
+  .tlist b{font-size:18px;display:block;white-space:nowrap}
+  .tlist .p{font-size:13px;display:block;color:inherit;opacity:.75}
+  .detail{position:relative;top:0;border-radius:22px;padding:22px 18px}
+  .dstats{grid-template-columns:1fr 1fr}
+  .dstats div:last-child{grid-column:1 / -1}
+  .plan{border-radius:28px 28px 0 0}
+  .pgrid{grid-template-columns:1fr;padding:0 12px;gap:14px}
+  .picks,.est{border-radius:22px;padding:20px 16px}
+  .est{position:relative;top:0}
+  .pk{grid-template-columns:1fr auto;gap:8px 12px}
+  .pk .pp{grid-column:1;grid-row:2;text-align:left;min-width:0;font-size:16px}
+  .pk .qty{grid-row:1 / span 2;grid-column:2}
+  .seg button{font-size:12.5px;padding:10px 4px}
+  .cgrid{grid-template-columns:1fr;padding:0 12px;gap:12px}
+  .cc{min-height:0}
+  .cc.ph{grid-row:auto;height:320px}
+  .cta{padding:30px 16px 0;margin-top:44px}
+  .ft{padding:70px 16px 24px}
+  .ft-top{flex-direction:column;align-items:flex-start}
+  .fnav{gap:14px 22px}
+  .legal{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sl::before,.sl::after,.sl b{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="brand" href="hush" aria-label="Hush Dental Studio, home"><b>H<i>u</i>sh</b><span class="mono">Dental studio</span></a>
+  <nav class="nav" aria-label="Pages"><a href="hush">Home</a><a href="hush-treatments" aria-current="page">Treatments</a><a href="hush-studio">The studio</a><a href="hush#prices">Prices</a><a href="hush#book">Book</a></nav>
+  <div class="hd-r"><span class="open mono" id="open"><i></i><span id="openTxt">Hours</span></span><a class="pill b" href="hush#book">Book a visit</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav"><i></i>Menu</button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="brand" href="hush"><b>H<i>u</i>sh</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
+  <nav><a href="hush">Home<span>01</span></a><a href="hush-treatments" aria-current="page">Treatments<span>02</span></a><a href="hush-studio">The studio<span>03</span></a><a href="hush#prices">Prices<span>04</span></a><a href="hush#book">Book<span>05</span></a></nav>
+  <a class="pill b" href="hush#book">Book a quiet visit <span class="ar">→</span></a>
+</div>
+
+<main>
+<section class="hero" aria-label="Treatments">
+  <div>
+    <div class="kick mono">Treatments · prices valid 2026</div>
+    <h1>Every treatment, <em>in plain English.</em></h1>
+    <p class="h-p">What happens, how long it takes, how loud it is and what it costs. Pick anything below to see it step by step, then add it to an estimate you can take home.</p>
+    <div class="ctas"><a class="pill b" href="#explore">Find a treatment <span class="ar">→</span></a><a class="pill l" href="#plan">Build my estimate</a></div>
+    <div class="hfacts"><div><b>12</b><span class="mono">Treatments listed</span></div><div><b>0</b><span class="mono">Surprise fees</span></div><div><b>$29</b><span class="mono">Membership a month</span></div></div>
+  </div>
+  <div class="slats" id="slats" aria-hidden="true">
+    <div class="lab tl mono"><i></i>Room 3 · whitening</div>
+    <div class="lab tr mono">33 dB</div>
+    <div class="card"><b>The price, before the chair.</b><span>Your exact figure arrives in writing before anything starts. Change of plan mid-visit? We stop and ask.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="explore">
+  <div class="sh"><div><span class="no mono">01 · The treatment guide</span><h2>Know what happens <em>before it does.</em></h2></div><p>Tap a treatment for the steps, the time, how quiet the room stays and the price range. Every number here is the one we quote at the desk.</p></div>
+  <div class="cats" id="cats"><button class="on" data-c="all">Everything</button><button data-c="keep">Keep healthy</button><button data-c="fix">Fix</button><button data-c="bright">Brighten</button><button data-c="straight">Straighten</button></div>
+  <div class="ex">
+    <div class="tlist" id="tlist"></div>
+    <article class="detail" id="detail" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="sec plan" id="plan">
+  <div class="sh"><div><span class="no mono">02 · Your estimate</span><h2>Add it up <em>yourself.</em></h2></div><p>Pick what you think you need and how you will pay. It is an honest range: after your first visit we turn it into an exact written quote.</p></div>
+  <div class="pgrid">
+    <div class="picks"><h4>Treatments</h4><div id="picks"></div></div>
+    <aside class="est" aria-label="Your estimate">
+      <h4>How you pay</h4>
+      <div class="seg" id="pay"><button class="on" data-m="self">Paying myself</button><button data-m="ins">PPO insurance</button><button data-m="mem">Hush membership</button></div>
+      <h4>Your estimate</h4>
+      <div class="big" id="total">$0</div>
+      <div class="sub" id="tsub">Add a treatment to start.</div>
+      <div class="monthly">
+        <h4 style="margin:0">Spread it out</h4>
+        <div class="seg" id="months"><button class="on" data-n="1">Pay once</button><button data-n="3">3 mo</button><button data-n="6">6 mo</button><button data-n="12">12 mo</button></div>
+        <p id="mtxt">No interest on any plan over $900.</p>
+      </div>
+      <div class="row2"><input id="mail" type="email" placeholder="Email for a copy" autocomplete="email" aria-label="Email"><button class="pill d" id="send">Send me this <span class="ar">→</span></button></div>
+      <div class="sent" id="sent"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="comfort" id="comfort">
+  <div class="sh" style="padding-top:20px"><div><span class="no mono" style="color:rgba(238,240,248,.55)">03 · The comfort menu</span><h2 style="color:var(--por)">Quiet is <em style="color:var(--butter)">included.</em></h2></div><p style="color:rgba(238,240,248,.72)">Ask for any of these when you book. Most cost nothing, and none of them need a reason.</p></div>
+  <div class="cgrid">
+    <div class="cc ph"><img src="/newsamples/img/hush/hero.webp" alt="A woman resting with her eyes closed and headphones on" width="1600" height="1800" loading="lazy" style="object-position:40% 30%"><div class="cap">Room 2 during a hygiene visit. The headphones are hers to keep on the whole time.</div></div>
+    <div class="cc"><div><span class="mono">Free · every chair</span><h5>Headphones and your playlist</h5><p>Noise-cancelling, with your own music or one of ours. Most people stop hearing the work after a minute.</p></div><span class="tag mono">Included</span></div>
+    <div class="cc"><div><span class="mono">Free · on request</span><h5>A weighted blanket</h5><p>Seven kilos, washed after every visit. Warm, heavy and surprisingly hard to give back.</p></div><span class="tag mono">Included</span></div>
+    <div class="cc y"><div><span class="mono">Free · always</span><h5>Raise a hand, we stop</h5><p>Mid-scale, mid-filling, mid-sentence. Everything pauses until you say go.</p></div><span class="tag mono">House rule</span></div>
+    <div class="cc"><div><span class="mono">Before any injection</span><h5>Numbing gel first</h5><p>A strawberry gel for two minutes, then a slow, warm injection. You barely feel the second part.</p></div><span class="tag mono">Included</span></div>
+    <div class="cc"><div><span class="mono">$65 a visit</span><h5>Laughing gas</h5><p>Nitrous oxide through a small nose piece. Calm in minutes, gone five minutes after, so you can drive home.</p></div><span class="tag mono">Add when booking</span></div>
+    <div class="cc"><div><span class="mono">$180 · longer visits</span><h5>Oral sedation</h5><p>A pill an hour before. You stay awake but hazy. Bring someone to take you home.</p></div><span class="tag mono">Planned with you</span></div>
+  </div>
+  <div class="cta"><p>Seen enough? Book the <em>75 minute first visit</em> and we will give you an exact quote.</p><a class="pill b" href="hush#book">Book a quiet visit <span class="ar">→</span></a></div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-top"><p>Come in for a check-up. Leave having had the <em>quietest hour</em> of your week.</p><a class="pill b" href="hush#book">Book a visit <span class="ar">→</span></a></div>
+  <nav class="fnav" aria-label="Footer"><a href="hush">Home</a><a href="hush-treatments" aria-current="page">Treatments</a><a href="hush-studio">The studio</a><a href="hush#prices">Prices</a><a href="hush#book">Book</a></nav>
+  <div class="flat" id="flat" aria-hidden="true"></div>
+  <div class="fit" id="fit"><span id="fitw">H<em>u</em>sh Dental Studio</span></div>
+  <div class="legal"><span>© 2026 Hush Dental Studio. A fictional studio. Prices shown are examples.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const phone = () => innerWidth <= 760;
+
+  /* header, menu, hours */
+  const hd = $('#hd'), hero = $('.hero');
+  let heroH = hero.offsetHeight, solid = null;
+  const onScroll = () => { const s = scrollY > heroH - 80; if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  const mb = $('#mbtn');
+  const menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+  mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+  const HOURS = [null, [7.5, 19], [7.5, 19], [7.5, 19], [7.5, 19], [7.5, 15], [9, 14]];
+  const fmtH = h => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return (((hh + 11) % 12) + 1) + (m ? ':' + String(m).padStart(2, '0') : '') + (hh >= 12 ? ' pm' : ' am'); };
+  function openState() {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    const g = t => (p.find(x => x.type === t) || {}).value, wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), h = (+g('hour') % 24) + g('minute') / 60;
+    const td = HOURS[wd], on = td && h >= td[0] && h < td[1]; let txt = 'Hours';
+    if (on) txt = 'Open now · until ' + fmtH(td[1]);
+    else for (let i = 0; i < 8; i++) { const d = (wd + i) % 7, r = HOURS[d]; if (r && (i || h < r[0])) { txt = 'Opens ' + (i === 0 ? 'today ' : i === 1 ? 'tomorrow ' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d] + ' ') + fmtH(r[0]); break; } }
+    $('#open').classList.toggle('on', !!on); $('#openTxt').textContent = txt;
+  }
+  openState(); setInterval(openState, 60000);
+
+  /* hero slats: the waveform settles into the picture (CSS transforms only) */
+  const N = phone() ? 14 : 22, sl = $('#slats');
+  let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  sl.insertAdjacentHTML('afterbegin', Array.from({ length: N }, (_, i) => {
+    const x = i / (N - 1), env = .3 + .6 * Math.abs(Math.sin(x * 6.3 + 1.1) * Math.cos(x * 2.1));
+    return `<div class="sl" style="--n:${N};--i:${i};--a:${(env * (.6 + .4 * rnd())).toFixed(3)};--b:${(.15 + .7 * rnd()).toFixed(3)}"><img src="/newsamples/img/hush/kit.webp" alt="" width="1200" height="1500"><b></b></div>`;
+  }).join(''));
+
+  /* data */
+  const T = [
+    { c: 'keep', n: 'First visit', d: 'Exam, 3D scan, low-dose x-rays, a full clean and a written plan.', t: '75 min', v: '1 visit', nb: 'None', db: 31, lo: 240, hi: 320, ins: [0, .2], s: ['Tea and a ten minute chat about what worries you', 'A 3D scan of your mouth, four minutes, no goop', 'Low-dose x-rays, only the ones you actually need', 'Gums, bite and every tooth checked, out loud', 'A full clean at your pace', 'A written plan with prices, yours to take home'] },
+    { c: 'keep', n: 'Hygiene visit', d: 'Clean, polish and a check, at your pace, every six months.', t: '50 min', v: '1 visit', nb: 'Gel if you like', db: 33, lo: 160, hi: 210, ins: [0, .2], s: ['A quick catch-up on anything new', 'Scale and polish with quiet ultrasonic tips', 'Fluoride varnish if you want it', 'Next visit booked only if you ask'] },
+    { c: 'keep', n: 'Kids visit', d: 'Under 14s. Gentle check, clean and a sticker they actually want.', t: '40 min', v: '1 visit', nb: 'None', db: 30, lo: 95, hi: 130, ins: [0, 0], s: ['Ride the chair up and down, twice', 'Count the teeth together with a mirror', 'A gentle clean and polish, flavour of their choice', 'A parent stays in the room the whole time'] },
+    { c: 'fix', n: 'White filling', d: 'Tooth-colored composite, one or two surfaces.', t: '45 min', v: '1 visit', nb: 'Gel, then local', db: 41, lo: 190, hi: 420, ins: [.2, .2], s: ['Numbing gel for two minutes, then a slow injection', 'Decay removed with a quiet electric handpiece', 'Composite matched to your shade and set with light', 'Bite checked, edges polished, done'] },
+    { c: 'fix', n: 'Same-day crown', d: 'Scanned, milled and fitted in one sitting. No temporary.', t: '2 hr', v: '1 visit', nb: 'Local', db: 43, lo: 1350, hi: 1750, ins: [.5, .5], s: ['Tooth numbed and gently shaped', 'Scanned in two minutes, no impression trays', 'Crown designed on screen while you watch', 'Milled in the next room while you rest, about 25 minutes', 'Fitted, checked against your bite and polished'] },
+    { c: 'fix', n: 'Root canal, molar', d: 'Under sedation if you like, with the headphones on.', t: '90 min', v: '1 to 2 visits', nb: 'Local, sedation optional', db: 42, lo: 1100, hi: 1600, ins: [.2, .5], s: ['Numbed, with laughing gas or a sedation pill if you want', 'A small opening in the top of the tooth', 'The nerve removed, canals cleaned and shaped', 'Sealed, then a filling or a same-day crown on top'] },
+    { c: 'fix', n: 'Night guard', d: 'For clenching and grinding, made from your scan.', t: '2 visits', v: '2 visits', nb: 'None', db: 30, lo: 450, hi: 620, ins: [.5, .5], s: ['A four minute scan of both jaws', 'Your guard made from the scan, about ten days', 'Fitted and adjusted at visit two, twenty minutes'] },
+    { c: 'bright', n: 'In-chair whitening', d: 'Up to eight shades in one long, quiet appointment.', t: '90 min', v: '1 visit', nb: 'None', db: 33, lo: 520, hi: 680, ins: [1, 1], s: ['Your starting shade measured and photographed', 'Gums covered with a soft protective gel', 'Three fifteen-minute rounds of gel and light', 'New shade measured, your playlist finished'] },
+    { c: 'bright', n: 'Take-home trays', d: 'Custom trays from your scan, gel for two weeks.', t: '20 min', v: '2 visits', nb: 'None', db: 30, lo: 290, hi: 360, ins: [1, 1], s: ['A quick scan', 'Trays ready in about a week', 'Gel for two weeks, thirty minutes a day at home'] },
+    { c: 'bright', n: 'Bonding, per tooth', d: 'Chips and gaps reshaped without drilling.', t: '60 min', v: '1 visit', nb: 'Usually none', db: 34, lo: 310, hi: 560, ins: [1, 1], s: ['Shade matched in daylight', 'Resin shaped by hand, layer by layer', 'Set with light and polished to a shine'] },
+    { c: 'straight', n: 'Clear aligners', d: 'Full course with refinements and two sets of retainers.', t: '6 to 18 mo', v: 'About 6 visits', nb: 'None', db: 30, lo: 3900, hi: 5600, ins: [.62, .72], s: ['A free scan and a preview of where your teeth could go', 'New aligners every one to two weeks', 'Check-ins every eight weeks, many of them by photo', 'Refinements included, then two sets of retainers'] },
+    { c: 'straight', n: 'Retainers', d: 'A pair of clear retainers from your latest scan.', t: '15 min', v: '1 visit', nb: 'None', db: 30, lo: 380, hi: 520, ins: [.5, .5], s: ['A quick scan', 'Your pair ready in about ten days'] }
+  ];
+  const CAT = { keep: 'Keep healthy', fix: 'Fix', bright: 'Brighten', straight: 'Straighten' };
+  const money = v => '$' + Math.round(v).toLocaleString('en-US');
+  const rng = (a, b) => Math.round(b) <= 0 ? '$0' : Math.round(a) === Math.round(b) ? money(a) : `${money(a)}<i>to</i>${money(b)}`;
+
+  /* explorer */
+  const tl = $('#tlist'), det = $('#detail');
+  tl.innerHTML = T.map((r, i) => `<button data-i="${i}" data-c="${r.c}"><b>${r.n}</b><small>${r.d}</small><span class="p">${money(r.lo)}+</span></button>`).join('');
+  const tbs = $$('#tlist button'); let cur = 0;
+  const plan = {};
+  function show(i) {
+    cur = i; const r = T[i]; tbs.forEach((b, j) => b.classList.toggle('on', j === i));
+    const lit = Math.round((50 - r.db) / 22 * 12);
+    det.innerHTML = `<div class="dtop mono"><span>${CAT[r.c]}</span><span>${String(i + 1).padStart(2, '0')} / ${T.length}</span></div>
+      <h3>${r.n.replace(/^(\S+)/, '$1')}<em>.</em></h3><p class="lede">${r.d}</p>
+      <div class="dstats"><div><span class="mono">Time</span><b>${r.t}</b></div><div><span class="mono">Visits</span><b>${r.v}</b></div><div><span class="mono">Room level · ${r.db} dB</span><div class="qm">${Array.from({ length: 12 }, (_, k) => `<i class="${k < lit ? 'on' : ''}" style="height:${30 + k * 6}%"></i>`).join('')}</div></div></div>
+      <ol class="steps">${r.s.map(x => `<li>${x}</li>`).join('')}</ol>
+      <div class="dfoot"><div><div class="amt">${rng(r.lo, r.hi)}</div><small>Paying yourself · with PPO typically ${rng(r.lo * r.ins[0], r.hi * r.ins[1]).replace(/<\/?i>/g, ' ')}</small><small>Numbing: ${r.nb}</small></div><button class="pill d" id="addp">${plan[i] ? 'In your estimate · add another' : 'Add to my estimate'} <span class="ar">→</span></button></div>`;
+    $('#addp').onclick = () => { plan[i] = (plan[i] || 0) + 1; renderPlan(); show(i); };
+  }
+  tl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  $('#cats').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#cats button').forEach(x => x.classList.toggle('on', x === b));
+    const c = b.dataset.c; tbs.forEach(x => x.classList.toggle('off', c !== 'all' && x.dataset.c !== c));
+    if (c !== 'all' && T[cur].c !== c) show(T.findIndex(r => r.c === c));
+  });
+
+  /* estimate */
+  let mode = 'self', months = 1;
+  const MEM = { 0: [0, 0], 1: [0, 0] }; // first visit and hygiene included in the membership
+  const price = (r, i) => mode === 'self' ? [r.lo, r.hi] : mode === 'ins' ? [r.lo * r.ins[0], r.hi * r.ins[1]] : (MEM[i] || [r.lo * .85, r.hi * .85]);
+  $('#picks').innerHTML = T.map((r, i) => `<div class="pk" data-i="${i}"><div><b>${r.n}</b><small>${r.t} · ${CAT[r.c]}</small></div><span class="pp"></span><div class="qty"><button data-d="-1" aria-label="One less ${r.n}">−</button><span>0</span><button data-d="1" aria-label="One more ${r.n}">+</button></div></div>`).join('');
+  const pks = $$('#picks .pk');
+  $('#picks').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; const i = +b.closest('.pk').dataset.i; plan[i] = Math.max(0, (plan[i] || 0) + +b.dataset.d); if (!plan[i]) delete plan[i]; renderPlan(); if (i === cur) show(i); });
+  function renderPlan() {
+    let lo = 0, hi = 0, n = 0;
+    pks.forEach((el, i) => { const q = plan[i] || 0, p = price(T[i], i); el.querySelector('.qty span').textContent = q; el.classList.toggle('has', q > 0); el.querySelector('.pp').innerHTML = rng(p[0], p[1]).replace(/<\/?i>/g, ' '); if (q) { lo += p[0] * q; hi += p[1] * q; n += q; } });
+    if (mode === 'mem') { lo += 0; hi += 0; }
+    $('#total').innerHTML = n ? rng(lo, hi) : '$0';
+    $('#tsub').textContent = !n ? 'Add a treatment to start.' : `${n} treatment${n > 1 ? 's' : ''} · ${mode === 'self' ? 'paying yourself' : mode === 'ins' ? 'typical PPO, deductible met' : 'with the $29 a month membership (first visit and hygiene included, 15% off the rest)'}`;
+    const can = hi > 900;
+    $$('#months button').forEach(b => { const m = +b.dataset.n; b.disabled = m > 1 && !can; b.style.opacity = b.disabled ? .4 : 1; });
+    if (!can && months > 1) { months = 1; $$('#months button').forEach(b => b.classList.toggle('on', b.dataset.n === '1')); }
+    $('#mtxt').innerHTML = !n ? 'No interest on any plan over $900.' : months === 1 ? (can ? 'Over $900, so you can spread it over up to 12 months at 0%.' : 'Payment plans open for anything over $900.') : `About <b>${money(lo / months)} to ${money(hi / months)}</b> a month for ${months} months, 0% interest.`;
+  }
+  $('#pay').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; $$('#pay button').forEach(x => x.classList.toggle('on', x === b)); renderPlan(); });
+  $('#months').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; months = +b.dataset.n; $$('#months button').forEach(x => x.classList.toggle('on', x === b)); renderPlan(); });
+  $('#send').onclick = () => {
+    const m = $('#mail'), ok = /^\S+@\S+\.\S+$/.test(m.value.trim()); m.classList.toggle('bad', !ok);
+    if (!ok) { m.focus(); return; }
+    const n = Object.values(plan).reduce((a, b) => a + b, 0);
+    const s = $('#sent'); s.classList.add('on');
+    s.innerHTML = n ? `<b>Sent to ${m.value.trim().replace(/[<>&"]/g, '')}.</b> Your ${n}-item estimate (${$('#total').textContent.replace('to', ' to ')}) is on its way, with a link to book the first visit. This is a demo: nothing was actually sent.` : '<b>Your estimate is empty.</b> Add a treatment above, then send it.';
+  };
+  plan[0] = 1; show(0); renderPlan();
+
+  /* footer */
+  $('#flat').innerHTML = '<i></i>'.repeat(phone() ? 30 : 64);
+  const fit = $('#fit'), fitw = $('#fitw');
+  const measure = () => { heroH = hero.offsetHeight; fitw.style.fontSize = '100px'; fitw.style.fontSize = Math.min(100 * (fit.clientWidth - 2) / fitw.offsetWidth, 420) + 'px'; onScroll(); };
+  new ResizeObserver(measure).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+})();
+</script>
+</body>
+</html>

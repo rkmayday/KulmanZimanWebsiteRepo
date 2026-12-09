@@ -690,6 +690,18 @@ def build(preview=False, theme="royal"):
     sys.path.insert(0, str(ROOT / "clients")); from credit import add_credit
     for f in list((out_dir / "preview").glob("*.html")) + [w for w in (out_dir / "work").glob("*.html") if w.stem != "sports-culture"]:   # Sports Culture was handed over before this rule
         f.write_text(add_credit(f.read_text()))
+    # every demo (our own sample sites) gets a small "Portfolio" back button, bottom left, on computers and phones (Ryder, Dec 9)
+    back = ('<a class="zs-back" href="/portfolio#every" aria-label="Back to the Ziman Sites portfolio">&larr; Portfolio</a>'
+            '<style>.zs-back{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;'
+            'display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;background:rgba(10,12,16,.82);color:#fff!important;'
+            'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-decoration:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 8px 24px -8px rgba(0,0,0,.6);cursor:pointer}'
+            '.zs-back:hover{background:#000}@media print{.zs-back{display:none}}</style>')
+    demos = [f for f in (out_dir / "samples").glob("*.html") if not f.stem.startswith("zs-") and f.stem != "joule-legal"]
+    demos += [f for f in (out_dir / "newsamples").glob("*.html")]
+    for f in demos:
+        t = f.read_text()
+        if 'class="zs-back"' not in t and "</body>" in t:
+            f.write_text(t.replace("</body>", back + "</body>", 1))
     if preview:   # in the Claude preview, pages are files next to each other: links inside the client copies follow that
         for f in (out_dir / "work").glob("*.html"):
             t = f.read_text(); t = re.sub(r'href="/work/([a-z0-9-]+)(#[^"]*)?"', r'href="\1.html\2"', t)
