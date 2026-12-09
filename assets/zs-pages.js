@@ -233,7 +233,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const base = innerHeight * .32, rem = document.documentElement.scrollHeight - (scrollY + innerHeight);
         const toEnd = Math.max(clamp(1 - rem / (innerHeight * .5)), clamp((innerHeight - cb.bottom) / (innerHeight * .55)));
         const line = base + Math.max(0, cb.bottom - base) * toEnd;
-        rail.classList.toggle('on', tops[0] < innerHeight * .85 && cb.bottom > innerHeight * .3);
+        // it hides once the text ends above the rail's bottom, so it never sits over the footer (Ryder, Dec 9: it overlapped the footer)
+        const railEnd = (parseFloat(getComputedStyle(rail).top) || 0) + rail.offsetHeight + 24;
+        rail.classList.toggle('on', tops[0] < innerHeight * .85 && cb.bottom > Math.max(innerHeight * .3, railEnd));
         let a = 0; tops.forEach((t, i) => { if (t < line) a = i; });
         as.forEach((el, i) => { const start = tops[i], end = i + 1 < tops.length ? tops[i + 1] : cb.bottom; el.style.setProperty('--p', clamp((line - start) / Math.max(1, end - start)).toFixed(3)); });
         if (a !== act) { act = a; as.forEach((el, i) => el.classList.toggle('on', i === a)); if (innerWidth < 1260) rail.scrollTo({ left: as[a].offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' }); } });
