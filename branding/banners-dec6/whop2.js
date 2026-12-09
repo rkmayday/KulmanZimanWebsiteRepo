@@ -1,5 +1,7 @@
 // Whop store banner 1500x500 (@3x = 4500x1500), same browser style as the LinkedIn company banner.
-// node branding/banners-dec6/whop2.js
+// node branding/banners-dec6/whop2.js          (Ziman Sites store)
+// node branding/banners-dec6/whop2.js charlie  (Charlie Lambrou, same rows as his LinkedIn banner)
+const CHARLIE = process.argv[2] === 'charlie';
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '../..');
@@ -63,9 +65,10 @@ body{width:1500px;height:500px;overflow:hidden;position:relative;font-family:'In
       <div class="url"><svg width="22" height="26" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="9" rx="2" fill="#050608"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" stroke="#050608" stroke-width="2" fill="none"/></svg>
         <span class="t">zimansites<span>.com</span></span><span class="caret"></span></div>
       <div class="drop">
-        ${row(glass, 'zimansites.com', 'Custom websites, built to order')}
+        ${CHARLIE ? `<div class="row hi">${glass}<span class="a">zimansites.com</span><span class="b">Custom websites, built to order</span></div>
+        ${row(glass, 'zimansites.com/charlielambrou', 'Charlie Lambrou, Client Relations')}` : `${row(glass, 'zimansites.com', 'Custom websites, built to order')}
         <div class="row hi">${glass}<span class="a">zimansites.com/pricing</span><span class="b">From $284. Pay once.</span></div>
-        ${row(glass, 'zimansites.com/portfolio', 'See the work first')}
+        ${row(glass, 'zimansites.com/portfolio', 'See the work first')}`}
       </div>
     </div>
     <div class="go"><svg width="20" height="20" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" stroke="#f4f3ef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>No templates</div>
@@ -78,5 +81,5 @@ body{width:1500px;height:500px;overflow:hidden;position:relative;font-family:'In
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1500, height: 500 }, deviceScaleFactor: 3 });
   await p.setContent(html); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-  await p.screenshot({ path: path.join(__dirname, 'whop-banner-browser.png') }); await b.close(); console.log('ok');
+  await p.screenshot({ path: path.join(__dirname, CHARLIE ? 'whop-charlie-browser.png' : 'whop-banner-browser.png') }); await b.close(); console.log('ok');
 })();
