@@ -13,7 +13,7 @@ Ryder wants 21 demos, 7 per package, and each demo must honestly show what its p
 | Professional (3 pages) | halden, ledgerline, sentinel, dew-theory, grain, + 2 new demos |
 | Starter (1 page) | still, + the 6 old demos rebuilt: aurel, synthra, ember-roast, afterglow, ironpath, deduction (Facet) |
 
-## Extra pages (Premium and Professional)
+## Extra pages (Premium and Professional): ON HOLD until Ryder says go (Dec 9). Build home pages only.
 - File names: `static/newsamples/<slug>-<page>.html` (e.g. `meridian-collection.html`), served at `/newsamples/<slug>-<page>`.
   The home page stays `static/newsamples/<slug>.html`. Link pages with absolute paths: `/newsamples/<slug>` and
   `/newsamples/<slug>-<page>` (never .html in hrefs).
