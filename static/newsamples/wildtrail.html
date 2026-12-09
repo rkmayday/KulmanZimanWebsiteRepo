@@ -850,7 +850,7 @@ void main(){
   let raf = 0;
   function frame() {
     raf = 0; const y = scrollY;
-    if (reduce) { HS.p = .56; HS.draw = 1.1; HS.loaded = true; renderHero(); renderTrips(0); renderRoute(1); units.forEach(u => u.classList.add('on')); return; }
+    if (reduce) { HS.p = .56; HS.draw = 1.1; HS.loaded = true; renderHero(); xp.forEach(x => odoSet(x.querySelector('.odo'), +x.dataset.elev)); renderRoute(1); units.forEach(u => u.classList.add('on')); return; }
     HS.p = clamp((y - HS.top) / (HS.h - vh));
     if (y < HS.top + HS.h) { renderHero(); if (!heroRaf && (!phone || !heroIntroDone) && texReady === 2) loopHero(); }
     renderBig(y);

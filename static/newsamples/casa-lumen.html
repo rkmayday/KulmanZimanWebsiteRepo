@@ -864,7 +864,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
   let raf = 0;
   function frame() {
     raf = 0; const y = scrollY;
-    if (reduce) { renderHero(.8); renderDay(.6); units.forEach(u => u.classList.add('on')); renderNav(y); return; }
+    if (reduce) { renderHero(.8); units.forEach(u => u.classList.add('on')); renderNav(y); return; }
     const ph = clamp((y - H.top) / (H.h - vh)); if (y < H.top + H.h) renderHero(ph);
     renderLead(y);
     if (y + vh > D.top && y < D.top + D.h) renderDay(clamp((y - D.top) / (D.h - vh)));

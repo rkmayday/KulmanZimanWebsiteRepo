@@ -652,7 +652,7 @@ void main(){
 const mcv = document.createElement('canvas');
 function drawMask() {
   if (!gl) return;
-  const s = touch ? .5 : .6, w = Math.round(vw * s), h = Math.round(vh * s);
+  const s = touch ? 1 : .6, w = Math.round(vw * s), h = Math.round(vh * s);
   mcv.width = w; mcv.height = h; const c = mcv.getContext('2d');
   c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
   const phone = vw < 820;
