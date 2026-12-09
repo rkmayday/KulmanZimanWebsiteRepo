@@ -31,6 +31,7 @@ Last updated: Dec 5, 2026 (after v522).
 - If a website or host is blocked by the network: **don't say it's blocked, just request the allow** (update_environment with the exact host).
 - Don't add fake testimonials, stats or client logos. Only list a client after the deal is complete.
 - Respect `prefers-reduced-motion` and touch devices.
+- **Dec 9: Ryder called the round 3 demos (21 demos, sharp images, no fade/outline/negative tracking, smooth mobile intros, Portfolio All/package tabs, back button) "FUCKING AMAZING" and said this should be the new norm.** Build every future demo and client site to that same standard. Every icon must sit exactly centred in its circle.
 
 ## Ship process (every site change)
 1. Build both versions:
