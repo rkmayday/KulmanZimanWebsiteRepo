@@ -709,7 +709,11 @@ def build(preview=False, theme="royal"):
               'var a=W.addEventListener;W.addEventListener=function(t,f,o){if(t==="resize"&&f){var k=function(e){var n=W.innerWidth;if(e&&e.isTrusted&&n===k.w)return;if(n!==k.w)h=0;k.w=n;'
               '(typeof f==="function"?f.call(this,e):f.handleEvent(e))};k.w=W.innerWidth;f.__s=k;return a.call(this,t,k,o)}return a.call(this,t,f,o)};'
               'var r=W.removeEventListener;W.removeEventListener=function(t,f,o){return r.call(this,t,t==="resize"&&f&&f.__s||f,o)};'
-              'a.call(W,"orientationchange",function(){h=0})})();</script>')
+              'a.call(W,"orientationchange",function(){h=0});'
+              # canvases and 3D scenes on phones draw at 1.25x at most (an iPhone is 3x: 6x the pixels, the main cause of lag)
+              'var R=Math.min(W.devicePixelRatio||1,1.25);try{Object.defineProperty(W,"devicePixelRatio",{configurable:true,get:function(){return R}})}catch(x){}})();</script>'
+              # and no live background blur on phones (it re-blurs every frame over moving scenes); panels keep their tint
+              '<style>@media (pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style>')
     for f in demos:
         t = f.read_text()
         if 'class="zs-back"' not in t and "</body>" in t:

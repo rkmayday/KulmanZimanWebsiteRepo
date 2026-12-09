@@ -270,7 +270,7 @@ ALL = [
   ('halden', 'Halden', 'Architecture studio', 'premium', 7, 'Houses and cabins for the Norwegian coast, drawn to the millimetre.', 3, '#d9d4ca', 'newsamples'),
   ('meridian', 'Meridian', 'Luxury watchmaker', 'premium', 7, 'One hand-wound calibre, assembled by a single watchmaker, five references made to order.', 3, '#c9a96b', 'newsamples'),
   ('casa-lumen', 'Casa Lumen', 'Boutique hotel', 'premium', 7, 'Nine rooms cut into a cliff above the sea, a terrace that follows the sun.', 3, '#e2b25c', 'newsamples'),
-  ('wildtrail', 'Wildtrail', 'Expedition travel', 'premium', 1, 'Small-group expeditions to Patagonia, Iceland, Namibia and the Himalaya.', 3, '#9fd46a', 'newsamples'),
+  ('wildtrail', 'Wildtrail', 'Expedition travel', 'premium', 7, 'Small-group expeditions to Patagonia, Iceland, Namibia and the Himalaya.', 3, '#9fd46a', 'newsamples'),
   ('solstice', 'Solstice', 'Music festival', 'premium', 7, 'Three nights on a dry lake in Nevada, from sunset to the longest day of the year.', 3, '#ff7a3d', 'newsamples'),
   ('grain', 'GRAIN', 'Streetwear', 'pro', 1, 'A Rotterdam label dropping eleven heavyweight pieces a season.', 3, '#e8e8e8', 'newsamples'),
   ('dew-theory', 'Dew Theory', 'Skincare', 'pro', 1, 'Serums with honest percentages on the label, measured in the lab.', 3, '#f2b8a8', 'newsamples'),
