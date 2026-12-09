@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Samples | Ziman Sites</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#f3f1ec;--mute:#8d8a84;--line:#26262a;--card:#141416}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Inter Tight",system-ui,sans-serif;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1360px;margin:0 auto;padding-block:clamp(48px,8vw,110px) 60px}
+.tag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-weight:800;font-size:clamp(48px,9vw,132px);line-height:.98;letter-spacing:-.03em;margin:.25em 0 .2em;text-wrap:balance}
+.lede{color:var(--mute);max-width:56ch;margin:0 0 clamp(36px,6vw,72px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:clamp(16px,2.2vw,28px)}
+a.card{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+a.card:hover{transform:translateY(-6px);border-color:#4a4a50}
+.shot{aspect-ratio:16/10;overflow:hidden;background:#1c1c1f}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .shot img{transform:scale(1.04)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 20px 20px}
+.meta b{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.meta span{font:400 12px/1.3 "JetBrains Mono",monospace;color:var(--mute);text-align:right}
+.n{font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute);margin-right:10px}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){a.card,.shot img{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag">Private &middot; not listed anywhere</div>
+  <h1>New samples</h1>
+  <p class="lede">Twelve one-page demo sites, twelve industries. Open each one on a computer and on a phone.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Ziman Sites &middot; <a href="https://zimansites.com">zimansites.com</a></footer>
+</main>
+<script>
+const D=[
+['meridian','Meridian','Luxury watchmaker'],['ostra','Ostra','Seafood restaurant'],
+['halden','Halden','Architecture studio'],['northgate','Northgate','Luxury real estate'],
+['ledgerline','Ledgerline','Fintech'],['sentinel','Sentinel','Cybersecurity'],
+['dew-theory','Dew Theory','Skincare'],['still','Still','Pilates studio'],
+['solstice','Solstice','Music festival'],['grain','GRAIN','Streetwear'],
+['casa-lumen','Casa Lumen','Boutique hotel'],['wildtrail','Wildtrail','Expedition travel']];
+document.getElementById('grid').innerHTML=D.map((d,i)=>`<a class="card" href="/newsamples/${d[0]}"><div class="shot"><img src="/newsamples/img/index/${d[0]}.webp" alt="${d[1]} demo, top of the page" width="1440" height="900" loading="${i<4?'eager':'lazy'}"></div><div class="meta"><b><span class="n">${String(i+1).padStart(2,'0')}</span>${d[1]}</b><span>${d[2]}</span></div></a>`).join('');
+</script>
+</body>
+</html>
