@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expeditions · Wildtrail</title>
+<meta name="description" content="Every Wildtrail expedition for 2027: eight routes in Patagonia, Iceland, Namibia and the Himalaya. Filter by region, grade, length and month, and compare up to three side by side.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110D'/%3E%3Cpath d='M8 48 26 18l9 14 6-8 15 24z' fill='none' stroke='%23EEF2F3' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='24' r='4' fill='%23FF5B14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --earth:#14110D; --earth2:#1D1914; --earth3:#2A241C; --rock:#4A4036; --glacier:#EEF2F3; --mist:#A7AFB1; --dim:#7D8183;
+  --orange:#FF5B14; --orange2:#FF7A38; --line:rgba(238,242,243,.14);
+  --disp:'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif; --body:'Barlow', 'Helvetica Neue', Arial, sans-serif; --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --vh:1vh; --pad:clamp(18px, 4vw, 56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--earth);color:var(--glacier);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.o,.or{color:var(--orange)}
+.label{display:flex;align-items:center;gap:12px;color:var(--mist)}
+.label:before{content:"";width:24px;height:2px;background:var(--orange)}
+.topo-bg{position:absolute;inset:0;background:url(/newsamples/img/wildtrail/topo.webp) center/cover;opacity:.08;pointer-events:none}
+.h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(44px,5.4vw,96px);line-height:1;margin-top:16px}
+.lede{color:var(--mist);max-width:46ch}
+.sec{position:relative;padding:clamp(90px,11vw,160px) var(--pad)}
+.shd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+@media (max-width:899px){.shd{grid-template-columns:1fr;gap:16px}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);
+  background:linear-gradient(180deg,rgba(20,17,13,.78),rgba(20,17,13,0))}
+.nav:before{content:"";position:absolute;inset:0;background:rgba(20,17,13,.96);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .35s}
+.nav.solid:before{transform:none}
+.nav > *{position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.brand svg{width:30px;height:22px}
+.nl{display:flex;gap:clamp(16px,2vw,30px);list-style:none}
+.nl a{position:relative;display:block;padding:6px 0;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);transition:color .25s;white-space:nowrap}
+.nl a:hover,.nl a[aria-current]{color:var(--glacier)}
+.nl a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nl a[aria-current]:after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  background:var(--orange);color:#140B05;font-weight:500;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .25s,transform .25s}
+.btn:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--glacier);box-shadow:inset 0 0 0 1px rgba(238,242,243,.4);clip-path:none}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--glacier)}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.mbtn{display:none;width:44px;height:40px;position:relative;box-shadow:inset 0 0 0 1px rgba(238,242,243,.35)}
+.mbtn i{position:absolute;left:12px;right:12px;height:2px;background:var(--glacier);transition:transform .3s}
+.mbtn i:first-child{top:15px}.mbtn i:last-child{top:23px}
+.mbtn[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.mbtn[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--earth);padding:96px var(--pad) 28px;display:flex;flex-direction:column;justify-content:space-between;
+  transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;overflow:auto}
+.mnav.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mnav ul{list-style:none;position:relative}
+.mnav li{border-bottom:1px solid var(--line)}
+.mnav a{display:flex;align-items:baseline;gap:16px;padding:10px 0;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:clamp(34px,9.4vw,52px);line-height:1.05;text-transform:uppercase}
+.mnav a .mono{color:var(--dim);font-size:11px;width:22px}
+.mnav a[aria-current]{color:var(--orange)}
+.mfoot{position:relative;color:var(--mist);margin-top:24px;line-height:1.8}
+.mfoot a{color:var(--glacier)}
+@media (max-width:1079px){.nl{display:none}.mbtn{display:block}}
+@media (max-width:899px){.nav .btn{height:40px;padding:0 14px;font-size:11px}}
+@media (min-width:1080px){.mnav{display:none}}
+
+/* page hero shared */
+.phero{position:relative;height:calc(var(--vh)*100);min-height:560px;overflow:clip;background:var(--earth)}
+.phero .hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px)}
+.ph1{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(58px,9.6vw,172px);line-height:1;letter-spacing:0;margin:14px 0 18px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--glacier)}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--orange)}
+.hsub{max-width:46ch;color:rgba(238,242,243,.88);font-size:17.5px}
+@media (max-width:699px){.phero{min-height:600px}.ph1{font-size:clamp(50px,15.4vw,76px)}.hsub{font-size:15.5px}}
+
+/* image frames that settle in view (transform only) */
+.fr{overflow:hidden;position:relative;background:var(--earth3)}
+.fr img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.fr.in img{transform:none}
+
+/* forms */
+.fld{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fld input,.fld select,.fld textarea{height:48px;background:transparent;border:0;border-bottom:1px solid rgba(238,242,243,.3);font-family:var(--body);font-size:17px;color:var(--glacier);text-transform:none;letter-spacing:0;border-radius:0;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fld textarea{height:96px;padding-top:12px;resize:vertical}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A7AFB1' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.fld select option{background:var(--earth);color:var(--glacier)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--orange)}
+.chip{height:38px;padding:0 14px;border:1px solid rgba(238,242,243,.28);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.chip:hover{border-color:var(--glacier)}
+.chip[aria-pressed="true"],.chip.on{background:var(--glacier);color:var(--earth);border-color:var(--glacier)}
+.diff{display:inline-flex;gap:4px;vertical-align:middle}
+.diff i{width:16px;height:7px;background:rgba(238,242,243,.2)}
+.diff i.on{background:var(--orange)}
+
+/* FOOTER */
+footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(238,242,243,.1);position:relative;overflow:clip}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative}
+.fgrid h5{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.fgrid p,.fgrid a{font-size:15px;color:var(--mist);text-decoration:none;line-height:1.75}
+.fgrid a:hover{color:var(--orange)}
+.fword{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:0;white-space:nowrap;margin:clamp(60px,9vw,130px) 0 16px;position:relative}
+.fword span{display:inline-block}
+.fword .o{color:var(--orange)}
+.fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(238,242,243,.12);padding-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--dim);position:relative}
+.fbase a{color:var(--dim);text-decoration:none}
+.fbase a:hover{color:var(--glacier)}
+@media (max-width:699px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fr img{transform:none}}
+/* HERO: four ranges rise like curtains */
+.cur{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--earth)}
+.cur a{position:relative;overflow:hidden;display:block;text-decoration:none;animation:rise 1.25s cubic-bezier(.7,0,.2,1) both}
+.cur a:nth-child(2){animation-delay:.11s}.cur a:nth-child(3){animation-delay:.22s}.cur a:nth-child(4){animation-delay:.33s}
+.cur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 2.4s cubic-bezier(.2,.8,.2,1) both;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.cur a:nth-child(2) img{animation-delay:.11s}.cur a:nth-child(3) img{animation-delay:.22s}.cur a:nth-child(4) img{animation-delay:.33s}
+.cur a:hover img{transform:scale(1.05)}
+@keyframes rise{from{transform:translateY(101%)}to{transform:none}}
+@keyframes settle{from{transform:scale(1.35) translateY(-6%)}to{transform:none}}
+.cur .ct{position:absolute;left:18px;right:18px;top:96px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--glacier)}
+.cur .ct b{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:.02em;line-height:1}
+.cur .ct span{color:rgba(238,242,243,.8);text-align:right}
+.cur a:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.cur a:hover:after{transform:scaleX(1)}
+.xsh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(20,17,13,.92) 0%,rgba(20,17,13,.55) 32%,rgba(20,17,13,0) 60%),linear-gradient(180deg,rgba(20,17,13,.72) 0%,rgba(20,17,13,.25) 20%,rgba(20,17,13,0) 32%)}
+.phero .hcopy{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;pointer-events:none}
+.phero .hcopy a{pointer-events:auto}
+.hfacts{display:grid;grid-template-columns:auto auto;gap:6px 22px;font-family:var(--mono);font-size:12px;border-top:2px solid var(--orange);padding-top:14px;min-width:260px}
+.hfacts dt{color:var(--dim);text-transform:uppercase}.hfacts dd{text-align:right}
+@media (max-width:699px){
+  .cur .ct{top:84px;left:10px;right:8px;flex-direction:column}
+  .cur .ct b{font-size:17px}
+  .cur .ct span{text-align:left;font-size:9.5px;letter-spacing:.02em}
+  .phero .hcopy{grid-template-columns:1fr}
+  .hfacts{display:none}
+}
+
+/* FILTERS */
+#find{padding-top:clamp(70px,8vw,120px)}
+.fbar{position:sticky;top:70px;z-index:20;background:rgba(29,25,20,.97);border-top:2px solid var(--orange);padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.fg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fg > span{color:var(--dim);margin-right:6px}
+.fbar select{height:38px;border:1px solid rgba(238,242,243,.28);background:var(--earth2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A7AFB1' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center no-repeat;padding:0 32px 0 12px;font-family:var(--mono);font-size:12px;text-transform:uppercase;-webkit-appearance:none;appearance:none;border-radius:0}
+.fcount{margin-left:auto;color:var(--mist)}
+.fcount b{color:var(--orange);font-weight:500}
+.fcount button{margin-left:12px;color:var(--glacier);text-decoration:underline;text-underline-offset:3px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+@media (max-width:899px){
+  .fbar{position:relative;top:auto;padding:14px}
+  .fg{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}
+  .fg::-webkit-scrollbar{display:none}
+  .fcount{margin-left:0}
+}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,34px);margin-top:34px}
+.card{position:relative;background:var(--earth2);display:flex;flex-direction:column}
+.card .fr{aspect-ratio:16/10}
+.card .tag{position:absolute;left:16px;top:16px;background:rgba(20,17,13,.8);padding:6px 10px;color:var(--glacier)}
+.card .tag b{color:var(--orange);font-weight:500}
+.cbody{padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;flex:1}
+.card h3{font-family:var(--disp);font-weight:700;font-size:clamp(30px,2.6vw,40px);line-height:1.02;text-transform:uppercase}
+.card p{color:var(--mist);font-size:15.5px;margin:10px 0 18px;max-width:52ch}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{padding:10px 12px 10px 0}
+.specs div + div{padding-left:12px;border-left:1px solid var(--line)}
+.specs dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.specs dd{font-family:var(--disp);font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.25}
+.season{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:16px}
+.season i{height:24px;background:rgba(238,242,243,.07);font-style:normal;font-family:var(--mono);font-size:9.5px;display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.season i.on{background:rgba(255,91,20,.85);color:#140B05}
+.cfoot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:20px;flex-wrap:wrap}
+.cfoot .btn{height:42px;padding:0 16px;font-size:11.5px}
+.cmp{display:flex;align-items:center;gap:10px;margin-left:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+.cmp i{width:20px;height:20px;border:1.5px solid rgba(238,242,243,.45);position:relative;transition:background .2s,border-color .2s}
+.cmp i:after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #140B05;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .2s}
+.cmp[aria-pressed="true"]{color:var(--glacier)}
+.cmp[aria-pressed="true"] i{background:var(--orange);border-color:var(--orange)}
+.cmp[aria-pressed="true"] i:after{transform:rotate(45deg) scale(1)}
+.empty{display:none;padding:60px 0;color:var(--mist);font-size:18px}
+.empty.show{display:block}
+@media (max-width:899px){.grid{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}.specs div:nth-child(3){padding-left:0;border-left:0}.specs div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:420px){.cmp{margin-left:0}}
+
+/* COMPARE */
+.tray{position:fixed;left:50%;bottom:18px;z-index:40;display:flex;align-items:center;gap:16px;background:var(--glacier);color:var(--earth);padding:10px 10px 10px 20px;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+.tray.show{transform:translate(-50%,0)}
+.tray .mono{font-size:12px;white-space:nowrap}
+.tray .btn{height:40px}
+.tray .x{font-family:var(--mono);font-size:11px;text-transform:uppercase;text-decoration:underline;color:var(--earth)}
+.cpanel{position:fixed;inset:0;z-index:70;background:rgba(10,8,6,.7);display:flex;align-items:flex-end;justify-content:center;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.cpanel.open{visibility:visible;opacity:1;transition:opacity .3s}
+.cin{background:var(--earth);border-top:2px solid var(--orange);width:min(1100px,100%);max-height:88vh;overflow:auto;padding:clamp(20px,3vw,40px);transform:translateY(40px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cpanel.open .cin{transform:none}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.chead h3{font-family:var(--disp);font-weight:700;font-size:40px;text-transform:uppercase;line-height:1}
+.ctab{width:100%;border-collapse:collapse;font-size:15px}
+.ctab th,.ctab td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);width:140px}
+.ctab thead td{font-family:var(--disp);font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.05}
+.ctab td.best{color:var(--orange)}
+@media (max-width:699px){.ctab{font-size:13.5px}.ctab th{width:84px}.ctab thead td{font-size:18px}}
+
+/* WHERE: plotted on a graticule */
+#where{background:var(--earth2);overflow:clip}
+.plot{position:relative;margin-top:10px}
+.plot svg{width:100%;height:auto;display:block;overflow:visible}
+.plot .dot{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.legend a{text-decoration:none;display:block}
+.legend b{display:block;font-family:var(--disp);font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.1}
+.legend span{color:var(--mist);font-size:14.5px}
+.legend a:hover b{color:var(--orange)}
+@media (max-width:699px){.legend{grid-template-columns:1fr 1fr}.plot{margin:0 calc(var(--pad)*-1)}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="wildtrail" aria-label="Wildtrail, home">
+    <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 21 11 4l5 8 3-4 10 13" fill="none" stroke="#EEF2F3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.4" fill="#FF5B14"/></svg>
+    Wildtrail
+  </a>
+  <ul class="nl"><li><a href="wildtrail">Home</a></li><li><a href="wildtrail-expeditions" aria-current="page">Expeditions</a></li><li><a href="wildtrail-dates">Dates</a></li><li><a href="wildtrail-grades">Grades</a></li><li><a href="wildtrail-story">Our story</a></li><li><a href="wildtrail-prepare">Before you go</a></li></ul>
+  <div class="nr"><a class="btn" href="wildtrail-book">Book <span class="ar">→</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button></div>
+</nav>
+<div class="mnav" id="mnav">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <ul><li><a href="wildtrail"><span class="mono">01</span>Home</a></li><li><a href="wildtrail-expeditions" aria-current="page"><span class="mono">02</span>Expeditions</a></li><li><a href="wildtrail-dates"><span class="mono">03</span>Dates</a></li><li><a href="wildtrail-grades"><span class="mono">04</span>Grades</a></li><li><a href="wildtrail-story"><span class="mono">05</span>Our story</a></li><li><a href="wildtrail-prepare"><span class="mono">06</span>Before you go</a></li><li><a href="wildtrail-book"><span class="mono">07</span>Book a place</a></li></ul>
+  <p class="mono mfoot">Hafnarstræti 9, Reykjavík<br><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a></p>
+</div>
+<main id="top">
+<section class="phero" aria-label="Expeditions">
+  <div class="cur">
+    <a href="#patagonia"><img src="/newsamples/img/wildtrail/x-patagonia.webp" alt="Torres del Paine horns lit orange" style="object-position:62% 50%" fetchpriority="high"><div class="ct mono"><b>Patagonia</b><span>50°56′S<br>72°57′W</span></div></a>
+    <a href="#iceland"><img src="/newsamples/img/wildtrail/x-iceland.webp" alt="A roped team on a glacier" style="object-position:48% 50%"><div class="ct mono"><b>Iceland</b><span>64°24′N<br>16°48′W</span></div></a>
+    <a href="#namibia"><img src="/newsamples/img/wildtrail/x-namibia.webp" alt="A red dune ridge" style="object-position:52% 50%"><div class="ct mono"><b>Namibia</b><span>24°44′S<br>15°17′E</span></div></a>
+    <a href="#himalaya"><img src="/newsamples/img/wildtrail/x-himalaya.webp" alt="Ama Dablam above the Khumbu" style="object-position:62% 40%"><div class="ct mono"><b>Himalaya</b><span>27°51′N<br>86°51′E</span></div></a>
+  </div>
+  <div class="xsh"></div>
+  <div class="hcopy">
+    <div>
+      <div class="eyebrow mono">Expeditions · 2027 season</div>
+      <h1 class="ph1">Four ranges.<br><span class="o">Eight routes.</span></h1>
+      <p class="hsub">Every trip we run, from six days in Iceland to sixteen in the Khumbu. Filter by grade, length and the month you can get away, then put three side by side.</p>
+    </div>
+    <dl class="hfacts"><dt>Routes</dt><dd>8</dd><dt>Length</dt><dd>6 to 16 days</dd><dt>Grades</dt><dd>2 to 5</dd><dt>Group</dt><dd>10 max</dd><dt>From</dt><dd>US$2,950</dd></dl>
+  </div>
+</section>
+
+<section class="sec" id="find">
+  <div class="shd">
+    <div><div class="label mono">01 · Find your route</div><h2 class="h2">Filter by what <span class="o">you</span> can do.</h2></div>
+    <p class="lede">Grades run from 2 (long days on good paths) to 5 (altitude, cold and a heavy pack). Not sure where you sit? <a href="wildtrail-grades" style="color:var(--orange)">Take the fitness check.</a></p>
+  </div>
+  <div class="fbar" id="fbar">
+    <div class="fg" id="fRegion"><span class="mono">Region</span></div>
+    <div class="fg" id="fGrade"><span class="mono">Grade</span></div>
+    <div class="fg"><span class="mono">Month</span><select id="fMonth" aria-label="Month"></select><select id="fSort" aria-label="Sort"><option value="p">Price, low first</option><option value="d">Days, short first</option><option value="g">Grade, easy first</option><option value="a">Altitude, high first</option></select></div>
+    <div class="fcount mono" id="fcount"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No route fits all of those. Try another month or one more grade.</p>
+</section>
+
+<section class="sec" id="where">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <div class="shd" style="position:relative">
+    <div><div class="label mono">02 · Where they are</div><h2 class="h2">From 64° north to <span class="o">51° south.</span></h2></div>
+    <p class="lede">Every route starts from a town we have run out of for years, with flights in from Europe and the Americas. The lines show how far our ops desk in Reykjavík reaches.</p>
+  </div>
+  <div class="plot"><svg id="plot" viewBox="0 0 1000 520" role="img" aria-label="The four regions plotted by latitude and longitude, linked to the Reykjavík base"></svg></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<div class="tray" id="tray" aria-live="polite"><span class="mono" id="trayN">0 selected</span><button class="x" id="trayX" type="button">Clear</button><button class="btn" id="trayGo" type="button">Compare <span class="ar">→</span></button></div>
+<div class="cpanel" id="cpanel" role="dialog" aria-modal="true" aria-label="Compare expeditions"><div class="cin"><div class="chead"><h3>Side by side</h3><button class="btn ghost" id="cClose" type="button">Close</button></div><div style="overflow-x:auto"><table class="ctab" id="ctab"></table></div></div></div>
+</main>
+<footer>
+  <div class="topo-bg" aria-hidden="true" style="opacity:.06"></div>
+  <div class="fgrid">
+    <div><h5>Base</h5><p>Wildtrail Expeditions<br>Hafnarstræti 9, 101 Reykjavík<br>Iceland</p></div>
+    <div><h5>Talk to a guide</h5><p><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a><br>Mon to Fri, 09:00 to 17:00 GMT</p></div>
+    <div><h5>Expeditions</h5><p><a href="wildtrail-expeditions#patagonia">Patagonia</a><br><a href="wildtrail-expeditions#iceland">Iceland</a><br><a href="wildtrail-expeditions#namibia">Namibia</a><br><a href="wildtrail-expeditions#himalaya">Himalaya</a></p></div>
+    <div><h5>Plan</h5><p><a href="wildtrail-dates">2027 dates</a><br><a href="wildtrail-grades">Grades and fitness</a><br><a href="wildtrail-story">Our story</a><br><a href="wildtrail-prepare">Before you go</a><br><a href="wildtrail-book">Book a place</a></p></div>
+  </div>
+  <div class="fword"><span id="fword">Wild<span class="o">trail</span></span></div>
+  <div class="fbase"><span>Wildtrail is a fictional company made for a design demo.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+(() => {
+  const root = document.documentElement; let lw = -1;
+  const vhset = () => { if (innerWidth !== lw) { lw = innerWidth; root.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  vhset(); addEventListener('resize', vhset);
+  const nv = $('.nav'); let sol = null; const sc = () => { const s = scrollY > 80; if (s !== sol) { sol = s; nv.classList.toggle('solid', s); } }; sc(); addEventListener('scroll', sc, { passive: true });
+  /* mobile menu */
+  const mb = $('.mbtn'), mn = $('#mnav');
+  const set = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mn.classList.toggle('open', o); document.body.classList.toggle('locked', o); };
+  mb.addEventListener('click', () => set(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+  /* footer word fits the width (measured on resize only) */
+  const fw = $('#fword');
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(fw.closest('footer')).paddingLeft); fw.style.fontSize = Math.min(100 * (innerWidth - 2 * pad) / w, 400) + 'px'; };
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(fit, 80); }).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(fit);
+  /* photo frames settle when they come into view */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  window.watchFr = el => REDUCE ? el.classList.add('in') : io.observe(el);
+  $$('.fr').forEach(watchFr);
+})();
+
+const TRIPS = [
+  { id: 'o-circuit', r: 'Patagonia', t: 'The O Circuit, Torres del Paine', d: 9, g: 4, n: 10, p: 4850, m: [11, 12, 1, 2, 3], alt: 1241, hi: 'John Gardner Pass', stay: 'Camps and refugios', img: 'x-patagonia', pos: '50% 38%', s: 'The full loop round the Paine massif, over John Gardner Pass and down beside the Grey glacier. 118 km, nine camps, one spare day.' },
+  { id: 'w-trek', r: 'Patagonia', t: 'The W and Grey ice', d: 6, g: 2, n: 10, p: 3200, m: [10, 11, 12, 1, 2, 3, 4], alt: 870, hi: 'Base Torres lookout', stay: 'Refugios', img: 'r-torres', pos: '40% 40%', s: 'The three great valleys of the park in six days, with a morning on crampons on the Grey glacier. Beds every night.' },
+  { id: 'vatnajokull', r: 'Iceland', t: 'Vatnajökull ice traverse', d: 7, g: 3, n: 8, p: 3900, m: [6, 7, 8, 9], alt: 1110, hi: 'Grímsfjall hut', stay: 'Glacier huts', img: 'x-iceland', pos: '50% 60%', s: 'Crampons on for five days across Europe\'s largest ice cap, roped in teams of four, sleeping in huts at the edge of the ice.' },
+  { id: 'skaftafell', r: 'Iceland', t: 'Skaftafell to the lagoon', d: 6, g: 2, n: 10, p: 2950, m: [6, 7, 8, 9], alt: 1126, hi: 'Kristínartindar', stay: 'Guesthouses', img: 'x-lagoon', pos: '50% 55%', s: 'Day walks off a single base under the ice cap: outlet glaciers, black beaches, and a boat among the bergs of Jökulsárlón.' },
+  { id: 'skeleton-coast', r: 'Namibia', t: 'Skeleton Coast to Sossusvlei', d: 10, g: 2, n: 10, p: 5400, m: [4, 5, 6, 7, 8, 9, 10], alt: 325, hi: 'Big Daddy dune', stay: 'Fly camps', img: 'x-deadvlei', pos: '55% 50%', s: 'Shipwreck coast, the Namib\'s oldest dunes and a night under a sky with no light for two hundred kilometres.' },
+  { id: 'naukluft', r: 'Namibia', t: 'Naukluft and the red dunes', d: 8, g: 3, n: 10, p: 3750, m: [5, 6, 7, 8, 9], alt: 1960, hi: 'Naukluft plateau', stay: 'Fly camps', img: 'x-namibia', pos: '45% 50%', s: 'Four days on foot through the Naukluft kloofs with water carried by the support truck, then dawn on the dunes at Sossusvlei.' },
+  { id: 'ama-dablam', r: 'Himalaya', t: 'Ama Dablam base camp', d: 16, g: 5, n: 10, p: 4250, m: [3, 4, 5, 10, 11], alt: 4600, hi: 'Base camp', stay: 'Teahouses and camp', img: 'x-himalaya', pos: '55% 40%', s: 'Sixteen days up the Khumbu with time to acclimatise properly, ending under the most beautiful mountain in Nepal.' },
+  { id: 'annapurna', r: 'Himalaya', t: 'Annapurna Sanctuary', d: 12, g: 3, n: 10, p: 3350, m: [3, 4, 10, 11, 12], alt: 4130, hi: 'Annapurna base camp', stay: 'Teahouses', img: 'g-pack', pos: '50% 35%', s: 'Up the Modi Khola gorge through rhododendron forest into a ring of seven-thousand-metre peaks. Teahouse beds all the way.' }
+];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const usd = v => 'US$' + v.toLocaleString('en-US');
+const diffHTML = g => `<span class="diff" aria-label="Grade ${g} of 5">${[1, 2, 3, 4, 5].map(i => `<i${i <= g ? ' class="on"' : ''}></i>`).join('')}</span>`;
+const IMG = n => `/newsamples/img/wildtrail/${n}.webp`;
+// departures for the 2027 season: [trip, start date, places left]
+const DEPS = [['ama-dablam','2027-03-20',0],['annapurna','2027-03-13',8],['annapurna','2027-04-03',10],['skeleton-coast','2027-04-10',5],['ama-dablam','2027-04-17',4],
+  ['naukluft','2027-05-15',6],['skeleton-coast','2027-06-05',1],['skaftafell','2027-06-12',4],['vatnajokull','2027-06-19',0],['naukluft','2027-07-10',10],
+  ['vatnajokull','2027-07-17',2],['skaftafell','2027-07-24',9],['skeleton-coast','2027-08-07',8],['vatnajokull','2027-08-14',7],['skaftafell','2027-08-28',10],
+  ['vatnajokull','2027-09-04',8],['naukluft','2027-09-11',9],['skeleton-coast','2027-10-02',10],['ama-dablam','2027-10-09',7],['w-trek','2027-10-16',6],
+  ['annapurna','2027-10-23',5],['ama-dablam','2027-11-06',10],['o-circuit','2027-11-14',7],['w-trek','2027-11-27',3],['annapurna','2027-12-04',10],
+  ['o-circuit','2027-12-12',10],['o-circuit','2028-01-08',4],['w-trek','2028-01-22',9],['o-circuit','2028-02-05',6],['w-trek','2028-03-04',10],['o-circuit','2028-03-04',10]];
+const tripById = id => TRIPS.find(t => t.id === id);
+const fmtDate = (s, y) => { const d = new Date(s + 'T12:00:00Z'); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + (y ? ' ' + d.getUTCFullYear() : ''); };
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+(() => {
+  const REG = ['All', 'Patagonia', 'Iceland', 'Namibia', 'Himalaya'];
+  const F = { r: 'All', g: new Set([2, 3, 4, 5]), m: 0, sort: 'p' }, CMP = new Set();
+  const chip = (label, on, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed', on); b.onclick = () => fn(b); return b; };
+  REG.forEach(r => $('#fRegion').appendChild(chip(r, r === F.r, b => { F.r = r; $$('#fRegion .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); })));
+  [2, 3, 4, 5].forEach(g => $('#fGrade').appendChild(chip(String(g), true, b => { F.g.has(g) ? F.g.delete(g) : F.g.add(g); b.setAttribute('aria-pressed', F.g.has(g)); render(); })));
+  $('#fMonth').innerHTML = '<option value="0">Any month</option>' + MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+  $('#fMonth').onchange = e => { F.m = +e.target.value; render(); };
+  $('#fSort').onchange = e => { F.sort = e.target.value; render(); };
+  const sorters = { p: (a, b) => a.p - b.p, d: (a, b) => a.d - b.d, g: (a, b) => a.g - b.g, a: (a, b) => b.alt - a.alt };
+  function card(t) {
+    const a = document.createElement('article'); a.className = 'card'; a.id = 'c-' + t.id;
+    a.innerHTML = `<div class="fr"><img src="${IMG(t.img)}" alt="" loading="lazy" width="1600" height="1067" style="object-position:${t.pos}"></div>
+      <span class="tag mono"><b>${t.r}</b> · ${t.stay}</span>
+      <div class="cbody"><h3>${t.t}</h3><p>${t.s}</p>
+      <dl class="specs"><div><dt>Days</dt><dd>${t.d}</dd></div><div><dt>Grade</dt><dd>${diffHTML(t.g)}</dd></div><div><dt>High point</dt><dd>${t.alt.toLocaleString('en-US')} m</dd></div><div><dt>From</dt><dd>${usd(t.p)}</dd></div></dl>
+      <div class="season" aria-label="Season: ${t.m.map(m => MONTHS[m - 1]).join(', ')}">${MONTHS.map((m, i) => `<i${t.m.includes(i + 1) ? ' class="on"' : ''}>${m[0]}</i>`).join('')}</div>
+      <div class="cfoot"><a class="btn" href="wildtrail-book?trip=${t.id}">Book <span class="ar">→</span></a><a class="btn ghost" href="wildtrail-dates#${t.id}">Dates</a>
+      <button class="cmp" type="button" aria-pressed="${CMP.has(t.id)}"><i></i>Compare</button></div></div>`;
+    a.querySelector('.cmp').onclick = e => toggleCmp(t.id, e.currentTarget);
+    return a;
+  }
+  function render() {
+    const list = TRIPS.filter(t => (F.r === 'All' || t.r === F.r) && F.g.has(t.g) && (!F.m || t.m.includes(F.m))).sort(sorters[F.sort]);
+    const grid = $('#grid'); grid.innerHTML = '';
+    list.forEach((t, i) => { const c = card(t); grid.appendChild(c); watchFr(c.querySelector('.fr')); });
+    $('#empty').classList.toggle('show', !list.length);
+    $('#fcount').innerHTML = `Showing <b>${list.length}</b> of 8${list.length < 8 ? ' <button type="button" id="freset">Reset</button>' : ''}`;
+    const r = $('#freset'); if (r) r.onclick = reset;
+  }
+  function reset() { F.r = 'All'; F.g = new Set([2, 3, 4, 5]); F.m = 0; $('#fMonth').value = 0;
+    $$('#fRegion .chip').forEach((x, i) => x.setAttribute('aria-pressed', i === 0)); $$('#fGrade .chip').forEach(x => x.setAttribute('aria-pressed', true)); render(); }
+  function toggleCmp(id, b) {
+    if (CMP.has(id)) CMP.delete(id); else { if (CMP.size >= 3) { const first = [...CMP][0]; CMP.delete(first); const o = $('#c-' + first + ' .cmp'); if (o) o.setAttribute('aria-pressed', false); } CMP.add(id); }
+    b.setAttribute('aria-pressed', CMP.has(id)); tray();
+  }
+  function tray() { $('#trayN').textContent = `${CMP.size} of 3 selected`; $('#tray').classList.toggle('show', CMP.size > 0); $('#trayGo').disabled = CMP.size < 2; $('#trayGo').style.opacity = CMP.size < 2 ? .45 : 1; }
+  $('#trayX').onclick = () => { CMP.clear(); $$('.cmp').forEach(x => x.setAttribute('aria-pressed', false)); tray(); };
+  const panel = $('#cpanel');
+  const close = () => { panel.classList.remove('open'); document.body.classList.remove('locked'); };
+  $('#trayGo').onclick = () => {
+    const ts = [...CMP].map(tripById);
+    const min = k => Math.min(...ts.map(t => t[k]));
+    const row = (h, f, best) => `<tr><th>${h}</th>${ts.map(t => `<td${best && best(t) ? ' class="best"' : ''}>${f(t)}</td>`).join('')}</tr>`;
+    $('#ctab').innerHTML = `<thead><tr><th></th>${ts.map(t => `<td>${t.t}</td>`).join('')}</tr></thead><tbody>` +
+      row('Region', t => t.r) + row('Days', t => t.d, t => t.d === min('d')) + row('Grade', t => diffHTML(t.g) + ' ' + t.g + '/5', t => t.g === min('g')) +
+      row('High point', t => `${t.alt.toLocaleString('en-US')} m<br><span style="color:var(--dim)">${t.hi}</span>`) + row('Nights', t => t.stay) + row('Group', t => t.n + ' max') +
+      row('Season', t => t.m.map(m => MONTHS[m - 1]).join(' ')) + row('From', t => usd(t.p), t => t.p === min('p')) + row('Per day', t => usd(Math.round(t.p / t.d)), t => Math.round(t.p / t.d) === Math.min(...ts.map(x => Math.round(x.p / x.d)))) +
+      `<tr><th></th>${ts.map(t => `<td><a class="btn" href="wildtrail-book?trip=${t.id}" style="height:40px;font-size:11px">Book</a></td>`).join('')}</tr></tbody>`;
+    panel.classList.add('open'); document.body.classList.add('locked');
+  };
+  $('#cClose').onclick = close; panel.onclick = e => { if (e.target === panel) close(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  const fromHash = () => { const h = location.hash.slice(1); const r = REG.find(x => x.toLowerCase() === h); if (r) { F.r = r; $$('#fRegion .chip').forEach(x => x.setAttribute('aria-pressed', x.textContent === r)); render(); } };
+  addEventListener('hashchange', () => { fromHash(); $('#find').scrollIntoView(); });
+  render(); fromHash(); tray();
+
+  /* graticule plot */
+  const X = lon => (lon + 180) / 360 * 1000, Y = lat => (78 - lat) / 140 * 520; // 78N to 62S
+  let s = '';
+  for (let lon = -180; lon <= 180; lon += 30) s += `<line x1="${X(lon)}" x2="${X(lon)}" y1="0" y2="520" stroke="rgba(238,242,243,.07)"/>`;
+  [[66.56, 'Arctic Circle'], [23.44, 'Tropic of Cancer'], [0, 'Equator'], [-23.44, 'Tropic of Capricorn']].forEach(([l, n]) => {
+    s += `<line x1="0" x2="1000" y1="${Y(l)}" y2="${Y(l)}" stroke="rgba(238,242,243,${l ? .16 : .3})" stroke-dasharray="${l ? '3 5' : '0'}"/><text x="6" y="${Y(l) - 6}" fill="rgba(238,242,243,.4)" font-family="JetBrains Mono" font-size="10" letter-spacing=".08em">${n.toUpperCase()} ${l ? Math.abs(l).toFixed(1) + '°' : '0°'}</text>`; });
+  const base = [64.15, -21.94], P = [['Patagonia', -50.94, -72.95, '01'], ['Iceland', 64.4, -16.8, '02'], ['Namibia', -24.73, 15.28, '03'], ['Himalaya', 27.86, 86.86, '04']];
+  P.forEach(([n, la, lo]) => { if (n === 'Iceland') return; const x0 = X(base[1]), y0 = Y(base[0]), x1 = X(lo), y1 = Y(la), mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 40;
+    s += `<path d="M${x0},${y0} Q${mx},${my} ${x1},${y1}" fill="none" stroke="rgba(255,91,20,.55)" stroke-width="1.4" stroke-dasharray="4 5"/>`; });
+  s += `<rect x="${X(base[1]) - 4}" y="${Y(base[0]) - 4}" width="8" height="8" fill="#EEF2F3"/><text x="${X(base[1]) - 12}" y="${Y(base[0]) - 12}" text-anchor="end" fill="#EEF2F3" font-family="JetBrains Mono" font-size="11">OPS · REYKJAVÍK</text>`;
+  P.forEach(([n, la, lo, k]) => { const x = X(lo), y = Y(la), right = lo < 60;
+    s += `<circle class="dot" cx="${x}" cy="${y}" r="7" fill="none" stroke="#FF5B14" stroke-width="1.5" style="animation-delay:${+k * .5}s"/><circle cx="${x}" cy="${y}" r="5" fill="#FF5B14"/>` +
+      `<text x="${x + (right ? 14 : -14)}" y="${y + (n === 'Iceland' ? 22 : 5)}" text-anchor="${right ? 'start' : 'end'}" fill="#EEF2F3" font-family="Barlow Condensed" font-weight="700" font-size="24">${k} ${n.toUpperCase()}</text>`; });
+  $('#plot').innerHTML = s;
+  const vb = () => $('#plot').setAttribute('viewBox', innerWidth < 700 ? '232 30 560 480' : '0 0 1000 520'); vb(); addEventListener('resize', vb);
+  $('#legend').innerHTML = P.map(([n, la, lo, k]) => { const ts = TRIPS.filter(t => t.r === n); return `<a href="#${n.toLowerCase()}"><span class="mono" style="color:var(--orange)">${k} · ${Math.abs(la).toFixed(1)}°${la > 0 ? 'N' : 'S'}</span><b>${n}</b><span>${ts.map(t => t.t).join(' · ')}</span></a>`; }).join('');
+})();
+</script>
+</body>
+</html>

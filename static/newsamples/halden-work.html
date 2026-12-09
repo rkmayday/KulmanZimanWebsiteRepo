@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work, Halden Arkitekter, Oslo</title>
+<meta name="description" content="Eight buildings by Halden Arkitekter: houses, cabins and public rooms from Lista to Bodø. Filter by type and status, or find them on the map.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f0eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1f0eb'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M20 18v28M44 18v28M20 32h24' stroke='%23141414' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23ff4d00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/halden/p1.webp">
+<style>
+:root{--paper:#f1f0eb;--paper2:#e7e6df;--ink:#141414;--ink2:#55554f;--line:rgba(20,20,20,.16);--line2:rgba(20,20,20,.08);--sig:#ff4d00;--dark:#1b1b1a;--dark2:#262624;--vh:1vh;--pad:28px;--nav:56px;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"Archivo",system-ui,sans-serif;--ez:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--sig);color:#fff}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45}
+.sig{color:var(--sig)}
+section{position:relative}
+.wrap{padding:0 calc(var(--pad) + 14px)}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:56px}
+.shead .mono{color:var(--ink2)}
+.shead .mono:nth-child(1){grid-column:1/4}.shead .mono:nth-child(2){grid-column:4/9}.shead .mono:nth-child(3){grid-column:9/13;text-align:right}
+.dk .shead,.shead.dk{border-color:rgba(241,240,235,.5)}
+.dk .shead .mono,.shead.dk .mono{color:rgba(241,240,235,.55)}
+.h2{font-size:clamp(40px,4.8vw,80px);font-weight:700;font-stretch:108%;line-height:1.0}
+h1 em,.h2 em,h3 em{font-style:normal;color:var(--sig)}
+.sheet-frame{position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;z-index:3}
+.sheet-frame::before,.sheet-frame::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--ink)}
+.sheet-frame::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.sheet-frame::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:13px 18px;border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--sig);border-color:var(--sig)}
+.chip{border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip sup{font-size:9px;margin-left:3px;color:var(--sig)}
+.arr{display:inline-block;width:16px;height:16px;position:relative;flex:none}
+.arr::before{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:currentColor}
+.arr::after{content:"";position:absolute;right:0;top:3px;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:2px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.tag.live{color:var(--sig)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:0 calc(var(--pad) + 14px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid,.nav.mopen{background:rgba(241,240,235,.96);border-color:var(--line)}
+.nav .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+.nav .brand small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.nav .sheet{display:flex;gap:14px;align-items:center;justify-self:center;white-space:nowrap}
+.nav .sheet b{font-weight:500;color:var(--ink)}
+.nav .sheet i{display:inline-block;width:7px;height:7px;background:var(--sig);border-radius:50%}
+.nav ul{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.nav ul a{position:relative;padding:6px 0;white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ez)}
+.nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav ul a[aria-current="page"]::after{transform:scaleX(1);background:var(--sig);height:2px}
+.nav .cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:7px 12px !important;border-radius:2px;transition:background .3s,color .3s}
+.nav .cta::after{display:none}
+.nav .cta:hover,.nav .cta[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav .cta i{width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.menu-btn{display:none;align-items:center;gap:10px;padding:8px 0 8px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.menu-btn i{position:relative;width:20px;height:9px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .4s var(--ez)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.mopen .menu-btn i::before{transform:translateY(3.75px) rotate(45deg)}
+.mopen .menu-btn i::after{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;background:var(--paper);padding:calc(var(--nav) + 18px) calc(var(--pad) + 14px) 24px;display:flex;flex-direction:column;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s var(--io),visibility 0s .6s}
+.menu.open{transform:none;visibility:visible;transition:transform .6s var(--io)}
+.menu ol{list-style:none;border-top:1px solid var(--ink)}
+.menu ol a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:clamp(28px,7.4vw,52px);font-weight:700;font-stretch:110%;line-height:1.08}
+.menu ol a .mono{color:var(--ink2)}
+.menu ol a[aria-current="page"]{color:var(--sig)}
+.menu ol a[aria-current="page"] .mono{color:var(--sig)}
+.menu .mfoot{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--ink2)}
+.menu .mfoot b{display:block;color:var(--ink);font-family:var(--sans);font-weight:550;font-size:15px;letter-spacing:0;text-transform:none;margin-top:4px}
+
+/* footer */
+.sfoot{background:var(--dark);color:var(--paper);padding:120px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px}
+.fcta{grid-column:1/8;display:inline-flex;align-items:flex-end;gap:24px;font-size:clamp(52px,8.6vw,148px);font-weight:800;font-stretch:112%;line-height:.98;align-self:start}
+.fcta em{font-style:normal;color:var(--sig)}
+.fcta .arr{width:clamp(34px,4vw,60px);height:clamp(34px,4vw,60px);margin-bottom:.12em;color:var(--sig);transition:transform .5s var(--ez)}
+.fcta .arr::before{top:50%;width:100%;height:3px}
+.fcta .arr::after{top:calc(50% - 30%);width:60%;height:60%;border-width:3px;transform:translateY(1.5px) rotate(45deg)}
+.fcta:hover .arr{transform:translateX(12px)}
+.findex{grid-column:9/13;list-style:none;border-top:1px solid rgba(241,240,235,.4)}
+.findex a{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(241,240,235,.14);color:rgba(241,240,235,.8);transition:color .3s}
+.findex a:hover{color:#fff}
+.findex a span:first-child{color:rgba(241,240,235,.45)}
+.findex a[aria-current="page"]{color:var(--sig)}
+.findex a .arr{width:12px;height:12px;opacity:.5}
+.findex a .arr::before{top:5px;width:12px}.findex a .arr::after{width:7px;height:7px;top:2px}
+.finfo{grid-column:1/8;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 20px;margin-top:64px;border-top:1px solid rgba(241,240,235,.25)}
+.finfo div{padding-top:16px}
+.finfo .mono{color:rgba(241,240,235,.5)}
+.finfo p,.finfo a{font-size:17px;line-height:1.45;margin-top:6px;display:block}
+.finfo a{text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:5px;text-decoration-thickness:2px}
+.foot{margin-top:110px;border-top:1px solid rgba(241,240,235,.18);padding:18px 0 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(241,240,235,.45)}
+.foot a.zs{color:rgba(241,240,235,.38);font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12px}
+.foot a.zs:hover{color:rgba(241,240,235,.75)}
+
+@media (max-width:1240px){.nav .sheet .ttl{display:none}}
+@media (max-width:1100px){.nav ul li:not(.c){display:none}.menu-btn{display:inline-flex}}
+@media (max-width:820px){
+  :root{--pad:16px;--nav:52px}
+  .nav{padding:0 16px;gap:12px}
+  .nav .brand small{display:none}
+  .nav .sheet{font-size:10px;gap:8px}
+  .nav ul{display:none}
+  .sheet-frame{inset:8px}
+  .shead{grid-template-columns:1fr 1fr;margin-bottom:34px}
+  .shead .mono:nth-child(1){grid-column:1/2}.shead .mono:nth-child(2){display:none}.shead .mono:nth-child(3){grid-column:2/3}
+  .sfoot{padding-top:84px}
+  .fgrid{grid-template-columns:1fr}
+  .fcta,.findex,.finfo{grid-column:1/-1}
+  .fcta{font-size:min(15vw,74px)}
+  .findex{margin-top:48px}
+  .finfo{grid-template-columns:1fr;margin-top:40px;border:0}
+  .finfo div{border-top:1px solid rgba(241,240,235,.22);padding:14px 0 16px}
+  .foot{margin-top:50px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+/* hero: a lightbox of slides laid down one by one */
+.whero{position:relative;min-height:calc(var(--vh) * 100);padding:calc(var(--nav) + 40px) calc(var(--pad) + 14px) 34px;display:grid;grid-template-rows:auto 1fr auto;gap:30px}
+.whtop{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;align-items:end;border-top:1px solid var(--ink);padding-top:14px}
+.whtop .mono{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--ink2);margin-bottom:22px}
+.whtop h1{grid-column:1/9;font-size:clamp(46px,6.4vw,112px);font-weight:800;font-stretch:112%;line-height:.98}
+.whtop p{grid-column:9/13;font-size:17px;color:var(--ink2);max-width:26em;padding-bottom:6px}
+.lbox{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;min-height:300px;padding:22px 0 0;border-top:1px solid var(--line2)}
+.lbox::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.sl{position:relative;display:flex;flex-direction:column;gap:8px;min-height:0}
+.sl .fr{position:relative;flex:1;min-height:0;min-width:0;background:#fff;padding:7px 7px 22px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.35);animation:lay .95s var(--ez) both;animation-delay:calc(.1s + var(--k) * .09s);transform-origin:50% 100%}
+.sl .fr img{width:100%;height:100%;object-fit:cover}
+.sl .fr::after{content:"";position:absolute;left:7px;bottom:8px;width:24px;height:6px;background:var(--sig)}
+.sl:nth-child(odd) .fr{--r:-5deg;--y:-26%}.sl:nth-child(even) .fr{--r:4deg;--y:22%}
+@keyframes lay{from{transform:translate3d(0,var(--y),0) rotate(var(--r));opacity:0}to{transform:none;opacity:1}}
+.sl .mono{display:flex;justify-content:space-between;color:var(--ink2);font-size:10px}
+.sl .mono b{color:var(--ink);font-weight:500}
+.sl .pl{flex:1;min-height:0;display:flex;will-change:transform}
+.whtb{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.whtb div{padding:9px 12px 0;border-left:1px solid var(--line)}
+.whtb div:first-child{border-left:0;padding-left:0}
+.whtb .mono{color:var(--ink2);font-size:10px}
+.whtb p{font-size:15px;font-weight:550;margin-top:2px}
+
+/* list with filters */
+.wl{padding:130px 0 120px}
+.fbar{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.fg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fg>.mono{color:var(--ink2);margin-right:6px}
+.fcount{color:var(--ink2)}
+.fcount b{color:var(--ink);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 26px}
+.pc{position:relative;display:flex;flex-direction:column}
+.pc.hide{display:none}
+.pc .im{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--paper2)}
+.pc .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1s var(--ez)}
+.pc:hover .im img{transform:scale(1.07)}
+.pc .im .mono{position:absolute;left:12px;top:10px;background:var(--paper);padding:3px 7px;font-size:10px}
+.pc .im .tag{position:absolute;right:12px;top:10px;background:var(--paper)}
+.pc .row1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0 8px;border-bottom:1px solid var(--line)}
+.pc h3{font-size:clamp(23px,1.9vw,30px);font-weight:650;font-stretch:104%;line-height:1.08}
+.pc .row1 .mono{color:var(--ink2);white-space:nowrap}
+.pc dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}
+.pc dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pc dd{font-size:14px;font-weight:550}
+.pc p{font-size:15px;color:#3a3a36;margin-top:12px;max-width:30em}
+.pc .more{margin-top:14px;display:inline-flex;align-items:center;gap:10px;color:var(--sig);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.empty{display:none;padding:50px 0;text-align:center}
+.empty.on{display:block}
+.empty p{font-size:22px;font-weight:600;margin-bottom:16px}
+
+/* map */
+.wm{background:var(--dark);color:var(--paper);padding:120px 0}
+.wmg{display:grid;grid-template-columns:5fr 7fr;gap:0 50px;align-items:start}
+.wm h2{margin-bottom:24px}
+.wm .lede{font-size:17px;color:rgba(241,240,235,.72);max-width:28em;margin-bottom:34px}
+.plist{list-style:none;border-top:1px solid rgba(241,240,235,.35)}
+.plist button{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(241,240,235,.14);text-align:left;transition:color .3s}
+.plist button .mono{color:rgba(241,240,235,.45)}
+.plist button b{font-size:19px;font-weight:600}
+.plist button[aria-pressed="true"]{color:var(--sig)}
+.plist button[aria-pressed="true"] .mono{color:var(--sig)}
+.mapw{position:sticky;top:calc(var(--nav) + 30px);display:grid;grid-template-columns:1fr 250px;gap:22px;align-items:start}
+.map{width:100%;height:auto;max-height:calc(var(--vh) * 82);display:block}
+.map .gl{stroke:rgba(241,240,235,.14);stroke-width:1}
+.map .gt{fill:rgba(241,240,235,.45);font-family:var(--mono);font-size:10px}
+.map .pc66{stroke:var(--sig);stroke-dasharray:4 5;stroke-width:1}
+.map .dot{cursor:pointer}
+.map .dot circle.c{fill:var(--paper);transition:fill .3s}
+.map .dot circle.r{fill:none;stroke:var(--sig);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s var(--ez)}
+.map .dot text{fill:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.map .dot.on circle.c{fill:var(--sig)}
+.map .dot.on circle.r{transform:scale(1)}
+.map .dot.on text{fill:var(--sig)}
+.mcard{border:1px solid rgba(241,240,235,.3);padding:10px}
+.mcard .im{aspect-ratio:4/5;overflow:hidden;background:#111}
+.mcard img{width:100%;height:100%;object-fit:cover}
+.mcard h3{font-size:20px;font-weight:650;margin-top:12px;line-height:1.1}
+.mcard .mono{color:rgba(241,240,235,.55);margin-top:8px;display:block}
+.mcard p{font-size:14px;color:rgba(241,240,235,.75);margin-top:8px}
+
+@media (max-width:1100px){.mapw{grid-template-columns:1fr}.mcard{display:grid;grid-template-columns:120px 1fr;gap:0 14px}.mcard .im{grid-row:1/5}.mcard h3{margin-top:0}}
+@media (max-width:820px){
+  .whero{padding:calc(var(--nav) + 22px) 20px 24px;gap:22px;min-height:0}
+  .whtop{grid-template-columns:1fr}
+  .whtop h1,.whtop p{grid-column:1/-1}
+  .whtop h1{font-size:min(13vw,58px)}
+  .whtop p{margin-top:16px;font-size:15.5px}
+  .lbox{grid-template-columns:repeat(4,1fr);gap:10px;min-height:0;padding-top:14px}
+  .sl .fr{flex:none;width:100%;aspect-ratio:3/4.2;padding:4px 4px 14px}
+  .sl .fr::after{left:4px;bottom:5px;width:16px;height:4px}
+  .sl .mono{font-size:9px}
+  .sl .mono span:last-child{display:none}
+  .whtb{grid-template-columns:repeat(3,1fr)}
+  .whtb div:nth-child(4),.whtb div:nth-child(5){display:none}
+  .whtb p{font-size:13.5px}
+  .wl{padding:80px 0 80px}
+  .fbar{gap:14px}
+  .fg{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .fg::-webkit-scrollbar{display:none}
+  .cards{grid-template-columns:1fr;gap:40px}
+  .wm{padding:80px 0}
+  .wmg{grid-template-columns:1fr}
+  .mapw{position:relative;top:auto;margin-top:40px}
+  .map{max-height:none;max-width:420px;margin:0 auto}
+}
+@media (min-width:821px) and (max-width:1100px){.cards{grid-template-columns:1fr 1fr}.lbox{gap:10px}}
+@media (prefers-reduced-motion:reduce){.sl .fr{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="halden" aria-label="Halden Arkitekter, home">HALDEN <small>Arkitekter AS</small></a>
+  <div class="sheet mono" aria-hidden="true"><i></i><b id="sheetNo">B-001</b><span class="ttl" id="sheetTitle">Work</span></div>
+  <nav aria-label="Main"><ul class="mono"><li><a href="halden-work" aria-current="page">Work</a></li><li><a href="halden-brekke">Hus Brekke</a></li><li><a href="halden-studio">Studio</a></li><li><a href="halden-process">Process</a></li><li><a href="halden-journal">Journal</a></li><li class="c"><a class="cta" href="halden-contact"><i></i>Start a project</a></li></ul></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bl">Menu</span><i></i></button>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <ol><li><a href="halden"><span class="mono">A-001</span>Home<span class="arr"></span></a></li><li><a href="halden-work" aria-current="page"><span class="mono">B-001</span>Work<span class="arr"></span></a></li><li><a href="halden-brekke"><span class="mono">C-001</span>Hus Brekke<span class="arr"></span></a></li><li><a href="halden-studio"><span class="mono">D-001</span>Studio<span class="arr"></span></a></li><li><a href="halden-process"><span class="mono">E-001</span>Process<span class="arr"></span></a></li><li><a href="halden-journal"><span class="mono">F-001</span>Journal<span class="arr"></span></a></li><li><a href="halden-contact"><span class="mono">G-001</span>Start a project<span class="arr"></span></a></li></ol>
+  <div class="mfoot mono"><div>Write<b>studio@halden-arkitekter.no</b></div><div>Visit<b>Hagegata 23, Oslo</b></div></div>
+</div>
+<main id="top">
+<section class="whero" data-sheet="B-001|Index of work" aria-label="Work">
+  <div class="sheet-frame"></div>
+  <div class="whtop">
+    <div class="mono"><span>B-001 / Index of work</span><span>2016 to 2027</span></div>
+    <h1>Eight buildings, <em>laid out on the table.</em></h1>
+    <p>Houses, cabins and public rooms from Lista to Bodø. Six are lived in, one is on site and one is still on the drawing table.</p>
+  </div>
+  <div class="lbox" id="lbox" aria-hidden="true">
+    <div class="sl" style="--k:0"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/p1.webp" alt="" width="1100" height="965"></div></div><span class="mono"><b>01</b><span>Vik</span></span></div>
+    <div class="sl" style="--k:1"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/p2.webp" alt="" width="1100" height="965"></div></div><span class="mono"><b>02</b><span>Stad</span></span></div>
+    <div class="sl" style="--k:2"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/c4.webp" alt="" width="1150" height="1278"></div></div><span class="mono"><b>03</b><span>Asker</span></span></div>
+    <div class="sl" style="--k:3"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/p3.webp" alt="" width="1100" height="965"></div></div><span class="mono"><b>04</b><span>Tøyen</span></span></div>
+    <div class="sl" style="--k:4"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/hero-s.webp" alt="" width="1200" height="1200"></div></div><span class="mono"><b>05</b><span>Lista</span></span></div>
+    <div class="sl" style="--k:5"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/p4.webp" alt="" width="1100" height="965"></div></div><span class="mono"><b>06</b><span>Lindern</span></span></div>
+    <div class="sl" style="--k:6"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/p5.webp" alt="" width="1100" height="965"></div></div><span class="mono"><b>07</b><span>Bodø</span></span></div>
+    <div class="sl" style="--k:7"><div class="pl"><div class="fr"><img src="/newsamples/img/halden/p6.webp" alt="" width="1100" height="965"></div></div><span class="mono"><b>08</b><span>Rjukan</span></span></div>
+  </div>
+  <div class="whtb">
+    <div><span class="mono">Built</span><p>6 buildings</p></div>
+    <div><span class="mono">On site</span><p class="sig">1, Bodø</p></div>
+    <div><span class="mono">Drawing</span><p>1, Rjukan</p></div>
+    <div><span class="mono">Smallest</span><p>64 m&sup2;</p></div>
+    <div><span class="mono">Largest</span><p>2,900 m&sup2;</p></div>
+  </div>
+</section>
+
+<section class="wl" id="list" data-sheet="B-101|Projects">
+  <div class="wrap">
+    <div class="shead"><span class="mono">B-101 / Projects</span><span class="mono">Filter by type and status</span><span class="mono">Newest first</span></div>
+    <div class="fbar">
+      <div class="fg" role="group" aria-label="Type" id="fType">
+        <span class="mono">Type</span>
+        <button class="chip" data-v="all" aria-pressed="true">All</button>
+        <button class="chip" data-v="home" aria-pressed="false">Homes</button>
+        <button class="chip" data-v="public" aria-pressed="false">Public</button>
+        <button class="chip" data-v="work" aria-pressed="false">Workplace</button>
+      </div>
+      <div class="fg" role="group" aria-label="Status" id="fStat">
+        <span class="mono">Status</span>
+        <button class="chip" data-v="all" aria-pressed="true">Any</button>
+        <button class="chip" data-v="built" aria-pressed="false">Built</button>
+        <button class="chip" data-v="site" aria-pressed="false">On site</button>
+        <button class="chip" data-v="drawing" aria-pressed="false">Drawing</button>
+      </div>
+      <span class="fcount mono" aria-live="polite">Showing <b id="fN">8</b> of 8</span>
+    </div>
+    <div class="cards" id="cards">
+      <article class="pc" data-t="public" data-s="drawing"><div class="im"><img src="/newsamples/img/halden/p6.webp" alt="Angular zinc-clad roof of the Gaustad Visitor Centre against the sky" loading="lazy" width="1100" height="965"><span class="mono">B-108</span><span class="tag">Drawing</span></div><div class="row1"><h3>Gaustad Visitor Centre</h3><span class="mono">2027</span></div><dl><div><dt>Place</dt><dd>Rjukan</dd></div><div><dt>Area</dt><dd>1,100 m&sup2;</dd></div><div><dt>Client</dt><dd>Tinn kommune</dd></div></dl><p>A mountain hall folded like the scree around it. Zinc that will dull to the colour of the stone in five winters.</p></article>
+      <article class="pc" data-t="public" data-s="site"><div class="im"><img src="/newsamples/img/halden/p5.webp" alt="White spiral stair of the Bodø Stair Tower" loading="lazy" width="1100" height="965"><span class="mono">B-107</span><span class="tag live">On site</span></div><div class="row1"><h3>Bodø Stair Tower</h3><span class="mono">2026</span></div><dl><div><dt>Place</dt><dd>Bodø</dd></div><div><dt>Height</dt><dd>31 m</dd></div><div><dt>Steps</dt><dd>184</dd></div></dl><p>A public stair and lookout on the harbour. Every landing faces a different island. Opens in spring 2027.</p></article>
+      <article class="pc" data-t="home" data-s="built"><div class="im"><img src="/newsamples/img/halden/p4.webp" alt="Black and white gabled townhouses of Lindern Row" loading="lazy" width="1100" height="965"><span class="mono">B-106</span><span class="tag">Built</span></div><div class="row1"><h3>Lindern Row</h3><span class="mono">2024</span></div><dl><div><dt>Place</dt><dd>Oslo</dd></div><div><dt>Homes</dt><dd>7</dd></div><div><dt>Frame</dt><dd>Timber</dd></div></dl><p>Seven townhouses on a strip of old railway land. Each gable a different width, all of them facing the evening sun.</p></article>
+      <article class="pc" data-t="home" data-s="built"><div class="im"><img src="/newsamples/img/halden/hero-s.webp" alt="Dark timber house low in the dune grass at Lista" loading="lazy" width="1200" height="1200" style="object-position:50% 60%"><span class="mono">B-105</span><span class="tag">Built</span></div><div class="row1"><h3>House on the dunes</h3><span class="mono">2023</span></div><dl><div><dt>Place</dt><dd>Lista</dd></div><div><dt>Area</dt><dd>146 m&sup2;</dd></div><div><dt>Cladding</dt><dd>Charred pine</dd></div></dl><p>Long and low behind the marram grass, so the west wind goes over the roof instead of through the house.</p></article>
+      <article class="pc" data-t="home" data-s="built"><div class="im"><img src="/newsamples/img/halden/p2.webp" alt="Three small black cabins on a plain below snowy mountains" loading="lazy" width="1100" height="965"><span class="mono">B-104</span><span class="tag">Built</span></div><div class="row1"><h3>Three Houses at Stad</h3><span class="mono">2022</span></div><dl><div><dt>Place</dt><dd>Stadlandet</dd></div><div><dt>Area</dt><dd>3 &times; 64 m&sup2;</dd></div><div><dt>Client</dt><dd>One family</dd></div></dl><p>A grandmother, her children and theirs. Three small houses instead of one big one, so everyone can close a door.</p></article>
+      <article class="pc" data-t="home" data-s="built"><div class="im"><img src="/newsamples/img/halden/c4.webp" alt="Slate facade and wooden door of Hus Brekke" loading="lazy" width="1150" height="1278" style="object-position:50% 40%"><span class="mono">B-103</span><span class="tag">Built</span></div><div class="row1"><h3>Hus Brekke</h3><span class="mono">2021</span></div><dl><div><dt>Place</dt><dd>Asker</dd></div><div><dt>Area</dt><dd>212 m&sup2;</dd></div><div><dt>Facade</dt><dd>Slate</dd></div></dl><p>A family house that turns its back on the road and opens to the garden behind a long concrete wall.</p><a class="more" href="halden-brekke">Read the case study <span class="arr"></span></a></article>
+      <article class="pc" data-t="public" data-s="built"><div class="im"><img src="/newsamples/img/halden/p1.webp" alt="Concrete volumes of the Vik Culture House" loading="lazy" width="1100" height="965"><span class="mono">B-102</span><span class="tag">Built</span></div><div class="row1"><h3>Vik Culture House</h3><span class="mono">2019</span></div><dl><div><dt>Place</dt><dd>Vik i Sogn</dd></div><div><dt>Area</dt><dd>2,900 m&sup2;</dd></div><div><dt>Seats</dt><dd>320</dd></div></dl><p>Theatre, library and the village's only room big enough for a wedding, under one stepped concrete roof.</p></article>
+      <article class="pc" data-t="work" data-s="built"><div class="im"><img src="/newsamples/img/halden/p3.webp" alt="Concrete courtyard inside the Old Print Works" loading="lazy" width="1100" height="965"><span class="mono">B-101</span><span class="tag">Built</span></div><div class="row1"><h3>The Old Print Works</h3><span class="mono">2016</span></div><dl><div><dt>Place</dt><dd>Tøyen, Oslo</dd></div><div><dt>Area</dt><dd>640 m&sup2;</dd></div><div><dt>Built</dt><dd>1931</dd></div></dl><p>Our own studio. We kept the crane rail and the oil stains, and cut one courtyard into the middle for light.</p><a class="more" href="halden-studio">Visit the studio <span class="arr"></span></a></article>
+    </div>
+    <div class="empty" id="empty"><p>Nothing on the table matches that.</p><button class="btn" id="clear">Clear filters</button></div>
+  </div>
+</section>
+
+<section class="wm dk" data-sheet="B-201|Where we build">
+  <div class="wrap">
+    <div class="shead"><span class="mono">B-201 / Where we build</span><span class="mono">57&deg; to 68&deg; north</span><span class="mono">Tap a place</span></div>
+    <div class="wmg">
+      <div>
+        <h2 class="h2">From the dunes to the Arctic Circle<em>.</em></h2>
+        <p class="lede">Most of our work sits where the weather is worst. We will drive anywhere in Norway for a good site, and we fly to the Faroe Islands twice a year.</p>
+        <ul class="plist" id="plist">
+          <li><button data-i="0" aria-pressed="false"><span class="mono">01</span><b>Lista</b><span class="mono">58.1&deg; N</span></button></li>
+          <li><button data-i="1" aria-pressed="false"><span class="mono">02</span><b>Asker</b><span class="mono">59.8&deg; N</span></button></li>
+          <li><button data-i="2" aria-pressed="true"><span class="mono">03</span><b>Oslo</b><span class="mono">59.9&deg; N</span></button></li>
+          <li><button data-i="3" aria-pressed="false"><span class="mono">04</span><b>Rjukan</b><span class="mono">59.9&deg; N</span></button></li>
+          <li><button data-i="4" aria-pressed="false"><span class="mono">05</span><b>Vik i Sogn</b><span class="mono">61.1&deg; N</span></button></li>
+          <li><button data-i="5" aria-pressed="false"><span class="mono">06</span><b>Stadlandet</b><span class="mono">62.2&deg; N</span></button></li>
+          <li><button data-i="6" aria-pressed="false"><span class="mono">07</span><b>Bodø</b><span class="mono">67.3&deg; N</span></button></li>
+        </ul>
+      </div>
+      <div class="mapw">
+        <svg class="map" id="map" viewBox="0 0 420 790" role="img" aria-label="Plot of Halden projects by latitude and longitude"></svg>
+        <div class="mcard" id="mcard" aria-live="polite"><div class="im"><img id="mImg" src="/newsamples/img/halden/p3.webp" alt="" loading="lazy" width="1100" height="965"></div><h3 id="mName">Oslo</h3><span class="mono" id="mCo">59.91&deg; N, 10.77&deg; E</span><p id="mTxt">The Old Print Works and Lindern Row.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sfoot" data-sheet="Z-001|Sheet index">
+  <div class="wrap">
+    <div class="shead dk"><span class="mono">Z-001 / Sheet index</span><span class="mono">Seven sheets, one practice</span><span class="mono">Reply within two working days</span></div>
+    <div class="fgrid">
+      <a class="fcta" href="halden-contact"><span>Bring us a site<em>.</em></span><span class="arr"></span></a>
+      <ol class="findex mono"><li><a href="halden"><span>A-001</span><span>Home</span><span class="arr"></span></a></li><li><a href="halden-work" aria-current="page"><span>B-001</span><span>Work</span><span class="arr"></span></a></li><li><a href="halden-brekke"><span>C-001</span><span>Hus Brekke</span><span class="arr"></span></a></li><li><a href="halden-studio"><span>D-001</span><span>Studio</span><span class="arr"></span></a></li><li><a href="halden-process"><span>E-001</span><span>Process</span><span class="arr"></span></a></li><li><a href="halden-journal"><span>F-001</span><span>Journal</span><span class="arr"></span></a></li><li><a href="halden-contact"><span>G-001</span><span>Contact</span><span class="arr"></span></a></li></ol>
+      <div class="finfo">
+        <div><span class="mono">Write</span><a href="mailto:studio@halden-arkitekter.no">studio@halden-arkitekter.no</a></div>
+        <div><span class="mono">Visit</span><p>Hagegata 23<br>0653 Oslo, Norway</p></div>
+        <div><span class="mono">Open studio</span><p>Thursdays 16:00 to 18:00</p></div>
+      </div>
+    </div>
+    <div class="foot mono"><span>Halden Arkitekter AS, Oslo. Sheet 2 of 7.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const H = (() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const root = document.documentElement; let vh = innerHeight, lastW = innerWidth;
+  const setVh = () => root.style.setProperty('--vh', (vh / 100) + 'px'); setVh();
+  const frames = [], measures = []; let q = false, lastSheet = '';
+  const nav = $('#nav'), btn = $('#menuBtn'), menu = $('#menu');
+  const setMenu = o => { menu.classList.toggle('open', o); nav.classList.toggle('mopen', o); btn.setAttribute('aria-expanded', o); $('.bl', btn).textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  const sheets = $$('[data-sheet]').map(el => ({ el, t: 0, v: el.dataset.sheet.split('|') }));
+  const sNo = $('#sheetNo'), sTi = $('#sheetTitle');
+  function measure() { if (innerWidth !== lastW) { lastW = innerWidth; vh = innerHeight; setVh(); } sheets.forEach(s => s.t = docTop(s.el)); measures.forEach(f => f(vh)); kick(); }
+  function kick() { if (!q) { q = true; requestAnimationFrame(frame); } }
+  function frame() {
+    q = false; const y = scrollY;
+    nav.classList.toggle('solid', y > 30);
+    let cur = sheets[0]; for (const s of sheets) if (y + vh * .4 >= s.t) cur = s;
+    if (cur && cur.v[0] !== lastSheet) { sNo.textContent = cur.v[0]; sTi.textContent = cur.v[1]; lastSheet = cur.v[0]; }
+    for (const f of frames) f(y, vh);
+  }
+  addEventListener('scroll', kick, { passive: true });
+  const start = () => { new ResizeObserver(measure).observe(document.body); if (document.fonts) document.fonts.ready.then(measure); addEventListener('load', measure); measure(); };
+  return { rm, $, $$, clamp, seg, ease, docTop, frames, measures, kick, start, get vh() { return vh; } };
+})();
+const { $, $$, rm, clamp } = H;
+/* hero slides drift apart at different speeds as you leave */
+const pls = $$('#lbox .pl'), SP = [.10, -.06, .14, -.04, .08, -.1, .05, -.08];
+if (!rm) H.frames.push((y, vh) => { if (y > vh * 1.3) return; pls.forEach((p, i) => p.style.transform = `translate3d(0,${(y * SP[i]).toFixed(1)}px,0)`); });
+
+/* filters with a FLIP move */
+const cards = $$('#cards .pc'); const st = { t: 'all', s: 'all' };
+function apply() {
+  const first = new Map(cards.map(c => [c, c.classList.contains('hide') ? null : c.getBoundingClientRect()]));
+  let n = 0;
+  cards.forEach(c => { const ok = (st.t === 'all' || c.dataset.t === st.t) && (st.s === 'all' || c.dataset.s === st.s); c.classList.toggle('hide', !ok); if (ok) n++; });
+  $('#fN').textContent = n; $('#empty').classList.toggle('on', !n);
+  if (rm) return;
+  cards.forEach(c => {
+    if (c.classList.contains('hide')) return;
+    const a = first.get(c), b = c.getBoundingClientRect();
+    c.style.transition = 'none';
+    c.style.transform = a ? `translate(${a.left - b.left}px,${a.top - b.top}px)` : 'scale(.94)';
+    c.style.opacity = a ? 1 : 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s'; c.style.transform = ''; c.style.opacity = ''; }));
+  });
+}
+const group = (id, key) => $$('#' + id + ' .chip').forEach(b => b.addEventListener('click', () => {
+  $$('#' + id + ' .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); st[key] = b.dataset.v; apply();
+}));
+group('fType', 't'); group('fStat', 's');
+$('#clear').addEventListener('click', () => { ['fType', 'fStat'].forEach(id => $$('#' + id + ' .chip').forEach((x, i) => x.setAttribute('aria-pressed', i === 0))); st.t = st.s = 'all'; apply(); });
+
+/* the map: a plain lat/long plot, no coastline */
+const P = [
+  ['Lista', 58.10, 6.65, 'hero-s', 'House on the dunes, 2023.'],
+  ['Asker', 59.83, 10.43, 'c4', 'Hus Brekke, 2021. Read the case study on sheet C-001.'],
+  ['Oslo', 59.92, 10.77, 'p3', 'The Old Print Works, 2016, and Lindern Row, 2024.'],
+  ['Rjukan', 59.88, 8.59, 'p6', 'Gaustad Visitor Centre. On the drawing table, opening 2027.'],
+  ['Vik i Sogn', 61.09, 6.58, 'p1', 'Vik Culture House, 2019.'],
+  ['Stadlandet', 62.15, 5.20, 'p2', 'Three Houses at Stad, 2022.'],
+  ['Bodø', 67.28, 14.40, 'p5', 'Bodø Stair Tower. On site now, opening spring 2027.'],
+];
+const K = 72, X = lon => 30 + (lon - 4) * 0.4617 * K, Y = lat => 20 + (68.4 - lat) * K;
+const NS = 'http://www.w3.org/2000/svg', map = $('#map');
+let svg = '';
+for (let la = 58; la <= 68; la++) svg += `<line class="gl" x1="30" x2="${X(16).toFixed(1)}" y1="${Y(la)}" y2="${Y(la)}"/><text class="gt" x="0" y="${Y(la) + 3}">${la}&deg;</text>`;
+for (let lo = 4; lo <= 16; lo += 2) svg += `<line class="gl" y1="${Y(68.4)}" y2="${Y(57.7)}" x1="${X(lo).toFixed(1)}" x2="${X(lo).toFixed(1)}"/><text class="gt" x="${X(lo) - 8}" y="${Y(57.7) + 16}">${lo}&deg;E</text>`;
+svg += `<line class="pc66" x1="30" x2="${X(16).toFixed(1)}" y1="${Y(66.56)}" y2="${Y(66.56)}"/><text class="gt" x="${X(4.3)}" y="${Y(66.56) - 7}" style="fill:#ff4d00">ARCTIC CIRCLE 66.56&deg;</text>`;
+P.forEach((p, i) => {
+  const x = X(p[2]), y = Y(p[1]), left = i === 1 || i === 3;
+  svg += `<g class="dot" data-i="${i}"><circle class="r" cx="${x}" cy="${y}" r="13"/><circle class="c" cx="${x}" cy="${y}" r="4.5"/><text x="${left ? x - 10 : x + 10}" y="${y + (i === 1 ? 14 : i === 2 ? -6 : 4)}" text-anchor="${left ? 'end' : 'start'}">${p[0].toUpperCase()}</text></g>`;
+});
+map.innerHTML = svg;
+const dots = $$('.dot', map), pbs = $$('#plist button');
+function pick(i) {
+  dots.forEach((d, k) => d.classList.toggle('on', k === i)); pbs.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  const p = P[i]; $('#mImg').src = `/newsamples/img/halden/${p[3]}.webp`; $('#mName').textContent = p[0];
+  $('#mCo').textContent = `${p[1].toFixed(2)}° N, ${p[2].toFixed(2)}° E`; $('#mTxt').textContent = p[4];
+}
+dots.forEach(d => d.addEventListener('click', () => pick(+d.dataset.i)));
+pbs.forEach(b => { b.addEventListener('click', () => pick(+b.dataset.i)); b.addEventListener('mouseenter', () => pick(+b.dataset.i)); });
+pick(2);
+H.start();
+})();
+</script>
+</body>
+</html>

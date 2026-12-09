@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The studio and team | Hush Dental Studio, Larkin Street</title>
+<meta name="description" content="Walk through Hush Dental Studio on Larkin Street, San Francisco: a tea bar instead of a waiting room, three quiet treatment rooms, the dentists and hygienists, their days, and how to get here by bus, bike or car.">
+<meta name="theme-color" content="#1A1F5C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1F5C'/%3E%3Cg fill='%23F3D77F'%3E%3Crect x='13' y='26' width='5' height='12' rx='2.5'/%3E%3Crect x='22' y='18' width='5' height='28' rx='2.5'/%3E%3Crect x='31' y='12' width='5' height='40' rx='2.5'/%3E%3Crect x='40' y='20' width='5' height='24' rx='2.5'/%3E%3Crect x='49' y='28' width='5' height='8' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Onest:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/hush/chair.webp">
+<style>
+:root{
+  --cob:#1A1F5C; --cob2:#262D7C; --cob3:#10133F; --por:#EEF0F8; --por2:#E1E4F2; --por3:#D2D6EA;
+  --ink:#12153D; --ink2:#4A4E77; --mut:#6E7298; --butter:#F3D77F; --butter2:#F8E9B8; --coral:#FF8A6A; --mint:#7FE0B5;
+  --serif:'Newsreader', Georgia, serif; --sans:'Onest', system-ui, sans-serif; --mono:'Martian Mono', ui-monospace, monospace;
+  --g:clamp(16px, 3.2vw, 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--por);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+/* header (as the home page) */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);color:var(--por);transition:color .35s, background-color .35s, box-shadow .35s}
+.hd.solid{background:rgba(238,240,248,.94);color:var(--ink);box-shadow:0 1px 0 rgba(18,21,61,.08)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.brand b i{color:var(--butter);font-weight:300}
+.hd.solid .brand b i{color:var(--cob2)}
+.nav{display:flex;gap:30px;font-size:14.5px}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{font-weight:500}
+.hd-r{display:flex;align-items:center;gap:18px}
+.open{display:flex;align-items:center;gap:8px}
+.open i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.open.on i{background:var(--mint);box-shadow:0 0 0 4px rgba(127,224,181,.18)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:14.5px;transition:transform .3s, background-color .3s, color .3s;white-space:nowrap}
+.pill:hover{transform:translateY(-2px)}
+.pill.b{background:var(--butter);color:var(--ink)}
+.pill.l{border:1px solid rgba(238,240,248,.35);color:var(--por)}
+.pill.d{background:var(--ink);color:var(--por)}
+.pill .ar{display:inline-block;transition:transform .3s}
+.pill:hover .ar{transform:translateX(4px)}
+.mbtn{display:none;height:38px;padding:0 15px;border-radius:999px;border:1px solid currentColor;font-size:13.5px;align-items:center;gap:8px}
+.mbtn i{display:grid;gap:4px}.mbtn i::before,.mbtn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--cob3);color:var(--por);display:flex;flex-direction:column;padding:0 16px 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav .mtop{height:60px;display:flex;align-items:center;justify-content:space-between}
+.mnav nav{margin-top:26px;border-top:1px solid rgba(238,240,248,.14)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.1;padding:14px 0;border-bottom:1px solid rgba(238,240,248,.14)}
+.mnav nav a[aria-current]{color:var(--butter)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(238,240,248,.5)}
+.mnav .pill{margin-top:auto;justify-content:center}
+
+/* hero: the doors open on a quiet room */
+.hero{position:relative;height:min(100vh,940px);min-height:640px;background:var(--cob3);color:var(--por);overflow:clip}
+.room{position:absolute;inset:0;overflow:hidden}
+.room img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.12);animation:settle 2.6s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes settle{to{transform:scale(1)}}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,19,63,.88) 0%,rgba(16,19,63,.55) 42%,rgba(16,19,63,0) 70%),linear-gradient(0deg,rgba(16,19,63,.55),rgba(16,19,63,0) 40%)}
+.door{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:var(--cob);display:flex;align-items:center;will-change:transform}
+.door.l{left:0;justify-content:flex-end;animation:dl 1.6s cubic-bezier(.7,0,.2,1) .35s both}
+.door.r{right:0;justify-content:flex-start;background:var(--cob2);animation:dr 1.6s cubic-bezier(.7,0,.2,1) .35s both}
+.door i{display:block;width:4px;height:110px;border-radius:4px;background:var(--butter);margin:0 26px}
+@keyframes dl{to{transform:translate3d(-101%,0,0)}}
+@keyframes dr{to{transform:translate3d(101%,0,0)}}
+.hcopy{position:absolute;z-index:3;left:var(--g);bottom:clamp(36px,7vh,72px);max-width:620px}
+.kick{display:flex;gap:12px;align-items:center;color:var(--butter);margin-bottom:24px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(50px, 6.6vw, 112px);line-height:1;letter-spacing:0;font-variation-settings:'opsz' 72}
+h1 em{color:var(--butter);font-weight:300}
+.h-p{max-width:470px;margin:22px 0 28px;font-size:16.5px;color:rgba(238,240,248,.88)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.sign{position:absolute;z-index:3;right:var(--g);bottom:clamp(36px,7vh,72px);background:rgba(238,240,248,.95);color:var(--ink);border-radius:20px;padding:18px 20px;width:300px}
+.sign .mono{color:var(--mut);display:flex;justify-content:space-between}
+.sign b{display:block;font-family:var(--serif);font-weight:300;font-size:58px;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.sign b small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--cob2);margin-left:6px}
+.sign p{font-size:13.5px;color:var(--ink2)}
+.eq{display:flex;gap:3px;height:26px;align-items:flex-end;margin-top:12px}
+.eq i{flex:1;height:100%;border-radius:2px;background:var(--cob2);transform-origin:50% 100%;animation:eq 1.4s ease-in-out infinite alternate}
+@keyframes eq{0%{transform:scaleY(.18)}100%{transform:scaleY(var(--h))}}
+
+/* section heads */
+.sec{padding:clamp(90px,13vh,150px) 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding:0 var(--g);max-width:1440px;margin:0 auto 48px}
+.sh .no{color:var(--mut);margin-bottom:22px;display:block}
+.sh h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px, 5vw, 80px);line-height:1;letter-spacing:0}
+.sh h2 em{color:var(--cob2)}
+.sh p{max-width:440px;justify-self:end;color:var(--ink2);font-size:16.5px}
+
+/* floor plan */
+.fp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:0 var(--g);max-width:1440px;margin:0 auto;align-items:stretch}
+.plan{background:#fff;border-radius:28px;padding:22px;position:relative}
+.plan svg{width:100%;height:auto;display:block}
+.plan .rm{cursor:pointer}
+.plan .rm rect{fill:var(--por);stroke:var(--ink);stroke-width:1.5;transition:fill .3s}
+.plan .rm:hover rect{fill:var(--butter2)}
+.plan .rm.on rect{fill:var(--cob)}
+.plan .rm text{font-family:var(--serif);font-size:20px;fill:var(--ink);pointer-events:none}
+.plan .rm .t2{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;fill:var(--mut)}
+.plan .rm.on text{fill:var(--por)}.plan .rm.on .t2{fill:var(--butter)}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:4}
+.plan .door-s{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}
+.plan .street{font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:var(--mut)}
+.plan .you{fill:var(--coral)}
+.plan .legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);margin-top:10px}
+.rinfo{background:var(--cob);color:var(--por);border-radius:28px;padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.rinfo .mono{color:var(--butter);display:flex;justify-content:space-between}
+.rinfo h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,52px);line-height:1.04;margin:18px 0 14px}
+.rinfo h3 em{color:var(--butter)}
+.rinfo p{color:rgba(238,240,248,.8);max-width:440px}
+.rinfo ul{list-style:none;margin:22px 0;border-top:1px solid rgba(238,240,248,.16)}
+.rinfo li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(238,240,248,.16);font-size:15px}
+.rinfo li span:first-child{color:rgba(238,240,248,.62)}
+.rdb{display:flex;align-items:flex-end;gap:14px}
+.rdb b{font-family:var(--serif);font-weight:300;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
+.rdb .meter{flex:1;display:flex;gap:3px;height:24px;align-items:flex-end}
+.rdb .meter i{flex:1;height:100%;border-radius:2px;background:rgba(238,240,248,.14)}
+.rdb .meter i.on{background:var(--butter)}
+.rtabs{display:none}
+
+/* team */
+.team{background:#fff;border-radius:40px 40px 0 0}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:0 var(--g);max-width:1440px;margin:0 auto}
+.pc{border-radius:24px;background:var(--por);padding:22px;display:flex;flex-direction:column;min-height:330px;transition:transform .35s cubic-bezier(.2,.8,.2,1), background-color .3s}
+.pc:hover{transform:translateY(-4px)}
+.pc .mg{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:28px;background:var(--cob);color:var(--butter);margin-bottom:22px}
+.pc.hy .mg{background:var(--butter);color:var(--ink)}
+.pc h4{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1}
+.pc .role{color:var(--cob2);margin:8px 0 12px}
+.pc p{font-size:14.5px;color:var(--ink2);flex:1}
+.pc .wk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:18px}
+.pc .wk span{text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.04em;padding:6px 0;border-radius:8px;background:var(--por3);color:var(--mut)}
+.pc .wk span.on{background:var(--cob);color:var(--por)}
+.pc .wk span.on.today{background:var(--coral);color:var(--ink)}
+.tnote{padding:22px var(--g) 0;max-width:1440px;margin:0 auto;color:var(--mut)}
+
+/* getting here */
+.here{background:var(--cob);color:var(--por)}
+.here .sh .no{color:rgba(238,240,248,.55)}
+.here .sh h2 em{color:var(--butter)}
+.here .sh p{color:rgba(238,240,248,.72)}
+.hgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;padding:0 var(--g);max-width:1440px;margin:0 auto;align-items:start}
+.map{position:relative;background:var(--cob3);border-radius:28px;overflow:hidden;aspect-ratio:4/3.1}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .blk{fill:#181C55}
+.map .st{stroke:#2C3389;stroke-width:16;stroke-linecap:round}
+.map .st2{stroke:#2C3389;stroke-width:9}
+.map text{font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:rgba(238,240,248,.55)}
+.map .route{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 9;opacity:0;transition:opacity .4s}
+.map .route.on{opacity:1}
+.map .r-bus{stroke:var(--butter)}.map .r-bike{stroke:var(--mint)}.map .r-car{stroke:var(--coral)}
+.map .pin circle{fill:var(--butter)}
+.map .pulse{fill:none;stroke:var(--butter);stroke-width:2;transform-box:fill-box;transform-origin:50% 50%;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.map .poi circle{fill:var(--por)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(238,240,248,.08);border-radius:16px;padding:4px;margin-bottom:18px}
+.modes button{border-radius:12px;padding:11px 8px;font-size:14px;transition:background-color .25s,color .25s}
+.modes button.on{background:var(--butter);color:var(--ink)}
+.how{background:var(--cob2);border-radius:24px;padding:24px}
+.how h4{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.1;margin:10px 0 12px}
+.how p{color:rgba(238,240,248,.8);font-size:15px}
+.how .mono{color:var(--butter)}
+.hours{list-style:none;margin-top:18px}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(238,240,248,.12);font-size:15px;color:rgba(238,240,248,.8)}
+.hours li.today{color:var(--butter)}
+.acc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:60px var(--g) 0;max-width:1440px;margin:0 auto}
+.acc div{border-top:1px solid rgba(238,240,248,.18);padding-top:16px}
+.acc b{display:block;font-family:var(--serif);font-weight:300;font-size:24px;margin:8px 0 6px}
+.acc p{font-size:14.5px;color:rgba(238,240,248,.72)}
+.acc .mono{color:var(--butter)}
+
+/* footer */
+.ft{background:var(--cob3);color:var(--por);padding:90px var(--g) 28px;overflow:hidden}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;max-width:1376px;margin:0 auto 40px}
+.ft-top p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.1;max-width:560px}
+.ft-top p em{color:var(--butter)}
+.fnav{display:flex;gap:26px;flex-wrap:wrap;max-width:1376px;margin:0 auto 30px;font-size:14.5px;color:rgba(238,240,248,.78)}
+.fnav a:hover,.fnav a[aria-current]{color:var(--butter)}
+.flat{height:60px;max-width:1376px;margin:0 auto;display:flex;align-items:center;gap:4px}
+.flat i{flex:1;height:4px;border-radius:4px;background:var(--butter);opacity:.85}
+.fit{max-width:1376px;margin:0 auto;white-space:nowrap;line-height:1}
+.fit span{display:inline-block;font-family:var(--serif);font-weight:300;padding-bottom:.12em}
+.fit span em{color:var(--butter)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1376px;margin:16px auto 0;padding-top:20px;border-top:1px solid rgba(238,240,248,.12);color:rgba(238,240,248,.5);font-size:12.5px}
+.legal a:hover{color:var(--por)}
+
+@media (max-width: 1200px){
+  .tgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width: 960px){
+  .nav,.open{display:none}
+  .mbtn{display:inline-flex}
+  .fp,.hgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 760px){
+  .hd{height:60px}
+  .brand b{font-size:26px}
+  .brand span,.hd .pill{display:none}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .room{position:relative;inset:auto;height:52vh;margin:68px 12px 0;border-radius:22px}
+  .room::after{background:linear-gradient(0deg,rgba(16,19,63,.5),rgba(16,19,63,0) 45%)}
+  .door i{height:70px;margin:0 14px}
+  .sign{right:24px;left:auto;top:calc(68px + 52vh - 104px);bottom:auto;width:auto;padding:10px 14px;border-radius:14px}
+  .sign b{font-size:34px;margin:4px 0 0}
+  .sign p,.sign .eq{display:none}
+  .hcopy{position:relative;left:auto;bottom:auto;padding:26px 16px 40px}
+  .kick{margin-bottom:16px}
+  h1{font-size:clamp(42px,11.6vw,56px)}
+  .h-p{font-size:15px;margin:16px 0 22px}
+  .ctas .pill{height:46px}
+  .ctas .pill.l{display:none}
+  .sh{grid-template-columns:1fr;gap:16px;padding:0 16px;margin-bottom:30px}
+  .sh p{justify-self:start;font-size:15.5px}
+  .fp{padding:0 12px;gap:12px}
+  .plan{border-radius:22px;padding:12px}
+  .plan .rm text{font-size:24px}
+  .plan .rm .t2{display:none}
+  .rtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:0 12px}
+  .rtabs::-webkit-scrollbar{display:none}
+  .rtabs button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--por3);font-size:13.5px}
+  .rtabs button.on{background:var(--cob);color:var(--por);border-color:var(--cob)}
+  .rinfo{border-radius:22px;padding:22px 18px}
+  .rdb b{font-size:48px}
+  .team{border-radius:28px 28px 0 0}
+  .tgrid{grid-template-columns:1fr;padding:0 12px;gap:10px}
+  .pc{min-height:0;display:grid;grid-template-columns:56px 1fr;column-gap:14px}
+  .pc .mg{width:56px;height:56px;font-size:24px;margin:0;grid-row:span 3;border-radius:16px}
+  .pc p,.pc .wk{grid-column:1 / -1}
+  .pc p{margin-top:10px}
+  .pc .role{margin:6px 0 0}
+  .tnote{padding:18px 16px 0}
+  .hgrid{padding:0 12px;gap:12px}
+  .map{border-radius:22px;aspect-ratio:1/1.05}
+  .modes button{font-size:13px}
+  .acc{grid-template-columns:1fr 1fr;padding:44px 16px 0;gap:22px 14px}
+  .acc b{font-size:21px}
+  .ft{padding:70px 16px 24px}
+  .ft-top{flex-direction:column;align-items:flex-start}
+  .fnav{gap:14px 22px}
+  .legal{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .door{display:none}
+  .room img{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="brand" href="hush" aria-label="Hush Dental Studio, home"><b>H<i>u</i>sh</b><span class="mono">Dental studio</span></a>
+  <nav class="nav" aria-label="Pages"><a href="hush">Home</a><a href="hush-treatments">Treatments</a><a href="hush-studio" aria-current="page">The studio</a><a href="hush#prices">Prices</a><a href="hush#book">Book</a></nav>
+  <div class="hd-r"><span class="open mono" id="open"><i></i><span id="openTxt">Hours</span></span><a class="pill b" href="hush#book">Book a visit</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav"><i></i>Menu</button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="brand" href="hush"><b>H<i>u</i>sh</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
+  <nav><a href="hush">Home<span>01</span></a><a href="hush-treatments">Treatments<span>02</span></a><a href="hush-studio" aria-current="page">The studio<span>03</span></a><a href="hush#prices">Prices<span>04</span></a><a href="hush#book">Book<span>05</span></a></nav>
+  <a class="pill b" href="hush#book">Book a quiet visit <span class="ar">→</span></a>
+</div>
+
+<main>
+<section class="hero" aria-label="The studio">
+  <div class="room">
+    <img src="/newsamples/img/hush/chair.webp" alt="A patient smiling in a green dental chair in a bright, calm treatment room" width="1200" height="1500" fetchpriority="high">
+    <div class="door l" aria-hidden="true"><i></i></div><div class="door r" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="hcopy">
+    <div class="kick mono">The studio · 2210 Larkin Street</div>
+    <h1>No waiting room. <em>Just a tea bar.</em></h1>
+    <p class="h-p">One ground floor, three treatment rooms lined with acoustic panels, five people who work the same calm way. Have a look around before you come in.</p>
+    <div class="ctas"><a class="pill b" href="#plan">Walk through it <span class="ar">→</span></a><a class="pill l" href="#here">How to get here</a></div>
+  </div>
+  <div class="sign" aria-label="Room 1 sound level">
+    <div class="mono"><span>Room 1 · now</span><span>Live</span></div>
+    <b>29<small>dB</small></b>
+    <p>About as loud as a library reading room.</p>
+    <div class="eq" aria-hidden="true" id="eq"></div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="sh"><div><span class="no mono">01 · The floor plan</span><h2>Every room, <em>from the door in.</em></h2></div><p>Tap a room to see what happens in it, how loud it gets and what is in there for you. There are no stairs anywhere on the plan.</p></div>
+  <div class="fp">
+    <div class="plan">
+      <svg viewBox="0 0 640 440" id="fpsvg" role="group" aria-label="Floor plan of the studio">
+        <path class="wall" d="M20 40H620V400H20Z"/>
+        <g class="rm" data-r="0" tabindex="0" role="button" aria-label="Tea bar"><rect x="20" y="250" width="250" height="150"/><text x="40" y="300">Tea bar</text><text class="t2" x="40" y="322">ENTRANCE · NO CLIPBOARDS</text></g>
+        <g class="rm" data-r="1" tabindex="0" role="button" aria-label="Room 1"><rect x="20" y="40" width="190" height="200"/><text x="40" y="90">Room 1</text><text class="t2" x="40" y="112">HYGIENE · 29 DB</text></g>
+        <g class="rm" data-r="2" tabindex="0" role="button" aria-label="Room 2"><rect x="210" y="40" width="190" height="200"/><text x="230" y="90">Room 2</text><text class="t2" x="230" y="112">GENERAL · 31 DB</text></g>
+        <g class="rm" data-r="3" tabindex="0" role="button" aria-label="Room 3"><rect x="400" y="40" width="220" height="200"/><text x="420" y="90">Room 3</text><text class="t2" x="420" y="112">LONG VISITS · 33 DB</text></g>
+        <g class="rm" data-r="4" tabindex="0" role="button" aria-label="Scan and mill"><rect x="280" y="250" width="170" height="150"/><text x="300" y="300">Scan &amp; mill</text><text class="t2" x="300" y="322">CROWNS IN 25 MIN</text></g>
+        <g class="rm" data-r="5" tabindex="0" role="button" aria-label="Quiet room"><rect x="460" y="250" width="160" height="150"/><text x="480" y="300">Quiet room</text><text class="t2" x="480" y="322">AFTER SEDATION</text></g>
+        <path class="door-s" d="M60 400v28M100 400a40 40 0 0 1-40 28"/>
+        <circle class="you" cx="80" cy="425" r="6"/>
+        <text class="street" x="110" y="432">YOU ARE HERE · LARKIN STREET</text>
+      </svg>
+      <div class="rtabs" id="rtabs"></div>
+      <div class="legend mono"><span>Ground floor · step-free · 420 m²</span><span>Corridor carpeted end to end</span></div>
+    </div>
+    <article class="rinfo" id="rinfo" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="sec team" id="team">
+  <div class="sh"><div><span class="no mono">02 · Who you will meet</span><h2>Five people, <em>one pace.</em></h2></div><p>Three dentists and two hygienists. Highlighted days are the days each one is in, and today is marked in coral.</p></div>
+  <div class="tgrid" id="tgrid"></div>
+  <p class="tnote mono">All dentists licensed in California · every hygienist trained in our raise-a-hand rule</p>
+</section>
+
+<section class="sec here" id="here">
+  <div class="sh"><div><span class="no mono">03 · Getting here</span><h2>Between Union <em>and Green.</em></h2></div><p>Pick how you are coming and the map draws your last few blocks. We are on the ground floor with a level entrance.</p></div>
+  <div class="hgrid">
+    <div class="map" aria-label="Map of the blocks around the studio">
+      <svg viewBox="0 0 600 465" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect class="blk" x="0" y="0" width="600" height="465"/>
+        <g class="st"><path d="M180 0V465"/><path d="M420 0V465"/><path d="M0 120H600"/><path d="M0 330H600"/></g>
+        <g class="st2"><path d="M60 0V465"/><path d="M300 0V465"/><path d="M540 0V465"/><path d="M0 225H600"/></g>
+        <text x="190" y="20" transform="rotate(90 190 20)">LARKIN ST</text>
+        <text x="430" y="20" transform="rotate(90 430 20)">POLK ST</text>
+        <text x="470" y="113">UNION ST</text>
+        <text x="470" y="323">GREEN ST</text>
+        <path class="route r-bus" id="rBus" d="M420 330H190V230"/>
+        <path class="route r-bike" id="rBike" d="M600 120H190V215"/>
+        <path class="route r-car" id="rCar" d="M300 465V330H190V235"/>
+        <g class="poi"><circle cx="420" cy="330" r="6"/><text x="432" y="352">19 · 41 BUS</text></g>
+        <g class="poi"><circle cx="300" cy="400" r="6"/><text x="312" y="404">GARAGE · GREEN ST</text></g>
+        <g class="poi"><circle cx="210" cy="250" r="5"/><text x="222" y="262">BIKE RACK</text></g>
+        <g class="pin"><circle class="pulse" cx="180" cy="225" r="14"/><circle cx="180" cy="225" r="10"/></g>
+        <text x="40" y="214" style="fill:#F3D77F">HUSH · 2210</text>
+      </svg>
+    </div>
+    <div>
+      <div class="modes" id="modes"><button class="on" data-m="bus">Bus</button><button data-m="bike">Bike</button><button data-m="car">Car</button></div>
+      <div class="how" id="how"></div>
+      <ul class="hours" id="hours"></ul>
+    </div>
+  </div>
+  <div class="acc">
+    <div><span class="mono">Access</span><b>Step-free</b><p>Level entrance, wide doors, an accessible restroom by the tea bar.</p></div>
+    <div><span class="mono">Senses</span><b>Lights down</b><p>Every room dims. Ask for no music, or for no talking at all.</p></div>
+    <div><span class="mono">Languages</span><b>Four spoken</b><p>English, Spanish, Tagalog and Swedish across the team.</p></div>
+    <div><span class="mono">Kids</span><b>Parents stay</b><p>A parent is always in the room for under 14s. Strollers fit everywhere.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-top"><p>Come in for a check-up. Leave having had the <em>quietest hour</em> of your week.</p><a class="pill b" href="hush#book">Book a visit <span class="ar">→</span></a></div>
+  <nav class="fnav" aria-label="Footer"><a href="hush">Home</a><a href="hush-treatments">Treatments</a><a href="hush-studio" aria-current="page">The studio</a><a href="hush#prices">Prices</a><a href="hush#book">Book</a></nav>
+  <div class="flat" id="flat" aria-hidden="true"></div>
+  <div class="fit" id="fit"><span id="fitw">H<em>u</em>sh Dental Studio</span></div>
+  <div class="legal"><span>© 2026 Hush Dental Studio. A fictional studio. Prices shown are examples.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const phone = () => innerWidth <= 760;
+
+  /* header, menu, hours */
+  const hd = $('#hd'), hero = $('.hero');
+  let heroH = hero.offsetHeight, solid = null;
+  const onScroll = () => { const s = scrollY > (phone() ? 30 : heroH - 80); if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  const mb = $('#mbtn');
+  const menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+  mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+  const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const HOURS = [null, [7.5, 19], [7.5, 19], [7.5, 19], [7.5, 19], [7.5, 15], [9, 14]];
+  const fmtH = h => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return (((hh + 11) % 12) + 1) + (m ? ':' + String(m).padStart(2, '0') : '') + (hh >= 12 ? ' pm' : ' am'); };
+  let WD = 1;
+  function openState() {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    const g = t => (p.find(x => x.type === t) || {}).value, wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), h = (+g('hour') % 24) + g('minute') / 60;
+    WD = wd;
+    const td = HOURS[wd], on = td && h >= td[0] && h < td[1]; let txt = 'Hours';
+    if (on) txt = 'Open now · until ' + fmtH(td[1]);
+    else for (let i = 0; i < 8; i++) { const d = (wd + i) % 7, r = HOURS[d]; if (r && (i || h < r[0])) { txt = 'Opens ' + (i === 0 ? 'today ' : i === 1 ? 'tomorrow ' : DN[d].slice(0, 3) + ' ') + fmtH(r[0]); break; } }
+    $('#open').classList.toggle('on', !!on); $('#openTxt').textContent = txt;
+    $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<li class="${i === wd ? 'today' : ''}"><span>${DN[i]}${i === wd ? ' · today' : ''}</span><span>${HOURS[i] ? fmtH(HOURS[i][0]) + ' to ' + fmtH(HOURS[i][1]) : 'Closed'}</span></li>`).join('');
+  }
+  openState(); setInterval(openState, 60000);
+  $('#eq').innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="--h:${(.3 + .5 * Math.abs(Math.sin(i * 1.7))).toFixed(2)};animation-delay:${(i * -0.13).toFixed(2)}s"></i>`).join('');
+
+  /* floor plan */
+  const R = [
+    { n: 'Tea bar', h: 'A tea bar, <em>not a waiting room.</em>', p: 'You walk into a long oak counter, not a row of chairs. Someone greets you by name, takes your coat and pours you something. The forms were done on your phone the day before.', db: 38, k: [['Instead of', 'Clipboards and a TV'], ['On the counter', 'Mint, hojicha, lemon water'], ['Average wait', 'Under 3 minutes']] },
+    { n: 'Room 1', h: 'Hygiene, <em>at your pace.</em>', p: 'The cleaning room. Ultrasonic tips set to their quietest, a window onto the garden wall and a ceiling you will not mind staring at.', db: 29, k: [['Mostly for', 'Hygiene visits, kids'], ['Chair', 'Heated, with a footrest'], ['Window', 'Garden wall, ivy']] },
+    { n: 'Room 2', h: 'Fillings, <em>with the lights down.</em>', p: 'General dentistry: check-ups, fillings, the first visit. Electric handpieces instead of the old air drill, which is where most of the noise used to come from.', db: 31, k: [['Mostly for', 'First visits, fillings'], ['Handpiece', 'Electric, low pitch'], ['Ceiling', 'Acoustic felt']] },
+    { n: 'Room 3', h: 'Long visits, <em>made short.</em>', p: 'The biggest room, for crowns, root canals and whitening. A screen shows your scan as we work, or a slow film of the coast if you would rather not look.', db: 33, k: [['Mostly for', 'Crowns, root canals, whitening'], ['Screen', 'Your scan or the coast'], ['Sedation', 'Available']] },
+    { n: 'Scan & mill', h: 'A crown in <em>twenty-five minutes.</em>', p: 'The 3D scanner and the milling machine live here, behind glass so you can watch your crown being cut while you rest. The mill is the loudest thing in the building, so it has its own room.', db: 52, k: [['Scan', 'Four minutes'], ['Mill', 'About 25 minutes'], ['Behind', 'Double glazing']] },
+    { n: 'Quiet room', h: 'Somewhere to <em>come round.</em>', p: 'A sofa, a blanket and low light for anyone who had sedation, or anyone who just wants ten minutes before going back out to Larkin Street.', db: 26, k: [['For', 'After sedation, or anyone'], ['Stay', 'As long as you like'], ['Pickup', 'Your ride can wait here']] }
+  ];
+  const rms = $$('#fpsvg .rm'), ri = $('#rinfo');
+  $('#rtabs').innerHTML = R.map((r, i) => `<button data-r="${i}">${r.n}</button>`).join('');
+  function room(i) {
+    const r = R[i], lit = Math.round(r.db / 60 * 20);
+    rms.forEach(g => g.classList.toggle('on', +g.dataset.r === i)); $$('#rtabs button').forEach(b => b.classList.toggle('on', +b.dataset.r === i));
+    ri.innerHTML = `<div><div class="mono"><span>${r.n}</span><span>${i + 1} / ${R.length}</span></div><h3>${r.h}</h3><p>${r.p}</p><ul>${r.k.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div><div class="rdb"><b>${r.db}<small class="mono" style="font-size:11px;margin-left:6px;color:var(--butter)">dB</small></b><div class="meter">${Array.from({ length: 20 }, (_, k) => `<i class="${k < lit ? 'on' : ''}"></i>`).join('')}</div></div>`;
+  }
+  const pick = e => { const g = e.target.closest('[data-r]'); if (g) room(+g.dataset.r); };
+  $('#fpsvg').addEventListener('click', pick); $('#rtabs').addEventListener('click', pick);
+  $('#fpsvg').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+  room(0);
+
+  /* team */
+  const P = [
+    { m: 'MO', n: 'Dr. Maren Osei', r: 'Dentist · founder', d: 'General dentistry and nervous patients. Talks you through every step, slowly, and stops the moment you lift a hand.', w: [1, 2, 4, 5, 6] },
+    { m: 'TL', n: 'Dr. Theo Lindqvist', r: 'Dentist · crowns and root canals', d: 'Runs the scanner and the mill. Calm hands, dry jokes, and a strong opinion about the coast film in Room 3.', w: [1, 2, 3, 4] },
+    { m: 'PR', n: 'Dr. Priya Raman', r: 'Dentist · aligners and whitening', d: 'Shows you the before and after on screen first, then lets you decide. Most of the aligner check-ins are hers.', w: [2, 3, 4, 5, 6] },
+    { m: 'JC', n: 'Joaquín Cruz', r: 'Hygienist', d: 'Cleans at whatever pace you set. Keeps a list of patients who want silence and never forgets who is on it.', w: [1, 2, 3, 5, 6], hy: 1 },
+    { m: 'AS', n: 'Ana Santos', r: 'Hygienist · kids', d: 'Most of the under 14s. Counts teeth out loud, lets them ride the chair twice, speaks Tagalog and Spanish.', w: [1, 3, 4, 5], hy: 1 }
+  ];
+  const WK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  $('#tgrid').innerHTML = P.map(p => `<article class="pc${p.hy ? ' hy' : ''}"><span class="mg">${p.m}</span><h4>${p.n}</h4><span class="role mono">${p.r}</span><p>${p.d}</p><div class="wk" aria-label="Days in">${WK.map((d, i) => `<span class="${p.w.includes(i + 1) ? 'on' : ''}${i + 1 === WD ? ' today' : ''}">${d}</span>`).join('')}</div></article>`).join('');
+
+  /* getting here */
+  const M = {
+    bus: ['19 and 41 · stop at Polk and Green', 'Two blocks on foot.', 'Get off at Polk and Green, walk west along Green to Larkin and turn right. We are the green door halfway up, about four minutes from the stop.'],
+    bike: ['Union Street bike lane', 'Rack right by the door.', 'Come along Union, turn left onto Larkin and the rack is on your right before the door. Bring the lock inside if you like: there is a hook by the tea bar.'],
+    car: ['Garage on Green Street', 'We pay the first hour.', 'Street parking on Larkin is two hours and scarce in the morning. The garage on Green, a block away, validates your ticket at our desk.']
+  };
+  const routes = { bus: $('#rBus'), bike: $('#rBike'), car: $('#rCar') };
+  function mode(m) {
+    $$('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    Object.entries(routes).forEach(([k, el]) => el.classList.toggle('on', k === m));
+    const [a, b, c] = M[m]; $('#how').innerHTML = `<span class="mono">${a}</span><h4>${b}</h4><p>${c}</p>`;
+  }
+  $('#modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mode(b.dataset.m); });
+  mode('bus');
+
+  /* footer */
+  $('#flat').innerHTML = '<i></i>'.repeat(phone() ? 30 : 64);
+  const fit = $('#fit'), fitw = $('#fitw');
+  const measure = () => { heroH = hero.offsetHeight; fitw.style.fontSize = '100px'; fitw.style.fontSize = Math.min(100 * (fit.clientWidth - 2) / fitw.offsetWidth, 420) + 'px'; onScroll(); };
+  new ResizeObserver(measure).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+})();
+</script>
+</body>
+</html>

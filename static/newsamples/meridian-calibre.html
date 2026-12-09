@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Calibre M.01 | Meridian, Le Brassus</title>
+<meta name="description" content="Inside Calibre M.01: a hand-wound movement with 31 jewels, a 72-hour reserve and a free-sprung balance at 4 Hz, finished and timed by one watchmaker. Technical data, finishes and timing.">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0907'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d8c39a' stroke-width='2'/%3E%3Cpath d='M32 13v19l9 7' stroke='%23d8c39a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/meridian/anatomy.webp">
+<style>
+:root{--ink:#0a0907;--ink2:#13100c;--ink3:#1b1712;--champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.66);--faint:rgba(239,232,218,.52);--line:rgba(216,195,154,.28);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;--gut:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory);-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{background:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.it{font-style:italic;color:var(--champ)}
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(10,9,7,.94);padding-top:14px;padding-bottom:14px;border-color:rgba(216,195,154,.12)}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:500;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mute);margin-top:2px}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;padding:6px 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav a:hover{color:var(--ivory)}.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav a[aria-current=page]{color:var(--champ)}
+.hd-r{display:flex;align-items:center;gap:18px}
+.mbtn{display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0 10px 6px}
+.mbtn i{width:22px;height:8px;border-top:1px solid var(--champ);border-bottom:1px solid var(--champ);transition:transform .4s}
+.mbtn[aria-expanded=true] i{transform:scaleX(.6)}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--ink2);padding:104px var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.mnav.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mnav .l{display:flex;align-items:baseline;gap:16px;font-family:var(--serif);font-size:clamp(30px,8.6vw,54px);line-height:1.2;padding:7px 0;border-bottom:1px solid rgba(216,195,154,.12)}
+.mnav .l small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--champ);min-width:26px}
+.mnav .l[aria-current=page]{color:var(--champ)}
+.mnav .mf{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.7}
+.mnav .mf b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--champ);color:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .45s;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--ink)}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.fill{background:var(--champ);color:var(--ink)}.btn.fill::before{background:var(--ivory)}
+.btn i{width:16px;height:1px;background:currentColor;display:inline-block;position:relative}
+.btn i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);display:flex;align-items:center;gap:14px}
+.kick::before{content:"";width:34px;height:1px;background:var(--champ)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,80px);line-height:1.04;margin:18px 0 22px}
+.lede{color:var(--mute);font-size:17px;max-width:540px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:10px 14px;border:1px solid rgba(216,195,154,.26);color:var(--mute);transition:border-color .3s,color .3s,background .3s;text-align:left}
+.chip:hover{border-color:var(--champ);color:var(--ivory)}
+.chip[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.chip small{display:block;font-size:10px;opacity:.75;letter-spacing:.12em;text-transform:uppercase}
+.fld{display:block}
+.fld span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.fld input,.fld select,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:16px;color:var(--ivory);border-radius:0;outline:0;transition:border-color .3s}
+.fld select{appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--champ) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--champ) 50%) right 0 center/6px 6px no-repeat}
+.fld select option{background:var(--ink2);color:var(--ivory)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--champ)}
+.fld textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:1px solid var(--champ);outline-offset:3px}
+.ft{padding:12vh var(--gut) 26px;border-top:1px solid rgba(216,195,154,.12);background:var(--ink)}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;color:var(--mute);font-size:14px;line-height:1.9}
+.ft .cols b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:10px}
+.ft .cols p{max-width:340px}
+.ft .cols a:hover{color:var(--ivory)}
+.ft .cols a[aria-current=page]{color:var(--champ)}
+.word{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;white-space:nowrap;margin-top:12vh;color:var(--ivory);font-size:16vw;text-align:center}
+.word span{display:inline-block}
+.ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.ft .base a:hover{color:var(--champ)}
+.rv{overflow:hidden}
+.rv img{transform:scale(1.1);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.rv.in img{transform:scale(1)}
+@media (max-width:1100px){.nav{display:none}.mbtn{display:inline-flex}}
+@media (max-width:700px){
+  .hd{padding:16px var(--gut)}.hd.solid{padding-top:12px;padding-bottom:12px}
+  .hd-cta{display:none}
+  .brand{font-size:17px}
+  .h2{font-size:clamp(38px,11vw,52px)}
+  .lede{font-size:16px}
+  .ft .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .ft .cols > div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv img{transform:none}}
+.kh{position:relative;height:100vh;height:calc(var(--vh,1vh)*100);min-height:620px;overflow:hidden}
+.kh .bg{position:absolute;inset:0;animation:drift 3s cubic-bezier(.2,.7,.1,1) both}
+.kh .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.kh .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.94) 0%,rgba(10,9,7,.8) 36%,rgba(10,9,7,.5) 62%,rgba(10,9,7,.62) 100%),linear-gradient(180deg,rgba(10,9,7,.7),rgba(10,9,7,0) 24%,rgba(10,9,7,0) 70%,var(--ink))}
+.lp{position:absolute;right:9vw;top:50%;width:min(62vh,40vw);aspect-ratio:1;margin-top:calc(min(62vh,40vw)/-2)}
+.lp .gl{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(216,195,154,.8),0 0 0 10px rgba(10,9,7,.6),0 0 0 11px rgba(216,195,154,.25);animation:lens 2.2s cubic-bezier(.2,.75,.1,1) .2s both}
+.lp .gl img{position:absolute;max-width:none;width:300%;left:-164.5%;top:-39.2%;animation:lensimg 2.2s cubic-bezier(.2,.75,.1,1) .2s both}
+.lp .gl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(70% 70% at 30% 22%,rgba(255,250,235,.16),rgba(255,250,235,0) 45%),radial-gradient(closest-side,transparent 84%,rgba(0,0,0,.5))}
+@keyframes lens{from{transform:scale(.4)}to{transform:scale(1)}}
+@keyframes lensimg{from{transform:scale(1.9) rotate(-8deg)}to{transform:none}}
+.lp .sc{position:absolute;inset:-26px;border-radius:50%;background:repeating-conic-gradient(from -.5deg,rgba(216,195,154,.8) 0 .5deg,transparent .5deg 3deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 10px),#000 calc(100% - 9px),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(closest-side,transparent calc(100% - 10px),#000 calc(100% - 9px),#000 calc(100% - 1px),transparent 100%);animation:tick 60s steps(480) infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+.lp .tg{position:absolute;left:-8%;bottom:6%;background:rgba(10,9,7,.8);border-left:1px solid var(--champ);padding:7px 10px;color:var(--champ);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.lp .tg b{display:block;font-weight:400;color:var(--ivory)}
+.kh .cp{position:absolute;left:var(--gut);top:50%;transform:translateY(-44%);max-width:min(600px,44vw)}
+.kh h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,8vw,140px);line-height:1;margin:22px 0 24px}
+.kh .st{position:absolute;left:var(--gut);right:var(--gut);bottom:26px;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:48px;color:var(--mute);font-size:13px}
+.kh .st b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--ivory);line-height:1.1}
+.sec{padding:16vh 0}
+.td{display:grid;grid-template-columns:1fr 1.5fr;gap:6vw}
+.td .g{margin-bottom:34px}
+.td .g h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--champ);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.td dl div{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:13px 0;border-bottom:1px solid rgba(216,195,154,.14);font-size:15.5px}
+.td dt{color:var(--mute)}
+.td dd{font-family:var(--serif);font-size:19px}
+.pe{background:var(--ink2)}
+.pe .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.pc{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(216,195,154,.6),0 0 0 12px var(--ink2),0 0 0 13px rgba(216,195,154,.2)}
+.pc img{position:absolute;left:0;top:0;width:250%;max-width:none;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.pc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,transparent 80%,rgba(0,0,0,.45))}
+.pc .x{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border:1px solid rgba(216,195,154,.7);border-radius:50%;z-index:2}
+.tabs{border-top:1px solid var(--line);margin-top:30px}
+.tabs button{display:grid;grid-template-columns:44px 1fr auto;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid rgba(216,195,154,.14);align-items:baseline;color:var(--mute);transition:color .3s}
+.tabs button .n{font-family:var(--serif);font-style:italic;color:var(--champ)}
+.tabs button .t{font-family:var(--serif);font-size:24px}
+.tabs button .v{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+.tabs button[aria-selected=true]{color:var(--ivory)}
+.tabs button[aria-selected=true] .t{color:var(--champ)}
+.tabs .body{display:none;padding:2px 0 20px 44px;color:var(--mute);font-size:15px}
+.tabs .body.on{display:block}
+.wd{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.gauge{border:1px solid var(--line);padding:36px}
+.gauge .big{font-family:var(--serif);font-size:clamp(64px,7vw,110px);line-height:1}
+.gauge .big small{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--faint);margin-left:10px}
+.meter{height:14px;margin:24px 0 8px;background:repeating-linear-gradient(90deg,rgba(216,195,154,.22) 0 2px,transparent 2px calc(100%/72))}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,rgba(216,195,154,.55),var(--champ));transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.mlab{display:flex;justify-content:space-between;color:var(--faint)}
+.gauge .out{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.gauge .out b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--champ);line-height:1.15}
+.gauge .out span{color:var(--mute);font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:22px}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line)}
+input[type=range]::-moz-range-track{height:1px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--champ);margin-top:-11px;border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--champ);border:4px solid var(--ink)}
+.fin .wrap > header{max-width:640px;margin-bottom:8vh}
+.fc{position:sticky;top:calc(96px + var(--i)*18px);display:grid;grid-template-columns:1.1fr 1fr;min-height:62vh;background:var(--ink3);border:1px solid rgba(216,195,154,.18);margin-bottom:6vh;box-shadow:0 -20px 50px rgba(0,0,0,.45)}
+.fc .im{overflow:hidden;position:relative}
+.fc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc .tx{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.fc h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.4vw,56px);line-height:1.05;margin-top:12px}
+.fc p{color:var(--mute);margin-top:16px;max-width:440px}
+.fc .hrs{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--champ);text-transform:uppercase;border-top:1px solid var(--line);padding-top:16px}
+.tm{background:var(--ink2)}
+.tm .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:6vw;align-items:center}
+.chart{border:1px solid var(--line);padding:24px 22px 16px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .lg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cta{padding:18vh var(--gut);text-align:center}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,100px);line-height:1.04;max-width:1000px;margin:18px auto 34px}
+.cta .kick{justify-content:center}
+.cta .b{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media (max-width:900px){.td,.pe .wrap,.wd,.tm .wrap{grid-template-columns:1fr;gap:56px}}
+@media (max-width:700px){
+  .kh{min-height:700px}
+  .kh .sh{background:linear-gradient(180deg,rgba(10,9,7,.7),rgba(10,9,7,.45) 30%,rgba(10,9,7,.88) 58%,var(--ink) 92%)}
+  .lp{right:auto;left:50%;top:96px;width:66vw;margin:0 0 0 -33vw}
+  .lp .sc{inset:-16px}
+  .lp .tg{left:-12%;bottom:0;font-size:9.5px}
+  .kh .cp{left:var(--gut);right:var(--gut);top:auto;bottom:118px;transform:none;max-width:none}
+  .kh h1{font-size:clamp(54px,16vw,72px);margin:14px 0 14px}
+  .kh .cp .lede{font-size:15px}
+  .kh .st{grid-template-columns:repeat(4,auto);gap:16px;justify-content:space-between;font-size:11px;bottom:24px}
+  .kh .st b{font-size:22px}
+  .sec{padding:12vh 0}
+  .td dl div{grid-template-columns:1fr;gap:2px}
+  .tabs .body{padding-left:0}
+  .gauge{padding:24px 20px}
+  .fc{grid-template-columns:1fr;grid-template-rows:200px auto;min-height:0;top:calc(72px + var(--i)*12px)}
+  .fc .tx{padding:24px 20px}
+  .fc p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a href="meridian" class="brand">Meridian<small>Le Brassus · Vallée de Joux</small></a>
+  <nav class="nav" aria-label="Main"><a href="meridian-collection">Collection</a><a href="meridian-calibre" aria-current="page">Calibre</a><a href="meridian-atelier">Atelier</a><a href="meridian-commission">Commission</a><a href="meridian-service">Service</a><a href="meridian-visit">Visit</a></nav>
+  <div class="hd-r"><a href="meridian-visit#book" class="btn hd-cta">Book a viewing</a><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><span>Menu</span></button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <nav><a class="l" href="meridian"><small>00</small>Home</a><a class="l" href="meridian-collection"><small>01</small>The collection</a><a class="l" href="meridian-calibre" aria-current="page"><small>02</small>Calibre M.01</a><a class="l" href="meridian-atelier"><small>03</small>The atelier</a><a class="l" href="meridian-commission"><small>04</small>Pièce unique</a><a class="l" href="meridian-service"><small>05</small>Care &amp; service</a><a class="l" href="meridian-visit"><small>06</small>Visit us</a></nav>
+  <div class="mf"><div><b>Atelier</b>Chemin des Places 4, 1348 Le Brassus</div><div><b>Salon</b>Rue du Rhône 48, 1204 Genève</div><a class="btn fill" href="meridian-visit#book">Book a viewing <i></i></a></div>
+</div>
+<main>
+<section class="kh">
+  <div class="bg"><img src="/newsamples/img/meridian/anatomy.webp" width="3600" height="2220" alt="Calibre M.01 seen from the bridge side: wheels, rubies and the balance" fetchpriority="high"></div>
+  <div class="sh"></div>
+  <div class="lp" aria-hidden="true"><div class="gl"><img src="/newsamples/img/meridian/anatomy.webp" width="3600" height="2220" alt=""></div><div class="sc"></div><span class="tg">Balance · × 3<b>Under the loupe</b></span></div>
+  <div class="cp">
+    <span class="kick">Calibre M.01 · since 2003</span>
+    <h1>One calibre. <span class="it">Ours.</span></h1>
+    <p class="lede">Designed, finished and timed in the farmhouse. Every Meridian runs on a version of it, and every one is signed by the watchmaker who built it.</p>
+  </div>
+  <div class="st"><div><b>31</b>jewels</div><div><b>72 h</b>reserve</div><div><b>4 Hz</b>balance</div><div><b>186</b>parts</div></div>
+</section>
+<section class="sec"><div class="wrap td">
+  <div><span class="kick">01 · Technical data</span><h2 class="h2">The numbers, <span class="it">all of them.</span></h2><p class="lede">We publish the full specification because there is nothing in it we would rather you did not see.</p></div>
+  <div>
+    <div class="g"><h3>Movement</h3><dl><div><dt>Type</dt><dd>Hand-wound, in-house</dd></div><div><dt>Diameter</dt><dd>30.6 mm (13 ¾ lignes)</dd></div><div><dt>Height</dt><dd>4.2 mm</dd></div><div><dt>Components</dt><dd>186, of which 31 jewels</dd></div></dl></div>
+    <div class="g"><h3>Regulating organ</h3><dl><div><dt>Frequency</dt><dd>28,800 vph (4 Hz)</dd></div><div><dt>Balance</dt><dd>Free-sprung, gold weights</dd></div><div><dt>Hairspring</dt><dd>Breguet overcoil</dd></div><div><dt>Rate</dt><dd>±2 s / day, five positions</dd></div></dl></div>
+    <div class="g"><h3>Energy</h3><dl><div><dt>Barrel</dt><dd>Single, Nivaflex spring</dd></div><div><dt>Reserve</dt><dd>72 hours (60 on M.21)</dd></div><div><dt>Turns to full</dt><dd>28 crown turns</dd></div></dl></div>
+  </div>
+</div></section>
+<section class="sec pe"><div class="wrap">
+  <div class="pc" id="pc"><img id="pci" src="/newsamples/img/meridian/anatomy.webp" width="3600" height="2220" alt="Detail of Calibre M.01" loading="lazy"><i class="x"></i></div>
+  <div>
+    <span class="kick">02 · Five parts</span><h2 class="h2">Choose a part. <span class="it">Look closer.</span></h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap wd">
+  <div><span class="kick">03 · Winding</span><h2 class="h2">Three days <span class="it">on one wind.</span></h2><p class="lede">There is no rotor in a Meridian. You wind it, a ritual of about twenty seconds. Tell us when you last did, and we will tell you how long it has left.</p></div>
+  <div class="gauge">
+    <span class="mono" style="color:var(--faint)">Reserve remaining</span>
+    <div class="big" id="gb">48<small>hours</small></div>
+    <div class="meter"><i id="gm"></i></div>
+    <div class="mlab mono"><span>0 h</span><span>36 h</span><span>72 h</span></div>
+    <label class="mono" for="gr" style="display:block;margin-top:26px;color:var(--champ)">Last wound <span id="gl">24 hours ago</span></label>
+    <input type="range" id="gr" min="0" max="72" value="24">
+    <div class="out"><div><b id="go">Thursday, 14:00</b><span>when it would stop</span></div><div><b id="gt">10 turns</b><span>of the crown to full</span></div></div>
+  </div>
+</div></section>
+<section class="sec fin"><div class="wrap">
+  <header><span class="kick">04 · Finishing</span><h2 class="h2">140 hours of handwork <span class="it">nobody asked for.</span></h2><p class="lede">Most of it sits under the dial, where only a watchmaker will ever see it. We do it anyway, because they will.</p></header>
+  <article class="fc" style="--i:0"><div class="im"><img src="/newsamples/img/meridian/hero.webp" width="1600" height="1060" alt="Bevelled steel bridges with polished screws" loading="lazy" style="object-position:30% 30%"></div><div class="tx"><div><span class="mono" style="color:var(--champ)">i · Anglage</span><h3>Every edge, bevelled at 45°.</h3><p>Each steel bridge has its edges filed by hand to a 45° bevel, then polished with wood and diamond paste until it throws a single clean line of light.</p></div><span class="hrs">38 hours per movement</span></div></article>
+  <article class="fc" style="--i:1"><div class="im"><img src="/newsamples/img/meridian/atelier-3.webp" width="1600" height="1600" alt="Movement in a holder showing striped bridges" loading="lazy" style="object-position:50% 30%"></div><div class="tx"><div><span class="mono" style="color:var(--champ)">ii · Côtes de Genève</span><h3>Stripes cut in one pass.</h3><p>A turning wheel draws the waves across each bridge. One pass per stripe: if it slips, the bridge is made again from the blank.</p></div><span class="hrs">22 hours per movement</span></div></article>
+  <article class="fc" style="--i:2"><div class="im"><img src="/newsamples/img/meridian/hero-m.webp" width="1100" height="1917" alt="Polished screw heads and a jewel in a gold chaton" loading="lazy" style="object-position:50% 70%"></div><div class="tx"><div><span class="mono" style="color:var(--champ)">iii · Black polish</span><h3>Screws that look black.</h3><p>Every screw head is flattened on a tin plate until it is so flat it reflects nothing, and looks black from any angle but one.</p></div><span class="hrs">31 hours per movement</span></div></article>
+  <article class="fc" style="--i:3"><div class="im"><img src="/newsamples/img/meridian/atelier-2.webp" width="900" height="1200" alt="A watchmaker working on a movement with a fine screwdriver" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><div><span class="mono" style="color:var(--champ)">iv · Perlage</span><h3>Thousands of small circles.</h3><p>The mainplate is grained with overlapping circles, each laid with a turning peg. It hides under the dial and catches the light when the watch is opened for service.</p></div><span class="hrs">49 hours per movement</span></div></article>
+</div></section>
+<section class="sec tm"><div class="wrap">
+  <div><span class="kick">05 · Timing</span><h2 class="h2">Twenty-one days <span class="it">on the machine.</span></h2><p class="lede">Before it is cased, each movement is timed every day for three weeks in five positions. This is the record for watch No. 3,912, timed in March. The band is our limit: ±2 seconds a day.</p></div>
+  <div class="chart"><div class="lg chips" id="pos"></div><svg id="cv" viewBox="0 0 640 300" role="img" aria-label="Daily rate in seconds over 21 days"></svg></div>
+</div></section>
+<section class="cta"><span class="kick">Wear the calibre</span><h2>Five references. <span class="it">One movement inside.</span></h2><div class="b"><a class="btn fill" href="meridian-collection">See the collection <i></i></a><a class="btn" href="meridian-visit#book">Wind one at the atelier</a></div></section>
+</main>
+<footer class="ft">
+  <div class="cols">
+    <div><b>Meridian SA</b><p>An independent manufacture in the Vallée de Joux. One calibre, five references, fewer than three hundred watches a year.</p></div>
+    <div><b>Watches</b><a href="meridian-collection">Collection</a><br><a href="meridian-calibre" aria-current="page">Calibre M.01</a><br><a href="meridian-commission">Pièce unique</a></div>
+    <div><b>House</b><a href="meridian-atelier">Atelier</a><br><a href="meridian-service">Care &amp; service</a><br><a href="meridian-visit">Visit</a></div>
+    <div><b>Contact</b><a href="mailto:atelier@meridian-watches.ch">atelier@meridian-watches.ch</a><br><a href="tel:+41218450000">+41 21 845 00 00</a></div>
+  </div>
+  <div class="word"><span id="word">Meridian</span></div>
+  <div class="base"><span>© Meridian SA, Le Brassus</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const de = document.documentElement;
+  let lastW = 0;
+  const setVH = () => { if (innerWidth !== lastW) { lastW = innerWidth; de.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  setVH();
+  const hd = $('#hd'); let solid = null;
+  const onS = () => { const s = scrollY > 40; if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  addEventListener('scroll', onS, { passive: true }); onS();
+  const mb = $('#mbtn'), mn = $('#mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.lastChild.textContent = o ? 'Close' : 'Menu'; mn.classList.toggle('open', o); de.classList.toggle('lock', o); hd.classList.toggle('solid', o || scrollY > 40); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') setMenu(false); });
+  const word = $('#word');
+  const fit = () => { const box = word.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / word.offsetWidth, 420) + 'px'; };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  addEventListener('resize', () => { setVH(); fit(); });
+  document.fonts && document.fonts.ready.then(fit); fit();
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  // parts explorer
+  const P = [
+    { t: 'Mainspring barrel', v: '72 h', x: .27, y: .62, d: 'A single barrel with a Nivaflex spring. Twenty-eight turns of the crown on Monday and the watch runs until Thursday. The ratchet wheel is sunray brushed by hand.' },
+    { t: 'Crown wheel', v: '34 teeth', x: .575, y: .36, d: 'No automatic module and no weight on your wrist. The crown wheel teeth are cut, then polished one flank at a time so the winding feels like silk.' },
+    { t: 'Jewels', v: '31', x: .482, y: .685, d: 'Synthetic rubies set in polished gold chatons at every pivot that turns. Each sink is bevelled and mirror polished by hand.' },
+    { t: 'Balance', v: '4 Hz', x: .715, y: .482, d: 'A free-sprung balance with gold regulating weights and a Breguet overcoil, poised by our watchmaker before it goes in. It swings eight times a second for the rest of its life.' },
+    { t: 'Regulation', v: '±2 s', x: .867, y: .507, d: 'Twenty-one days on the timing machine, dial up, down and crown in three positions. Then the watchmaker engraves their name beside it.' }
+  ];
+  const tabs = $('#tabs'), pci = $('#pci'), pc = $('#pc');
+  tabs.innerHTML = P.map((p, i) => `<button role="tab" type="button" aria-selected="${!i}" data-i="${i}"><span class="n">0${i + 1}</span><span class="t">${p.t}</span><span class="v">${p.v}</span></button><div class="body${i ? '' : ' on'}" role="tabpanel">${p.d}</div>`).join('');
+  function show(i) {
+    const D = pc.offsetWidth, iw = D * 2.5, ih = iw * 2220 / 3600, p = P[i];
+    pci.style.transform = `translate3d(${D / 2 - p.x * iw}px,${D / 2 - p.y * ih}px,0)`;
+    tabs.querySelectorAll('button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.nextElementSibling.classList.toggle('on', k === i); });
+    cur = i;
+  }
+  let cur = 3;
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  addEventListener('resize', () => show(cur)); show(3);
+  // winding
+  const gr = $('#gr'), df = new Intl.DateTimeFormat('en-GB', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+  function wind() {
+    const h = +gr.value, left = 72 - h;
+    $('#gb').innerHTML = `${left}<small>hours left</small>`;
+    $('#gm').style.transform = `scaleX(${left / 72})`;
+    $('#gl').textContent = h === 0 ? 'just now' : h === 1 ? '1 hour ago' : h + ' hours ago';
+    $('#go').textContent = left ? df.format(new Date(Date.now() + left * 36e5)).replace(' at', ',') : 'Stopped';
+    const t = Math.ceil(h / 72 * 28); $('#gt').textContent = t + (t === 1 ? ' turn' : ' turns');
+  }
+  gr.addEventListener('input', wind); wind();
+  // timing chart
+  const POS = ['Dial up', 'Dial down', 'Crown up', 'Crown down', 'Crown left'];
+  const base = [.6, -.4, 1.1, -.9, .3];
+  const data = POS.map((_, k) => Array.from({ length: 21 }, (_, d) => +(base[k] * (1 - d / 34) + Math.sin(d * 1.7 + k * 2.1) * .55 + Math.cos(d * .6 + k) * .3).toFixed(2)));
+  const cv = $('#cv'), X = d => 40 + d * 29, Y = v => 150 - v * 40;
+  let pos = 0;
+  $('#pos').innerHTML = POS.map((p, i) => `<button class="chip" type="button" aria-pressed="${!i}" data-i="${i}">${p}</button>`).join('');
+  function draw() {
+    const pts = data[pos].map((v, d) => `${X(d)},${Y(v).toFixed(1)}`).join(' ');
+    const avg = data[pos].reduce((a, b) => a + b, 0) / 21;
+    let g = `<rect x="40" y="${Y(2)}" width="580" height="${Y(-2) - Y(2)}" fill="rgba(216,195,154,.08)"/>`;
+    [3, 2, 1, 0, -1, -2, -3].forEach(v => g += `<line x1="40" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(216,195,154,${v ? .12 : .35})"/><text x="30" y="${Y(v) + 4}" fill="rgba(239,232,218,.52)" font-family="IBM Plex Mono" font-size="11" text-anchor="end">${v > 0 ? '+' + v : v}</text>`);
+    [0, 7, 14, 20].forEach(d => g += `<text x="${X(d)}" y="292" fill="rgba(239,232,218,.52)" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">Day ${d + 1}</text>`);
+    g += `<polyline points="${pts}" fill="none" stroke="#d8c39a" stroke-width="2" stroke-linejoin="round"/>` + data[pos].map((v, d) => `<circle cx="${X(d)}" cy="${Y(v).toFixed(1)}" r="3" fill="#0a0907" stroke="#d8c39a" stroke-width="1.5"/>`).join('');
+    g += `<text x="620" y="${Y(2) - 8}" fill="#d8c39a" font-family="IBM Plex Mono" font-size="11" text-anchor="end">${POS[pos]} · mean ${avg >= 0 ? '+' : ''}${avg.toFixed(2)} s/day</text>`;
+    cv.innerHTML = g;
+  }
+  $('#pos').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; pos = +b.dataset.i; $('#pos').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -120,7 +120,7 @@ h1 em{color:var(--butter);font-weight:300}
 .detail h3 em{color:var(--cob2)}
 .detail .lede{color:var(--ink2);margin:14px 0 26px;max-width:520px;font-size:16.5px}
 .dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
-.dstats div{background:var(--por);border-radius:16px;padding:14px 16px}
+.dstats>div{background:var(--por);border-radius:16px;padding:14px 16px}
 .dstats span{display:block;color:var(--mut)}
 .dstats b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-top:6px}
 .qm{display:flex;gap:3px;margin-top:10px;height:16px;align-items:flex-end}
@@ -238,7 +238,7 @@ h1 em{color:var(--butter);font-weight:300}
   .tlist .p{font-size:13px;display:block;color:inherit;opacity:.75}
   .detail{position:relative;top:0;border-radius:22px;padding:22px 18px}
   .dstats{grid-template-columns:1fr 1fr}
-  .dstats div:last-child{grid-column:1 / -1}
+  .dstats>div:last-child{grid-column:1 / -1}
   .plan{border-radius:28px 28px 0 0}
   .pgrid{grid-template-columns:1fr;padding:0 12px;gap:14px}
   .picks,.est{border-radius:22px;padding:20px 16px}
@@ -352,7 +352,7 @@ h1 em{color:var(--butter);font-weight:300}
   /* header, menu, hours */
   const hd = $('#hd'), hero = $('.hero');
   let heroH = hero.offsetHeight, solid = null;
-  const onScroll = () => { const s = scrollY > heroH - 80; if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  const onScroll = () => { const s = scrollY > (phone() ? 30 : heroH - 80); if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
   addEventListener('scroll', onScroll, { passive: true });
   const mb = $('#mbtn');
   const menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tickets | Solstice 2027</title>
+<meta name="description" content="Solstice 2027 passes: Weekend GA, Car Camp and Golden Hour, plus shuttle, locker and shade add-ons. Pay in full or in four monthly payments.">
+<meta name="theme-color" content="#1a0830">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb020'/%3E%3Cstop offset='.55' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%234a1590'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2314061f'/%3E%3Ccircle cx='32' cy='36' r='18' fill='url(%23g)'/%3E%3Crect x='8' y='40' width='48' height='16' fill='%2314061f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/solstice/dunes.webp">
+<style>
+:root{
+  --sun:#ffb020; --ember:#ff6a1a; --mag:#ff2e88; --vio:#6b2bd9; --plum:#2a0b48; --night:#12061f; --ink:#0b0414;
+  --cream:#fff1e0; --dim:rgba(255,241,224,.62);
+  --disp:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body:'Bricolage Grotesque', system-ui, sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+  --pad:clamp(16px, 3.2vw, 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:0;line-height:1.02;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(rgba(13,4,24,.92),rgba(13,4,24,.7) 60%,transparent);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.nav.solid::before{opacity:1}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);pointer-events:none}
+.nav > *{pointer-events:auto}
+.brand{font-family:var(--disp);font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:linear-gradient(var(--sun),var(--mag));display:block;box-shadow:0 0 16px rgba(255,120,40,.7)}
+.links{display:flex}
+.links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.86;transition:opacity .2s}
+.links a:hover{opacity:1}
+.nav-r{display:flex;align-items:center;gap:10px}
+.clock{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.18);font-family:var(--mono);font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.clock b{font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch;display:inline-block}
+.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun);transition:background .6s, box-shadow .6s}
+.clock.night .dot{background:#c9b8ff;box-shadow:0 0 10px #c9b8ff}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s cubic-bezier(.2,.8,.2,1), background .25s}
+.pill:hover{transform:translateY(-2px);background:#fff}
+.pill.hot{background:linear-gradient(100deg,var(--sun),var(--mag));color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--cream);border:1px solid rgba(255,241,224,.5)}
+.pill.ghost:hover{background:rgba(255,241,224,.1)}
+.nav .pill{padding:10px 16px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) var(--pad)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(34px,5vw,70px)}
+.sechead h2{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8vw,128px);line-height:1;text-transform:uppercase}
+.sechead p{max-width:38ch;color:var(--dim)}
+.kick{display:block;color:var(--sun);margin-bottom:16px}
+.grad{background:linear-gradient(90deg,var(--sun),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 15px;border-radius:99px;border:1px solid rgba(255,241,224,.25);transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:rgba(255,241,224,.6)}
+.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.field{display:grid;gap:8px}
+.field span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,241,224,.06);border:1px solid rgba(255,241,224,.2);color:var(--cream);font:inherit;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sun);background:rgba(255,241,224,.1)}
+.field select option{background:#1a0830}
+footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;overflow:hidden}
+.fword span{display:inline-block}
+.fword{font-family:var(--disp);text-transform:uppercase;line-height:1;white-space:nowrap;text-align:center;background:linear-gradient(180deg,var(--sun),var(--mag) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.fcols{display:grid;gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,241,224,.14);font-size:15px;color:rgba(255,241,224,.78)}
+.fcols b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:10px;font-weight:400}
+.fcols a:hover{color:var(--cream)}
+.credit{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,241,224,.38)}
+.credit a:hover{color:rgba(255,241,224,.7)}
+@media (max-width:699px){
+  body{font-size:16px}
+  .nav{padding:12px 16px}
+  .brand{font-size:19px}
+  .brand span{display:none}
+  .clock{padding:7px 10px;font-size:11px}
+  .nav .pill{font-size:11px}
+  .sechead{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+
+.links{gap:24px}
+.links a{position:relative;padding:6px 0}
+.links a[aria-current]{opacity:1;color:var(--sun)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--mag))}
+.burger{display:none;position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.25)}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--cream);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger i:first-child{top:16px}.burger i:last-child{top:24px}
+.menu-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px var(--pad) 26px;background:linear-gradient(172deg,#12061f 0%,#2a0b48 50%,#5a1240 82%,#b8381e 118%);transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;overflow-y:auto}
+.menu-open .menu{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.menu-open{overflow:hidden}
+.mlinks a{display:flex;align-items:baseline;gap:14px;padding:5px 0;border-bottom:1px solid rgba(255,241,224,.12);font-family:var(--disp);font-size:clamp(34px,8.6vw,64px);line-height:1.1;text-transform:uppercase}
+.mlinks small{font-family:var(--mono);font-size:11px;color:var(--dim);width:2.4ch;flex:none}
+.mlinks em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:right}
+.mlinks a[aria-current]{color:var(--sun)}
+.mfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--dim);line-height:1.7}
+.fcols{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1279px){ #cday{display:none} }
+@media (max-width:1079px){ .links{display:none} .burger{display:block} .fcols{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:699px){ .fcols{grid-template-columns:1fr 1fr} .mlinks em{display:none} .nav-r{gap:8px} .nav .pill{padding:9px 13px} }
+@media (max-width:379px){ .clock{display:none} }
+
+.thero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;padding:120px var(--pad) 150px;background:#2a0b20}
+.thero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.thero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,6,31,.88) 0%,rgba(18,6,31,.5) 45%,rgba(18,6,31,.05) 75%),linear-gradient(180deg,rgba(18,6,31,.6),transparent 30%,transparent 70%,#12061f)}
+.thero > *:not(.bg):not(.shade){position:relative}
+.thero h1{font-family:var(--disp);font-weight:400;font-size:clamp(90px,12vw,200px);line-height:.98;text-transform:uppercase}
+.thero .lede{font-size:clamp(18px,1.5vw,22px);max-width:34ch;margin:22px 0 30px;color:rgba(255,241,224,.9)}
+.thero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.passwrap{justify-self:center;width:min(500px,100%);transform:translate3d(0,90px,0) rotate(-16deg);animation:deal 1.6s cubic-bezier(.2,.9,.2,1) .2s forwards}
+@keyframes deal{to{transform:translate3d(0,0,0) rotate(-6deg)}}
+.pass{position:relative;aspect-ratio:1.62;border-radius:24px;overflow:hidden;color:#1a0610;background:linear-gradient(135deg,#ffd27a 0%,#ffb020 18%,#ff6a1a 40%,#ff2e88 68%,#6b2bd9 100%);box-shadow:0 40px 80px rgba(10,2,20,.55),0 0 0 1px rgba(255,255,255,.25) inset;animation:float 6s ease-in-out 1.8s infinite alternate;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+@keyframes float{to{transform:translate3d(0,-12px,0) rotate(1.2deg)}}
+.pass .holo{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 14px,rgba(255,255,255,.08) 14px 15px),radial-gradient(70% 90% at 85% 10%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.pass .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 50%,transparent);transform:translate3d(-140%,0,0) skewX(-18deg);animation:sheen 4.2s cubic-bezier(.5,0,.3,1) 1.4s infinite;pointer-events:none}
+@keyframes sheen{0%{transform:translate3d(-140%,0,0) skewX(-18deg)}55%,100%{transform:translate3d(360%,0,0) skewX(-18deg)}}
+.pass .r{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pass .logo{font-family:var(--disp);font-size:34px;line-height:1;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.pass .logo i{width:22px;height:22px;border-radius:50%;background:#1a0610}
+.pass .tier{position:relative;font-family:var(--disp);font-size:clamp(48px,6vw,78px);line-height:1;text-transform:uppercase}
+.pass .mono{font-size:11px;font-weight:700}
+.pass .perf{position:absolute;top:0;bottom:0;right:27%;border-left:2px dashed rgba(26,6,16,.35)}
+.pass .stub{position:absolute;right:28px;top:26px;bottom:26px;width:calc(27% - 50px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right}
+.pass .bars{display:flex;gap:2px;height:44px;align-items:stretch}
+.pass .bars i{display:block;background:#1a0610;width:2px}
+.phases{position:absolute!important;left:var(--pad);right:var(--pad);bottom:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,241,224,.25)}
+.phases div{padding:14px 14px 0 0;display:grid;gap:2px}
+.phases b{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.1}
+.phases span{color:var(--dim)}
+.phases .now{border-top:3px solid var(--sun);margin-top:-2px}
+.phases .now span{color:var(--sun)}
+.phases .gone b{text-decoration:line-through;text-decoration-thickness:2px;color:rgba(255,241,224,.5)}
+
+/* builder */
+.build{background:linear-gradient(#12061f,#1d0836)}
+.bwrap{display:grid;grid-template-columns:1fr 400px;gap:clamp(20px,3vw,44px);align-items:start}
+.step{margin-bottom:44px}
+.step h3{display:flex;align-items:baseline;gap:14px;font-family:var(--disp);font-weight:400;font-size:34px;text-transform:uppercase;line-height:1.1;margin-bottom:16px}
+.step h3 small{font-family:var(--mono);font-size:12px;color:var(--sun)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt{position:relative;text-align:left;border-radius:18px;padding:20px;background:rgba(255,241,224,.05);border:1px solid rgba(255,241,224,.14);display:grid;gap:6px;transition:border-color .25s,background .25s,transform .25s}
+.opt:hover{transform:translateY(-2px)}
+.opt[aria-pressed="true"]{border-color:var(--sun);background:linear-gradient(160deg,rgba(255,176,32,.16),rgba(255,46,136,.08))}
+.opt .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.opt b{font-family:var(--disp);font-weight:400;font-size:26px;text-transform:uppercase;line-height:1.1}
+.opt .p{font-family:var(--disp);font-size:26px;color:var(--sun)}
+.opt span{color:var(--dim);font-size:14.5px}
+.opt[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.opt .tick{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,241,224,.4);display:none}
+.adds .opt{padding-right:52px}
+.adds .opt .tick{display:block}
+.adds .opt[aria-pressed="true"] .tick{background:var(--sun);border-color:var(--sun);box-shadow:inset 0 0 0 4px #2a0b48}
+.adds .opt .t{justify-content:flex-start;gap:12px}
+.adds .opt b{font-size:22px}.adds .opt .p{font-size:22px}
+.qty{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;gap:6px;background:rgba(255,241,224,.07);border:1px solid rgba(255,241,224,.18);border-radius:99px;padding:5px}
+.stepper button{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+.stepper button:hover{background:rgba(255,241,224,.1)}
+.stepper output{min-width:3ch;text-align:center;font-family:var(--disp);font-size:28px}
+.seg{display:inline-flex;padding:5px;border-radius:99px;background:rgba(255,241,224,.07);border:1px solid rgba(255,241,224,.18)}
+.seg button{padding:11px 18px;border-radius:99px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.sum{position:sticky;top:90px;border-radius:24px;background:var(--cream);color:var(--ink);padding:26px;display:grid;gap:14px}
+.sum h3{font-family:var(--disp);font-weight:400;font-size:40px;text-transform:uppercase;line-height:1}
+.lines{display:grid;gap:8px;font-size:15px;border-top:1px solid rgba(11,4,20,.15);padding-top:12px}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines div span:last-child{font-family:var(--mono);font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px}
+.tot b{font-family:var(--disp);font-weight:400;font-size:52px;line-height:1}
+.sched{font-family:var(--mono);font-size:12px;display:grid;gap:4px;background:rgba(11,4,20,.06);border-radius:14px;padding:12px 14px}
+.sched div{display:flex;justify-content:space-between}
+.sum .field span{color:rgba(11,4,20,.6)}
+.sum .field input{background:#fff;border-color:rgba(11,4,20,.18);color:var(--ink)}
+.sum .field input:focus{background:#fff;border-color:var(--mag)}
+.sum .pill{background:var(--ink);color:var(--cream);width:100%;padding:17px}
+.sum .err{color:#c41f74;font-family:var(--mono);font-size:12px;min-height:1em}
+.done{display:none;border-radius:18px;padding:20px;background:linear-gradient(120deg,var(--sun),var(--mag));color:var(--ink)}
+.done b{display:block;font-family:var(--disp);font-weight:400;font-size:32px;line-height:1.05;text-transform:uppercase;margin:4px 0 8px}
+.sum.ok .done{display:block}
+.sum.ok form{display:none}
+
+/* compare */
+.cmp{background:#1d0836}
+.table{overflow-x:auto;border-radius:20px;border:1px solid rgba(255,241,224,.14)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid rgba(255,241,224,.1);font-size:15px}
+thead th{font-family:var(--disp);font-weight:400;font-size:24px;text-transform:uppercase;background:rgba(255,241,224,.04)}
+thead th small{display:block;font-family:var(--mono);font-size:12px;color:var(--sun)}
+td:first-child{color:var(--dim)}
+td.y::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+td.n::before{content:"";display:inline-block;width:12px;height:1.5px;background:rgba(255,241,224,.35);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tq{background:linear-gradient(#1d0836,#12061f)}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qa div{border-radius:18px;padding:24px;background:rgba(255,241,224,.05);border:1px solid rgba(255,241,224,.12)}
+.qa h3{font-family:var(--disp);font-weight:400;font-size:26px;text-transform:uppercase;line-height:1.1;margin-bottom:8px}
+.qa p{color:rgba(255,241,224,.8)}
+
+@media (max-width:1000px){
+  .thero{grid-template-columns:1fr;padding-bottom:200px}
+  .bwrap{grid-template-columns:1fr}
+  .sum{position:relative;top:0}
+}
+@media (max-width:699px){
+  .thero{padding:100px 16px 250px;gap:34px;align-content:start}
+  .thero h1{font-size:27vw}
+  .thero .lede{margin:14px 0 22px}
+  .passwrap{width:94%}
+  .pass{padding:16px 18px;border-radius:18px}
+  .pass .logo{font-size:22px}.pass .logo i{width:14px;height:14px}
+  .pass .tier{font-size:38px}
+  .pass .mono{font-size:9px}
+  .pass .stub{right:14px;top:16px;bottom:16px}
+  .pass .bars{height:30px}
+  .phases{grid-template-columns:1fr 1fr;bottom:24px}
+  .phases b{font-size:24px}
+  .opts,.qa{grid-template-columns:1fr}
+  .step h3{font-size:28px}
+  .sum{padding:20px}
+}
+@media (prefers-reduced-motion: reduce){ .passwrap{transform:rotate(-6deg)} }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="solstice" aria-label="Solstice, home"><i></i>Solstice<span>&nbsp;2027</span></a>
+  <nav class="links" aria-label="Pages"><a href="solstice-lineup">Lineup</a><a href="solstice-tickets" aria-current="page">Tickets</a><a href="solstice-camp">Camp</a><a href="solstice-travel">Travel</a><a href="solstice-map">Site map</a><a href="solstice-info">Info</a></nav>
+  <div class="nav-r">
+    <div class="clock" id="clock" title="Desert time, following your scroll from sunset to sunrise"><span class="dot"></span><span id="cday">Sunset</span><b id="ctime">19:52</b></div>
+    <a class="pill hot" href="solstice-tickets">Tickets</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav class="mlinks" aria-label="All pages"><a class="big" href="solstice"><small>00</small>Home<em>Sunset to sunrise</em></a><a class="big" href="solstice-lineup"><small>01</small>Lineup<em>Every set, every night</em></a><a class="big" href="solstice-tickets" aria-current="page"><small>02</small>Tickets<em>Passes and add-ons</em></a><a class="big" href="solstice-camp"><small>03</small>Camp<em>Sleep on the lake bed</em></a><a class="big" href="solstice-travel"><small>04</small>Travel<em>Shuttles and the drive</em></a><a class="big" href="solstice-map"><small>05</small>Site map<em>Stages, water, gates</em></a><a class="big" href="solstice-info"><small>06</small>Info<em>Heat, rules, questions</em></a></nav>
+  <div class="mfoot mono"><span>Lone Mesa Dry Lake, NV<br>18 to 21 June 2027</span><a class="pill hot" href="solstice-tickets">Get tickets</a></div>
+</div>
+
+<main id="top">
+<section class="thero" aria-label="Tickets">
+  <img class="bg" src="/newsamples/img/solstice/dunes.webp" alt="" width="1600" height="1060" fetchpriority="high">
+  <div class="shade"></div>
+  <div>
+    <span class="kick mono">Tier 2 of 4 / on sale now</span>
+    <h1>Your<br><span class="grad">pass</span></h1>
+    <p class="lede">Three nights, four stages and a sunrise you will talk about for years. Prices include fees, and you can pay in four.</p>
+    <div class="ctas"><a class="pill hot" href="#build">Build your order</a><a class="pill ghost" href="#compare">Compare passes</a></div>
+  </div>
+  <div class="passwrap" aria-hidden="true">
+    <div class="pass">
+      <div class="holo"></div>
+      <div class="perf"></div>
+      <div class="r"><span class="logo"><i></i>Solstice</span></div>
+      <div class="tier">Weekend<br>GA</div>
+      <div class="r mono" style="max-width:68%"><span>Fri 18 to Mon 21 June 2027<br>Lone Mesa Dry Lake, NV</span></div>
+      <div class="stub mono"><span>Admit<br>one</span><div class="bars"><i></i><i style="width:4px"></i><i></i><i></i><i style="width:5px"></i><i></i><i style="width:3px"></i><i></i><i></i><i style="width:4px"></i></div><span>No. 2027<br>0001</span></div>
+      <div class="sheen"></div>
+    </div>
+  </div>
+  <div class="phases mono" aria-label="Price tiers for Weekend GA">
+    <div class="gone"><b>$349</b><span>Tier 1 / sold out</span></div>
+    <div class="now"><b>$389</b><span>Tier 2 / on sale now</span></div>
+    <div><b>$429</b><span>Tier 3 / next</span></div>
+    <div><b>$469</b><span>Tier 4 / final</span></div>
+  </div>
+</section>
+
+<section class="sec build" id="build" aria-label="Build your order">
+  <div class="sechead"><h2>Build your order</h2><p>Pick a pass, add what you need and choose how to pay. We hold your tickets for ten minutes while you check out.</p></div>
+  <div class="bwrap">
+    <div>
+      <div class="step"><h3><small>01</small>Pass</h3>
+        <div class="opts" id="passes">
+          <button class="opt" aria-pressed="true" data-n="Weekend GA" data-p="389"><div class="t"><b>Weekend GA</b><span class="p">$389</span></div><span>All three nights, all four stages, walk-in tent camping.</span></button>
+          <button class="opt" aria-pressed="false" data-n="Car Camp" data-p="529"><div class="t"><b>Car Camp</b><span class="p">$529</span></div><span>Everything in GA plus a 6 &times; 9 m plot beside your car. Arrive Thursday.</span></button>
+          <button class="opt" aria-pressed="false" data-n="Golden Hour" data-p="949"><div class="t"><b>Golden Hour</b><span class="p">$949</span></div><span>Raised deck at the Sundial, shaded lounge, showers, express entry.</span></button>
+          <button class="opt" disabled aria-pressed="false"><div class="t"><b>Day pass</b><span class="p">$159</span></div><span>One night, one sunrise. On sale in March when the day splits drop.</span></button>
+        </div>
+      </div>
+      <div class="step"><h3><small>02</small>How many</h3>
+        <div class="qty"><div class="stepper"><button id="minus" aria-label="One fewer">&minus;</button><output id="qty">2</output><button id="plus" aria-label="One more">+</button></div><span class="mono" style="color:var(--dim)">Up to 8 per order / 18+ only</span></div>
+      </div>
+      <div class="step"><h3><small>03</small>Add-ons</h3>
+        <div class="opts adds" id="adds">
+          <button class="opt" aria-pressed="false" data-n="Shuttle, Las Vegas return" data-p="89" data-per="1"><i class="tick"></i><div class="t"><b>Shuttle return</b><span class="p">$89</span></div><span>Air-conditioned coach from the Las Vegas Strip, per person.</span></button>
+          <button class="opt" aria-pressed="false" data-n="Charging locker" data-p="45" data-per="1"><i class="tick"></i><div class="t"><b>Charging locker</b><span class="p">$45</span></div><span>A locker with a charger at the arena gate, per person.</span></button>
+          <button class="opt" aria-pressed="false" data-n="Shade canopy, set up for you" data-p="120"><i class="tick"></i><div class="t"><b>Shade canopy</b><span class="p">$120</span></div><span>3 &times; 3 m canopy pitched and staked before you arrive.</span></button>
+          <button class="opt" aria-pressed="false" data-n="Bell tent for two" data-p="640"><i class="tick"></i><div class="t"><b>Bell tent</b><span class="p">$640</span></div><span>Pitched bell tent with beds, rug and a lantern, sleeps two.</span></button>
+        </div>
+      </div>
+      <div class="step"><h3><small>04</small>Pay</h3>
+        <div class="seg" id="pay"><button aria-pressed="true" data-v="1">In full</button><button aria-pressed="false" data-v="4">4 monthly payments</button></div>
+      </div>
+    </div>
+    <aside class="sum" id="sum" aria-live="polite">
+      <span class="mono" style="opacity:.6">Your order</span>
+      <h3 id="sname">2 &times; Weekend GA</h3>
+      <div class="lines" id="lines"></div>
+      <div class="tot"><span class="mono">Total</span><b id="total">$778</b></div>
+      <div class="sched" id="sched"></div>
+      <form id="form" novalidate>
+        <div style="display:grid;gap:12px">
+          <label class="field"><span>Name on the order</span><input id="nm" autocomplete="name" placeholder="Alex Rivera"></label>
+          <label class="field"><span>Email for your wristbands</span><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <p class="err" id="err"></p>
+          <button class="pill" type="submit">Hold my tickets</button>
+        </div>
+      </form>
+      <div class="done" id="done"><span class="mono">Held for 10:00</span><b id="dref">Order SOL-0000</b><span id="dtxt"></span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec cmp" id="compare" aria-label="Compare passes">
+  <div class="sechead"><h2>Compare</h2><p>Every pass gets every stage and every sunrise. What changes is where you sleep and how you watch.</p></div>
+  <div class="table"><table>
+    <thead><tr><th></th><th>Weekend GA<small>$389</small></th><th>Car Camp<small>$529</small></th><th>Golden Hour<small>$949</small></th></tr></thead>
+    <tbody>
+      <tr><td>All 3 nights, all 4 stages</td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+      <tr><td>Walk-in tent camping</td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+      <tr><td>Plot beside your car</td><td class="n"></td><td class="y"></td><td class="n"></td></tr>
+      <tr><td>Arrive Thursday 12:00</td><td class="n"></td><td class="y"></td><td class="y"></td></tr>
+      <tr><td>Raised deck at the Sundial</td><td class="n"></td><td class="n"></td><td class="y"></td></tr>
+      <tr><td>Shaded lounge, showers, flush toilets</td><td class="n"></td><td class="n"></td><td class="y"></td></tr>
+      <tr><td>Express entry lane</td><td class="n"></td><td class="n"></td><td class="y"></td></tr>
+      <tr><td>Free water refills</td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec tq" aria-label="Ticket questions">
+  <div class="sechead"><h2>Good to know</h2><p>More answers on the <a href="solstice-info" style="color:var(--sun)">Info page</a>.</p></div>
+  <div class="qa">
+    <div><h3>Can I sell my pass on?</h3><p>Yes. Transfer it to a friend in the Solstice app until 1 June at face value. After that, names are locked.</p></div>
+    <div><h3>When do wristbands arrive?</h3><p>They ship in May to the address on your order. Activate yours in the app before you travel.</p></div>
+    <div><h3>How do monthly payments work?</h3><p>Pay a quarter today and the rest on the same date for three months. No interest, no fees. Miss one and we email you first.</p></div>
+    <div><h3>Refunds?</h3><p>Passes are non-refundable unless the festival is cancelled, in which case every order is refunded in full within 14 days.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fword"><span id="fword">Solstice</span></div>
+  <div class="fcols">
+    <div><b>Where</b>Lone Mesa Dry Lake<br>Nye County, Nevada</div>
+    <div><b>When</b>18 to 21 June 2027<br>Sunset to sunrise</div>
+    <div><b>Festival</b><a href="solstice-lineup">Lineup</a><br><a href="solstice-tickets">Tickets</a><br><a href="solstice-camp">Camp</a><br><a href="solstice-travel">Travel</a><br><a href="solstice-map">Site map</a><br><a href="solstice-info">Info</a><br></div>
+    <div><b>Help</b><a href="mailto:hello@solstice.example">hello@solstice.example</a><br>Accessibility: ramps and viewing platforms at every stage</div>
+    <div><b>Follow</b><a href="#top">Newsletter</a><br><a href="#top">Instagram</a></div>
+  </div>
+  <div class="credit"><span>Solstice is a fictional festival.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js"></script>
+<script>
+(() => {
+  const root = document.documentElement, b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!b) return;
+  const set = o => { root.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+})();
+(() => {
+  const nav = document.querySelector('.nav'), ctime = document.getElementById('ctime'), cday = document.getElementById('cday'), clock = document.getElementById('clock'), fw = document.getElementById('fword');
+  let doc = 1, vh = innerHeight, last = -1, solid = false, queued = false;
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.offsetWidth; fw.style.fontSize = (100 * fw.parentNode.clientWidth / w) * .985 + 'px'; };
+  const measure = () => { vh = innerHeight; doc = Math.max(1, document.documentElement.scrollHeight - vh); fit(); last = -1; upd(); };
+  function upd() {
+    queued = false;
+    const y = scrollY, f = Math.min(1, Math.max(0, y / doc));
+    const mins = 19 * 60 + 52 + Math.round(f * (9 * 60 + 29));
+    if (mins !== last) {
+      last = mins;
+      ctime.textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+      cday.textContent = mins < 20 * 60 + 25 ? 'Sunset' : mins < 28 * 60 + 40 ? 'Night' : 'Sunrise';
+      clock.classList.toggle('night', mins > 20 * 60 + 20 && mins < 29 * 60);
+    }
+    const s = y > 40; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); }
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  new ResizeObserver(measure).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+(() => {
+const $ = s => document.querySelector(s);
+let pass = { n: 'Weekend GA', p: 389 }, qty = 2, pay = 1;
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const press = (box, b, single) => { if (single) box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); else b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); };
+$('#passes').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || b.disabled) return; press($('#passes'), b, true); pass = { n: b.dataset.n, p: +b.dataset.p }; upd(); });
+$('#adds').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; press(null, b); upd(); });
+$('#pay').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press($('#pay'), b, true); pay = +b.dataset.v; upd(); });
+$('#minus').onclick = () => { qty = Math.max(1, qty - 1); upd(); };
+$('#plus').onclick = () => { qty = Math.min(8, qty + 1); upd(); };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+let total = 0;
+function upd() {
+  $('#qty').textContent = qty;
+  $('#sname').textContent = qty + ' × ' + pass.n;
+  const rows = [[qty + ' × ' + pass.n, pass.p * qty]];
+  document.querySelectorAll('#adds .opt[aria-pressed="true"]').forEach(b => { const per = b.dataset.per; rows.push([(per ? qty + ' × ' : '') + b.dataset.n, +b.dataset.p * (per ? qty : 1)]); });
+  total = rows.reduce((a, r) => a + r[1], 0);
+  $('#lines').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${money(r[1])}</span></div>`).join('');
+  $('#total').textContent = money(total);
+  const s = $('#sched');
+  if (pay === 1) { s.innerHTML = `<div><span>Today</span><span>${money(total)}</span></div>`; }
+  else {
+    const now = new Date(), part = Math.round(total / 4 * 100) / 100, last = Math.round((total - part * 3) * 100) / 100;
+    s.innerHTML = [0, 1, 2, 3].map(i => { const d = new Date(now.getFullYear(), now.getMonth() + i, Math.min(now.getDate(), 28)); return `<div><span>${i ? d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() : 'Today'}</span><span>${money(i === 3 ? last : part)}</span></div>`; }).join('');
+  }
+}
+upd();
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nm = $('#nm').value.trim(), em = $('#em').value.trim();
+  if (!nm) { $('#err').textContent = 'Add the name for the order.'; $('#nm').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $('#err').textContent = 'That email does not look right.'; $('#em').focus(); return; }
+  $('#err').textContent = '';
+  $('#dref').textContent = 'Order SOL-' + String(Math.floor(1000 + Math.random() * 9000));
+  $('#dtxt').textContent = `${qty} × ${pass.n} for ${nm.split(' ')[0]}, ${money(total)}${pay === 4 ? ' over four payments' : ''}. Confirmation to ${em}. This is a demo, so nothing is charged.`;
+  $('#sum').classList.add('ok');
+});
+})();
+
+</script>
+</body>
+</html>

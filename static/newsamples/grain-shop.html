@@ -66,8 +66,8 @@ button{cursor:pointer}
 .shero .conc{position:absolute;inset:0;background:url(/newsamples/img/grain/concrete.webp) center/cover;opacity:.55}
 .shero .conc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,11,.2),rgba(12,12,11,.1) 40%,rgba(12,12,11,.92) 88%)}
 .rail{position:absolute;left:0;right:0;top:118px;height:4px;background:linear-gradient(var(--bone),#8f8d87);box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.rack{position:absolute;left:34%;right:-4%;top:120px;display:flex;gap:clamp(12px,1.6vw,26px);padding-left:12px}
-.hang{flex:none;width:clamp(150px,14.4vw,232px);will-change:transform}
+.rack{position:absolute;left:31%;right:-4%;top:120px;display:flex;gap:clamp(12px,1.6vw,26px);padding-left:12px}
+.hang{flex:none;width:clamp(160px,16.5vw,270px);will-change:transform}
 .hang .sw{transform-origin:50% 0;animation:hang 1.5s cubic-bezier(.25,.9,.25,1) both}
 .hang .hook{display:block;width:2px;height:34px;margin:0 auto;background:var(--bone);position:relative}
 .hang .hook::before{content:"";position:absolute;left:-7px;top:-8px;width:12px;height:12px;border:2px solid var(--bone);border-radius:50%;border-bottom-color:transparent;transform:rotate(-45deg)}
@@ -468,6 +468,7 @@ bag.addEventListener('click', () => openD(true));
 $('#dx').addEventListener('click', () => openD(false));
 $('#scrim').addEventListener('click', () => openD(false));
 addEventListener('keydown', e => { if (e.key === 'Escape') { openD(false); menu(false); } });
+if (location.hash === '#bag') setTimeout(() => openD(true), 300);
 $('#checkout').addEventListener('click', () => { if (!bagItems.length) return; $('#oref').textContent = 'Order GRN-' + String(Date.now()).slice(-5); drawer.classList.add('ok'); bagItems = []; save(); bagn.textContent = 0; drawItems(); });
 $('#again').addEventListener('click', () => { drawer.classList.remove('ok'); openD(false); });
 

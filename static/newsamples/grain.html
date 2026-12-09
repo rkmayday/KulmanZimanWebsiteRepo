@@ -41,7 +41,17 @@ button{cursor:pointer}
 .navl{display:flex;gap:26px}
 .navl a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;position:relative}
 .navl a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.navl a:hover::after{transform:scaleX(1)}
+.navl a:hover::after,.navl a[aria-current]::after{transform:scaleX(1)}
+.navl a[aria-current]{color:var(--acid)}
+.nr{display:flex;gap:8px;align-items:center}
+.menub{display:none;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--bone)}
+.mnav{position:fixed;inset:0;z-index:58;background:var(--ink);padding:96px var(--pad) 30px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mopen .nav::before{transform:none}
+.mopen{overflow:hidden}
+.mnav a.big{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--disp);font-weight:900;font-size:56px;line-height:1.05;text-transform:uppercase;border-bottom:1px solid var(--line);padding:6px 0}
+.mnav a.big span{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--dim)}
+.mnav a[aria-current]{color:var(--acid)}
 .bag{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--bone);transition:background .2s,color .2s}
 .bag:hover{background:var(--bone);color:var(--ink)}
 .bag b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;background:var(--acid);color:var(--ink);font-weight:600;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
@@ -207,7 +217,8 @@ button{cursor:pointer}
 footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 .fw{font-family:var(--disp);font-weight:900;line-height:.9;text-transform:uppercase;white-space:nowrap;color:var(--bone);text-align:center;padding-top:.04em}
 .fw span{display:inline-block}
-.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:rgba(232,230,223,.75)}
+.fcols{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:rgba(232,230,223,.75)}
+.fcols a:hover{color:var(--bone)}
 .fcols b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--acid);margin-bottom:8px}
 .credit{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(232,230,223,.36)}
 .credit a:hover{color:rgba(232,230,223,.7)}
@@ -216,6 +227,7 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 
 @media (max-width: 900px){
   .navl{display:none}
+  .menub{display:flex}
   .mani{grid-template-columns:1fr}
   .rules{grid-column:1;grid-template-columns:1fr}
   .rules div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
@@ -287,10 +299,14 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="GRAIN, back to top">GRAIN<sup>RTM</sup></a>
-  <nav class="navl" aria-label="Sections"><a href="#lookbook">Lookbook</a><a href="#hood">The 640 Hood</a><a href="#drop">Drop 07</a></nav>
-  <button class="bag" id="bag" aria-label="Bag">Bag <b id="bagn">0</b></button>
+  <a class="logo" href="grain" aria-label="GRAIN home">GRAIN<sup>RTM</sup></a>
+  <nav class="navl" aria-label="Pages"><a href="grain" aria-current="page">Drop 07</a><a href="grain-shop">Shop</a><a href="grain-lookbook">Lookbook</a></nav>
+  <div class="nr"><button class="bag" id="bag" aria-label="Open bag">Bag <b id="bagn">0</b></button><button class="menub" id="menub" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div><a class="big" href="grain" aria-current="page">Drop 07<span>01</span></a><a class="big" href="grain-shop">Shop<span>02</span></a><a class="big" href="grain-lookbook">Lookbook<span>03</span></a></div>
+  <p class="mono" style="color:var(--dim)">Unit 4, Keilehaven, Rotterdam<br>studio@grain.example</p>
+</nav>
 
 <main id="top">
 <section class="hero" id="hero" aria-label="GRAIN Drop 07">
@@ -389,6 +405,7 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 <footer>
   <div class="fw"><span id="fw">GRAIN</span></div>
   <div class="fcols">
+    <div><b>Pages</b><a href="grain">Drop 07</a><br><a href="grain-shop">Shop</a><br><a href="grain-lookbook">Lookbook</a></div>
     <div><b>Studio</b>Unit 4, Keilehaven<br>Rotterdam, NL</div>
     <div><b>Shipping</b>EU 2 to 4 days<br>UK and US 4 to 7 days</div>
     <div><b>Returns</b>30 days, unworn,<br>tags on</div>
@@ -464,7 +481,15 @@ reel.innerHTML = `<div class="card intro"><div class="big">Seven looks.<br><i>El
 
 /* bag + fly */
 const bag = $('#bag'), bagn = $('#bagn');
-let count = 0;
+const KEY = 'grain-bag';
+let stored = []; try { stored = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+let count = stored.reduce((a, b) => a + b.q, 0); bagn.textContent = count;
+function persist(code, name, c, s, pr, img, pos) { const id = code.slice(-2) + '-' + s, ex = stored.find(x => x.id === id); if (ex) ex.q++; else stored.push({ id, code, name, c, s, pr, img, pos, q: 1 }); try { localStorage.setItem(KEY, JSON.stringify(stored)); } catch (e) {} }
+bag.addEventListener('click', () => { location.href = 'grain-shop#bag'; });
+const menub = $('#menub');
+function menu(o) { document.body.classList.toggle('mopen', o); menub.setAttribute('aria-expanded', o); menub.textContent = o ? 'Close' : 'Menu'; }
+menub.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 function addToBag(from, label) {
   count++;
   if (!RM) {
@@ -485,6 +510,7 @@ reel.addEventListener('click', e => {
   if (add) {
     const card = add.closest('.card'); const on = card.querySelector('.sizes .on');
     if (!on) { add.textContent = 'Pick size'; add.classList.remove('need'); add.offsetWidth; add.classList.add('need'); return; }
+    const L = LOOKS.find(x => x[0] === card.dataset.code); persist(L[0], L[1], L[2], on.textContent, L[3], 'look-' + L[4], '50% 30%');
     addToBag(add, card.dataset.code + ' / ' + on.textContent); add.textContent = 'Added'; add.classList.add('done');
   }
 });
@@ -493,7 +519,7 @@ const psz = $('#psz'), guide = [...document.querySelectorAll('#guide tbody tr')]
 let psize = 'M', pcol = 'Bone';
 psz.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; psize = b.textContent; psz.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); guide.forEach(r => r.classList.toggle('on', r.firstChild.textContent === psize)); padd.firstChild.textContent = 'Add to bag / ' + psize; });
 $('#sw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pcol = b.dataset.c; document.querySelectorAll('#sw button').forEach(x => x.classList.toggle('on', x === b)); $('#swn').textContent = 'Colour: ' + pcol; });
-padd.addEventListener('click', () => { addToBag(padd, 'GRN-07-01 / ' + pcol + ' / ' + psize); padd.firstChild.textContent = 'In the bag / ' + psize; setTimeout(() => padd.firstChild.textContent = 'Add another / ' + psize, 1400); });
+padd.addEventListener('click', () => { persist('GRN-07-01', 'The 640 Hood', pcol, psize, 165, 'hood', '50% 30%'); addToBag(padd, 'GRN-07-01 / ' + pcol + ' / ' + psize); padd.firstChild.textContent = 'In the bag / ' + psize; setTimeout(() => padd.firstChild.textContent = 'Add another / ' + psize, 1400); });
 /* newsletter */
 const join = $('#join');
 join.addEventListener('submit', e => { e.preventDefault(); const v = $('#em').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('#em').focus(); join.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; } join.classList.add('sent'); });

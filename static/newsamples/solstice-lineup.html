@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lineup | Solstice 2027</title>
+<meta name="description" content="The full Solstice 2027 lineup: every set across three nights and four stages on Lone Mesa Dry Lake. Filter by night and stage and build your own plan.">
+<meta name="theme-color" content="#1a0830">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb020'/%3E%3Cstop offset='.55' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%234a1590'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2314061f'/%3E%3Ccircle cx='32' cy='36' r='18' fill='url(%23g)'/%3E%3Crect x='8' y='40' width='48' height='16' fill='%2314061f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/solstice/stage.webp">
+<style>
+:root{
+  --sun:#ffb020; --ember:#ff6a1a; --mag:#ff2e88; --vio:#6b2bd9; --plum:#2a0b48; --night:#12061f; --ink:#0b0414;
+  --cream:#fff1e0; --dim:rgba(255,241,224,.62);
+  --disp:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body:'Bricolage Grotesque', system-ui, sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+  --pad:clamp(16px, 3.2vw, 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:0;line-height:1.02;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(rgba(13,4,24,.92),rgba(13,4,24,.7) 60%,transparent);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.nav.solid::before{opacity:1}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);pointer-events:none}
+.nav > *{pointer-events:auto}
+.brand{font-family:var(--disp);font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:linear-gradient(var(--sun),var(--mag));display:block;box-shadow:0 0 16px rgba(255,120,40,.7)}
+.links{display:flex}
+.links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.86;transition:opacity .2s}
+.links a:hover{opacity:1}
+.nav-r{display:flex;align-items:center;gap:10px}
+.clock{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.18);font-family:var(--mono);font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.clock b{font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch;display:inline-block}
+.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun);transition:background .6s, box-shadow .6s}
+.clock.night .dot{background:#c9b8ff;box-shadow:0 0 10px #c9b8ff}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s cubic-bezier(.2,.8,.2,1), background .25s}
+.pill:hover{transform:translateY(-2px);background:#fff}
+.pill.hot{background:linear-gradient(100deg,var(--sun),var(--mag));color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--cream);border:1px solid rgba(255,241,224,.5)}
+.pill.ghost:hover{background:rgba(255,241,224,.1)}
+.nav .pill{padding:10px 16px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) var(--pad)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(34px,5vw,70px)}
+.sechead h2{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8vw,128px);line-height:1;text-transform:uppercase}
+.sechead p{max-width:38ch;color:var(--dim)}
+.kick{display:block;color:var(--sun);margin-bottom:16px}
+.grad{background:linear-gradient(90deg,var(--sun),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 15px;border-radius:99px;border:1px solid rgba(255,241,224,.25);transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:rgba(255,241,224,.6)}
+.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.field{display:grid;gap:8px}
+.field span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,241,224,.06);border:1px solid rgba(255,241,224,.2);color:var(--cream);font:inherit;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sun);background:rgba(255,241,224,.1)}
+.field select option{background:#1a0830}
+footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;overflow:hidden}
+.fword span{display:inline-block}
+.fword{font-family:var(--disp);text-transform:uppercase;line-height:1;white-space:nowrap;text-align:center;background:linear-gradient(180deg,var(--sun),var(--mag) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.fcols{display:grid;gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,241,224,.14);font-size:15px;color:rgba(255,241,224,.78)}
+.fcols b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:10px;font-weight:400}
+.fcols a:hover{color:var(--cream)}
+.credit{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,241,224,.38)}
+.credit a:hover{color:rgba(255,241,224,.7)}
+@media (max-width:699px){
+  body{font-size:16px}
+  .nav{padding:12px 16px}
+  .brand{font-size:19px}
+  .brand span{display:none}
+  .clock{padding:7px 10px;font-size:11px}
+  .nav .pill{font-size:11px}
+  .sechead{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+
+.links{gap:24px}
+.links a{position:relative;padding:6px 0}
+.links a[aria-current]{opacity:1;color:var(--sun)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--mag))}
+.burger{display:none;position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.25)}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--cream);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger i:first-child{top:16px}.burger i:last-child{top:24px}
+.menu-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px var(--pad) 26px;background:linear-gradient(172deg,#12061f 0%,#2a0b48 50%,#5a1240 82%,#b8381e 118%);transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;overflow-y:auto}
+.menu-open .menu{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.menu-open{overflow:hidden}
+.mlinks a{display:flex;align-items:baseline;gap:14px;padding:5px 0;border-bottom:1px solid rgba(255,241,224,.12);font-family:var(--disp);font-size:clamp(34px,8.6vw,64px);line-height:1.1;text-transform:uppercase}
+.mlinks small{font-family:var(--mono);font-size:11px;color:var(--dim);width:2.4ch;flex:none}
+.mlinks em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:right}
+.mlinks a[aria-current]{color:var(--sun)}
+.mfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--dim);line-height:1.7}
+.fcols{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1279px){ #cday{display:none} }
+@media (max-width:1079px){ .links{display:none} .burger{display:block} .fcols{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:699px){ .fcols{grid-template-columns:1fr 1fr} .mlinks em{display:none} .nav-r{gap:8px} .nav .pill{padding:9px 13px} }
+@media (max-width:379px){ .clock{display:none} }
+
+.lhero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#140628}
+.lhero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.14);animation:settle 2.6s cubic-bezier(.2,.7,.1,1) .1s forwards}
+@keyframes settle{to{transform:scale(1)}}
+.lhero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,31,.75) 0%,rgba(18,6,31,.1) 30%,rgba(42,11,72,.25) 60%,#140628 100%)}
+.beams{position:absolute;inset:0;pointer-events:none}
+.beams i{position:absolute;top:-6%;width:220px;margin-left:-110px;height:120%;transform-origin:50% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd9a0' stop-opacity='.7'/%3E%3Cstop offset='.5' stop-color='%23ff7ad0' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23ff7ad0' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath d='M46 0H54L100 100H0Z' fill='url(%23g)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;animation:sweep 7s ease-in-out infinite alternate;will-change:transform}
+.beams i:nth-child(1){left:22%;animation-duration:6.2s;--a:-26deg;--b:14deg}
+.beams i:nth-child(2){left:41%;animation-duration:7.4s;animation-delay:-2s;--a:20deg;--b:-18deg}
+.beams i:nth-child(3){left:59%;animation-duration:6.8s;animation-delay:-4s;--a:-16deg;--b:22deg}
+.beams i:nth-child(4){left:78%;animation-duration:8s;animation-delay:-1s;--a:24deg;--b:-12deg}
+@keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.lhero .hands{position:absolute;left:0;right:0;bottom:-2%;width:100%;height:62%;object-fit:cover;object-position:50% 0;will-change:transform;transform:translate3d(0,14%,0);animation:rise 2.2s cubic-bezier(.2,.8,.2,1) .3s forwards}
+@keyframes rise{to{transform:translate3d(0,0,0)}}
+.lhero .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,5vh,56px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+.lhero h1{font-family:var(--disp);font-weight:400;font-size:clamp(84px,15vw,250px);line-height:.98;text-transform:uppercase}
+.lhero .side{display:grid;gap:14px;justify-items:end;text-align:right;padding-bottom:1.4vw}
+.lhero .side p{max-width:30ch;color:rgba(255,241,224,.86)}
+.lhero .top{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px}
+.nights{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nights span{padding:8px 12px;border-radius:99px;background:rgba(11,4,20,.55);border:1px solid rgba(255,241,224,.2)}
+
+/* headliners */
+.heads{background:linear-gradient(#140628,#1d0836);padding-top:clamp(40px,6vw,90px)}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hcard{position:relative;border-radius:22px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate}
+.hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hcard:hover img{transform:scale(1.05)}
+.hcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,4,20,0) 30%,rgba(11,4,20,.88) 100%)}
+.hcard .n{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between}
+.hcard h3{font-family:var(--disp);font-weight:400;font-size:clamp(44px,4.4vw,72px);line-height:1;text-transform:uppercase}
+.hcard p{color:rgba(255,241,224,.85);margin:10px 0 16px;max-width:34ch}
+.hcard .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.star{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,241,224,.35);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.star::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background .25s}
+.star[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.star[aria-pressed="true"]::before{background:var(--ink);border-color:var(--ink)}
+.star:active{transform:scale(.95)}
+
+/* filters + grid */
+.all{background:#1d0836;padding-top:clamp(60px,8vw,120px)}
+.fbar{position:sticky;top:68px;z-index:10;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px;margin:0 0 26px;border-radius:20px;background:rgba(29,8,54,.94);border:1px solid rgba(255,241,224,.12)}
+.fgroup{display:flex;gap:6px;flex-wrap:wrap}
+.fbar .search{margin-left:auto;position:relative;min-width:220px}
+.fbar input{width:100%;padding:10px 16px;border-radius:99px;background:rgba(255,241,224,.07);border:1px solid rgba(255,241,224,.2);outline:none;font-size:15px}
+.fbar input:focus{border-color:var(--sun)}
+.count{color:var(--dim);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{position:relative;border-radius:18px;padding:20px 20px 18px;background:rgba(255,241,224,.045);border:1px solid rgba(255,241,224,.12);display:flex;flex-direction:column;gap:10px;min-height:230px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,241,224,.3)}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px}
+.card.s0::before{background:linear-gradient(90deg,#ffb020,#ff6a1a)}
+.card.s1::before{background:linear-gradient(90deg,#ff2e88,#c41f74)}
+.card.s2::before{background:linear-gradient(90deg,#8a4dff,#3a1590)}
+.card.s3::before{background:linear-gradient(90deg,#6fe0d0,#2a9d8f)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;color:var(--dim)}
+.card h3{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase}
+.card.big h3{font-size:36px;color:var(--sun)}
+.card .g{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.card p{font-size:15px;color:rgba(255,241,224,.78);flex:1}
+.card .star{align-self:flex-start}
+.card.hide{display:none}
+.empty{display:none;padding:60px 0;text-align:center;color:var(--dim)}
+
+/* plan */
+.planbtn{position:fixed;right:var(--pad);bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translate3d(0,140%,0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.planbtn.show{transform:none}
+.planbtn b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:99px;background:var(--ink);color:var(--cream);padding:0 6px}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(460px,100%);background:#160629;border-left:1px solid rgba(255,241,224,.14);padding:26px 24px;display:flex;flex-direction:column;gap:18px;transform:translate3d(102%,0,0);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;overflow-y:auto}
+.drawer.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.drawer h2{font-family:var(--disp);font-weight:400;font-size:48px;line-height:1;text-transform:uppercase}
+.drawer .x{position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,241,224,.3);font-size:22px;line-height:1}
+.pn h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sun);font-weight:400;margin:10px 0 6px}
+.pn li{list-style:none;display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,241,224,.1)}
+.pn time{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pn b{font-family:var(--disp);font-weight:400;font-size:20px;text-transform:uppercase;line-height:1.1}
+.pn small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+.pn .clash small{color:var(--mag)}
+.pn button{font-size:20px;width:32px;height:32px;border-radius:50%;color:var(--dim)}
+.pn button:hover{color:var(--cream);background:rgba(255,241,224,.08)}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(5,2,10,.6);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+@media (max-width:860px){
+  .hl{grid-template-columns:1fr}
+  .hcard{min-height:420px}
+  .lhero .txt{grid-template-columns:1fr}
+  .lhero .side{justify-items:start;text-align:left;padding:0}
+}
+@media (max-width:699px){
+  .lhero .top{top:76px}
+  .lhero .top span:first-child{max-width:22ch}
+  .lhero .top .nights{display:none}
+  .lhero h1{font-size:25vw}
+  .beams i{width:150px;margin-left:-75px}
+  .lhero .hands{height:46%}
+  .fbar{position:relative;top:0;padding:10px;gap:8px;border-radius:16px}
+  .fgroup{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .fgroup::-webkit-scrollbar{display:none}
+  .fbar .search{margin-left:0;min-width:0;width:100%}
+  .chip{padding:8px 12px;font-size:11px}
+  .card{min-height:0;padding:16px 16px 18px;gap:6px}
+  .card h3{font-size:26px;padding-right:96px}
+  .card .star{position:absolute;right:14px;top:44px}
+  .card p{font-size:14.5px}
+  .planbtn{left:16px;right:16px;justify-content:center;bottom:16px}
+}
+@media (prefers-reduced-motion: reduce){ .lhero .ph,.lhero .hands{transform:none} }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="solstice" aria-label="Solstice, home"><i></i>Solstice<span>&nbsp;2027</span></a>
+  <nav class="links" aria-label="Pages"><a href="solstice-lineup" aria-current="page">Lineup</a><a href="solstice-tickets">Tickets</a><a href="solstice-camp">Camp</a><a href="solstice-travel">Travel</a><a href="solstice-map">Site map</a><a href="solstice-info">Info</a></nav>
+  <div class="nav-r">
+    <div class="clock" id="clock" title="Desert time, following your scroll from sunset to sunrise"><span class="dot"></span><span id="cday">Sunset</span><b id="ctime">19:52</b></div>
+    <a class="pill hot" href="solstice-tickets">Tickets</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav class="mlinks" aria-label="All pages"><a class="big" href="solstice"><small>00</small>Home<em>Sunset to sunrise</em></a><a class="big" href="solstice-lineup" aria-current="page"><small>01</small>Lineup<em>Every set, every night</em></a><a class="big" href="solstice-tickets"><small>02</small>Tickets<em>Passes and add-ons</em></a><a class="big" href="solstice-camp"><small>03</small>Camp<em>Sleep on the lake bed</em></a><a class="big" href="solstice-travel"><small>04</small>Travel<em>Shuttles and the drive</em></a><a class="big" href="solstice-map"><small>05</small>Site map<em>Stages, water, gates</em></a><a class="big" href="solstice-info"><small>06</small>Info<em>Heat, rules, questions</em></a></nav>
+  <div class="mfoot mono"><span>Lone Mesa Dry Lake, NV<br>18 to 21 June 2027</span><a class="pill hot" href="solstice-tickets">Get tickets</a></div>
+</div>
+
+<main id="top">
+<section class="lhero" id="lhero" aria-label="The lineup">
+  <img class="ph" src="/newsamples/img/solstice/stage.webp" alt="A packed crowd in front of a lit festival stage at night" width="1600" height="1067" fetchpriority="high">
+  <div class="shade"></div>
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <img class="hands" id="hands" src="/newsamples/img/solstice/crowd.webp" alt="" width="1600" height="1067">
+  <div class="top mono"><span>Solstice 2027 / full lineup</span><div class="nights"><span>Fri 18</span><span>Sat 19</span><span>Sun 20, to sunrise</span></div></div>
+  <div class="txt">
+    <h1>The<br>lineup</h1>
+    <div class="side">
+      <p>42 sets, 30 acts, four stages. Star the ones you cannot miss and we will warn you about clashes.</p>
+      <a class="pill hot" href="#all">Build your nights</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec heads" aria-label="Headliners">
+  <div class="sechead"><h2>Headliners</h2><p>One per night on the Sundial at 22:00, then all three together for the sunrise set on Monday morning.</p></div>
+  <div class="hl">
+    <article class="hcard"><img src="/newsamples/img/solstice/hero-mag.webp" alt="" loading="lazy" width="1600" height="1067" style="object-position:30% 50%"><div class="n mono"><span>Fri 18 / 22:00</span><span>Sundial</span></div><h3>Velvet Armada</h3><p>Eight-piece synth-pop with a brass section and a closing number built for ten thousand voices.</p><div class="row"><span class="mono" style="color:var(--dim)">Arena synth-pop</span><button class="star" data-k="0-0-22" aria-pressed="false">Star</button></div></article>
+    <article class="hcard"><img src="/newsamples/img/solstice/hero-vio.webp" alt="" loading="lazy" width="1600" height="1067" style="object-position:72% 50%"><div class="n mono"><span>Sat 19 / 22:00</span><span>Sundial</span></div><h3>Kaio Vanta</h3><p>Long, patient builds and a light show designed for exactly one place: a perfectly flat horizon.</p><div class="row"><span class="mono" style="color:var(--dim)">Melodic house</span><button class="star" data-k="1-0-22" aria-pressed="false">Star</button></div></article>
+    <article class="hcard"><img src="/newsamples/img/solstice/stage.webp" alt="" loading="lazy" width="1600" height="1067" style="object-position:60% 30%"><div class="n mono"><span>Sun 20 / 22:00</span><span>Sundial</span></div><h3>Isadora Hex</h3><p>Gothic hooks, a live drum line and a voice that carries clean across the lake bed.</p><div class="row"><span class="mono" style="color:var(--dim)">Dark pop</span><button class="star" data-k="2-0-22" aria-pressed="false">Star</button></div></article>
+  </div>
+</section>
+
+<section class="sec all" id="all" aria-label="All sets">
+  <div class="sechead"><h2>Every set</h2><p>Filter by night or stage, search a name, and star what you want to see. Your plan stays on this device.</p></div>
+  <div class="fbar" role="toolbar" aria-label="Filters">
+    <div class="fgroup" id="fd"><button class="chip on" data-v="-1">All nights</button><button class="chip" data-v="0">Fri 18</button><button class="chip" data-v="1">Sat 19</button><button class="chip" data-v="2">Sun 20</button></div>
+    <div class="fgroup" id="fs"><button class="chip on" data-v="-1">All stages</button><button class="chip" data-v="0">Sundial</button><button class="chip" data-v="1">Mirage</button><button class="chip" data-v="2">Basin</button><button class="chip" data-v="3">Oasis</button></div>
+    <label class="search"><input id="q" type="search" placeholder="Search an act or a sound" aria-label="Search the lineup"></label>
+  </div>
+  <p class="count mono" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Nothing matches that. Try another night or stage.</p>
+</section>
+
+<button class="planbtn" id="planbtn" aria-controls="drawer"><b id="pcount">0</b>My nights</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="My nights">
+  <button class="x" id="dx" aria-label="Close">&times;</button>
+  <span class="mono" style="color:var(--dim)">Your plan</span>
+  <h2>My nights</h2>
+  <div class="pn" id="pn"></div>
+  <a class="pill hot" href="solstice-tickets">Get your pass</a>
+</aside>
+</main>
+
+<footer>
+  <div class="fword"><span id="fword">Solstice</span></div>
+  <div class="fcols">
+    <div><b>Where</b>Lone Mesa Dry Lake<br>Nye County, Nevada</div>
+    <div><b>When</b>18 to 21 June 2027<br>Sunset to sunrise</div>
+    <div><b>Festival</b><a href="solstice-lineup">Lineup</a><br><a href="solstice-tickets">Tickets</a><br><a href="solstice-camp">Camp</a><br><a href="solstice-travel">Travel</a><br><a href="solstice-map">Site map</a><br><a href="solstice-info">Info</a><br></div>
+    <div><b>Help</b><a href="mailto:hello@solstice.example">hello@solstice.example</a><br>Accessibility: ramps and viewing platforms at every stage</div>
+    <div><b>Follow</b><a href="#top">Newsletter</a><br><a href="#top">Instagram</a></div>
+  </div>
+  <div class="credit"><span>Solstice is a fictional festival.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js"></script>
+<script>
+(() => {
+  const root = document.documentElement, b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!b) return;
+  const set = o => { root.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+})();
+(() => {
+  const nav = document.querySelector('.nav'), ctime = document.getElementById('ctime'), cday = document.getElementById('cday'), clock = document.getElementById('clock'), fw = document.getElementById('fword');
+  let doc = 1, vh = innerHeight, last = -1, solid = false, queued = false;
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.offsetWidth; fw.style.fontSize = (100 * fw.parentNode.clientWidth / w) * .985 + 'px'; };
+  const measure = () => { vh = innerHeight; doc = Math.max(1, document.documentElement.scrollHeight - vh); fit(); last = -1; upd(); };
+  function upd() {
+    queued = false;
+    const y = scrollY, f = Math.min(1, Math.max(0, y / doc));
+    const mins = 19 * 60 + 52 + Math.round(f * (9 * 60 + 29));
+    if (mins !== last) {
+      last = mins;
+      ctime.textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+      cday.textContent = mins < 20 * 60 + 25 ? 'Sunset' : mins < 28 * 60 + 40 ? 'Night' : 'Sunrise';
+      clock.classList.toggle('night', mins > 20 * 60 + 20 && mins < 29 * 60);
+    }
+    const s = y > 40; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); }
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  new ResizeObserver(measure).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+(() => {
+const STAGES = ['Sundial', 'Mirage', 'Basin', 'Oasis'];
+const NIGHT = ['Fri 18', 'Sat 19', 'Sun 20'];
+const DAYS = [[[0,"Ana Luz",17,18.25],[0,"Coral Motel",18.5,19.75],[0,"Lux Paloma",20,21.5],[0,"Velvet Armada",22,23.75,1],[0,"Pale Fever",24.25,25.5],[1,"Feral Pastel",18,19.25],[1,"Salt & Signal",19.75,21],[1,"Mira Okonjo",21.5,23],[1,"Juno Wide",23.5,25],[2,"Tide Engine",21,23],[2,"Basin Twins",23,25.5],[2,"Yuki Argent",25.5,28.5],[3,"Low Sun Club",16,18],[3,"Bex Tanaka",18,19.75]],[[0,"Polly Vega",17,18.25],[0,"Oro Verde",18.5,19.75],[0,"Halcyon Dust",20,21.5],[0,"Kaio Vanta",22,23.75,1],[0,"Rio Cassidy",24.25,25.5],[1,"Moss & Mirror",18,19.25],[1,"Temple Glass",19.75,21],[1,"Nova Kestrel",21.5,23],[1,"Cruz Moreau",23.5,25],[2,"Hollow Palms",21,23],[2,"The Long Shadows",23,25.5],[2,"Night Bus Orchestra",25.5,28.5],[3,"Desert Radio Society",16,18.5],[3,"Vera Solano",18.5,20]],[[0,"Vera Solano",17,18.25],[0,"Juno Wide",18.5,19.75],[0,"The Dune Choir",20,21.5],[0,"Isadora Hex",22,23.75,1],[0,"Sunrise set: Kaio Vanta b2b Velvet Armada",27.25,29.5,1],[1,"Bex Tanaka",18,19.25],[1,"Coral Motel",19.75,21],[1,"Salt & Signal",21.5,23],[1,"Feral Pastel",23.5,25],[2,"Yuki Argent",21,23],[2,"Basin Twins",23,25.5],[2,"Tide Engine",25.5,27.25],[3,"Low Sun Club",16,18.25],[3,"Ana Luz",18.25,20]]];
+const INFO = {"Velvet Armada":["Arena synth-pop","Eight-piece synth-pop with a brass section and a closing number built for ten thousand voices."],"Kaio Vanta":["Melodic house","Long, patient builds and a light show designed for a perfectly flat horizon."],"Isadora Hex":["Dark pop","Gothic hooks, a live drum line and a voice that carries across the lake bed."],"Sunrise set: Kaio Vanta b2b Velvet Armada":["The closing set","Two headliners back to back from 03:15 until the sun is up on the longest day. Face east."],"The Dune Choir":["Choral electronic","Twenty voices and two modular rigs, timed to finish as the sun touches the ridge."],"Nova Kestrel":["Indie electronica","Bright and quick, full of guitar lines you will hum on the drive home."],"Lux Paloma":["Latin disco","Strings, congas and a four-on-the-floor kick for the last of the light."],"Halcyon Dust":["Dream pop","Reverb as wide as the sky above Lone Mesa, right as it turns violet."],"Mira Okonjo":["Afro house","Percussion first, and a floor that never gets to stand still."],"Salt & Signal":["Electro duo","Analog drum machines, vocoders and a great deal of fun."],"Oro Verde":["Cumbia electronica","Accordion loops over rolling low end. Dance in the dust."],"Temple Glass":["Post-rock","Slow-building guitars that land at full volume under the big top."],"Juno Wide":["Alt R&B","Close harmonies and deep sub bass, made for warm nights."],"Pale Fever":["Darkwave","Cold synths for the first chill after midnight. Bring a layer."],"Rio Cassidy":["Disco edits","Records you half know, cut to run twice as long."],"The Long Shadows":["Desert rock","Fuzz guitars and big skies, the house band of the high desert."],"Basin Twins":["Techno","Two sisters, four decks, no breakdowns. The Basin at its loudest."],"Coral Motel":["Surf pop","Sun-faded guitar pop for golden hour, with harmonies to match."],"Yuki Argent":["Ambient techno","The sound of the lake bed at three in the morning."],"Desert Radio Society":["Selector collective","A rotating crew of crate diggers opening the pool deck."],"Low Sun Club":["Balearic","Slow, sunny records to open the Oasis every afternoon."],"Feral Pastel":["Hyperpop","Loud, bright and three songs in the time of one."],"Ana Luz":["Folk electronic","Nylon guitar and field recordings made on this very lake."],"Cruz Moreau":["Nu-disco","Bass guitar front and centre, glitter strongly encouraged."],"Night Bus Orchestra":["Live jazz and electronics","A twelve-piece that plays on until the light starts to change."],"Bex Tanaka":["Breakbeat","Chopped breaks, big grins, the best warm-up on the site."],"Moss & Mirror":["Downtempo","Gentle and deep, and very good with a cold drink."],"Polly Vega":["Country disco","Pedal steel over a disco kick. Trust us, it works."],"Hollow Palms":["Minimal","Small sounds in a big room and total focus."],"Tide Engine":["Progressive","Hour-long arcs that end somewhere you did not expect."],"Vera Solano":["Singer-songwriter","Songs about distance, sung where there is plenty of it."]};
+const fmt = h => String(Math.floor(h) % 24).padStart(2, '0') + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0');
+const sets = [];
+DAYS.forEach((d, di) => d.forEach(x => sets.push({ d: di, s: x[0], n: x[1], a: x[2], b: x[3], big: !!x[4], k: di + '-' + x[0] + '-' + Math.floor(x[2]) })));
+sets.sort((p, q) => p.d - q.d || p.a - q.a || p.s - q.s);
+const esc = s => s.replace(/&/g, '&amp;');
+const grid = document.getElementById('grid');
+grid.innerHTML = sets.map(x => { const i = INFO[x.n] || ['', '']; return `<article class="card s${x.s}${x.big ? ' big' : ''}" data-d="${x.d}" data-s="${x.s}" data-t="${esc((x.n + ' ' + i[0]).toLowerCase())}"><div class="meta mono"><span>${NIGHT[x.d]} / ${fmt(x.a)} to ${fmt(x.b)}</span><span>${STAGES[x.s]}</span></div><h3>${esc(x.n)}</h3><span class="g">${i[0]}</span><p>${i[1]}</p><button class="star" data-k="${x.k}" aria-pressed="false">Star</button></article>`; }).join('');
+const cards = [...grid.children];
+let fd = -1, fs = -1, q = '';
+const count = document.getElementById('count'), empty = document.getElementById('empty');
+function filter() {
+  let n = 0;
+  cards.forEach(c => { const ok = (fd < 0 || +c.dataset.d === fd) && (fs < 0 || +c.dataset.s === fs) && (!q || c.dataset.t.includes(q)); c.classList.toggle('hide', !ok); if (ok) n++; });
+  count.textContent = n + (n === 1 ? ' set' : ' sets') + (fd >= 0 ? ' on ' + NIGHT[fd] : '') + (fs >= 0 ? ' at the ' + STAGES[fs] : '');
+  empty.style.display = n ? 'none' : 'block';
+}
+const group = (id, fn) => { const g = document.getElementById(id); g.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; g.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); fn(+b.dataset.v); filter(); }); };
+group('fd', v => fd = v); group('fs', v => fs = v);
+document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); filter(); });
+filter();
+
+/* plan */
+let plan = [];
+try { plan = JSON.parse(localStorage.getItem('solstice-plan') || '[]'); } catch (e) {}
+const byK = {}; sets.forEach(x => byK[x.k] = x);
+plan = plan.filter(k => byK[k]);
+const save = () => { try { localStorage.setItem('solstice-plan', JSON.stringify(plan)); } catch (e) {} };
+const pb = document.getElementById('planbtn'), pc = document.getElementById('pcount'), pn = document.getElementById('pn');
+const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+function render() {
+  document.querySelectorAll('.star').forEach(b => { const on = plan.includes(b.dataset.k); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Starred' : 'Star'; });
+  pc.textContent = plan.length; pb.classList.toggle('show', plan.length > 0);
+  const mine = plan.map(k => byK[k]).sort((p, q) => p.d - q.d || p.a - q.a);
+  if (!mine.length) { pn.innerHTML = '<p style="color:var(--dim)">Nothing starred yet. Tap Star on any set.</p>'; return; }
+  let h = '', d = -1;
+  mine.forEach(x => {
+    if (x.d !== d) { if (d >= 0) h += '</ul>'; d = x.d; h += `<h4>${NIGHT[d]}</h4><ul>`; }
+    const c = mine.find(o => o !== x && o.d === x.d && o.a < x.b && x.a < o.b);
+    h += `<li class="${c ? 'clash' : ''}"><time>${fmt(x.a)}</time><div><b>${esc(x.n)}</b><small>${c ? 'Clashes with ' + esc(c.n) : STAGES[x.s] + ' until ' + fmt(x.b)}</small></div><button data-k="${x.k}" aria-label="Remove ${esc(x.n)}">&times;</button></li>`;
+  });
+  pn.innerHTML = h + '</ul>';
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest('.star'); if (!s) return;
+  const k = s.dataset.k; plan = plan.includes(k) ? plan.filter(x => x !== k) : plan.concat(k); save(); render();
+});
+pn.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; plan = plan.filter(x => x !== b.dataset.k); save(); render(); });
+const open = o => { drawer.classList.toggle('open', o); scrim.classList.toggle('on', o); if (o) document.getElementById('dx').focus(); };
+pb.onclick = () => open(true); document.getElementById('dx').onclick = () => open(false); scrim.onclick = () => open(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+render();
+
+/* hero: pause beams off screen, hands drift down on scroll */
+const hero = document.getElementById('lhero'), hands = document.getElementById('hands'), beams = hero.querySelector('.beams');
+let vis = true, hh = hero.offsetHeight, qd = false, done = false;
+setTimeout(() => { done = true; hands.style.animation = 'none'; onS(); }, 2600);
+new IntersectionObserver(es => { vis = es[0].isIntersecting; beams.querySelectorAll('i').forEach(i => i.style.animationPlayState = vis ? 'running' : 'paused'); }).observe(hero);
+addEventListener('resize', () => hh = hero.offsetHeight);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onS() { qd = false; if (!vis || !done || RM) return; const p = Math.min(1, scrollY / hh); hands.style.transform = `translate3d(0,${(-p * 18).toFixed(2)}%,0)`; }
+addEventListener('scroll', () => { if (!qd) { qd = true; requestAnimationFrame(onS); } }, { passive: true });
+})();
+
+</script>
+</body>
+</html>
