@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{
   --bg:#07090B; --bg-2:#0C1013; --bg-3:#12171B; --fg:#E7EBE9; --fg-2:#B9C0C2; --muted:#7B848A; --dim:#4A5258;
   --sig:#FF5A1F; --sig-2:#FF8A5C; --ok:#5FD3A2; --line:rgba(231,235,233,.10); --line-2:rgba(231,235,233,.18);
   --vh:1vh; --pad:clamp(18px,4vw,60px);
@@ -85,7 +86,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 .shero h1 .s{color:var(--sig)}
 .shero .lead{max-width:30em}
 .ctas{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-.radar{position:relative;justify-self:center;width:min(100%,620px,70vh);aspect-ratio:1}
+.radar{position:relative;justify-self:start;width:min(100%,540px,64vh);aspect-ratio:1}
 .radar svg.rings{position:absolute;inset:0;width:100%;height:100%}
 .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,90,31,0) 0deg,rgba(255,90,31,0) 300deg,rgba(255,90,31,.10) 330deg,rgba(255,90,31,.42) 359deg,rgba(255,90,31,0) 360deg);animation:sweep 6s linear infinite;will-change:transform}
 .sweep::after{content:"";position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;background:linear-gradient(var(--sig),rgba(255,90,31,0))}
@@ -195,7 +196,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 @media (max-width:759px){
   .shero{grid-template-columns:1fr;padding:90px var(--pad) 70px;min-height:0;gap:50px}
   .shero h1{font-size:clamp(54px,16vw,78px)}
-  .radar{width:min(84vw,360px)}
+  .radar{width:min(66vw,280px);justify-self:center}
   .blip a{font-size:9.5px;padding:4px 6px;letter-spacing:.06em}
   .blip a b{display:none}
   .ctas .btn{height:48px;padding:0 16px;font-size:11.5px}
@@ -215,6 +216,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   .ptable td{display:none}
   .ptable td.show{display:table-cell;width:55%}
   .ptable th,.ptable td{padding:13px 14px;font-size:14.5px}
+  .ptable tbody th{width:48%;letter-spacing:.04em;font-size:11px}
   .rng label b{font-size:40px}
   .axis{display:none}
   .coml{display:grid;gap:0;margin-top:10px}
@@ -364,7 +366,7 @@ const S = [
 /* radar: ticks + blips that ping when the sweep passes */
 const svg = $('.rings'); let t = ''; for (let i = 0; i < 72; i++) { const a = i * 5 * Math.PI / 180, r1 = i % 3 ? 96 : 92; t += `<line x1="${100 + Math.sin(a) * r1}" y1="${100 - Math.cos(a) * r1}" x2="${100 + Math.sin(a) * 99}" y2="${100 - Math.cos(a) * 99}"/>`; }
 svg.innerHTML = svg.innerHTML.replace('${TICKS}', t);
-$('#blips').innerHTML = S.map((s, i) => { const a = s.a * Math.PI / 180, r = [.36, .62, .44, .7, .52, .4][i] * 50; const x = 50 + Math.sin(a) * r, y = 50 - Math.cos(a) * r;
+$('#blips').innerHTML = S.map((s, i) => { const a = s.a * Math.PI / 180, r = [.36, .45, .38, .7, .52, .4][i] * 50; const x = 50 + Math.sin(a) * r, y = 50 - Math.cos(a) * r;
   return `<span class="blip${s.a > 180 ? ' l' : ''}" style="left:${x}%;top:${y}%"><i style="animation-delay:${(s.a / 360 * 6).toFixed(2)}s"></i><a href="#s${i + 1}" data-i="${i}"><b>S/0${i + 1}</b>${s.n.split(' ').slice(0, 2).join(' ').replace('and', '').trim()}</a></span>`; }).join('');
 
 /* explorer */

@@ -389,7 +389,7 @@ function draw(i) {
   bat();
 }
 function bat() {
-  const r = R[cur], s = stat(r), used = (r.d * 2 * 7 + s.climb * 1.1) / wh;
+  const r = R[cur], s = stat(r), used = (r.d * 2 * 5 + s.climb * .35) / wh;
   $('#cell').style.transform = `scaleX(${Math.min(1, used).toFixed(3)})`;
   $('#cellT').textContent = Math.max(1, Math.round(used * 100)) + '%';
 }
