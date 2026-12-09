@@ -29,7 +29,7 @@ button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
 .serif{font-family:var(--serif);font-weight:400}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1.02}
 .wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
 :focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .logo{display:flex;align-items:center;gap:10px}
 .logo i{width:30px;height:30px;border-radius:50%;background:var(--esp);position:relative;flex:none}
 .logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#d9b48a;box-shadow:inset 0 0 0 3px #b58a5f}
-.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;line-height:1}
+.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0;line-height:1}
 .nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(251,248,242,.0);transition:background .4s,box-shadow .4s}
 .nav a{padding:9px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .25s,color .25s}
 .nav a:hover{background:rgba(34,23,15,.08)}
@@ -57,7 +57,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip;--D:min(calc(var(--vh)*60),32vw)}
 .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 30%,rgba(255,255,255,.42),transparent 70%),radial-gradient(50% 50% at 10% 100%,rgba(111,152,214,.35),transparent 70%)}
 .stagec{position:absolute;left:50%;top:47%;width:0;height:0}
-.word{position:absolute;top:0;font-family:var(--serif);font-size:min(11vw,calc(var(--vh)*17));line-height:1;letter-spacing:-.015em;white-space:nowrap;color:var(--esp);transform:translate3d(0,-52%,0)}
+.word{position:absolute;top:0;font-family:var(--serif);font-size:min(11vw,calc(var(--vh)*17));line-height:1;letter-spacing:0;white-space:nowrap;color:var(--esp);transform:translate3d(0,-52%,0)}
 .w1{right:0}.w2{left:0}
 .word span{display:block;will-change:transform}
 .cupwrap{position:absolute;left:0;top:0;width:var(--D);height:var(--D);margin:calc(var(--D)*-.5) 0 0 calc(var(--D)*-.5);will-change:transform}
@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 
 /* ---------- room (light-up) ---------- */
 .room{background:var(--cream);padding:clamp(90px,14vh,170px) 0 clamp(80px,12vh,140px)}
-.room .lead{font-family:var(--serif);font-size:clamp(30px,4.3vw,66px);line-height:1.12;letter-spacing:-.01em;max-width:1240px}
+.room .lead{font-family:var(--serif);font-size:clamp(30px,4.3vw,66px);line-height:1.12;letter-spacing:0;max-width:1240px}
 .room .lead .w{opacity:.14;transition:opacity .35s}
 .room .lead .w.on{opacity:1}
 .pill{display:inline-block;height:.78em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;background:var(--sky)}
@@ -238,7 +238,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-hei
 .fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.55);margin-bottom:12px}
 .fcols a,.fcols p{display:block;color:rgba(246,241,231,.86);font-size:15.5px;line-height:1.9}
 .fcols a:hover{color:var(--butter)}
-.fbig{display:table;margin-left:auto!important;margin-right:auto!important;font-family:var(--serif);font-size:15vw;line-height:1;letter-spacing:-.02em;white-space:nowrap;margin:clamp(40px,6vh,70px) 0 10px;text-align:center;color:var(--cream)}
+.fbig{display:table;margin-left:auto!important;margin-right:auto!important;font-family:var(--serif);font-size:15vw;line-height:1;letter-spacing:0;white-space:nowrap;margin:clamp(40px,6vh,70px) 0 10px;text-align:center;color:var(--cream)}
 .fbig em{font-style:normal;color:var(--cherry)}
 .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(246,241,231,.45);font-size:13px;border-top:1px solid rgba(246,241,231,.14);padding-top:18px}
 .base a:hover{color:var(--cream)}

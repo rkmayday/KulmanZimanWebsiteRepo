@@ -31,7 +31,7 @@ button{cursor:pointer;background:none;border:0}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
 .kick{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .kick::before{content:"";width:22px;height:2px;background:var(--trace)}
-.disp{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:0;text-transform:uppercase}
 .btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
 .btn:hover{transform:translateY(-2px)}
 .btn-red{background:var(--trace);color:#fff}
@@ -120,7 +120,7 @@ section{position:relative}
 /* manifesto */
 .mani{background:var(--chalk)}
 .mani .kick{margin-bottom:36px}
-.mtext{font-family:var(--body);font-weight:500;font-size:clamp(29px, 4.15vw, 62px);line-height:1.17;letter-spacing:-.012em;max-width:1240px}
+.mtext{font-family:var(--body);font-weight:500;font-size:clamp(29px, 4.15vw, 62px);line-height:1.17;letter-spacing:0;max-width:1240px}
 .mtext .w{opacity:.16;transition:opacity .35s}
 .mtext .w.on{opacity:1}
 .mtext .w.hl{color:var(--trace-d)}
