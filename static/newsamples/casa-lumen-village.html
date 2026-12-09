@@ -457,6 +457,12 @@ $('#cNext').onclick = () => sel((cur + 1) % P.length);
 setMode(0); sel(0);
 const mq = matchMedia('(max-width: 899px)'), vb = () => $('#map').setAttribute('viewBox', mq.matches ? '600 190 760 860' : '0 0 1600 1000');
 vb(); mq.addEventListener('change', vb);
+/* keep map labels that sit at the edge fully on screen (the map is cropped to fit each screen) */
+const fitL = () => { const s = $('#map'), v = s.viewBox.baseVal, W = s.clientWidth, H = s.clientHeight; if (!W || !H || !v) return;
+  const k = Math.max(W / v.width, H / v.height), vw = W / k, x0 = v.x + (v.width - vw) / 2, pad = 14 / k;
+  s.querySelectorAll('text.bl, text.tl:not(.rd)').forEach(t => { t.removeAttribute('transform'); const b = t.getBBox(); if (b.x + b.width < x0 || b.x > x0 + vw) return;
+    const dx = b.x < x0 + pad ? x0 + pad - b.x : b.x + b.width > x0 + vw - pad ? x0 + vw - pad - b.x - b.width : 0; if (dx) t.setAttribute('transform', `translate(${dx.toFixed(1)} 0)`); }); };
+let fitR = 0; fitL(); mq.addEventListener('change', fitL); addEventListener('resize', () => { cancelAnimationFrame(fitR); fitR = requestAnimationFrame(fitL); }); if (document.fonts) document.fonts.ready.then(fitL);
 /* getting here */
 const G = [
 [['Car from Naples airport', 'Our driver, booked ahead, €180 for up to four', 60], ['Amalfi Drive', 'The famous road, slowly', 15], ['Down the steps', 'We carry your bags from the road', 5]],

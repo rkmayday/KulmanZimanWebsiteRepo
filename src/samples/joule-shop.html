@@ -55,7 +55,7 @@
 @media (hover:hover){.var:hover .var-fan img{transform:rotate(calc((var(--i) - 2.5) * 9deg)) translateY(calc(-1 * var(--i) * 2px))}}
 .var h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
 .var .lede{margin:14px 0 22px}
-@media (max-width:820px){.var{grid-template-columns:1fr}.var-fan{order:-1}}
+@media (max-width:820px){.var{grid-template-columns:minmax(0,1fr)}.var-fan{order:-1}.var .pc-buy{flex-wrap:wrap}}
 /* build a mix */
 .mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
 @media (max-width:860px){.mix{grid-template-columns:1fr}}

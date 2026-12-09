@@ -303,6 +303,8 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
   .fcols>div:nth-child(3){grid-column:1/-1;order:4}
   .fwm{margin-top:50px}
 }
+/* short desktop windows: the featured house ledger (all five rooms) fits the pinned screen */
+@media (min-width:821px) and (max-height:790px){.ledger{padding-top:calc(var(--nav) + 14px);padding-bottom:22px}.ledger h2{margin-top:14px}.price{margin-top:16px;padding:12px 0}.specs div{padding-top:10px;padding-bottom:10px}.area{padding-top:12px}.odo{font-size:clamp(64px,min(6.6vw,11vh),116px)}.rooms{margin-top:10px}.rooms li{padding:5px 0;font-size:14.5px}}
 .curroom,.swipe{display:none}
 @media (max-width:820px) and (max-height:760px){
   .rooms{display:none}

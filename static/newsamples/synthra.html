@@ -117,6 +117,8 @@ h1.go .mark::before{transform:scaleX(1)}
 .count{position:absolute;right:12px;bottom:12px;z-index:3;background:var(--paper);border-radius:10px;padding:10px 12px;text-align:right}
 .count b{display:block;font-family:var(--disp);font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .count .mono{color:var(--mut);font-size:9.5px}
+/* short desktop windows: the hero copy and its log fit inside the pinned screen */
+@media (min-width:901px) and (max-height:820px){.hpin{padding-top:78px;padding-bottom:20px}.hcopy{gap:14px}h1{font-size:clamp(44px,min(5.5vw,9vh),92px)}}
 @media (max-width:900px){
   .hero{height:200vh;height:calc(var(--vh)*200)}
   .hpin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding:76px 16px 16px;gap:18px}
@@ -202,6 +204,7 @@ h1.go .mark::before{transform:scaleX(1)}
 .rtot{display:flex;justify-content:space-between;padding-top:12px;margin-top:6px;border-top:2px solid var(--ink);font-size:13px;font-weight:400}
 .rtot b{font-family:var(--disp);font-size:22px}
 .receipt .ft{text-align:center;margin-top:14px;color:#55584f;font-size:10.5px}
+@media (min-width:901px) and (max-height:760px){.rl.ph{display:none}}
 @media (max-width:900px){
   .dpin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:80px 16px 0;gap:22px}
   .dleft{gap:12px}

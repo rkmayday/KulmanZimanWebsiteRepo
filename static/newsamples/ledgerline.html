@@ -416,6 +416,8 @@ footer{background:var(--ink);color:var(--paper);padding:20px var(--pad) 30px;bor
   .cta-row .btn{width:100%;justify-content:center}
 }
 .swipe{display:none;align-items:center;gap:8px;margin-top:14px;color:var(--muted);font:500 13px/1 var(--ui)}
+/* small phones: the scrub date, balance and log fit the screen */
+@media (max-width:380px){.scrub .pin{grid-template-columns:minmax(0,1fr)}.s-date{font-size:30px}.s-bal .big{font-size:32px}.legend{gap:10px}}
 @media (min-width:760px){.s-dw{display:block}}
 @media (max-width:1100px) and (min-width:760px){
   .nav nav{display:none}

@@ -322,8 +322,8 @@ form.enq .btn{grid-column:1/-1;justify-content:center;height:54px;margin-top:6px
 .sent{grid-column:1/-1;display:none;font-family:var(--mono);font-size:12.5px;color:var(--orange);line-height:1.6}
 .sent.show{display:block}
 .fine{grid-column:1/-1;font-size:12.5px;color:var(--dim)}
-@media (max-width:899px){.ein{grid-template-columns:1fr}.ebg:after{background:linear-gradient(180deg,rgba(20,17,13,.75) 0%,rgba(20,17,13,.6) 50%,rgba(20,17,13,.9) 100%)}}
-@media (max-width:499px){form.enq{grid-template-columns:1fr}}
+@media (max-width:899px){.ein{grid-template-columns:minmax(0,1fr)}.ebg:after{background:linear-gradient(180deg,rgba(20,17,13,.75) 0%,rgba(20,17,13,.6) 50%,rgba(20,17,13,.9) 100%)}}
+@media (max-width:499px){form.enq{grid-template-columns:minmax(0,1fr)}}
 
 /* FOOTER */
 footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(238,242,243,.1);position:relative;overflow:clip}
