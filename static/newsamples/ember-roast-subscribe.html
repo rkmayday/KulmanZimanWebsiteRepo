@@ -224,17 +224,23 @@ h1 em{font-style:normal;color:var(--cherry);display:block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* nav7 */
+@media (max-width:1240px){.nav a{padding:9px 12px;font-size:14.5px}}
+@media (max-width:1060px){.nav{display:none}.mbtn{display:inline-flex}}
+.mnav{overflow-y:auto}
+@media (max-height:760px){.mnav nav{margin-top:16px}.mnav nav a{font-size:34px;padding:10px 0}}
+
 </style>
 </head>
 <body>
 <header class="hd" id="hd">
   <a class="logo" href="ember-roast" aria-label="Ember Roast, home"><i></i><b>Ember Roast</b></a>
-  <nav class="nav" aria-label="Pages"><a href="ember-roast">Home</a><a href="ember-roast#board">The board</a><a href="ember-roast#beans">Beans</a><a href="ember-roast-subscribe" aria-current="page">Subscribe</a><a href="ember-roast-brew">Brew guide</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="ember-roast">Home</a><a href="ember-roast-cafe">Caf&#233;</a><a href="ember-roast-shop">Shop</a><a href="ember-roast-origins">Origins</a><a href="ember-roast-subscribe" aria-current="page">Subscribe</a><a href="ember-roast-brew">Brew guide</a><a href="ember-roast-story">Our story</a></nav>
   <div class="hd-r"><a class="bagbtn" href="ember-roast#board">Order pickup</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><span>Menu</span></button></div>
 </header>
 <div class="mnav" id="mnav" aria-label="Menu">
   <div class="mtop"><a class="logo" href="ember-roast"><i></i><b>Ember Roast</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
-  <nav><a href="ember-roast">Home<span>01</span></a><a href="ember-roast#board">The board<span>02</span></a><a href="ember-roast#beans">Beans<span>03</span></a><a href="ember-roast-subscribe" aria-current="page">Subscribe<span>04</span></a><a href="ember-roast-brew">Brew guide<span>05</span></a><a href="ember-roast#visit">Visit<span>06</span></a></nav>
+  <nav><a href="ember-roast">Home<span>01</span></a><a href="ember-roast-cafe">Caf&#233;<span>02</span></a><a href="ember-roast-shop">Shop<span>03</span></a><a href="ember-roast-origins">Origins<span>04</span></a><a href="ember-roast-subscribe" aria-current="page">Subscribe<span>05</span></a><a href="ember-roast-brew">Brew guide<span>06</span></a><a href="ember-roast-story">Our story<span>07</span></a></nav>
   <a class="btn dk" href="ember-roast#board">Order pickup</a>
 </div>
 
@@ -308,7 +314,7 @@ h1 em{font-style:normal;color:var(--cherry);display:block}
       <div><h4>Ember Roast</h4><p style="max-width:340px">A coffee bar and roaster on Ossington Avenue. Espresso, slow bar, a few good pastries and beans to take home.</p></div>
       <div><h4>Visit</h4><p>214 Ossington Ave<br>Toronto, ON</p></div>
       <div><h4>Hours</h4><p>Weekdays 7 to 5<br>Weekends 8 to 5</p></div>
-      <div><h4>Pages</h4><a href="ember-roast">Home</a><a href="ember-roast-subscribe" aria-current="page">Subscribe</a><a href="ember-roast-brew">Brew guide</a><a href="ember-roast#visit">Visit</a></div>
+      <div><h4>Pages</h4><a href="ember-roast">Home</a><a href="ember-roast-cafe">Caf&#233;</a><a href="ember-roast-shop">Shop</a><a href="ember-roast-origins">Origins</a><a href="ember-roast-subscribe" aria-current="page">Subscribe</a><a href="ember-roast-brew">Brew guide</a><a href="ember-roast-story">Our story</a><a href="mailto:hello@emberroast.ca">hello@emberroast.ca</a></div>
     </div>
     <div class="fbig" aria-hidden="true">Ember <em>Roast</em></div>
     <div class="base"><span>&#169; Ember Roast, Toronto</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
