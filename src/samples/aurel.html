@@ -68,6 +68,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:300}
 .nz::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 0 3px rgba(255,90,60,.25)}
 .nz .j{display:flex;gap:8px;align-items:center}
 .nz.gone{visibility:hidden}
+.nz.clash,.cue.notag .tag{display:none}
 
 .hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 4px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
 .h1{position:relative;font-family:var(--disp);font-weight:700;font-size:clamp(52px,8.6vw,150px);line-height:.98;letter-spacing:0;color:var(--bone)}
@@ -630,6 +631,14 @@ function heroGeo() {
     noiseEls.forEach((n, i) => { const pos = [[.04, .135], [.5, .19], [.62, .5], [.04, .5], [2, 2], [2, 2]][i]; n.x = pos[0] * W; n.y = pos[1] * H; n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px'; });
   }
   cue.style.left = C[0] + 'px'; cue.style.top = C[1] + 'px'; const rr = .135 * diag; if (phone()) { cue.style.setProperty('--ty', (rr + 18) + 'px'); cue.style.setProperty('--tx', '-50%'); cue.style.setProperty('--tl', '0px'); } else { cue.style.setProperty('--ty', '-6px'); cue.style.setProperty('--tx', '0%'); cue.style.setProperty('--tl', (rr + 26) + 'px'); }
+  // smaller windows: a label that would sit on the headline, the copy, the top line or another label stays hidden
+  const boxes = el => { const rg = document.createRange(); rg.selectNodeContents(el); return [...rg.getClientRects()].filter(r => r.width > 2 && r.height > 2); };
+  const avoid = [...boxes(h1), ...boxes($('.hside')), ...$$('.hmeta span').flatMap(boxes)];
+  const near = (r, a) => r.left < a.right + 10 && r.right > a.left - 10 && r.top < a.bottom + 10 && r.bottom > a.top - 10;
+  for (const n of noiseEls) n.el.classList.remove('clash');
+  const tag = $('.tag', cue); cue.classList.remove('notag');
+  for (const n of noiseEls) { const r = n.el.getBoundingClientRect(); if (!r.width) continue; if (avoid.some(a => near(r, a))) n.el.classList.add('clash'); else avoid.push(r); }
+  if (avoid.some(a => near(tag.getBoundingClientRect(), a))) cue.classList.add('notag');
   hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - vh) * .74);
 }
 hero.__refreshStop = () => { hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - innerHeight) * .74); };

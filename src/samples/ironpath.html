@@ -72,6 +72,7 @@ button{cursor:pointer;background:none;border:0}
 @keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 .ret .tag{position:absolute;left:62px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:var(--trace);padding:3px 7px;border-radius:3px}
 .ret.flip .tag{left:auto;right:62px}
+.ret.notag .tag{display:none}
 .vig{position:absolute;left:0;top:0;width:100vw;height:100vh;z-index:1;pointer-events:none;background:linear-gradient(180deg, rgba(10,11,13,.0) 0%, rgba(10,11,13,0) 55%, rgba(10,11,13,.75) 100%), radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(10,11,13,.6))}
 .hud{position:absolute;pointer-events:none;color:rgba(235,231,222,.78)}
 .hud-tl{left:var(--gut);top:96px}
@@ -303,6 +304,9 @@ footer{background:var(--ink);color:var(--chalk);padding:clamp(70px, 9vw, 120px) 
 /* reveal */
 .vphoto.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
 .vphoto.rv.in{opacity:1;transform:none}
+
+/* smaller computer windows: a little more room between the hero copy and the panel for the bar path */
+@media (min-width: 861px) and (max-width: 1000px){.hcopy p{max-width:380px}.panel{width:max(300px, 30vw)}.panel .top>span{white-space:nowrap}.reads b{font-size:19px}}
 
 /* ---------- phone ---------- */
 @media (max-width: 860px){
@@ -738,7 +742,19 @@ function heroGeo() {
     barY = Math.min(H * .655, $('#hcopy').getBoundingClientRect().top - pr.top - 34);
     s = Math.max(W * 1.18 / iw, (H * .34) / (.55 * ih)); oy = barY - .69 * ih * s;
     ox = W / 2 - .52 * iw * s;
-  } else { s = Math.max(W / iw, (H * .98) / ih); ox = W * .39 - .262 * iw * s; oy = H * .07; if (oy + ih * s < H) oy = H - ih * s; }
+  } else {
+    s = Math.max(W / iw, (H * .98) / ih);
+    // smaller windows: the bar sits in the gap between the copy and the panel, never on the text (its tag only shows when it fits)
+    let hx = W * .39, tagOff = false;
+    if (W > 860) {
+      const pr = pin.getBoundingClientRect(), cr = $('#hcopy').getBoundingClientRect(), pl = $('#panel').getBoundingClientRect().left - pr.left;
+      const lo = cr.right - pr.left + 44;
+      if (hx < lo) hx = Math.max(Math.min(lo, pl - 44), hx);
+      tagOff = hx + 62 + 112 > pl;
+    }
+    ret.classList.toggle('notag', tagOff);
+    ox = hx - .262 * iw * s; oy = H * .07; if (oy + ih * s < H) oy = H - ih * s;
+  }
   Object.assign(cam.style, { width: iw * s + 'px', height: ih * s + 'px', transform: `translate3d(${ox}px,${oy}px,0)` });
   Object.assign($('#vig').style, { left: -ox + 'px', top: -oy + 'px', width: W + 'px', height: H + 'px' });
   // tracked point (image fractions): desktop the right plate hub, phone the lifter's right hand on the bar

@@ -692,10 +692,21 @@ def build(preview=False, theme="royal"):
         f.write_text(add_credit(f.read_text()))
     # every demo (our own sample sites) gets a small "Portfolio" back button, bottom left, on computers and phones (Ryder, Dec 9)
     back = ('<a class="zs-back" href="/portfolio#every" aria-label="Back to the Ziman Sites portfolio">&larr; Portfolio</a>'
-            '<style>.zs-back{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;'
-            'display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;background:rgba(10,12,16,.82);color:#fff!important;'
-            'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-decoration:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 8px 24px -8px rgba(0,0,0,.6);cursor:pointer}'
-            '.zs-back:hover{background:#000}@media print{.zs-back{display:none}}</style>')
+            '<style>.zs-back{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;'
+            'display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:99px;background:rgba(10,12,16,.82);color:#fff!important;'
+            'font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-decoration:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 8px 24px -8px rgba(0,0,0,.6);cursor:pointer;transition:opacity .2s,visibility .2s}'
+            '.zs-back.zs-hide{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.zs-back{transition:none}}'
+            '.zs-back:hover{background:#000}@media print{.zs-back{display:none}}</style>'
+            # it steps out of the way (Dec 9: it covered CTAs in smaller windows): hidden while a button, link, field or text is under it
+            '<script>(function(){var b=document.querySelector(".zs-back");if(!b||!document.elementsFromPoint)return;var q=0;'
+            'function hit(r){var x,y,i,j,e,s,n,k,t,c;for(i=0;i<4;i++)for(j=0;j<3;j++){x=r.left+2+(r.width-4)*i/3;y=r.top+2+(r.height-4)*j/2;'
+            's=document.elementsFromPoint(x,y);for(k=0;k<s.length;k++){e=s[k];if(e===b||b.contains(e))continue;'
+            'if(e.closest("a,button,input,select,textarea,label,[role=button]"))return 1;'
+            'for(n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){t=document.createRange();t.selectNodeContents(n);'
+            'for(c of t.getClientRects())if(c.right>r.left&&c.left<r.right&&c.bottom>r.top&&c.top<r.bottom)return 1}}}return 0}'
+            'function u(){q=0;var r=b.getBoundingClientRect();b.classList.toggle("zs-hide",!!hit(r))}'
+            'function s(){if(!q){q=1;requestAnimationFrame(u)}}addEventListener("scroll",s,{passive:true});addEventListener("resize",s);'
+            'addEventListener("load",s);setInterval(s,700);s()})();</script>')
     demos = [f for f in (out_dir / "samples").glob("*.html") if not f.stem.startswith("zs-") and f.stem != "joule-legal"]
     demos += [f for f in (out_dir / "newsamples").glob("*.html")]
     # phones: the address bar sliding in and out changes the window height mid-scroll, which made every demo's opening
