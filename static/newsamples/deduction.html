@@ -64,8 +64,7 @@ mark{background:none;color:inherit}
 .run::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:1.5px solid var(--marker);animation:runp 2s ease-out infinite}
 @keyframes runp{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.18);opacity:0}}
 .code{position:relative;font-family:var(--mono);font-size:clamp(14px, 1.68vw, 25px);line-height:1.72;white-space:pre-wrap;color:var(--paper);counter-reset:ln}
-.code .l{display:block;position:relative;padding-left:calc(var(--i,0) * 2ch + 2ch);text-indent:-2ch;animation:linein .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0) * 110ms + 150ms)}
-@keyframes linein{from{opacity:0;transform:translateX(-18px)}}
+.code .l{display:block;position:relative;padding-left:calc(var(--i,0) * 2ch + 2ch);text-indent:-2ch}
 .dots{position:absolute;inset:0;background-image:radial-gradient(circle, rgba(22,21,29,.13) 1px, transparent 1.3px);background-size:26px 26px;background-position:13px 13px;pointer-events:none}
 .code .n{position:absolute;left:-3.4ch;top:0;width:2ch;text-align:right;color:#5d5a68;text-indent:0;font-size:.72em;line-height:2.39}
 .code .tag{color:#b49cff}
@@ -73,7 +72,7 @@ mark{background:none;color:inherit}
 .code .st{color:#6fdcaa}
 .code .l,.code .tag,.code .at,.code .st,.code .n{transition:color .3s}
 .code .l.light{color:var(--ink)}.code .l.light .tag{color:var(--tag)}.code .l.light .at{color:var(--attr)}.code .l.light .st{color:var(--str)}.code .l.light .n{color:var(--cm)}
-.pane{transform-origin:50% 0;transition:box-shadow .4s}
+.pane{transform-origin:50% 0;will-change:transform}
 .pane.go{box-shadow:0 0 0 1px rgba(22,21,29,.9)}
 .code .w{display:inline-block;text-indent:0;will-change:transform}
 .code .caret{display:inline-block;width:.55ch;height:1.05em;background:var(--marker);vertical-align:-.15em;margin-left:2px;animation:caret 1s steps(2) infinite}
@@ -104,7 +103,8 @@ mark{background:none;color:inherit}
 .ofig .cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,254,251,.94);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35}
 .ofig .cap code{font-family:var(--mono);font-size:12px;background:var(--marker);padding:3px 7px;border-radius:6px;white-space:nowrap}
 .ofig .stamp{position:absolute;right:-14px;top:24px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:999px;transform:rotate(4deg)}
-.fadein{opacity:0}
+.fadein{visibility:hidden}
+.fadein.on{visibility:visible}
 .hhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .hhint i{display:inline-block;width:1px;height:22px;background:var(--ink);opacity:.3;position:relative;overflow:hidden}
 
@@ -115,7 +115,8 @@ mark{background:none;color:inherit}
 .bhead{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
 .bhead h2{font-family:var(--disp);font-weight:350;font-size:clamp(38px, 4.6vw, 74px);line-height:1;letter-spacing:0}
 .bhead h2 em{font-style:italic}
-.bhead h2 .hl::before{opacity:.95}
+.bhead h2 .hl::before{opacity:1;top:.1em;bottom:-.02em}
+.apply h2 .hl::before{top:.1em;bottom:-.02em}
 .bhead h2 .hl{color:var(--ink)}
 .steps{display:flex;gap:6px}
 .steps button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px 10px;border-radius:12px;background:var(--ink2);min-width:118px;text-align:left;transition:background .3s, color .3s}
@@ -130,19 +131,17 @@ mark{background:none;color:inherit}
 .ecode{flex:1;padding:18px 18px 18px 54px;font-family:var(--mono);font-size:clamp(13px, 1.05vw, 15.5px);line-height:1.75;white-space:pre-wrap;position:relative;overflow:hidden}
 .ecode .l{display:block;position:relative;padding-left:calc(var(--i,0) * 2ch)}
 .ecode .l::before{content:attr(data-n);position:absolute;left:-40px;width:26px;text-align:right;color:#5d5a68}
-.ecode .l.new{animation:typein .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 70ms)}
 .ecode .l.new::after{content:"";position:absolute;left:-54px;top:0;bottom:0;width:3px;background:var(--marker)}
-@keyframes typein{from{opacity:0;transform:translateX(-14px)}}
 .ecode .tg{color:#b49cff}.ecode .at{color:#ff9a6b}.ecode .st{color:#6fdcaa}.ecode .kw{color:#ffe14a}.ecode .cm{color:#77737f;font-style:italic}
 .preview{background:var(--paper);color:var(--ink)}
 .pbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--paper2)}
 .pbar .url{flex:1;background:var(--card);border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbar .url b{font-weight:400;color:var(--ink)}
-.pbar .live{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--ink);color:var(--paper);opacity:0;transition:opacity .4s}
-.pbar .live.on{opacity:1;background:var(--str)}
+.pbar .live{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--ink);color:var(--paper);visibility:hidden}
+.pbar .live.on{visibility:visible;background:var(--str)}
 .pbody{flex:1;position:relative;padding:clamp(18px, 3vw, 44px);overflow:hidden}
-.pv{position:absolute;inset:clamp(18px, 3vw, 44px);opacity:0;transform:translateY(16px);transition:opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1)}
-.pv.on{opacity:1;transform:none}
+.pv{position:absolute;inset:clamp(18px, 3vw, 44px);visibility:hidden}
+.pv.on{visibility:visible}
 .pv h3{font-size:34px;font-weight:700;font-family:'Times New Roman', serif;margin-bottom:6px}
 .pv p{font-family:'Times New Roman', serif;font-size:18px}
 .pv.s2 h3,.pv.s3 h3,.pv.s4 h3{font-family:var(--disp);font-weight:400;font-style:italic;font-size:clamp(38px, 4vw, 60px);color:#d9482b;line-height:1;margin-bottom:12px}
@@ -173,8 +172,8 @@ section{position:relative}
 .course{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:22px 22px 22px;display:flex;flex-direction:column;min-height:470px;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s}
 .course:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(22,21,29,.35)}
 .course.pick{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-.course .pk{position:absolute;top:-12px;right:18px;background:var(--marker);font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s, transform .3s}
-.course.pick .pk{opacity:1;transform:none}
+.course .pk{position:absolute;top:-12px;right:18px;background:var(--marker);font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;visibility:hidden}
+.course.pick .pk{visibility:visible}
 .course .lang{font-family:var(--mono);font-size:12.5px;display:flex;justify-content:space-between;color:var(--mute);margin-bottom:28px}
 .course .lang b{font-weight:400;color:var(--c)}
 .course h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px, 2.5vw, 40px);line-height:1.02;letter-spacing:0;margin-bottom:14px}
@@ -292,10 +291,10 @@ section{position:relative}
 .aform .bad{border-color:var(--attr)}
 .aform .btn{width:100%;justify-content:space-between;margin-top:18px}
 .aform .fine{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
-.console{position:absolute;inset:0;background:var(--ink2);color:var(--paper);padding:clamp(22px, 3vw, 40px);font-family:var(--mono);font-size:14.5px;line-height:1.8;opacity:0;pointer-events:none;transition:opacity .4s;display:flex;flex-direction:column}
-.aform.sent .console{opacity:1;pointer-events:auto}
-.console .ln{opacity:0;transform:translateY(6px);transition:opacity .35s, transform .35s}
-.console .ln.on{opacity:1;transform:none}
+.console{position:absolute;inset:0;background:var(--ink2);color:var(--paper);padding:clamp(22px, 3vw, 40px);font-family:var(--mono);font-size:14.5px;line-height:1.8;visibility:hidden;pointer-events:none;display:flex;flex-direction:column}
+.aform.sent .console{visibility:visible;pointer-events:auto}
+.console .ln{visibility:hidden}
+.console .ln.on{visibility:visible}
 .console .p{color:#77737f}
 .console .ok{color:#6fdcaa}
 .console .y{color:var(--marker)}
@@ -315,8 +314,6 @@ footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:h
 .bigw .hl::before{top:.36em;bottom:.12em}
 .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px;margin-top:22px;font-size:13px;color:var(--mute)}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
 
 /* ---------- phone ---------- */
 @media (max-width: 860px){
@@ -343,7 +340,7 @@ footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:h
   .ofig .cap{left:10px;right:10px;bottom:10px;font-size:13px;padding:9px 10px}
   .hhint{bottom:14px}
   .build{height:460vh}
-  .bwrap{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr);padding:70px 16px 16px;gap:10px}
+  .bwrap{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);padding:70px 16px 16px;gap:10px}
   .bhead{flex-direction:column;align-items:flex-start;gap:12px}
   .bhead h2{font-size:34px}
   .steps{width:100%}
@@ -372,11 +369,10 @@ footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:h
   .foot > div:first-child{grid-column:1 / -1}
 }
 @media (prefers-reduced-motion: reduce){
-  .rv{opacity:1;transform:none}
   .run::after,.code .caret{animation:none}
 }
 .rm .hero{height:auto}.rm .hero .pin{position:relative;height:auto;min-height:calc(var(--vh,1vh)*100);overflow:visible}
-.rm .src{display:none}.rm .out{position:relative;padding-top:110px;padding-bottom:60px}.rm .fadein{opacity:1}
+.rm .src{display:none}.rm .out{position:relative;padding-top:110px;padding-bottom:60px}.rm .fadein{visibility:visible}
 .rm .build{height:auto}.rm .build .pin{position:relative;height:calc(var(--vh,1vh)*100 + 100px)}
 </style>
 </head>
@@ -412,7 +408,7 @@ footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:h
         <div class="octa"><a class="obtn" id="obtn" href="#apply"><span class="bg" id="obg"></span><span data-b="a">Apply for March</span><span class="ar fadein" aria-hidden="true">→</span></a><a class="olink fadein" href="#courses">See the courses</a></div>
       </div>
       <figure class="ofig" id="ofig">
-        <div class="frame" id="frame"><img id="fimg" src="/newsamples/img/deduction/window.webp" width="1000" height="1500" alt="A student leaning over a laptop by a sunlit window, working through an exercise"></div>
+        <div class="frame" id="frame"><img id="fimg" src="/newsamples/img/deduction/window.webp" width="1600" height="2400" alt="A student leaning over a laptop by a sunlit window, working through an exercise"></div>
         <span class="stamp fadein">week-three.jpg</span>
         <figcaption class="cap fadein"><code>Week 3</code><span>The Thursday most people put their first page on the internet.</span></figcaption>
       </figure>
@@ -515,11 +511,11 @@ footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:h
     </div>
   </div>
   <div class="reel" id="reel">
-    <figure class="f1"><div class="im"><img src="/newsamples/img/deduction/cohort.webp" width="1200" height="800" alt="A group of students working on laptops around a wooden table" loading="lazy"></div><figcaption><b>18:40</b>Everyone opens the same file</figcaption></figure>
-    <figure class="f2"><div class="im"><img src="/newsamples/img/deduction/plants.webp" width="720" height="1080" alt="A student with a laptop sitting in striped sunlight between plants" loading="lazy"></div><figcaption><b>Homework</b>Thirty minutes, twice a week</figcaption></figure>
-    <figure class="f3"><div class="im"><img src="/newsamples/img/deduction/mentor.webp" width="900" height="600" alt="Two people at monitors going through code together" loading="lazy"></div><figcaption><b>19:55</b>A mentor pulls up a chair</figcaption></figure>
-    <figure class="f4"><div class="im"><img src="/newsamples/img/deduction/cafe.webp" width="900" height="600" alt="A student in headphones working on a laptop covered in stickers in a cafe" loading="lazy"></div><figcaption><b>Saturday</b>Open lab, coffee on us</figcaption></figure>
-    <figure class="f5"><div class="im"><img src="/newsamples/img/deduction/late.webp" width="1200" height="900" alt="A lone student working late at a table in a warmly lit room" loading="lazy" style="object-position:70% 50%"></div><figcaption><b>21:00</b>The room stays open till ten</figcaption></figure>
+    <figure class="f1"><div class="im"><img src="/newsamples/img/deduction/cohort.webp" width="1400" height="934" alt="A group of students working on laptops around a wooden table" loading="lazy"></div><figcaption><b>18:40</b>Everyone opens the same file</figcaption></figure>
+    <figure class="f2"><div class="im"><img src="/newsamples/img/deduction/plants.webp" width="860" height="1290" alt="A student with a laptop sitting in striped sunlight between plants" loading="lazy"></div><figcaption><b>Homework</b>Thirty minutes, twice a week</figcaption></figure>
+    <figure class="f3"><div class="im"><img src="/newsamples/img/deduction/mentor.webp" width="1300" height="867" alt="Two people at monitors going through code together" loading="lazy"></div><figcaption><b>19:55</b>A mentor pulls up a chair</figcaption></figure>
+    <figure class="f4"><div class="im"><img src="/newsamples/img/deduction/cafe.webp" width="1100" height="733" alt="A student in headphones working on a laptop covered in stickers in a cafe" loading="lazy"></div><figcaption><b>Saturday</b>Open lab, coffee on us</figcaption></figure>
+    <figure class="f5"><div class="im"><img src="/newsamples/img/deduction/late.webp" width="1640" height="1230" alt="A lone student working late at a table in a warmly lit room" loading="lazy" style="object-position:70% 50%"></div><figcaption><b>21:00</b>The room stays open till ten</figcaption></figure>
   </div>
   <div class="wrap">
     <div class="facts">
@@ -709,8 +705,9 @@ let HG = { boxImg: null, boxA: null, f: null, a: null };
 const rel = (r, base) => ({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
 function heroGeo() {
   // reset transforms, then measure every pair once
-  pairs.forEach(pr => { pr.s.style.transform = ''; pr.o.style.transform = ''; });
+  pairs.forEach(pr => { pr.s.style.transform = ''; pr.o.style.transform = ''; pr.o.__tr = pr.s.__tr = undefined; });
   frame_.style.transform = ''; fimg.style.transform = ''; obg.style.transform = '';
+  [frame_, fimg, obg, pane].forEach(e => e.__tr = undefined);
   src.style.transform = ''; src.style.opacity = '';
   const base = pin.getBoundingClientRect();
   const n = pairs.length;
@@ -723,7 +720,7 @@ function heroGeo() {
     pr.t1 = pr.t0 + (pr.b === 'h' ? .26 : .2);
     pr.arc = pr.b === 'h' ? -40 : -14;
   });
-  pane.style.transform = ''; const pr0 = pane.getBoundingClientRect(); HG.paneH = pr0.height;
+  pane.style.transform = ''; pane.__tr = undefined; const pr0 = pane.getBoundingClientRect(); HG.paneH = pr0.height;
   HG.lines = codeLines.map(l => { const r = l.getBoundingClientRect(); return r.top - pr0.top + r.height * .5; });
   HG.boxImg = rel(imgtok.getBoundingClientRect(), base); HG.f = rel(frame_.getBoundingClientRect(), base);
   HG.boxA = rel(atok.getBoundingClientRect(), base); HG.a = rel(obg.getBoundingClientRect(), base);
@@ -735,50 +732,49 @@ function morphBox(el, from, to, t) {
   // element sits at "to"; at t=0 it covers "from"
   const sx = from.w / to.w + (1 - from.w / to.w) * t, sy = from.h / to.h + (1 - from.h / to.h) * t;
   const x = (from.x - to.x) * (1 - t), y = (from.y - to.y) * (1 - t);
-  el.style.transform = `translate3d(${x}px,${y}px,0) scale(${sx},${sy})`;
+  const v = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+  if (el.__tr !== v) { el.__tr = v; el.style.transform = v; }
   return [sx, sy];
 }
 let lastLive = null, lastGo = null; const code = $('#code'), codeLines = $$('#code .l'), litL = codeLines.map(() => null);
+const vis = (el, on) => { if (el.__on !== on) { el.__on = on; el.style.visibility = on ? '' : 'hidden'; } };
+const setTr = (el, v) => { if (el.__tr !== v) { el.__tr = v; el.style.transform = v; } };
+const setOp = (el, v) => { v = Math.round(v * 100) / 100; if (el.__op !== v) { el.__op = v; el.style.opacity = v; } };
 function heroRender(p) {
   for (const pr of pairs) {
-    const t = eio(seg(p, pr.t0, pr.t1)), arc = Math.sin(Math.PI * t) * pr.arc;
-    // output word: starts on top of its source word at source size, flies home
+    const raw = seg(p, pr.t0, pr.t1), t = eio(raw), arc = Math.sin(Math.PI * t) * pr.arc;
+    // one copy of each word is ever visible, always at full strength: the code word until it sets off,
+    // then the page word, which starts exactly on top of it at code size and flies home
+    const moving = raw > 0;
+    vis(pr.s, !moving); vis(pr.o, moving);
+    if (!moving) continue;
     const k = pr.k + (1 - pr.k) * t;
     const ox = (pr.S.x - pr.O.x) * (1 - t), oy = (pr.S.y - pr.O.y) * (1 - t) + arc;
-    pr.o.style.transform = `translate3d(${ox}px,${oy}px,0) scale(${k})`;
-    pr.o.style.opacity = seg(t, .12, .5);
-    // source word: same path, opposite direction
-    const ks = 1 + (1 / pr.k - 1) * t;
-    const sx = (pr.O.x - pr.S.x) * t, sy = (pr.O.y - pr.S.y) * t + arc;
-    pr.s.style.transform = `translate3d(${sx}px,${sy}px,0) scale(${ks})`;
-    pr.s.style.opacity = 1 - seg(t, .02, .34);
+    setTr(pr.o, raw >= 1 ? 'none' : `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${k.toFixed(4)})`);
   }
-  const tg = seg(p, .03, .22);
-  tagEls.forEach(e => e.style.opacity = 1 - tg);
+  const tagsOn = p < .1;
+  if (tagsOn !== HG.tagsOn) { HG.tagsOn = tagsOn; tagEls.forEach(e => e.style.visibility = tagsOn ? '' : 'hidden'); }
   // the <img> tag opens into the photograph
   const ti = eio(seg(p, .34, .68));
   const [fx, fy] = morphBox(frame_, HG.boxImg, HG.f, ti);
-  fimg.style.transform = `scale(${1 / fx},${1 / fy}) scale(${1.25 - .25 * ti})`;
-  frame_.style.opacity = seg(p, .32, .4);
-  imgtok.style.opacity = 1 - seg(p, .32, .4);
+  setTr(fimg, `scale(${(1 / fx).toFixed(4)},${(1 / fy).toFixed(4)}) scale(${(1.25 - .25 * ti).toFixed(4)})`);
+  setOp(frame_, seg(p, .32, .4));
+  vis(imgtok, p < .36);
   // the <a> tag becomes the button
   const ta = eio(seg(p, .42, .66));
   morphBox(obg, HG.boxA, HG.a, ta);
-  obg.style.opacity = seg(p, .4, .48);
-  atok.style.opacity = 1 - seg(p, .4, .48);
-  // editor pane dissolves
+  setOp(obg, seg(p, .4, .48));
+  vis(atok, p < .44);
   // the dark editor rolls up like a blind; the code is left on paper in light colours
   const pf = eio(seg(p, .02, .13)), edge = HG.paneH * (1 - pf);
-  pane.style.transform = `scaleY(${1 - pf})`; pane.style.opacity = 1 - seg(p, .11, .14);
+  setTr(pane, `scaleY(${(1 - pf).toFixed(4)})`); vis(pane, pf < .999);
   const go = p > .01; if (go !== lastGo) { pane.classList.toggle('go', go); lastGo = go; }
   codeLines.forEach((l, i) => { const on = edge < HG.lines[i]; if (on !== litL[i]) { l.classList.toggle('light', on); litL[i] = on; } });
-  dots.style.opacity = 1 - seg(p, .3, .6);
-  tabs.style.opacity = 1 - seg(p, .01, .07);
-  hhint.style.opacity = 1 - seg(p, .02, .12);
+  setOp(dots, 1 - seg(p, .3, .6));
+  vis(tabs, p < .02); vis(hhint, p < .02);
   // the highlighter goes over "learn this."
-  mk.style.setProperty('--s', eo(seg(p, .62, .78)));
-  const f = seg(p, .64, .8);
-  fades.forEach(e => { e.style.opacity = f; });
+  const ms = Math.round(eo(seg(p, .62, .78)) * 1000) / 1000; if (ms !== HG.ms) { HG.ms = ms; mk.style.setProperty('--s', ms); }
+  const fon = p >= .64; if (fon !== HG.fon) { HG.fon = fon; fades.forEach(e => e.classList.toggle('on', fon)); }
   const live = p > .74; if (live !== lastLive) { out.classList.toggle('live', live); lastLive = live; }
 }
 addStage(hero, heroRender, heroGeo);
@@ -893,8 +889,7 @@ function fixPad() { const cs = getComputedStyle(bigw.parentElement); return pars
 function fitBig2() { bigw.style.fontSize = '100px'; const w = bigw.offsetWidth; bigw.style.fontSize = (100 * (bigw.parentElement.clientWidth - fixPad()) * .99 / w) + 'px'; }
 
 /* ---------- reveal ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('.rv').forEach(el => io.observe(el));
+
 
 function all() { fitBig2(); navMeasure(); measure(); navUpdate(); }
 let roT = 0;

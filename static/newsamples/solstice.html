@@ -11,8 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/newsamples/img/solstice/hero.webp" media="(min-width: 700px)">
-<link rel="preload" as="image" href="/newsamples/img/solstice/hero-m.webp" media="(max-width: 699px)">
+<link rel="preload" as="image" href="/newsamples/img/solstice/hero.webp">
 <style>
 :root{
   --sun:#ffb020; --ember:#ff6a1a; --mag:#ff2e88; --vio:#6b2bd9; --plum:#2a0b48; --night:#12061f; --ink:#0b0414;
@@ -61,6 +60,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .layer{position:absolute;inset:0;width:100%;height:100%}
 .hero .bgimg{object-fit:cover;object-position:50% 40%}
 .hero canvas{display:block}
+.hero .grade{opacity:0}
+.psun{position:absolute;inset:0;pointer-events:none;display:none;overflow:hidden}
+.psun .stars{position:absolute;left:0;top:0;width:100%;height:58%;opacity:0}
+.psun .beams{position:absolute;inset:0;opacity:0}
+.psun .beams i{position:absolute;bottom:-4%;width:120px;margin-left:-60px;height:115%;transform-origin:50% 100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23f28cff' stop-opacity='.55'/%3E%3Cstop offset='.55' stop-color='%23f28cff' stop-opacity='.12'/%3E%3Cstop offset='.85' stop-color='%23f28cff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath d='M47 100H53L100 0H0Z' fill='url(%23g)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;will-change:transform}
+.psun .beams i:nth-child(1){left:20%}
+.psun .beams i:nth-child(2){left:50%}
+.psun .beams i:nth-child(3){left:80%}
+.psun .sun{position:absolute;left:66%;top:20%;width:0;height:0}
+.psun .sun b,.psun .sun i{position:absolute;border-radius:50%;display:block}
+.psun .sun i{width:820px;height:820px;left:-410px;top:-410px;background:radial-gradient(circle,rgba(255,214,140,.62) 0,rgba(255,160,80,.34) 12%,rgba(255,120,70,.14) 30%,rgba(255,110,90,.05) 48%,rgba(255,110,90,0) 66%)}
+.psun .sun b{width:128px;height:128px;left:-64px;top:-64px;background:linear-gradient(#fff6c8,#ffd27a 45%,#ff8a3d 80%,#ff6a3a)}
 .hero .crowd{object-fit:cover;object-position:50% 40%;pointer-events:none}
 .word{position:absolute;left:0;right:0;top:19%;display:flex;justify-content:center;will-change:transform}
 .word span{display:block;font-family:var(--disp);color:var(--cream);line-height:1;letter-spacing:0;white-space:nowrap;text-transform:uppercase;text-shadow:0 0 60px rgba(255,90,60,.25)}
@@ -68,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .top{position:absolute;top:84px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px;color:var(--cream)}
 .hero .top p{max-width:34ch;line-height:1.7}
 .hero .top p:last-child{text-align:right}
-.heads{position:absolute;left:0;right:0;top:67%;display:flex;justify-content:center;gap:clamp(16px,3vw,48px);flex-wrap:wrap;padding:0 var(--pad);opacity:0}
+.heads{position:absolute;left:0;right:0;top:67%;display:flex;justify-content:center;gap:clamp(16px,3vw,48px);flex-wrap:wrap;padding:0 var(--pad)}
 .heads span{font-family:var(--disp);font-size:clamp(26px,3.3vw,54px);line-height:1.1;color:var(--cream)}
 .heads em{font-style:normal;color:var(--sun)}
 .hero .bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
@@ -83,8 +94,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .intro{position:relative;padding:clamp(90px,14vw,190px) var(--pad) clamp(80px,10vw,140px);background:linear-gradient(#2a0b48 0%, #1d0836 100%)}
 .intro .lab{display:flex;justify-content:space-between;margin-bottom:34px;color:var(--dim)}
 .say{font-family:var(--body);font-weight:800;font-size:clamp(30px,4.6vw,70px);line-height:1.08;letter-spacing:0;max-width:22ch}
-.say .w{opacity:.18;transition:opacity .35s}
-.say .w.on{opacity:1}
 .say .pic{display:inline-block;height:.82em;width:1.7em;border-radius:99px;overflow:hidden;vertical-align:-.1em;margin:0 .06em;background:#40104a}
 .say .pic img{width:100%;height:100%;object-fit:cover}
 .say em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -260,6 +269,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   .hero .top p:last-child{display:none}
   .hero .top p{font-size:10.5px;max-width:30ch}
   .word{top:15.5%;flex-direction:column;align-items:center}
+  .psun{display:block}
   .word .l1{display:none}
   .word .l2{display:block;text-align:center;line-height:.94}
   .heads{top:auto;bottom:182px;flex-direction:column;align-items:center;gap:2px}
@@ -301,8 +311,6 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   .hero{height:auto}.hero .pin{position:relative}
   .sched{height:auto}.sched .pin{position:relative;height:auto}
   .track{flex-direction:column}
-  .heads{opacity:1}
-  .say .w{opacity:1}
   .scrollcue i{animation:none}
   *{transition:none!important}
 }
@@ -324,10 +332,13 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
 <main id="top">
 <section class="hero" id="hero" aria-label="Solstice 2027">
   <div class="pin">
-    <img class="layer bgimg" id="heroimg" src="/newsamples/img/solstice/hero.webp" srcset="/newsamples/img/solstice/hero-m.webp 1100w, /newsamples/img/solstice/hero.webp 2000w" sizes="(max-width: 699px) 220vw, 100vw" alt="" width="2000" height="1334">
+    <img class="layer bgimg" id="heroimg" src="/newsamples/img/solstice/hero.webp" alt="" width="2400" height="1601" fetchpriority="high">
+    <img class="layer bgimg grade" id="gmag" src="/newsamples/img/solstice/hero-mag.webp" alt="" width="2400" height="1601">
+    <img class="layer bgimg grade" id="gvio" src="/newsamples/img/solstice/hero-vio.webp" alt="" width="2400" height="1601">
     <canvas class="layer" id="sky" aria-hidden="true"></canvas>
+    <div class="psun" id="psun" aria-hidden="true"><canvas class="stars" id="pstars"></canvas><div class="beams" id="pbeams"><i></i><i></i><i></i></div><div class="sun" id="psunb"><i id="pglow"></i><b></b></div></div>
     <h1 class="word" id="word" aria-label="Solstice"><span class="l1" aria-hidden="true">Solstice</span><span class="l2" aria-hidden="true">Sol<br>stice</span></h1>
-    <img class="layer crowd" src="/newsamples/img/solstice/crowd.webp" srcset="/newsamples/img/solstice/crowd-m.webp 1100w, /newsamples/img/solstice/crowd.webp 2000w" sizes="(max-width: 699px) 220vw, 100vw" alt="A crowd with their hands up against a desert sunset" width="2000" height="1334">
+    <img class="layer crowd" src="/newsamples/img/solstice/crowd.webp" alt="A crowd with their hands up against a desert sunset" width="2400" height="1601">
     <div class="top mono">
       <p>Three nights / four stages / the last set ends at sunrise on the longest day</p>
       <p>Lone Mesa Dry Lake, NV<br>38.62&deg;N 116.95&deg;W</p>
@@ -345,7 +356,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
 
 <section class="intro" aria-label="About Solstice">
   <div class="lab mono"><span>01 / The idea</span><span>Sunset to sunrise, three times</span></div>
-  <p class="say" id="say">We start when the sun <span class="pic"><img src="/newsamples/img/solstice/walk.webp" alt="" loading="lazy" width="900" height="1200"></span> goes down and stop when it comes back up. Three nights on a dry lake bed <span class="pic"><img src="/newsamples/img/solstice/stars.webp" alt="" loading="lazy" width="900" height="1200"></span> under more stars than you have seen, four stages, and a closing set timed to the <em>first light of the longest day.</em> <span class="pic"><img src="/newsamples/img/solstice/dance.webp" alt="" loading="lazy" width="1400" height="933"></span></p>
+  <p class="say" id="say">We start when the sun <span class="pic"><img src="/newsamples/img/solstice/walk.webp" alt="" loading="lazy" width="600" height="800"></span> goes down and stop when it comes back up. Three nights on a dry lake bed <span class="pic"><img src="/newsamples/img/solstice/stars.webp" alt="" loading="lazy" width="1100" height="1467"></span> under more stars than you have seen, four stages, and a closing set timed to the <em>first light of the longest day.</em> <span class="pic"><img src="/newsamples/img/solstice/dance.webp" alt="" loading="lazy" width="600" height="400"></span></p>
   <div class="facts">
     <div><b>3 nights</b><span>Friday to Sunday, gates at 16:00</span></div>
     <div><b>4 stages</b><span>Sundial, Mirage, Basin, Oasis</span></div>
@@ -421,8 +432,8 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
 <section class="camp" id="camp" aria-label="Camping and travel">
   <div class="wrap">
     <div class="photos">
-      <figure class="p1"><img src="/newsamples/img/solstice/camp.webp" alt="Tents pitched on open ground at a festival" loading="lazy" width="1100" height="800"><figcaption>Camp opens Thu 12:00</figcaption></figure>
-      <figure class="p2"><img src="/newsamples/img/solstice/stars.webp" alt="Desert dunes under a starry violet sky" loading="lazy" width="900" height="1200"><figcaption>Lights out at the Basin: never</figcaption></figure>
+      <figure class="p1"><img src="/newsamples/img/solstice/camp.webp" alt="Tents pitched on open ground at a festival" loading="lazy" width="2000" height="1455"><figcaption>Camp opens Thu 12:00</figcaption></figure>
+      <figure class="p2"><img src="/newsamples/img/solstice/stars.webp" alt="Desert dunes under a starry violet sky" loading="lazy" width="1100" height="1467"><figcaption>Lights out at the Basin: never</figcaption></figure>
     </div>
     <div>
       <h2>Sleep under <em>the lake</em> of stars</h2>
@@ -547,23 +558,7 @@ track.innerHTML = DAYS.map((d, di) => {
     <ul class="list">${items.slice(0, 13).join('')}</ul></div>`;
 }).join('');
 
-/* ---------- split the manifesto into words ---------- */
 const say = $('#say');
-(function split(node) {
-  for (const n of [...node.childNodes]) {
-    if (n.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(t => {
-        if (!t) return;
-        if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
-        else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s); }
-      });
-      n.replaceWith(frag);
-    } else if (n.nodeType === 1 && n.tagName === 'EM') split(n);
-    else if (n.nodeType === 1 && n.classList.contains('pic')) n.classList.add('w');
-  }
-})(say);
-const words = [...say.querySelectorAll('.w')];
 
 /* ---------- fit text ---------- */
 const word = $('#word'), l1 = word.querySelector('.l1'), l2 = word.querySelector('.l2'), fword = $('#fword');
@@ -574,53 +569,46 @@ function fit() {
   fword.style.fontSize = '100px'; const fw = fword.offsetWidth; fword.style.fontSize = (100 * (fword.parentNode.clientWidth) / fw) * 0.985 + 'px';
 }
 
-/* ---------- WebGL sky ---------- */
-const canvas = $('#sky'), heroImg = $('#heroimg');
-let gl = null, prog, uni = {}, tex, texSize = [2000, 1334], glOK = false;
+/* ---------- sky light: the photo stays a sharp <img>; the colour grade is two pre-graded photos
+   crossfaded with opacity; desktop adds a light-only WebGL overlay (sun, rings, beams, stars),
+   phones get the same light built from CSS layers moved with transform/opacity only ---------- */
+const canvas = $('#sky'), gmag = $('#gmag'), gvio = $('#gvio');
+const beamEls = [...document.querySelectorAll('#pbeams i')];
+const psun = $('#psun'), psunb = $('#psunb'), pglow = $('#pglow'), pbeams = $('#pbeams'), pstars = $('#pstars');
+const isPhone = () => vw < 700;
+let gl = null, prog, uni = {}, glOK = false;
 function initGL() {
-  try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+  if (isPhone()) return;
+  try { gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
   if (!gl) return;
   const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision mediump float;varying vec2 v;uniform sampler2D uImg;uniform vec2 uRes,uIS,uPos,uSun;uniform float uT,uTime,uPhone;
+  const fs = `precision mediump float;varying vec2 v;uniform vec2 uRes,uSun;uniform float uT,uTime,uCell;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   void main(){
     vec2 fc=vec2(v.x,1.-v.y)*uRes;
-    float s=max(uRes.x/uIS.x,uRes.y/uIS.y);vec2 disp=uIS*s;vec2 off=(uRes-disp)*uPos;
-    vec2 iuv=(fc-off)/disp;
-    float hz=smoothstep(.3,.7,iuv.y);
-    iuv.x+=sin(iuv.y*160.+uTime*2.4)*.0016*hz;
-    vec3 c=texture2D(uImg,iuv).rgb;
-    float l=dot(c,vec3(.299,.587,.114));
     float t=uT;
-    vec3 mag=vec3(1.,.24,.58)*pow(l,.85)*1.12+vec3(.16,.0,.2)*(1.-l);
-    vec3 vio=vec3(.48,.2,.95)*pow(l,1.25)*1.05+vec3(.08,.02,.17);
-    vec3 g=mix(c,mag,smoothstep(.05,.6,t)*.9);
-    g=mix(g,vio,smoothstep(.5,1.,t));
     vec2 p=fc/uRes.y;
-    vec2 sc=vec2(uSun.x*uRes.x/uRes.y,mix(uSun.y,.9,ease(t)));
-    float d=length(p-sc);float r=uPhone>.5?.075:.09;
+    vec2 sc=vec2(uSun.x*uRes.x/uRes.y,mix(uSun.y,.9,1.-pow(1.-t,2.)));
+    float d=length(p-sc);float r=.09;
     float pulse=exp(-fract(uTime*2.0667)*5.);
     vec3 sunA=mix(vec3(1.,.95,.7),vec3(1.,.5,.2),smoothstep(-r,r,p.y-sc.y));
     vec3 sunC=mix(sunA,vec3(1.,.35,.45),t*.7);
     float glow=exp(-d*5.)*.55+exp(-d*16.)*.5+exp(-abs(p.y-sc.y)*14.)*exp(-abs(p.x-sc.x)*1.6)*.18;
     float rings=(.5+.5*sin(d*90.-uTime*5.))*exp(-d*4.5)*smoothstep(r,r+.03,d)*(.05+.07*pulse);
-    g+=(glow*(1.-t*.45)+rings)*sunC;
-    float disc=smoothstep(r,r-.004,d);
-    g=mix(g,sunC*1.04,disc);
-    vec2 cell=floor(fc/2.5);float st=h(cell);
+    vec3 add=(glow*(1.-t*.45)+rings)*sunC;
+    vec2 cell=floor(fc/uCell);float st=h(cell);
     float tw=.6+.4*sin(uTime*3.+st*60.);
-    float star=step(.9965,st)*tw*smoothstep(.35,.95,t)*smoothstep(.55,.05,iuv.y);
-    g+=vec3(1.,.95,1.)*star*.9;
+    add+=vec3(1.,.95,1.)*step(.9965,st)*tw*smoothstep(.35,.95,t)*smoothstep(.62,.1,p.y)*.9;
     float beams=0.;
     for(int i=0;i<3;i++){float fi=float(i);
       vec2 o=vec2((.2+fi*.3)*uRes.x/uRes.y,1.05);
       float a=-1.5708+(fi-1.)*.5+sin(uTime*.45+fi*2.1)*.32;
       vec2 dir=vec2(cos(a),sin(a));vec2 q=p-o;float along=dot(q,dir);float perp=abs(q.x*dir.y-q.y*dir.x);
       beams+=smoothstep(.0,.2,along)*exp(-perp/(0.012+along*.03))*exp(-along*.9);}
-    g+=vec3(.95,.55,1.)*beams*smoothstep(.3,.9,t)*.5;
-    g+=(h(fc+uTime)-.5)*.035;
-    gl_FragColor=vec4(g,1.);
-  }`.replace('ease(t)', '(1.-pow(1.-t,2.))');
+    add+=vec3(.95,.55,1.)*beams*smoothstep(.3,.9,t)*.5;
+    float disc=smoothstep(r,r-.004,d);
+    gl_FragColor=vec4(add*(1.-disc)+sunC*1.04*disc,disc);
+  }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   try {
     prog = gl.createProgram();
@@ -631,30 +619,48 @@ function initGL() {
   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ['uImg', 'uRes', 'uIS', 'uPos', 'uSun', 'uT', 'uTime', 'uPhone'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
-  tex = gl.createTexture();
-  const img = new Image();
-  img.onload = () => {
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    texSize = [img.naturalWidth, img.naturalHeight];
-    glOK = true; sizeGL(); dirty = true;
-    canvas.style.opacity = 1;
-  };
-  img.src = vw < 700 ? '/newsamples/img/solstice/hero-m.webp' : '/newsamples/img/solstice/hero.webp';
+  ['uRes', 'uSun', 'uT', 'uTime', 'uCell'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
+  glOK = true; sizeGL(); dirty = true;
+  canvas.style.opacity = 1;
 }
 canvas.style.opacity = 0; canvas.style.transition = 'opacity .6s';
+let glDpr = 1;
 function sizeGL() {
   if (!gl) return;
-  const phone = vw < 700;
-  const dpr = Math.min(devicePixelRatio || 1, phone ? 1 : 1.5) * (phone ? .75 : 1);
-  canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+  glDpr = Math.min(devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(vw * glDpr); canvas.height = Math.round(vh * glDpr);
   gl.viewport(0, 0, canvas.width, canvas.height);
 }
+function drawGL(t, time) {
+  gl.uniform2f(uni.uRes, canvas.width, canvas.height);
+  gl.uniform2f(uni.uSun, .63, .15);
+  gl.uniform1f(uni.uT, t);
+  gl.uniform1f(uni.uTime, time);
+  gl.uniform1f(uni.uCell, 2.5 * glDpr);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+// phone stars: drawn once into a small canvas, then only faded with opacity
+function drawStars() {
+  if (!isPhone()) return;
+  const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(vw * d), h = Math.round(vh * .58 * d);
+  if (pstars.width === w && pstars.height === h) return;
+  pstars.width = w; pstars.height = h;
+  const c = pstars.getContext('2d'); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 150; i++) { const y = rnd() * h; c.globalAlpha = (.35 + rnd() * .65) * (1 - y / h); c.fillStyle = '#fff4ff'; c.beginPath(); c.arc(rnd() * w, y, (.5 + rnd() * .9) * d, 0, 7); c.fill(); }
+}
+function setLight(t) {
+  gmag.style.opacity = (.9 * smooth(.05, .6, t)).toFixed(3);
+  gvio.style.opacity = smooth(.5, 1, t).toFixed(3);
+  if (isPhone()) {
+    const e = 1 - Math.pow(1 - t, 2);
+    psunb.style.transform = `translate3d(0,${(e * .7 * vh).toFixed(1)}px,0)`;
+    pglow.style.opacity = (1 - t * .45).toFixed(3);
+    const bo = .75 * smooth(.3, .9, t); pbeams.style.opacity = bo.toFixed(3);
+    if (bo > 0) beamEls.forEach((b, i) => { b.style.transform = `rotate(${((i - 1) * 29 + Math.sin(t * 4.2 + i * 2.1) * 17).toFixed(2)}deg)`; });
+    pstars.style.opacity = smooth(.35, .95, t).toFixed(3);
+  }
+}
+const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
 
 /* ---------- odometer ---------- */
 const odo = $('#odo');
@@ -701,7 +707,6 @@ tabs.forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---------- measure ---------- */
-const topEl = document.querySelector('.hero .top');
 const nows = [...document.querySelectorAll('.now i')];
 const allSets = [];
 document.querySelectorAll('.list li[data-a]').forEach(el => allSets.push({ el, a: +el.dataset.a, b: +el.dataset.b, on: false }));
@@ -715,14 +720,13 @@ function measure() {
   fit();
   M.hero = { top: offTop(hero), h: hero.offsetHeight };
   M.sched = { top: offTop(sched), h: sched.offsetHeight };
-  M.say = { top: offTop(say), h: say.offsetHeight };
   M.wall = wall.map(r => ({ top: offTop(r), w: r.scrollWidth }));
   M.final = { top: offTop(finbg.parentNode), h: finbg.parentNode.offsetHeight };
   M.doc = document.documentElement.scrollHeight;
   M.laneW = nows.length ? nows[0].parentNode.offsetWidth : 0;
   lastMin = -1;
   hero.dataset.stopY = Math.round(M.hero.top + (M.hero.h - vh) * 0.86);
-  sizeGL();
+  sizeGL(); drawStars();
   dirty = true;
 }
 hero.__refreshStop = () => { hero.dataset.stopY = Math.round(offTop(hero) + (hero.offsetHeight - innerHeight) * 0.86); };
@@ -750,7 +754,6 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.target === her
 io.observe(hero);
 addEventListener('scroll', () => dirty = true, { passive: true });
 new ResizeObserver(() => measure()).observe(document.body);
-const phoneSun = () => vw < 700 ? [0.66, 0.2] : [0.63, 0.15];
 
 function frame(now) {
   const y = scrollY;
@@ -758,31 +761,13 @@ function frame(now) {
   const target = seg(hp, 0, .86);
   heroCur = coarse ? target : heroCur + (target - heroCur) * .12;
   const heroMoving = Math.abs(target - heroCur) > 1e-4;
-  if (heroVis && glOK) {
-    const t = heroCur, sp = phoneSun();
-    gl.uniform1i(uni.uImg, 0);
-    gl.uniform2f(uni.uRes, canvas.width, canvas.height);
-    gl.uniform2f(uni.uIS, texSize[0], texSize[1]);
-    gl.uniform2f(uni.uPos, .5, .4);
-    gl.uniform2f(uni.uSun, sp[0], sp[1]);
-    gl.uniform1f(uni.uT, t);
-    gl.uniform1f(uni.uTime, (now - t0) / 1000);
-    gl.uniform1f(uni.uPhone, vw < 700 ? 1 : 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
+  if (heroVis && glOK) drawGL(heroCur, (now - t0) / 1000);
   if (dirty || heroMoving) {
     if (heroVis) {
       const t = heroCur;
       word.style.transform = `translate3d(0,${(-t * 5).toFixed(2)}vh,0) scale(${(1 - t * .06).toFixed(4)})`;
-      const hh = ease(seg(t, .35, .85));
-      heads.style.opacity = hh.toFixed(3);
-      if (vw < 700) topEl.style.opacity = (1 - seg(t, 0, .3)).toFixed(3);
-      heads.style.transform = `translate3d(0,${((1 - hh) * 30).toFixed(1)}px,0)`;
+      setLight(t);
     }
-    // manifesto light-up
-    const sp = clamp((y + vh * .78 - M.say.top) / (M.say.h + vh * .1), 0, 1);
-    const n = Math.round(sp * words.length);
-    for (let i = 0; i < words.length; i++) { const on = i < n; if (words[i]._on !== on) { words[i]._on = on; words[i].classList.toggle('on', on); } }
     // lineup wall
     for (let i = 0; i < wall.length; i++) {
       const m = M.wall[i]; const r = wall[i];
@@ -809,10 +794,9 @@ function frame(now) {
 function start() {
   measure();
   if (RM) {
-    heads.style.opacity = 1; words.forEach(w => w.classList.add('on'));
-    initGL();
-    const draw = () => { if (!glOK) return requestAnimationFrame(draw); gl.uniform2f(uni.uRes, canvas.width, canvas.height); gl.uniform2f(uni.uIS, texSize[0], texSize[1]); gl.uniform2f(uni.uPos, .5, .4); const sp = phoneSun(); gl.uniform2f(uni.uSun, sp[0], sp[1]); gl.uniform1f(uni.uT, .35); gl.uniform1f(uni.uTime, 0); gl.uniform1f(uni.uPhone, vw < 700 ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-    draw();
+    initGL(); setLight(.35);
+    const draw = () => { if (!glOK) return; drawGL(.35, 0); };
+    draw(); setTimeout(draw, 300);
     addEventListener('scroll', () => setClock(scrollY), { passive: true });
     return;
   }
