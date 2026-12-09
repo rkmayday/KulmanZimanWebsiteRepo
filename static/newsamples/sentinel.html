@@ -230,7 +230,7 @@ img{display:block;max-width:100%}
 .cta-row p{max-width:32em;color:var(--fg-2)}
 
 footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
-.f-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding:30px 0 50px}
+.f-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:30px;padding:30px 0 50px}
 .f-cols h5{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .f-cols a{display:block;color:var(--fg-2);padding:4px 0;font-size:15px}.f-cols a:hover{color:var(--fg)}
 .f-cols a.logo{font-size:24px;color:var(--fg);padding:0}
@@ -322,15 +322,34 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
   .field .pin{position:relative;height:calc(var(--vh)*100)}
   .stream-in,.btn .dot,.line-open i,.c-bar .l i{animation:none}
 }
+.nav nav a[aria-current]{color:var(--fg)}
+.nav nav a{position:relative}
+.nav nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--sig)}
+.nr{display:flex;gap:8px;align-items:center}
+.menub{display:none;height:40px;padding:0 14px;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:none;border:0;box-shadow:inset 0 0 0 1px var(--line-2);border-radius:2px;cursor:pointer}
+.mnav{position:fixed;inset:0;z-index:58;background:var(--bg);padding:100px var(--pad) 30px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mopen{overflow:hidden}
+.mopen .nav{background:var(--bg)}
+.mnav a.mb{display:flex;justify-content:space-between;align-items:baseline;font:800 58px/1.1 var(--disp);text-transform:uppercase;border-bottom:1px solid var(--line);padding:8px 0}
+.mnav a.mb span{font:500 12px/1 var(--mono);color:var(--muted)}
+.mnav a[aria-current]{color:var(--sig)}
+.mnav p{color:var(--muted);font:400 13px/1.6 var(--mono)}
+@media (max-width:1100px){.menub{display:block}}
+@media (max-width:380px){.nav .btn .hide{display:none}}
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Sentinel home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Sentinel</a>
-  <nav aria-label="Main"><a href="#scenario">Scenario</a><a href="#console">Console</a><a href="#services">Services</a><a href="#people">Team</a><a href="#engage">Engagement</a></nav>
-  <a class="btn btn-s" href="#incident">Incident line</a>
+  <a class="logo" href="sentinel" aria-label="Sentinel home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg> Sentinel</a>
+  <nav aria-label="Pages"><a href="sentinel" aria-current="page">Overview</a><a href="sentinel-services">Services</a><a href="sentinel-contact">Contact</a></nav>
+  <div class="nr"><a class="btn btn-s" href="sentinel-contact#line">Incident <span class="hide">line</span></a><button class="menub" id="menub" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div><a class="mb" href="sentinel" aria-current="page">Overview<span>01</span></a><a class="mb" href="sentinel-services">Services<span>02</span></a><a class="mb" href="sentinel-contact">Contact<span>03</span></a></div>
+  <p>Incident line, 24/7: +1 (888) 555-0142<br>ops@sentinel.example</p>
+</nav>
 
 <main id="top">
 <section class="field" id="field" aria-label="Sentinel introduction and incident scenario">
@@ -456,7 +475,8 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 <footer>
   <div class="f-cols">
     <div><a class="logo" href="#top" style="margin-bottom:16px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#2A3136" stroke-width="2"/><path d="M10 40h12l5-16 6 26 5-18 3 8h13" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Sentinel</a><p>A 24/7 security operations team for mid-size companies. A fictional firm, made for this demo.</p></div>
-    <div><h5>Services</h5><a href="#services">Detection and response</a><a href="#services">Incident response</a><a href="#services">Pen testing</a></div>
+    <div><h5>Pages</h5><a href="sentinel" aria-current="page">Overview</a><a href="sentinel-services">Services</a><a href="sentinel-contact">Contact</a></div>
+    <div><h5>Services</h5><a href="sentinel-services#s1">Detection and response</a><a href="sentinel-services#s2">Incident response</a><a href="sentinel-services#s3">Pen testing</a></div>
     <div><h5>Company</h5><a href="#people">Team</a><a href="#engage">Engagement</a><a href="#console">Console</a></div>
     <div><h5>Reach us</h5><a href="#incident">+1 (888) 555-0142</a><a href="#top">ops@sentinel.example</a></div>
   </div>
@@ -470,6 +490,10 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menub = $('#menub');
+function menu(o) { document.body.classList.toggle('mopen', o); menub.setAttribute('aria-expanded', o); menub.textContent = o ? 'Close' : 'Menu'; }
+menub.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const eo = t => 1 - Math.pow(1 - t, 3);
