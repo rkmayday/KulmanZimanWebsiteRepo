@@ -711,9 +711,14 @@ def build(preview=False, theme="royal"):
             'if(e.matches("a,button,input,select,textarea,[role=button]")){if(vis(e)&&top(e,a,r))return 1;continue}'
             'for(n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){g=D.createRange();g.selectNodeContents(n);'
             'for(c of g.getClientRects())if(ov(c,r)&&vis(e)&&top(e,c,r))return 1}}return 0}'
-            'function u(){q=0;if(Date.now()-T>2000)list();b.classList.toggle("zs-hide",!!hit(b.getBoundingClientRect()))}'
-            'function s(){if(!q){q=1;requestAnimationFrame(u)}}addEventListener("scroll",s,{passive:true});addEventListener("resize",s);'
-            'addEventListener("load",s);setInterval(s,700);s()})();</script>')
+            # Dec 9 (phone lag on every demo): this check reads the layout of every text element on the page, so it never runs every
+            # scroll frame: at most ~5 times a second while scrolling plus once when the scroll settles, and the list is only
+            # rebuilt while the page is still (it walked the whole page every 2 s mid-scroll)
+            'var S=0,Z=0;function u(){q=0;if(Date.now()-T>2000&&(!T||Date.now()-S>400))list();b.classList.toggle("zs-hide",!!hit(b.getBoundingClientRect()))}'
+            'function k(){if(!q){q=1;requestAnimationFrame(u)}}'
+            'function s(e){if(e&&e.type==="scroll"){S=Date.now();clearTimeout(Z);Z=setTimeout(k,140);if(q||s.t)return;s.t=setTimeout(function(){s.t=0;k()},200);return}k()}'
+            'addEventListener("scroll",s,{passive:true});addEventListener("resize",s);'
+            'addEventListener("load",s);setInterval(function(){if(!D.hidden&&Date.now()-S>400)k()},700);s()})();</script>')
     demos = [f for f in (out_dir / "samples").glob("*.html") if not f.stem.startswith("zs-") and f.stem != "joule-legal"]
     demos += [f for f in (out_dir / "newsamples").glob("*.html")]
     # phones: the address bar sliding in and out changes the window height mid-scroll, which made every demo's opening
