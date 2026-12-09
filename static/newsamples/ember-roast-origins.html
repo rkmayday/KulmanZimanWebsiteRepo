@@ -180,5 +180,6 @@
   proc('natural');
 })();
 </script>
+<script>/* the beans travelling the map routes (SVG animation, redrawn every frame) only move while the map can be seen */(()=>{const s=document.getElementById("belt");if(!s||!window.IntersectionObserver||!s.pauseAnimations)return;new IntersectionObserver(es=>{es[0].isIntersecting?s.unpauseAnimations():s.pauseAnimations()}).observe(s)})();</script>
 </body>
 </html>
