@@ -179,6 +179,8 @@ footer{--ink:#efe6d6;--mut:rgba(239,230,214,.66);--line:rgba(239,230,214,.2);pos
 }
 @media (prefers-reduced-motion:reduce){.note{transition:none}.hero .hint i{animation:none}}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+.statement h2{will-change:transform}.hero .word{will-change:transform,opacity}.hero .meta,.seal{will-change:opacity}</style>
 </head>
 <body id="top"><div class="sr-glow" aria-hidden="true"><i></i></div>
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div>

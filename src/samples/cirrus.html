@@ -142,6 +142,8 @@ h2 em{color:var(--sky)}
 @media (max-width:900px){.loop{grid-template-columns:minmax(0,1fr)}}
 .ring{width:min(520px,100%);margin-inline:auto}
 .ring svg{width:100%;height:auto;overflow:visible}
+@media (min-width:901px) and (max-width:1320px){.ring svg{padding-inline:14%}}
+@media (max-width:900px){.ring{width:min(520px,74vw)}}
 .ring text{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--deep)}
 .ring .lit{fill:var(--blue)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
@@ -167,6 +169,8 @@ h2 em{color:var(--sky)}
 .bleed{font:400 clamp(9rem,36vw,40rem)/.74 var(--display);text-transform:uppercase;color:rgba(255,255,255,.12);margin-top:clamp(40px,6vw,80px);white-space:nowrap;transform:translateY(12%)}
 .foot{border-top:1px solid var(--line);padding-block:30px 60px}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+.cr-word{will-change:transform}.cr-word .o{will-change:opacity}.cr-copy{will-change:transform,opacity}#tape{will-change:transform}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

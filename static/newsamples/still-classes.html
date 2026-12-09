@@ -474,7 +474,7 @@ cal.addEventListener('click', e => {
   const r = b.getBoundingClientRect(); pop.style.left = Math.min(innerWidth - 296, r.right + 10) + 'px'; pop.style.top = Math.max(80, Math.min(innerHeight - 300, r.top)) + 'px';
   pop.classList.add('on'); $('#popx').focus();
 });
-const closePop = () => pop.classList.remove('on');
+const closePop = () => { if (pop.classList.contains('on')) pop.classList.remove('on'); };   // (only when open: a remove on every scroll event still restyled it)
 $('#popx').addEventListener('click', closePop); window.onEsc = closePop;
 addEventListener('scroll', closePop, { passive: true });
 })();

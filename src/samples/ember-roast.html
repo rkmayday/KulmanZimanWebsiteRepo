@@ -336,6 +336,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 @media (max-height:760px){.mnav nav{margin-top:16px}.mnav nav a{font-size:34px;padding:10px 0}}
 
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#ring{will-change:transform}#stack .bean{will-change:transform}</style>
 </head>
 <body>
 <header class="hd" id="hd">

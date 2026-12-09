@@ -431,6 +431,8 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 .rm .clock,.rm .rail{display:none}
 .rmlist img{width:100%;height:auto;border-radius:18px;aspect-ratio:4/5;object-fit:cover;margin-bottom:12px}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#frame .layer img{will-change:transform}</style>
 </head>
 <body>
 
@@ -701,7 +703,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
     if (db !== lastDb) {
       lastDb = db; dbNum.textContent = db; wDb.textContent = db + ' dB';
       const lit = Math.round((db - 20) / 80 * NT);
-      ticks.forEach((t, i) => { t.className = i < lit ? (i >= NT * .7 ? 'on hot' : 'on') : ''; });
+      ticks.forEach((t, i) => { const c = i < lit ? (i >= NT * .7 ? 'on hot' : 'on') : ''; if (t.className !== c) t.className = c; });
     }
     const lab = k < .3 ? (phone() ? 'Drill, typical clinic' : 'A high-speed drill, typical clinic') : k < .72 ? (phone() ? 'Headphones on' : 'Quieter handpiece, headphones on') : 'Your chair at Hush';
     if (lab !== lastLab) { lastLab = lab; mLab.textContent = lab; wState.textContent = k < .3 ? 'Input: clinic drill' : k < .72 ? 'Turning it down' : 'Input: Room 2'; }

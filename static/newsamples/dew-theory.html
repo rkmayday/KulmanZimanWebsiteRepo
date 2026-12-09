@@ -321,6 +321,8 @@ footer{background:var(--ink);color:#cfd5e2;padding:64px var(--pad) 28px;overflow
 .rm .steps li p{display:block}
 .rm .marq .tr{animation:none}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#hclear,#hclearIn,.portal .wc{will-change:transform}</style>
 </head>
 <body>
 <header class="nav">

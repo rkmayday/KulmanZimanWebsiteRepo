@@ -338,6 +338,8 @@ html.rm .cards{position:relative;display:grid;grid-template-columns:repeat(auto-
 html.rm .card{position:relative;visibility:visible!important;transform:none!important;width:auto!important}
 html.rm .card .lead{display:none!important}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#hPhoto{will-change:transform}#hDark{will-change:opacity}</style>
 </head>
 <body>
 

@@ -382,6 +382,8 @@ footer{background:var(--ink);color:var(--chalk);padding:clamp(70px, 9vw, 120px) 
 .rm .cprog{display:none}
 .rm .cphoto{height:420px}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#cphoto .ph{will-change:opacity}#cphoto .ph img{will-change:transform}</style>
 </head>
 <body>
 

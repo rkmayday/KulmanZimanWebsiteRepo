@@ -375,6 +375,8 @@ footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:h
 .rm .src{display:none}.rm .out{position:relative;padding-top:110px;padding-bottom:60px}.rm .fadein{visibility:visible}
 .rm .build{height:auto}.rm .build .pin{position:relative;height:calc(var(--vh,1vh)*100 + 100px)}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#dots{will-change:opacity}#fimg{will-change:transform}</style>
 </head>
 <body>
 

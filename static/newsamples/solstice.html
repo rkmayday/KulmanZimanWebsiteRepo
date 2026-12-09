@@ -336,6 +336,8 @@ html.menu-open{overflow:hidden}
 @media (max-width:699px){ .fcols{grid-template-columns:1fr 1fr} .mlinks em{display:none} .nav-r{gap:8px} .nav .pill{padding:9px 13px} }
 @media (max-width:379px){ .clock{display:none} }
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#pglow,#gmag,#gvio,#pbeams,#pstars{will-change:opacity}</style>
 </head>
 <body>
 

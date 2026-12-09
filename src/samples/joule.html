@@ -196,6 +196,8 @@ main,.jl-foot{position:relative;z-index:3}
 .no-stage .jl-nc{height:auto;padding-block:80px}.no-stage .nc-pin{position:relative;height:auto}
 @media (prefers-reduced-motion:reduce){.jl-name.swap span{animation:none}}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+.jl-stage .jl-ui{will-change:opacity}.stage .copy.jl-copy{will-change:transform,opacity}</style>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="jl-ol" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff"/><feComposite in2="o" operator="in"/></filter><filter id="jl-ol-s" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff"/><feComposite in2="o" operator="in"/></filter></svg>

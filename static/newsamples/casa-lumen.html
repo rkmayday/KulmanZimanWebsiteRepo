@@ -396,6 +396,8 @@ body.lock{overflow:hidden}
   #day .chap{position:relative;visibility:visible}
 }
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#archDawn{will-change:opacity}#bigclock .col>span{will-change:transform}</style>
 </head>
 <body>
 

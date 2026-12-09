@@ -307,6 +307,8 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
 .rm .ccard{position:relative;top:auto}
 .rm .badge{animation:none}
 </style>
+<style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
+#shade{will-change:opacity}#halo{will-change:transform,opacity}</style>
 </head>
 <body>
 <header class="nav" id="nav">
