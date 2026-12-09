@@ -496,7 +496,7 @@ a.box.lift:active{transform:translateY(-1px)}
 @media (max-width:860px){.founder-page .profile-tag{display:none}}
 
 /* blend cursor (site.js): inverts what it is over; the normal cursor comes back in text fields and pop-ups */
-.blend-cursor{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s;mix-blend-mode:difference;will-change:transform}
+.blend-cursor{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s;will-change:transform}
 .blend-cursor::before{content:"";position:absolute;left:-5.355px;top:-5.355px;width:10.71px;height:10.71px;border-radius:50%;background:#fff;
   transition:transform .28s cubic-bezier(.2,.7,.2,1),left .28s cubic-bezier(.2,.7,.2,1),top .28s cubic-bezier(.2,.7,.2,1),width .28s cubic-bezier(.2,.7,.2,1),height .28s cubic-bezier(.2,.7,.2,1),background .2s}
 .blend-cursor.on{opacity:1}

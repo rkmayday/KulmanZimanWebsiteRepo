@@ -14,10 +14,10 @@
   const done = key => { if (!need.delete(key)) return; dispatchEvent(new CustomEvent('zs:progress', { detail: (total - need.size) / total })); };
   document.fonts && document.fonts.ready.then(() => done('fonts')); setTimeout(() => done('fonts'), 2500);
   const canvas = document.createElement('canvas'); canvas.className = 'zs-3d'; canvas.setAttribute('aria-hidden', 'true');
-  let R; try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
+  let R; try { R = new T.WebGLRenderer({ canvas, antialias: (devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: 'high-performance' }); } catch (e) { R = null; }
   if (!R || !R.getContext()) { root.classList.add('zs-no3d'); return; }
   document.body.prepend(canvas);
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, fine ? 1.5 : 1.3));   // phones lighter (Dec 2) R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.setClearColor(0, 0);
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, fine ? 1.25 : 1.2));   // Dec 9: lighter on retina Macs (hover lag)   // phones lighter (Dec 2) R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.setClearColor(0, 0);
   const small = !fine || Math.min(screen.width, screen.height) < 700;
 
   // ---------- a dark studio with long softboxes: what the chrome reflects ----------

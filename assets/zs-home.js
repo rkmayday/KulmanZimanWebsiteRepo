@@ -71,7 +71,7 @@
   const pathEl = $('.zh-fallback path');
   if (!R || !pathEl || !window.Path2D) { root.classList.add('zh-no3d'); addEventListener('DOMContentLoaded', () => setTimeout(report, 0)); return; }
 
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, FINE ? 1.6 : 1.3));   // phones: 1.3x is sharp enough and far lighter (Ryder, Dec 2: laggy on phone)
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, FINE ? 1.25 : 1.2));   // Dec 9: lighter on retina Macs (hover lag)   // phones: 1.3x is sharp enough and far lighter (Ryder, Dec 2: laggy on phone)
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
   const scene = new T.Scene(), FOV = 32, CAMZ = 24, TANF = Math.tan(FOV / 2 * Math.PI / 180);
   const cam = new T.PerspectiveCamera(FOV, 1, .1, 140); cam.position.set(0, 0, CAMZ);

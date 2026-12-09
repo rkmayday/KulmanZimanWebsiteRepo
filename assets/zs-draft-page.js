@@ -9,16 +9,16 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   // ---------- settings (saved on this device): theme, text size, custom cursor, 3D scene, animations, smooth scrolling ----------
   const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the 3D scene and animations are part of the site: always on
+  const DEF = { theme: 'dark', size: 'm', cursor: false, smooth: true };   // the custom cursor is OFF by default (Ryder, Dec 9: the site lagged when hovering)   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
-  set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';   // no white theme any more; a bad saved text size is reset
+  set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';
+  if (!set.cursorPicked) set.cursor = false;   // an old saved 'cursor on' from before Dec 9 doesn't count, only a choice made in Settings since then   // no white theme any more; a bad saved text size is reset
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
   // the custom cursor: the live site's blend cursor (a dot that inverts what it is over, a hollow ring over anything clickable)
   if (fineP) {
     const cur = document.createElement('div'); cur.className = 'blend-cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
-    const tick = () => { cx += (x - cx) * .4; cy += (y - cy) * .4; cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
-      raf = Math.abs(x - cx) + Math.abs(y - cy) > .2 ? requestAnimationFrame(tick) : 0; };
+    const tick = () => { cx = x; cy = y; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = 0; };   // sits exactly on the mouse, no trailing (Dec 9)
     const show = v => { if (v !== on) { on = v; cur.classList.toggle('on', v); html.classList.toggle('blend-on', v); } };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
       if (!set.cursor) { show(false); return; } if (!on) { cx = x; cy = y; show(true); } if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('resize', () => placePill(false));
   $$('[data-size]').forEach(b => b.addEventListener('click', () => { const was = set.size; set.size = b.dataset.size; save(); apply(); placePill(true);
     if (was !== set.size) { b.classList.toggle('pop', false); void b.offsetWidth; b.classList.toggle('pop', true); } }));
-  $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; save(); apply(); }));
+  $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; if (k === 'cursor') set.cursorPicked = true; save(); apply(); }));
   const panel = $('.setp');
   const openP = () => { if (!panel) return; document.body.classList.remove('menu-open'); panel.hidden = false; placePill(false); requestAnimationFrame(() => panel.classList.add('open')); setTimeout(() => $('.setp-x').focus(), 60); };
   const closeP = () => { if (!panel) return; panel.classList.remove('open'); setTimeout(() => { panel.hidden = true; }, 450); };

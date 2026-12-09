@@ -311,7 +311,7 @@ PORT_CSS = '''
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 @media (max-width:980px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.dgrid{grid-template-columns:minmax(0,1fr)}}
-.dc{--rx:0deg;--ry:0deg;position:relative;display:grid;gap:12px;align-content:start;padding:12px 12px 20px;border-radius:24px;text-decoration:none;color:#fff;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+.dc{--rx:0deg;--ry:0deg;position:relative;display:grid;gap:12px;align-content:start;padding:12px 12px 20px;border-radius:24px;text-decoration:none;color:#fff;background:rgba(14,20,40,.72);
   box-shadow:inset 0 0 0 1px var(--line);transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out,box-shadow .4s;overflow:hidden}
 .dc .shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#111}
 .dc .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),object-position 3.5s ease}
