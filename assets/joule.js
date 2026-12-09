@@ -234,9 +234,13 @@
     navh = parseFloat(getComputedStyle($('.nav')).height) || 102;
     const pinH = pin.offsetHeight || (innerHeight - navh);
     const pinTop = reduce ? 0 : navh;                 // reduced motion: the canvas sits inside the opening itself
-    const canPx = pinH * (narrow() ? .3 : .34);
+    let canPx = pinH * (narrow() ? .3 : .34);
+    const cy = pinH * .44;
+    // short windows: a smaller can, so the flavor name under it never runs into the flavor dots
+    const dl = $('.jl-dial'), nm = $('.jl-name');
+    if (dl && nm && pin) { const room = dl.getBoundingClientRect().top - pin.getBoundingClientRect().top - 10 - nm.offsetHeight - 30 - cy; canPx = Math.max(pinH * .2, Math.min(canPx, room * 3.1 / 2.5)); }
     heroS = canPx / (3.1 * ppw);
-    const cy = pinH * .44; heroY = toWorld(0, pinTop + cy)[1];
+    heroY = toWorld(0, pinTop + cy)[1];
     pin.style.setProperty('--cy', cy + 'px'); pin.style.setProperty('--cw', (1.16 * heroS * ppw) + 'px'); pin.style.setProperty('--ch', canPx + 'px');
     pin.style.setProperty('--nt', (cy + 2.5 * heroS * ppw + 30) + 'px');
     if (reduce) return;
