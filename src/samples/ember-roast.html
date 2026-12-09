@@ -52,6 +52,24 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 .bagbtn.bump{animation:bump .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes bump{40%{transform:scale(1.12)}}
 
+.nav a[aria-current]{background:var(--esp);color:var(--cream)}
+.hd-r{display:flex;align-items:center;gap:8px}
+.mbtn{display:none;align-items:center;gap:9px;background:var(--paper);color:var(--esp);padding:11px 16px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(34,23,15,.08)}
+.mbtn i{display:grid;gap:4px}.mbtn i::before,.mbtn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.mnav{position:fixed;inset:0;z-index:70;background:var(--paper);color:var(--esp);display:flex;flex-direction:column;padding:12px var(--gut) 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav .mtop{display:flex;justify-content:space-between;align-items:center}
+.mnav nav{margin-top:28px;border-top:1px solid var(--line)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:42px;line-height:1.1;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint)}
+.mnav nav a[aria-current]{color:var(--cherry)}
+.mnav .btn{margin-top:auto;justify-content:center}
+.fcols a[aria-current]{color:var(--butter)}
+@media (max-width:900px){.mbtn{display:inline-flex}}
+@media (max-width:900px){.nav{display:none}.hd{padding:12px var(--gut)}.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+.logo b{white-space:nowrap}
+@media (max-width:560px){.mbtn span{display:none}.mbtn{padding:13px 14px}}
 /* ---------- hero ---------- */
 .hero{position:relative;height:calc(var(--vh)*230);background:var(--sky)}
 .pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip;--D:min(calc(var(--vh)*60),32vw)}
@@ -315,12 +333,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
 </head>
 <body>
 <header class="hd" id="hd">
-  <a class="logo" href="#top" aria-label="Ember Roast, home"><i></i><b>Ember Roast</b></a>
-  <nav class="nav" aria-label="Main">
-    <a href="#board">The board</a><a href="#beans">Beans</a><a href="#roast">Roast days</a><a href="#visit">Visit</a>
+  <a class="logo" href="ember-roast" aria-label="Ember Roast, home"><i></i><b>Ember Roast</b></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="ember-roast" aria-current="page">Home</a><a href="#board">The board</a><a href="#beans">Beans</a><a href="ember-roast-subscribe">Subscribe</a><a href="ember-roast-brew">Brew guide</a>
   </nav>
-  <button class="bagbtn" id="bagbtn" aria-label="Open pickup bag">Pickup <em id="bagn">0</em></button>
+  <div class="hd-r"><button class="bagbtn" id="bagbtn" aria-label="Open pickup bag">Pickup <em id="bagn">0</em></button><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><span>Menu</span></button></div>
 </header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="logo" href="ember-roast"><i></i><b>Ember Roast</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
+  <nav><a href="ember-roast" aria-current="page">Home<span>01</span></a><a href="#board">The board<span>02</span></a><a href="#beans">Beans<span>03</span></a><a href="ember-roast-subscribe">Subscribe<span>04</span></a><a href="ember-roast-brew">Brew guide<span>05</span></a><a href="#visit">Visit<span>06</span></a></nav>
+  <a class="btn dk" href="#board">Order pickup</a>
+</div>
 
 <main id="top">
 <section class="hero" id="hero" aria-label="Ember Roast">
@@ -525,7 +548,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
       <div><h4>Ember Roast</h4><p style="max-width:340px">A coffee bar and roaster on Ossington Avenue. Espresso, slow bar, a few good pastries and beans to take home.</p></div>
       <div><h4>Visit</h4><p>214 Ossington Ave<br>Toronto, ON</p></div>
       <div><h4>Hours</h4><p>Weekdays 7 to 5<br>Weekends 8 to 5</p></div>
-      <div><h4>Say hello</h4><a href="mailto:hello@emberroast.ca">hello@emberroast.ca</a><a href="#board">Today's board</a><a href="#beans">Beans</a></div>
+      <div><h4>Pages</h4><a href="ember-roast" aria-current="page">Home</a><a href="ember-roast-subscribe">Subscribe</a><a href="ember-roast-brew">Brew guide</a><a href="mailto:hello@emberroast.ca">hello@emberroast.ca</a></div>
     </div>
     <div class="fbig" aria-hidden="true">Ember <em>Roast</em></div>
     <div class="base"><span>&#169; Ember Roast, Toronto</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
@@ -761,6 +784,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1
     measure();
   }));
   $$('.grind').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+
+  /* ---------- mobile menu ---------- */
+  { const mb = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+    mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+    $$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); }); }
 
   /* ---------- pickup bag ---------- */
   const bag = [];

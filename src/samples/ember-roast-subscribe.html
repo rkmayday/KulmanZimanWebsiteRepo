@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bean subscription | Ember Roast, Ossington</title>
+<meta name="description" content="Ember Roast's bean subscription: coffee roasted on Tuesday or Friday on Ossington Avenue and at your door two days later. Choose the coffee, grind, size and rhythm, pick it up at the bar or have it biked across Toronto. Skip or pause any time.">
+<meta name="theme-color" content="#a9c8ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23a9c8ee'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2322170f'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23d9b48a'/%3E%3Cpath d='M32 22c-5 4-5 14 0 20 5-6 5-16 0-20z' fill='%23f6f1e7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/ember-roast/roaster.webp">
+<style>
+:root{
+  --sky:#a9c8ee;--sky2:#93b8e8;--skyd:#6f98d6;--cream:#f6f1e7;--paper:#fbf8f2;--esp:#22170f;--esp2:#3a2a1f;
+  --cherry:#c8233f;--cherry2:#a51a33;--butter:#f3d77a;
+  --mute:rgba(34,23,15,.66);--faint:rgba(34,23,15,.4);--line:rgba(34,23,15,.16);
+  --serif:"Gloock",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.4vw,52px);--vh:1vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);color:var(--esp);-webkit-text-size-adjust:100%}
+body{background:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.serif{font-family:var(--serif);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1.02}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:40;padding:16px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+.hd>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--esp);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#d9b48a;box-shadow:inset 0 0 0 3px #b58a5f}
+.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0;line-height:1}
+.nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(251,248,242,.0);transition:background .4s,box-shadow .4s}
+.nav a{padding:9px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .25s,color .25s}
+.nav a:hover{background:rgba(34,23,15,.08)}
+.hd.solid .nav,.hd.solid .logo{background:rgba(251,248,242,.94);box-shadow:0 6px 24px rgba(34,23,15,.08)}
+.logo{padding:5px 14px 5px 5px;border-radius:999px;transition:background .4s,box-shadow .4s}
+.bagbtn{display:flex;align-items:center;gap:10px;background:var(--esp);color:var(--cream);padding:11px 12px 11px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+.bagbtn:hover{background:var(--cherry)}
+.bagbtn em{font-style:normal;font-family:var(--mono);font-size:11px;min-width:24px;height:24px;border-radius:12px;background:var(--cream);color:var(--esp);display:grid;place-items:center;padding:0 6px}
+.bagbtn.bump{animation:bump .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cherry);margin-right:8px;vertical-align:1px}
+.dot.open{background:#2f8f4e;box-shadow:0 0 0 0 rgba(47,143,78,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,143,78,0)}100%{box-shadow:0 0 0 0 rgba(47,143,78,0)}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15.5px;transition:background .25s,color .25s,transform .25s}
+.btn.dk{background:var(--esp);color:var(--cream)}
+.btn.dk:hover{background:var(--cherry)}
+.btn.ln{box-shadow:inset 0 0 0 1.5px var(--esp)}
+.btn.ln:hover{background:var(--esp);color:var(--cream)}
+.btn svg{width:14px;height:14px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+/* ---------- footer ---------- */
+.ft{background:var(--esp);color:var(--cream);padding:clamp(60px,9vh,100px) 0 28px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.78);margin-bottom:12px}
+.fcols a,.fcols p{display:block;color:rgba(246,241,231,.86);font-size:15.5px;line-height:1.9}
+.fcols a:hover{color:var(--butter)}
+.fbig{display:table;margin-left:auto!important;margin-right:auto!important;font-family:var(--serif);font-size:15vw;line-height:1;letter-spacing:0;white-space:nowrap;margin:clamp(40px,6vh,70px) 0 10px;text-align:center;color:var(--cream)}
+.fbig em{font-style:normal;color:var(--cherry)}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(246,241,231,.45);font-size:13px;border-top:1px solid rgba(246,241,231,.14);padding-top:18px}
+.base a:hover{color:var(--cream)}
+
+
+.nav a[aria-current]{background:var(--esp);color:var(--cream)}
+.hd-r{display:flex;align-items:center;gap:8px}
+.mbtn{display:none;align-items:center;gap:9px;background:var(--paper);color:var(--esp);padding:11px 16px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(34,23,15,.08)}
+.mbtn i{display:grid;gap:4px}.mbtn i::before,.mbtn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.mnav{position:fixed;inset:0;z-index:70;background:var(--paper);color:var(--esp);display:flex;flex-direction:column;padding:12px var(--gut) 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav .mtop{display:flex;justify-content:space-between;align-items:center}
+.mnav nav{margin-top:28px;border-top:1px solid var(--line)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:42px;line-height:1.1;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint)}
+.mnav nav a[aria-current]{color:var(--cherry)}
+.mnav .btn{margin-top:auto;justify-content:center}
+.fcols a[aria-current]{color:var(--butter)}
+@media (max-width:900px){.mbtn{display:inline-flex}}
+@media (max-width:900px){.nav{display:none}.hd{padding:12px var(--gut)}.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+/* hero: the cooling tray turns, the roast calendar rolls */
+.hero{position:relative;background:var(--sky);padding:118px 0 0;overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(111,152,214,.35),transparent 70%)}
+.hgrid{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:min(calc(100vh - 220px),640px)}
+.kick{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+h1{font-size:clamp(46px,6.2vw,104px);line-height:1}
+h1 em{font-style:normal;color:var(--cherry);display:block}
+.hp{max-width:470px;margin:22px 0 0;font-size:18px;color:var(--esp2)}
+.count{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.count div{background:var(--paper);border-radius:16px;padding:12px 16px;min-width:94px}
+.count b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.count span{color:var(--mute)}
+.tray{position:relative;justify-self:center;width:min(42vw,calc(100vh - 260px),560px);aspect-ratio:1}
+.tray .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:28px 38px 60px rgba(25,45,90,.38),8px 10px 18px rgba(25,45,90,.25)}
+.tray .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.5);animation:turn 40s linear infinite}
+@keyframes turn{to{transform:scale(1.5) rotate(360deg)}}
+.tray .stamp{position:absolute;right:-4%;top:6%;width:30%;aspect-ratio:1;border-radius:50%;background:var(--cherry);color:var(--cream);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);animation:drop .9s cubic-bezier(.2,1.3,.4,1) .5s both}
+@keyframes drop{from{transform:rotate(-40deg) scale(.3)}}
+.tray .stamp b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.4vw,34px);line-height:1;display:block}
+.tray .stamp span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.cal{position:relative;margin-top:clamp(34px,6vh,64px);background:var(--esp);color:var(--cream);overflow:hidden}
+.cal .row{display:flex;width:max-content;animation:roll 38s linear infinite}
+.cal span{display:flex;align-items:center;gap:14px;padding:18px 26px;font-family:var(--serif);font-size:24px;white-space:nowrap;border-right:1px solid rgba(246,241,231,.14)}
+.cal span small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--butter)}
+.cal span.ship small{color:var(--sky)}
+@keyframes roll{to{transform:translate3d(-50%,0,0)}}
+
+/* builder */
+.build{padding:clamp(90px,12vh,140px) 0;background:var(--cream)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vh,56px)}
+.sec-h h2{font-size:clamp(42px,5.6vw,92px)}
+.sec-h h2 em{font-style:normal;color:var(--cherry)}
+.sec-h p{max-width:420px;color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.q{padding:26px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.q h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;margin-bottom:16px}
+.q h3 small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd{text-align:left;border-radius:20px;padding:16px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s}
+.cd:hover{transform:translateY(-3px)}
+.cd b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1}
+.cd span{font-size:13.5px;color:var(--mute);line-height:1.4}
+.cd em{font-style:normal;font-family:var(--mono);font-size:11px;margin-top:auto;padding-top:6px}
+.cd.on{background:var(--esp);color:var(--cream);box-shadow:none}
+.cd.on span{color:rgba(246,241,231,.7)}
+.cd.on em{color:var(--butter)}
+.cd .sw{display:flex;gap:4px}
+.cd .sw i{width:12px;height:12px;border-radius:50%}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:12px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500;font-size:15px;transition:background .25s,color .25s,box-shadow .25s}
+.seg button small{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute);margin-left:6px}
+.seg button.on{background:var(--esp);color:var(--cream);box-shadow:none}
+.seg button.on small{color:var(--butter)}
+.hint{margin-top:12px;font-size:14px;color:var(--mute)}
+.sum{position:sticky;top:96px;background:var(--paper);border-radius:28px;padding:26px;box-shadow:0 20px 50px rgba(34,23,15,.08)}
+.sum .h{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:12px}
+.sum .p{font-family:var(--serif);font-size:clamp(50px,4.6vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.sum .p small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);margin-left:8px}
+.sum .save{display:inline-block;margin:10px 0 18px;background:var(--butter);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.sum dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:4px}
+.sum dd{text-align:right}
+.next{margin:16px 0;display:grid;gap:6px}
+.next div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--cream);font-size:14.5px}
+.next div:first-child{background:var(--sky)}
+.next small{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sum form{display:grid;gap:8px}
+.sum input{padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:16px}
+.sum input.bad{border-color:var(--cherry)}
+.sum .btn{justify-content:center}
+.sum .ok{display:none;text-align:center;padding:10px 0}
+.sum .ok b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin:8px 0}
+.sum .ok p{color:var(--mute);font-size:14.5px}
+.sum.done form,.sum.done .next{display:none}.sum.done .ok{display:block}
+
+/* how + faq */
+.how{background:var(--esp);color:var(--cream);padding:clamp(90px,12vh,140px) 0}
+.how .sec-h p{color:rgba(246,241,231,.7)}
+.how .sec-h h2 em{color:var(--butter)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{border-radius:24px;overflow:hidden;background:var(--esp2);display:flex;flex-direction:column}
+.st .ph{height:260px;overflow:hidden}
+.st .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.st:hover .ph img{transform:scale(1.05)}
+.st .tx{padding:22px}
+.st .mono{color:var(--butter)}
+.st h4{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:10px 0 8px}
+.st p{color:rgba(246,241,231,.75);font-size:15px}
+.faq{margin-top:clamp(60px,8vh,90px);display:grid;grid-template-columns:1fr 1.6fr;gap:30px}
+.faq h3{font-size:clamp(34px,3.4vw,52px)}
+.faq h3 em{font-style:normal;color:var(--butter)}
+.faq details{border-top:1px solid rgba(246,241,231,.16)}
+.faq details:last-child{border-bottom:1px solid rgba(246,241,231,.16)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(246,241,231,.4);position:relative;transition:transform .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:6px;right:6px;top:11px;height:1.5px;background:currentColor}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:rgba(246,241,231,.75);max-width:60ch}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero{padding-top:84px}
+  .hgrid{grid-template-columns:1fr;min-height:0;gap:30px}
+  .tray{grid-row:1;width:min(78vw,340px)}
+  h1{font-size:clamp(40px,11vw,58px)}
+  .hp{font-size:16px}
+  .count div{flex:1;min-width:0}
+  .count div:last-child{flex-basis:100%}
+  .count div:last-child b{display:inline;margin-right:10px}
+  .count b{font-size:28px}
+  .cal span{font-size:19px;padding:14px 18px}
+  .bgrid{grid-template-columns:minmax(0,1fr)}
+  .sum{position:relative;top:0;border-radius:22px;padding:20px}
+  .steps{grid-template-columns:1fr}
+  .st .ph{height:200px}
+  .faq{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:560px){
+  .hd .bagbtn{display:none}
+  .q h3{font-size:24px;flex-direction:column;gap:4px}
+  .cd{padding:14px;border-radius:16px}
+  .cd b{font-size:18px}
+  .seg button{padding:11px 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="ember-roast" aria-label="Ember Roast, home"><i></i><b>Ember Roast</b></a>
+  <nav class="nav" aria-label="Pages"><a href="ember-roast">Home</a><a href="ember-roast#board">The board</a><a href="ember-roast#beans">Beans</a><a href="ember-roast-subscribe" aria-current="page">Subscribe</a><a href="ember-roast-brew">Brew guide</a></nav>
+  <div class="hd-r"><a class="bagbtn" href="ember-roast#board">Order pickup</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><span>Menu</span></button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="logo" href="ember-roast"><i></i><b>Ember Roast</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
+  <nav><a href="ember-roast">Home<span>01</span></a><a href="ember-roast#board">The board<span>02</span></a><a href="ember-roast#beans">Beans<span>03</span></a><a href="ember-roast-subscribe" aria-current="page">Subscribe<span>04</span></a><a href="ember-roast-brew">Brew guide<span>05</span></a><a href="ember-roast#visit">Visit<span>06</span></a></nav>
+  <a class="btn dk" href="ember-roast#board">Order pickup</a>
+</div>
+
+<main>
+<section class="hero" aria-label="Bean subscription">
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick mono"><i class="dot open"></i>Bean subscription &#183; Toronto</span>
+      <h1>Roasted Tuesday. <em>Home by Thursday.</em></h1>
+      <p class="hp">Fresh bags off the five-kilo drum on Ossington, on a rhythm that suits you. Pick it up with your morning flat white or have it biked across the city. Skip, swap or pause from a text.</p>
+      <div class="count" aria-live="off"><div><b id="cD">0</b><span class="mono">Days</span></div><div><b id="cH">00</b><span class="mono">Hours</span></div><div><b id="cM">00</b><span class="mono">Minutes</span></div><div style="background:var(--esp);color:var(--cream)"><b style="font-size:20px;line-height:1.2" id="cWhen">Next roast</b><span class="mono" style="color:var(--butter)">Next drop of the drum</span></div></div>
+      <div class="btns"><a class="btn dk" href="#build">Build my subscription <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a><a class="btn ln" href="#how">How it works</a></div>
+    </div>
+    <div class="tray" aria-hidden="true">
+      <div class="disc"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="1200" height="1796" fetchpriority="high"></div>
+      <div class="stamp"><div><b>10%</b><span>off the shelf</span></div></div>
+    </div>
+  </div>
+  <div class="cal" aria-hidden="true"><div class="row" id="cal"></div></div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="sec-h"><h2>Build your <em>bag</em></h2><p>Four choices and you're done. The price updates as you go, and every subscription bag is 10% under the shelf price.</p></div>
+    <div class="bgrid">
+      <div>
+        <div class="q"><h3>The coffee <small id="qC"></small></h3><div class="cards" id="cof"></div></div>
+        <div class="q"><h3>How much <small id="qS"></small></h3><div class="seg" id="size"></div></div>
+        <div class="q"><h3>Ground for <small id="qG"></small></h3><div class="seg" id="grind"></div><p class="hint" id="gHint"></p></div>
+        <div class="q"><h3>How often <small id="qF"></small></h3><div class="seg" id="freq"></div><p class="hint" id="fHint"></p></div>
+        <div class="q"><h3>Getting it to you <small id="qD"></small></h3><div class="seg" id="deliv"></div><p class="hint" id="dHint"></p></div>
+      </div>
+      <aside class="sum" id="sum" aria-live="polite">
+        <div class="h mono"><span>Your subscription</span><span id="sFreq"></span></div>
+        <div class="p" id="sP">$0</div>
+        <span class="save" id="sSave"></span>
+        <dl><dt>Coffee</dt><dd id="sC"></dd><dt>Bag</dt><dd id="sS"></dd><dt>Grind</dt><dd id="sG"></dd><dt>Delivery</dt><dd id="sD"></dd><dt>A month</dt><dd id="sM"></dd></dl>
+        <div class="next" id="next"></div>
+        <form id="form" novalidate><input id="fN" placeholder="Your name" autocomplete="name" aria-label="Your name"><input id="fE" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn dk" type="submit">Start my subscription</button></form>
+        <div class="ok"><span class="mono" style="color:var(--cherry)">Subscription started</span><b id="okH">See you Tuesday.</b><p id="okP"></p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-h"><h2>From the drum, <em>to your door.</em></h2><p>No warehouse and no shelf in between. Your bag is roasted, rested and packed in the same back room.</p></div>
+    <div class="steps">
+      <article class="st"><div class="ph"><img src="/newsamples/img/ember-roast/roaster.webp" alt="Freshly roasted beans in the cooling tray of the drum roaster" width="1200" height="1796" loading="lazy" style="object-position:50% 70%"></div><div class="tx"><span class="mono">Tue &amp; Fri &#183; 6:30</span><h4>Roasted in batches of five kilos</h4><p>Six batches before ten. Your bag is weighed out of a batch that was green coffee that morning.</p></div></article>
+      <article class="st"><div class="ph"><img src="/newsamples/img/ember-roast/counter.webp" alt="The white tiled coffee bar counter with grinders and bags of beans on the shelf" width="600" height="800" loading="lazy" style="object-position:50% 60%"></div><div class="tx"><span class="mono">Day 2</span><h4>Rested, ground, stamped</h4><p>Two days to let the gas out. Then ground on the bar grinder for your brewer, sealed and stamped with the roast date.</p></div></article>
+      <article class="st"><div class="ph"><img src="/newsamples/img/ember-roast/awning.webp" alt="Morning sun through the striped awning onto the coffee bar" width="1200" height="1810" loading="lazy" style="object-position:50% 35%"></div><div class="tx"><span class="mono">Day 2 or 3</span><h4>On the shelf, or on a bike</h4><p>Pickup bags wait under your name by the door. Courier bags ride across Toronto by cargo bike, rain or shine.</p></div></article>
+    </div>
+    <div class="faq">
+      <h3>Small print, <em>big type.</em></h3>
+      <div>
+        <details open><summary>Can I skip a delivery?<i></i></summary><p>Yes. Reply SKIP to the text we send two days before each roast, or skip from the link in your email. Skip as many as you like.</p></details>
+        <details><summary>Can I pause or cancel?<i></i></summary><p>Pause for up to three months or cancel any time, no fee and no phone call. We'll ask why once, then leave you alone.</p></details>
+        <details><summary>What is the roaster's pick?<i></i></summary><p>Whatever single origin we're most excited about that week: usually what's in the pour-over. Expect it to change every two to four weeks.</p></details>
+        <details><summary>Where does the bike courier go?<i></i></summary><p>Anywhere south of Eglinton between the Humber and the Don Valley. Further out, Canada Post gets it there in one to three days.</p></details>
+        <details><summary>Do you take the bags back?<i></i></summary><p>Bring five empty bags to the bar and the next drink is on us. They go back to the supplier to be recycled.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Ember Roast</h4><p style="max-width:340px">A coffee bar and roaster on Ossington Avenue. Espresso, slow bar, a few good pastries and beans to take home.</p></div>
+      <div><h4>Visit</h4><p>214 Ossington Ave<br>Toronto, ON</p></div>
+      <div><h4>Hours</h4><p>Weekdays 7 to 5<br>Weekends 8 to 5</p></div>
+      <div><h4>Pages</h4><a href="ember-roast">Home</a><a href="ember-roast-subscribe" aria-current="page">Subscribe</a><a href="ember-roast-brew">Brew guide</a><a href="ember-roast#visit">Visit</a></div>
+    </div>
+    <div class="fbig" aria-hidden="true">Ember <em>Roast</em></div>
+    <div class="base"><span>&#169; Ember Roast, Toronto</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const hd = $('#hd'), onScroll = () => hd.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const mb = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+  mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+  /* Toronto time + next roast countdown (roasts Tue and Fri at 6:30) */
+  const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const torNow = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()), g = t => +(p.find(x => x.type === t) || {}).value; return new Date(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')); };
+  const roasts = (from, n) => { const out = []; const d = new Date(from); d.setHours(6, 30, 0, 0); for (let i = 0; out.length < n && i < 60; i++) { const x = new Date(d.getTime() + i * 864e5); x.setHours(6, 30, 0, 0); if ((x.getDay() === 2 || x.getDay() === 5) && x > from) out.push(x); } return out; };
+  const fmt = d => `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
+  function tick() {
+    const now = torNow(), nx = roasts(now, 1)[0], ms = nx - now;
+    $('#cD').textContent = Math.floor(ms / 864e5); $('#cH').textContent = String(Math.floor(ms / 36e5) % 24).padStart(2, '0'); $('#cM').textContent = String(Math.floor(ms / 6e4) % 60).padStart(2, '0');
+    $('#cWhen').textContent = fmt(nx);
+  }
+  tick(); setInterval(tick, 30000);
+  const rs = roasts(torNow(), 8);
+  const calHtml = rs.map(d => { const del = new Date(d.getTime() + 2 * 864e5); return `<span><small>Roast</small>${fmt(d)}</span><span class="ship"><small>At your door</small>${fmt(del)}</span>`; }).join('');
+  $('#cal').innerHTML = calHtml + calHtml;
+
+  /* builder */
+  const C = [
+    { n: "Roaster's pick", d: 'A single origin that changes every few weeks', p: 22, sw: ['#c8233f', '#f3d77a'] },
+    { n: 'Ossington Blend', d: 'Brazil and Ethiopia. Chocolate, red apple', p: 19, sw: ['#22170f', '#d9b48a'] },
+    { n: 'Huila, Colombia', d: 'Washed. Blackcurrant, panela', p: 22, sw: ['#6f98d6', '#a9c8ee'] },
+    { n: 'Sugarcane decaf', d: 'Colombia. Toffee, no jitters', p: 20, sw: ['#3a2a1f', '#f6f1e7'] }
+  ];
+  const S = [['1 bag', 1, '340 g'], ['2 bags', 2, '680 g'], ['1 kilo', 2.8, '1 kg']];
+  const G = [['Whole bean', 'Best: grind just before you brew.'], ['Espresso', 'Fine, for home machines with a pressurised or standard basket.'], ['Pour-over', 'Medium fine, for V60, Kalita and Chemex.'], ['French press', 'Coarse, like sea salt.'], ['Moka pot', 'Fine, a touch coarser than espresso.']];
+  const F = [['Every week', 1], ['Every 2 weeks', 2], ['Every 4 weeks', 4]];
+  const D = [['Pickup at the bar', 0, 'Free. On the shelf by the door from 2 pm the day after roast.'], ['Bike courier', 4, 'Toronto, south of Eglinton. Free on orders over $40.'], ['Canada Post', 9, 'Anywhere in Canada, one to three days.']];
+  const st = { c: 0, s: 0, g: 0, f: 1, d: 0 };
+  $('#cof').innerHTML = C.map((c, i) => `<button class="cd" data-i="${i}"><span class="sw">${c.sw.map(x => `<i style="background:${x}"></i>`).join('')}</span><b>${c.n}</b><span>${c.d}</span><em>$${(c.p * .9).toFixed(2)} a bag</em></button>`).join('');
+  $('#size').innerHTML = S.map((s, i) => `<button data-i="${i}">${s[0]}<small>${s[2]}</small></button>`).join('');
+  $('#grind').innerHTML = G.map((g, i) => `<button data-i="${i}">${g[0]}</button>`).join('');
+  $('#freq').innerHTML = F.map((f, i) => `<button data-i="${i}">${f[0]}</button>`).join('');
+  $('#deliv').innerHTML = D.map((d, i) => `<button data-i="${i}">${d[0]}<small>${d[1] ? '$' + d[1] : 'free'}</small></button>`).join('');
+  const money = v => '$' + v.toFixed(2);
+  function render() {
+    const c = C[st.c], s = S[st.s], g = G[st.g], f = F[st.f], d = D[st.d];
+    $$('#cof .cd').forEach((b, i) => b.classList.toggle('on', i === st.c));
+    [['size', 's'], ['grind', 'g'], ['freq', 'f'], ['deliv', 'd']].forEach(([id, k]) => $$('#' + id + ' button').forEach((b, i) => b.classList.toggle('on', i === st[k])));
+    const beans = c.p * s[1] * .9, ship = d[1] && beans < 40 ? d[1] : 0, per = beans + ship;
+    $('#qC').textContent = c.n; $('#qS').textContent = s[2]; $('#qG').textContent = g[0]; $('#qF').textContent = f[0]; $('#qD').textContent = d[0];
+    $('#gHint').textContent = g[1];
+    const cups = Math.round(s[1] * 340 / 15 / (f[1] * 7) * 10) / 10;
+    $('#fHint').textContent = `That's enough for about ${cups} cup${cups === 1 ? '' : 's'} a day at 15 g a cup.`;
+    $('#dHint').textContent = d[2] + (d[1] && !ship ? ' Your order is over $40, so delivery is free.' : '');
+    $('#sP').innerHTML = `${money(per)}<small>a delivery</small>`;
+    $('#sSave').textContent = `You save ${money(c.p * s[1] * .1)} a delivery`;
+    $('#sFreq').textContent = f[0];
+    $('#sC').textContent = c.n; $('#sS').textContent = s[2]; $('#sG').textContent = g[0]; $('#sD').textContent = d[0] + (ship ? ` (+$${ship})` : '');
+    $('#sM').textContent = money(per * 4.33 / f[1]);
+    const rs2 = roasts(torNow(), 12).filter(x => x.getDay() === 2); // subscriptions roast on Tuesdays
+    const lag = st.d === 2 ? 3 : st.d === 1 ? 2 : 1;
+    $('#next').innerHTML = [0, 1, 2].map(k => { const r = rs2[k * f[1]]; if (!r) return ''; const a = new Date(r.getTime() + lag * 864e5); return `<div><span>${k ? 'Then' : 'First bag'} &#183; ${fmt(a)}</span><small>Roasted ${fmt(r)}</small></div>`; }).join('');
+  }
+  const bind = (id, k) => $('#' + id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[k] = +b.dataset.i; render(); });
+  bind('cof', 'c'); bind('size', 's'); bind('grind', 'g'); bind('freq', 'f'); bind('deliv', 'd');
+  render();
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#fN'), m = $('#fE'), okN = n.value.trim().length > 1, okM = /^\S+@\S+\.\S+$/.test(m.value.trim());
+    n.classList.toggle('bad', !okN); m.classList.toggle('bad', !okM);
+    if (!okN || !okM) return (okN ? m : n).focus();
+    const first = $('#next div span').textContent.split('· ')[1];
+    const FULL = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+    $('#okH').textContent = `See you ${FULL[first.split(' ')[0]] || 'soon'}, ${n.value.trim().replace(/[<>&"]/g, '')}.`;
+    $('#okP').textContent = `${C[st.c].n}, ${S[st.s][2]}, ${G[st.g][0].toLowerCase()}, ${F[st.f][0].toLowerCase()}. First bag ${first}. We text two days before each roast so you can skip. This is a demo: nothing was charged or sent.`;
+    $('#sum').classList.add('done');
+  });
+})();
+</script>
+</body>
+</html>

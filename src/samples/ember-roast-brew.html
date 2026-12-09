@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Brew guide and classes | Ember Roast, Ossington</title>
+<meta name="description" content="Brew Ember Roast coffee at home the way the bar does: recipes for V60, AeroPress, French press, moka pot and cold brew with a built-in timer, a ratio calculator, and Saturday slow bar classes on Ossington Avenue.">
+<meta name="theme-color" content="#a9c8ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23a9c8ee'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2322170f'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23d9b48a'/%3E%3Cpath d='M32 22c-5 4-5 14 0 20 5-6 5-16 0-20z' fill='%23f6f1e7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/ember-roast/shot.webp">
+<style>
+:root{
+  --sky:#a9c8ee;--sky2:#93b8e8;--skyd:#6f98d6;--cream:#f6f1e7;--paper:#fbf8f2;--esp:#22170f;--esp2:#3a2a1f;
+  --cherry:#c8233f;--cherry2:#a51a33;--butter:#f3d77a;
+  --mute:rgba(34,23,15,.66);--faint:rgba(34,23,15,.4);--line:rgba(34,23,15,.16);
+  --serif:"Gloock",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.4vw,52px);--vh:1vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);color:var(--esp);-webkit-text-size-adjust:100%}
+body{background:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.serif{font-family:var(--serif);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:1.02}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:40;padding:16px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+.hd>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--esp);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#d9b48a;box-shadow:inset 0 0 0 3px #b58a5f}
+.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0;line-height:1}
+.nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(251,248,242,.0);transition:background .4s,box-shadow .4s}
+.nav a{padding:9px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .25s,color .25s}
+.nav a:hover{background:rgba(34,23,15,.08)}
+.hd.solid .nav,.hd.solid .logo{background:rgba(251,248,242,.94);box-shadow:0 6px 24px rgba(34,23,15,.08)}
+.logo{padding:5px 14px 5px 5px;border-radius:999px;transition:background .4s,box-shadow .4s}
+.bagbtn{display:flex;align-items:center;gap:10px;background:var(--esp);color:var(--cream);padding:11px 12px 11px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+.bagbtn:hover{background:var(--cherry)}
+.bagbtn em{font-style:normal;font-family:var(--mono);font-size:11px;min-width:24px;height:24px;border-radius:12px;background:var(--cream);color:var(--esp);display:grid;place-items:center;padding:0 6px}
+.bagbtn.bump{animation:bump .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cherry);margin-right:8px;vertical-align:1px}
+.dot.open{background:#2f8f4e;box-shadow:0 0 0 0 rgba(47,143,78,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,143,78,0)}100%{box-shadow:0 0 0 0 rgba(47,143,78,0)}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15.5px;transition:background .25s,color .25s,transform .25s}
+.btn.dk{background:var(--esp);color:var(--cream)}
+.btn.dk:hover{background:var(--cherry)}
+.btn.ln{box-shadow:inset 0 0 0 1.5px var(--esp)}
+.btn.ln:hover{background:var(--esp);color:var(--cream)}
+.btn svg{width:14px;height:14px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+/* ---------- footer ---------- */
+.ft{background:var(--esp);color:var(--cream);padding:clamp(60px,9vh,100px) 0 28px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.78);margin-bottom:12px}
+.fcols a,.fcols p{display:block;color:rgba(246,241,231,.86);font-size:15.5px;line-height:1.9}
+.fcols a:hover{color:var(--butter)}
+.fbig{display:table;margin-left:auto!important;margin-right:auto!important;font-family:var(--serif);font-size:15vw;line-height:1;letter-spacing:0;white-space:nowrap;margin:clamp(40px,6vh,70px) 0 10px;text-align:center;color:var(--cream)}
+.fbig em{font-style:normal;color:var(--cherry)}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(246,241,231,.45);font-size:13px;border-top:1px solid rgba(246,241,231,.14);padding-top:18px}
+.base a:hover{color:var(--cream)}
+
+
+.nav a[aria-current]{background:var(--esp);color:var(--cream)}
+.hd-r{display:flex;align-items:center;gap:8px}
+.mbtn{display:none;align-items:center;gap:9px;background:var(--paper);color:var(--esp);padding:11px 16px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(34,23,15,.08)}
+.mbtn i{display:grid;gap:4px}.mbtn i::before,.mbtn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.mnav{position:fixed;inset:0;z-index:70;background:var(--paper);color:var(--esp);display:flex;flex-direction:column;padding:12px var(--gut) 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav .mtop{display:flex;justify-content:space-between;align-items:center}
+.mnav nav{margin-top:28px;border-top:1px solid var(--line)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:42px;line-height:1.1;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint)}
+.mnav nav a[aria-current]{color:var(--cherry)}
+.mnav .btn{margin-top:auto;justify-content:center}
+.fcols a[aria-current]{color:var(--butter)}
+@media (max-width:900px){.mbtn{display:inline-flex}}
+@media (max-width:900px){.nav{display:none}.hd{padding:12px var(--gut)}.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+/* hero: the brew dial */
+.hero{position:relative;background:var(--cream);padding:112px 0 clamp(40px,7vh,80px);overflow:clip}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:min(calc(100vh - 190px),700px)}
+.kick{display:flex;align-items:center;gap:8px;margin-bottom:20px;color:var(--esp2)}
+h1{font-size:clamp(48px,6.4vw,108px);line-height:1}
+h1 em{font-style:normal;color:var(--cherry)}
+.hp{max-width:470px;margin:22px 0 0;font-size:18px;color:var(--esp2)}
+.ratio{display:flex;align-items:flex-end;gap:22px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.ratio b{font-family:var(--serif);font-weight:400;font-size:clamp(60px,6vw,96px);line-height:.9}
+.ratio b i{font-style:normal;color:var(--cherry);margin:0 .08em}
+.ratio span{color:var(--mute);padding-bottom:8px;max-width:220px}
+.dial{position:relative;justify-self:center;width:min(42vw,calc(100vh - 230px),600px);aspect-ratio:1}
+.dial .ph{position:absolute;inset:21%;border-radius:50%;overflow:hidden;box-shadow:28px 38px 60px rgba(34,23,15,.28)}
+.dial .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.15);animation:dz 2.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dz{to{transform:none}}
+.dial svg.ticks{position:absolute;inset:0;width:100%;height:100%}
+.dial .ticks line{stroke:var(--esp);stroke-width:1.2}
+.dial .ticks line.mj{stroke-width:2.4}
+.dial .ticks text{font-family:var(--mono);font-size:9px;letter-spacing:.08em;fill:var(--esp)}
+.hand{position:absolute;inset:0;will-change:transform;animation:sweep 3.4s cubic-bezier(.6,0,.2,1) .3s both, lap 240s linear 3.7s infinite}
+.hand i{position:absolute;left:50%;top:1.6%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--cherry);box-shadow:0 0 0 6px rgba(200,35,63,.18)}
+.hand u{position:absolute;left:50%;top:5%;width:2px;height:8%;margin-left:-1px;background:var(--cherry)}
+@keyframes sweep{from{transform:rotate(0)}to{transform:rotate(315deg)}}
+@keyframes lap{from{transform:rotate(315deg)}to{transform:rotate(675deg)}}
+.dial .chip{position:absolute;left:-2%;bottom:8%;background:var(--esp);color:var(--cream);border-radius:18px;padding:14px 16px;min-width:180px}
+.dial .chip b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.dial .chip span{color:var(--butter)}
+
+/* recipes + timer */
+.rec{background:var(--sky);padding:clamp(90px,12vh,140px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vh,50px)}
+.sec-h h2{font-size:clamp(42px,5.6vw,92px)}
+.sec-h h2 em{font-style:normal;color:var(--cherry)}
+.sec-h p{max-width:420px;color:var(--esp2)}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.mtabs button{padding:12px 20px;border-radius:999px;background:rgba(251,248,242,.6);font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.mtabs button.on{background:var(--esp);color:var(--cream)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--paper);border-radius:28px;padding:clamp(22px,2.6vw,34px)}
+.card h3{font-size:clamp(34px,3.2vw,50px)}
+.card .lede{color:var(--mute);margin:10px 0 22px;max-width:56ch}
+.specs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:24px}
+.specs div{background:var(--cream);border-radius:16px;padding:12px 14px}
+.specs span{display:block;color:var(--mute)}
+.specs b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin-top:4px}
+.steps{list-style:none;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0 14px 12px;border-bottom:1px solid var(--line);position:relative;transition:background .3s}
+.steps li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--cherry);transform:scaleY(0);transition:transform .35s}
+.steps li.on{background:rgba(243,215,122,.35)}
+.steps li.on::before{transform:scaleY(1)}
+.steps li.done{color:var(--mute)}
+.steps .t{font-family:var(--mono);font-size:12px;padding-top:3px}
+.steps b{display:block;font-weight:600}
+.steps p{font-size:15px;color:var(--mute)}
+.timer{position:sticky;top:96px;background:var(--esp);color:var(--cream);border-radius:28px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.tdial{position:relative;width:min(100%,300px);aspect-ratio:1}
+.tdial svg{position:absolute;inset:0;width:100%;height:100%}
+.tdial svg line{stroke:rgba(246,241,231,.4);stroke-width:1.2}
+.tdial svg line.mj{stroke:var(--cream);stroke-width:2.2}
+.tdial .th{position:absolute;inset:0;transform:rotate(0)}
+.tdial .th i{position:absolute;left:50%;top:6%;width:3px;height:44%;margin-left:-1.5px;background:var(--cherry);border-radius:2px;transform-origin:50% 100%}
+.tdial .th b{position:absolute;left:50%;top:4%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--cherry)}
+.tdial .ctr{position:absolute;inset:26%;border-radius:50%;background:var(--esp2);display:grid;place-items:center;text-align:center}
+.tdial .ctr b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.tdial .ctr span{color:var(--butter)}
+.timer .now{text-align:center;min-height:52px}
+.timer .now b{display:block;font-family:var(--serif);font-weight:400;font-size:24px}
+.timer .now span{color:rgba(246,241,231,.7);font-size:14.5px}
+.tbtns{display:flex;gap:8px}
+.tbtns .btn.lt{background:var(--cream);color:var(--esp)}
+.tbtns .btn.lt:hover{background:var(--butter)}
+.tbtns .btn.ol{box-shadow:inset 0 0 0 1.5px rgba(246,241,231,.4)}
+
+/* calculator */
+.calc{background:var(--cream);padding:clamp(90px,12vh,140px) 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cin{background:var(--paper);border-radius:28px;padding:28px}
+.cin label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.cups{display:flex;gap:6px;margin-bottom:26px}
+.cups button{flex:1;height:64px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;gap:3px;transition:background .25s,color .25s}
+.cups button i{display:block;width:12px;border-radius:0 0 4px 4px;background:currentColor;opacity:.25;transition:opacity .25s}
+.cups button.on{background:var(--esp);color:var(--cream);box-shadow:none}
+.cups button.on i{opacity:1;background:var(--butter)}
+.cups button.in i{opacity:.7}
+.cin .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:22px}
+.cin .seg button{padding:12px 6px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:14.5px;line-height:1.25}
+.cin .seg button small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--mute)}
+.cin .seg button.on{background:var(--esp);color:var(--cream);box-shadow:none}
+.cin .seg button.on small{color:var(--butter)}
+.cout{background:var(--cherry);color:var(--cream);border-radius:28px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:space-between}
+.cout div{border-top:1px solid rgba(246,241,231,.3);padding-top:14px}
+.cout span{color:rgba(246,241,231,.78)}
+.cout b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(56px,5.4vw,88px);line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.cout b small{font-family:var(--mono);font-size:12px;margin-left:6px}
+.cout p{grid-column:1 / -1;font-size:15px;color:rgba(246,241,231,.88)}
+
+/* classes */
+.cls{background:var(--esp);color:var(--cream);padding:clamp(90px,12vh,140px) 0}
+.cls .sec-h p{color:rgba(246,241,231,.72)}
+.cls .sec-h h2 em{color:var(--butter)}
+.cl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{background:var(--esp2);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cc:hover{transform:translateY(-4px)}
+.cc .im{height:230px;overflow:hidden}
+.cc .im img{width:100%;height:100%;object-fit:cover}
+.cc .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc .when{color:var(--butter)}
+.cc h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}
+.cc p{color:rgba(246,241,231,.75);font-size:15px;flex:1}
+.cc .meta{display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(246,241,231,.16);color:rgba(246,241,231,.7)}
+.cc .meta b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--cream)}
+.cc .seats{display:flex;gap:3px}
+.cc .seats i{flex:1;height:6px;border-radius:3px;background:var(--butter)}
+.cc .seats i.t{background:rgba(246,241,231,.16)}
+.cc .btn{justify-content:center;background:var(--cream);color:var(--esp)}
+.cc .btn:hover{background:var(--butter)}
+.cc .f{display:none;gap:8px}
+.cc.ask .f{display:flex}.cc.ask .go1{display:none}
+.cc .f input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid rgba(246,241,231,.3);background:transparent;color:var(--cream);font-size:16px}
+.cc .f input.bad{border-color:var(--butter)}
+.cc .ok{display:none;background:var(--butter);color:var(--esp);border-radius:16px;padding:12px 14px;font-size:14.5px}
+.cc.done .ok{display:block}.cc.done .f,.cc.done .go1{display:none}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(50px,7vh,80px);padding-top:28px;border-top:1px solid rgba(246,241,231,.16)}
+.cta p{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);line-height:1.1;max-width:24ch}
+.cta p em{font-style:normal;color:var(--butter)}
+.cta .btn{background:var(--cream);color:var(--esp)}
+
+@media (max-width:1100px){
+  .specs{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .hero{padding-top:80px}
+  .hgrid{grid-template-columns:1fr;min-height:0;gap:26px}
+  .dial{grid-row:1;width:min(84vw,360px)}
+  .dial .chip{min-width:0;padding:10px 12px;border-radius:14px;left:auto;right:-4%;bottom:-2%}
+  .dial .chip b{font-size:22px}
+  h1{font-size:clamp(42px,11.4vw,60px)}
+  .hp{font-size:16px}
+  .ratio{gap:14px}
+  .rgrid,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .timer{position:relative;top:0;grid-row:1;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:20px}
+  .tdial{width:200px}
+  .cl{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hd .bagbtn{display:none}
+  .mtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut) * -1) 16px;padding:0 var(--gut)}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtabs button{flex:none;padding:11px 16px}
+  .card{border-radius:22px}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs div:last-child{grid-column:1 / -1}
+  .steps li{grid-template-columns:48px 1fr;gap:10px}
+  .cin,.cout{border-radius:22px;padding:20px}
+  .cout b{font-size:52px}
+  .cups button{height:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hand{transform:rotate(315deg)}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="ember-roast" aria-label="Ember Roast, home"><i></i><b>Ember Roast</b></a>
+  <nav class="nav" aria-label="Pages"><a href="ember-roast">Home</a><a href="ember-roast#board">The board</a><a href="ember-roast#beans">Beans</a><a href="ember-roast-subscribe">Subscribe</a><a href="ember-roast-brew" aria-current="page">Brew guide</a></nav>
+  <div class="hd-r"><a class="bagbtn" href="ember-roast#board">Order pickup</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><span>Menu</span></button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="logo" href="ember-roast"><i></i><b>Ember Roast</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
+  <nav><a href="ember-roast">Home<span>01</span></a><a href="ember-roast#board">The board<span>02</span></a><a href="ember-roast#beans">Beans<span>03</span></a><a href="ember-roast-subscribe">Subscribe<span>04</span></a><a href="ember-roast-brew" aria-current="page">Brew guide<span>05</span></a><a href="ember-roast#visit">Visit<span>06</span></a></nav>
+  <a class="btn dk" href="ember-roast#board">Order pickup</a>
+</div>
+
+<main>
+<section class="hero" aria-label="Brew guide">
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick mono"><i class="dot"></i>Brew guide &#183; recipes from the slow bar</span>
+      <h1>Brew it like <em>the bar does.</em></h1>
+      <p class="hp">The same recipes we use on the slow bar, scaled for your kitchen. Pick a brewer, hit start and follow along. It takes less time than the line on a Saturday.</p>
+      <div class="ratio"><b>1<i>:</i>16</b><span class="mono">The house ratio. One gram of coffee for every sixteen of water.</span></div>
+      <div class="btns"><a class="btn dk" href="#recipes">Pick a brewer <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a><a class="btn ln" href="#classes">Saturday classes</a></div>
+    </div>
+    <div class="dial" aria-hidden="true">
+      <svg class="ticks" viewBox="0 0 200 200" id="hticks"></svg>
+      <div class="ph"><img src="/newsamples/img/ember-roast/shot.webp" alt="" width="1200" height="1500" fetchpriority="high"></div>
+      <div class="hand"><u></u><i></i></div>
+      <div class="chip"><span class="mono">Pour-over, house</span><b>3:30</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="rec" id="recipes">
+  <div class="wrap">
+    <div class="sec-h"><h2>Pick a <em>brewer</em></h2><p>Each recipe makes one big mug unless it says otherwise. Start the timer and the steps light up as you go.</p></div>
+    <div class="mtabs" id="mtabs"></div>
+    <div class="rgrid">
+      <article class="card" id="card" aria-live="polite"></article>
+      <aside class="timer" aria-label="Brew timer">
+        <div class="tdial"><svg viewBox="0 0 200 200" id="tticks"></svg><div class="th" id="th"><i></i></div><div class="ctr"><div><b id="tT">0:00</b><span class="mono" id="tOf">of 3:30</span></div></div></div>
+        <div><div class="now" id="tNow"><b>Ready when you are</b><span>Kettle on, scale zeroed.</span></div>
+        <div class="tbtns"><button class="btn lt" id="tGo">Start</button><button class="btn ol" id="tReset">Reset</button></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="calc" id="calc">
+  <div class="wrap">
+    <div class="sec-h"><h2>How much <em>coffee?</em></h2><p>Tell us how many mugs and how strong you like it. We weigh everything at the bar, and a kitchen scale is the best thing you can buy for your coffee.</p></div>
+    <div class="cgrid">
+      <div class="cin">
+        <label>Mugs, 250 ml each</label>
+        <div class="cups" id="cups"></div>
+        <label>Strength</label>
+        <div class="seg" id="str"><button data-r="17">Lighter<small>1:17</small></button><button data-r="16" class="on">House<small>1:16</small></button><button data-r="15">Stronger<small>1:15</small></button></div>
+        <label>Bag size</label>
+        <div class="seg" id="bag"><button data-g="300">300 g<small>Single origin</small></button><button data-g="340" class="on">340 g<small>Ossington Blend</small></button><button data-g="1000">1 kg<small>Subscription</small></button></div>
+      </div>
+      <div class="cout" aria-live="polite">
+        <div><span class="mono">Coffee</span><b id="oC">16<small>g</small></b></div>
+        <div><span class="mono">Water</span><b id="oW">250<small>g</small></b></div>
+        <p id="oP"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cls" id="classes">
+  <div class="wrap">
+    <div class="sec-h"><h2>Saturday <em>slow bar</em></h2><p>Ninety minutes at the bar before we open, six people at a time. You taste everything you make and go home with a bag of beans.</p></div>
+    <div class="cl" id="cl"></div>
+    <div class="cta"><p>Rather we made it? The board changes <em>every week.</em></p><a class="btn" href="ember-roast#board">See today's board</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Ember Roast</h4><p style="max-width:340px">A coffee bar and roaster on Ossington Avenue. Espresso, slow bar, a few good pastries and beans to take home.</p></div>
+      <div><h4>Visit</h4><p>214 Ossington Ave<br>Toronto, ON</p></div>
+      <div><h4>Hours</h4><p>Weekdays 7 to 5<br>Weekends 8 to 5</p></div>
+      <div><h4>Pages</h4><a href="ember-roast">Home</a><a href="ember-roast-subscribe">Subscribe</a><a href="ember-roast-brew" aria-current="page">Brew guide</a><a href="ember-roast#visit">Visit</a></div>
+    </div>
+    <div class="fbig" aria-hidden="true">Ember <em>Roast</em></div>
+    <div class="base"><span>&#169; Ember Roast, Toronto</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const hd = $('#hd'), onScroll = () => hd.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const mb = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+  mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ticks = (n, r1, r2, mj, labels) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, s = Math.sin(a), c = -Math.cos(a), big = i % mj === 0, rr = big ? r1 - 5 : r1; return `<line class="${big ? 'mj' : ''}" x1="${(100 + s * rr).toFixed(2)}" y1="${(100 + c * rr).toFixed(2)}" x2="${(100 + s * r2).toFixed(2)}" y2="${(100 + c * r2).toFixed(2)}"/>`; }).join('') + (labels || '');
+  $('#hticks').innerHTML = ticks(60, 92, 97, 5, ['0:00', '1:00', '2:00', '3:00'].map((t, i) => { const a = i / 4 * Math.PI * 2; return `<text x="${(100 + Math.sin(a) * 74).toFixed(1)}" y="${(103 - Math.cos(a) * 74).toFixed(1)}" text-anchor="middle">${t}</text>`; }).join(''));
+  $('#tticks').innerHTML = ticks(60, 90, 97, 5);
+
+  /* recipes */
+  const R = [
+    { k: 'V60', n: 'V60 pour-over', d: 'Clean and bright. The way we brew the single origin on the slow bar.', c: 20, w: 320, g: 'Medium fine', tp: '94 °C', s: [[0, 'Bloom', 'Pour 60 g of water, swirl gently so every ground is wet.'], [45, 'First pour', 'Slow spirals out to the edge and back, up to 180 g.'], [90, 'Second pour', 'Same again, up to 260 g. Keep the level steady.'], [130, 'Last pour', 'Up to 320 g, then a gentle swirl to flatten the bed.'], [150, 'Drawdown', 'Let it drain. The bed should be flat and even.'], [210, 'Done', 'Pull the cone, give the jug a swirl and pour.']] },
+    { k: 'AeroPress', n: 'AeroPress, inverted', d: 'Sweet, heavy and forgiving. Our favourite for travelling.', c: 17, w: 250, g: 'Medium', tp: '88 °C', s: [[0, 'Fill', 'Pour all 250 g of water over the grounds in the inverted brewer.'], [10, 'Stir', 'Three stirs, front to back. Put the cap on.'], [70, 'Flip', 'Turn it carefully onto your mug.'], [80, 'Press', 'Slow and steady, about thirty seconds. Stop at the hiss.'], [110, 'Done', 'Top up with a little hot water if you like it longer.']] },
+    { k: 'French press', n: 'French press', d: 'Rich and full. Skip the plunge-and-pour rush: the wait is the trick.', c: 30, w: 480, g: 'Coarse', tp: '96 °C', s: [[0, 'Pour', 'All 480 g of water, fast, to wet everything.'], [240, 'Break the crust', 'Stir the top and scoop off the foam with two spoons.'], [300, 'Wait', 'Leave it alone. The fines sink to the bottom.'], [420, 'Plunge', 'Only to the top of the coffee, not to the bottom.'], [440, 'Done', 'Pour it all out now so it stops brewing.']] },
+    { k: 'Moka pot', n: 'Moka pot', d: 'Strong and syrupy. Start with hot water so the coffee does not cook.', c: 16, w: 160, g: 'Fine', tp: 'Just boiled', s: [[0, 'Fill', 'Hot water to just under the valve. Coffee level, not tamped.'], [30, 'Heat', 'Medium-low, lid open so you can watch.'], [120, 'Flow', 'When it runs honey-coloured and starts to sputter, off the heat.'], [150, 'Cool', 'Run the base under cold water to stop it.'], [165, 'Done', 'Stir in the pot before you pour.']] },
+    { k: 'Cold brew', n: 'Cold brew, overnight', d: 'Makes a litre of concentrate. Dilute one to one over ice.', c: 100, w: 1000, g: 'Very coarse', tp: 'Cold', s: [[0, 'Combine', '100 g of coffee and a litre of cold water in a jar.'], [60, 'Stir', 'Make sure nothing floats dry. Lid on.'], [90, 'Steep', 'Fridge for 18 hours. Go to bed.'], [120, 'Filter', 'Through a paper filter the next day. Keeps a week.']], note: 'Timer runs the first two minutes; the fridge does the rest.' }
+  ];
+  const mm = t => Math.floor(t / 60) + ':' + String(Math.round(t % 60)).padStart(2, '0');
+  let cur = 0, t = 0, running = false, last = 0, raf = 0;
+  $('#mtabs').innerHTML = R.map((r, i) => `<button data-i="${i}">${r.k}</button>`).join('');
+  function show(i) {
+    cur = i; const r = R[i], end = r.s[r.s.length - 1][0];
+    $$('#mtabs button').forEach((b, j) => b.classList.toggle('on', j === i));
+    $('#card').innerHTML = `<span class="mono" style="color:var(--cherry)">Recipe ${String(i + 1).padStart(2, '0')}</span><h3>${r.n}</h3><p class="lede">${r.d}</p>
+      <div class="specs"><div><span class="mono">Coffee</span><b>${r.c} g</b></div><div><span class="mono">Water</span><b>${r.w} g</b></div><div><span class="mono">Ratio</span><b>1:${Math.round(r.w / r.c)}</b></div><div><span class="mono">Grind</span><b>${r.g}</b></div><div><span class="mono">Water temp</span><b>${r.tp}</b></div></div>
+      <ol class="steps">${r.s.map(([tt, h, p]) => `<li><span class="t">${mm(tt)}</span><div><b>${h}</b><p>${p}</p></div></li>`).join('')}</ol>${r.note ? `<p class="lede" style="margin:16px 0 0">${r.note}</p>` : ''}`;
+    $('#tOf').textContent = 'of ' + mm(end);
+    reset();
+  }
+  function paint() {
+    const r = R[cur], end = r.s[r.s.length - 1][0];
+    $('#tT').textContent = mm(Math.min(t, end));
+    $('#th').style.transform = `rotate(${(Math.min(t, end) / Math.max(end, 60) * 360).toFixed(1)}deg)`;
+    let k = -1; r.s.forEach((s, j) => { if (t >= s[0]) k = j; });
+    $$('#card .steps li').forEach((li, j) => { li.classList.toggle('on', running || t > 0 ? j === k : false); li.classList.toggle('done', j < k); });
+    if (k >= 0 && (running || t > 0)) $('#tNow').innerHTML = `<b>${r.s[k][1]}</b><span>${r.s[k + 1] ? 'Next: ' + r.s[k + 1][1].toLowerCase() + ' at ' + mm(r.s[k + 1][0]) : 'Enjoy it while it is hot.'}</span>`;
+    if (t >= end && running) { running = false; $('#tGo').textContent = 'Again'; }
+  }
+  function loop(now) { if (!running) return; t += (now - last) / 1000; last = now; paint(); raf = requestAnimationFrame(loop); }
+  function reset() { running = false; cancelAnimationFrame(raf); t = 0; $('#tGo').textContent = 'Start'; $('#tNow').innerHTML = '<b>Ready when you are</b><span>Kettle on, scale zeroed.</span>'; paint(); }
+  $('#tGo').onclick = () => {
+    const end = R[cur].s[R[cur].s.length - 1][0];
+    if (running) { running = false; $('#tGo').textContent = 'Resume'; return; }
+    if (t >= end) t = 0;
+    running = true; last = performance.now(); $('#tGo').textContent = 'Pause'; paint(); raf = requestAnimationFrame(loop);
+  };
+  $('#tReset').onclick = reset;
+  $('#mtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  show(0);
+
+  /* calculator */
+  let mugs = 1, ratio = 16, bag = 340;
+  $('#cups').innerHTML = Array.from({ length: 6 }, (_, i) => `<button data-n="${i + 1}" aria-label="${i + 1} mug${i ? 's' : ''}">${'<i></i>'.repeat(1).replace('<i></i>', `<i style="height:${14 + i * 5}px"></i>`)}<span class="mono" style="font-size:11px">${i + 1}</span></button>`).join('');
+  function calc() {
+    $$('#cups button').forEach((b, i) => { b.classList.toggle('on', i + 1 === mugs); b.classList.toggle('in', i + 1 < mugs); });
+    const w = mugs * 250, c = w / ratio;
+    $('#oC').innerHTML = `${c.toFixed(c < 20 ? 1 : 0)}<small>g</small>`; $('#oW').innerHTML = `${w}<small>g</small>`;
+    const brews = Math.floor(bag / c);
+    $('#oP').textContent = `About ${Math.round(c / 7.5)} heaped tablespoons if you have no scale. A ${bag >= 1000 ? '1 kg' : bag + ' g'} bag makes ${brews} brew${brews === 1 ? '' : 's'} like this${mugs === 1 ? ', a little over ' + Math.floor(brews / 7) + ' weeks of mornings' : ''}.`;
+  }
+  $('#cups').onclick = e => { const b = e.target.closest('button'); if (!b) return; mugs = +b.dataset.n; calc(); };
+  $('#str').onclick = e => { const b = e.target.closest('button'); if (!b) return; ratio = +b.dataset.r; $$('#str button').forEach(x => x.classList.toggle('on', x === b)); calc(); };
+  $('#bag').onclick = e => { const b = e.target.closest('button'); if (!b) return; bag = +b.dataset.g; $$('#bag button').forEach(x => x.classList.toggle('on', x === b)); calc(); };
+  calc();
+
+  /* classes */
+  const sat = k => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7) + 7 * k); return d.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  const C = [
+    { img: 'cup', pos: '50% 50%', when: sat(0) + ' · 8:30 to 10:00', n: 'Pour-over, properly', p: 'V60, Kalita and Chemex side by side with the same coffee. Learn what grind and pour speed actually change.', pr: 45, left: 2 },
+    { img: 'shot', pos: '50% 30%', when: sat(1) + ' · 8:30 to 10:00', n: 'Espresso at home', p: 'Dialling in on a home machine: dose, yield, time, and steaming milk that pours. Bring your own grinder if you like.', pr: 65, left: 4 },
+    { img: 'counter', pos: '50% 55%', when: sat(2) + ' · 8:30 to 10:00', n: 'Cupping morning', p: 'Six coffees, slurped from spoons like the roasters do. A fun way to find out what you like before you buy a bag.', pr: 35, left: 6 }
+  ];
+  const seats = c => Array.from({ length: 6 }, (_, k) => `<i class="${k < 6 - c.left ? 't' : ''}"></i>`).join('');
+  $('#cl').innerHTML = C.map((c, i) => `<article class="cc" data-i="${i}"><div class="im"><img src="/newsamples/img/ember-roast/${c.img}.webp" alt="" loading="lazy" style="object-position:${c.pos}"></div><div class="bd"><span class="when mono">${c.when}</span><h4>${c.n}</h4><p>${c.p}</p><div class="meta"><b>$${c.pr}</b><span class="mono sl">${c.left} of 6 seats left</span></div><div class="seats">${seats(c)}</div><button class="btn go1">Save my seat</button><div class="f"><input placeholder="Your email" type="email" aria-label="Your email" autocomplete="email"><button class="btn go2">Book</button></div><div class="ok"></div></div></article>`).join('');
+  $('#cl').addEventListener('click', e => {
+    const card = e.target.closest('.cc'); if (!card) return; const c = C[+card.dataset.i], inp = card.querySelector('input');
+    if (e.target.closest('.go1')) { card.classList.add('ask'); inp.focus(); }
+    if (e.target.closest('.go2')) {
+      const ok = /^\S+@\S+\.\S+$/.test(inp.value.trim()); inp.classList.toggle('bad', !ok); if (!ok) return inp.focus();
+      c.left--; card.classList.add('done'); card.querySelector('.sl').textContent = c.left + ' of 6 seats left'; card.querySelector('.seats').innerHTML = seats(c);
+      card.querySelector('.ok').innerHTML = `<b>Seat saved.</b> ${c.n}, ${c.when}. Pay at the bar on the day. This is a demo: nothing was sent.`;
+    }
+  });
+})();
+</script>
+</body>
+</html>
