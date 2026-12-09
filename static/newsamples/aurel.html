@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aurel One | Noise cancelling headphones, pre-order now</title>
+<meta name="description" content="Aurel One are over-ear noise cancelling headphones that answer the city with its exact opposite. Edition 01 in Soot, 60 hours a charge, shipping March 2027. Pre-order now. A demo site by Ziman Sites.">
+<meta name="theme-color" content="#12100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%2312100d'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='%23d4a855' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23d4a855'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/aurel/hero.webp">
+<style>
+:root{
+  --ink:#12100d;--soot:#1b1814;--sand:#ece4d8;--bone:#f6f1e9;--clay:#b39888;--clay-d:#8f7464;--gold:#d4a855;--gold-l:#ecd3a0;--mut:#8b8175;--line:rgba(18,16,13,.14);--lined:rgba(246,241,233,.14);
+  --disp:"Syne",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --pad:clamp(16px,3.4vw,52px);--vh:1vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{background:var(--ink);color:var(--bone);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+em{font-family:var(--serif);font-style:italic;font-weight:300}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(18,16,13,.92);border-bottom:1px solid var(--lined);opacity:0;transition:opacity .4s;pointer-events:none}
+.nav.solid::before{opacity:1}
+.nav.away{transform:translateY(-110%)}
+.nav>*{position:relative}
+.logo{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.logo i{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--gold);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--gold)}
+.links{display:flex;gap:30px;font-family:var(--disp);font-size:14px;font-weight:500}
+.links a{opacity:.78;transition:opacity .25s}
+.links a:hover{opacity:1}
+.navr{display:flex;align-items:center;gap:16px}
+.navr .mono{opacity:.6}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-family:var(--disp);font-weight:600;font-size:14px;padding:12px 20px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.gold{background:var(--gold);color:var(--ink)}
+.pill.gold:hover{background:var(--gold-l)}
+.pill.line{border:1px solid currentColor}
+.pill b{font-weight:700}
+@media (max-width:980px){.links,.navr .mono{display:none}}
+@media (max-width:520px){.nav{padding:14px 16px}.nav .pill{padding:10px 15px;font-size:13px}}
+
+/* ---------- hero: the quiet wave ---------- */
+.hero{position:relative;height:215vh;height:calc(var(--vh)*215);background:#0c0b0a}
+.hpin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;contain:paint}
+.hpin canvas,.hpin .poster{position:absolute;inset:0;width:100%;height:100%}
+.hpin .poster{object-fit:cover;object-position:46% 40%}
+.hpin canvas{display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,10,.55),rgba(12,11,10,0) 22%,rgba(12,11,10,0) 52%,rgba(12,11,10,.55) 100%)}
+.noise{position:absolute;inset:0;pointer-events:none}
+.nz{position:absolute;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#f6f1e9;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.nz b{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;background:rgba(246,241,233,.92);color:#12100d;padding:3px 6px 2px;border-radius:2px}
+.nz span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.85}
+.nz::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 0 3px rgba(255,90,60,.25)}
+.nz .j{display:flex;gap:8px;align-items:center;animation:jit .32s steps(2) infinite}
+.nz:nth-child(2n) .j{animation-duration:.27s}.nz:nth-child(3n) .j{animation-duration:.41s}
+@keyframes jit{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,.5px)}100%{transform:translate(0,0)}}
+.nz.gone{opacity:0;transform:scale(.85)}
+.nz.gone .j{animation:none}
+
+.hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 4px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
+.h1{position:relative;font-family:var(--disp);font-weight:700;font-size:clamp(52px,8.6vw,150px);line-height:.98;letter-spacing:-.025em;color:var(--bone)}
+.h1 .l{display:block;white-space:nowrap}
+.h1 .l2{padding-left:.9em}
+.h1 em{font-weight:300;letter-spacing:-.01em;font-size:1.08em;color:var(--bone);transition:color 1s}
+.h1.calm em{color:var(--gold)}
+.h1 .ghost{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.h1 .ghost.r{color:#ff3b30}.h1 .ghost.r em{color:#ff3b30}
+.h1 .ghost.c{color:#20d0ff}.h1 .ghost.c em{color:#20d0ff}
+.h1 .ghost .in{display:block;animation:jit2 .22s steps(2) infinite}
+.h1 .ghost.c .in{animation-duration:.31s;animation-direction:reverse}
+@keyframes jit2{0%{transform:translate(-.028em,.006em)}33%{transform:translate(.034em,-.012em)}66%{transform:translate(-.014em,.02em)}100%{transform:translate(.02em,0)}}
+.h1.calm .ghost .in{animation:none}
+.hside{display:grid;gap:14px;justify-items:end;text-align:right;padding-bottom:10px}
+.meter{display:grid;gap:4px;justify-items:end}
+.meter .num{font-family:var(--disp);font-weight:600;font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px}
+.meter .num small{font-size:.32em;font-weight:500;letter-spacing:0;opacity:.7}
+.meter .lab{color:var(--gold-l)}
+.meter .st{display:flex;gap:8px;align-items:center}
+.meter .st i{width:8px;height:8px;border-radius:50%;background:#ff5a3c;transition:background .6s}
+.meter.calm .st i{background:var(--gold)}
+.hsub{max-width:330px;font-size:16px;line-height:1.45;color:rgba(246,241,233,.82)}
+.hmeta{position:absolute;top:84px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:rgba(246,241,233,.72)}
+.hmeta .r{text-align:right}
+.cue{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s}
+.cue .ring{width:clamp(220px,25vw,360px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(212,168,85,.65);display:grid;place-items:center;animation:spin 30s linear infinite}
+.cue .tag{position:absolute;left:var(--tl,0);top:var(--ty,150px);transform:translateX(var(--tx,-50%));white-space:nowrap;color:var(--gold-l);display:flex;gap:10px;align-items:center}
+.cue .tag i{display:block;width:1px;height:22px;background:var(--gold);transform-origin:top;animation:drip 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){
+  .hcopy{grid-template-columns:1fr;gap:18px;bottom:22px}
+  .h1{font-size:clamp(46px,14.2vw,92px)}
+  .h1 .l2{padding-left:0}
+  .hside{justify-items:start;text-align:left;grid-template-columns:auto 1fr;align-items:end;gap:18px;padding-bottom:0}
+  .meter{justify-items:start}
+  .hsub{font-size:14.5px}
+  .hmeta{top:72px}
+  .hmeta .hide-s{display:none}
+  .nz:nth-child(n+5){display:none}
+}
+@media (max-width:420px){.hside{grid-template-columns:1fr}.hsub{max-width:none}}
+
+/* ---------- statement ---------- */
+.state{background:var(--sand);color:var(--ink);position:relative;padding:clamp(90px,14vw,190px) 0 clamp(80px,12vw,160px)}
+.kick{display:flex;align-items:center;gap:12px;color:var(--clay-d);margin-bottom:34px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.lit{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.2vw,64px);line-height:1.12;letter-spacing:-.02em;max-width:1180px}
+.lit .w{opacity:.16;transition:opacity .35s}
+.lit .w.on{opacity:1}
+.lit em{font-weight:300;color:var(--clay-d)}
+.lit .pic{display:inline-block;height:.82em;aspect-ratio:2.1/1;border-radius:999px;overflow:hidden;vertical-align:-.1em;margin:0 .08em;background:#2a2520}
+.lit .pic img{width:100%;height:100%;object-fit:cover}
+.state .sfoot{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:56px;color:var(--mut)}
+
+/* ---------- product / anatomy ---------- */
+.anat{position:relative;height:240vh;height:calc(var(--vh)*240);background:var(--clay)}
+.apin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;background:radial-gradient(120% 90% at 50% 46%,#c6ab9b 0%,#b39888 46%,#957b6c 100%)}
+.atitle{position:absolute;left:var(--pad);top:96px;color:var(--ink);max-width:520px}
+.atitle h2{font-family:var(--disp);font-weight:700;font-size:clamp(40px,5.4vw,86px);line-height:1;letter-spacing:-.025em}
+.atitle h2 em{font-weight:300;color:#fff3e3}
+.atitle p{margin-top:16px;font-size:17px;max-width:380px;color:rgba(18,16,13,.78)}
+.acount{position:absolute;right:var(--pad);top:104px;text-align:right;color:var(--ink)}
+.acount b{display:block;font-family:var(--disp);font-size:clamp(46px,5vw,80px);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prod{position:absolute;left:50%;top:55%;width:min(56vh,38vw);aspect-ratio:760/961;transform:translate(-50%,-50%)}
+.prod .ph{position:absolute;inset:0;will-change:transform}
+.prod img{width:100%;height:100%;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.pt{position:absolute;width:0;height:0}
+.pt .dot{font-size:0;color:transparent;position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 5px rgba(246,241,233,.28);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pt .ln{position:absolute;left:0;top:0;height:1px;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
+.pt.on .dot{transform:scale(1)}
+.call{position:absolute;width:250px;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.call.on{opacity:1;transform:none}
+.call .mono{color:#5b4639;display:block;margin-bottom:6px}
+.call h3{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.12;letter-spacing:-.01em}
+.call p{font-size:15px;line-height:1.4;margin-top:6px;color:rgba(18,16,13,.75)}
+.call.r{text-align:left}.call.l{text-align:right}
+@media (max-width:860px){
+  .anat{height:auto}
+  .apin{position:relative;height:auto;padding:100px var(--pad) 60px}
+  .atitle,.acount{position:relative;left:auto;top:auto;right:auto}
+  .acount{display:none}
+  .prod{position:relative;left:auto;top:auto;transform:none;width:min(78vw,380px);margin:30px auto 10px}
+  .pt .ln{display:none}
+  .pt .dot{transform:scale(1);display:grid;place-items:center;width:26px;height:26px;left:-13px;top:-13px;background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:10px;font-style:normal}
+  .calls{display:grid;gap:22px;grid-template-columns:1fr 1fr;margin-top:24px}
+  .call{position:relative;width:auto;opacity:1;transform:none;text-align:left!important}
+  .call h3{font-size:18px}
+}
+@media (max-width:480px){.calls{grid-template-columns:1fr}}
+
+/* ---------- modes ---------- */
+.modes{background:var(--ink);padding:clamp(90px,11vw,160px) 0;position:relative}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.mhead h2{font-family:var(--disp);font-weight:700;font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:-.025em}
+.mhead h2 em{color:var(--gold)}
+.seg{display:inline-flex;border:1px solid var(--lined);border-radius:999px;padding:5px;position:relative;gap:0}
+.seg button{position:relative;z-index:1;font-family:var(--disp);font-weight:600;font-size:15px;padding:12px 24px;border-radius:999px;transition:color .35s;color:rgba(246,241,233,.7)}
+.seg button.on{color:var(--ink)}
+.seg .knob{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--gold);transition:transform .55s cubic-bezier(.3,1.25,.5,1),width .55s cubic-bezier(.3,1.25,.5,1)}
+.mgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,3vw,48px);align-items:stretch}
+.mph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:#221e19}
+.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.mph img.on{opacity:1;transform:none}
+.mph .tagm{position:absolute;left:18px;top:18px;background:rgba(18,16,13,.72);padding:7px 10px;border-radius:6px;color:var(--gold-l)}
+.mcard{border:1px solid var(--lined);border-radius:22px;padding:clamp(22px,2.6vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.mcard .big{font-family:var(--disp);font-weight:600;font-size:clamp(64px,7.4vw,124px);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mcard .big small{font-size:.3em;font-weight:500;letter-spacing:0;color:var(--gold-l);margin-left:8px}
+.mcard h3{font-family:var(--disp);font-size:24px;font-weight:700;letter-spacing:-.01em}
+.mcard p{color:rgba(246,241,233,.75);font-size:16.5px;margin-top:8px;max-width:420px}
+.bars{display:flex;align-items:end;gap:4px;height:74px}
+.bars span{flex:1;height:100%;position:relative}
+.bars span::before,.bars span i{content:"";position:absolute;left:0;right:0;bottom:0;border-radius:2px}
+.bars span::before{height:var(--h);background:rgba(246,241,233,.12)}
+.bars span i{height:var(--h);background:var(--gold);transform-origin:bottom;transition:transform .7s cubic-bezier(.3,1.2,.5,1)}
+.blabel{display:flex;justify-content:space-between;color:var(--mut);margin-top:8px}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}.seg{width:100%}.seg button{flex:1;padding:12px 6px}}
+
+/* ---------- week of battery ---------- */
+.week{position:relative;height:230vh;height:calc(var(--vh)*230);background:var(--bone);color:var(--ink)}
+.wpin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,4vh,48px)}
+.wtop{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.wtop h2{font-family:var(--disp);font-weight:700;font-size:clamp(38px,5vw,82px);line-height:1;letter-spacing:-.025em;max-width:860px}
+.wtop h2 em{color:var(--clay-d)}
+.clock{text-align:right}
+.clock b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(44px,5.8vw,96px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .mono{color:var(--mut)}
+.batt{position:relative;height:clamp(86px,13vh,140px);border:2px solid var(--ink);border-radius:999px;padding:8px;overflow:hidden}
+.batt::after{content:"";position:absolute;right:-14px;top:50%;width:8px;height:36%;transform:translateY(-50%);background:var(--ink);border-radius:0 4px 4px 0}
+.batt .fill{position:absolute;left:8px;top:8px;bottom:8px;right:8px;border-radius:999px;background:linear-gradient(90deg,#c9933b,var(--gold) 60%,var(--gold-l));transform-origin:left;will-change:transform}
+.batt .hrs{position:absolute;left:30px;top:50%;transform:translateY(-50%);font-family:var(--disp);font-weight:700;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);z-index:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border-top:2px solid var(--line);padding-top:12px;transition:border-color .4s}
+.day b{display:block;font-family:var(--disp);font-weight:600;font-size:18px}
+.day span{font-size:14.5px;color:var(--mut);display:block;line-height:1.3;margin-top:4px}
+.day.on{border-color:var(--ink)}
+.day.now b{color:var(--clay-d)}
+.wnote{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut)}
+@media (max-width:860px){
+  .wtop{grid-template-columns:1fr}
+  .clock{text-align:left}
+  .days{grid-template-columns:repeat(7,1fr);gap:4px}
+  .day span{display:none}
+  .day b{font-size:14px}
+}
+
+/* ---------- soot ---------- */
+.soot{position:relative;background:#070707;overflow:hidden}
+.soot .imgw{position:relative;height:clamp(560px,100vh,980px)}
+.soot img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;will-change:transform}
+.soot .word{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:var(--disp);font-weight:800;line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(236,211,160,.45);white-space:nowrap;will-change:transform;pointer-events:none}
+.soot .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.soot h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4.2vw,64px);line-height:1.02;letter-spacing:-.02em;max-width:640px}
+.soot h2 em{color:var(--gold)}
+.soot p{max-width:380px;color:rgba(246,241,233,.75);font-size:16.5px}
+.soot .top{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:var(--gold-l)}
+
+/* ---------- specs ---------- */
+.specs{background:var(--sand);color:var(--ink);padding:clamp(90px,11vw,150px) 0}
+.specs .grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(30px,6vw,100px)}
+.specs h2{font-family:var(--disp);font-weight:700;font-size:clamp(38px,4.6vw,72px);line-height:1;letter-spacing:-.025em;position:sticky;top:110px}
+.specs h2 em{color:var(--clay-d)}
+.sp{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px}
+.sp div{border-top:1px solid var(--line);padding:18px 0 22px;display:grid;gap:4px}
+.sp dt{color:var(--clay-d)}
+.sp dd{font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:-.01em;line-height:1.2}
+.sp dd small{display:block;font-family:var(--serif);font-weight:400;font-size:15.5px;color:rgba(18,16,13,.66);letter-spacing:0;margin-top:3px}
+@media (max-width:860px){.specs .grid{grid-template-columns:1fr}.specs h2{position:relative;top:auto}.sp{grid-template-columns:1fr}}
+
+/* ---------- pre-order ---------- */
+.order{background:var(--clay);color:var(--ink);padding:clamp(90px,11vw,150px) 0;position:relative;overflow:hidden}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.oleft h2{font-family:var(--disp);font-weight:700;font-size:clamp(44px,6vw,100px);line-height:.98;letter-spacing:-.025em}
+.oleft h2 em{color:#fff3e3}
+.oleft p{margin-top:20px;font-size:18px;max-width:440px;color:rgba(18,16,13,.8)}
+.oleft ul{list-style:none;margin-top:28px;display:grid;gap:10px}
+.oleft li{display:flex;gap:12px;align-items:baseline;font-size:16.5px}
+.oleft li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none;transform:translateY(-2px)}
+.ocard{background:var(--bone);border-radius:26px;padding:clamp(22px,3vw,40px);box-shadow:0 40px 80px -40px rgba(60,40,28,.55)}
+.ocard .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.ocard .row h3{font-family:var(--disp);font-size:22px;font-weight:700}
+.ocard .row .mono{color:var(--mut)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;transition:border-color .3s,background .3s}
+.opt b{font-family:var(--disp);font-size:17px;font-weight:700;display:block}
+.opt small{font-size:14.5px;color:var(--mut);display:block;margin-top:2px}
+.opt .pr{font-family:var(--disp);font-weight:600;font-size:19px;white-space:nowrap}
+.opt.on{border-color:var(--ink);background:#fffaf2}
+.field{display:grid;gap:7px;margin-top:16px}
+.field label{color:var(--mut)}
+.field input,.field select{border:1.5px solid var(--line);border-radius:12px;padding:14px 14px;background:#fffdf9;font-family:var(--disp);font-size:16px;outline:none;transition:border-color .3s;width:100%}
+.field input:focus,.field select:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 18px}
+.total .mono{color:var(--mut)}
+.odo{font-family:var(--disp);font-weight:700;font-size:44px;letter-spacing:-.02em;display:inline-flex;line-height:1}
+.odo .c{display:inline-block;height:1em;overflow:hidden;position:relative}
+.odo .c span{display:block;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.odo .c span i{display:block;height:1em;font-style:normal;text-align:center}
+.reserve{width:100%;justify-content:center;background:var(--ink);color:var(--bone);padding:18px 20px;font-size:16px}
+.reserve:hover{background:#2b251f}
+.ok{display:none;text-align:center;padding:30px 6px}
+.ok .chk{width:66px;height:66px;margin:0 auto 18px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.ok h3{font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:-.01em}
+.ok p{margin-top:10px;color:rgba(18,16,13,.75)}
+.ocard.done form{display:none}.ocard.done .ok{display:block}
+.err{color:#a3311b;font-size:14.5px;margin-top:8px;min-height:1em}
+@media (max-width:860px){.ogrid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{background:var(--bone);color:var(--ink);padding:clamp(80px,10vw,140px) 0}
+.faq .grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(30px,6vw,100px)}
+.faq h2{font-family:var(--disp);font-weight:700;font-size:clamp(36px,4.2vw,64px);line-height:1;letter-spacing:-.025em}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.7vw,23px);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);flex:none;position:relative;transition:transform .4s,background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--gold)}
+.faq details p{padding:0 0 26px;max-width:640px;color:rgba(18,16,13,.75);font-size:17px}
+@media (max-width:860px){.faq .grid{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);padding:clamp(70px,9vw,120px) 0 28px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:50px}
+.fcols h4{color:var(--gold-l);margin-bottom:14px}
+.fcols a,.fcols p{display:block;color:rgba(246,241,233,.75);font-size:16px;line-height:1.8}
+.fcols a:hover{color:var(--bone)}
+.fcols .lead{font-family:var(--disp);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.01em;color:var(--bone);max-width:340px}
+.fword{display:inline-block;font-family:var(--disp);font-weight:800;line-height:.9;letter-spacing:.04em;white-space:nowrap;color:var(--bone);padding-top:.04em;display:block}
+.fword span{color:var(--gold)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;color:rgba(246,241,233,.45);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.legal a{opacity:.7}
+@media (max-width:860px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+/* ---------- reduced motion ---------- */
+.rm .hero{height:100vh}
+.rm .anat,.rm .week{height:auto}
+.rm .apin,.rm .wpin{position:relative;height:auto;min-height:100vh;padding:110px var(--pad) 80px}
+.rm .nz .j,.rm .h1 .ghost,.rm .cue{display:none}
+.rm .lit .w{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Aurel home"><i></i>AUREL</a>
+  <div class="links"><a href="#quiet">The quiet</a><a href="#build">Build</a><a href="#modes">Modes</a><a href="#week">Battery</a><a href="#specs">Specs</a></div>
+  <div class="navr"><span class="mono">Edition 01 · ships March 2027</span><a class="pill gold" href="#order">Pre-order <b>$349</b></a></div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Aurel One">
+  <div class="hpin" id="hpin">
+    <img class="poster" id="poster" src="/newsamples/img/aurel/hero.webp" alt="A commuter on a subway platform wearing over-ear headphones, seen from behind" width="1200" height="800" fetchpriority="high">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="noise" id="noise" aria-hidden="true">
+      <div class="nz" data-x=".11" data-y=".27"><div class="j"><b>96 dB</b><span>Brakes, platform 4</span></div></div>
+      <div class="nz" data-x=".66" data-y=".2"><div class="j"><b>81 dB</b><span>Announcement</span></div></div>
+      <div class="nz" data-x=".8" data-y=".4"><div class="j"><b>74 dB</b><span>Crowd</span></div></div>
+      <div class="nz" data-x=".05" data-y=".5"><div class="j"><b>68 dB</b><span>Air vent</span></div></div>
+      <div class="nz" data-x=".69" data-y=".58"><div class="j"><b>70 dB</b><span>Someone else's call</span></div></div>
+      <div class="nz" data-x=".26" data-y=".14"><div class="j"><b>62 dB</b><span>Turnstile</span></div></div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true"><div class="tag mono"><i></i>Scroll to switch on quiet</div></div>
+    <div class="hmeta mono"><span>Aurel One · over-ear · noise cancelling</span><span class="r hide-s">Recorded live · 14th St platform · 08:12</span></div>
+    <div class="hcopy">
+      <h1 class="h1" id="h1">
+        <span class="sr">Turn the city down. </span>
+        <span aria-hidden="true"><span class="l">Turn the city</span><span class="l l2"><em>down.</em></span></span>
+        <span class="ghost r" aria-hidden="true"><span class="in"><span class="l">Turn the city</span><span class="l l2"><em>down.</em></span></span></span>
+        <span class="ghost c" aria-hidden="true"><span class="in"><span class="l">Turn the city</span><span class="l l2"><em>down.</em></span></span></span>
+      </h1>
+      <div class="hside">
+        <div class="meter" id="meter">
+          <span class="st mono"><i></i><span id="mstate">Quiet off</span></span>
+          <div class="num"><span id="db">86</span><small>dB</small></div>
+          <span class="lab mono">At your ear</span>
+        </div>
+        <p class="hsub">Aurel One hears the platform 48,000 times a second and answers every sound with its exact opposite. Pre-order Edition 01 for <b>$349</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="state" id="quiet">
+  <div class="wrap">
+    <div class="kick mono">01 · What quiet should feel like</div>
+    <p class="lit" id="lit">Most noise cancelling feels like pressure, like your ears are holding their breath. Aurel One listens through eight microphones <span class="pic"><img src="/newsamples/img/aurel/window.webp" alt="" width="720" height="405" loading="lazy"></span> and answers each sound with its exact opposite, so the train, the vent and the stranger's call fold into nothing, and what is left is <em>your music</em> <span class="pic"><img src="/newsamples/img/aurel/bench.webp" alt="" width="720" height="480" loading="lazy"></span> at the volume you meant.</p>
+    <div class="sfoot mono"><span>Adaptive cancelling, tuned 200 times a second</span><span>No hiss in quiet rooms</span><span>Pressure relief vent in each cup</span></div>
+  </div>
+</section>
+
+<!-- ANATOMY -->
+<section class="anat" id="build">
+  <div class="apin" id="apin">
+    <div class="atitle"><div class="kick mono" style="color:#5b4639">02 · The build</div><h2>Built to <em>disappear</em> on your head.</h2><p>252 grams, steel where it bends, soft where it touches. Scroll to take it apart.</p></div>
+    <div class="acount"><b id="acn">00</b><span class="mono">of 04 details</span></div>
+    <div class="prod" id="prod">
+      <div class="ph" id="ph"><img src="/newsamples/img/aurel/product.webp" alt="Aurel One headphones in Soot standing on a clay coloured backdrop" width="760" height="961" loading="lazy"></div>
+      <div class="pt" data-x=".55" data-y=".235" data-side="r" data-ly=".08"><i class="ln"></i><i class="dot">1</i></div>
+      <div class="pt" data-x=".2" data-y=".62" data-side="l" data-ly=".7"><i class="ln"></i><i class="dot">2</i></div>
+      <div class="pt" data-x=".8" data-y=".55" data-side="r" data-ly=".42"><i class="ln"></i><i class="dot">3</i></div>
+      <div class="pt" data-x=".66" data-y=".76" data-side="r" data-ly=".76"><i class="ln"></i><i class="dot">4</i></div>
+    </div>
+    <div class="calls" id="calls">
+      <div class="call r"><span class="mono">01 · Headband</span><h3>One piece of spring steel</h3><p>Wrapped in protein leather over a slow foam that spreads 252 g across the crown of your head.</p></div>
+      <div class="call l"><span class="mono">02 · Microphones</span><h3>Eight ears, four a side</h3><p>Two outside each cup hear the world, two inside hear what got through. They compare notes constantly.</p></div>
+      <div class="call r"><span class="mono">03 · Hinge</span><h3>Folds flat, never creaks</h3><p>A brushed steel joint with a nylon washer, rated for 30,000 folds in our own test rig.</p></div>
+      <div class="call r"><span class="mono">04 · Driver</span><h3>40 mm, cellulose cone</h3><p>Stiff and light, so bass stays tight at low volume. That matters when you no longer have to turn it up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODES -->
+<section class="modes" id="modes">
+  <div class="wrap">
+    <div class="mhead">
+      <div><div class="kick mono" style="color:var(--gold-l)">03 · Three ways to hear</div><h2>Let in exactly <em>enough.</em></h2></div>
+      <div class="seg" id="seg" role="tablist" aria-label="Listening mode"><span class="knob" id="knob"></span><button role="tab" data-m="0">Open</button><button role="tab" data-m="1">Focus</button><button role="tab" data-m="2" class="on">Sealed</button></div>
+    </div>
+    <div class="mgrid">
+      <div class="mph" id="mph">
+        <img src="/newsamples/img/aurel/bench.webp" alt="Someone in headphones sitting on a bench by the beach at dusk" width="720" height="480" loading="lazy">
+        <img src="/newsamples/img/aurel/window.webp" alt="A man in white headphones looking out of a bright window" width="720" height="405" loading="lazy">
+        <img class="on" src="/newsamples/img/aurel/commute.webp" alt="A commuter in orange headphones waiting as a train pulls in" width="720" height="480" loading="lazy">
+        <span class="tagm mono" id="mtag">Sealed · the commute</span>
+      </div>
+      <div class="mcard">
+        <div>
+          <div class="big"><span id="mbig">8</span><small>% of the room gets in</small></div>
+          <h3 id="mh">Sealed</h3>
+          <p id="mp">Full cancelling for trains, planes and open offices. Voices are the last thing to go, so you still hear your stop announced if you turn on Call-through.</p>
+        </div>
+        <div>
+          <div class="bars" id="bars"></div>
+          <div class="blabel mono"><span>Low rumble</span><span>Voices</span><span>Hiss</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK -->
+<section class="week" id="week">
+  <div class="wpin wrap" id="wpin">
+    <div class="wtop">
+      <div><div class="kick mono">04 · Battery</div><h2>Charge it on Sunday. <em>Forget it</em> until the next one.</h2></div>
+      <div class="clock"><b id="clk">Mon 07:00</b><span class="mono">A typical week of listening</span></div>
+    </div>
+    <div class="batt"><div class="fill" id="fill"></div><span class="hrs"><span id="hrs">60</span> h left</span></div>
+    <div class="days" id="days"></div>
+    <div class="wnote mono"><span>60 hours with cancelling on</span><span>10 minutes on the cable = 6 hours</span><span>USB-C, and a 3.5 mm jack for planes</span></div>
+  </div>
+</section>
+
+<!-- SOOT -->
+<section class="soot" id="soot">
+  <div class="imgw">
+    <img id="sootimg" src="/newsamples/img/aurel/soot.webp" alt="Aurel One headphones in Soot lying flat on black paper" width="1200" height="800" loading="lazy">
+    <div class="word" id="sword" aria-hidden="true">SOOT</div>
+    <div class="top mono"><span>Edition 01</span><span>One finish</span></div>
+    <div class="txt"><h2>One finish, made properly: <em>Soot.</em></h2><p>Matte black that does not fingerprint, cushions you can replace with a twist, and a case that is a soft felt pouch instead of a brick.</p></div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs" id="specs">
+  <div class="wrap grid">
+    <h2>The <em>small print,</em> large.</h2>
+    <dl class="sp">
+      <div><dt class="mono">Driver</dt><dd>40 mm dynamic<small>Cellulose cone, neodymium magnet</small></dd></div>
+      <div><dt class="mono">Cancelling</dt><dd>Adaptive, 8 mics<small>Re-tuned 200 times a second</small></dd></div>
+      <div><dt class="mono">Battery</dt><dd>60 hours<small>Cancelling on. 80 hours with it off</small></dd></div>
+      <div><dt class="mono">Charging</dt><dd>USB-C<small>10 minutes for 6 hours</small></dd></div>
+      <div><dt class="mono">Weight</dt><dd>252 g<small>Spring steel band, aluminium cups</small></dd></div>
+      <div><dt class="mono">Connection</dt><dd>Bluetooth 5.4<small>Two devices at once, plus 3.5 mm wired</small></dd></div>
+      <div><dt class="mono">Codecs</dt><dd>AAC, LDAC, LC3<small>Lossless over the cable</small></dd></div>
+      <div><dt class="mono">In the pouch</dt><dd>Felt case, two cables<small>USB-C to C, 3.5 mm with airline adapter</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="wrap ogrid">
+    <div class="oleft">
+      <div class="kick mono" style="color:#5b4639">05 · Pre-order</div>
+      <h2>Reserve a pair of <em>quiet.</em></h2>
+      <p>Edition 01 is a single run in Soot. Pay now or hold your pair with a $49 deposit, and we charge the rest when it ships in March 2027.</p>
+      <ul><li>Cancel any time before shipping, full refund</li><li>Free shipping in the US, UK and EU</li><li>Two-year warranty, cushions replaceable at home</li></ul>
+    </div>
+    <div class="ocard" id="ocard">
+      <form id="oform" novalidate>
+        <div class="row"><h3>Aurel One · Soot</h3><span class="mono">Ships March 2027</span></div>
+        <div class="opts" id="opts">
+          <button type="button" class="opt on" data-p="349"><span><b>Pay in full</b><small>Charged today, nothing later</small></span><span class="pr">$349</span></button>
+          <button type="button" class="opt" data-p="49"><span><b>Hold with a deposit</b><small>$49 today, $300 when it ships</small></span><span class="pr">$49</span></button>
+        </div>
+        <div class="two">
+          <div class="field"><label class="mono" for="oc">Ship to</label><select id="oc"><option>United States</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Ireland</option></select></div>
+          <div class="field"><label class="mono" for="oe">Email</label><input id="oe" type="email" placeholder="you@example.com" autocomplete="email"></div>
+        </div>
+        <div class="err" id="oerr" role="alert"></div>
+        <div class="total"><span class="mono">Due today</span><span class="odo" id="odo" aria-live="polite"></span></div>
+        <button class="pill reserve" type="submit">Reserve my pair</button>
+      </form>
+      <div class="ok" role="status">
+        <div class="chk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12100d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Your pair is on hold.</h3>
+        <p id="okmsg">This is a demo, so nothing was charged and no email was sent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap grid">
+    <h2>Before you <em>ask.</em></h2>
+    <div>
+      <details><summary>Will they hurt after a long flight?<i></i></summary><p>The band spreads the weight over a wide strip of slow foam and the cushions are 22 mm deep, so your ears float rather than press. Each cup also has a tiny pressure vent, which is what stops that blocked-ear feeling.</p></details>
+      <details><summary>Can I still hear announcements?<i></i></summary><p>Yes. Call-through listens for voices and chimes near you and lets them in for a few seconds, then seals again. You can switch it off in the app or with a double tap on the right cup.</p></details>
+      <details><summary>What if a cushion wears out?<i></i></summary><p>They twist off. A new pair is $29, ships in a paper sleeve, and takes about thirty seconds to fit.</p></details>
+      <details><summary>When will my card be charged?<i></i></summary><p>If you pay in full, today. If you hold with a deposit, $49 today and the rest the day your pair leaves our warehouse. You can cancel for a full refund at any point before that.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div><p class="lead">Headphones for people who would rather hear less of everything else.</p></div>
+      <div><h4 class="mono">Aurel One</h4><a href="#build">Build</a><a href="#modes">Modes</a><a href="#specs">Specs</a><a href="#order">Pre-order</a></div>
+      <div><h4 class="mono">Help</h4><a href="#order">Shipping</a><a href="#order">Returns</a><a href="#specs">Warranty</a></div>
+      <div><h4 class="mono">Write to us</h4><a href="mailto:hello@aurel.example">hello@aurel.example</a><p>Studio 4, 210 Kent Ave, Brooklyn NY</p></div>
+    </div>
+    <span class="fword" id="fword" aria-hidden="true">AUREL<span>.</span></span>
+    <div class="legal"><span>© 2026 Aurel Audio. A fictional brand.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const R = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - t, 3), eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+if (RM) R.classList.add('rm');
+let vw = innerWidth, vh = innerHeight;
+R.style.setProperty('--vh', vh * .01 + 'px');
+const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+
+/* ---------- engine: one loop, cached measurements ---------- */
+const stages = [], tickers = new Set();
+const addStage = (el, render, onMeasure, always) => { const s = { el, render, onMeasure, always, top: 0, h: 0, cur: -1, last: -2 }; stages.push(s); return s; };
+let raf = 0, dirty = true;
+function measure() {
+  if (innerWidth !== vw || !touch) { vw = innerWidth; vh = innerHeight; R.style.setProperty('--vh', vh * .01 + 'px'); }
+  for (const s of stages) { s.top = absTop(s.el); s.h = s.el.offsetHeight; s.onMeasure && s.onMeasure(); }
+  dirty = true; kick();
+}
+function frame(now) {
+  raf = 0; const y = scrollY; let moving = false;
+  for (const s of stages) {
+    const inView = y + vh > s.top - 60 && y < s.top + s.h + 60;
+    if (!inView && !dirty) continue;
+    const p = clamp((y - s.top) / Math.max(1, s.h - vh));
+    if (s.cur < 0 || touch || RM) s.cur = p; else { s.cur += (p - s.cur) * .12; if (Math.abs(p - s.cur) < .0004) s.cur = p; else moving = true; }
+    if (s.cur !== s.last || dirty || (s.always && inView)) { s.render(s.cur, y); s.last = s.cur; }
+  }
+  for (const t of tickers) t(now);
+  dirty = false;
+  if (moving || tickers.size) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+addEventListener('scroll', kick, { passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+
+/* ---------- nav ---------- */
+const nav = $('#nav'); let lastY = 0;
+addStage(document.body, (p, y) => {
+  nav.classList.toggle('solid', y > vh * .6);
+  nav.classList.toggle('away', y > lastY + 4 && y > vh * 1.2 && !RM);
+  if (y < lastY - 4 || y < vh) nav.classList.remove('away');
+  lastY = y;
+});
+
+/* ---------- HERO: the quiet wave (abstract WebGL over a real photo) ---------- */
+const hero = $('#hero'), hpin = $('#hpin'), cv = $('#gl'), poster = $('#poster'), h1 = $('#h1'), dbEl = $('#db'), meter = $('#meter'), mstate = $('#mstate'), cue = $('#cue');
+const ghosts = $$('.ghost', h1), noiseEls = $$('.nz').map(el => ({ el, fx: +el.dataset.x, fy: +el.dataset.y, gone: false, x: 0, y: 0 }));
+const phone = () => vw < 860;
+const FOCUS = [.455, .40];           // the listener's head in the photo (0-1)
+let G = null, heroP = 0, heroVis = true, quietR = 0, loudK = 1, W = 0, H = 0, C = [0, 0], diag = 1;
+const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS = `precision mediump float;
+uniform sampler2D tx;uniform vec2 res,isz,ioff,cen;uniform float t,r,loud,diag;varying vec2 v;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+  vec2 px=v*res;
+  float d=length(px-cen)/diag;
+  float q=1.-smoothstep(r-.012,r+.012,d);
+  float L=(1.-q)*loud;
+  float tf=floor(t*16.);
+  float band=floor(px.y/(38.*res.y/900.));
+  float row=floor(px.y/3.);
+  float tear=step(.8,h(vec2(band,tf)))*(h(vec2(row,tf))-.5)*46.;
+  float wob=sin(px.y*.045+t*28.)*2.2;
+  vec2 o=vec2((tear+wob)*L,0.);
+  float sp=(2.5+6.*h(vec2(tf,3.)))*L;
+  vec2 uv=(px+o-ioff)/isz;
+  vec2 du=vec2(sp/isz.x,0.);
+  vec3 c=vec3(texture2D(tx,uv+du).r,texture2D(tx,uv).g,texture2D(tx,uv-du).b);
+  float lum=dot(c,vec3(.299,.587,.114));
+  vec3 lc=mix(vec3(lum),c,.55)*vec3(.9,1.,1.1)*(1.+.09*sin(t*53.)+.05*sin(t*31.));
+  lc=(lc-.5)*1.12+.5;
+  lc+=(h(px*.73+fract(t*7.))-.5)*.16;
+  vec3 qc=pow(c,vec3(.94))*vec3(1.07,1.,.88);
+  vec3 col=mix(qc,lc,L);
+  vec3 gold=vec3(.83,.66,.33);
+  float on=step(.001,r)*(1.-smoothstep(1.05,1.2,r));
+  float ring=exp(-pow((d-r)/.0032,2.));
+  float glow=exp(-abs(d-r)/.035)*.22;
+  float ahead=clamp(1.-(d-r)/.16,0.,1.)*step(r,d);
+  float rip=max(sin((d-r)*190.-t*7.),0.)*ahead*ahead*.13;
+  col+=gold*(ring*.95+glow+rip)*on*loud;
+  float vig=smoothstep(1.15,.25,length((v-.5)*vec2(1.,.9)));
+  col*=mix(1.,vig,.45);
+  gl_FragColor=vec4(col,1.);
+}`;
+function initGL() {
+  if (RM) return null;
+  let gl; try { gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' }); } catch (e) {}
+  if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS); if (!vs || !fs) return null;
+  const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const U = {}; ['tx', 'res', 'isz', 'ioff', 'cen', 't', 'r', 'loud', 'diag'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  return { gl, U, ready: false, scale: 1 };
+}
+function heroGeo() {
+  W = hpin.clientWidth; H = hpin.clientHeight; diag = Math.hypot(W, H);
+  const iw = 1200, ih = 800, s = Math.max(W / iw, H / ih), sw = iw * s, sh = ih * s;
+  const ox = clamp(W * .5 - FOCUS[0] * sw, W - sw, 0), oy = clamp(H * (phone() ? .4 : .42) - FOCUS[1] * sh, H - sh, 0);
+  C = [ox + FOCUS[0] * sw, oy + FOCUS[1] * sh];
+  poster.style.objectPosition = `${(-ox / Math.max(1, sw - W)) * 100 || 50}% ${(-oy / Math.max(1, sh - H)) * 100 || 50}%`;
+  if (G) {
+    const k = touch || phone() ? .7 : Math.min(devicePixelRatio || 1, 1.5); G.scale = k;
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+    const { gl, U } = G; gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.isz, sw * k, sh * k); gl.uniform2f(U.ioff, ox * k, oy * k);
+    gl.uniform2f(U.cen, C[0] * k, C[1] * k); gl.uniform1f(U.diag, diag * k);
+  }
+  for (const n of noiseEls) { n.x = n.fx * W; n.y = n.fy * H; n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px'; }
+  if (phone()) { // keep the labels in the sky above the head on phones
+    noiseEls.forEach((n, i) => { const pos = [[.04, .135], [.5, .19], [.62, .5], [.04, .5], [2, 2], [2, 2]][i]; n.x = pos[0] * W; n.y = pos[1] * H; n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px'; });
+  }
+  cue.style.left = C[0] + 'px'; cue.style.top = C[1] + 'px'; const rr = .135 * diag; if (phone()) { cue.style.setProperty('--ty', (rr + 18) + 'px'); cue.style.setProperty('--tx', '-50%'); cue.style.setProperty('--tl', '0px'); } else { cue.style.setProperty('--ty', '-6px'); cue.style.setProperty('--tx', '0%'); cue.style.setProperty('--tl', (rr + 26) + 'px'); }
+  hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - vh) * .74);
+}
+hero.__refreshStop = () => { hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - innerHeight) * .74); };
+G = initGL();
+if (G) {
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => { const { gl } = G;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); G.ready = true; cv.style.opacity = 1; poster.style.visibility = 'hidden'; kick(); };
+  im.src = poster.currentSrc || poster.src;
+  cv.style.opacity = 0;
+} else cv.style.display = 'none';
+
+let lastDb = -1, calm = false;
+function heroState(p) {
+  const wave = eio(seg(p, .04, .7));
+  quietR = RM ? 2 : (wave < .001 ? 0 : .135 + wave * 1.05);
+  loudK = RM ? 0 : 1 - seg(p, .62, .74);
+  const db = Math.round(86 - 65 * eo(seg(p, .05, .66)));
+  if (db !== lastDb) { dbEl.textContent = db; lastDb = db; }
+  const c = p > .44; if (c !== calm) { calm = c; h1.classList.toggle('calm', c); meter.classList.toggle('calm', c); mstate.textContent = c ? 'Quiet on' : 'Quiet off'; }
+  const gk = RM ? 0 : (1 - seg(p, .18, .5)) * .85;
+  ghosts.forEach(g => g.style.opacity = gk.toFixed(3));
+  cue.style.opacity = (1 - seg(p, 0, .08)).toFixed(3);
+  for (const n of noiseEls) {
+    const d = Math.hypot(n.x - C[0], n.y - C[1]) / diag, g = quietR > d;
+    if (g !== n.gone) { n.gone = g; n.el.classList.toggle('gone', g); }
+  }
+}
+const t0 = performance.now();
+function heroDraw(now) {
+  if (!G || !G.ready || !heroVis) return;
+  const { gl, U } = G;
+  const idle = quietR === 0 ? 0 : quietR;
+  gl.uniform1f(U.t, (now - t0) / 1000);
+  // a small pocket of quiet already breathes around the head before the first scroll
+  gl.uniform1f(U.r, quietR === 0 ? .135 + .008 * Math.sin((now - t0) / 520) : idle);
+  gl.uniform1f(U.loud, loudK);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+const heroStage = addStage(hero, p => { heroP = p; heroState(p); if (G && G.ready && loudK <= 0) heroDraw(performance.now()); }, heroGeo);
+const heroTick = now => heroDraw(now);
+new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis && G && !RM) { tickers.add(heroTick); kick(); } else tickers.delete(heroTick); }).observe(hpin);
+// once fully quiet, nothing moves: stop the loop until it gets loud again
+setInterval(() => { if (!G || RM) return; if (loudK <= 0 && heroVis) tickers.delete(heroTick); else if (heroVis && !tickers.has(heroTick)) { tickers.add(heroTick); kick(); } }, 250);
+
+/* ---------- statement: words light up with scroll ---------- */
+const lit = $('#lit');
+(function split(node) {
+  for (const ch of [...node.childNodes]) {
+    if (ch.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      ch.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s); } });
+      node.replaceChild(frag, ch);
+    } else if (ch.nodeType === 1 && ch.tagName === 'EM') { ch.classList.add('w'); }
+    else if (ch.nodeType === 1 && ch.classList.contains('pic')) { ch.classList.add('w'); }
+  }
+})(lit);
+const words = $$('.w', lit); let litN = -1;
+addStage(lit, (p, y) => {
+  const top = absTopLit, k = clamp((y + vh * .82 - top) / (lit.offsetHeight * .9 + vh * .25));
+  const n = RM ? words.length : Math.round(k * words.length);
+  if (n !== litN) { words.forEach((w, i) => w.classList.toggle('on', i < n)); litN = n; }
+}, () => { absTopLit = absTop(lit); }, true);
+let absTopLit = 0;
+
+/* ---------- anatomy: leader lines ---------- */
+const anat = $('#build'), prod = $('#prod'), ph = $('#ph'), pts = $$('.pt', prod), calls = $$('.call'), acn = $('#acn');
+let AG = [];
+function anatGeo() {
+  if (phone()) { pts.forEach((pt) => { pt.style.left = (+pt.dataset.x * 100) + '%'; pt.style.top = (+pt.dataset.y * 100) + '%'; }); calls.forEach(c => { c.style.left = c.style.top = ''; }); return; }
+  const pr = { x: prod.offsetLeft - prod.offsetWidth / 2, y: prod.offsetTop - prod.offsetHeight / 2, w: prod.offsetWidth, h: prod.offsetHeight };
+  const pinH = $('#apin').clientHeight, pinW = $('#apin').clientWidth;
+  AG = pts.map((pt, i) => {
+    const px = +pt.dataset.x * pr.w, py = +pt.dataset.y * pr.h; pt.style.left = px + 'px'; pt.style.top = py + 'px';
+    const left = pt.dataset.side === 'l';
+    const cw = 250, ly = clamp(pr.y + +pt.dataset.ly * pr.h - 20, 90, pinH - 150);
+    const lx = left ? Math.max(24, pr.x - cw - Math.min(140, pinW * .08)) : Math.min(pinW - cw - 24, pr.x + pr.w + Math.min(140, pinW * .08));
+    calls[i].style.left = lx + 'px'; calls[i].style.top = ly + 'px';
+    const ax = (left ? lx + cw + 14 : lx - 14) - (pr.x + px), ay = (ly + 14) - (pr.y + py);
+    const ln = $('.ln', pt); ln.style.width = Math.hypot(ax, ay) + 'px'; ln.dataset.a = Math.atan2(ay, ax);
+    return { ln };
+  });
+}
+let lastStep = -1;
+addStage(anat, p => {
+  if (phone()) return;
+  const sc = .9 + .1 * eo(seg(p, 0, .3));
+  ph.style.transform = `scale(${sc.toFixed(4)})`;
+  const n = RM ? 4 : Math.min(4, Math.floor(seg(p, .12, .86) * 4.999));
+  pts.forEach((pt, i) => { const k = eo(seg(p, .12 + i * .185, .24 + i * .185)); const ln = AG[i] && AG[i].ln; if (ln) ln.style.transform = `rotate(${ln.dataset.a}rad) scaleX(${RM ? 1 : k.toFixed(3)})`; });
+  if (n !== lastStep) { lastStep = n; pts.forEach((pt, i) => pt.classList.toggle('on', i < n)); calls.forEach((c, i) => c.classList.toggle('on', i < n)); acn.textContent = String(n).padStart(2, '0'); }
+}, anatGeo);
+
+/* ---------- modes ---------- */
+const MODES = [
+  { pct: 100, h: 'Open', tag: 'Open · by the water', p: 'Every microphone works for you instead of against the world. The room comes through clearer than without headphones, with your music laid gently over it.', pass: () => 1 },
+  { pct: 35, h: 'Focus', tag: 'Focus · the desk', p: 'The low rumble and the hum go, voices stay soft and far away. Built for a full working day where someone might still need to get your attention.', pass: i => i < 10 ? .12 : i < 20 ? .6 : .3 },
+  { pct: 8, h: 'Sealed', tag: 'Sealed · the commute', p: 'Full cancelling for trains, planes and open offices. Voices are the last thing to go, so you still hear your stop announced if you turn on Call-through.', pass: i => i < 10 ? .03 : i < 20 ? .16 : .06 }
+];
+const bars = $('#bars'), N = 30, prof = Array.from({ length: N }, (_, i) => .35 + .6 * Math.abs(Math.sin(i * .9 + 1.3)) * (1 - i / N * .5));
+bars.innerHTML = prof.map(h => `<span style="--h:${(h * 100).toFixed(1)}%"><i></i></span>`).join('');
+const barI = $$('i', bars), segEl = $('#seg'), knob = $('#knob'), mimgs = $$('#mph img');
+function setMode(m) {
+  const M = MODES[m];
+  $$('button', segEl).forEach((b, i) => { b.classList.toggle('on', i === m); b.setAttribute('aria-selected', i === m); });
+  const b = $$('button', segEl)[m]; knob.style.width = b.offsetWidth + 'px'; knob.style.transform = `translateX(${b.offsetLeft}px)`;
+  mimgs.forEach((im, i) => im.classList.toggle('on', i === m));
+  $('#mbig').textContent = M.pct; $('#mh').textContent = M.h; $('#mp').textContent = M.p; $('#mtag').textContent = M.tag;
+  barI.forEach((el, i) => el.style.transform = `scaleY(${M.pass(i)})`);
+  curMode = m;
+}
+let curMode = 2;
+segEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(+b.dataset.m); });
+
+/* ---------- week of battery ---------- */
+const DAYS = [['Mon', 9, 'Two commutes, a long afternoon'], ['Tue', 8, 'Office day, Focus mode'], ['Wed', 9, 'A late train home'], ['Thu', 8, 'Calls, then a run'], ['Fri', 10, 'Flight to Lisbon'], ['Sat', 7, 'Market and a nap'], ['Sun', 5, 'Records on the sofa']];
+const daysEl = $('#days'); daysEl.innerHTML = DAYS.map(d => `<div class="day"><b>${d[0]}</b><span>${d[1]} h · ${d[2]}</span></div>`).join('');
+const dayEls = $$('.day', daysEl), fill = $('#fill'), hrsEl = $('#hrs'), clk = $('#clk');
+const CUM = DAYS.reduce((a, d) => (a.push(a[a.length - 1] + d[1]), a), [0]);
+let lastClk = '', lastHrs = -1, lastDay = -1;
+addStage($('#week'), p => {
+  const k = RM ? 1 : seg(p, .06, .94), tday = k * 7, di = Math.min(6, Math.floor(tday)), frac = tday - di;
+  const hr = 7 + frac * 16.8, used = CUM[di] + DAYS[di][1] * clamp((hr - 7) / 16), left = 60 - used;
+  fill.style.transform = `scaleX(${(left / 60).toFixed(4)})`;
+  const hl = Math.max(0, Math.round(left)); if (hl !== lastHrs) { hrsEl.textContent = hl; lastHrs = hl; }
+  const mins = Math.floor(hr * 60 / 10) * 10, hh = String(Math.floor(mins / 60) % 24).padStart(2, '0'), mm = String(mins % 60).padStart(2, '0');
+  const s = k >= 1 ? 'Sun 23:50' : `${DAYS[di][0]} ${hh}:${mm}`; if (s !== lastClk) { clk.textContent = s; lastClk = s; }
+  if (di !== lastDay) { lastDay = di; dayEls.forEach((d, i) => { d.classList.toggle('on', i <= di); d.classList.toggle('now', i === di); }); }
+});
+
+/* ---------- soot parallax ---------- */
+const soot = $('#soot'), sootimg = $('#sootimg'), sword = $('#sword');
+addStage(soot, (p, y) => {
+  const k = clamp((y + vh - soot._t) / (soot._h + vh));
+  sootimg.style.transform = `translate3d(0,${(-k * 15).toFixed(2)}%,0)`;
+  sword.style.transform = `translate3d(${((.5 - k) * 18).toFixed(2)}%,-50%,0)`;
+}, () => { soot._t = absTop(soot); soot._h = soot.offsetHeight; sword.style.fontSize = Math.min(vw * .3, 520) + 'px'; }, true);
+
+/* ---------- pre-order ---------- */
+const odo = $('#odo'), opts = $$('.opt'), oform = $('#oform'), ocard = $('#ocard'), oerr = $('#oerr');
+let price = 349;
+function odoSet(v) {
+  const s = '$' + v; const cols = [...s];
+  if (odo.children.length !== cols.length) odo.innerHTML = cols.map(c => /\d/.test(c) ? `<span class="c"><span>${[...Array(10)].map((_, i) => `<i>${i}</i>`).join('')}</span></span>` : `<span>${c}</span>`).join('');
+  [...odo.children].forEach((el, i) => { if (el.classList.contains('c')) el.firstChild.style.transform = `translateY(${-+cols[i]}em)`; });
+  odo.setAttribute('aria-label', s);
+}
+odoSet(price);
+opts.forEach(o => o.addEventListener('click', () => { opts.forEach(x => x.classList.toggle('on', x === o)); price = +o.dataset.p; odoSet(price); }));
+oform.addEventListener('submit', e => {
+  e.preventDefault(); const em = $('#oe').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { oerr.textContent = 'Add an email so we can tell you when your pair ships.'; $('#oe').focus(); return; }
+  oerr.textContent = '';
+  $('#okmsg').textContent = `We would email ${em} with your receipt for $${price} and a shipping date for ${$('#oc').value} in February. This is a demo, so nothing was charged.`;
+  ocard.classList.add('done');
+});
+
+/* ---------- footer wordmark fits the width ---------- */
+const fword = $('#fword');
+function fit() { fword.style.fontSize = '100px'; const w = fword.offsetWidth; const avail = fword.parentElement.clientWidth; fword.style.fontSize = Math.floor(100 * avail / w * .995) + 'px'; }
+
+new ResizeObserver(() => { measure(); fit(); setMode(curMode); }).observe(document.body);
+if (document.fonts) document.fonts.ready.then(() => { measure(); fit(); setMode(curMode); });
+setMode(2); fit(); measure();
+})();
+</script>
+</body>
+</html>

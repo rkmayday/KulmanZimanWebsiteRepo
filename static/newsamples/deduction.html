@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Facet | Evening Coding School for Complete Beginners, Bristol</title>
+<meta name="description" content="Facet teaches complete beginners to code in small evening classes in Bristol. Twelve people per room, two mentors, real projects from week one. Courses, how it works, pricing and applications.">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316151d'/%3E%3Crect x='12' y='34' width='40' height='14' rx='3' fill='%23ffe14a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f6f5f1'%3Ef%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Fragment+Mono:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f5f1; --paper2:#ecebe4; --card:#fffefb; --ink:#16151d; --ink2:#24232d; --ink3:#33313d; --mute:#6b6874; --rule:rgba(22,21,29,.12);
+  --marker:#ffe14a; --tag:#7047ff; --str:#0f8f5f; --attr:#e2551b; --cm:#9a97a3;
+  --disp:'Newsreader', Georgia, serif; --mono:'Fragment Mono', ui-monospace, monospace; --body:'Figtree', system-ui, sans-serif;
+  --gut:clamp(16px, 4.4vw, 64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.kick{font-family:var(--mono);font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.kick b{font-weight:400;color:var(--tag)}
+mark{background:none;color:inherit}
+.hl{position:relative;white-space:nowrap}
+.hl::before{content:"";position:absolute;left:-.06em;right:-.06em;top:.18em;bottom:.04em;background:var(--marker);z-index:-1;transform-origin:0 50%;transform:scaleX(var(--s,1));border-radius:.08em}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--tag)}
+.btn-line{border:1px solid var(--rule);background:var(--card)}
+.btn-line:hover{border-color:var(--ink)}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gut);transition:background .3s,box-shadow .3s,color .3s}
+.nav.solid{background:rgba(246,245,241,.93);box-shadow:0 1px 0 var(--rule)}
+.nav.dark{color:var(--paper);background:rgba(22,21,29,.9);box-shadow:none}
+.logo{font-family:var(--disp);font-style:italic;font-size:30px;line-height:1;letter-spacing:-.01em;display:flex;align-items:baseline;gap:2px}
+.logo i{display:inline-block;width:9px;height:9px;background:var(--marker);border-radius:2px;transform:translateY(-2px)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{opacity:.75;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{height:42px;padding:0 20px;font-size:14px}
+.nav.dark .btn-ink{background:var(--paper);color:var(--ink)}
+
+/* ---------- hero: the source renders itself ---------- */
+.hero{position:relative;height:270vh}
+.pin{position:sticky;top:0;height:calc(var(--vh,1vh)*100);overflow:hidden}
+.src{position:absolute;left:50%;top:52%;width:min(1120px, calc(100% - 2*var(--gut)));transform:translate(-50%,-50%)}
+.pane{position:absolute;inset:-60px -34px -30px -34px;background:var(--card);border:1px solid var(--rule);border-radius:20px;box-shadow:0 30px 80px -40px rgba(22,21,29,.35)}
+.tabs{position:absolute;left:-10px;right:-10px;top:-46px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.tabs .t{display:flex;gap:16px;align-items:center}
+.tabs .t b{font-weight:400;color:var(--ink);background:var(--paper2);padding:5px 12px;border-radius:8px}
+.tabs .dotx{width:8px;height:8px;border-radius:50%;background:var(--attr);display:inline-block;margin-right:6px}
+.run{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12.5px;position:relative}
+.run::before{content:"";width:0;height:0;border-left:8px solid var(--marker);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.run::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:1.5px solid var(--ink);animation:runp 2s ease-out infinite}
+@keyframes runp{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+.code{position:relative;font-family:var(--mono);font-size:22px;line-height:1.72;white-space:pre-wrap;color:var(--ink);counter-reset:ln}
+.code .l{display:block;position:relative;padding-left:calc(var(--i,0) * 2ch + 2ch);text-indent:-2ch}
+.code .n{position:absolute;left:-3.4ch;top:0;width:2ch;text-align:right;color:var(--cm);text-indent:0;font-size:.72em;line-height:2.39}
+.code .tag{color:var(--tag)}
+.code .at{color:var(--attr)}
+.code .st{color:var(--str)}
+.code .w{display:inline-block;text-indent:0;will-change:transform}
+.code .caret{display:inline-block;width:.55ch;height:1.05em;background:var(--ink);vertical-align:-.15em;margin-left:2px;animation:caret 1s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+.code .imgtok{display:inline-block;text-indent:0}
+.code .atok{display:inline-block;text-indent:0}
+
+.out{position:absolute;inset:0;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0, 1.18fr) minmax(0, .82fr);gap:clamp(28px, 5vw, 90px);align-items:center;pointer-events:none}
+.out.live{pointer-events:auto}
+.otext{padding-top:40px}
+.okick{font-family:var(--mono);font-size:13.5px;color:var(--mute);margin-bottom:26px;display:flex;gap:12px;align-items:center}
+.okick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--str);box-shadow:0 0 0 4px rgba(15,143,95,.18)}
+.oh1{font-family:var(--disp);font-weight:350;font-size:clamp(64px, 9.6vw, 156px);line-height:.98;letter-spacing:-.022em;margin-bottom:30px;font-variation-settings:"opsz" 72}
+.oh1 .row{display:block}
+.oh1 em{font-style:italic;font-weight:330}
+.oh1 .w{display:inline-block;transform-origin:0 0}
+.op{font-size:clamp(17px, 1.35vw, 20px);line-height:1.55;color:#3b3946;max-width:560px;margin-bottom:34px}
+.op .w,.okick .w,.obtn .w{display:inline-block;transform-origin:0 0}
+.octa{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.obtn{position:relative;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 28px;border-radius:999px;color:var(--paper);font-weight:600;font-size:17px}
+.obtn .bg{position:absolute;inset:0;border-radius:999px;background:var(--ink);transform-origin:0 0;transition:background .25s}
+.obtn:hover .bg{background:var(--tag)}
+.obtn > span:not(.bg){position:relative}
+.olink{font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.ofig{position:relative;height:min(78vh, 760px);align-self:center}
+.ofig .frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;transform-origin:0 0;background:var(--paper2)}
+.ofig .frame img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:0 0}
+.ofig .cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,254,251,.94);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35}
+.ofig .cap code{font-family:var(--mono);font-size:12px;background:var(--marker);padding:3px 7px;border-radius:6px;white-space:nowrap}
+.ofig .stamp{position:absolute;right:-14px;top:24px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:999px;transform:rotate(4deg)}
+.fadein{opacity:0}
+.hhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.hhint i{display:inline-block;width:1px;height:22px;background:var(--ink);opacity:.3;position:relative;overflow:hidden}
+
+/* ---------- build stage ---------- */
+.build{height:420vh;background:var(--ink);color:var(--paper)}
+.build .pin{background:var(--ink)}
+.bwrap{position:absolute;inset:0;padding:104px var(--gut) 40px;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);grid-template-rows:auto 1fr;gap:26px clamp(20px, 3vw, 48px)}
+.bhead{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.bhead h2{font-family:var(--disp);font-weight:350;font-size:clamp(38px, 4.6vw, 74px);line-height:1;letter-spacing:-.02em}
+.bhead h2 em{font-style:italic}
+.bhead h2 .hl::before{opacity:.95}
+.bhead h2 .hl{color:var(--ink)}
+.steps{display:flex;gap:6px}
+.steps button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px 10px;border-radius:12px;background:var(--ink2);min-width:118px;text-align:left;transition:background .3s, color .3s}
+.steps button small{font-family:var(--mono);font-size:11px;color:var(--cm)}
+.steps button b{font-weight:600;font-size:15px}
+.steps button.on{background:var(--marker);color:var(--ink)}
+.steps button.on small{color:#6a5d10}
+.editor,.preview{border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.editor{background:var(--ink2);border:1px solid rgba(246,245,241,.08)}
+.ebar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(246,245,241,.08);font-family:var(--mono);font-size:12.5px;color:var(--cm)}
+.ebar b{font-weight:400;color:var(--paper)}
+.ecode{flex:1;padding:18px 18px 18px 54px;font-family:var(--mono);font-size:clamp(13px, 1.05vw, 15.5px);line-height:1.75;white-space:pre-wrap;position:relative;overflow:hidden}
+.ecode .l{display:block;position:relative;padding-left:calc(var(--i,0) * 2ch)}
+.ecode .l::before{content:attr(data-n);position:absolute;left:-40px;width:26px;text-align:right;color:#5d5a68}
+.ecode .l.new{animation:typein .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 70ms)}
+.ecode .l.new::after{content:"";position:absolute;left:-54px;top:0;bottom:0;width:3px;background:var(--marker)}
+@keyframes typein{from{opacity:0;transform:translateX(-14px)}}
+.ecode .tg{color:#b49cff}.ecode .at{color:#ff9a6b}.ecode .st{color:#6fdcaa}.ecode .kw{color:#ffe14a}.ecode .cm{color:#77737f;font-style:italic}
+.preview{background:var(--paper);color:var(--ink)}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--paper2)}
+.pbar .url{flex:1;background:var(--card);border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .url b{font-weight:400;color:var(--ink)}
+.pbar .live{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--ink);color:var(--paper);opacity:0;transition:opacity .4s}
+.pbar .live.on{opacity:1;background:var(--str)}
+.pbody{flex:1;position:relative;padding:clamp(18px, 3vw, 44px);overflow:hidden}
+.pv{position:absolute;inset:clamp(18px, 3vw, 44px);opacity:0;transform:translateY(16px);transition:opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1)}
+.pv.on{opacity:1;transform:none}
+.pv h3{font-size:34px;font-weight:700;font-family:'Times New Roman', serif;margin-bottom:6px}
+.pv p{font-family:'Times New Roman', serif;font-size:18px}
+.pv.s2 h3,.pv.s3 h3,.pv.s4 h3{font-family:var(--disp);font-weight:400;font-style:italic;font-size:clamp(38px, 4vw, 60px);color:#d9482b;line-height:1;margin-bottom:12px}
+.pv.s2 p,.pv.s3 p,.pv.s4 p{font-family:var(--body);font-size:17px;color:#3b3946;max-width:380px}
+.pv .bread{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pv .bread button{height:46px;padding:0 20px;border-radius:999px;background:#d9482b;color:#fff;font-weight:600;transition:transform .15s}
+.pv .bread button:active{transform:scale(.95)}
+.pv .bread span{font-family:var(--mono);font-size:14px}
+.pv .bread span b{display:inline-block;min-width:2ch;font-weight:400;background:var(--marker);padding:2px 6px;border-radius:5px}
+.pv .note{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--mute);border-top:1px dashed var(--rule);padding-top:12px}
+.bcap{font-size:15px;color:#b8b5c0;max-width:440px}
+.bcap b{color:var(--paper);font-weight:600}
+
+/* ---------- courses ---------- */
+section{position:relative}
+.wrap{padding:0 var(--gut);max-width:1500px;margin:0 auto}
+.s-pad{padding:clamp(90px, 11vw, 160px) 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(36px, 5vw, 64px)}
+.shead h2{font-family:var(--disp);font-weight:350;font-size:clamp(42px, 5.6vw, 92px);line-height:1;letter-spacing:-.022em;margin-top:18px}
+.shead h2 em{font-style:italic}
+.shead p{max-width:430px;color:#45434f}
+.chooser{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.chooser > span{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.seg{display:inline-flex;gap:4px;background:var(--paper2);padding:4px;border-radius:999px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.course{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:22px 22px 22px;display:flex;flex-direction:column;min-height:470px;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s}
+.course:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(22,21,29,.35)}
+.course.pick{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.course .pk{position:absolute;top:-12px;right:18px;background:var(--marker);font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s, transform .3s}
+.course.pick .pk{opacity:1;transform:none}
+.course .lang{font-family:var(--mono);font-size:12.5px;display:flex;justify-content:space-between;color:var(--mute);margin-bottom:28px}
+.course .lang b{font-weight:400;color:var(--c)}
+.course h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px, 2.5vw, 40px);line-height:1.02;letter-spacing:-.015em;margin-bottom:14px}
+.course h3 em{font-style:italic}
+.course p{font-size:15.5px;color:#45434f;margin-bottom:18px}
+.course dl{margin-top:auto;border-top:1px solid var(--rule)}
+.course dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.course dt{color:var(--mute)}
+.course dd{font-weight:500;text-align:right}
+.course .cost{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.course .cost b{font-family:var(--disp);font-size:36px;font-weight:400;letter-spacing:-.01em}
+.course .cost a{font-weight:600;font-size:15px;border-bottom:1.5px solid}
+.c-html{--c:var(--tag)}.c-js{--c:var(--attr)}.c-py{--c:var(--str)}.c-full{--c:var(--ink)}
+.course.c-full{background:var(--ink);color:var(--paper)}
+.course.c-full p,.course.c-full dt,.course.c-full .lang{color:#b8b5c0}
+.course.c-full dl,.course.c-full dl div{border-color:rgba(246,245,241,.14)}
+.course.c-full .lang b{color:var(--marker)}
+.course.c-full.pick{box-shadow:0 0 0 2px var(--ink), 0 0 0 5px var(--marker)}
+.zero{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--marker);border-radius:18px;padding:18px 22px}
+.zero b{font-family:var(--disp);font-style:italic;font-weight:400;font-size:26px}
+.zero span{color:#4a420d;margin-left:12px}
+
+/* ---------- room ---------- */
+.room{overflow:hidden;background:var(--paper2)}
+.room .shead{margin-bottom:40px}
+.reel{display:flex;gap:16px;padding:0 var(--gut);will-change:transform;width:max-content}
+.reel figure{flex:0 0 auto;position:relative}
+.reel figure .im{border-radius:18px;overflow:hidden;background:#ddd}
+.reel figure img{width:100%;height:100%;object-fit:cover}
+.reel figcaption{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-top:10px;display:flex;gap:10px}
+.reel figcaption b{font-weight:400;color:var(--ink)}
+.f1 .im{width:min(44vw, 620px);aspect-ratio:3/2}
+.f2 .im{width:min(24vw, 340px);aspect-ratio:2/3}
+.f3 .im{width:min(40vw, 560px);aspect-ratio:3/2}
+.f4 .im{width:min(30vw, 420px);aspect-ratio:4/3}
+.f5 .im{width:min(24vw, 340px);aspect-ratio:2/3}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px, 6vw, 80px)}
+.fact{border-top:1px solid var(--rule);padding-top:16px}
+.fact b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(40px, 4.4vw, 68px);line-height:1;letter-spacing:-.02em;margin-bottom:8px}
+.fact b em{font-style:italic}
+.fact span{color:#45434f;font-size:15.5px;display:block;max-width:330px}
+
+/* ---------- pricing ---------- */
+.price{background:var(--paper)}
+.pgrid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:clamp(24px, 5vw, 80px);align-items:start}
+.pcard{background:var(--ink);color:var(--paper);border-radius:24px;padding:clamp(22px, 3vw, 40px)}
+.pcard .top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:22px}
+.pcard .top .seg{background:var(--ink3)}
+.pcard .top .seg button.on{background:var(--paper);color:var(--ink)}
+.pcard .nm{font-family:var(--mono);font-size:12.5px;color:#b8b5c0}
+.amt{font-family:var(--disp);font-weight:350;font-size:clamp(76px, 9vw, 132px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start}
+.amt small{font-size:.36em;margin-top:.22em;margin-right:.06em}
+.amt .unit{font-family:var(--mono);font-size:14px;letter-spacing:0;color:#b8b5c0;align-self:flex-end;margin:0 0 14px 14px}
+.odo{display:inline-flex}
+.odo .d{display:inline-block;height:1em;overflow:hidden}
+.odo .d span{display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.odo .d i{display:block;height:1em;font-style:normal;line-height:1}
+.odo .c{display:inline-block}
+.months{margin:22px 0 8px}
+.months .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:#b8b5c0;margin-bottom:6px}
+.range{width:100%;-webkit-appearance:none;appearance:none;height:40px;background:transparent}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg, var(--marker) var(--f,50%), var(--ink3) var(--f,50%))}
+.range::-moz-range-track{height:6px;border-radius:6px;background:var(--ink3)}
+.range::-moz-range-progress{height:6px;border-radius:6px;background:var(--marker)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--paper);margin-top:-11px;box-shadow:0 0 0 6px rgba(255,225,74,.3)}
+.range::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--paper)}
+.pcard ul{list-style:none;margin-top:18px;border-top:1px solid rgba(246,245,241,.14)}
+.pcard li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(246,245,241,.14);font-size:15.5px}
+.pcard li span{color:#b8b5c0}
+.pcard .btn{margin-top:22px;background:var(--marker);color:var(--ink);width:100%;justify-content:space-between}
+.pside h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px, 2.8vw, 44px);line-height:1.05;letter-spacing:-.015em;margin:16px 0 14px}
+.pside h3 em{font-style:italic}
+.pside p{color:#45434f;margin-bottom:16px;max-width:520px}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.incl div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;font-size:15px}
+.incl div b{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--tag);margin-bottom:4px}
+
+/* ---------- faq ---------- */
+.faq{background:var(--paper2)}
+.fgrid2{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr);gap:clamp(24px, 5vw, 80px)}
+.qa{border-top:1px solid var(--rule)}
+.qa:last-child{border-bottom:1px solid var(--rule)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;text-align:left;font-family:var(--disp);font-size:clamp(22px, 2vw, 30px);line-height:1.2;letter-spacing:-.01em}
+.qa button i{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid var(--rule);position:relative;transition:background .3s, transform .4s}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--ink);transition:transform .4s}
+.qa button i::after{transform:rotate(90deg)}
+.qa.open button i{background:var(--marker);border-color:var(--marker)}
+.qa.open button i::after{transform:rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans > div{overflow:hidden}
+.qa .ans p{padding:0 0 24px;color:#45434f;max-width:640px}
+
+/* ---------- apply ---------- */
+.apply{background:var(--ink);color:var(--paper);overflow:hidden}
+.agrid{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:clamp(24px, 5vw, 90px);align-items:start}
+.apply h2{font-family:var(--disp);font-weight:350;font-size:clamp(46px, 6.4vw, 108px);line-height:.98;letter-spacing:-.025em;margin:20px 0 24px}
+.apply h2 em{font-style:italic}
+.apply h2 .hl{color:var(--ink)}
+.apply .lead{color:#c9c6d0;font-size:18px;max-width:460px}
+.apply .kick{color:#b8b5c0}
+.asteps{list-style:none;margin-top:30px;display:grid;gap:12px}
+.asteps li{display:grid;grid-template-columns:40px 1fr;gap:10px;color:#d7d4dd}
+.asteps li b{font-family:var(--mono);font-weight:400;color:var(--marker);font-size:13px;padding-top:3px}
+.aform{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px, 3vw, 38px);position:relative;overflow:hidden}
+.aform .flab{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);margin:18px 0 8px}
+.aform .flab:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--card);font-size:14.5px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aform input,.aform textarea{width:100%;border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:14px;font-size:16px;transition:border-color .2s}
+.aform textarea{min-height:96px;resize:vertical}
+.aform input:focus,.aform textarea:focus{outline:none;border-color:var(--ink)}
+.aform .bad{border-color:var(--attr)}
+.aform .btn{width:100%;justify-content:space-between;margin-top:18px}
+.aform .fine{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+.console{position:absolute;inset:0;background:var(--ink2);color:var(--paper);padding:clamp(22px, 3vw, 40px);font-family:var(--mono);font-size:14.5px;line-height:1.8;opacity:0;pointer-events:none;transition:opacity .4s;display:flex;flex-direction:column}
+.aform.sent .console{opacity:1;pointer-events:auto}
+.console .ln{opacity:0;transform:translateY(6px);transition:opacity .35s, transform .35s}
+.console .ln.on{opacity:1;transform:none}
+.console .p{color:#77737f}
+.console .ok{color:#6fdcaa}
+.console .y{color:var(--marker)}
+.console h4{font-family:var(--disp);font-weight:400;font-size:clamp(30px, 3vw, 44px);line-height:1.05;letter-spacing:-.015em;margin:18px 0 10px}
+.console h4 em{font-style:italic}
+.console p{font-family:var(--body);font-size:16px;color:#c9c6d0;max-width:460px}
+.console button{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:12.5px;border-bottom:1px solid;color:#b8b5c0;padding-top:20px}
+
+/* footer */
+footer{background:var(--paper);padding:clamp(70px, 9vw, 120px) 0 24px;overflow:hidden}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:clamp(40px, 6vw, 80px)}
+.foot h4{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--mute);margin-bottom:12px}
+.foot a{display:block;padding:3px 0}
+.foot a:hover{color:var(--tag)}
+.foot p{color:#45434f;max-width:330px}
+.bigw{font-family:var(--disp);font-style:italic;font-weight:350;line-height:1.08;letter-spacing:-.02em;white-space:nowrap;font-size:20vw;position:relative;display:block;width:max-content;padding:0 .06em}
+.bigw .hl::before{top:.36em;bottom:.12em}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px;margin-top:22px;font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- phone ---------- */
+@media (max-width: 860px){
+  body{font-size:16px}
+  .nav ul{display:none}
+  .nav{padding:12px 16px}
+  .logo{font-size:27px}
+  .src{top:50%}
+  .pane{inset:-54px -10px -22px -10px;border-radius:16px}
+  .tabs{left:4px;right:4px;top:-44px;font-size:11.5px}
+  .tabs .t .dim{display:none}
+  .code{font-size:13.4px;line-height:1.7}
+  .code .n{display:none}
+  .out{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding:76px 16px 18px;gap:16px}
+  .otext{padding-top:0}
+  .okick{font-size:11.5px;margin-bottom:12px}
+  .oh1{font-size:clamp(50px, 15vw, 64px);margin-bottom:14px}
+  .op{font-size:15.5px;margin-bottom:16px;line-height:1.5}
+  .obtn{height:50px;padding:0 20px;font-size:15.5px}
+  .olink{font-size:15px}
+  .ofig{height:auto;min-height:0}
+  .ofig .stamp{right:10px;top:10px;font-size:11px}
+  .ofig .cap{left:10px;right:10px;bottom:10px;font-size:13px;padding:9px 10px}
+  .hhint{bottom:14px}
+  .build{height:460vh}
+  .bwrap{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr);padding:70px 16px 16px;gap:10px}
+  .bhead{flex-direction:column;align-items:flex-start;gap:12px}
+  .bhead h2{font-size:34px}
+  .steps{width:100%}
+  .steps button{min-width:0;flex:1;padding:8px 8px}
+  .steps button b{font-size:13px}
+  .steps button small{font-size:10px}
+  .bcap{display:none}
+  .ecode{padding:12px 12px 12px 38px;font-size:12px;line-height:1.65}
+  .ecode .l::before{left:-30px;width:20px}
+  .ecode .l.new::after{left:-38px}
+  .pv h3{font-size:26px}
+  .pv.s2 h3,.pv.s3 h3,.pv.s4 h3{font-size:34px}
+  .pv.s2 p,.pv.s3 p,.pv.s4 p{font-size:15px}
+  .pv .note{display:none}
+  .pv .bread{margin-top:14px}
+  .courses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:14px 16px 6px;gap:10px;scrollbar-width:none}
+  .courses::-webkit-scrollbar{display:none}
+  .course{flex:0 0 82%;scroll-snap-align:start;min-height:440px}
+  .chooser{gap:10px}
+  .f1 .im{width:78vw}.f2 .im{width:46vw}.f3 .im{width:72vw}.f4 .im{width:60vw}.f5 .im{width:46vw}
+  .facts{grid-template-columns:1fr;gap:4px}
+  .pgrid,.fgrid2,.agrid{grid-template-columns:1fr}
+  .incl{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none}
+  .run::after,.code .caret{animation:none}
+}
+.rm .hero{height:auto}.rm .hero .pin{position:relative;height:auto;min-height:calc(var(--vh,1vh)*100);overflow:visible}
+.rm .src{display:none}.rm .out{position:relative;padding-top:110px;padding-bottom:60px}.rm .fadein{opacity:1}
+.rm .build{height:auto}.rm .build .pin{position:relative;height:calc(var(--vh,1vh)*100 + 100px)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Facet home">facet<i></i></a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ul>
+  <a class="btn btn-ink" href="#apply">Apply</a>
+</nav>
+
+<main id="top">
+<!-- ============ HERO: the source renders itself ============ -->
+<section class="hero" id="hero" aria-label="Facet">
+  <div class="pin" id="hpin">
+    <div class="src" id="src" aria-hidden="true">
+      <div class="pane" id="pane"></div>
+      <div class="tabs" id="tabs"><span class="t"><b>index.html</b><span class="dim"><span class="dotx"></span>not run yet</span></span><button class="run" id="run" type="button" tabindex="-1">Scroll to run it</button></div>
+      <div class="code" id="code"><span class="l" style="--i:0"><span class="n">1</span><span class="tag">&lt;section <span class="at">class</span>=<span class="st">"hero"</span>&gt;</span></span><span class="l" style="--i:1"><span class="n">2</span><span class="tag">&lt;p <span class="at">class</span>=<span class="st">"kicker"</span>&gt;</span><span data-b="k">Evening classes for complete beginners, Bristol</span><span class="tag">&lt;/p&gt;</span></span><span class="l" style="--i:1"><span class="n">3</span><span class="tag">&lt;h1&gt;</span><span data-b="h">You can <span class="tag">&lt;em&gt;</span>learn this.<span class="tag">&lt;/em&gt;</span></span><span class="tag">&lt;/h1&gt;</span></span><span class="l" style="--i:1"><span class="n">4</span><span class="tag">&lt;p&gt;</span><span data-b="p">Twelve people in the room, two mentors who remember being stuck, and no maths test at the door. You start with a blank file. You finish with three things on the internet that you built.</span><span class="tag">&lt;/p&gt;</span></span><span class="l" style="--i:1"><span class="n">5</span><span class="tag imgtok" id="imgtok">&lt;img <span class="at">src</span>=<span class="st">"week-three.jpg"</span>&gt;</span></span><span class="l" style="--i:1"><span class="n">6</span><span class="tag atok" id="atok">&lt;a <span class="at">href</span>=<span class="st">"#apply"</span>&gt;</span><span data-b="a">Apply for March</span><span class="tag">&lt;/a&gt;</span></span><span class="l" style="--i:0"><span class="n">7</span><span class="tag">&lt;/section&gt;</span><span class="caret"></span></span></div>
+    </div>
+
+    <div class="out" id="out">
+      <div class="otext">
+        <p class="okick" data-b="k">Evening classes for complete beginners, Bristol</p>
+        <h1 class="oh1" data-b="h"><span class="row">You can</span> <em class="row"><span class="hl" id="mk">learn this.</span></em></h1>
+        <p class="op" data-b="p">Twelve people in the room, two mentors who remember being stuck, and no maths test at the door. You start with a blank file. You finish with three things on the internet that you built.</p>
+        <div class="octa"><a class="obtn" id="obtn" href="#apply"><span class="bg" id="obg"></span><span data-b="a">Apply for March</span><span class="ar fadein" aria-hidden="true">→</span></a><a class="olink fadein" href="#courses">See the courses</a></div>
+      </div>
+      <figure class="ofig" id="ofig">
+        <div class="frame" id="frame"><img id="fimg" src="/newsamples/img/deduction/window.webp" width="1000" height="1500" alt="A student leaning over a laptop by a sunlit window, working through an exercise"></div>
+        <span class="stamp fadein">week-three.jpg</span>
+        <figcaption class="cap fadein"><code>Week 3</code><span>The Thursday most people put their first page on the internet.</span></figcaption>
+      </figure>
+    </div>
+    <div class="hhint" id="hhint"><i></i>Each line of code becomes the page you are reading</div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS: build stage ============ -->
+<section class="build" id="how" aria-label="How it works">
+  <div class="pin">
+    <div class="bwrap">
+      <div class="bhead">
+        <div>
+          <div class="kick" style="color:#b8b5c0;margin-bottom:14px"><b>02</b> How it works</div>
+          <h2>Week one, <em><span class="hl">you publish.</span></em></h2>
+        </div>
+        <div class="steps" id="steps">
+          <button type="button" class="on" data-s="0"><small>Week 1</small><b>HTML</b></button>
+          <button type="button" data-s="1"><small>Week 3</small><b>CSS</b></button>
+          <button type="button" data-s="2"><small>Week 6</small><b>JavaScript</b></button>
+          <button type="button" data-s="3"><small>Week 10</small><b>Ship it</b></button>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="ebar"><b id="fname">sam.html</b><span id="lines">2 lines</span></div>
+        <div class="ecode" id="ecode"></div>
+      </div>
+      <div class="preview">
+        <div class="pbar"><span class="url" id="url">file:///Users/sam/<b>sam.html</b></span><span class="live" id="live">Live</span></div>
+        <div class="pbody">
+          <div class="pv s1 on"><h3>Hi, I'm Sam.</h3><p>I bake bread on Sundays and I am learning to code on Tuesdays.</p><p class="note">Plain HTML. No styling yet, and it already works in every browser on earth.</p></div>
+          <div class="pv s2"><h3>Hi, I'm Sam.</h3><p>I bake bread on Sundays and I am learning to code on Tuesdays.</p><p class="note">Six lines of CSS: a font, a colour, a width.</p></div>
+          <div class="pv s3"><h3>Hi, I'm Sam.</h3><p>I bake bread on Sundays and I am learning to code on Tuesdays.</p><div class="bread"><button type="button" class="bake">Bake a loaf</button><span>Loaves this year: <b class="cnt">0</b></span></div><p class="note">Go on, press it. That is real JavaScript.</p></div>
+          <div class="pv s4"><h3>Hi, I'm Sam.</h3><p>I bake bread on Sundays and I am learning to code on Tuesdays.</p><div class="bread"><button type="button" class="bake">Bake a loaf</button><span>Loaves this year: <b class="cnt">0</b></span></div><p class="note">Published with one command. Sam sent the link to his mum.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="s-pad" id="courses">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kick"><b>03</b> Courses</div>
+        <h2>Four ways <em>in.</em></h2>
+      </div>
+      <p>All courses run in the evening, 18:30 to 21:00, in our room on Stokes Croft. Bring a laptop, any laptop made in the last eight years. We have spares.</p>
+    </div>
+    <div class="chooser" id="chooser">
+      <span>Not sure? Two questions:</span>
+      <span class="seg" data-q="want"><button type="button" class="on" data-v="site">I want a website</button><button type="button" data-v="app">An app</button><button type="button" data-v="data">Tame spreadsheets</button></span>
+      <span class="seg" data-q="time"><button type="button" class="on" data-v="short">A few weeks</button><button type="button" data-v="long">Go all in</button></span>
+    </div>
+    <div class="courses">
+      <article class="course c-html rv" data-c="html"><span class="pk">Our pick for you</span>
+        <div class="lang"><b>HTML · CSS</b><span>6 weeks</span></div>
+        <h3>First <em>site</em></h3>
+        <p>From a blank file to your own website on your own domain. The course most people start with, and the one that makes the rest make sense.</p>
+        <dl><div><dt>Evenings</dt><dd>Tue and Thu</dd></div><div><dt>Next start</dt><dd>3 March</dd></div><div><dt>You build</dt><dd>A personal site</dd></div></dl>
+        <div class="cost"><b>£690</b><a href="#apply" data-course="First site">Apply</a></div>
+      </article>
+      <article class="course c-js rv" data-c="js"><span class="pk">Our pick for you</span>
+        <div class="lang"><b>JavaScript</b><span>8 weeks</span></div>
+        <h3>JavaScript, <em>gently</em></h3>
+        <p>Buttons that do things, forms that check themselves, data that stays when you close the tab. Taught slowly, one idea per evening.</p>
+        <dl><div><dt>Evenings</dt><dd>Mon and Wed</dd></div><div><dt>Next start</dt><dd>12 May</dd></div><div><dt>You build</dt><dd>A to-do app</dd></div></dl>
+        <div class="cost"><b>£890</b><a href="#apply" data-course="JavaScript, gently">Apply</a></div>
+      </article>
+      <article class="course c-py rv" data-c="py"><span class="pk">Our pick for you</span>
+        <div class="lang"><b>Python</b><span>8 weeks</span></div>
+        <h3>Python from <em>zero</em></h3>
+        <p>For the person who copies the same numbers between spreadsheets every Friday. By week eight a script does it while you make tea.</p>
+        <dl><div><dt>Evenings</dt><dd>Tue and Thu</dd></div><div><dt>Next start</dt><dd>12 May</dd></div><div><dt>You build</dt><dd>A report robot</dd></div></dl>
+        <div class="cost"><b>£890</b><a href="#apply" data-course="Python from zero">Apply</a></div>
+      </article>
+      <article class="course c-full rv" data-c="full"><span class="pk">Our pick for you</span>
+        <div class="lang"><b>All three + project</b><span>20 weeks</span></div>
+        <h3>The full <em>facet</em></h3>
+        <p>All three courses back to back, then four weeks building one project of your own with a mentor at your side. Ends with a demo night.</p>
+        <dl><div><dt>Evenings</dt><dd>Three a week</dd></div><div><dt>Next start</dt><dd>3 March</dd></div><div><dt>You build</dt><dd>Three projects</dd></div></dl>
+        <div class="cost"><b>£2,150</b><a href="#apply" data-course="The full facet">Apply</a></div>
+      </article>
+    </div>
+    <div class="zero rv"><div><b>Week Zero</b><span>Five free evenings online, every month. See if you like it before you pay a penny.</span></div><a class="btn btn-ink" href="#apply" data-course="Week Zero" style="height:46px">Save me a seat <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<!-- ============ THE ROOM ============ -->
+<section class="room s-pad" id="room">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kick"><b>04</b> The room</div>
+        <h2>Twelve chairs, <em>one long table.</em></h2>
+      </div>
+      <p>No lecture hall and no videos you watch alone at midnight. You sit next to the same eleven people for the whole course, and when you get stuck a mentor pulls up a chair.</p>
+    </div>
+  </div>
+  <div class="reel" id="reel">
+    <figure class="f1"><div class="im"><img src="/newsamples/img/deduction/cohort.webp" width="1200" height="800" alt="A group of students working on laptops around a wooden table" loading="lazy"></div><figcaption><b>18:40</b>Everyone opens the same file</figcaption></figure>
+    <figure class="f2"><div class="im"><img src="/newsamples/img/deduction/plants.webp" width="720" height="1080" alt="A student with a laptop sitting in striped sunlight between plants" loading="lazy"></div><figcaption><b>Homework</b>Thirty minutes, twice a week</figcaption></figure>
+    <figure class="f3"><div class="im"><img src="/newsamples/img/deduction/mentor.webp" width="900" height="600" alt="Two people at monitors going through code together" loading="lazy"></div><figcaption><b>19:55</b>A mentor pulls up a chair</figcaption></figure>
+    <figure class="f4"><div class="im"><img src="/newsamples/img/deduction/cafe.webp" width="900" height="600" alt="A student in headphones working on a laptop covered in stickers in a cafe" loading="lazy"></div><figcaption><b>Saturday</b>Open lab, coffee on us</figcaption></figure>
+    <figure class="f5"><div class="im"><img src="/newsamples/img/deduction/late.webp" width="1200" height="900" alt="A lone student working late at a table in a warmly lit room" loading="lazy" style="object-position:70% 50%"></div><figcaption><b>21:00</b>The room stays open till ten</figcaption></figure>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact rv"><b>12</b><span>people in a class, never more. Small enough that nobody hides at the back.</span></div>
+      <div class="fact rv"><b>2</b><span>mentors in the room every evening, both of them self-taught first.</span></div>
+      <div class="fact rv"><b><em>0</em></b><span>experience needed. If you can send an email, you can start.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="price s-pad" id="pricing">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kick"><b>05</b> Pricing</div>
+        <h2>Pay it <em>your way.</em></h2>
+      </div>
+      <p>No interest, no credit check, no penalty for paying early. If life gets in the way, you can pause and join the next class at no cost.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rv">
+        <div class="top"><span class="nm" id="pname">The full facet, 20 weeks</span>
+          <span class="seg" id="pcourse"><button type="button" data-p="690" data-n="First site, 6 weeks" data-m="3">First site</button><button type="button" data-p="890" data-n="JavaScript, gently, 8 weeks" data-m="4">JS</button><button type="button" data-p="890" data-n="Python from zero, 8 weeks" data-m="4">Python</button><button type="button" class="on" data-p="2150" data-n="The full facet, 20 weeks" data-m="10">Full</button></span>
+        </div>
+        <div class="amt"><small>£</small><span class="odo" id="amt"></span><span class="unit" id="unit">a month</span></div>
+        <div class="months">
+          <div class="lab"><span id="mlab">Spread over 10 months</span><span id="tot">£2,150 in total</span></div>
+          <input class="range" type="range" id="mrange" min="1" max="10" step="1" value="10" aria-label="Number of monthly payments">
+        </div>
+        <ul>
+          <li>Deposit to hold your seat <span>£100, taken off the total</span></li>
+          <li>Miss a week <span>Recorded, plus a catch-up hour</span></li>
+          <li>Change your mind in week one <span>Full refund</span></li>
+        </ul>
+        <a class="btn" href="#apply">Apply for March <span class="ar">→</span></a>
+      </div>
+      <div class="pside rv">
+        <div class="kick"><b>//</b> Every course includes</div>
+        <h3>The fee covers the evenings, <em>and the bits around them.</em></h3>
+        <p>One in four seats in every class is a funded place for people on low incomes or returning to work. Tick the box on the form; we never ask for paperwork before the chat.</p>
+        <div class="incl">
+          <div><b>mentors</b>Two in the room, plus a Slack where they answer by morning</div>
+          <div><b>laptop</b>A loan laptop for the whole course if you need one</div>
+          <div><b>open_lab</b>Saturday mornings, for homework and questions</div>
+          <div><b>after</b>Alumni evenings once a month, for as long as you like</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq s-pad" id="faq">
+  <div class="wrap fgrid2">
+    <div>
+      <div class="kick"><b>06</b> Questions</div>
+      <div class="shead" style="margin-bottom:0"><h2>Asked by <em>everyone,</em> at first.</h2></div>
+    </div>
+    <div id="qas">
+      <div class="qa open"><button type="button" aria-expanded="true">I have never written a line of code. Is that a problem?<i></i></button><div class="ans"><div><p>That is who we built Facet for. Most people in a class have never opened a code editor. The first evening starts with how to make a new file and what a folder is, and nobody is made to feel slow for asking.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Am I too old for this?<i></i></button><div class="ans"><div><p>No. Our classes have had people from seventeen to seventy-one. Age does not show up in the code; patience does, and adults tend to have more of it.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Do I need to be good at maths?<i></i></button><div class="ans"><div><p>You need to be able to add and to follow a recipe. Building websites and small tools is much more like writing and tidying than it is like algebra.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Will I get a job at the end?<i></i></button><div class="ans"><div><p>We will not promise you one, and you should be wary of anyone who does. What you get is real skills, three projects you can show, and honest advice about what the next step would be if you want to go further.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">What if I fall behind?<i></i></button><div class="ans"><div><p>Every evening is recorded, there is a catch-up hour on Saturdays, and you can move to the next class for free once per course. Falling behind is normal; staying behind is optional.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLY ============ -->
+<section class="apply s-pad" id="apply">
+  <div class="wrap agrid">
+    <div class="rv">
+      <div class="kick"><b>07</b> Apply</div>
+      <h2>Start with <em><span class="hl">one line.</span></em></h2>
+      <p class="lead">There is no test and no CV. Tell us which course and what you would like to build, and we will book a twenty-minute chat.</p>
+      <ol class="asteps"><li><b>01</b>Send this form. It takes about two minutes.</li><li><b>02</b>A short call with a mentor, within two working days.</li><li><b>03</b>A £100 deposit holds your seat. The rest can wait.</li></ol>
+    </div>
+    <form class="aform rv" id="aform" novalidate>
+      <span class="flab">Course</span>
+      <div class="chips" id="acourse"><button type="button">First site</button><button type="button">JavaScript, gently</button><button type="button">Python from zero</button><button type="button" class="on">The full facet</button><button type="button">Week Zero</button></div>
+      <span class="flab">Start</span>
+      <div class="chips" id="astart"><button type="button" class="on">3 March</button><button type="button">12 May</button><button type="button">15 September</button></div>
+      <span class="flab">About you</span>
+      <div class="frow"><input id="an" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name"><input id="ae" type="email" placeholder="Email" autocomplete="email" aria-label="Email"></div>
+      <span class="flab">What would you like to build? One line is plenty.</span>
+      <textarea id="aw" placeholder="A site for my pottery, a tool for my football team's fixtures..." aria-label="What would you like to build?"></textarea>
+      <button class="btn btn-ink" type="submit">Send application <span class="ar">→</span></button>
+      <p class="fine">Demo form: nothing is sent anywhere.</p>
+      <div class="console" id="console" aria-live="polite">
+        <div class="ln p">$ facet apply</div>
+        <div class="ln" id="c1"><span class="ok">ok</span> course: <span class="y" id="cc"></span></div>
+        <div class="ln" id="c2"><span class="ok">ok</span> start: <span class="y" id="cs"></span></div>
+        <div class="ln" id="c3"><span class="ok">ok</span> application received</div>
+        <div class="ln"><h4 id="ch">Thanks, <em>Sam.</em></h4><p id="cp">We will email you within two working days to book a twenty-minute chat.</p></div>
+        <button type="button" id="aback">Edit application</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top" style="margin-bottom:14px">facet<i></i></a><p>An evening coding school for complete beginners. 74 Stokes Croft, Bristol BS1 3QY.</p></div>
+      <div><h4>Learn</h4><a href="#courses">Courses</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Join</h4><a href="#apply">Apply</a><a href="#courses">Week Zero</a><a href="#faq">Questions</a></div>
+      <div><h4>Say hello</h4><a href="mailto:hello@facet.example">hello@facet.example</a><a href="tel:+441170000732">0117 000 0732</a></div>
+    </div>
+    <div class="bigw" id="bigw" aria-hidden="true"><span class="hl">facet</span></div>
+    <div class="legal"><span>© 2026 Facet School Ltd. A fictional school.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const R = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - t, 3), eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+if (RM) R.classList.add('rm');
+let vw = innerWidth, vh = innerHeight;
+R.style.setProperty('--vh', vh * .01 + 'px');
+const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+
+/* ---------- engine ---------- */
+const stages = [];
+const addStage = (el, render, onMeasure) => { const s = { el, render, onMeasure, top: 0, h: 0, cur: -1, last: -2 }; stages.push(s); return s; };
+let raf = 0, dirty = true;
+function measure() {
+  if (innerWidth !== vw || !touch) { vw = innerWidth; vh = innerHeight; R.style.setProperty('--vh', vh * .01 + 'px'); }
+  for (const s of stages) { s.top = absTop(s.el); s.h = s.el.offsetHeight; s.onMeasure && s.onMeasure(); }
+  dirty = true; kick();
+}
+function frame() {
+  raf = 0; const y = scrollY; let moving = false;
+  for (const s of stages) {
+    const inView = y + vh > s.top - 60 && y < s.top + s.h + 60;
+    if (!inView && !dirty) continue;
+    const p = clamp((y - s.top) / Math.max(1, s.h - vh));
+    if (s.cur < 0 || touch || RM) s.cur = p; else { s.cur += (p - s.cur) * .13; if (Math.abs(p - s.cur) < .0004) s.cur = p; else moving = true; }
+    if (s.cur !== s.last || dirty) { s.render(s.cur, y); s.last = s.cur; }
+  }
+  dirty = false;
+  if (moving) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+addEventListener('scroll', kick, { passive: true });
+
+/* ---------- split text into word spans (skips code tags) ---------- */
+function split(el) {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      if (!n.textContent.trim()) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s); } });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && !n.classList.contains('tag')) walk(n);
+  });
+  walk(el); return $$('.w', el);
+}
+
+/* ---------- nav ---------- */
+const nav = $('#nav');
+const darkEls = [$('#how'), $('#apply')];
+let zones = [];
+function navMeasure() { zones = darkEls.map(el => [absTop(el), absTop(el) + el.offsetHeight]); }
+function navUpdate() { const pr = scrollY + 36; const dark = zones.some(([a, b]) => pr >= a && pr < b); nav.classList.toggle('dark', dark); nav.classList.toggle('solid', !dark && scrollY > 40); }
+
+/* ---------- HERO ---------- */
+const hero = $('#hero'), pin = $('#hpin'), src = $('#src'), out = $('#out'), pane = $('#pane'), tabs = $('#tabs');
+const blocks = ['k', 'h', 'p', 'a'];
+const pairs = [];
+blocks.forEach(b => {
+  const a = split($(`#code [data-b="${b}"]`)), o = split($(`#out [data-b="${b}"]`));
+  a.forEach((w, i) => { if (o[i]) pairs.push({ s: w, o: o[i], b }); });
+});
+const tagEls = $$('#code .tag:not(.imgtok):not(.atok), #code .n, #code .caret');
+const imgtok = $('#imgtok'), atok = $('#atok'), frame_ = $('#frame'), fimg = $('#fimg'), obg = $('#obg');
+const fades = $$('#out .fadein'), mk = $('#mk'), hhint = $('#hhint');
+let HG = { boxImg: null, boxA: null, f: null, a: null };
+const rel = (r, base) => ({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
+function heroGeo() {
+  // reset transforms, then measure every pair once
+  pairs.forEach(pr => { pr.s.style.transform = ''; pr.o.style.transform = ''; });
+  frame_.style.transform = ''; fimg.style.transform = ''; obg.style.transform = '';
+  src.style.transform = ''; src.style.opacity = '';
+  const base = pin.getBoundingClientRect();
+  const n = pairs.length;
+  pairs.forEach((pr, i) => {
+    pr.S = rel(pr.s.getBoundingClientRect(), base); pr.O = rel(pr.o.getBoundingClientRect(), base);
+    pr.k = pr.S.h / pr.O.h;
+    // stagger: reading order, headline a touch earlier
+    const order = i / n;
+    pr.t0 = .07 + order * .36 - (pr.b === 'h' ? .05 : 0); pr.t1 = pr.t0 + .3;
+    pr.arc = (pr.b === 'h' ? -70 : -28) * (1 + (i % 3) * .2);
+  });
+  HG.boxImg = rel(imgtok.getBoundingClientRect(), base); HG.f = rel(frame_.getBoundingClientRect(), base);
+  HG.boxA = rel(atok.getBoundingClientRect(), base); HG.a = rel(obg.getBoundingClientRect(), base);
+  hero.dataset.stopY = stopY();
+}
+const stopY = () => Math.round(absTop(hero) + (hero.offsetHeight - innerHeight) * .86);
+hero.__refreshStop = () => { hero.dataset.stopY = stopY(); };
+function morphBox(el, from, to, t) {
+  // element sits at "to"; at t=0 it covers "from"
+  const sx = from.w / to.w + (1 - from.w / to.w) * t, sy = from.h / to.h + (1 - from.h / to.h) * t;
+  const x = (from.x - to.x) * (1 - t), y = (from.y - to.y) * (1 - t);
+  el.style.transform = `translate3d(${x}px,${y}px,0) scale(${sx},${sy})`;
+  return [sx, sy];
+}
+let lastLive = null;
+function heroRender(p) {
+  for (const pr of pairs) {
+    const t = eio(seg(p, pr.t0, pr.t1)), arc = Math.sin(Math.PI * t) * pr.arc;
+    // output word: starts on top of its source word at source size, flies home
+    const k = pr.k + (1 - pr.k) * t;
+    const ox = (pr.S.x - pr.O.x) * (1 - t), oy = (pr.S.y - pr.O.y) * (1 - t) + arc;
+    pr.o.style.transform = `translate3d(${ox}px,${oy}px,0) scale(${k})`;
+    pr.o.style.opacity = seg(t, .25, .6);
+    // source word: same path, opposite direction
+    const ks = 1 + (1 / pr.k - 1) * t;
+    const sx = (pr.O.x - pr.S.x) * t, sy = (pr.O.y - pr.S.y) * t + arc;
+    pr.s.style.transform = `translate3d(${sx}px,${sy}px,0) scale(${ks})`;
+    pr.s.style.opacity = 1 - seg(t, .3, .62);
+  }
+  const tg = seg(p, .03, .22);
+  tagEls.forEach(e => e.style.opacity = 1 - tg);
+  // the <img> tag opens into the photograph
+  const ti = eio(seg(p, .28, .7));
+  const [fx, fy] = morphBox(frame_, HG.boxImg, HG.f, ti);
+  fimg.style.transform = `scale(${1 / fx},${1 / fy}) scale(${1.25 - .25 * ti})`;
+  frame_.style.opacity = seg(p, .26, .34);
+  imgtok.style.opacity = 1 - seg(p, .26, .36);
+  // the <a> tag becomes the button
+  const ta = eio(seg(p, .4, .72));
+  morphBox(obg, HG.boxA, HG.a, ta);
+  obg.style.opacity = seg(p, .38, .46);
+  atok.style.opacity = 1 - seg(p, .38, .48);
+  // editor pane dissolves
+  const pf = seg(p, .2, .55);
+  pane.style.opacity = 1 - pf; pane.style.transform = `scale(${1 + pf * .04})`;
+  tabs.style.opacity = 1 - seg(p, .05, .2);
+  hhint.style.opacity = 1 - seg(p, .02, .12);
+  // the highlighter goes over "learn this."
+  mk.style.setProperty('--s', eo(seg(p, .7, .84)));
+  const f = seg(p, .72, .86);
+  fades.forEach(e => { e.style.opacity = f; });
+  const live = p > .74; if (live !== lastLive) { out.classList.toggle('live', live); lastLive = live; }
+}
+addStage(hero, heroRender, heroGeo);
+$('#run').addEventListener('click', () => scrollTo({ top: stopY(), behavior: 'smooth' }));
+
+/* ---------- BUILD stage ---------- */
+const STEPS = [
+  { f: 'sam.html', url: 'file:///Users/sam/<b>sam.html</b>', code: [
+    [0, '<span class="tg">&lt;h1&gt;</span>Hi, I\'m Sam.<span class="tg">&lt;/h1&gt;</span>'],
+    [0, '<span class="tg">&lt;p&gt;</span>I bake bread on Sundays and I am learning to code on Tuesdays.<span class="tg">&lt;/p&gt;</span>']] },
+  { f: 'sam.css', url: 'file:///Users/sam/<b>sam.html</b>', code: [
+    [0, '<span class="tg">h1</span> {'], [1, '<span class="at">font-family</span>: <span class="st">Newsreader</span>, serif;'], [1, '<span class="at">font-style</span>: <span class="st">italic</span>;'], [1, '<span class="at">color</span>: <span class="st">#d9482b</span>;'], [0, '}'],
+    [0, '<span class="tg">p</span> { <span class="at">max-width</span>: <span class="st">32ch</span>; }']] },
+  { f: 'sam.js', url: 'file:///Users/sam/<b>sam.html</b>', code: [
+    [0, '<span class="cm">// count the loaves</span>'], [0, '<span class="kw">let</span> loaves = <span class="st">0</span>;'],
+    [0, 'button.<span class="at">onclick</span> = () =&gt; {'], [1, 'loaves = loaves + <span class="st">1</span>;'], [1, 'count.<span class="at">textContent</span> = loaves;'], [0, '};']] },
+  { f: 'terminal', url: 'https://<b>sam.facet.page</b>', code: [
+    [0, '<span class="cm"># one command, then it is on the internet</span>'], [0, '<span class="kw">$</span> facet publish'], [0, '<span class="st">uploading 3 files</span>'], [0, '<span class="st">live at https://sam.facet.page</span>']] }
+];
+const ecode = $('#ecode'), fnameEl = $('#fname'), linesEl = $('#lines'), urlEl = $('#url'), liveEl = $('#live'), pvs = $$('.pv'), stepBtns = $$('#steps button');
+let curStep = -1;
+function setStep(i) {
+  if (i === curStep) return; curStep = i;
+  const st = STEPS[i];
+  ecode.innerHTML = st.code.map((l, n) => `<span class="l new" data-n="${n + 1}" style="--i:${l[0]};--d:${n}">${l[1]}</span>`).join('');
+  fnameEl.textContent = st.f; linesEl.textContent = `${st.code.length} lines`;
+  urlEl.innerHTML = st.url; liveEl.classList.toggle('on', i === 3);
+  pvs.forEach((v, k) => v.classList.toggle('on', k === i));
+  stepBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+}
+setStep(0);
+const build = $('#how');
+const bs = addStage(build, p => setStep(Math.min(3, Math.floor(clamp(p * 1.02) * 4))));
+stepBtns.forEach((b, k) => b.addEventListener('click', () => {
+  if (RM) { setStep(k); return; }
+  const y = bs.top + (bs.h - innerHeight) * ((k + .5) / 4); scrollTo({ top: y, behavior: 'smooth' });
+}));
+let loaves = 0;
+document.addEventListener('click', e => { if (!e.target.closest('.bake')) return; loaves++; $$('.cnt').forEach(c => c.textContent = loaves); });
+
+/* ---------- room reel: drifts sideways with scroll ---------- */
+const reel = $('#reel'); let reelMax = 0;
+addStage($('#room'), p => { reel.style.transform = `translate3d(${-p * reelMax}px,0,0)`; }, () => { reelMax = Math.max(0, reel.scrollWidth - innerWidth); });
+
+/* ---------- courses chooser ---------- */
+const ans = { want: 'site', time: 'short' };
+function pick() {
+  const c = ans.time === 'long' ? 'full' : ans.want === 'site' ? 'html' : ans.want === 'app' ? 'js' : 'py';
+  $$('.course').forEach(el => el.classList.toggle('pick', el.dataset.c === c));
+}
+$('#chooser').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const sg = b.parentElement; $$('button', sg).forEach(x => x.classList.toggle('on', x === b)); ans[sg.dataset.q] = b.dataset.v; pick(); });
+pick();
+
+/* ---------- pricing ---------- */
+const amt = $('#amt'), mr = $('#mrange');
+let price = 2150;
+function odo(el, str) {
+  const chars = str.split('');
+  el.innerHTML = chars.map(ch => /\d/.test(ch) ? '<span class="d"><span>' + '0123456789'.split('').map(x => `<i>${x}</i>`).join('') + '</span></span>' : `<span class="c">${ch}</span>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => { let k = 0; $$('.d', el).forEach(d => { const ch = chars.filter(c => /\d/.test(c))[k++]; d.firstElementChild.style.transform = `translateY(${-(+ch)}em)`; }); }));
+}
+let lastLen = 0;
+function setDigits(el, str) {
+  const ds = $$('.d', el);
+  if (ds.length !== str.replace(/\D/g, '').length || el.dataset.s.length !== str.length) { odo(el, str); el.dataset.s = str; return; }
+  let k = 0; const digits = str.replace(/\D/g, '');
+  ds.forEach(d => d.firstElementChild.style.transform = `translateY(${-(+digits[k++])}em)`);
+  el.dataset.s = str;
+}
+amt.dataset.s = '';
+function priceUpd() {
+  const n = +mr.value, per = Math.ceil(price / n);
+  setDigits(amt, per.toLocaleString('en-GB'));
+  $('#unit').textContent = n === 1 ? 'once' : 'a month';
+  $('#mlab').textContent = n === 1 ? 'Paid in one go' : `Spread over ${n} months`;
+  $('#tot').textContent = `£${price.toLocaleString('en-GB')} in total`;
+  mr.style.setProperty('--f', ((n - 1) / (+mr.max - 1) * 100) + '%');
+}
+mr.addEventListener('input', priceUpd);
+$('#pcourse').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#pcourse button').forEach(x => x.classList.toggle('on', x === b)); price = +b.dataset.p; $('#pname').textContent = b.dataset.n; mr.max = b.dataset.m; if (+mr.value > +mr.max) mr.value = mr.max; priceUpd(); });
+priceUpd();
+
+/* ---------- faq ---------- */
+$('#qas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = b.parentElement, open = !q.classList.contains('open'); q.classList.toggle('open', open); b.setAttribute('aria-expanded', open); });
+
+/* ---------- apply ---------- */
+const aform = $('#aform');
+const chipGroup = id => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$(id + ' button').forEach(x => x.classList.toggle('on', x === b)); });
+chipGroup('#acourse'); chipGroup('#astart');
+document.addEventListener('click', e => { const a = e.target.closest('[data-course]'); if (!a) return; $$('#acourse button').forEach(x => x.classList.toggle('on', x.textContent === a.dataset.course)); });
+aform.addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#an'), em = $('#ae'); let ok = true;
+  if (n.value.trim().length < 2) { n.classList.add('bad'); ok = false; } else n.classList.remove('bad');
+  if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) { em.classList.add('bad'); ok = false; } else em.classList.remove('bad');
+  if (!ok) { ($('.bad', aform)).focus(); return; }
+  const course = $('#acourse .on').textContent, start = $('#astart .on').textContent, first = n.value.trim().split(' ')[0];
+  $('#cc').textContent = course; $('#cs').textContent = course === 'Week Zero' ? 'next month, online' : start;
+  $('#ch').innerHTML = `Thanks, <em>${first.replace(/[<>&]/g, '')}.</em>`;
+  const w = $('#aw').value.trim();
+  $('#cp').textContent = (w ? `"${w.slice(0, 90)}${w.length > 90 ? '...' : ''}" sounds like a good first project. ` : '') + 'We will email you within two working days to book a twenty-minute chat. No test, no maths quiz.';
+  aform.classList.add('sent');
+  const lns = $$('#console .ln'); lns.forEach(l => l.classList.remove('on'));
+  lns.forEach((l, i) => setTimeout(() => l.classList.add('on'), 150 + i * 320));
+});
+$('#aback').addEventListener('click', () => aform.classList.remove('sent'));
+
+/* ---------- footer wordmark ---------- */
+const bigw = $('#bigw');
+function fitBig() { bigw.style.fontSize = '100px'; const w = bigw.offsetWidth; bigw.style.fontSize = (100 * bigw.parentElement.clientWidth * .985 / w) + 'px'; }
+function fixPad() { const cs = getComputedStyle(bigw.parentElement); return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); }
+function fitBig2() { bigw.style.fontSize = '100px'; const w = bigw.offsetWidth; bigw.style.fontSize = (100 * (bigw.parentElement.clientWidth - fixPad()) * .99 / w) + 'px'; }
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+function all() { fitBig2(); navMeasure(); measure(); navUpdate(); }
+let roT = 0;
+new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(all, 60); }).observe(document.body);
+addEventListener('scroll', navUpdate, { passive: true });
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(all);
+all();
+})();
+</script>
+</body>
+</html>
