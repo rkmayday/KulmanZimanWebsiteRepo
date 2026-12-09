@@ -26,6 +26,8 @@ button{background:none;border:0;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--gut);transition:background-color .5s}
 .hd.solid{background:rgba(8,19,28,.94)}
+.hd::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(rgba(8,19,28,.6),rgba(8,19,28,0));z-index:-1;pointer-events:none;transition:opacity .5s}
+.hd.solid::before,.mopen .hd::before{opacity:0}
 .logo{font-family:var(--serif);font-size:28px;font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 144;display:flex;align-items:baseline;gap:12px}
 .logo small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
 .nav{display:flex;gap:28px}

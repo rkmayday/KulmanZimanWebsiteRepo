@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Book a class | Still, Lisbon</title>
+<meta name="description" content="Book a class at Still in Príncipe Real, Lisbon: pick a class, a day in the next two weeks and a time, choose a pass, and hold your spot. Three classes for €39 if you are new.">
+<meta name="theme-color" content="#ebe2d4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23ebe2d4'/%3E%3Cpath d='M30 84V46a20 20 0 0 1 40 0v38z' fill='%23b5674a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#ebe2d4;--bone:#f7f2ea;--clay:#b5674a;--clay-l:#d9a588;--sage:#a9b39a;--sage-d:#56614c;--earth:#2c241d;--ink:#2c241d;--mut:#776a5d;--line:rgba(44,36,29,.15);
+  --serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --vh:1vh;--pad:clamp(16px,3.2vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em{font-family:var(--serif);font-style:italic;font-weight:300}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:0}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(247,242,234,.94);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s;pointer-events:none}
+.nav.solid::before{opacity:1}
+.nav.away{transform:translateY(-110%)}
+.nav.light{color:var(--bone)}
+.nav>*{position:relative}
+.logo{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:0;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.links{display:flex;gap:30px;font-size:15px}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.book{height:44px;padding:0 20px;border-radius:99px;background:var(--earth);color:var(--bone);display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;transition:background .3s,transform .3s}
+.book:hover{transform:translateY(-1px);background:var(--clay)}
+.nav.light .book{background:var(--bone);color:var(--earth)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:var(--earth);color:var(--bone)}
+.btn.dk:hover{background:var(--clay)}
+.btn.ln{border:1px solid rgba(44,36,29,.25)}
+.btn.lt{background:var(--bone);color:var(--earth)}
+.btn.lto{border:1px solid rgba(247,242,234,.5);color:var(--bone)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:0 auto 40px;max-width:1280px}
+.sec-head h2{font-size:clamp(44px,5.4vw,88px);line-height:1}
+.sec-head h2 em{color:var(--clay)}
+.sec-head p{max-width:380px;color:var(--mut)}
+.t-r{--tc:#b5674a}.t-m{--tc:#c79a4a}.t-b{--tc:#6f8064}.t-s{--tc:#8a6f8f}
+footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;font-size:14.5px}
+.fgrid h4{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9d9083;margin-bottom:12px}
+.fgrid a{display:block;padding:3px 0}
+.fgrid a:hover{color:#fff}
+.fgrid p{max-width:300px;color:#b8ab9d}
+.big{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;color:var(--bone);line-height:1.04;white-space:nowrap;margin:40px 0 10px;letter-spacing:0;font-size:30vw;text-align:center}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8f8275;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+.legal a{color:#a89a8c}
+.links a[aria-current]::after{transform:scaleX(1)}
+.links a[aria-current]{color:var(--clay)}
+.nav.light .links a[aria-current]{color:#f1c8ad}
+.nr{display:flex;gap:8px;align-items:center}
+.menub{display:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(44,36,29,.25);font-size:14px}
+.nav.light .menub{border-color:rgba(247,242,234,.5)}
+.mnav{position:fixed;inset:0;z-index:48;background:var(--bone);color:var(--ink);padding:100px var(--pad) 30px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mopen{overflow:hidden}
+.mopen .nav{transform:none;color:var(--ink)}
+.mopen .nav .book{background:var(--earth);color:var(--bone)}
+.mopen .nav .menub{border-color:rgba(44,36,29,.25)}
+.mnav a.mb{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:58px;line-height:1.1;border-bottom:1px solid var(--line);padding:8px 0}
+.mnav a.mb span{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.mnav a[aria-current]{color:var(--clay);font-style:italic}
+.mnav p{color:var(--mut);font-size:14px}
+@media (max-width:860px){.links{display:none}.menub{display:block}.logo{font-size:25px}.logo small{display:none}.book{height:40px;padding:0 16px;font-size:14px}.btn{height:48px;padding:0 18px;font-size:14.5px}.sec-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.book{padding:0 13px}}
+
+/* hero: a ticket slides out of the arch */
+.bhero{position:relative;min-height:min(100svh,900px);padding:120px var(--pad) 60px;background:var(--clay);color:#fbf1e8;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+.bhero .mono{opacity:.8;display:block;margin-bottom:18px}
+.bhero h1{font-size:clamp(58px,7.2vw,120px);line-height:1}
+.bhero h1 em{color:var(--earth)}
+.bhero p{margin-top:20px;max-width:440px;font-size:17px;opacity:.92}
+.steps{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+.steps span{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:1px solid rgba(251,241,232,.4);font-size:14px}
+.steps span b{width:24px;height:24px;border-radius:50%;background:#fbf1e8;color:var(--clay);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:500}
+.stagew{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:5/7}
+.harch{position:absolute;inset:0;border-radius:9999px 9999px 24px 24px;overflow:hidden;background:#8d4e37}
+.harch img{width:100%;height:100%;object-fit:cover;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.harch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(44,36,29,.55))}
+.tix{position:absolute;left:-14%;right:12%;bottom:-6%;background:#fbf1e8;color:var(--earth);border-radius:22px;padding:20px 22px 18px;box-shadow:0 40px 70px -30px rgba(30,22,16,.7);transform-origin:20% 100%;animation:tix 1.5s .35s cubic-bezier(.2,.85,.25,1.1) both}
+@keyframes tix{from{transform:translate3d(30%,60%,0) rotate(10deg)}to{transform:rotate(-3deg)}}
+.tix::before,.tix::after{content:"";position:absolute;top:62%;width:22px;height:22px;border-radius:50%;background:var(--clay)}
+.tix::before{left:-11px}.tix::after{right:-11px}
+.tix .mono{color:var(--mut);opacity:1;margin:0;display:flex;justify-content:space-between}
+.tix h3{font-size:34px;line-height:1.05;margin:8px 0 4px}
+.tix p{font-size:14px;color:#5b5046;margin:0;opacity:1}
+.tix .cut{border-top:1.5px dashed rgba(44,36,29,.25);margin:16px -22px 12px}
+.tix .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px}
+.tix .row b{font-weight:500}
+
+.nav:not(.solid){color:#fbf1e8}
+.nav:not(.solid) .links a[aria-current]{color:var(--earth)}
+.nav:not(.solid) .menub{border-color:rgba(251,241,232,.5)}
+.mopen .nav{color:var(--ink)}
+/* booking flow */
+.sec{padding:clamp(70px,10vh,120px) var(--pad)}
+.wrap{max-width:1280px;margin:0 auto}
+#book{background:var(--bone)}
+.flow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.stp{border:1px solid var(--line);border-radius:28px;background:#fbf7f1;padding:24px;margin-bottom:14px;scroll-margin-top:90px}
+.stp .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.stp h2{font-size:clamp(30px,2.6vw,40px);line-height:1.05;display:flex;gap:14px;align-items:baseline}
+.stp h2 b{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em;color:var(--clay)}
+.stp .h span{color:var(--mut);font-size:14px}
+.stp.lock{opacity:.5;pointer-events:none}
+.ccards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cc{border-radius:9999px 9999px 18px 18px;overflow:hidden;border:2px solid transparent;background:var(--sand);text-align:left;transition:border-color .3s,transform .3s}
+.cc:hover{transform:translateY(-3px)}
+.cc.on{border-color:var(--earth)}
+.cc .im{aspect-ratio:1;overflow:hidden}
+.cc .im img{width:100%;height:100%;object-fit:cover}
+.cc div.t{padding:10px 12px 12px}
+.cc b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1}
+.cc small{color:var(--mut);font-size:12.5px}
+.dstrip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;margin-bottom:14px}
+.dstrip button{flex:none;width:64px;border-radius:18px;border:1px solid var(--line);padding:8px 0;display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);transition:background .3s,color .3s}
+.dstrip button b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--earth);letter-spacing:0;line-height:1.15}
+.dstrip button small{font-size:9.5px}
+.dstrip button.on{background:var(--earth);color:#cbbfb2}.dstrip button.on b{color:var(--bone)}
+.dstrip button.none{opacity:.4}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sl{border-radius:16px;border:1px solid var(--line);padding:12px 14px;text-align:left;transition:border-color .3s,background .3s}
+.sl.on{border-color:var(--earth);background:var(--sand)}
+.sl b{font-family:var(--mono);font-weight:500;font-size:16px}
+.sl span{display:block;font-size:13.5px;color:var(--mut)}
+.sl .bar{height:4px;border-radius:4px;background:rgba(44,36,29,.1);margin-top:8px;overflow:hidden}
+.sl .bar i{display:block;height:100%;background:var(--clay);transform-origin:left}
+.sl.full{opacity:.55}
+.sl.full span::after{content:" · waitlist"}
+.none-msg{color:var(--mut);font-size:15px;padding:8px 0}
+.passes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ps{border-radius:20px;border:1px solid var(--line);padding:16px;text-align:left;position:relative;transition:border-color .3s,background .3s}
+.ps.on{border-color:var(--earth);background:var(--sand)}
+.ps b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.ps strong{display:block;font-weight:600;font-size:15px;margin-top:6px}
+.ps span{display:block;color:var(--mut);font-size:13.5px}
+.ps em{position:absolute;right:12px;top:12px;font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--clay);color:#fbf1e8;border-radius:99px;padding:3px 8px}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--mut)}
+.fm label.w{grid-column:1/-1}
+.fm input,.fm textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bone);border:1px solid rgba(44,36,29,.2);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .3s}
+.fm input:focus,.fm textarea:focus{border-color:var(--earth)}
+.fm textarea{min-height:84px;resize:vertical}
+.fm .bad{border-color:#b3412b}
+.fm .chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:14.5px;grid-column:1/-1}
+.fm .chk input{width:20px;height:20px;accent-color:var(--earth)}
+.err{color:#b3412b;font-size:13.5px;min-height:18px;margin-top:8px}
+/* summary */
+.sum{position:sticky;top:90px;border-radius:9999px 9999px 28px 28px;background:var(--earth);color:var(--bone);padding:90px 26px 26px}
+.sum .mono{opacity:.65}
+.sum h3{font-size:36px;line-height:1.05;margin:8px 0 18px}
+.sum h3 em{color:#f1c8ad}
+.sum dl{display:grid;grid-template-columns:90px 1fr;gap:10px 12px;font-size:14.5px;border-top:1px solid rgba(247,242,234,.18);padding-top:16px}
+.sum dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;padding-top:3px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(247,242,234,.18);margin-top:16px;padding-top:16px}
+.sum .tot b{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1}
+.hold{position:relative;width:100%;height:56px;border-radius:99px;background:#fbf1e8;color:var(--earth);font-weight:500;font-size:15.5px;margin-top:18px;overflow:hidden}
+.hold .fill{position:absolute;inset:0;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hold span{position:relative}
+.hold.done .fill{transform:none}
+.sum small{display:block;opacity:.65;font-size:13px;margin-top:10px;text-align:center}
+/* confirmation */
+.conf{display:none;border-radius:28px;background:var(--sand);padding:clamp(24px,3vw,40px);text-align:center}
+.conf.on{display:block;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translate3d(0,30px,0)}to{transform:none}}
+.conf .ok{width:64px;height:64px;border-radius:50%;background:var(--sage-d);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+.conf h2{font-size:clamp(40px,4.4vw,70px);line-height:1}
+.conf h2 em{color:var(--clay)}
+.conf p{color:#5b5046;max-width:520px;margin:14px auto 0}
+.conf .ref{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:15px;letter-spacing:.1em;background:var(--bone);border-radius:99px;padding:8px 16px}
+.conf .row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.flow.done .stp{display:none}
+
+/* calculator */
+#calc{background:var(--sand)}
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.calc .rng label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mut)}
+.calc .rng label b{font-family:var(--serif);font-weight:300;font-size:64px;color:var(--earth);line-height:1}
+.calc input[type=range]{width:100%;margin:16px 0;accent-color:var(--clay);height:28px}
+.calc .note{color:var(--mut);font-size:14.5px}
+.opts3{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;border-radius:22px;background:var(--bone);padding:16px 20px;border:2px solid transparent;transition:border-color .4s,transform .4s}
+.op.best{border-color:var(--clay);transform:translateX(-6px)}
+.op b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.op span{color:var(--mut);font-size:13.5px}
+.op .pr{grid-row:1/3;grid-column:2;text-align:right;font-family:var(--serif);font-size:34px;line-height:1}
+.op .pr small{display:block;font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.04em}
+.op .best-t{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}
+.op.best .best-t{display:inline}
+
+/* faq */
+#faq{background:var(--bone)}
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;cursor:pointer;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.2vw,30px);line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-family:var(--sans);font-size:18px;transition:transform .35s}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{padding:0 50px 22px 0;color:#5b5046;max-width:700px}
+@media (max-width:1000px){.flow{grid-template-columns:minmax(0,1fr)}.sum{position:relative;top:auto}.ccards{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .bhero{grid-template-columns:1fr;padding:96px var(--pad) 70px;min-height:0;gap:40px}
+  .bhero h1{font-size:clamp(50px,13.4vw,66px)}
+  .bhero p{font-size:16px}
+  .stagew{width:min(78%,330px);justify-self:end;margin-right:6%}
+  .tix{left:-26%;right:4%;padding:16px 18px 14px}
+  .tix h3{font-size:27px}
+  .steps span{font-size:13px}
+  .stp{padding:18px;border-radius:22px}
+  .stp .h span{display:none}
+  .slots{grid-template-columns:1fr 1fr}
+  .passes{grid-template-columns:1fr}
+  .fm{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .op.best{transform:none}
+  .faq details p{padding-right:0}
+}
+.rm .tix,.rm .harch img,.rm .conf.on{animation:none}
+.rm .tix{transform:rotate(-3deg)}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="still">Still <small>Pilates &amp; Breath · Lisbon</small></a>
+  <nav class="links" aria-label="Pages"><a href="still">Studio</a><a href="still-classes">Classes</a><a href="still-book" aria-current="page">Book</a></nav>
+  <div class="nr"><a class="book" href="still-book" aria-current="page">Book a class</a><button class="menub" id="menub" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div><a class="mb" href="still">Studio<span>01</span></a><a class="mb" href="still-classes">Classes<span>02</span></a><a class="mb" href="still-book" aria-current="page">Book<span>03</span></a></div>
+  <p>Rua da Escola Politécnica 58, Príncipe Real<br>ola@still.example · +351 21 000 0458</p>
+</nav>
+
+<main id="top">
+<section class="bhero" aria-label="Book a class">
+  <div>
+    <span class="mono">Book · Príncipe Real · up to 14 days ahead</span>
+    <h1>Hold your <em>fifty minutes.</em></h1>
+    <p>Pick a class, a day and a time, choose how you want to pay, and the spot is yours. No payment today: we hold it for 24 hours and you pay at the desk.</p>
+    <div class="steps" aria-hidden="true"><span><b>1</b>Class</span><span><b>2</b>Time</span><span><b>3</b>Pass</span><span><b>4</b>You</span></div>
+  </div>
+  <div class="stagew" aria-hidden="true">
+    <div class="harch"><img src="/newsamples/img/still/arch.webp" alt="" width="1000" height="1400"></div>
+    <div class="tix"><div class="mono"><span>Still · admit one</span><span id="hxd">--</span></div><h3 id="hxc">Reformer Flow</h3><p id="hxt">Next: --:-- with --</p><div class="cut"></div><div class="row"><span>Room 1 · Reformer 4</span><b>No. 0458</b></div></div>
+  </div>
+</section>
+
+<section class="sec" id="book" aria-label="Booking">
+  <div class="wrap">
+    <div class="flow" id="flow">
+      <div>
+        <div class="stp" id="s1"><div class="h"><h2><b>01</b>Choose a class</h2><span id="s1v"></span></div><div class="ccards" id="ccards"></div></div>
+        <div class="stp" id="s2"><div class="h"><h2><b>02</b>Pick a day and time</h2><span>Lisbon time</span></div><div class="dstrip" id="dstrip" role="tablist" aria-label="Day"></div><div class="slots" id="slots"></div></div>
+        <div class="stp" id="s3"><div class="h"><h2><b>03</b>How you pay</h2><span>At the desk, not now</span></div><div class="passes" id="passes"></div></div>
+        <div class="stp" id="s4"><div class="h"><h2><b>04</b>About you</h2><span>So your teacher knows</span></div>
+          <form class="fm" id="fm" novalidate>
+            <label>Name<input id="fn" autocomplete="name" required></label>
+            <label>Email<input id="fe" type="email" autocomplete="email" required></label>
+            <label>Phone, for a waitlist text<input id="fp" type="tel" autocomplete="tel" placeholder="Optional"></label>
+            <label>Grip socks<input id="fs" placeholder="I have my own" list="socks"></label>
+            <label class="w">Anything we should know? Injuries, pregnancy, a bad day.<textarea id="fx" placeholder="Optional, only your teacher sees it"></textarea></label>
+            <label class="chk"><input type="checkbox" id="ff" checked>This is my first class at Still</label>
+          </form>
+          <datalist id="socks"><option value="I have my own"><option value="Buy a pair at the desk, €8"></datalist>
+          <p class="err" id="err" role="alert"></p>
+        </div>
+        <div class="conf" id="conf" aria-live="polite"></div>
+      </div>
+      <aside class="sum" id="sum" aria-label="Your booking">
+        <span class="mono">Your booking</span>
+        <h3 id="sumh"></h3>
+        <dl><dt>When</dt><dd id="sw">Pick a time</dd><dt>Teacher</dt><dd id="st">-</dd><dt>Pass</dt><dd id="sp">-</dd><dt>Spots</dt><dd id="ss">-</dd></dl>
+        <div class="tot"><span>Today</span><b>€0</b></div>
+        <div class="tot" style="margin-top:0;border:0;padding-top:6px"><span>At the desk</span><span id="sd">-</span></div>
+        <button class="hold" id="hold"><i class="fill"></i><span id="holdt">Hold my spot</span></button>
+        <small>Free cancellation until 12 hours before class.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calc" aria-label="Which pass is cheapest">
+  <div class="wrap">
+    <div class="sec-head"><h2>Which pass <em>pays off?</em></h2><p>Slide to how often you think you will come, and we will show you the cheapest way to do it.</p></div>
+    <div class="calc">
+      <div class="rng"><label for="cr">Classes a month <b id="crv">6</b></label><input id="cr" type="range" min="1" max="20" value="6"><p class="note" id="cnote"></p></div>
+      <div class="opts3" id="opts3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-label="Questions">
+  <div class="wrap">
+    <div class="sec-head"><h2>Before your <em>first class.</em></h2><p>Still have a question? Write to ola@still.example and a teacher answers, usually the same day.</p></div>
+    <div class="faq">
+      <details open><summary>What should I wear?<i>+</i></summary><p>Anything you can move in that is not too loose: on the reformer, baggy tops slide over your face. Grip socks are required on the reformer; we sell them at the desk for €8.</p></details>
+      <details><summary>I have never done pilates. Which class?<i>+</i></summary><p>Mat Foundations or Reformer Flow, both are fine for a first class. Arrive ten minutes early and your teacher will give you a short intro before you start.</p></details>
+      <details><summary>Can I cancel or move a class?<i>+</i></summary><p>Yes, free until 12 hours before class, from the link in your confirmation email. Later than that, the class counts as used.</p></details>
+      <details><summary>What if a class is full?<i>+</i></summary><p>Join the waitlist. If someone cancels, we text the first person on the list and hold the spot for them for an hour.</p></details>
+      <details><summary>Is it OK during pregnancy?<i>+</i></summary><p>Often, yes, with your doctor's go-ahead. Tell us in the booking form and your teacher will adapt every exercise for your trimester.</p></details>
+      <details><summary>Is there somewhere to change and shower?<i>+</i></summary><p>Two changing rooms with showers, lockers, towels and hair dryers. Tea on the bench outside, every morning until 11:00.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="fgrid">
+    <div><h4>Still</h4><p>Pilates and breathwork for eight people at a time. Príncipe Real, Lisbon.</p></div>
+    <div><h4>Pages</h4><a href="still">The studio</a><a href="still-classes">Classes and timetable</a><a href="still-book">Book a class</a></div>
+    <div><h4>Classes</h4><a href="still-classes#c-r">Reformer Flow</a><a href="still-classes#c-m">Mat Foundations</a><a href="still-classes#c-b">Breath Lab</a><a href="still-classes#c-s">Slow Restore</a></div>
+    <div><h4>Say hello</h4><a href="mailto:ola@still.example">ola@still.example</a><a href="tel:+351210000458">+351 21 000 0458</a></div>
+  </div>
+  <div class="big" id="big" aria-hidden="true"><span>Still</span></div>
+  <div class="legal"><span>© 2026 Still Studio. A fictional studio.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const R = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+if (RM) R.classList.add('rm');
+const IMG = n => `/newsamples/img/still/${n}.webp`;
+/* the studio's week (same as the home page) */
+const NAMES = { r: 'Reformer Flow', m: 'Mat Foundations', b: 'Breath Lab', s: 'Slow Restore' };
+const LEN = { r: 50, m: 45, b: 60, s: 60 }, CAP = { r: 8, m: 10, b: 12, s: 10 }, PRICE = { r: 28, m: 22, b: 20, s: 22 };
+const PHOTO = { r: 'reformer', m: 'mat', b: 'breath', s: 'restore' };
+const WEEK = [
+  [['07:00', 'r', 'Inês'], ['08:15', 'b', 'Tomás'], ['12:30', 'm', 'Marta'], ['18:00', 'r', 'Joana'], ['19:15', 's', 'Tomás']],
+  [['07:00', 'm', 'Marta'], ['09:30', 'r', 'Inês'], ['12:30', 'r', 'Joana'], ['18:00', 'b', 'Tomás'], ['19:15', 'r', 'Joana']],
+  [['07:00', 'r', 'Joana'], ['12:30', 'b', 'Tomás'], ['17:45', 'm', 'Marta'], ['19:00', 's', 'Inês']],
+  [['07:00', 'b', 'Tomás'], ['08:00', 'r', 'Inês'], ['12:30', 'm', 'Marta'], ['18:00', 'r', 'Joana'], ['19:15', 'b', 'Tomás']],
+  [['07:00', 'r', 'Inês'], ['12:30', 's', 'Marta'], ['17:30', 'r', 'Joana'], ['18:45', 'b', 'Tomás']],
+  [['08:30', 'r', 'Joana'], ['09:45', 'm', 'Marta'], ['11:00', 'b', 'Tomás'], ['12:00', 's', 'Inês']],
+  [['09:30', 's', 'Inês'], ['10:45', 'b', 'Tomás'], ['17:00', 's', 'Marta']]
+];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYSL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function lisbonNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const g = t => (parts.find(p => p.type === t) || {}).value;
+  return { dow: Math.max(0, DAYS.indexOf(g('weekday'))), hm: `${g('hour')}:${g('minute')}` };
+}
+const endT = (t, m) => { const [h, mm] = t.split(':').map(Number), x = h * 60 + mm + m; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
+/* spots taken: a stable number per date and time, so a slot looks the same on every visit */
+const taken = (key, cap) => { let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % (cap + 3) > cap ? cap : h % (cap + 1); };
+/* menu */
+const menub = $('#menub');
+function menu(o) { document.body.classList.toggle('mopen', o); menub.setAttribute('aria-expanded', o); menub.textContent = o ? 'Close' : 'Menu'; }
+menub.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
+addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); window.onEsc && window.onEsc(); } });
+/* nav */
+const nav = $('#nav'); let navS = null;
+const navUpd = () => { const s = scrollY > 30; if (s !== navS) { navS = s; nav.classList.toggle('solid', s); } };
+addEventListener('scroll', navUpd, { passive: true }); navUpd();
+/* footer wordmark */
+const big = $('#big');
+const fit = () => { big.style.fontSize = '100px'; const w = big.firstElementChild.getBoundingClientRect().width; big.style.fontSize = Math.min(100 * big.clientWidth / w * .97, 420) + 'px'; };
+document.fonts.ready.then(fit); addEventListener('resize', fit); fit();
+
+const KEYS = ['r', 'm', 'b', 's'], TC = { r: '#b5674a', m: '#c79a4a', b: '#6f8064', s: '#8a6f8f' };
+const PASSES = [
+  ['intro', '€39', 'Intro, 3 classes', 'Any mix in 14 days. New here only.', 39, 'Best first step'],
+  ['drop', null, 'Drop-in', 'Just this class', 0],
+  ['ten', '€240', '10 classes', 'Valid four months, €24 a class', 240],
+  ['unl', '€185', 'Unlimited', 'Per month, cancel any time', 185]
+];
+const now = lisbonNow();
+const days = Array.from({ length: 14 }, (_, k) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return { d, dow: (now.dow + k) % 7, k }; });
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const P = new URLSearchParams(location.search);
+const B = { c: KEYS.includes(P.get('c')) ? P.get('c') : 'r', day: 0, slot: null, pass: 'intro' };
+const slotsFor = (c, di) => { const x = days[di]; return WEEK[x.dow].filter(s => s[1] === c && (x.k > 0 || s[0] > now.hm)).map(s => { const tk = taken(x.d.toDateString() + s[0], CAP[c]); return { t: s[0], who: s[2], tk, left: CAP[c] - tk }; }); };
+const firstDay = c => { for (let i = 0; i < 14; i++) if (slotsFor(c, i).some(s => s.left > 0)) return i; return 0; };
+const pd = P.get('d') ? days.findIndex(x => iso(x.d) === P.get('d')) : -1;
+B.day = pd >= 0 ? pd : firstDay(B.c);
+
+/* hero ticket shows the next real class */
+(() => { for (let i = 0; i < 7; i++) { const x = days[i]; const s = WEEK[x.dow].find(s => x.k > 0 || s[0] > now.hm); if (s) { $('#hxc').textContent = NAMES[s[1]]; $('#hxt').textContent = `${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYSL[x.dow]} ${s[0]} with ${s[2]}`; $('#hxd').textContent = `${x.d.getDate()} ${MON[x.d.getMonth()]}`; return; } } })();
+
+/* step 1 */
+const cc = $('#ccards');
+cc.innerHTML = KEYS.map(k => `<button class="cc" data-k="${k}"><div class="im"><img src="${IMG(PHOTO[k])}" alt="" width="1080" height="1080" loading="lazy"></div><div class="t"><b>${NAMES[k]}</b><small>${LEN[k]} min · €${PRICE[k]} drop-in</small></div></button>`).join('');
+cc.addEventListener('click', e => { const b = e.target.closest('.cc'); if (!b) return; B.c = b.dataset.k; B.day = firstDay(B.c); B.slot = null; draw(); });
+/* step 2 */
+const ds = $('#dstrip'), sl = $('#slots');
+ds.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; B.day = +b.dataset.i; B.slot = null; draw(); });
+sl.addEventListener('click', e => { const b = e.target.closest('.sl'); if (!b) return; B.slot = slotsFor(B.c, B.day)[+b.dataset.i]; draw(); });
+/* step 3 */
+const ps = $('#passes');
+ps.addEventListener('click', e => { const b = e.target.closest('.ps'); if (!b) return; B.pass = b.dataset.p; draw(); });
+
+function draw() {
+  $$('.cc', cc).forEach(b => b.classList.toggle('on', b.dataset.k === B.c));
+  $('#s1v').textContent = `${CAP[B.c]} people max`;
+  ds.innerHTML = days.map((x, i) => { const n = slotsFor(B.c, i).length; return `<button role="tab" data-i="${i}" class="${i === B.day ? 'on' : ''}${n ? '' : ' none'}" aria-selected="${i === B.day}">${i === 0 ? 'Today' : DAYS[x.dow]}<b>${x.d.getDate()}</b><small>${n ? n + ' class' + (n > 1 ? 'es' : '') : 'none'}</small></button>`; }).join('');
+  const list = slotsFor(B.c, B.day);
+  if (!B.slot) B.slot = list.find(s => s.left > 0) || list[0] || null;
+  if (P.get('t') && !draw.done) { const m = list.find(s => s.t === P.get('t')); if (m) B.slot = m; }
+  draw.done = 1;
+  sl.innerHTML = list.length ? list.map((s, i) => `<button class="sl${s.left ? '' : ' full'}${B.slot && B.slot.t === s.t ? ' on' : ''}" data-i="${i}"><b>${s.t}</b><span>${s.who} · ${s.left ? s.left + ' left' : 'full'}</span><div class="bar"><i style="transform:scaleX(${(s.tk / CAP[B.c]).toFixed(2)})"></i></div></button>`).join('')
+    : `<p class="none-msg">No ${NAMES[B.c]} on ${DAYSL[days[B.day].dow]}. Try another day.</p>`;
+  ps.innerHTML = PASSES.map(p => `<button class="ps${B.pass === p[0] ? ' on' : ''}" data-p="${p[0]}">${p[5] ? `<em>${p[5]}</em>` : ''}<b>${p[1] || '€' + PRICE[B.c]}</b><strong>${p[2]}</strong><span>${p[3]}</span></button>`).join('');
+  const x = days[B.day], pass = PASSES.find(p => p[0] === B.pass);
+  const [a, b2] = NAMES[B.c].split(' ');
+  $('#sumh').innerHTML = `${a} <em>${b2}</em>`;
+  $('#sw').textContent = B.slot ? `${B.day === 0 ? 'Today' : DAYSL[x.dow]} ${x.d.getDate()} ${MON[x.d.getMonth()]}, ${B.slot.t} to ${endT(B.slot.t, LEN[B.c])}` : 'Pick a time';
+  $('#st').textContent = B.slot ? B.slot.who : '-';
+  $('#sp').textContent = pass[2];
+  $('#ss').textContent = B.slot ? (B.slot.left ? `${B.slot.left} of ${CAP[B.c]} left` : 'Full, you join the waitlist') : '-';
+  $('#sd').textContent = pass[1] || '€' + PRICE[B.c];
+  $('#holdt').textContent = B.slot && !B.slot.left ? 'Join the waitlist' : 'Hold my spot';
+}
+draw();
+
+/* confirm */
+const hold = $('#hold'), err = $('#err');
+hold.addEventListener('click', () => {
+  if (!B.slot) { err.textContent = 'Pick a day and a time first.'; $('#s2').scrollIntoView({ behavior: 'smooth' }); return; }
+  const fn = $('#fn'), fe = $('#fe'); [fn, fe].forEach(i => i.classList.remove('bad'));
+  const bad = []; if (fn.value.trim().length < 2) bad.push(fn); if (!/^\S+@\S+\.\S+$/.test(fe.value.trim())) bad.push(fe);
+  if (bad.length) { bad.forEach(i => i.classList.add('bad')); err.textContent = bad.length === 2 ? 'We need your name and an email for the confirmation.' : bad[0] === fn ? 'What should your teacher call you?' : 'That email does not look right.'; $('#s4').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); bad[0].focus({ preventScroll: true }); return; }
+  err.textContent = '';
+  hold.classList.add('done'); $('#holdt').textContent = B.slot.left ? 'Spot held' : 'On the waitlist';
+  const x = days[B.day], ref = 'ST-' + (Math.abs([...(fe.value + B.slot.t)].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 7)) % 90000 + 10000);
+  const first = fn.value.trim().split(' ')[0];
+  const dt = iso(x.d).replace(/-/g, ''), t0 = B.slot.t.replace(':', '') + '00', t1 = endT(B.slot.t, LEN[B.c]).replace(':', '') + '00';
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Still//Booking//EN', 'BEGIN:VEVENT', `UID:${ref}@still.example`, `DTSTART;TZID=Europe/Lisbon:${dt}T${t0}`, `DTEND;TZID=Europe/Lisbon:${dt}T${t1}`, `SUMMARY:${NAMES[B.c]} at Still`, 'LOCATION:Rua da Escola Politécnica 58\\, Lisbon', `DESCRIPTION:With ${B.slot.who}. Arrive ten minutes early.`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const conf = $('#conf');
+  conf.innerHTML = `<div class="ok"><svg width="26" height="26" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>${B.slot.left ? `See you ${B.day === 0 ? 'today' : B.day === 1 ? 'tomorrow' : 'on ' + DAYSL[x.dow]}, <em>${first}.</em>` : `You are on the list, <em>${first}.</em>`}</h2>
+    <p>${NAMES[B.c]} with ${B.slot.who}, ${x.d.getDate()} ${MON[x.d.getMonth()]} at ${B.slot.t}. ${B.slot.left ? `Your spot is held for 24 hours; pay ${$('#sd').textContent} at the desk.` : 'We will text you if a spot opens.'} ${$('#ff').checked ? 'Come ten minutes early for your intro.' : ''} This is a demo, so no email is sent.</p>
+    <span class="ref">${ref}</span>
+    <div class="row"><a class="btn dk" download="still-${ref}.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">Add to calendar</a><button class="btn ln" id="again">Book another class</button></div>`;
+  $('#flow').classList.add('done'); conf.classList.add('on');
+  $('#again').addEventListener('click', () => { $('#flow').classList.remove('done'); conf.classList.remove('on'); hold.classList.remove('done'); B.slot = null; draw(); $('#s1').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+  $('#book').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+});
+
+/* pass calculator */
+const cr = $('#cr'), o3 = $('#opts3');
+function calc() {
+  const n = +cr.value; $('#crv').textContent = n;
+  const opts = [['Drop-in', 'Pay per class, €28 reformer', n * 28, n], ['10 classes', 'Four months to use them', Math.max(60, n * 24), n], ['Unlimited', 'Come as often as you like', 185, n]];
+  const best = opts.reduce((a, b, i) => b[2] < opts[a][2] ? i : a, 0);
+  o3.innerHTML = opts.map((o, i) => `<div class="op${i === best ? ' best' : ''}"><b>${o[0]} <span class="best-t">Cheapest</span></b><span>${o[1]}</span><div class="pr">€${Math.round(o[2])}<small>€${(o[2] / o[3]).toFixed(2).replace('.00', '')} a class</small></div></div>`).join('');
+  $('#cnote').textContent = best === 0 ? 'Once or twice a month, drop-in keeps it simple. And if you are new, your first three classes are €39 anyway.' : best === 1 ? 'Once or twice a week, the ten-class pass wins: €24 a class instead of €28, and four months to use them.' : 'From eight classes a month, Unlimited is the better deal, and every Breath Lab becomes a free extra.';
+}
+cr.addEventListener('input', calc); calc();
+})();
+</script>
+</body>
+</html>

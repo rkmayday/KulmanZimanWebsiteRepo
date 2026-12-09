@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start a project, Halden Arkitekter, Oslo</title>
+<meta name="description" content="Send Halden Arkitekter a project brief, or visit the studio at Hagegata 23 on Tøyen. Open studio on Thursdays from 16:00 to 18:00.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f0eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1f0eb'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M20 18v28M44 18v28M20 32h24' stroke='%23141414' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23ff4d00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1f0eb;--paper2:#e7e6df;--ink:#141414;--ink2:#55554f;--line:rgba(20,20,20,.16);--line2:rgba(20,20,20,.08);--sig:#ff4d00;--dark:#1b1b1a;--dark2:#262624;--vh:1vh;--pad:28px;--nav:56px;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"Archivo",system-ui,sans-serif;--ez:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--sig);color:#fff}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45}
+.sig{color:var(--sig)}
+section{position:relative}
+.wrap{padding:0 calc(var(--pad) + 14px)}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:56px}
+.shead .mono{color:var(--ink2)}
+.shead .mono:nth-child(1){grid-column:1/4}.shead .mono:nth-child(2){grid-column:4/9}.shead .mono:nth-child(3){grid-column:9/13;text-align:right}
+.dk .shead,.shead.dk{border-color:rgba(241,240,235,.5)}
+.dk .shead .mono,.shead.dk .mono{color:rgba(241,240,235,.55)}
+.h2{font-size:clamp(40px,4.8vw,80px);font-weight:700;font-stretch:108%;line-height:1.0}
+h1 em,.h2 em,h3 em{font-style:normal;color:var(--sig)}
+.sheet-frame{position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;z-index:3}
+.sheet-frame::before,.sheet-frame::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--ink)}
+.sheet-frame::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.sheet-frame::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:13px 18px;border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--sig);border-color:var(--sig)}
+.chip{border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip sup{font-size:9px;margin-left:3px;color:var(--sig)}
+.arr{display:inline-block;width:16px;height:16px;position:relative;flex:none}
+.arr::before{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:currentColor}
+.arr::after{content:"";position:absolute;right:0;top:3px;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:2px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.tag.live{color:var(--sig)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;padding:0 calc(var(--pad) + 14px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid,.nav.mopen{background:rgba(241,240,235,.96);border-color:var(--line)}
+.nav .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+.nav .brand small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.nav .sheet{display:flex;gap:14px;align-items:center;justify-self:center;white-space:nowrap}
+.nav .sheet b{font-weight:500;color:var(--ink)}
+.nav .sheet i{display:inline-block;width:7px;height:7px;background:var(--sig);border-radius:50%}
+.nav ul{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.nav ul a{position:relative;padding:6px 0;white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ez)}
+.nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav ul a[aria-current="page"]::after{transform:scaleX(1);background:var(--sig);height:2px}
+.nav .cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:7px 12px !important;border-radius:2px;transition:background .3s,color .3s}
+.nav .cta::after{display:none}
+.nav .cta:hover,.nav .cta[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav .cta i{width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.menu-btn{display:none;align-items:center;gap:10px;padding:8px 0 8px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.menu-btn i{position:relative;width:20px;height:9px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .4s var(--ez)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.mopen .menu-btn i::before{transform:translateY(3.75px) rotate(45deg)}
+.mopen .menu-btn i::after{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;background:var(--paper);padding:calc(var(--nav) + 18px) calc(var(--pad) + 14px) 24px;display:flex;flex-direction:column;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s var(--io),visibility 0s .6s}
+.menu.open{transform:none;visibility:visible;transition:transform .6s var(--io)}
+.menu ol{list-style:none;border-top:1px solid var(--ink)}
+.menu ol a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:clamp(28px,7.4vw,52px);font-weight:700;font-stretch:110%;line-height:1.08}
+.menu ol a .mono{color:var(--ink2)}
+.menu ol a[aria-current="page"]{color:var(--sig)}
+.menu ol a[aria-current="page"] .mono{color:var(--sig)}
+.menu .mfoot{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--ink2)}
+.menu .mfoot b{display:block;color:var(--ink);font-family:var(--sans);font-weight:550;font-size:15px;letter-spacing:0;text-transform:none;margin-top:4px}
+
+/* footer */
+.sfoot{background:var(--dark);color:var(--paper);padding:120px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px}
+.fcta{grid-column:1/8;display:inline-flex;align-items:flex-end;gap:24px;font-size:clamp(52px,8.6vw,148px);font-weight:800;font-stretch:112%;line-height:.98;align-self:start}
+.fcta em{font-style:normal;color:var(--sig)}
+.fcta .arr{width:clamp(34px,4vw,60px);height:clamp(34px,4vw,60px);margin-bottom:.12em;color:var(--sig);transition:transform .5s var(--ez)}
+.fcta .arr::before{top:50%;width:100%;height:3px}
+.fcta .arr::after{top:calc(50% - 30%);width:60%;height:60%;border-width:3px;transform:translateY(1.5px) rotate(45deg)}
+.fcta:hover .arr{transform:translateX(12px)}
+.findex{grid-column:9/13;list-style:none;border-top:1px solid rgba(241,240,235,.4)}
+.findex a{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(241,240,235,.14);color:rgba(241,240,235,.8);transition:color .3s}
+.findex a:hover{color:#fff}
+.findex a span:first-child{color:rgba(241,240,235,.45)}
+.findex a[aria-current="page"]{color:var(--sig)}
+.findex a .arr{width:12px;height:12px;opacity:.5}
+.findex a .arr::before{top:5px;width:12px}.findex a .arr::after{width:7px;height:7px;top:2px}
+.finfo{grid-column:1/8;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 20px;margin-top:64px;border-top:1px solid rgba(241,240,235,.25)}
+.finfo div{padding-top:16px}
+.finfo .mono{color:rgba(241,240,235,.5)}
+.finfo p,.finfo a{font-size:17px;line-height:1.45;margin-top:6px;display:block}
+.finfo a{text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:5px;text-decoration-thickness:2px}
+.foot{margin-top:110px;border-top:1px solid rgba(241,240,235,.18);padding:18px 0 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(241,240,235,.45)}
+.foot a.zs{color:rgba(241,240,235,.38);font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12px}
+.foot a.zs:hover{color:rgba(241,240,235,.75)}
+
+@media (max-width:1240px){.nav .sheet .ttl{display:none}}
+@media (max-width:1100px){.nav ul li:not(.c){display:none}.menu-btn{display:inline-flex}}
+@media (max-width:820px){
+  :root{--pad:16px;--nav:52px}
+  .nav{padding:0 16px;gap:12px}
+  .nav .brand small{display:none}
+  .nav .sheet{font-size:10px;gap:8px}
+  .nav>nav{display:none}
+  .sheet-frame{inset:8px}
+  .shead{grid-template-columns:1fr 1fr;margin-bottom:34px}
+  .shead .mono:nth-child(1){grid-column:1/2}.shead .mono:nth-child(2){display:none}.shead .mono:nth-child(3){grid-column:2/3}
+  .sfoot{padding-top:84px}
+  .fgrid{grid-template-columns:1fr}
+  .fcta,.findex,.finfo{grid-column:1/-1}
+  .fcta{font-size:min(15vw,74px)}
+  .findex{margin-top:48px}
+  .finfo{grid-template-columns:1fr;margin-top:40px;border:0}
+  .finfo div{border-top:1px solid rgba(241,240,235,.22);padding:14px 0 16px}
+  .foot{margin-top:50px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+/* hero: the site plan, with a pin dropped on the studio */
+.ch{position:relative;min-height:calc(var(--vh) * 100);display:grid;grid-template-columns:5fr 7fr;gap:0 46px;padding:calc(var(--nav) + 38px) calc(var(--pad) + 14px) 34px}
+.ch .l{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:14px}
+.ch .l>.mono{display:flex;justify-content:space-between;color:var(--ink2)}
+.ch h1{font-size:clamp(56px,7.4vw,128px);font-weight:820;font-stretch:114%;line-height:.96;margin-top:38px}
+.ways{margin-top:auto;padding-top:30px;border-top:1px solid var(--ink)}
+.ways div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ways .mono{color:var(--ink2)}
+.ways a,.ways p{font-size:17px;font-weight:550}
+.ways a{text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:5px;text-decoration-thickness:2px}
+.mapbox{position:relative;overflow:hidden;background:#e9e8e1;min-height:460px;border:1px solid var(--ink)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;animation:mz 1.8s var(--ez) both}
+@keyframes mz{from{transform:scale(1.08)}to{transform:none}}
+.mapbox .rd{stroke:#fff;fill:none;stroke-linecap:square}
+.mapbox .rd.m{stroke-width:16}.mapbox .rd.s{stroke-width:9}
+.mapbox .ed{stroke:rgba(20,20,20,.16);fill:none}
+.mapbox .blk{fill:#d9d8cf}
+.mapbox .park{fill:#cfd6c4}
+.mapbox .tb{fill:var(--ink)}
+.mapbox text{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--ink2);text-transform:uppercase}
+.mapbox .hb{fill:var(--sig)}
+.pin{position:absolute;left:var(--px);top:var(--py);width:0;height:0;z-index:2}
+.pin .p{position:absolute;left:-15px;top:-44px;width:30px;height:44px;animation:drop .8s cubic-bezier(.3,1.5,.5,1) .5s both}
+.pin .p::before{content:"";position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50% 50% 50% 0;background:var(--sig);transform:rotate(-45deg);box-shadow:0 0 0 3px #fff}
+.pin .p::after{content:"";position:absolute;left:10px;top:10px;width:10px;height:10px;border-radius:50%;background:#fff}
+@keyframes drop{from{transform:translate3d(0,-60px,0);opacity:0}to{transform:none;opacity:1}}
+.pin .rg{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid var(--sig);animation:ring 2.4s ease-out 1.2s infinite;opacity:0}
+@keyframes ring{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.pin .lb{position:absolute;left:24px;top:-38px;background:var(--ink);color:var(--paper);padding:6px 9px;white-space:nowrap}
+.mapbox .co{position:absolute;left:12px;bottom:10px;background:var(--paper);padding:4px 8px}
+.mapbox .nn{position:absolute;right:12px;top:10px;background:var(--paper);padding:4px 8px}
+.mapbox .wk{position:absolute;right:12px;bottom:10px;background:var(--paper);padding:4px 8px}
+
+/* brief form */
+.bf{padding:140px 0 120px}
+.bfg{display:grid;grid-template-columns:4fr 8fr;gap:0 50px;align-items:start}
+.bfg .side{position:sticky;top:calc(var(--nav) + 30px)}
+.bfg .side p{font-size:17px;color:var(--ink2);margin-top:18px;max-width:24em}
+.steps{list-style:none;margin-top:30px;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps li span{font-family:var(--mono);font-size:11px;color:var(--sig)}
+form.brief{border:1px solid var(--ink);background:#f6f5f1}
+.fs{border:0;border-bottom:1px solid var(--line);padding:22px 26px 24px;display:grid;grid-template-columns:60px 1fr;gap:0 16px}
+.fs legend{display:contents}
+.fs .n{font-family:var(--mono);font-size:11px;color:var(--sig);padding-top:4px}
+.fs .q{font-size:20px;font-weight:620;margin-bottom:14px}
+.fs .q small{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-left:8px}
+.fs .in{grid-column:2}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0 9px;font-size:17px;border-radius:0;outline:none;transition:border-color .3s}
+.f textarea{resize:vertical;min-height:96px;border:1px solid var(--line);padding:10px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--sig)}
+.f.bad input{border-color:var(--sig)}
+.rng{display:flex;align-items:center;gap:16px}
+.rng b{font-family:var(--mono);font-weight:500;font-size:15px;min-width:5.5em;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;background:var(--sig);border:3px solid #f6f5f1;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--sig);border:3px solid #f6f5f1;border-radius:50%}
+.send{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 26px;flex-wrap:wrap}
+.send .err{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--sig);min-height:16px}
+.got{display:none;border:1px solid var(--ink);background:#fff;padding:30px 30px 26px;position:relative}
+.got.on{display:block}
+.got .hd{display:flex;justify-content:space-between;gap:16px;color:var(--ink2);border-bottom:1px solid var(--ink);padding-bottom:10px}
+.got h3{font-size:clamp(30px,3.2vw,50px);font-weight:750;font-stretch:108%;line-height:1.02;margin:24px 0 10px;max-width:14em}
+.got p{font-size:17px;color:#2e2e2b;max-width:34em}
+.got dl{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:24px;border-top:1px solid var(--line)}
+.got dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+.got dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.got dd{font-size:15px;font-weight:550;overflow-wrap:anywhere}
+.got .stamp{position:absolute;right:28px;top:56px;border:2px solid var(--sig);color:var(--sig);padding:9px 13px 8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;transform:rotate(-7deg) scale(1.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1) .2s,opacity .2s .2s}
+.got .stamp b{display:block;font-size:16px;font-weight:500}
+.got.on .stamp.go{transform:rotate(-7deg) scale(1);opacity:1}
+.got .btn{margin-top:24px}
+
+/* visit */
+.vs{background:var(--dark);color:var(--paper);padding:120px 0}
+.vsg{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;border-top:1px solid rgba(241,240,235,.35)}
+.vsg div{padding-top:18px}
+.vsg h3{font-size:24px;font-weight:650;margin:6px 0 10px}
+.vsg .mono{color:var(--sig)}
+.vsg p{color:rgba(241,240,235,.75);font-size:16px;max-width:24em}
+.hours{margin-top:60px;display:grid;grid-template-columns:repeat(7,1fr);border:1px solid rgba(241,240,235,.25)}
+.hours div{padding:12px 12px 14px;border-left:1px solid rgba(241,240,235,.15)}
+.hours div:first-child{border-left:0}
+.hours .mono{color:rgba(241,240,235,.5)}
+.hours p{font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.hours .today{background:var(--sig);color:#fff}
+.hours .today .mono{color:#fff}
+.cimg{margin-top:60px;margin-left:auto;width:min(100%,740px);aspect-ratio:16/9;overflow:hidden}
+.cimg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+
+@media (max-width:1100px){.bfg{grid-template-columns:1fr}.bfg .side{position:relative;top:auto;margin-bottom:40px}}
+@media (max-width:820px){
+  .ch{grid-template-columns:1fr;padding:calc(var(--nav) + 20px) 20px 24px;min-height:0}
+  .ch h1{font-size:min(16vw,72px);margin-top:22px}
+  .ways{padding-top:0;margin-top:28px}
+  .ways div{grid-template-columns:84px 1fr}
+  .ways a,.ways p{font-size:15.5px}
+  .mapbox{min-height:0;aspect-ratio:1/1.05;margin-top:24px}
+  .pin .lb{left:-72px;top:10px}
+  .mapbox .wk{display:none}
+  .bf,.vs{padding:84px 0}
+  .fs{grid-template-columns:1fr;padding:18px 16px 20px}
+  .fs .n{padding:0 0 4px}
+  .fs .in{grid-column:1}
+  .fs .q{font-size:18px}
+  .two{grid-template-columns:1fr}
+  .send{padding:18px 16px}
+  .got{padding:22px 16px}
+  .got .stamp{position:relative;right:auto;top:auto;display:inline-block;margin-top:20px}
+  .got dl{grid-template-columns:1fr}
+  .vsg{grid-template-columns:1fr;border:0}
+  .vsg div{border-top:1px solid rgba(241,240,235,.25);padding:16px 0 26px}
+  .hours{grid-template-columns:repeat(4,1fr)}
+  .hours div:nth-child(5){border-left:0}
+  .hours div:nth-child(n+5){border-top:1px solid rgba(241,240,235,.15)}
+  .cimg{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){.pin .p{opacity:1;transform:none}.pin .rg{display:none}.got .stamp{opacity:1;transform:rotate(-7deg)}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="halden" aria-label="Halden Arkitekter, home">HALDEN <small>Arkitekter AS</small></a>
+  <div class="sheet mono" aria-hidden="true"><i></i><b id="sheetNo">G-001</b><span class="ttl" id="sheetTitle">Contact</span></div>
+  <nav aria-label="Main"><ul class="mono"><li><a href="halden-work">Work</a></li><li><a href="halden-brekke">Hus Brekke</a></li><li><a href="halden-studio">Studio</a></li><li><a href="halden-process">Process</a></li><li><a href="halden-journal">Journal</a></li><li class="c"><a class="cta" href="halden-contact" aria-current="page"><i></i>Start a project</a></li></ul></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bl">Menu</span><i></i></button>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <ol><li><a href="halden"><span class="mono">A-001</span>Home<span class="arr"></span></a></li><li><a href="halden-work"><span class="mono">B-001</span>Work<span class="arr"></span></a></li><li><a href="halden-brekke"><span class="mono">C-001</span>Hus Brekke<span class="arr"></span></a></li><li><a href="halden-studio"><span class="mono">D-001</span>Studio<span class="arr"></span></a></li><li><a href="halden-process"><span class="mono">E-001</span>Process<span class="arr"></span></a></li><li><a href="halden-journal"><span class="mono">F-001</span>Journal<span class="arr"></span></a></li><li><a href="halden-contact" aria-current="page"><span class="mono">G-001</span>Start a project<span class="arr"></span></a></li></ol>
+  <div class="mfoot mono"><div>Write<b>studio@halden-arkitekter.no</b></div><div>Visit<b>Hagegata 23, Oslo</b></div></div>
+</div>
+<main id="top">
+<section class="ch" data-sheet="G-001|Contact" aria-label="Contact">
+  <div class="sheet-frame"></div>
+  <div class="l">
+    <div class="mono"><span>G-001 / Contact</span><span>New work for 2027 and 2028</span></div>
+    <h1>Bring us a site<em>.</em></h1>
+    <div class="ways">
+      <div><span class="mono">Write</span><a href="mailto:studio@halden-arkitekter.no">studio@halden-arkitekter.no</a></div>
+      <div><span class="mono">Call</span><a href="tel:+4722194023">+47 22 19 40 23</a></div>
+      <div><span class="mono">Visit</span><p>Hagegata 23, 0653 Oslo</p></div>
+      <div><span class="mono">Reply</span><p>Within two working days</p></div>
+    </div>
+  </div>
+  <div class="mapbox" role="img" aria-label="Map of Tøyen with the studio at Hagegata 23, four minutes on foot from Tøyen T-bane station">
+    <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="700" height="560" fill="#e9e8e1"/>
+      <path class="park" d="M430 300 L700 270 L700 560 L470 560 Z"/>
+      <g class="blk">
+        <rect x="40" y="40" width="150" height="110"/><rect x="220" y="40" width="160" height="110"/><rect x="410" y="40" width="120" height="100"/><rect x="560" y="30" width="140" height="110"/>
+        <rect x="40" y="180" width="150" height="120"/><rect x="220" y="180" width="70" height="120"/><rect x="310" y="180" width="70" height="120"/><rect x="410" y="170" width="120" height="100"/><rect x="560" y="170" width="140" height="80"/>
+        <rect x="40" y="330" width="150" height="110"/><rect x="220" y="330" width="160" height="110"/><rect x="40" y="470" width="150" height="90"/><rect x="220" y="470" width="190" height="90"/>
+      </g>
+      <rect class="hb" x="310" y="180" width="70" height="56"/>
+      <path class="rd m" d="M0 165 H700"/><path class="rd m" d="M205 0 V560"/>
+      <path class="rd s" d="M395 0 V300 L440 560"/><path class="rd s" d="M0 315 H420"/><path class="rd s" d="M545 0 V260"/><path class="rd s" d="M0 455 H430"/><path class="rd s" d="M300 165 V315"/>
+      <path class="ed" d="M395 300 L700 265" stroke-dasharray="4 4"/>
+      <circle class="tb" cx="205" cy="165" r="14"/><text x="199" y="169" style="fill:#fff;font-size:12px">T</text>
+      <text x="420" y="158">Tøyengata</text><text x="214" y="24" transform="rotate(90 214 24)">Kolstadgata</text><text x="226" y="306">Hagegata</text><text x="500" y="400">Tøyenparken</text><text x="226" y="196">Tøyen T</text>
+    </svg>
+    <div class="pin" style="--px:49%;--py:36%"><span class="rg"></span><span class="p"></span><span class="lb mono">Halden, Hagegata 23</span></div>
+    <span class="co mono">59.9149&deg; N, 10.7741&deg; E</span>
+    <span class="nn mono">N &uarr;</span>
+    <span class="wk mono">4 min from Tøyen T</span>
+  </div>
+</section>
+
+<section class="bf" data-sheet="G-101|Project brief">
+  <div class="wrap">
+    <div class="shead"><span class="mono">G-101 / Project brief</span><span class="mono">Six questions, about four minutes</span><span class="mono">Nothing is binding</span></div>
+    <div class="bfg">
+      <div class="side">
+        <h2 class="h2">Tell us about the site<em>.</em></h2>
+        <p>The site matters more than the budget, and both matter more than the style. Rough answers are fine. We will ask the rest on the first walk.</p>
+        <ol class="steps"><li><span>01</span>We reply within two working days.</li><li><span>02</span>One of us walks the site with you, free.</li><li><span>03</span>Stage 1 starts at a fixed NOK 48,000.</li></ol>
+      </div>
+      <div>
+        <form class="brief" id="brief" novalidate>
+          <fieldset class="fs"><legend><span class="n">Q 01</span><span class="q">What are we building?</span></legend><div class="in"><div class="opts" data-k="type">
+            <button type="button" class="chip" aria-pressed="false">New house</button><button type="button" class="chip" aria-pressed="false">Cabin</button><button type="button" class="chip" aria-pressed="false">Extension or rebuild</button><button type="button" class="chip" aria-pressed="false">Public building</button><button type="button" class="chip" aria-pressed="false">Not sure yet</button>
+          </div></div></fieldset>
+          <fieldset class="fs"><legend><span class="n">Q 02</span><span class="q">Where is the site?</span></legend><div class="in two">
+            <div class="f"><label for="place">Place or municipality</label><input id="place" placeholder="Hvaler, Bærum, Lofoten..."></div>
+            <div class="f"><label for="own">Do you own it?</label><select id="own"><option>Yes</option><option>Not yet, we are looking</option><option>It belongs to the family</option></select></div>
+          </div></fieldset>
+          <fieldset class="fs"><legend><span class="n">Q 03</span><span class="q">How big, roughly?</span></legend><div class="in"><div class="rng"><input type="range" id="size" min="30" max="1500" step="10" value="160" aria-label="Floor area in square metres"><b id="sizeV">160 m&sup2;</b></div></div></fieldset>
+          <fieldset class="fs"><legend><span class="n">Q 04</span><span class="q">What can you spend on building it?<small>Excluding the plot</small></span></legend><div class="in"><div class="opts" data-k="budget">
+            <button type="button" class="chip" aria-pressed="false">Under NOK 5 m</button><button type="button" class="chip" aria-pressed="false">5 to 10 m</button><button type="button" class="chip" aria-pressed="false">10 to 25 m</button><button type="button" class="chip" aria-pressed="false">Over 25 m</button><button type="button" class="chip" aria-pressed="false">Help us work it out</button>
+          </div></div></fieldset>
+          <fieldset class="fs"><legend><span class="n">Q 05</span><span class="q">When would you like to move in?</span></legend><div class="in"><div class="opts" data-k="when">
+            <button type="button" class="chip" aria-pressed="false">2027</button><button type="button" class="chip" aria-pressed="false">2028</button><button type="button" class="chip" aria-pressed="false">2029 or later</button><button type="button" class="chip" aria-pressed="false">When it is right</button>
+          </div></div></fieldset>
+          <fieldset class="fs"><legend><span class="n">Q 06</span><span class="q">Who are you?</span></legend><div class="in two">
+            <div class="f" id="fName"><label for="name">Name</label><input id="name" autocomplete="name"></div>
+            <div class="f" id="fMail"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div>
+            <div class="f" style="grid-column:1/-1"><label for="msg">Anything else about the site</label><textarea id="msg" placeholder="The view, the neighbours, the wind, the old apple tree..."></textarea></div>
+          </div></fieldset>
+          <div class="send"><span class="err" id="err" aria-live="polite"></span><button class="btn solid" type="submit">Send the brief <span class="arr"></span></button></div>
+        </form>
+        <div class="got" id="got" role="status" tabindex="-1">
+          <div class="hd mono"><span>Sheet G-102 / Brief received</span><span id="ref">HA-27-0000</span></div>
+          <div class="stamp" id="stamp">Received<b>Halden Arkitekter</b></div>
+          <h3 id="gotH">Thank you. Ingrid will write within two working days<em class="sig">.</em></h3>
+          <p>This is a demo, so nothing was sent. On the real site, this sheet goes straight to the drawing table, and a copy goes to you.</p>
+          <dl id="gotDl"></dl>
+          <button class="btn" id="edit" type="button">Edit the brief <span class="arr"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vs dk" data-sheet="G-201|Visit">
+  <div class="wrap">
+    <div class="shead"><span class="mono">G-201 / Visit</span><span class="mono">Hagegata 23, 0653 Oslo</span><span class="mono">Ring the bell marked H</span></div>
+    <h2 class="h2" style="margin-bottom:50px">Come to the table<em>.</em></h2>
+    <div class="vsg">
+      <div><span class="mono">By T-bane</span><h3>Tøyen station</h3><p>Any line from the city centre, two stops. Take the Kolstadgata exit and walk four minutes south.</p></div>
+      <div><span class="mono">By bike or car</span><h3>The courtyard</h3><p>Bike racks inside the gate. No parking for cars; use the public garage at Tøyen torg.</p></div>
+      <div><span class="mono">Open studio</span><h3>Thursdays, 16:00</h3><p>No appointment. Bring a site plan, a photo or just a question. Coffee on the drawing table until 18:00.</p></div>
+    </div>
+    <div class="hours" id="hours"></div>
+    <div class="cimg"><img src="/newsamples/img/halden/p3.webp" alt="The courtyard of the studio at Hagegata 23" loading="lazy" width="1100" height="965"></div>
+  </div>
+</section>
+</main>
+<footer class="sfoot" data-sheet="Z-001|Sheet index">
+  <div class="wrap">
+    <div class="shead dk"><span class="mono">Z-001 / Sheet index</span><span class="mono">Seven sheets, one practice</span><span class="mono">Reply within two working days</span></div>
+    <div class="fgrid">
+      <a class="fcta" href="halden-work"><span>See the work<em>.</em></span><span class="arr"></span></a>
+      <ol class="findex mono"><li><a href="halden"><span>A-001</span><span>Home</span><span class="arr"></span></a></li><li><a href="halden-work"><span>B-001</span><span>Work</span><span class="arr"></span></a></li><li><a href="halden-brekke"><span>C-001</span><span>Hus Brekke</span><span class="arr"></span></a></li><li><a href="halden-studio"><span>D-001</span><span>Studio</span><span class="arr"></span></a></li><li><a href="halden-process"><span>E-001</span><span>Process</span><span class="arr"></span></a></li><li><a href="halden-journal"><span>F-001</span><span>Journal</span><span class="arr"></span></a></li><li><a href="halden-contact" aria-current="page"><span>G-001</span><span>Contact</span><span class="arr"></span></a></li></ol>
+      <div class="finfo">
+        <div><span class="mono">Write</span><a href="mailto:studio@halden-arkitekter.no">studio@halden-arkitekter.no</a></div>
+        <div><span class="mono">Visit</span><p>Hagegata 23<br>0653 Oslo, Norway</p></div>
+        <div><span class="mono">Open studio</span><p>Thursdays 16:00 to 18:00</p></div>
+      </div>
+    </div>
+    <div class="foot mono"><span>Halden Arkitekter AS, Oslo. Sheet 7 of 7.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const H = (() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const root = document.documentElement; let vh = innerHeight, lastW = innerWidth;
+  const setVh = () => root.style.setProperty('--vh', (vh / 100) + 'px'); setVh();
+  const frames = [], measures = []; let q = false, lastSheet = '';
+  const nav = $('#nav'), btn = $('#menuBtn'), menu = $('#menu');
+  const setMenu = o => { menu.classList.toggle('open', o); nav.classList.toggle('mopen', o); btn.setAttribute('aria-expanded', o); $('.bl', btn).textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  const sheets = $$('[data-sheet]').map(el => ({ el, t: 0, v: el.dataset.sheet.split('|') }));
+  const sNo = $('#sheetNo'), sTi = $('#sheetTitle');
+  function measure() { if (innerWidth !== lastW) { lastW = innerWidth; vh = innerHeight; setVh(); } sheets.forEach(s => s.t = docTop(s.el)); measures.forEach(f => f(vh)); kick(); }
+  function kick() { if (!q) { q = true; requestAnimationFrame(frame); } }
+  function frame() {
+    q = false; const y = scrollY;
+    nav.classList.toggle('solid', y > 30);
+    let cur = sheets[0]; for (const s of sheets) if (y + vh * .4 >= s.t) cur = s;
+    if (cur && cur.v[0] !== lastSheet) { sNo.textContent = cur.v[0]; sTi.textContent = cur.v[1]; lastSheet = cur.v[0]; }
+    for (const f of frames) f(y, vh);
+  }
+  addEventListener('scroll', kick, { passive: true });
+  const start = () => { new ResizeObserver(measure).observe(document.body); if (document.fonts) document.fonts.ready.then(measure); addEventListener('load', measure); measure(); };
+  return { rm, $, $$, clamp, seg, ease, docTop, frames, measures, kick, start, get vh() { return vh; } };
+})();
+const { $, $$, rm } = H;
+/* chips: one choice per group */
+const pick = {};
+$$('.opts').forEach(g => $$('.chip', g).forEach(b => b.addEventListener('click', () => { $$('.chip', g).forEach(x => x.setAttribute('aria-pressed', x === b)); pick[g.dataset.k] = b.textContent; })));
+const size = $('#size'); size.addEventListener('input', () => $('#sizeV').textContent = (+size.value).toLocaleString('en-GB') + ' m²');
+
+/* submit: validate, then show the received sheet */
+const form = $('#brief'), got = $('#got');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#name').value.trim(), mail = $('#mail').value.trim();
+  const okN = name.length > 1, okM = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
+  $('#fName').classList.toggle('bad', !okN); $('#fMail').classList.toggle('bad', !okM);
+  if (!pick.type) { $('#err').textContent = 'Pick what we are building in question 01.'; return; }
+  if (!okN || !okM) { $('#err').textContent = 'We need a name and a working email in question 06.'; return; }
+  $('#err').textContent = '';
+  const ref = 'HA-27-' + String(Math.floor(1000 + Math.random() * 8999));
+  $('#ref').textContent = ref;
+  $('#gotH').innerHTML = `Thank you, <span></span>. Ingrid will write within two working days<em class="sig">.</em>`;
+  $('#gotH span').textContent = name.split(' ')[0];
+  const rows = [['Building', pick.type], ['Site', ($('#place').value.trim() || 'To be found') + ', ' + $('#own').value.toLowerCase()], ['Size', $('#sizeV').textContent], ['Budget', pick.budget || 'Not given'], ['Move in', pick.when || 'Not given'], ['Reply to', mail]];
+  const dl = $('#gotDl'); dl.innerHTML = '';
+  rows.forEach(r => { const d = document.createElement('div'); d.innerHTML = '<dt></dt><dd></dd>'; d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1]; dl.appendChild(d); });
+  form.style.display = 'none'; got.classList.add('on'); $('#stamp').classList.remove('go');
+  got.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); got.focus({ preventScroll: true });
+  setTimeout(() => $('#stamp').classList.add('go'), rm ? 0 : 350);
+});
+$('#edit').addEventListener('click', () => { got.classList.remove('on'); form.style.display = ''; form.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); });
+
+/* opening hours with today marked, Oslo time */
+const wd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', weekday: 'short' }).format(new Date());
+const HRS = [['Mon', '08:30 to 17:00'], ['Tue', '08:30 to 17:00'], ['Wed', '08:30 to 17:00'], ['Thu', '08:30 to 18:00, open studio'], ['Fri', '08:30 to 17:00'], ['Sat', 'Closed'], ['Sun', 'Closed']];
+$('#hours').innerHTML = HRS.map(h => `<div class="${h[0] === wd ? 'today' : ''}"><span class="mono">${h[0]}${h[0] === wd ? ', today' : ''}</span><p>${h[1]}</p></div>`).join('');
+H.start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Classes and timetable | Still, Lisbon</title>
+<meta name="description" content="Reformer Flow, Mat Foundations, Breath Lab and Slow Restore at Still in Príncipe Real, Lisbon: what happens minute by minute, who each class is for, the teachers and this week's full timetable.">
+<meta name="theme-color" content="#ebe2d4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23ebe2d4'/%3E%3Cpath d='M30 84V46a20 20 0 0 1 40 0v38z' fill='%23b5674a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#ebe2d4;--bone:#f7f2ea;--clay:#b5674a;--clay-l:#d9a588;--sage:#a9b39a;--sage-d:#56614c;--earth:#2c241d;--ink:#2c241d;--mut:#776a5d;--line:rgba(44,36,29,.15);
+  --serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --vh:1vh;--pad:clamp(16px,3.2vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em{font-family:var(--serif);font-style:italic;font-weight:300}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:0}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(247,242,234,.94);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s;pointer-events:none}
+.nav.solid::before{opacity:1}
+.nav.away{transform:translateY(-110%)}
+.nav.light{color:var(--bone)}
+.nav>*{position:relative}
+.logo{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:0;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.links{display:flex;gap:30px;font-size:15px}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.book{height:44px;padding:0 20px;border-radius:99px;background:var(--earth);color:var(--bone);display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;transition:background .3s,transform .3s}
+.book:hover{transform:translateY(-1px);background:var(--clay)}
+.nav.light .book{background:var(--bone);color:var(--earth)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:var(--earth);color:var(--bone)}
+.btn.dk:hover{background:var(--clay)}
+.btn.ln{border:1px solid rgba(44,36,29,.25)}
+.btn.lt{background:var(--bone);color:var(--earth)}
+.btn.lto{border:1px solid rgba(247,242,234,.5);color:var(--bone)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:0 auto 40px;max-width:1280px}
+.sec-head h2{font-size:clamp(44px,5.4vw,88px);line-height:1}
+.sec-head h2 em{color:var(--clay)}
+.sec-head p{max-width:380px;color:var(--mut)}
+.t-r{--tc:#b5674a}.t-m{--tc:#c79a4a}.t-b{--tc:#6f8064}.t-s{--tc:#8a6f8f}
+footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;font-size:14.5px}
+.fgrid h4{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9d9083;margin-bottom:12px}
+.fgrid a{display:block;padding:3px 0}
+.fgrid a:hover{color:#fff}
+.fgrid p{max-width:300px;color:#b8ab9d}
+.big{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;color:var(--bone);line-height:1.04;white-space:nowrap;margin:40px 0 10px;letter-spacing:0;font-size:30vw;text-align:center}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8f8275;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+.legal a{color:#a89a8c}
+.links a[aria-current]::after{transform:scaleX(1)}
+.links a[aria-current]{color:var(--clay)}
+.nav.light .links a[aria-current]{color:#f1c8ad}
+.nr{display:flex;gap:8px;align-items:center}
+.menub{display:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(44,36,29,.25);font-size:14px}
+.nav.light .menub{border-color:rgba(247,242,234,.5)}
+.mnav{position:fixed;inset:0;z-index:48;background:var(--bone);color:var(--ink);padding:100px var(--pad) 30px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mopen{overflow:hidden}
+.mopen .nav{transform:none;color:var(--ink)}
+.mopen .nav .book{background:var(--earth);color:var(--bone)}
+.mopen .nav .menub{border-color:rgba(44,36,29,.25)}
+.mnav a.mb{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:58px;line-height:1.1;border-bottom:1px solid var(--line);padding:8px 0}
+.mnav a.mb span{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.mnav a[aria-current]{color:var(--clay);font-style:italic}
+.mnav p{color:var(--mut);font-size:14px}
+@media (max-width:860px){.links{display:none}.menub{display:block}.logo{font-size:25px}.logo small{display:none}.book{height:40px;padding:0 16px;font-size:14px}.btn{height:48px;padding:0 18px;font-size:14.5px}.sec-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.book{padding:0 13px}}
+
+/* hero: four arches rise like windows */
+.chero{position:relative;min-height:min(100svh,960px);padding:130px var(--pad) 0;display:flex;flex-direction:column;background:radial-gradient(80% 70% at 50% 100%,#f3ebdf 0%,var(--sand) 60%,#e2d6c4 100%);overflow:hidden}
+.chero .top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;max-width:1280px;margin:0 auto;width:100%}
+.chero .mono{color:var(--mut);display:block;margin-bottom:18px}
+.chero h1{font-size:clamp(56px,7vw,116px);line-height:1}
+.chero h1 em{color:var(--clay)}
+.chero .top p{color:#5b5046;font-size:17px;max-width:400px}
+.arches{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,24px);align-items:end;max-width:1280px;margin:46px auto 0;width:100%;min-height:340px}
+.ar{display:block;position:relative;will-change:transform}
+.ar .in{animation:rise 1.4s cubic-bezier(.2,.85,.25,1) both}
+@keyframes rise{from{transform:translate3d(0,105%,0)}to{transform:none}}
+.ar .win{position:relative;border-radius:9999px 9999px 0 0;overflow:hidden;background:#d8c9b5;height:var(--h)}
+.ar .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ar:hover .win img{transform:scale(1.05)}
+.ar .lab{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 18px;color:#fbf1e8;background:linear-gradient(transparent,rgba(30,22,16,.75))}
+.ar .lab b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.1vw,32px);line-height:1.05}
+.ar .lab span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+
+/* class detail */
+.sec{padding:clamp(80px,12vh,130px) var(--pad)}
+.wrap{max-width:1280px;margin:0 auto}
+#detail{background:var(--bone)}
+.ctabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#efe3d3;border-radius:99px;padding:5px;margin-bottom:22px}
+.ctabs button{height:46px;border-radius:99px;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .3s,color .3s}
+.ctabs button i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.ctabs button.on{background:var(--earth);color:var(--bone)}
+.panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);border-radius:32px;background:var(--cbg);color:var(--cfg);padding:clamp(18px,2vw,28px);transition:background .5s,color .5s}
+.panel .pic{border-radius:9999px 9999px 24px 24px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.panel .pic img{width:100%;height:100%;object-fit:cover;animation:swap .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes swap{from{transform:scale(1.08)}to{transform:none}}
+.panel .tx{padding:clamp(6px,2vw,26px) clamp(4px,1.5vw,20px) 10px 0;display:flex;flex-direction:column}
+.panel .tx .mono{opacity:.75;display:flex;justify-content:space-between}
+.panel h2{font-size:clamp(46px,5vw,84px);line-height:1;margin:14px 0 4px}
+.panel h2 em{display:block;font-size:.42em;margin-top:10px;opacity:.85}
+.panel .tx > p{margin-top:14px;opacity:.88;max-width:520px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.facts span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
+.facts b{font-weight:500;font-size:15px}
+.dots{display:inline-flex;gap:4px;vertical-align:1px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.dots i.f{background:currentColor}
+.flow{margin-top:24px}
+.flow .mono{margin-bottom:10px}
+.fbar{display:flex;gap:3px;border-radius:14px;overflow:hidden}
+.fbar div{flex:var(--m) 0 0;min-width:0;padding:10px 8px 11px;background:color-mix(in srgb,currentColor var(--a),transparent);font-size:12.5px;line-height:1.25;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.fbar div b{display:block;font-family:var(--mono);font-weight:500;font-size:11px}
+.fl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px;font-size:13.5px}
+.fl li{display:grid;grid-template-columns:10px auto 1fr auto;gap:8px;align-items:baseline;opacity:.92}
+.fl li i{width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,currentColor calc(var(--a) + 20%),transparent);align-self:center}
+.fl li b{font-weight:600}
+.fl li span{font-family:var(--mono);font-size:11px;opacity:.7}
+.bring{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;font-size:14.5px}
+.bring h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.62;margin-bottom:6px}
+.bring ul{list-style:none;display:grid;gap:4px;opacity:.9}
+.panel .act{display:flex;gap:10px;margin-top:auto;padding-top:24px;flex-wrap:wrap}
+.panel .btn.cur{background:var(--cfg);color:var(--cbg)}
+.panel .btn.ol{border:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+
+/* finder */
+#finder{background:var(--sand)}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qs{display:grid;gap:12px}
+.q{background:var(--bone);border-radius:24px;padding:20px 22px}
+.q h3{font-size:26px;line-height:1.1;margin:4px 0 12px}
+.q .mono{color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{height:40px;padding:0 15px;border-radius:99px;border:1px solid rgba(44,36,29,.2);font-size:14px;transition:background .3s,color .3s}
+.opts button.on{background:var(--earth);color:var(--bone);border-color:var(--earth)}
+.pick{border-radius:9999px 9999px 28px 28px;background:var(--earth);color:var(--bone);padding:clamp(60px,9vw,110px) clamp(24px,3vw,44px) 34px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.pick .mono{opacity:.7}
+.pick h3{font-size:clamp(44px,4.6vw,74px);line-height:1;margin:14px 0}
+.pick h3 em{color:#f1c8ad}
+.pick p{max-width:420px;opacity:.88}
+.pick .btn{margin-top:22px}
+
+/* calendar */
+#week{background:var(--bone)}
+.ttools{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
+.tf{display:flex;gap:6px;flex-wrap:wrap}
+.tf button{height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(44,36,29,.2);font-size:13.5px;display:inline-flex;align-items:center;gap:7px;transition:background .3s,color .3s}
+.tf button i{width:8px;height:8px;border-radius:50%;background:var(--tc,var(--earth))}
+.tf button.on{background:var(--earth);color:var(--bone);border-color:var(--earth)}
+.cal{display:grid;grid-template-columns:56px repeat(7,1fr);border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fbf7f1}
+.cal .hd{padding:12px 10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cal .hd b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:0;text-transform:none;color:var(--earth);line-height:1.1}
+.cal .hd.td{background:#efe4d3}
+.cal .hd:first-child{border-left:0}
+.hrs{position:relative;height:var(--H)}
+.hrs span{position:absolute;right:8px;font-family:var(--mono);font-size:10.5px;color:var(--mut);transform:translateY(-50%)}
+.col{position:relative;height:var(--H);border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hp) - 1px),rgba(44,36,29,.07) calc(var(--hp) - 1px) var(--hp))}
+.col.td{background-color:#f6eee2}
+.blk{position:absolute;left:5px;right:5px;border-radius:12px;padding:6px 9px;background:color-mix(in srgb,var(--tc) 18%,#fbf7f1);border-left:3px solid var(--tc);font-size:12.5px;line-height:1.25;text-align:left;overflow:hidden;transition:background .3s,transform .3s}
+.blk:hover{background:color-mix(in srgb,var(--tc) 30%,#fbf7f1);transform:translateY(-1px)}
+.blk b{display:block;font-family:var(--mono);font-weight:500;font-size:11px}
+.blk span{display:block;font-weight:600}
+.blk small{color:var(--mut);font-size:11.5px}
+.blk.dim{background:transparent;border-left-color:rgba(44,36,29,.15);color:#a99c8f}
+.blk.dim small{color:#b9ada0}
+.blk.full::after{content:"Full";position:absolute;right:6px;top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--earth);color:var(--bone);border-radius:99px;padding:2px 6px}
+.pop{position:fixed;z-index:70;width:280px;background:var(--earth);color:var(--bone);border-radius:22px;padding:18px;box-shadow:0 30px 60px -20px rgba(44,36,29,.6);transform:scale(.94);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .3s}
+.pop.on{transform:none;opacity:1;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.pop .mono{opacity:.7}
+.pop h4{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.05;margin:6px 0 8px}
+.pop p{font-size:14px;opacity:.88}
+.pop .sp{height:6px;border-radius:6px;background:rgba(247,242,234,.18);margin:12px 0 6px;overflow:hidden}
+.pop .sp i{display:block;height:100%;background:#f1c8ad;transform-origin:left}
+.pop .btn{width:100%;margin-top:12px}
+.pop .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(247,242,234,.3)}
+.days2{display:none}
+.cnote{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--mut);font-size:14px}
+
+/* teachers */
+#team{background:var(--sand)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tc{background:var(--bone);border-radius:9999px 9999px 26px 26px;padding:70px 22px 24px;text-align:center;position:relative}
+.tc .ini{width:92px;height:92px;margin:0 auto 18px;border-radius:9999px 9999px 0 0;background:var(--tc);color:#fbf1e8;display:grid;place-items:center;font-family:var(--serif);font-size:44px;font-weight:300}
+.tc h3{font-size:34px;line-height:1}
+.tc .mono{color:var(--mut);display:block;margin:8px 0 12px}
+.tc p{font-size:14.5px;color:#5b5046}
+.tc .cls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tc .cls span{font-size:12px;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,var(--tc) 18%,#fbf7f1)}
+.endcta{margin-top:50px;border-radius:30px;background:var(--clay);color:#fbf1e8;padding:30px clamp(22px,3vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.endcta h3{font-size:clamp(34px,3.4vw,54px);line-height:1.05}
+.endcta h3 em{color:var(--earth)}
+@media (max-width:1000px){.team{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .chero{padding:100px var(--pad) 0;min-height:0}
+  .chero .top{grid-template-columns:1fr;gap:16px}
+  .chero h1{font-size:clamp(46px,12.6vw,62px)}
+  .chero .top p{font-size:15.5px}
+  .arches{grid-template-columns:repeat(2,1fr);min-height:0;margin-top:30px;gap:10px}
+  .ar:nth-child(odd){margin-bottom:24px}
+  .ar .win{height:calc(var(--h) * .62)}
+  .ar .lab{padding:10px 12px 12px}
+  .ctabs{grid-template-columns:repeat(2,1fr);border-radius:24px}
+  .ctabs button{height:42px;font-size:14px}
+  .panel{grid-template-columns:1fr;border-radius:26px}
+  .panel .pic{aspect-ratio:1}
+  .facts{grid-template-columns:1fr 1fr}
+  .fbar div{padding:8px 4px 9px}
+  .fbar div b{font-size:10px}
+  .fl{grid-template-columns:1fr}
+  .bring{grid-template-columns:1fr}
+  .fgrid2{grid-template-columns:1fr}
+  .q h3{font-size:23px}
+  .cal{display:none}
+  .days2{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#fbf7f1;border-radius:20px;padding:5px;border:1px solid var(--line);margin-bottom:14px}
+  .days2 button{border-radius:15px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  .days2 button b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--earth);line-height:1.15}
+  .days2 button.on{background:var(--earth);color:#cbbfb2}.days2 button.on b{color:var(--bone)}
+  .cal.one{display:grid;grid-template-columns:52px 1fr}
+  .cal.one .hd{display:none}
+  .cal.one .col{display:none}
+  .cal.one .col.show{display:block}
+  .tf{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
+  .tf::-webkit-scrollbar{display:none}
+  .tf button{flex:none}
+  .team{grid-template-columns:1fr 1fr;gap:10px}
+  .tc{padding:46px 14px 18px}
+  .tc .ini{width:64px;height:64px;font-size:32px}
+  .tc h3{font-size:26px}
+  .tc p{font-size:13.5px}
+  .pop{left:16px!important;right:16px;width:auto;top:auto!important;bottom:16px}
+}
+.rm .ar .in,.rm .panel .pic img,.rm .fbar div{animation:none}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="still">Still <small>Pilates &amp; Breath · Lisbon</small></a>
+  <nav class="links" aria-label="Pages"><a href="still">Studio</a><a href="still-classes" aria-current="page">Classes</a><a href="still-book">Book</a></nav>
+  <div class="nr"><a class="book" href="still-book">Book a class</a><button class="menub" id="menub" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div><a class="mb" href="still">Studio<span>01</span></a><a class="mb" href="still-classes" aria-current="page">Classes<span>02</span></a><a class="mb" href="still-book">Book<span>03</span></a></div>
+  <p>Rua da Escola Politécnica 58, Príncipe Real<br>ola@still.example · +351 21 000 0458</p>
+</nav>
+
+<main id="top">
+<section class="chero" aria-label="Classes">
+  <div class="top">
+    <div><span class="mono">Classes · four kinds · eight people at a time</span><h1>Four classes, <em>one pace.</em></h1></div>
+    <p>Every class at Still opens and closes with breath, and moves slowly enough that you feel the work. Pick the one that fits your week, or let three questions pick it for you.</p>
+  </div>
+  <div class="arches" id="arches"></div>
+</section>
+
+<section class="sec" id="detail" aria-label="Class details">
+  <div class="wrap">
+    <div class="ctabs" id="ctabs" role="tablist" aria-label="Class"></div>
+    <span id="c-r"></span><span id="c-m"></span><span id="c-b"></span><span id="c-s"></span>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec" id="finder" aria-label="Which class is for me">
+  <div class="wrap">
+    <div class="sec-head"><h2>Not sure? <em>Three questions.</em></h2><p>Tell us where you are starting from and we will tell you where to start.</p></div>
+    <div class="fgrid2">
+      <div class="qs">
+        <div class="q"><span class="mono">01 / 03</span><h3>Have you done pilates before?</h3><div class="opts" data-q="exp"><button data-v="0" class="on">Never</button><button data-v="1">A few times</button><button data-v="2">Regularly</button></div></div>
+        <div class="q"><span class="mono">02 / 03</span><h3>What do you want from it?</h3><div class="opts" data-q="want"><button data-v="strong" class="on">Strength</button><button data-v="calm">To switch off</button><button data-v="back">An easier back</button><button data-v="sleep">Better sleep</button></div></div>
+        <div class="q"><span class="mono">03 / 03</span><h3>When can you come?</h3><div class="opts" data-q="when"><button data-v="am" class="on">Mornings</button><button data-v="mid">Lunchtime</button><button data-v="pm">Evenings</button><button data-v="we">Weekends</button></div></div>
+      </div>
+      <div class="pick" aria-live="polite"><span class="mono">Start with</span><h3 id="pk"></h3><p id="pkp"></p><a class="btn lt" id="pkb" href="still-book">Book it</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="week" aria-label="This week's timetable">
+  <div class="wrap">
+    <div class="sec-head"><h2>The week, <em>hour by hour.</em></h2><p>Blocks are drawn to length, so you can see what fits around your day. Tap one for spots left and to book it.</p></div>
+    <div class="ttools"><div class="tf" id="tfc"></div><div class="tf" id="tft"></div></div>
+    <div class="days2" id="days2" role="tablist" aria-label="Day"></div>
+    <div class="cal" id="cal"></div>
+    <div class="cnote"><span>All times are Lisbon time. Booking opens 14 days ahead.</span><span>Cancel free until 12 hours before class.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="team" aria-label="Teachers">
+  <div class="wrap">
+    <div class="sec-head"><h2>Four teachers, <em>first names.</em></h2><p>Small studio, small team. By your second class, whoever is teaching will know your name and your knees.</p></div>
+    <div class="team">
+      <div class="tc" style="--tc:#b5674a"><div class="ini">I</div><h3>Inês</h3><span class="mono">Founder · reformer, restore</span><p>Danced with a Lisbon company for nine years, then trained in classical pilates in London. Opened Still in 2021.</p><div class="cls"><span>Reformer Flow</span><span>Slow Restore</span></div></div>
+      <div class="tc" style="--tc:#6f8064"><div class="ini">T</div><h3>Tomás</h3><span class="mono">Breath · restore</span><p>A former physiotherapist who teaches breathing the way he used to teach patients: slowly, with the why.</p><div class="cls"><span>Breath Lab</span><span>Slow Restore</span></div></div>
+      <div class="tc" style="--tc:#c79a4a"><div class="ini">M</div><h3>Marta</h3><span class="mono">Mat · restore</span><p>Teaches the classical mat order and will break any exercise into smaller pieces until it makes sense.</p><div class="cls"><span>Mat Foundations</span><span>Slow Restore</span></div></div>
+      <div class="tc" style="--tc:#8a6f8f"><div class="ini">J</div><h3>Joana</h3><span class="mono">Reformer</span><p>Our evening reformer teacher. Precise cues, slow springs and a playlist you will ask about.</p><div class="cls"><span>Reformer Flow</span></div></div>
+    </div>
+    <div class="endcta"><h3>Your first three classes, <em>€39.</em></h3><a class="btn lt" href="still-book">Book your first class</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="fgrid">
+    <div><h4>Still</h4><p>Pilates and breathwork for eight people at a time. Príncipe Real, Lisbon.</p></div>
+    <div><h4>Pages</h4><a href="still">The studio</a><a href="still-classes">Classes and timetable</a><a href="still-book">Book a class</a></div>
+    <div><h4>Classes</h4><a href="still-classes#c-r">Reformer Flow</a><a href="still-classes#c-m">Mat Foundations</a><a href="still-classes#c-b">Breath Lab</a><a href="still-classes#c-s">Slow Restore</a></div>
+    <div><h4>Say hello</h4><a href="mailto:ola@still.example">ola@still.example</a><a href="tel:+351210000458">+351 21 000 0458</a></div>
+  </div>
+  <div class="big" id="big" aria-hidden="true"><span>Still</span></div>
+  <div class="legal"><span>© 2026 Still Studio. A fictional studio.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<div class="pop" id="pop" role="dialog" aria-label="Class details"><button class="x" id="popx" aria-label="Close">&times;</button><div id="popin"></div></div>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const R = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+if (RM) R.classList.add('rm');
+const IMG = n => `/newsamples/img/still/${n}.webp`;
+/* the studio's week (same as the home page) */
+const NAMES = { r: 'Reformer Flow', m: 'Mat Foundations', b: 'Breath Lab', s: 'Slow Restore' };
+const LEN = { r: 50, m: 45, b: 60, s: 60 }, CAP = { r: 8, m: 10, b: 12, s: 10 }, PRICE = { r: 28, m: 22, b: 20, s: 22 };
+const PHOTO = { r: 'reformer', m: 'mat', b: 'breath', s: 'restore' };
+const WEEK = [
+  [['07:00', 'r', 'Inês'], ['08:15', 'b', 'Tomás'], ['12:30', 'm', 'Marta'], ['18:00', 'r', 'Joana'], ['19:15', 's', 'Tomás']],
+  [['07:00', 'm', 'Marta'], ['09:30', 'r', 'Inês'], ['12:30', 'r', 'Joana'], ['18:00', 'b', 'Tomás'], ['19:15', 'r', 'Joana']],
+  [['07:00', 'r', 'Joana'], ['12:30', 'b', 'Tomás'], ['17:45', 'm', 'Marta'], ['19:00', 's', 'Inês']],
+  [['07:00', 'b', 'Tomás'], ['08:00', 'r', 'Inês'], ['12:30', 'm', 'Marta'], ['18:00', 'r', 'Joana'], ['19:15', 'b', 'Tomás']],
+  [['07:00', 'r', 'Inês'], ['12:30', 's', 'Marta'], ['17:30', 'r', 'Joana'], ['18:45', 'b', 'Tomás']],
+  [['08:30', 'r', 'Joana'], ['09:45', 'm', 'Marta'], ['11:00', 'b', 'Tomás'], ['12:00', 's', 'Inês']],
+  [['09:30', 's', 'Inês'], ['10:45', 'b', 'Tomás'], ['17:00', 's', 'Marta']]
+];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DAYSL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function lisbonNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const g = t => (parts.find(p => p.type === t) || {}).value;
+  return { dow: Math.max(0, DAYS.indexOf(g('weekday'))), hm: `${g('hour')}:${g('minute')}` };
+}
+const endT = (t, m) => { const [h, mm] = t.split(':').map(Number), x = h * 60 + mm + m; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
+/* spots taken: a stable number per date and time, so a slot looks the same on every visit */
+const taken = (key, cap) => { let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % (cap + 3) > cap ? cap : h % (cap + 1); };
+/* menu */
+const menub = $('#menub');
+function menu(o) { document.body.classList.toggle('mopen', o); menub.setAttribute('aria-expanded', o); menub.textContent = o ? 'Close' : 'Menu'; }
+menub.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
+addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); window.onEsc && window.onEsc(); } });
+/* nav */
+const nav = $('#nav'); let navS = null;
+const navUpd = () => { const s = scrollY > 30; if (s !== navS) { navS = s; nav.classList.toggle('solid', s); } };
+addEventListener('scroll', navUpd, { passive: true }); navUpd();
+/* footer wordmark */
+const big = $('#big');
+const fit = () => { big.style.fontSize = '100px'; const w = big.firstElementChild.getBoundingClientRect().width; big.style.fontSize = Math.min(100 * big.clientWidth / w * .97, 420) + 'px'; };
+document.fonts.ready.then(fit); addEventListener('resize', fit); fit();
+
+const C = {
+  r: { bg: '#efe6d8', fg: '#2c241d', sub: 'Springs, straps and a slow tempo', lvl: 2, who: 'Everyone, including total beginners. The springs make it easier, not harder.',
+    p: 'Our signature class. A full-body session on the reformer where the springs do the coaching: lighter loads, longer holds, and transitions slow enough to feel every muscle switch on.',
+    flow: [['Arrive', 'Breath on your back', 5], ['Footwork', 'Legs and springs', 10], ['The work', 'Long holds, full body', 25], ['Stretch', 'Hips and spine', 7], ['Close', 'Four breaths', 3]],
+    bring: ['Grip socks (or buy at the desk, €8)', 'Water'], tell: ['Recent injuries or surgery', 'Pregnancy, any trimester'] },
+  m: { bg: '#b5674a', fg: '#fbf1e8', sub: 'The method, without the machine', lvl: 1, who: 'First-timers and anyone who wants the foundations right.',
+    p: 'The classical mat sequence, taught in small pieces. Learn to find your deep core, keep a neutral spine and breathe through effort. Everything here makes the reformer easier.',
+    flow: [['Arrive', 'Find neutral', 5], ['Learn', 'One new piece', 10], ['Sequence', 'Classical order', 20], ['Stretch', 'Long spine', 7], ['Close', 'Breath', 3]],
+    bring: ['Nothing, mats are ours', 'Comfortable clothes'], tell: ['Wrist or neck pain', 'Pregnancy'] },
+  b: { bg: '#b7bfa8', fg: '#232b1f', sub: 'Box, 4-7-8 and coherent breathing', lvl: 0, who: 'Anyone who can lie down. Good after a hard day, or before a hard week.',
+    p: 'Sixty minutes on a mat with blankets and an eye pillow. We practise three breathing patterns that slow the heart rate, then rest in the quiet they leave behind.',
+    flow: [['Settle', 'Blankets, lights low', 8], ['Box', '4 in, 4 hold, 4 out', 12], ['4-7-8', 'The long exhale', 15], ['Coherent', 'Five a minute', 15], ['Rest', 'Silence', 10]],
+    bring: ['Warm socks', 'An empty stomach helps'], tell: ['Asthma or heart conditions', 'Panic attacks, so we can adapt'] },
+  s: { bg: '#3a3029', fg: '#f3ebdf', sub: 'Long holds, bolsters, low light', lvl: 1, who: 'Tired bodies, stiff hips, desk backs, and anyone who trained hard this week.',
+    p: 'Supported stretches held for three to five minutes, finishing with a guided exhale practice. The class to book after a long week, or before a big one.',
+    flow: [['Arrive', 'Breath', 5], ['Hips', 'Three long holds', 18], ['Spine', 'Twists, side bends', 17], ['Legs', 'Up the wall', 12], ['Exhale', 'Guided close', 8]],
+    bring: ['Layers, the room is cool at first', 'Water'], tell: ['Knee or shoulder injuries', 'Pregnancy'] }
+};
+const TC = { r: '#b5674a', m: '#c79a4a', b: '#6f8064', s: '#8a6f8f' }, KEYS = ['r', 'm', 'b', 's'];
+const count = k => WEEK.reduce((a, d) => a + d.filter(s => s[1] === k).length, 0);
+
+/* hero arches */
+$('#arches').innerHTML = KEYS.map((k, i) => `<a class="ar" href="#c-${k}" data-k="${k}" style="--h:${[340, 420, 300, 380][i]}px"><div class="in" style="animation-delay:${.12 + i * .13}s"><div class="win"><img src="${IMG(PHOTO[k])}" alt="${NAMES[k]}" width="1080" height="1080"><div class="lab"><b>${NAMES[k]}</b><span>${LEN[k]} min · ${count(k)}x a week</span></div></div></div></a>`).join('');
+const ars = $$('.ar'); let araf = 0;
+if (!RM) addEventListener('scroll', () => { if (araf || scrollY > innerHeight * 1.3) return; araf = requestAnimationFrame(() => { araf = 0; const y = scrollY; ars.forEach((a, i) => a.style.transform = `translate3d(0,${(-y * [.1, .22, .06, .16][i]).toFixed(1)}px,0)`); }); }, { passive: true });
+
+/* class detail */
+const ctabs = $('#ctabs'), panel = $('#panel');
+ctabs.innerHTML = KEYS.map((k, i) => `<button role="tab" data-k="${k}" style="--tc:${TC[k]}" class="${i ? '' : 'on'}"><i></i>${NAMES[k]}</button>`).join('');
+function showC(k) {
+  const c = C[k]; $$('button', ctabs).forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-selected', b.dataset.k === k); });
+  panel.style.setProperty('--cbg', c.bg); panel.style.setProperty('--cfg', c.fg);
+  panel.innerHTML = `<div class="pic"><img src="${IMG(PHOTO[k])}" alt="${NAMES[k]} at Still" width="1080" height="1080"></div>
+  <div class="tx"><div class="mono"><span>${String(KEYS.indexOf(k) + 1).padStart(2, '0')} / 04</span><span>${count(k)} times a week</span></div>
+  <h2>${NAMES[k]}<em>${c.sub}</em></h2><p>${c.p}</p>
+  <div class="facts"><div><span>Length</span><b>${LEN[k]} min</b></div><div><span>Effort</span><b class="dots">${[0, 1, 2].map(n => `<i class="${n <= c.lvl ? 'f' : ''}"></i>`).join('')}</b></div><div><span>Group</span><b>${CAP[k]} max</b></div><div><span>Drop-in</span><b>€${PRICE[k]}</b></div></div>
+  <div class="flow"><div class="mono">How the ${LEN[k]} minutes go</div><div class="fbar">${c.flow.map((f, i) => `<div style="--m:${f[2]};--a:${12 + i * 6}%;animation-delay:${i * .07}s"><b>${f[2]}'</b></div>`).join('')}</div><ol class="fl">${c.flow.map((f, i) => `<li style="--a:${12 + i * 6}%"><i></i><b>${f[0]}</b> ${f[1]}<span>${f[2]} min</span></li>`).join('')}</ol></div>
+  <div class="bring"><div><h4>Who it is for</h4><p>${c.who}</p></div><div><h4>Bring</h4><ul>${c.bring.map(b => `<li>${b}</li>`).join('')}</ul></div></div>
+  <div class="act"><a class="btn cur" href="still-book?c=${k}">Book ${NAMES[k]}</a><a class="btn ol" href="#week" data-filter="${k}">See it on the timetable</a></div></div>`;
+}
+ctabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showC(b.dataset.k); });
+panel.addEventListener('click', e => { const a = e.target.closest('[data-filter]'); if (a) { const b = $(`#tfc [data-f="${a.dataset.filter}"]`); b && b.click(); } });
+$('#arches').addEventListener('click', e => { const a = e.target.closest('.ar'); if (!a) return; e.preventDefault(); showC(a.dataset.k); $('#detail').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+const hk = (location.hash.match(/^#c-([rmbs])$/) || [])[1]; showC(hk || 'r');
+if (hk) setTimeout(() => $('#detail').scrollIntoView(), 60);
+
+/* finder */
+const A = { exp: '0', want: 'strong', when: 'am' };
+const WHY = {
+  r: 'The springs support you while you learn, and it is the fastest way to feel stronger. Tell your teacher it is your first time and they will set you up.',
+  m: 'Mat first teaches the core and the breathing that everything else at Still is built on. Two or three classes and the reformer will feel easy.',
+  b: 'Nothing to learn and nothing to get wrong. You lie down, we count, your heart rate drops. Most people sleep better that night.',
+  s: 'Long, supported stretches for a back that sits all day. Low light, slow pace, no effort you will feel the next morning.'
+};
+function pick() {
+  let k = A.want === 'calm' || A.want === 'sleep' ? (A.want === 'sleep' ? 'b' : 's') : A.want === 'back' ? (A.exp === '0' ? 'm' : 's') : (A.exp === '0' ? 'm' : 'r');
+  const band = t => t < '11:00' ? 'am' : t < '16:00' ? 'mid' : 'pm';
+  const slots = []; WEEK.forEach((d, di) => d.forEach(s => { if (s[1] === k && (A.when === 'we' ? di >= 5 : di < 5 && band(s[0]) === A.when)) slots.push(`${DAYS[di]} ${s[0]}`); }));
+  if (!slots.length) WEEK.forEach((d, di) => d.forEach(s => { if (s[1] === k && slots.length < 2) slots.push(`${DAYS[di]} ${s[0]}`); }));
+  const [a, b] = NAMES[k].split(' ');
+  $('#pk').innerHTML = `${a} <em>${b}.</em>`;
+  $('#pkp').textContent = `${WHY[k]} Your best times: ${slots.slice(0, 3).join(', ')}.`;
+  $('#pkb').href = `still-book?c=${k}`; $('#pkb').textContent = `Book ${NAMES[k]}`;
+}
+$$('#finder .opts').forEach(o => o.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; A[o.dataset.q] = b.dataset.v; $$('button', o).forEach(x => x.classList.toggle('on', x === b)); pick(); }));
+pick();
+
+/* calendar: blocks drawn to scale, 06:30 to 20:30 */
+const now = lisbonNow(), today = now.dow, cal = $('#cal');
+const dates = DAYS.map((_, i) => { const d = new Date(); d.setDate(d.getDate() + (i - today)); return d; });
+const START = 6.5 * 60, END = 20.5 * 60, HP = 62, mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+cal.style.setProperty('--H', (END - START) / 60 * HP + 'px'); cal.style.setProperty('--hp', HP + 'px');
+const TEACH = ['Inês', 'Tomás', 'Marta', 'Joana'];
+let fc = 'all', ft = 'all', curDay = today;
+function drawCal() {
+  let h = '<div class="hd"></div>' + DAYS.map((d, i) => `<div class="hd${i === today ? ' td' : ''}">${d}<b>${dates[i].getDate()}</b></div>`).join('');
+  h += `<div class="hrs">${Array.from({ length: 14 }, (_, i) => `<span style="top:${(i + .5) * HP}px">${String(7 + i).padStart(2, '0')}:00</span>`).join('')}</div>`;
+  h += WEEK.map((day, di) => `<div class="col${di === today ? ' td' : ''}${di === curDay ? ' show' : ''}">${day.map((s, si) => {
+    const key = dates[di].toDateString() + s[0], tk = taken(key, CAP[s[1]]), full = tk >= CAP[s[1]], dim = (fc !== 'all' && fc !== s[1]) || (ft !== 'all' && ft !== s[2]);
+    return `<button class="blk${dim ? ' dim' : ''}${full ? ' full' : ''}" data-d="${di}" data-s="${si}" style="--tc:${TC[s[1]]};top:${(mins(s[0]) - START) / 60 * HP + 2}px;height:${LEN[s[1]] / 60 * HP - 4}px"><b>${s[0]} · ${s[2]}</b><span>${NAMES[s[1]]}</span></button>`; }).join('')}</div>`).join('');
+  cal.innerHTML = h;
+}
+$('#tfc').innerHTML = `<button class="on" data-f="all">All classes</button>` + KEYS.map(k => `<button data-f="${k}" style="--tc:${TC[k]}"><i></i>${NAMES[k]}</button>`).join('');
+$('#tft').innerHTML = `<button class="on" data-t="all">Any teacher</button>` + TEACH.map(t => `<button data-t="${t}">${t}</button>`).join('');
+$('#tfc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fc = b.dataset.f; $$('#tfc button').forEach(x => x.classList.toggle('on', x === b)); drawCal(); });
+$('#tft').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ft = b.dataset.t; $$('#tft button').forEach(x => x.classList.toggle('on', x === b)); drawCal(); });
+const days2 = $('#days2');
+days2.innerHTML = DAYS.map((d, i) => `<button role="tab" data-d="${i}" class="${i === today ? 'on' : ''}">${d.slice(0, 2)}<b>${dates[i].getDate()}</b></button>`).join('');
+days2.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; curDay = +b.dataset.d; $$('button', days2).forEach(x => x.classList.toggle('on', x === b)); drawCal(); });
+const mq = matchMedia('(max-width:860px)'); const setOne = () => cal.classList.toggle('one', mq.matches); mq.addEventListener('change', setOne); setOne();
+drawCal();
+/* popover */
+const pop = $('#pop'), popin = $('#popin');
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+cal.addEventListener('click', e => {
+  const b = e.target.closest('.blk'); if (!b) return;
+  const di = +b.dataset.d, s = WEEK[di][+b.dataset.s], tk = taken(dates[di].toDateString() + s[0], CAP[s[1]]), left = CAP[s[1]] - tk;
+  popin.innerHTML = `<span class="mono">${DAYSL[di]} ${dates[di].getDate()} ${MON[dates[di].getMonth()]} · ${s[0]} to ${endT(s[0], LEN[s[1]])}</span><h4>${NAMES[s[1]]}</h4><p>With ${s[2]}. ${C[s[1]].sub}.</p><div class="sp"><i style="transform:scaleX(${(tk / CAP[s[1]]).toFixed(2)})"></i></div><p>${left ? `${left} of ${CAP[s[1]]} spots left` : 'Full. Join the waitlist and we will text you if a spot opens.'}</p><a class="btn lt" href="still-book?c=${s[1]}&d=${iso(dates[di])}&t=${s[0]}">${left ? 'Book this class' : 'Join the waitlist'}</a>`;
+  const r = b.getBoundingClientRect(); pop.style.left = Math.min(innerWidth - 296, r.right + 10) + 'px'; pop.style.top = Math.max(80, Math.min(innerHeight - 300, r.top)) + 'px';
+  pop.classList.add('on'); $('#popx').focus();
+});
+const closePop = () => pop.classList.remove('on');
+$('#popx').addEventListener('click', closePop); window.onEsc = closePop;
+addEventListener('scroll', closePop, { passive: true });
+})();
+</script>
+</body>
+</html>

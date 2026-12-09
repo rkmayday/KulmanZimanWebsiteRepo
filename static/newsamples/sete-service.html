@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Service and care | Sete Bicycles, Lisboa</title>
+<meta name="description" content="Sete services your electric bike where you park it in Lisbon: the first service at 500 km is free, then €65 a visit. See what is due on your bike, book the van, check parts prices and the two-year battery cover.">
+<meta name="theme-color" content="#0c2420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2420'/%3E%3Cpath d='M12 46h12v-9h12v-9h16' fill='none' stroke='%23f7c331' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/sete/brake.webp">
+<style>
+:root{
+  --ink:#0c2420;--ink2:#11302a;--moss:#1c4a3f;--chalk:#f2efe6;--chalk2:#e4dfd1;--tram:#f7c331;--tram2:#e8a90f;
+  --mute:rgba(242,239,230,.7);--faint:rgba(242,239,230,.42);--line:rgba(242,239,230,.16);
+  --imute:rgba(12,36,32,.68);--iline:rgba(12,36,32,.16);
+  --disp:"Unbounded",system-ui,sans-serif;--sans:"Onest",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.6vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--chalk);-webkit-text-size-adjust:100%}
+body{background:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.y{color:var(--tram)}
+:focus-visible{outline:2px solid var(--tram);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:16px 22px;border-radius:4px;background:var(--tram);color:var(--ink);font-weight:500;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#ffd35a}
+.btn .ar{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 1px rgba(242,239,230,.45)}
+.btn.ghost:hover{background:rgba(242,239,230,.1)}
+.btn.dark{background:var(--ink);color:var(--chalk)}
+.btn.dark:hover{background:var(--moss)}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);transition:background .5s,padding .5s}
+.hd.solid{background:rgba(12,36,32,.95);padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;font-size:23px;line-height:1}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--mute);font-weight:400;text-transform:uppercase;margin-left:4px;padding-top:3px}
+.nav{display:flex;gap:34px}
+.nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .3s;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tram);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover,.nav a[aria-current]{color:var(--chalk)}.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.hd-r{display:flex;align-items:center;gap:10px}
+.bagbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.4);transition:background .3s}
+.bagbtn:hover{background:rgba(242,239,230,.1)}
+.bagbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--tram);color:var(--ink);font-weight:500;font-size:10px;padding:0 5px}
+.hd .btn{padding:12px 16px}
+.mbtn{display:none}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--ink2);display:flex;flex-direction:column;padding:0 var(--gut) 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.mnav nav{margin-top:24px;border-top:1px solid var(--line)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-weight:600;font-size:30px;line-height:1.15;padding:16px 0;border-bottom:1px solid var(--line)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.mnav nav a[aria-current]{color:var(--tram)}
+.mnav .btn{margin-top:auto;justify-content:center}
+
+
+/* hero: the odometer */
+.hero{position:relative;padding:112px var(--gut) clamp(36px,6vh,60px);overflow:clip;background:radial-gradient(80% 70% at 0% 100%,rgba(28,74,63,.7),transparent 65%),var(--ink);min-height:min(100vh,920px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);align-items:end}
+.kick{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:26px}
+.kick b{color:var(--tram);font-weight:500}
+.kick::before{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(38px,5vw,82px);line-height:1.04;letter-spacing:0}
+.lead{max-width:46ch;color:var(--mute);font-size:17px;margin:22px 0 28px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.odo{display:flex;align-items:flex-end;gap:14px;margin:0 0 30px}
+.dg{display:flex;gap:4px}
+.dg span{position:relative;width:clamp(46px,5vw,76px);height:clamp(66px,7.2vw,108px);background:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;overflow:hidden}
+.dg span:nth-child(n+2){background:var(--chalk)}
+.dg span i{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;font-style:normal;font-family:var(--disp);font-weight:700;font-size:clamp(40px,4.4vw,68px);text-align:center;transform:translate3d(0,calc(var(--d) * -10%),0);transition:transform 2.2s cubic-bezier(.6,0,.15,1);transition-delay:calc(var(--k) * .15s + .3s)}
+.dg span:nth-child(n+2) i{color:var(--ink)}
+.dg span i b{display:block;height:clamp(66px,7.2vw,108px);line-height:clamp(66px,7.2vw,108px);font-weight:700}
+.dg span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(12,36,32,.12)}
+.odo .u{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);padding-bottom:8px}
+.odo .u b{display:block;color:var(--tram);font-weight:500;margin-bottom:6px}
+.hr{position:relative;align-self:stretch;min-height:520px;border-radius:6px;overflow:hidden}
+.hr img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.track{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(12,36,32,.88);border-radius:6px;padding:16px 18px 18px}
+.track .t{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:14px}
+.rail{position:relative;height:30px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+.rail .fill{position:absolute;left:0;right:0;top:13px;height:4px;background:var(--tram);transform-origin:0 50%;transform:scaleX(0);transition:transform 2.4s cubic-bezier(.6,0,.15,1) .3s}
+.rail .stop{position:absolute;top:8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px var(--chalk)}
+.rail .stop.on{background:var(--tram);box-shadow:0 0 0 5px rgba(247,195,49,.25)}
+.rail .lbl{position:absolute;top:32px;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+.rail .lbl:first-of-type{transform:none}
+.track .rl{height:22px;position:relative}
+.go .rail .fill{transform:scaleX(var(--f))}
+
+/* sections */
+.sec{position:relative;padding:clamp(90px,11vw,160px) var(--gut)}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.top h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.4vw,68px);line-height:1.04;letter-spacing:0}
+.top p{color:var(--mute);max-width:44ch;justify-self:end}
+.lite{background:var(--chalk);color:var(--ink)}
+.lite .kick{color:var(--imute)}.lite .kick b{color:var(--ink)}
+.lite .top p{color:var(--imute)}
+
+/* due calculator */
+.due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.dc{background:#fff;border-radius:6px;padding:26px}
+.dc label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--imute);margin-bottom:10px}
+.km{font-family:var(--disp);font-weight:700;font-size:clamp(44px,4.6vw,72px);line-height:1;margin-bottom:16px}
+.km small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--imute);margin-left:8px}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:3px;background:var(--chalk2);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--tram);box-shadow:0 0 0 4px var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--tram);border:4px solid var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--imute);margin:10px 0 26px}
+.ages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.ages button{padding:12px 4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--iline);font-size:14px}
+.ages button.on{background:var(--ink);color:var(--chalk);box-shadow:none}
+.dr{background:var(--ink);color:var(--chalk);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.dr .nx{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.dr .nx h3{font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.2vw,32px);line-height:1.15}
+.dr .nx .pr{font-family:var(--disp);font-weight:700;font-size:36px;color:var(--tram);white-space:nowrap}
+.dr .nx .pr small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;color:var(--mute);text-align:right}
+.chk{list-style:none;display:grid;gap:0}
+.chk li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk li i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.chk li.due i{background:var(--tram);box-shadow:none}
+.chk li span:last-child{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.chk li.due span:last-child{color:var(--tram)}
+
+/* van booking */
+.vb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.form{background:var(--ink2);border-radius:6px;padding:26px;box-shadow:inset 0 0 0 1px var(--line)}
+.step{padding:18px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step h4{display:flex;gap:12px;align-items:center;font-family:var(--disp);font-weight:600;font-size:16px;margin-bottom:14px}
+.step h4 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tram);color:var(--ink);font-size:12px}
+.pc{display:flex;gap:8px;flex-wrap:wrap}
+.pc input,.fld input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);border-radius:4px;padding:14px;color:var(--chalk);font-size:16px}
+.pc input.bad,.fld input.bad{border-color:var(--tram)}
+.zone{margin-top:10px;font-size:14px;color:var(--mute);min-height:22px}
+.zone b{color:var(--tram);font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:10px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:background .25s,color .25s}
+.chips button.on{background:var(--chalk);color:var(--ink);box-shadow:none}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
+.days button{padding:10px 4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);text-align:center;line-height:1.2}
+.days button small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+.days button strong{font-family:var(--disp);font-size:18px}
+.days button.on{background:var(--tram);color:var(--ink);box-shadow:none}.days button.on small{color:var(--ink)}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.win button{padding:12px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.win button span{display:block;font-size:12.5px;color:var(--mute)}
+.win button.on{background:var(--tram);color:var(--ink);box-shadow:none}.win button.on span{color:var(--ink)}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.side{display:grid;gap:18px}
+.tk{background:var(--chalk);color:var(--ink);border-radius:6px;padding:24px;position:relative;overflow:hidden}
+.tk .h{display:flex;justify-content:space-between;color:var(--imute);margin-bottom:14px}
+.tk h3{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.15;margin-bottom:14px}
+.tk dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14.5px;padding:14px 0;border-top:1px dashed var(--iline);border-bottom:1px dashed var(--iline)}
+.tk dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--imute);padding-top:3px}
+.tk dd{text-align:right}
+.tk .stamp{position:absolute;right:18px;top:62px;border:2px solid var(--ink);border-radius:4px;padding:6px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-8deg) scale(1.5);visibility:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.tk.done .stamp{visibility:visible;transform:rotate(-8deg)}
+.tk p{font-size:13.5px;color:var(--imute);margin-top:12px}
+.sidephoto{border-radius:6px;overflow:hidden;height:240px}
+.sidephoto img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+
+/* prices */
+.ptabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.ptabs button{padding:10px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--iline);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.ptabs button.on{background:var(--ink);color:var(--chalk);box-shadow:none}
+.plist{border-top:1px solid var(--ink)}
+.pr2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 120px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--iline)}
+.pr2 h4{font-family:var(--disp);font-weight:600;font-size:16px}
+.pr2 p{color:var(--imute);font-size:14.5px}
+.pr2 .eu{font-family:var(--disp);font-weight:700;font-size:20px;text-align:right}
+.pr2 .eu small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--imute)}
+
+/* cover */
+.cov{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cv{border-radius:6px;padding:22px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;min-height:250px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cv:hover{transform:translateY(-4px)}
+.cv .n{font-family:var(--disp);font-weight:700;font-size:44px;line-height:1;color:var(--tram)}
+.cv .n small{font-size:16px;margin-left:4px}
+.cv h4{font-family:var(--disp);font-weight:600;font-size:17px;line-height:1.25}
+.cv p{color:var(--mute);font-size:14.5px}
+.cv.y{background:var(--tram);color:var(--ink);box-shadow:none}.cv.y .n{color:var(--ink)}.cv.y p{color:rgba(12,36,32,.75)}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.tip{border-top:1px solid var(--line);padding-top:16px}
+.tip .mono{color:var(--tram)}
+.tip p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(50px,6vw,80px);padding-top:30px;border-top:1px solid var(--line)}
+.cta p{font-family:var(--disp);font-weight:600;font-size:clamp(20px,2.2vw,32px);line-height:1.2;max-width:28ch}
+/* footer */
+.ft{background:var(--ink);padding:clamp(60px,8vw,110px) var(--gut) 28px;border-top:1px solid var(--line);overflow:hidden}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:clamp(40px,6vw,80px)}
+.ft-top p{color:var(--mute);font-size:15px;max-width:34ch}
+.ft-top h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--mute);margin-bottom:14px}
+.ft-top ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ft-top a:hover,.ft-top a[aria-current]{color:var(--tram)}
+.ft-word{font-family:var(--disp);font-weight:800;line-height:1;white-space:nowrap;color:var(--chalk);display:flex;align-items:flex-end;gap:.06em;padding-bottom:.04em}
+.ft-word .st{display:block;width:.69em;height:.68em;margin:0 0 .125em .08em;flex:none;overflow:visible}
+.ft-word .st rect{fill:var(--tram);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.ft-word.flat .st rect:nth-child(2){transform:scaleY(.508)}
+.ft-word.flat .st rect:nth-child(3){transform:scaleY(.34);transition-delay:.12s}
+.base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:12.5px;color:var(--faint)}
+.base a:hover{color:var(--chalk)}
+
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .mbtn{display:inline-flex}
+  .cov,.tips{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hd{padding-top:14px;padding-bottom:14px}
+  .logo small{display:none}
+  .hd .btn{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:80px;min-height:0;gap:26px}
+  .hr{grid-row:1;min-height:0;height:46vh}
+  .track{left:10px;right:10px;bottom:10px;padding:12px 14px 14px}
+  .kick{margin-bottom:16px}
+  h1{font-size:clamp(30px,8.6vw,44px)}
+  .lead{font-size:15.5px;margin:16px 0 22px}
+  .odo{margin-bottom:20px;gap:10px}
+  .dg span{width:44px;height:62px}
+  .dg span i{font-size:38px}
+  .dg span i b{height:62px;line-height:62px}
+  .ctas .btn{flex:1;justify-content:center;padding:15px 12px}
+  .top{grid-template-columns:1fr;gap:16px}
+  .top p{justify-self:start}
+  .due,.vb{grid-template-columns:minmax(0,1fr)}
+  .dc,.dr,.form{padding:20px 16px}
+  .dr .nx{flex-direction:column;align-items:flex-start}
+  .dr .nx .pr small{text-align:left}
+  .days{grid-template-columns:repeat(3,1fr)}
+  .fld{grid-template-columns:1fr}
+  .pr2{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+  .pr2 p{grid-column:1 / -1;grid-row:2}
+  .cov,.tips{grid-template-columns:1fr}
+  .cv{min-height:0}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ft-top>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="sete" aria-label="Sete Bicycles, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    sete<small>Bicycles, Lisboa</small>
+  </a>
+  <nav class="nav" aria-label="Pages"><a href="sete">The bike</a><a href="sete-routes">Routes</a><a href="sete-service" aria-current="page">Service</a><a href="sete#build">Build yours</a><a href="sete#ride">Hill test</a></nav>
+  <div class="hd-r">
+    <a class="bagbtn" href="sete#build" aria-label="Bag">Bag <b id="bagN">0</b></a>
+    <a class="btn" href="#van">Book the van <span class="ar">&rarr;</span></a>
+    <button class="bagbtn mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="logo" href="sete"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>sete</a><button class="bagbtn" id="mclose">Close</button></div>
+  <nav><a href="sete">The bike<span>01</span></a><a href="sete-routes">Routes<span>02</span></a><a href="sete-service" aria-current="page">Service<span>03</span></a><a href="sete#build">Build yours<span>04</span></a><a href="sete#ride">Hill test<span>05</span></a></nav>
+  <a class="btn" href="#van">Book the van <span class="ar">&rarr;</span></a>
+</div>
+
+<main>
+<section class="hero" id="hero" aria-label="Service">
+  <div>
+    <div class="kick mono"><b>Service</b> Owners and care</div>
+    <div class="odo" aria-label="500 kilometres">
+      <div class="dg" id="dg" aria-hidden="true"></div>
+      <div class="u"><b>km</b>First service<br>free, at your door</div>
+    </div>
+    <h1>We come to <span class="y">where you park it.</span></h1>
+    <p class="lead">Our van does the first service at 500 km outside your building, anywhere in Lisbon. After that it's &euro;65 a visit, brakes and belt included, and you never carry a 20 kg bike down three flights of stairs.</p>
+    <div class="ctas"><a class="btn" href="#van">Book the van <span class="ar">&rarr;</span></a><a class="btn ghost" href="#due">What's due on my bike</a></div>
+  </div>
+  <div class="hr" id="hr">
+    <img src="/newsamples/img/sete/brake.webp" alt="Close-up of a hydraulic disc brake and spokes on a Sete wheel" width="1152" height="960" fetchpriority="high">
+    <div class="track" aria-hidden="true">
+      <div class="t mono"><span>Service plan, by kilometre</span><span class="y">Next: 500 km</span></div>
+      <div class="rail" style="--f:.0833"><span class="fill"></span>
+        <span class="stop on" style="left:8.33%"></span><span class="stop" style="left:25%"></span><span class="stop" style="left:50%"></span><span class="stop" style="left:75%"></span><span class="stop" style="left:100%"></span>
+      </div>
+      <div class="rl mono" style="position:relative;font-size:9.5px;color:var(--mute)"><span style="position:absolute;left:8.33%;transform:translateX(-50%)">500</span><span style="position:absolute;left:25%;transform:translateX(-50%)">3,000</span><span style="position:absolute;left:50%;transform:translateX(-50%)">5,500</span><span style="position:absolute;left:75%;transform:translateX(-50%)">8,000</span><span style="position:absolute;right:0">10,500</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec lite" id="due">
+  <div class="top"><div><div class="kick mono"><b>01</b> What's due</div><h2>Tell us the numbers. We'll tell you the rest.</h2></div><p>Read the kilometres off the display in the top tube and pick how long you've had the bike. Everything due is marked in yellow.</p></div>
+  <div class="due">
+    <div class="dc">
+      <label for="kmR">Kilometres on the display</label>
+      <div class="km"><span id="kmV">1,800</span><small>km</small></div>
+      <input type="range" id="kmR" min="0" max="20000" step="100" value="1800">
+      <div class="ticks"><span>0</span><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span></div>
+      <label>Owned for</label>
+      <div class="ages" id="ages"><button data-m="3">3 months</button><button data-m="12" class="on">1 year</button><button data-m="24">2 years</button><button data-m="36">3 years +</button></div>
+    </div>
+    <div class="dr" aria-live="polite">
+      <div class="nx"><div><span class="mono" style="color:var(--mute)">Your next visit</span><h3 id="nxT"></h3></div><div class="pr" id="nxP"></div></div>
+      <ul class="chk" id="chk"></ul>
+      <a class="btn" href="#van" style="align-self:flex-start">Book this visit <span class="ar">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="van">
+  <div class="top"><div><div class="kick mono"><b>02</b> Book the van</div><h2>One hour, outside <span class="y">your door.</span></h2></div><p>The van carries every part we stock. Most visits take under an hour; if something needs the workshop, we take it to Marvila and bring it back the same day.</p></div>
+  <div class="vb">
+    <div class="form">
+      <div class="step"><h4><b>1</b> Where is the bike?</h4>
+        <div class="pc"><input id="pcode" inputmode="numeric" placeholder="Postcode, e.g. 1100-341" aria-label="Postcode" maxlength="8"><button class="btn dark" id="pcGo" style="box-shadow:inset 0 0 0 1px var(--line)">Check</button></div>
+        <div class="zone" id="zone">Lisbon postcodes start with 1. Outside the city? Bring it to Marvila.</div></div>
+      <div class="step"><h4><b>2</b> What does it need?</h4>
+        <div class="chips" id="needs"><button class="on" data-v="Regular service">Regular service</button><button data-v="Brakes squeal">Brakes squeal</button><button data-v="Puncture">Puncture</button><button data-v="Belt noise">Belt noise</button><button data-v="Battery check">Battery check</button><button data-v="Display or lights">Display or lights</button></div></div>
+      <div class="step"><h4><b>3</b> Day and window</h4>
+        <div class="days" id="days"></div>
+        <div class="win" id="win"><button class="on" data-v="9:00 to 13:00">Morning<span>9:00 to 13:00</span></button><button data-v="14:00 to 19:00">Afternoon<span>14:00 to 19:00</span></button></div></div>
+      <div class="step"><h4><b>4</b> Your details</h4>
+        <div class="fld"><input id="fN" placeholder="Name" autocomplete="name" aria-label="Name"><input id="fP" placeholder="Phone" autocomplete="tel" aria-label="Phone"></div>
+        <button class="btn" id="book">Book the van <span class="ar">&rarr;</span></button></div>
+    </div>
+    <div class="side">
+      <div class="tk" id="tk">
+        <div class="h mono"><span>Van visit</span><span id="tkN">SV-&middot;&middot;&middot;&middot;</span></div>
+        <h3 id="tkH">Fill in the form and your visit appears here.</h3>
+        <dl><dt>Where</dt><dd id="tW">Postcode needed</dd><dt>For</dt><dd id="tF">Regular service</dd><dt>When</dt><dd id="tD"></dd><dt>Price</dt><dd id="tP">&euro;65, parts extra</dd></dl>
+        <span class="stamp">Booked</span>
+        <p id="tkNote">We text you when the van is twenty minutes away. This is a demo: nothing is sent.</p>
+      </div>
+      <div class="sidephoto"><img src="/newsamples/img/sete/grips.webp" alt="Yellow handlebar grips and brake lever on a teal Sete frame" width="1152" height="960" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec lite" id="prices">
+  <div class="top"><div><div class="kick mono"><b>03</b> Parts and labour</div><h2>Every price, fitted.</h2></div><p>Prices include fitting by the van or in the workshop. No call-out fee inside Lisbon. Parts you bring yourself are fitted at the labour rate.</p></div>
+  <div class="ptabs" id="ptabs"><button class="on" data-t="0">Wear parts</button><button data-t="1">Battery and power</button><button data-t="2">Labour</button></div>
+  <div class="plist" id="plist"></div>
+</section>
+
+<section class="sec" id="cover">
+  <div class="top"><div><div class="kick mono"><b>04</b> Cover and care</div><h2>Looked after, <span class="y">for years.</span></h2></div><p>Every Sete Um comes with this cover, written in plain Portuguese and English. No small print about hills.</p></div>
+  <div class="cov">
+    <div class="cv y"><span class="n">2<small>years</small></span><h4>Battery cover</h4><p>If it drops below 70% of its capacity inside two years, we replace it. Free.</p></div>
+    <div class="cv"><span class="n">Life</span><h4>Frame, for as long as you own it</h4><p>Cracks or failed welds on the frame are covered for the first owner, forever.</p></div>
+    <div class="cv"><span class="n">2<small>years</small></span><h4>Motor, display and lights</h4><p>Any electrical fault, repaired or replaced at your door. Water damage included: it's Lisbon.</p></div>
+    <div class="cv"><span class="n">&euro;0</span><h4>First service at 500 km</h4><p>Bolts re-torqued, belt tension set, brakes bled if they need it, software updated.</p></div>
+  </div>
+  <div class="tips">
+    <div class="tip"><span class="mono">Tip 01 &middot; Charging</span><p>Keep the battery between 20 and 80% day to day. Charge to full the night before a long ride.</p></div>
+    <div class="tip"><span class="mono">Tip 02 &middot; Heat</span><p>August in a car or on a sunny balcony is hard on it. Bring the battery inside, out of the sun.</p></div>
+    <div class="tip"><span class="mono">Tip 03 &middot; Winter</span><p>Leaving it for a month? Store it at about 60% and top it up once halfway through.</p></div>
+    <div class="tip"><span class="mono">Tip 04 &middot; Washing</span><p>A bucket and a sponge. Never a pressure washer near the hub or the battery contacts.</p></div>
+  </div>
+  <div class="cta"><p>Haven't got one yet? Ride a <span class="y">hill test</span> first, then build yours.</p><a class="btn" href="sete#ride">Book a hill test <span class="ar">&rarr;</span></a></div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-top">
+    <div><p>Sete Bicycles builds one electric bike, in Marvila, for the hills of Lisbon. A fictional brand made for this demo.</p></div>
+    <div><h5>Workshop</h5><ul><li>Rua do A&ccedil;&uacute;car 64</li><li>1950-010 Lisboa</li><li>Tue to Sat, 10:00 to 19:00</li></ul></div>
+    <div><h5>Pages</h5><ul><li><a href="sete">The bike</a></li><li><a href="sete-routes">Routes</a></li><li><a href="sete-service" aria-current="page">Service</a></li><li><a href="sete#build">Build yours</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="sete#ride">Book a hill test</a></li><li><a href="mailto:ola@sete.example">ola@sete.example</a></li></ul></div>
+  </div>
+  <div class="ft-word" id="ftWord" aria-hidden="true">sete<svg class="st" viewBox="0 0 102 100" aria-hidden="true"><rect x="0" y="66" width="34" height="34"/><rect x="34" y="33" width="34" height="67"/><rect x="68" y="0" width="34" height="100"/></svg></div>
+  <div class="base"><span>&copy; 2026 Sete Bicycles, Lisboa. Demo content, a fictional brand.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const euro = n => '€' + n.toLocaleString('en-GB'), esc = s => s.replace(/[<>&"]/g, '');
+
+/* header, menu, bag count */
+const hd = $('#hd');
+const onScroll = () => hd.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const mb = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+$$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+try { $('#bagN').textContent = (JSON.parse(localStorage.getItem('sete-bag') || '[]') || []).reduce((a, b) => a + (b.q || 0), 0); } catch (e) {}
+
+/* hero odometer: digit strips roll to 0500 (transform only) */
+const target = '0500', dg = $('#dg');
+dg.innerHTML = [...target].map((d, k) => `<span><i style="--d:0;--k:${k}">${'0123456789'.split('').map(n => `<b>${n}</b>`).join('')}</i></span>`).join('');
+const go = () => { $$('i', dg).forEach((el, k) => el.style.setProperty('--d', target[k])); $('#hr').classList.add('go'); };
+requestAnimationFrame(() => requestAnimationFrame(go));
+
+/* what's due */
+const kmR = $('#kmR'); let months = 12;
+function due() {
+  const km = +kmR.value; $('#kmV').textContent = km.toLocaleString('en-GB');
+  const first = km < 500, nextKm = first ? 500 : 500 + Math.ceil((km - 499) / 2500) * 2500;
+  const items = [
+    ['First service: bolts, belt tension, software', first || km < 800, first ? 'Due at 500 km' : 'Done'],
+    ['Brake pads checked, bled if spongy', km >= 400, km >= 2500 ? 'Pads likely worn' : 'Check'],
+    ['Belt tension and wear', km >= 2500, km >= 15000 ? 'Replace soon' : km >= 2500 ? 'Check' : 'Later'],
+    ['Tyres: tread and the puncture belt', km >= 5000, km >= 8000 ? 'Likely worn' : 'Later'],
+    ['Battery health report', months >= 12, months >= 12 ? 'Yearly, due' : 'At 1 year'],
+    ['Hub gear oil bath', km >= 10000, km >= 10000 ? 'Due' : 'At 10,000 km']
+  ];
+  $('#chk').innerHTML = items.map(([t, d, s]) => `<li class="${d ? 'due' : ''}"><i></i><span>${t}</span><span>${s}</span></li>`).join('');
+  const left = nextKm - km;
+  $('#nxT').textContent = first ? `First service in ${left} km, at your door` : `Service at ${nextKm.toLocaleString('en-GB')} km, about ${Math.max(1, Math.round(left / 35))} weeks of commuting`;
+  $('#nxP').innerHTML = first ? 'Free<small>Included with the bike</small>' : '€65<small>Brakes and belt included</small>';
+}
+kmR.addEventListener('input', due);
+$('#ages').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; months = +b.dataset.m; $$('#ages button').forEach(x => x.classList.toggle('on', x === b)); due(); });
+due();
+
+/* van booking */
+const V = { pc: null, need: 'Regular service', day: null, win: '9:00 to 13:00' };
+const dn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dl = []; const d0 = new Date(); d0.setHours(12);
+for (let i = 2; dl.length < 6 && i < 20; i++) { const d = new Date(d0.getTime() + i * 864e5); if (d.getDay() >= 2) dl.push(d); }
+$('#days').innerHTML = dl.map((d, i) => `<button data-i="${i}" class="${i ? '' : 'on'}"><small>${dn[d.getDay()]}</small><strong>${d.getDate()}</strong><small>${mn[d.getMonth()]}</small></button>`).join('');
+V.day = dl[0];
+const AREAS = { '10': 'Baixa and Chiado', '11': 'Alfama, Graça and Penha', '12': 'Estrela, Campo de Ourique and Lapa', '13': 'Belém and Ajuda', '14': 'Benfica', '15': 'Lumiar and Carnide', '16': 'Alvalade', '17': 'Areeiro and Olivais', '18': 'Marvila', '19': 'Marvila and Beato', '1990': 'Parque das Nações' };
+function checkPc() {
+  const v = $('#pcode').value.trim(), m = v.match(/^(\d{4})(-?\d{3})?$/), z = $('#zone');
+  if (!m) { V.pc = null; z.innerHTML = 'Type a postcode like <b>1100-341</b>.'; $('#pcode').classList.add('bad'); return false; }
+  $('#pcode').classList.remove('bad');
+  if (m[1][0] !== '1') { V.pc = null; z.innerHTML = `<b>${m[1]} is outside the city.</b> The van only covers Lisbon, but bring it to Marvila and we'll service it while you have a coffee.`; return false; }
+  V.pc = m[1] + (m[2] ? (m[2][0] === '-' ? m[2] : '-' + m[2]) : ''); const area = AREAS[m[1]] || AREAS[m[1].slice(0, 2)] || 'Lisbon';
+  z.innerHTML = `<b>Inside the van zone.</b> ${area}, no call-out fee.`; render(); return true;
+}
+$('#pcGo').onclick = checkPc; $('#pcode').addEventListener('keydown', e => { if (e.key === 'Enter') checkPc(); });
+$('#needs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#needs button').forEach(x => x.classList.toggle('on', x === b)); V.need = b.dataset.v; render(); };
+$('#days').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#days button').forEach(x => x.classList.toggle('on', x === b)); V.day = dl[+b.dataset.i]; render(); };
+$('#win').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#win button').forEach(x => x.classList.toggle('on', x === b)); V.win = b.dataset.v; render(); };
+const PR = { 'Regular service': '€65, parts extra', 'Brakes squeal': '€65, pads €38 if needed', 'Puncture': '€25 with a new tube', 'Belt noise': '€65, belt €95 if worn', 'Battery check': 'Free inside cover', 'Display or lights': 'Free inside cover' };
+function render() {
+  $('#tW').textContent = V.pc ? V.pc + ', Lisboa' : 'Postcode needed';
+  $('#tF').textContent = V.need; $('#tP').textContent = PR[V.need];
+  $('#tD').textContent = `${dn[V.day.getDay()]} ${V.day.getDate()} ${mn[V.day.getMonth()]}, ${V.win}`;
+}
+render();
+$('#book').onclick = () => {
+  const n = $('#fN'), p = $('#fP'); let ok = checkPc();
+  [n, p].forEach(f => { const bad = f.value.trim().length < 2; f.classList.toggle('bad', bad); if (bad) ok = false; });
+  if (!ok) { ($('#pcode').classList.contains('bad') || !V.pc ? $('#pcode') : n.value.trim().length < 2 ? n : p).focus(); return; }
+  const tk = $('#tk'); tk.classList.add('done');
+  $('#tkN').textContent = 'SV-' + String(2000 + Math.floor(Math.random() * 7000));
+  $('#tkH').textContent = `See you then, ${esc(n.value.trim())}.`;
+  $('#tkNote').textContent = 'We text you the day before with a 30 minute slot, and again when the van is twenty minutes away. This is a demo: nothing was sent.';
+  if (innerWidth < 861) tk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+/* prices */
+const P = [
+  [['Brake pads, per wheel', 'Organic compound, quiet on wet stone', 38], ['Brake bleed', 'Both wheels, fresh mineral oil', 30], ['Carbon belt', 'Lasts about 15,000 km in the city', 95], ['Tyre, each', '47 mm with puncture belt, fitted', 52], ['Inner tube and fitting', 'Most punctures, at your door', 25], ['Grips, pair', 'Lock-on, in any finish colour', 28]],
+  [['Battery, 400 Wh', 'Swap in, old cell recycled', 520], ['Battery, 540 Wh', 'Swap in, old cell recycled', 640], ['Battery, 720 Wh', 'Swap in, old cell recycled', 860], ['Second charger', '4 A, for the office', 85], ['Battery health report', 'Capacity test and a written result', 0], ['Software update', 'Motor and display, latest version', 0]],
+  [['Regular service', 'Brakes, belt, bolts, tyres, software', 65], ['Workshop hour', 'Anything beyond a regular service', 45], ['Wheel true', 'Per wheel, spokes tensioned', 30], ['Fitting your own parts', 'Per part, plus the labour hour if long', 15], ['Call-out inside Lisbon', 'Any postcode starting with 1', 0], ['Collection to Marvila', 'Same-day return', 20]]
+];
+const showP = t => { $$('#ptabs button').forEach(b => b.classList.toggle('on', +b.dataset.t === t)); $('#plist').innerHTML = P[t].map(([n, d, e]) => `<div class="pr2"><h4>${n}</h4><p>${d}</p><div class="eu">${e ? euro(e) : 'Free'}<small>${e ? 'fitted' : 'always'}</small></div></div>`).join(''); };
+$('#ptabs').onclick = e => { const b = e.target.closest('button'); if (b) showP(+b.dataset.t); };
+showP(0);
+
+/* footer word */
+const fw = $('#ftWord');
+const measure = () => { fw.style.fontSize = '100px'; fw.style.width = 'max-content'; const gw = fw.parentNode.clientWidth - parseFloat(getComputedStyle(fw.parentNode).paddingLeft) * 2; fw.style.fontSize = Math.floor(100 * gw / fw.offsetWidth * .99) + 'px'; };
+new ResizeObserver(measure).observe(document.body);
+if (document.fonts) document.fonts.ready.then(measure);
+measure();
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(() => fw.classList.add('flat'), 500); else if (e.boundingClientRect.top > 0) fw.classList.remove('flat'); }), { threshold: .6 }).observe(fw);
+})();
+</script>
+</body>
+</html>

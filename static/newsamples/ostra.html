@@ -229,6 +229,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .ft .base a:hover{color:var(--coral)}
 
+/* pages nav + mobile menu (shared with the ostra-* pages) */
+.nav a{position:relative;padding:6px 0}
+.nav a[aria-current]{color:var(--pearl)}
+.hr{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(236,229,216,.35);position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:var(--pearl);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.burger i:first-child{top:18px}.burger i:nth-child(2){top:25px}
+.mopen .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}.mopen .burger i:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--ink);padding:96px var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s;overflow-y:auto}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mopen body{overflow:hidden}
+.mnav ol{list-style:none;counter-reset:m}
+.mnav li{border-bottom:1px solid var(--line)}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:12px 0;font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(32px,9vw,54px);line-height:1.1}
+.mnav li a::before{counter-increment:m;content:"0" counter(m);font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--faint)}
+.mnav li a[aria-current]{color:var(--coral);font-style:italic}
+.mnav .mf{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px;font-size:14px;color:var(--mute);line-height:1.6}
+.ft .cols a:hover{color:var(--pearl)}
+.more{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b0432b;border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-width:1100px){.burger{display:block}}
+
 /* ---------- PHONE ---------- */
 @media (max-width:760px){
   .nav{display:none}
@@ -306,9 +327,10 @@ html.rm #hero{height:100vh}
 
 <header class="hd" id="hd">
   <a class="logo" href="#hero">Ostra<small>Cambados · Ría de Arousa</small></a>
-  <nav class="nav"><a href="#menu">Tide menu</a><a href="#source">The boats</a><a href="#room">The room</a><a href="#reserve">Hours</a></nav>
-  <a class="pillbtn" href="#reserve"><span class="dot"></span>Reserve</a>
+  <nav class="nav" aria-label="Main"><a href="ostra-menu">Menu</a><a href="ostra-boats">The boats</a><a href="ostra-seasons">Seasons</a><a href="ostra-room">The room</a><a href="ostra-visit">Visit</a></nav>
+  <div class="hr"><a class="pillbtn" href="ostra-reserve"><span class="dot"></span>Reserve</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button></div>
 </header>
+<div class="mnav" id="mnav"><ol><li><a href="ostra" aria-current="page">Home</a></li><li><a href="ostra-menu">Menu</a></li><li><a href="ostra-boats">The boats</a></li><li><a href="ostra-seasons">Seasons</a></li><li><a href="ostra-room">The room</a></li><li><a href="ostra-visit">Visit</a></li><li><a href="ostra-reserve">Reserve</a></li></ol><div class="mf"><span>Rúa do Peirao 7, Cambados<br>Wednesday to Sunday</span><a href="tel:+34986542107">+34 986 54 21 07</a></div></div>
 
 <main>
 <!-- ============ HERO ============ -->
@@ -417,6 +439,7 @@ html.rm #hero{height:100vh}
       <div class="dchips" id="dchips"></div>
       <div class="total"><div class="t" id="tot">€330<small>Tasting menu, before wine</small></div><button class="pillbtn" type="button" id="reqT" style="color:#1a0b06"><span class="dot"></span>Request a table</button></div>
       <p class="ok" id="okT" aria-live="polite"></p>
+      <a class="more" href="ostra-reserve">All evenings, pairings and gift vouchers</a>
     </div>
   </div>
 </section>
@@ -427,8 +450,8 @@ html.rm #hero{height:100vh}
   <div class="in">
     <div class="cols">
       <div><b>Ostra</b><p>A seafood restaurant in a fisherman's house on the Ría de Arousa. One sitting a night, timed to the tide.</p></div>
-      <div><b>Eat</b><a href="#menu">Tide menu</a><br><a href="#reserve">Reserve</a></div>
-      <div><b>Visit</b><a href="#room">The room</a><br><a href="#source">The boats</a></div>
+      <div><b>Eat</b><a href="ostra-menu">Menu</a><br><a href="ostra-seasons">Seasons</a><br><a href="ostra-reserve">Reserve</a></div>
+      <div><b>Visit</b><a href="ostra-room">The room</a><br><a href="ostra-boats">The boats</a><br><a href="ostra-visit">Getting here</a></div>
       <div><b>Hello</b><a href="mailto:mesa@ostra.gal">mesa@ostra.gal</a><br>+34 986 54 21 07</div>
     </div>
     <div class="word"><span id="fword">Ostra</span></div>
@@ -648,6 +671,13 @@ html.rm #hero{height:100vh}
   upd();
   $('#reqT').addEventListener('click', () => { const c = dchips.querySelector('[aria-pressed=true]'); $('#okT').textContent = `Requested: ${guests} ${guests === 1 ? 'guest' : 'guests'}, ${c ? c.dataset.v : ''}. We reply within the day.`; });
 })();
+</script>
+<script>
+(() => { const bg = document.getElementById('burger'), mn = document.getElementById('mnav'), root = document.documentElement;
+  const setM = o => { root.classList.toggle('mopen', o); bg.setAttribute('aria-expanded', o); bg.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+  bg.addEventListener('click', () => setM(bg.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setM(false); }); })();
 </script>
 </body>
 </html>

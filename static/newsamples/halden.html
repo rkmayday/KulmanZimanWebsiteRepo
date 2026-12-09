@@ -18,32 +18,59 @@
   --sig:#ff4d00; --dark:#1b1b1a; --dark2:#262624;
   --vh:1vh; --pad:28px; --nav:56px;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --sans:"Archivo",system-ui,sans-serif;
+  --ez:cubic-bezier(.2,.8,.2,1); --io:cubic-bezier(.7,0,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--sig);color:#fff}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45}
 .sig{color:var(--sig)}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 calc(var(--pad) + 14px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(241,240,235,.94);border-color:var(--line)}
-.nav .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:.02em;font-size:17px}
+/* ---------- nav (shared with the other sheets) ---------- */
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;padding:0 calc(var(--pad) + 14px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid,.nav.mopen{background:rgba(241,240,235,.96);border-color:var(--line)}
+.nav .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:.02em;font-size:17px;white-space:nowrap}
 .nav .brand small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.nav .sheet{display:flex;gap:14px;align-items:center}
+.nav .sheet{display:flex;gap:14px;align-items:center;justify-self:center;white-space:nowrap}
 .nav .sheet b{font-weight:500;color:var(--ink)}
 .nav .sheet i{display:inline-block;width:7px;height:7px;background:var(--sig);border-radius:50%}
-.nav ul{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:26px}
-.nav ul a{position:relative;padding:6px 0}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav ul{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.nav ul a{position:relative;padding:6px 0;white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ez)}
 .nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav ul a[aria-current="page"]::after{transform:scaleX(1);background:var(--sig);height:2px}
 .nav .cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:7px 12px !important;border-radius:2px;transition:background .3s,color .3s}
 .nav .cta::after{display:none}
-.nav .cta:hover{background:var(--ink);color:var(--paper)}
+.nav .cta:hover,.nav .cta[aria-current="page"]{background:var(--ink);color:var(--paper)}
 .nav .cta i{width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.menu-btn{display:none;align-items:center;gap:10px;padding:8px 0 8px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.menu-btn i{position:relative;width:20px;height:9px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .4s var(--ez)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.mopen .menu-btn i::before{transform:translateY(3.75px) rotate(45deg)}
+.mopen .menu-btn i::after{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;background:var(--paper);padding:calc(var(--nav) + 18px) calc(var(--pad) + 14px) 24px;display:flex;flex-direction:column;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s var(--io),visibility 0s .6s}
+.menu.open{transform:none;visibility:visible;transition:transform .6s var(--io)}
+.menu ol{list-style:none;border-top:1px solid var(--ink)}
+.menu ol a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:clamp(28px,7.4vw,52px);font-weight:700;font-stretch:110%;line-height:1.08}
+.menu ol a .mono{color:var(--ink2)}
+.menu ol a[aria-current="page"]{color:var(--sig)}
+.menu ol a[aria-current="page"] .mono{color:var(--sig)}
+.menu .mfoot{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--ink2)}
+.menu .mfoot b{display:block;color:var(--ink);font-family:var(--sans);font-weight:550;font-size:15px;letter-spacing:0;text-transform:none;margin-top:4px}
+
+.hidx{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:70px;padding-top:16px;border-top:1px solid rgba(241,240,235,.25)}
+.hidx a{display:inline-flex;gap:10px;align-items:baseline;color:rgba(241,240,235,.8);transition:color .3s}
+.hidx a span{color:rgba(241,240,235,.4)}
+.hidx a:hover{color:#fff}
+.hidx a[aria-current="page"]{color:var(--sig)}
+@media (max-width:1240px){.nav .sheet .ttl{display:none}}
+@media (max-width:1100px){.nav ul li:not(.c){display:none}.menu-btn{display:inline-flex}}
 
 /* ---------- hero: the drawing sheet ---------- */
 .hero{position:relative;height:calc(var(--vh) * 185)}
@@ -224,11 +251,11 @@ section{position:relative}
 /* ---------- phones ---------- */
 @media (max-width:820px){
   :root{--pad:16px;--nav:52px}
-  .nav{padding:0 16px;grid-template-columns:auto 1fr auto}
+  .nav{padding:0 16px;gap:12px}
   .nav .brand small{display:none}
-  .nav .sheet{justify-content:center;font-size:10px;gap:8px}
-  .nav .sheet .ttl{display:none}
-  .nav ul li:not(.c){display:none}
+  .nav .sheet{font-size:10px;gap:8px}
+  .nav>nav{display:none}
+  .hidx{margin-top:40px;display:grid;grid-template-columns:1fr 1fr}
   .sheet-frame{inset:8px}
   .hero{height:calc(var(--vh) * 165)}
   .hero-grid{inset:8px;padding:0 10px;grid-template-rows:calc(var(--nav) - 8px) auto 22px 1fr auto auto}
@@ -326,15 +353,15 @@ section{position:relative}
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Halden Arkitekter, top of page">HALDEN <small>Arkitekter AS</small></a>
-  <div class="sheet mono" aria-hidden="true"><i></i><b id="sheetNo">A-001</b><span class="ttl" id="sheetTitle">Title sheet</span></div>
-  <ul class="mono">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#house">Section</a></li>
-    <li><a href="#process">Process</a></li>
-    <li class="c"><a class="cta" href="#contact"><i></i>Start a project</a></li>
-  </ul>
+  <a class="brand" href="#top" aria-label="Halden Arkitekter, home">HALDEN <small>Arkitekter AS</small></a>
+  <div class="sheet mono" aria-hidden="true"><i></i><b id="sheetNo">A-001</b><span class="ttl" id="sheetTitle">Home</span></div>
+  <nav aria-label="Main"><ul class="mono"><li><a href="halden-work">Work</a></li><li><a href="halden-brekke">Hus Brekke</a></li><li><a href="halden-studio">Studio</a></li><li><a href="halden-process">Process</a></li><li><a href="halden-journal">Journal</a></li><li class="c"><a class="cta" href="halden-contact"><i></i>Start a project</a></li></ul></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bl">Menu</span><i></i></button>
 </header>
+<div class="menu" id="menu" aria-label="Menu">
+  <ol><li><a href="halden" aria-current="page"><span class="mono">A-001</span>Home<span class="arr"></span></a></li><li><a href="halden-work"><span class="mono">B-001</span>Work<span class="arr"></span></a></li><li><a href="halden-brekke"><span class="mono">C-001</span>Hus Brekke<span class="arr"></span></a></li><li><a href="halden-studio"><span class="mono">D-001</span>Studio<span class="arr"></span></a></li><li><a href="halden-process"><span class="mono">E-001</span>Process<span class="arr"></span></a></li><li><a href="halden-journal"><span class="mono">F-001</span>Journal<span class="arr"></span></a></li><li><a href="halden-contact"><span class="mono">G-001</span>Start a project<span class="arr"></span></a></li></ol>
+  <div class="mfoot mono"><div>Write<b>studio@halden-arkitekter.no</b></div><div>Visit<b>Hagegata 23, Oslo</b></div></div>
+</div>
 
 <main id="top">
 <!-- HERO: a drawing sheet whose photo is out of register until you scroll -->
@@ -506,12 +533,13 @@ section{position:relative}
       <h2>Bring us a site<em>.</em></h2>
       <div class="cimg"><img id="cimg" src="/newsamples/img/halden/end.webp" alt="Daylight falling through an opening between angled concrete walls" loading="lazy" width="1000" height="1333"></div>
       <div class="cinfo">
-        <div><span class="mono">Write</span><a class="mail" href="mailto:studio@halden-arkitekter.no">studio@halden-arkitekter.no<i></i></a></div>
+        <div><span class="mono">Write</span><a class="mail" href="halden-contact">Send us a brief<i></i></a><a href="mailto:studio@halden-arkitekter.no" style="margin-top:12px">studio@halden-arkitekter.no</a></div>
         <div><span class="mono">Visit</span><p>Hagegata 23<br>0653 Oslo, Norway</p></div>
         <div><span class="mono">Open studio</span><p>Thursdays 16:00 to 18:00. Coffee on the drawing table.</p></div>
       </div>
     </div>
-    <div class="foot mono"><span>Halden Arkitekter AS, Oslo. Sheet A-401 of A-401.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+    <ol class="hidx mono" aria-label="All sheets"><li><a href="halden" aria-current="page"><span>A-001</span>Home</a></li><li><a href="halden-work"><span>B-001</span>Work</a></li><li><a href="halden-brekke"><span>C-001</span>Hus Brekke</a></li><li><a href="halden-studio"><span>D-001</span>Studio</a></li><li><a href="halden-process"><span>E-001</span>Process</a></li><li><a href="halden-journal"><span>F-001</span>Journal</a></li><li><a href="halden-contact"><span>G-001</span>Contact</a></li></ol>
+    <div class="foot mono"><span>Halden Arkitekter AS, Oslo. Sheet 1 of 7.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
   </div>
 </section>
 </main>
@@ -520,6 +548,15 @@ section{position:relative}
 <script>
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- mobile menu ---- */
+  (() => {
+    const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+    const set = o => { menu.classList.toggle('open', o); nav.classList.toggle('mopen', o); btn.setAttribute('aria-expanded', o); btn.querySelector('.bl').textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; };
+    btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  })();
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));

@@ -43,8 +43,8 @@ em{font-style:italic}
 .nav.light .brand i{color:var(--lemon)}
 .nav .mark{width:22px;height:26px;border:1.5px solid currentColor;border-radius:11px 11px 2px 2px;position:relative}
 .nav .mark:after{content:"";position:absolute;left:50%;top:9px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--lemon)}
-.nav ul{display:flex;gap:34px;list-style:none}
-.nav ul a{text-decoration:none;font-size:14px;letter-spacing:.06em;position:relative}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{text-decoration:none;font-size:14px;letter-spacing:.06em;position:relative;white-space:nowrap}
 .nav ul a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .nav ul a:hover:after{transform:scaleX(1)}
 .pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:999px;font-size:14px;letter-spacing:.04em;text-decoration:none;
@@ -359,6 +359,32 @@ footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 
 @media (max-width:799px){.fcols{grid-template-columns:1fr 1fr}.fcols > div:first-child{grid-column:1/-1}}
 
 
+/* pages nav + mobile menu (round 4) */
+.nr{display:flex;align-items:center;gap:10px}
+.nav ul a[aria-current]:after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;position:relative;flex:0 0 auto}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.nav.open{color:#fff}.nav.open .pill{background:#fff;color:var(--ink)}.nav.open:before{opacity:0!important}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--night);color:#fff;visibility:hidden;transform:translateY(-100%);transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.mnav.on{visibility:visible;transform:none;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:100px var(--pad) 30px;overflow-y:auto}
+.mnav ul{list-style:none}
+.mnav li{border-bottom:1px solid rgba(255,255,255,.14)}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:13px 0;font-family:var(--serif);font-size:clamp(30px,8.4vw,44px);line-height:1.1;text-decoration:none}
+.mnav li a i{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55)}
+.mnav li a[aria-current]{color:var(--lemon);font-style:italic}
+.mnav-f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:rgba(255,255,255,.7);padding-top:30px}
+.mnav-f a{text-decoration:none}
+body.lock{overflow:hidden}
+@media (max-width:1060px){.nav ul{gap:22px}.nav ul a{font-size:13px}}
+@media (max-width:959px){.nav ul{display:none}.burger{display:block}}
+@media (max-width:520px){.pill .lg{display:none}}
+.fcols{grid-template-columns:1.3fr repeat(4,1fr)}
+@media (max-width:799px){.fcols{grid-template-columns:1fr 1fr}}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -375,14 +401,15 @@ footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 
 
 <nav class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Casa Lumen, back to top"><span class="mark" aria-hidden="true"></span><span>Casa <i>Lumen</i></span></a>
-  <ul>
-    <li><a href="#day">The day</a></li>
-    <li><a href="#rooms">Rooms</a></li>
-    <li><a href="#table">La Tavola</a></li>
-    <li><a href="#book">Dates</a></li>
-  </ul>
-  <a class="pill" href="#book"><span class="dot"></span>Book a room</a>
+  <ul><li><a href="casa-lumen-rooms">Rooms</a></li><li><a href="casa-lumen-dining">La Tavola</a></li><li><a href="casa-lumen-experiences">Experiences</a></li><li><a href="casa-lumen-village">The village</a></li><li><a href="casa-lumen-journal">Journal</a></li></ul>
+  <div class="nr"><a class="pill" href="casa-lumen-book"><span class="dot"></span><span>Book<span class="lg"> a room</span></span></a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
 </nav>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mnav-in">
+    <ul><li><a href="casa-lumen" aria-current="page"><i>00</i>Home</a></li><li><a href="casa-lumen-rooms"><i>01</i>Rooms</a></li><li><a href="casa-lumen-dining"><i>02</i>La Tavola</a></li><li><a href="casa-lumen-experiences"><i>03</i>Experiences</a></li><li><a href="casa-lumen-village"><i>04</i>The village</a></li><li><a href="casa-lumen-journal"><i>05</i>Journal</a></li><li><a href="casa-lumen-book"><i>06</i>Book a room</a></li></ul>
+    <div class="mnav-f"><span>Via del Sole 14, Marina di Lumen</span><a href="mailto:ciao@casalumen.example">ciao@casalumen.example</a></div>
+  </div>
+</div>
 
 <main id="top">
 <!-- HERO: a limestone wall in shutter light; the arched window opens onto the coast -->
@@ -607,6 +634,7 @@ footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 
   <div class="fin">
     <div class="fcols">
       <div><h2 class="sec-h">See you on the <em>terrace.</em></h2></div>
+      <div><h5>The house</h5><p><a href="casa-lumen">Home</a><br><a href="casa-lumen-rooms">Rooms</a><br><a href="casa-lumen-dining">La Tavola</a><br><a href="casa-lumen-experiences">Experiences</a><br><a href="casa-lumen-village">The village</a><br><a href="casa-lumen-journal">Journal</a><br><a href="casa-lumen-book">Book a room</a></p></div>
       <div><h5>Find us</h5><p>Via del Sole 14<br>84010 Marina di Lumen (SA)<br>Italy</p></div>
       <div><h5>Talk to us</h5><p><a href="mailto:ciao@casalumen.example">ciao@casalumen.example</a><br>Front desk 07:00 to 23:00</p></div>
       <div><h5>Getting here</h5><p>Naples airport 75 min by car<br>Ferry to Amalfi, then our boat</p></div>
@@ -812,6 +840,13 @@ footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 
     if (light !== navLight) { navLight = light; nav.classList.toggle('light', light); }
     const solid = y > H.top + H.h - vh * .2; if (solid !== navSolid) { navSolid = solid; nav.classList.toggle('solid', solid); }
   }
+
+  /* ---- mobile menu ---- */
+  const bg = $('#burger'), mn = $('#mnav');
+  const setMenu = on => { bg.setAttribute('aria-expanded', on); bg.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); mn.classList.toggle('on', on); nav.classList.toggle('open', on); document.body.classList.toggle('lock', on); };
+  bg.addEventListener('click', () => setMenu(bg.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   /* ---- measure + loop ---- */
   function measure() {

@@ -35,9 +35,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hd.solid{background:rgba(10,9,7,.92);padding-top:14px;padding-bottom:14px;border-color:rgba(216,195,154,.12)}
 .brand{font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:500;text-transform:uppercase}
 .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mute);margin-top:2px}
-.nav{display:flex;gap:34px}
-.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
-.nav a:hover{color:var(--ivory)}
+html.lock{overflow:hidden}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;padding:6px 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav a:hover{color:var(--ivory)}.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav a[aria-current=page]{color:var(--champ)}
+.hd-r{display:flex;align-items:center;gap:18px}
+.mbtn{display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0 10px 6px}
+.mbtn i{width:22px;height:8px;border-top:1px solid var(--champ);border-bottom:1px solid var(--champ);transition:transform .4s}
+.mbtn[aria-expanded=true] i{transform:scaleX(.6)}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--ink2);padding:104px var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.mnav.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mnav .l{display:flex;align-items:baseline;gap:16px;font-family:var(--serif);font-size:clamp(30px,8.6vw,54px);line-height:1.2;padding:7px 0;border-bottom:1px solid rgba(216,195,154,.12)}
+.mnav .l small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--champ);min-width:26px}
+.mnav .l[aria-current=page]{color:var(--champ)}
+.mnav .mf{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.7}
+.mnav .mf b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
+.ft .cols a:hover{color:var(--ivory)}
+.ft .cols a[aria-current=page]{color:var(--champ)}
 .btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--champ);color:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .45s}
 .btn::before{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
 .btn:hover{color:var(--ink)}.btn:hover::before{transform:scaleX(1);transform-origin:left}
@@ -234,9 +250,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- phone ---------- */
 @media (max-width:700px){
-  .nav{display:none}
   .hd{padding:16px var(--gut)}
-  .hd .btn{padding:10px 14px;font-size:10px}
+  .hd-cta{display:none}
   .brand{font-size:17px}
   #hero{height:165vh}
   .h-photo img{object-position:50% 33%}
@@ -305,8 +320,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ft .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
   .ft .cols > div:first-child{grid-column:1/-1}
 }
+@media (max-width:1100px){.nav{display:none}.mbtn{display:inline-flex}}
 @media (max-width:1000px) and (min-width:701px){
-  .nav{display:none}
   .h-copy{width:56vw}
 }
 /* reduced motion */
@@ -326,9 +341,13 @@ html.rm .card .lead{display:none!important}
 
 <header class="hd" id="hd">
   <a href="#hero" class="brand">Meridian<small>Le Brassus · Vallée de Joux</small></a>
-  <nav class="nav"><a href="#anatomy">Calibre</a><a href="#collection">Collection</a><a href="#atelier">Atelier</a><a href="#appointment">Visit</a></nav>
-  <a href="#appointment" class="btn">Book a viewing</a>
+  <nav class="nav" aria-label="Main"><a href="meridian-collection">Collection</a><a href="meridian-calibre">Calibre</a><a href="meridian-atelier">Atelier</a><a href="meridian-commission">Commission</a><a href="meridian-service">Service</a><a href="meridian-visit">Visit</a></nav>
+  <div class="hd-r"><a href="#appointment" class="btn hd-cta">Book a viewing</a><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><span>Menu</span></button></div>
 </header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <nav><a class="l" href="meridian" aria-current="page"><small>00</small>Home</a><a class="l" href="meridian-collection"><small>01</small>The collection</a><a class="l" href="meridian-calibre"><small>02</small>Calibre M.01</a><a class="l" href="meridian-atelier"><small>03</small>The atelier</a><a class="l" href="meridian-commission"><small>04</small>Pièce unique</a><a class="l" href="meridian-service"><small>05</small>Care &amp; service</a><a class="l" href="meridian-visit"><small>06</small>Visit us</a></nav>
+  <div class="mf"><div><b>Atelier</b>Chemin des Places 4, 1348 Le Brassus</div><div><b>Salon</b>Rue du Rhône 48, 1204 Genève</div><a class="btn fill" href="#appointment">Book a viewing <i></i></a></div>
+</div>
 
 <main>
 <!-- ================= HERO ================= -->
@@ -350,7 +369,7 @@ html.rm .card .lead{display:none!important}
       <div class="eyebrow mono">Independent manufacture, since 1991</div>
       <h1 class="h1"><span class="ln"><span>Time,</span></span><span class="ln"><span>kept by</span></span><span class="ln"><span class="it">hand.</span></span></h1>
       <p class="h-sub">One hand-wound calibre, assembled and adjusted by a single watchmaker in a farmhouse above Le Brassus. Fewer than three hundred a year.</p>
-      <div class="h-cta"><a class="btn fill" href="#collection">See the collection <i></i></a><a class="btn" href="#anatomy">Inside the M.01</a></div>
+      <div class="h-cta"><a class="btn fill" href="meridian-collection">See the collection <i></i></a><a class="btn" href="#anatomy">Inside the M.01</a></div>
     </div>
 
     <div class="h-second" id="hSecond">
@@ -404,12 +423,12 @@ html.rm .card .lead{display:none!important}
   <div class="pin">
     <div class="c-track" id="cTrack">
       <div class="c-intro"><span class="mono">03 · The collection</span><h2>Five references. <span class="it">Made to order.</span></h2><p>Every watch is built for one owner after a fitting at the atelier. Delivery in four to seven months. Prices include Swiss VAT.</p></div>
-      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-1.webp" width="900" height="1125" alt="Rose gold chronograph with brown dial resting on dark stone" loading="lazy"><span class="ref mono">Ref. M.21.04</span><span class="no">i</span></div><h3>Ardoise Chronographe</h3><p class="spec">41 mm, 18k rose gold. Column-wheel chronograph, Calibre M.21.</p><div class="row"><span class="price">CHF 38,400</span><a href="#appointment">Enquire</a></div></article>
-      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-2.webp" width="900" height="1125" alt="Openworked skeleton watch showing its gold-toned wheels in a dark box" loading="lazy"><span class="ref mono">Ref. M.07.01</span><span class="no">ii</span></div><h3>Squelette</h3><p class="spec">40 mm, blackened steel. Openworked M.01S, Roman chapter ring.</p><div class="row"><span class="price">CHF 24,900</span><a href="#appointment">Enquire</a></div></article>
-      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-3.webp" width="900" height="1125" alt="Steel watch with black lacquer dial and date window on a leather strap" loading="lazy"><span class="ref mono">Ref. M.01.12</span><span class="no">iii</span></div><h3>Nuit Date</h3><p class="spec">39 mm, polished steel. Black lacquer dial, applied indices.</p><div class="row"><span class="price">CHF 14,600</span><a href="#appointment">Enquire</a></div></article>
-      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-4.webp" width="900" height="1125" alt="Steel watch with an ivory dial lit against deep blue" loading="lazy"><span class="ref mono">Ref. M.01.03</span><span class="no">iv</span></div><h3>Glacier</h3><p class="spec">38 mm, steel. Grand feu enamel dial, fired eleven times.</p><div class="row"><span class="price">CHF 17,200</span><a href="#appointment">Enquire</a></div></article>
-      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-5.webp" width="900" height="1125" alt="Black chronograph with rose gold bezel on a black bracelet" loading="lazy"><span class="ref mono">Ref. M.21.09</span><span class="no">v</span></div><h3>Tachymètre Noir</h3><p class="spec">43 mm, black steel, rose gold bezel. Tachymeter scale.</p><div class="row"><span class="price">CHF 29,800</span><a href="#appointment">Enquire</a></div></article>
-      <div class="c-end"><span class="mono" style="color:var(--champ)">vi · Pièce unique</span><div><h3>Or commission one that has never existed.</h3><p style="margin-top:14px">Your dial, your engraving, your case metal. Twelve unique pieces a year, from CHF 62,000.</p></div><a class="btn" href="#appointment">Start a commission <i></i></a></div>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-1.webp" width="900" height="1125" alt="Rose gold chronograph with brown dial resting on dark stone" loading="lazy"><span class="ref mono">Ref. M.21.04</span><span class="no">i</span></div><h3>Ardoise Chronographe</h3><p class="spec">41 mm, 18k rose gold. Column-wheel chronograph, Calibre M.21.</p><div class="row"><span class="price">CHF 38,400</span><a href="meridian-visit?ref=M.21.04#book">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-2.webp" width="900" height="1125" alt="Openworked skeleton watch showing its gold-toned wheels in a dark box" loading="lazy"><span class="ref mono">Ref. M.07.01</span><span class="no">ii</span></div><h3>Squelette</h3><p class="spec">40 mm, blackened steel. Openworked M.01S, Roman chapter ring.</p><div class="row"><span class="price">CHF 24,900</span><a href="meridian-visit?ref=M.07.01#book">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-3.webp" width="900" height="1125" alt="Steel watch with black lacquer dial and date window on a leather strap" loading="lazy"><span class="ref mono">Ref. M.01.12</span><span class="no">iii</span></div><h3>Nuit Date</h3><p class="spec">39 mm, polished steel. Black lacquer dial, applied indices.</p><div class="row"><span class="price">CHF 14,600</span><a href="meridian-visit?ref=M.01.12#book">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-4.webp" width="900" height="1125" alt="Steel watch with an ivory dial lit against deep blue" loading="lazy"><span class="ref mono">Ref. M.01.03</span><span class="no">iv</span></div><h3>Glacier</h3><p class="spec">38 mm, steel. Grand feu enamel dial, fired eleven times.</p><div class="row"><span class="price">CHF 17,200</span><a href="meridian-visit?ref=M.01.03#book">Enquire</a></div></article>
+      <article class="watch"><div class="ph"><img src="/newsamples/img/meridian/watch-5.webp" width="900" height="1125" alt="Black chronograph with rose gold bezel on a black bracelet" loading="lazy"><span class="ref mono">Ref. M.21.09</span><span class="no">v</span></div><h3>Tachymètre Noir</h3><p class="spec">43 mm, black steel, rose gold bezel. Tachymeter scale.</p><div class="row"><span class="price">CHF 29,800</span><a href="meridian-visit?ref=M.21.09#book">Enquire</a></div></article>
+      <div class="c-end"><span class="mono" style="color:var(--champ)">vi · Pièce unique</span><div><h3>Or commission one that has never existed.</h3><p style="margin-top:14px">Your dial, your engraving, your case metal. Twelve unique pieces a year, from CHF 62,000.</p></div><a class="btn" href="meridian-commission">Start a commission <i></i></a></div>
     </div>
     <div class="c-bar"><i id="cBar"></i></div>
   </div>
@@ -472,8 +491,8 @@ html.rm .card .lead{display:none!important}
 <footer class="ft">
   <div class="cols">
     <div><b>Meridian SA</b><p>An independent manufacture in the Vallée de Joux. One calibre, five references, fewer than three hundred watches a year.</p></div>
-    <div><b>Watches</b><a href="#collection">Collection</a><br><a href="#anatomy">Calibre M.01</a><br><a href="#collection">Pièce unique</a></div>
-    <div><b>House</b><a href="#atelier">Atelier</a><br><a href="#dial">Dials</a><br><a href="#appointment">Visit</a></div>
+    <div><b>Watches</b><a href="meridian-collection">Collection</a><br><a href="meridian-calibre">Calibre M.01</a><br><a href="meridian-commission">Pièce unique</a></div>
+    <div><b>House</b><a href="meridian-atelier">Atelier</a><br><a href="meridian-service">Care &amp; service</a><br><a href="meridian-visit">Visit</a></div>
     <div><b>Contact</b><a href="mailto:atelier@meridian-watches.ch">atelier@meridian-watches.ch</a><br><a href="tel:+41218450000">+41 21 845 00 00</a></div>
   </div>
   <div class="word"><span id="word">Meridian</span></div>
@@ -667,6 +686,13 @@ html.rm .card .lead{display:none!important}
   measure(); kick();
   if (RM) { an.render(0); }
 
+
+  /* ---------- mobile menu ---------- */
+  const mb = $('#mbtn'), mn = $('#mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.lastChild.textContent = o ? 'Close' : 'Menu'; mn.classList.toggle('open', o); document.documentElement.classList.toggle('lock', o); hd.classList.toggle('solid', o || scrollY > vh * .6); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') setMenu(false); });
   /* ---------- appointment picker ---------- */
   const days = $('#days');
   const dfmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });

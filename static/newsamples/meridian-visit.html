@@ -108,7 +108,7 @@ button{background:none;border:0;cursor:pointer}
 .pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--champ);box-shadow:0 0 0 4px rgba(10,9,7,.8)}
 .pin b{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:1px solid var(--champ);animation:ping 2.4s cubic-bezier(.2,.7,.1,1) infinite}
 @keyframes ping{from{transform:scale(.25);opacity:1}to{transform:scale(1.3);opacity:0}}
-.pin span{position:absolute;left:22px;top:-58px;white-space:nowrap;background:rgba(10,9,7,.85);border-left:1px solid var(--champ);padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);line-height:1.6}
+.pin span{position:absolute;left:22px;top:14px;white-space:nowrap;background:rgba(10,9,7,.85);border-left:1px solid var(--champ);padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);line-height:1.6}
 .pin span em{display:block;font-style:normal;color:var(--ivory)}
 .pin{animation:drop 1s cubic-bezier(.3,1.4,.5,1) 1.6s both}
 @keyframes drop{from{transform:translate3d(0,-70px,0) scale(.5)}to{transform:none}}
@@ -170,7 +170,7 @@ button{background:none;border:0;cursor:pointer}
   .vh0 .cp .b{margin-top:20px}
   .vh0 .ins{font-size:9.5px}
   .vh0 .ins span:last-child{display:none}
-  .pin span{font-size:9.5px;top:-54px;left:16px}
+  .pin span{font-size:9.5px;top:12px;left:16px}
   .sec{padding:12vh 0}
   .pl article{min-height:520px;padding:24px 20px}
   .hr .tl{grid-template-columns:1fr;row-gap:0}
@@ -299,10 +299,10 @@ button{background:none;border:0;cursor:pointer}
   let g = '<g class="ct">';
   R.forEach(([cx, cy, rx, ry, lv, sd]) => { for (let j = 0; j < lv; j++) { const f = 1 - j / lv; g += `<path d="${loop(cx, cy, rx * f + 18, ry * f + 10, .13, 30, sd * 97 + j * 13)}" stroke-opacity="${j % 4 === 0 ? .3 : .15}"/>`; } });
   g += '</g>';
-  g += `<path class="lk" d="${loop(820, 400, 230, 44, .07, 24, 5)}"/><path class="lk" d="${loop(1085, 226, 44, 20, .1, 16, 9)}"/>`;
-  g += '<path class="rd" d="M520 560C560 640 610 700 650 760S760 880 820 1000"/><path class="rd" d="M520 560C640 500 760 430 1000 290S1200 160 1300 110"/><path class="rail2" d="M380 640C460 600 520 570 600 520S900 330 1080 250S1400 120 1600 60"/>';
-  [['Le Brassus', 528, 592], ['Le Sentier', 600, 492], ["L'Abbaye", 905, 312], ['Le Pont', 1100, 268], ['Les Bioux', 760, 470]].forEach(([n, x, y], i) => { g += `<circle class="v" cx="${x}" cy="${y}" r="${i ? 4 : 0}"/>${i ? `<text x="${x + 12}" y="${y + 5}">${n}</text>` : ''}`; });
-  g += '<text class="lt" x="760" y="398">Lac de Joux</text><text class="pk" x="1000" y="700">Mont Tendre · 1,679 m</text><text class="pk" x="380" y="190">Forêt du Risoud</text><text class="pk" x="700" y="852">Col du Marchairuz ↓ Genève 52 km</text><text class="pk" x="1280" y="140">Dent de Vaulion</text>';
+  g += `<path class="lk" d="${loop(820, 400, 215, 66, .06, 24, 5)}"/><path class="lk" d="${loop(1112, 212, 40, 22, .1, 16, 9)}"/>`;
+  g += '<path class="rd" d="M528 592C540 680 500 760 470 840S420 960 400 1040"/><path class="rd" d="M528 592C620 560 700 540 780 510S1000 380 1120 300S1300 180 1400 120"/><path class="rail2" d="M300 660C420 590 540 500 608 438S860 280 948 226S1300 40 1600 -100"/>';
+  [['Le Brassus', 528, 592], ['Le Sentier', 596, 486], ["L'Abbaye", 880, 268], ['Les Bioux', 831, 493]].forEach(([n, x, y], i) => { g += `<circle class="v" cx="${x}" cy="${y}" r="${i ? 4 : 0}"/>${i ? `<text x="${x + 12}" y="${y + 5}">${n}</text>` : ''}`; });
+  g += '<text class="lt" x="745" y="408" transform="rotate(-32 820 400)">Lac de Joux</text><text class="pk" x="790" y="700">Mont Tendre · 1,679 m</text><text class="pk" x="380" y="190">Forêt du Risoud</text><text class="pk" x="482" y="860">Col du Marchairuz ↓ Genève 52 km</text><text class="pk" x="1280" y="140">Dent de Vaulion</text>';
   for (let x = -700; x < 2000; x += 200) g += `<line x1="${x}" y1="0" x2="${x}" y2="1000" stroke="rgba(216,195,154,.06)"/>`;
   sv.innerHTML = g;
   // place the pin on Le Brassus (528,592 in a slice-fitted 1600x1000 viewBox)

@@ -44,6 +44,22 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:0}
 .book{height:44px;padding:0 20px;border-radius:99px;background:var(--earth);color:var(--bone);display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;transition:background .3s,transform .3s}
 .book:hover{transform:translateY(-1px);background:var(--clay)}
 .nav.light .book{background:var(--bone);color:var(--earth)}
+.links a[aria-current]::after{transform:scaleX(1)}
+.links a[aria-current]{color:var(--clay)}
+.nav.light .links a[aria-current]{color:#f1c8ad}
+.nr{display:flex;gap:8px;align-items:center}
+.menub{display:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(44,36,29,.25);font-size:14px}
+.nav.light .menub{border-color:rgba(247,242,234,.5)}
+.mnav{position:fixed;inset:0;z-index:48;background:var(--bone);color:var(--ink);padding:100px var(--pad) 30px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mopen{overflow:hidden}
+.mopen .nav{transform:none;color:var(--ink)}
+.mopen .nav .book{background:var(--earth);color:var(--bone)}
+.mopen .nav .menub{border-color:rgba(44,36,29,.25)}
+.mnav a.mb{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:58px;line-height:1.1;border-bottom:1px solid var(--line);padding:8px 0}
+.mnav a.mb span{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.mnav a[aria-current]{color:var(--clay);font-style:italic}
+.mnav p{color:var(--mut);font-size:14px}
 
 /* stages */
 .stage{position:relative}
@@ -218,6 +234,7 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
 /* ---------- phone ---------- */
 @media (max-width:860px){
   .links{display:none}
+  .menub{display:block}
   .logo{font-size:25px}.logo small{display:none}
   .book{height:40px;padding:0 16px;font-size:14px}
   .c-tl{top:74px;font-size:10.5px;letter-spacing:.04em}.c-tr{display:none}
@@ -292,10 +309,14 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="logo" href="#top">Still <small>Pilates &amp; Breath · Lisbon</small></a>
-  <nav class="links" aria-label="Sections"><a href="#classes">Classes</a><a href="#times">Timetable</a><a href="#offer">New here</a><a href="#visit">Visit</a></nav>
-  <a class="book" href="#offer">Book a class</a>
+  <a class="logo" href="still">Still <small>Pilates &amp; Breath · Lisbon</small></a>
+  <nav class="links" aria-label="Pages"><a href="still" aria-current="page">Studio</a><a href="still-classes">Classes</a><a href="still-book">Book</a></nav>
+  <div class="nr"><a class="book" href="still-book">Book a class</a><button class="menub" id="menub" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <div><a class="mb" href="still" aria-current="page">Studio<span>01</span></a><a class="mb" href="still-classes">Classes<span>02</span></a><a class="mb" href="still-book">Book<span>03</span></a></div>
+  <p>Rua da Escola Politécnica 58, Príncipe Real<br>ola@still.example · +351 21 000 0458</p>
+</nav>
 
 <main id="top">
 <!-- HERO: a breathing arch window into the studio; scrolling opens it to the full room -->
@@ -434,8 +455,8 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
 <footer>
   <div class="fgrid">
     <div><h4>Still</h4><p>Pilates and breathwork for eight people at a time. Príncipe Real, Lisbon.</p></div>
-    <div><h4>Classes</h4><a href="#classes">Reformer Flow</a><a href="#classes">Mat Foundations</a><a href="#classes">Breath Lab</a><a href="#classes">Slow Restore</a></div>
-    <div><h4>Studio</h4><a href="#times">Timetable</a><a href="#offer">Prices</a><a href="#visit">Find us</a></div>
+    <div><h4>Pages</h4><a href="still">The studio</a><a href="still-classes">Classes and timetable</a><a href="still-book">Book a class</a></div>
+    <div><h4>Classes</h4><a href="still-classes#c-r">Reformer Flow</a><a href="still-classes#c-m">Mat Foundations</a><a href="still-classes#c-b">Breath Lab</a><a href="still-classes#c-s">Slow Restore</a></div>
     <div><h4>Say hello</h4><a href="mailto:ola@still.example">ola@still.example</a><a href="#visit">+351 21 000 0458</a></div>
   </div>
   <div class="big" id="big" aria-hidden="true"><span>Still</span></div>
@@ -482,6 +503,12 @@ function frame(now) {
 const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 addEventListener('scroll', kick, { passive: true });
 new ResizeObserver(() => measure()).observe(document.body);
+
+/* ---------- menu ---------- */
+const menub = $('#menub');
+function menu(o) { document.body.classList.toggle('mopen', o); menub.setAttribute('aria-expanded', o); menub.textContent = o ? 'Close' : 'Menu'; }
+menub.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ---------- schedule (Lisbon) ---------- */
 const NAMES = { r: 'Reformer Flow', m: 'Mat Foundations', b: 'Breath Lab', s: 'Slow Restore' };

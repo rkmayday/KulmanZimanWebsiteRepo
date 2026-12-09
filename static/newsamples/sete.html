@@ -52,7 +52,17 @@ input,select{font:inherit;color:inherit}
 .nav{display:flex;gap:34px}
 .nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .3s;position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tram);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.nav a:hover{color:var(--chalk)}.nav a:hover::after{transform:scaleX(1)}
+.nav a:hover,.nav a[aria-current]{color:var(--chalk)}.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.ft-top a[aria-current]{color:var(--tram)}
+.hd .mbtn{display:none}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--ink2);display:flex;flex-direction:column;padding:0 var(--gut) 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.mnav nav{margin-top:24px;border-top:1px solid var(--line)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-weight:600;font-size:30px;line-height:1.15;padding:16px 0;border-bottom:1px solid var(--line)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.mnav nav a[aria-current]{color:var(--tram)}
+.mnav .btn{margin-top:auto;justify-content:center}
 .hd-r{display:flex;align-items:center;gap:10px}
 .bagbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.4);transition:background .3s}
 .bagbtn:hover{background:rgba(242,239,230,.1)}
@@ -363,6 +373,7 @@ input,select{font:inherit;color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .nav{display:none}
+  .hd .mbtn{display:inline-flex}
 }
 @media (max-width:860px){
   .hd{padding-top:14px;padding-bottom:14px}
@@ -440,21 +451,28 @@ input,select{font:inherit;color:inherit}
 <body>
 
 <header class="hd" id="hd">
-  <a class="logo" href="/newsamples/sete" aria-label="Sete Bicycles, home">
+  <a class="logo" href="sete" aria-label="Sete Bicycles, home">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     sete<small>Bicycles, Lisboa</small>
   </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#anatomy">The bike</a>
-    <a href="#build">Range and build</a>
-    <a href="#own">Owning one</a>
+  <nav class="nav" aria-label="Pages">
+    <a href="sete" aria-current="page">The bike</a>
+    <a href="sete-routes">Routes</a>
+    <a href="sete-service">Service</a>
+    <a href="#build">Build yours</a>
     <a href="#ride">Hill test</a>
   </nav>
   <div class="hd-r">
     <button class="bagbtn" id="bagBtn" aria-label="Open bag">Bag <b id="bagN">0</b></button>
     <a class="btn" href="#build">Build yours <span class="ar">&rarr;</span></a>
+    <button class="bagbtn mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
 </header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="logo" href="sete"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>sete</a><button class="bagbtn" id="mclose">Close</button></div>
+  <nav><a href="sete" aria-current="page">The bike<span>01</span></a><a href="sete-routes">Routes<span>02</span></a><a href="sete-service">Service<span>03</span></a><a href="#build">Build yours<span>04</span></a><a href="#ride">Hill test<span>05</span></a></nav>
+  <a class="btn" href="#ride">Book a hill test <span class="ar">&rarr;</span></a>
+</div>
 
 <main>
 <!-- HERO -->
@@ -661,8 +679,8 @@ input,select{font:inherit;color:inherit}
   <div class="ft-top">
     <div><p>Sete Bicycles builds one electric bike, in Marvila, for the hills of Lisbon. A fictional brand made for this demo.</p></div>
     <div><h5>Workshop</h5><ul><li>Rua do A&ccedil;&uacute;car 64</li><li>1950-010 Lisboa</li><li>Tue to Sat, 10:00 to 19:00</li></ul></div>
-    <div><h5>Ride</h5><ul><li><a href="#ride">Book a hill test</a></li><li><a href="#build">Build yours</a></li><li><a href="#specs">Specification</a></li></ul></div>
-    <div><h5>Talk to us</h5><ul><li><a href="mailto:ola@sete.example">ola@sete.example</a></li><li><a href="#specs">Questions</a></li></ul></div>
+    <div><h5>Pages</h5><ul><li><a href="sete" aria-current="page">The bike</a></li><li><a href="sete-routes">Routes</a></li><li><a href="sete-service">Service</a></li><li><a href="#build">Build yours</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="#ride">Book a hill test</a></li><li><a href="mailto:ola@sete.example">ola@sete.example</a></li><li><a href="#specs">Questions</a></li></ul></div>
   </div>
   <div class="ft-word" id="ftWord" aria-hidden="true">sete<svg class="st" viewBox="0 0 102 100" aria-hidden="true"><rect x="0" y="66" width="34" height="34"/><rect x="34" y="33" width="34" height="67"/><rect x="68" y="0" width="34" height="100"/></svg></div>
   <div class="base"><span>&copy; 2026 Sete Bicycles, Lisboa. Demo content, a fictional brand.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
@@ -896,6 +914,12 @@ $$('#cfg [data-k]').forEach(grp => {
   });
 });
 renderCfg();
+
+/* ---------- mobile menu ---------- */
+const mbtn = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mbtn.setAttribute('aria-expanded', o); };
+mbtn.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+$$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ---------- bag ---------- */
 let bag = [];

@@ -698,10 +698,27 @@ def build(preview=False, theme="royal"):
             '.zs-back:hover{background:#000}@media print{.zs-back{display:none}}</style>')
     demos = [f for f in (out_dir / "samples").glob("*.html") if not f.stem.startswith("zs-") and f.stem != "joule-legal"]
     demos += [f for f in (out_dir / "newsamples").glob("*.html")]
+    # phones: the address bar sliding in and out changes the window height mid-scroll, which made every demo's opening
+    # re-measure, resize its canvas and jump (Ryder, Dec 9: "super glitchy on mobile, mainly the top part"). On touch screens
+    # the height scripts see stays the full screen height (like CSS vh), and a resize only counts when the width changes.
+    steady = ('<script>(function(){if(!matchMedia("(pointer:coarse)").matches)return;var W=window,d=document,h=0,'
+              'g=Object.getOwnPropertyDescriptor(W,"innerHeight")||Object.getOwnPropertyDescriptor(Window.prototype,"innerHeight");'
+              'function m(){var e=d.createElement("div");e.style.cssText="position:fixed;top:0;height:100lvh;width:0;visibility:hidden";'
+              'if(!CSS.supports("height","100lvh"))e.style.height="100vh";(d.body||d.documentElement).appendChild(e);h=e.offsetHeight;e.remove()}'
+              'try{Object.defineProperty(W,"innerHeight",{configurable:true,get:function(){if(!h&&d.documentElement)m();return h||g.get.call(W)}})}catch(x){}'
+              'var a=W.addEventListener;W.addEventListener=function(t,f,o){if(t==="resize"&&f){var k=function(e){var n=W.innerWidth;if(e&&e.isTrusted&&n===k.w)return;if(n!==k.w)h=0;k.w=n;'
+              '(typeof f==="function"?f.call(this,e):f.handleEvent(e))};k.w=W.innerWidth;f.__s=k;return a.call(this,t,k,o)}return a.call(this,t,f,o)};'
+              'var r=W.removeEventListener;W.removeEventListener=function(t,f,o){return r.call(this,t,t==="resize"&&f&&f.__s||f,o)};'
+              'a.call(W,"orientationchange",function(){h=0})})();</script>')
     for f in demos:
         t = f.read_text()
         if 'class="zs-back"' not in t and "</body>" in t:
-            f.write_text(t.replace("</body>", back + "</body>", 1))
+            t = t.replace("</body>", back + "</body>", 1)
+        if "zs-steady" not in t and "<head>" in t:   # after the charset line (it must stay in the first 1024 bytes)
+            sc = steady.replace("<script>", '<script id="zs-steady">', 1)
+            m = re.search(r'<meta charset=[^>]*>', t[:1024], re.I)
+            t = t[:m.end()] + sc + t[m.end():] if m else t.replace("<head>", "<head>" + sc, 1)
+        f.write_text(t)
     if preview:   # in the Claude preview, pages are files next to each other: links inside the client copies follow that
         for f in (out_dir / "work").glob("*.html"):
             t = f.read_text(); t = re.sub(r'href="/work/([a-z0-9-]+)(#[^"]*)?"', r'href="\1.html\2"', t)

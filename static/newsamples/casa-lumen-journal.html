@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journal · Casa Lumen</title>
+<meta name="description" content="Il Giornale: notes from Casa Lumen on lemons, fish, the sea and the year on the coast, month by month.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3ECE1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3ECE1'/%3E%3Cpath d='M18 54V30a14 14 0 0 1 28 0v24z' fill='%231F5E86'/%3E%3Ccircle cx='32' cy='30' r='6' fill='%23F2C84B'/%3E%3Cpath d='M18 46h28v8H18z' fill='%23C4623A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/casa-lumen/table-limoncello.webp">
+<style>
+:root{
+--lime:#F3ECE1; --lime2:#E8DDCB; --shade:#DCCDB6; --ink:#2B2118; --ink2:#6B5B4A;
+--terra:#C4623A; --terra2:#A84E2B; --lemon:#F2C84B; --sea:#1F5E86; --sea2:#174A6B; --night:#0E1826;
+--serif:'Bodoni Moda', 'Didot', Georgia, serif; --sans:'Jost', 'Helvetica Neue', Arial, sans-serif;
+--pad:clamp(18px, 4vw, 56px); --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--lime);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.55;overflow-x:clip}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+em{font-style:italic}
+.k{font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
+.wrap{padding:0 var(--pad)}
+.eu{font-family:var(--sans);font-weight:300;font-size:.78em;margin-right:.06em}
+.sec-h{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,84px);line-height:1.04;letter-spacing:0;margin:18px 0 22px}
+.sec-h em{color:var(--terra)}
+.lab{display:flex;align-items:center;gap:14px;color:var(--ink2)}
+.lab:before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);color:var(--ink);transition:color .45s ease}
+.nav.light{color:#fff}
+.nav:before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;opacity:0;transition:opacity .4s;background:linear-gradient(180deg,rgba(243,236,225,.96) 40%,rgba(243,236,225,0));pointer-events:none}
+.nav:after{content:"";position:absolute;inset:0 0 -24px;z-index:-1;opacity:0;transition:opacity .4s;background:linear-gradient(180deg,rgba(14,24,38,.6) 30%,rgba(14,24,38,0));pointer-events:none}
+.nav.solid:not(.light):before{opacity:1}
+.nav.solid.light:after{opacity:1}
+.nav .brand{font-family:var(--serif);font-size:22px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.nav .brand i{font-style:italic;color:var(--terra);transition:color .45s}
+.nav.light .brand i{color:var(--lemon)}
+.nav .mark{width:22px;height:26px;border:1.5px solid currentColor;border-radius:11px 11px 2px 2px;position:relative;flex:0 0 auto}
+.nav .mark:after{content:"";position:absolute;left:50%;top:9px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--lemon)}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{text-decoration:none;font-size:14px;letter-spacing:.06em;position:relative;white-space:nowrap}
+.nav ul a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav ul a:hover:after,.nav ul a[aria-current]:after{transform:scaleX(1)}
+.nav ul a[aria-current]:before{content:"";position:absolute;left:50%;top:-10px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--lemon)}
+.nr{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:999px;font-size:14px;letter-spacing:.04em;text-decoration:none;white-space:nowrap;background:var(--ink);color:var(--lime);transition:background .3s,color .3s,transform .3s}
+.pill:hover{transform:translateY(-2px)}
+.nav.light .pill{background:#fff;color:var(--ink)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--lemon)}
+.pill[aria-current]{background:var(--terra);color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;position:relative;flex:0 0 auto}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.nav.open{color:#fff}
+.nav.open .pill{background:#fff;color:var(--ink)}
+.nav.open:before,.nav.open:after{opacity:0!important}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--night);color:#fff;visibility:hidden;transform:translateY(-100%);transition:transform .55s var(--ease),visibility 0s .55s}
+.mnav.on{visibility:visible;transform:none;transition:transform .55s var(--ease)}
+.mnav-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:100px var(--pad) 30px;overflow-y:auto}
+.mnav ul{list-style:none}
+.mnav li{border-bottom:1px solid rgba(255,255,255,.14)}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:13px 0;font-family:var(--serif);font-size:clamp(30px,8.4vw,44px);line-height:1.1;text-decoration:none}
+.mnav li a i{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55)}
+.mnav li a[aria-current]{color:var(--lemon);font-style:italic}
+.mnav-f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:rgba(255,255,255,.7);padding-top:30px}
+.mnav-f a{text-decoration:none}
+@media (max-width:1060px){.nav ul{gap:22px}.nav ul a{font-size:13px}}
+@media (max-width:959px){.nav ul{display:none}.burger{display:block}.nav .pill{height:44px;padding:0 18px;font-size:13px}.nav .brand{font-size:20px}}
+@media (max-width:520px){.pill .lg{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 28px;border-radius:999px;background:var(--terra);color:#fff;font-size:15px;letter-spacing:.05em;text-decoration:none;transition:background .3s,transform .3s}
+.btn:hover{background:var(--terra2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.btn.ghost:hover{background:rgba(43,33,24,.06)}
+.btn[disabled]{background:rgba(43,33,24,.22);cursor:default;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid rgba(43,33,24,.22);border-radius:999px;padding:8px 15px;font-size:14px;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chips button.on,.chips button[aria-pressed=true]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.chips button:hover:not(.on):not([aria-pressed=true]){border-color:var(--ink)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label,.fl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{width:100%;border:0;border-bottom:1px solid rgba(43,33,24,.3);background:transparent;padding:8px 0 10px;font-family:var(--serif);font-size:20px;border-radius:0;outline:none;transition:border-color .25s}
+.fld textarea{font-family:var(--sans);font-size:16px;resize:vertical;min-height:80px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--terra)}
+.fld.bad input{border-color:#B3261E}
+.step{display:flex;align-items:center;gap:18px}
+.step button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(43,33,24,.22);font-size:20px;line-height:1}
+.step span{font-family:var(--serif);font-size:26px;min-width:1.2em;text-align:center}
+.sun{position:absolute;top:-10%;height:130%;width:34vw;pointer-events:none}
+.sun .slats{position:absolute;inset:0;transform:skewX(-22deg);background:repeating-linear-gradient(180deg, rgba(255,248,230,0) 0px, rgba(255,247,228,.92) 9px, rgba(255,247,228,.92) 25px, rgba(255,248,230,0) 34px, rgba(255,248,230,0) 46px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.sun .glow{position:absolute;inset:-10% -30%;background:radial-gradient(50% 45% at 50% 55%, rgba(255,226,160,.55), rgba(255,226,160,0) 70%);transform:skewX(-22deg)}
+.grain:after{content:"";position:absolute;inset:0;opacity:.4;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rv{transition:transform 1s var(--ease)}
+.rv.pre{transform:translateY(40px)}
+footer{position:relative;color:#fff;background:var(--night);overflow:clip}
+footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 18%, rgba(242,200,75,.16), rgba(242,200,75,0) 70%),radial-gradient(90% 70% at 10% 100%, rgba(31,94,134,.55), rgba(31,94,134,0) 70%),linear-gradient(180deg,#0E1826 0%,#13243A 55%,#0B1421 100%)}
+.fin{position:relative;padding:clamp(90px,11vw,150px) var(--pad) 26px}
+.fcols{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:30px}
+.fcols .sec-h{color:#fff;font-size:clamp(40px,4vw,64px);margin-top:0}
+.fcols .sec-h em{color:var(--lemon)}
+.fcols h5{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.65);margin-bottom:14px}
+.fcols p,.fcols a{font-size:15px;line-height:1.7;color:rgba(255,255,255,.9);text-decoration:none}
+.fcols a:hover{color:var(--lemon)}
+.wordmark{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:0;white-space:nowrap;margin:clamp(70px,10vw,150px) 0 18px;text-align:center}
+.wordmark em{color:var(--lemon)}
+.fbase{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-size:12.5px;color:rgba(255,255,255,.6);flex-wrap:wrap}
+.fbase a{color:rgba(255,255,255,.5);text-decoration:none}
+.fbase a:hover{color:#fff}
+@media (max-width:899px){.fcols{grid-template-columns:1fr 1fr}.fcols > div:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv.pre{transform:none}}
+.jh{position:relative;min-height:max(100svh,720px);background:var(--lime2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding:120px var(--pad) 60px;overflow:clip}
+.jh .wall{position:absolute;inset:0;background:radial-gradient(90% 80% at 80% 40%,#F4EBDD 0%,rgba(244,235,221,0) 70%),linear-gradient(180deg,#E9DFCF,#E1D3BE)}
+.jh > *:not(.wall){position:relative}
+.mast{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;display:flex;justify-content:space-between;gap:12px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;flex-wrap:wrap}
+.jh h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,7vw,124px);line-height:1;letter-spacing:0;margin:30px 0 24px}
+.jh h1 em{color:var(--terra)}
+.jh p{color:var(--ink2);max-width:42ch}
+.jh .cover{display:flex;gap:28px;margin-top:30px;padding-top:18px;border-top:1px solid rgba(43,33,24,.18)}
+.jh .cover button{text-align:left}
+.jh .cover button:hover b{color:var(--terra)}
+.jh .cover b{transition:color .3s;display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2}
+.jh .cover span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:500}
+.fan{position:relative;height:min(72vh,640px)}
+.fc{position:absolute;left:50%;top:50%;width:min(23vw,330px);aspect-ratio:3/4;margin:calc(min(23vw,330px) * -.667) 0 0 calc(min(23vw,330px) * -.5);will-change:transform}
+.fi{width:100%;height:100%;background:#FBF7F0;padding:10px 10px 38px;box-shadow:0 30px 50px -30px rgba(60,40,20,.55),0 2px 6px rgba(60,40,20,.12);transform:rotate(var(--r)) translate(var(--x),var(--y));transform-origin:50% 90%}
+.fi img{width:100%;height:100%;object-fit:cover}
+.go .fi{animation:fanout 1.6s var(--ease) both;animation-delay:calc(.15s + var(--n) * .08s)}
+@keyframes fanout{from{transform:rotate(0) translate(0,40px)}}
+@media (max-width:899px){
+.jh{grid-template-columns:minmax(0,1fr);min-height:0;padding:112px var(--pad) 40px}
+.jh h1{font-size:clamp(50px,13vw,72px)}
+.fan{height:118vw;max-height:520px;margin-top:10px}
+.fc{width:52vw;margin:calc(52vw * -.667) 0 0 -26vw}
+}
+.st{padding:clamp(80px,9vw,130px) var(--pad)}
+.st-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.st-h .sec-h{margin-bottom:0}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;padding-bottom:clamp(40px,5vw,70px);border-bottom:1px solid rgba(43,33,24,.16);margin-bottom:clamp(40px,5vw,70px)}
+.feat[hidden],.sc[hidden]{display:none}
+.feat .im{aspect-ratio:16/11;overflow:hidden;background:var(--lime2)}
+.feat .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.feat:hover .im img{transform:scale(1.04)}
+.feat h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4vw,64px);line-height:1.04;margin:14px 0 16px}
+.meta{display:flex;gap:14px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink2);flex-wrap:wrap}
+.meta b{color:var(--terra);font-weight:500}
+.feat p,.sc p{color:var(--ink2)}
+.rd{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:14px;letter-spacing:.06em;border-bottom:1px solid currentColor;padding-bottom:4px}
+.rd span{transition:transform .3s}
+.rd:hover span{transform:translateX(4px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px) clamp(16px,2.4vw,36px)}
+.sc{display:flex;flex-direction:column;text-align:left}
+.sc .im{aspect-ratio:4/3;overflow:hidden;margin-bottom:16px;background:var(--lime2)}
+.sc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sc:hover .im img{transform:scale(1.05)}
+.sc h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,30px);line-height:1.12;margin:10px 0 8px}
+.sc p{font-size:15px}
+@media (max-width:999px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:699px){.feat{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(14,24,38,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .4s}
+.reader{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(680px,100%);background:#FBF7F0;transform:translateX(102%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s;overflow-y:auto;overscroll-behavior:contain}
+.reader.on{transform:none;visibility:visible;transition:transform .6s var(--ease)}
+.reader .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#FBF7F0 70%,rgba(251,247,240,0));z-index:2}
+.reader .x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(43,33,24,.25);font-size:20px}
+.reader .im{aspect-ratio:16/10;overflow:hidden;margin:0 20px}
+.reader .im img{width:100%;height:100%;object-fit:cover}
+.reader article{padding:26px clamp(20px,5vw,56px) 60px}
+.reader h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,54px);line-height:1.06;margin:14px 0 22px}
+.reader .body p{font-size:18px;line-height:1.7;margin-bottom:1.1em;color:var(--ink)}
+.reader .body p:first-child:first-letter{font-family:var(--serif);font-size:4.2em;float:left;line-height:.85;margin:.06em .1em 0 0;color:var(--terra)}
+.reader .body ul{margin:0 0 1.2em 1.2em;font-size:17px;line-height:1.7}
+.reader .sig{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--terra);margin-top:10px}
+.reader .nx{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(43,33,24,.16);padding-top:20px;margin-top:30px}
+.reader .nx button{font-family:var(--serif);font-size:22px;text-align:right}
+.yr2{background:var(--sea);color:#F4F1EA;padding:clamp(80px,9vw,130px) var(--pad);position:relative;overflow:clip}
+.yr2 .sec-h{color:#F4F1EA}.yr2 .sec-h em{color:var(--lemon)}
+.yr2 .lab{color:rgba(244,241,234,.75)}
+.yrg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);margin-top:40px;align-items:end}
+.chart{position:relative}
+.chart .ttl{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.7);margin-bottom:12px;flex-wrap:wrap}
+.chart .ttl i{display:inline-block;width:10px;height:10px;border-radius:2px;background:rgba(244,241,234,.22);margin:0 6px -1px 0}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:300px;align-items:end;position:relative;border-bottom:1px solid rgba(244,241,234,.4)}
+.bars .gl{position:absolute;left:0;right:0;height:1px;background:rgba(244,241,234,.1)}
+.bars .gl span{position:absolute;right:100%;margin-right:6px;top:-8px;font-size:11px;color:rgba(244,241,234,.55)}
+.bar{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;outline:none}
+.bar i{display:block;width:100%;max-width:38px;height:100%;background:#7FB4D6;border-radius:4px 4px 0 0;transform-origin:bottom;transition:background .3s,transform 1.1s var(--ease)}
+.bar.cl i{background:rgba(244,241,234,.22)}
+.bar.on i{background:var(--lemon)}
+.bar:hover i,.bar:focus-visible i{background:#A9CDE4}
+.bar.on:hover i{background:var(--lemon)}
+.bar b{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:400;font-size:20px;color:#F4F1EA;white-space:nowrap;visibility:hidden}
+.bar.on b{visibility:visible}
+.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:8px}
+.mos span{text-align:center;font-size:11px;letter-spacing:.08em;color:rgba(244,241,234,.7)}
+.bars.pre .bar i{transform:scaleY(0)}
+.mo{background:rgba(244,241,234,.06);border:1px solid rgba(244,241,234,.18);border-radius:20px;padding:24px}
+.mo h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.mo h3 em{color:var(--lemon)}
+.mo .st2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--lemon);font-weight:500}
+.mo dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:20px 0;padding:18px 0;border-top:1px solid rgba(244,241,234,.18);border-bottom:1px solid rgba(244,241,234,.18)}
+.mo dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.65);font-weight:500}
+.mo dd{font-family:var(--serif);font-size:26px}
+.mo p{font-size:15px;color:rgba(244,241,234,.88)}
+.mo .mb{display:flex;gap:8px;margin-top:18px}
+.mo .mb button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,241,234,.35);color:#F4F1EA;font-size:17px}
+@media (max-width:899px){.yrg{grid-template-columns:minmax(0,1fr)}.bars{height:220px;gap:3px;margin-left:22px}.mos{gap:3px;margin-left:22px}.mos span{font-size:9.5px;letter-spacing:0}.bar b{font-size:15px}}
+.lt{padding:clamp(80px,9vw,130px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center}
+.lt .ph{aspect-ratio:5/4;overflow:hidden;border-radius:4px}
+.lt .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 30%}
+.lt form{display:flex;gap:10px;margin-top:26px;border-bottom:1px solid rgba(43,33,24,.3);padding-bottom:8px}
+.lt input{flex:1;min-width:0;border:0;background:transparent;font-family:var(--serif);font-size:22px;outline:none;padding:8px 0}
+.lt .btn{height:48px}
+.lt .msg{margin-top:14px;font-size:14.5px;color:var(--sea2);min-height:1.4em}
+@media (max-width:899px){.lt{grid-template-columns:minmax(0,1fr)}.lt .ph{order:-1}}
+</style>
+</head>
+<body class="pg-journal">
+<nav class="nav" id="nav">
+  <a class="brand" href="casa-lumen" aria-label="Casa Lumen, home"><span class="mark" aria-hidden="true"></span><span>Casa <i>Lumen</i></span></a>
+  <ul><li><a href="casa-lumen-rooms">Rooms</a></li><li><a href="casa-lumen-dining">La Tavola</a></li><li><a href="casa-lumen-experiences">Experiences</a></li><li><a href="casa-lumen-village">The village</a></li><li><a href="casa-lumen-journal" aria-current="page">Journal</a></li></ul>
+  <div class="nr"><a class="pill" href="casa-lumen-book"><span class="dot"></span><span>Book<span class="lg"> a room</span></span></a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button></div>
+</nav>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mnav-in">
+    <ul><li><a href="casa-lumen"><i>00</i>Home</a></li><li><a href="casa-lumen-rooms"><i>01</i>Rooms</a></li><li><a href="casa-lumen-dining"><i>02</i>La Tavola</a></li><li><a href="casa-lumen-experiences"><i>03</i>Experiences</a></li><li><a href="casa-lumen-village"><i>04</i>The village</a></li><li><a href="casa-lumen-journal" aria-current="page"><i>05</i>Journal</a></li><li><a href="casa-lumen-book"><i>06</i>Book a room</a></li></ul>
+    <div class="mnav-f"><span>Via del Sole 14, Marina di Lumen</span><a href="mailto:ciao@casalumen.example">ciao@casalumen.example</a></div>
+  </div>
+</div>
+<main id="top">
+<section class="jh" aria-label="Il Giornale">
+  <div class="wall grain"></div>
+  <div>
+    <div class="mast"><span>Il Giornale di Casa Lumen</span><span>No. 14 · Autumn 2026</span></div>
+    <h1>Notes from the <em>house.</em></h1>
+    <p>Written at the kitchen table by the people who run the place: about lemons, fish, weather, tiles, and the ninety-four steps. Read one with your coffee.</p>
+    <div class="cover"><button type="button" data-open="0"><span>Kitchen</span><b>Limoncello is a February job →</b></button><button type="button" data-open="1"><span>Coast</span><b>Golden hour, minute by minute →</b></button></div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true">
+    <div class="fc" data-k="-.10"><div class="fi" style="--r:-14deg;--x:-44%;--y:6%;--n:0"><img src="/newsamples/img/casa-lumen/day-gold.webp" alt="" width="1600" height="1200" style="object-position:45% 50%"></div></div>
+    <div class="fc" data-k="-.04"><div class="fi" style="--r:-5deg;--x:-20%;--y:-2%;--n:1"><img src="/newsamples/img/casa-lumen/day-swim.webp" alt="" width="1600" height="1202" style="object-position:30% 50%"></div></div>
+    <div class="fc" data-k=".04"><div class="fi" style="--r:6deg;--x:4%;--y:-1%;--n:2"><img src="/newsamples/img/casa-lumen/room-limone.webp" alt="" width="1300" height="867" style="object-position:20% 40%"></div></div>
+    <div class="fc" data-k=".10"><div class="fi" style="--r:15deg;--x:26%;--y:7%;--n:3"><img src="/newsamples/img/casa-lumen/table-limoncello.webp" alt="" width="600" height="900"></div></div>
+  </div>
+</section>
+
+<section class="st" aria-label="Stories">
+  <div class="st-h">
+    <div><div class="lab k">01 · This season</div><h2 class="sec-h">Seven stories, <em>none of them long.</em></h2></div>
+    <div class="chips" id="jf"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Kitchen">Kitchen</button><button type="button" data-f="Coast">Coast</button><button type="button" data-f="House">House</button></div>
+  </div>
+  <div id="stories"></div>
+</section>
+
+<section class="yr2" data-dark aria-label="The year at Casa Lumen">
+  <div class="lab k">02 · When to come</div>
+  <h2 class="sec-h">The year, <em>month by month.</em></h2>
+  <div class="yrg">
+    <div class="chart">
+      <div class="ttl"><span>Sea temperature off the rock, °C</span><span><i></i>Pale: we are closed</span></div>
+      <div class="bars pre" id="bars" role="listbox" aria-label="Choose a month"></div>
+      <div class="mos" id="mos" aria-hidden="true"></div>
+    </div>
+    <div class="mo" id="mo" aria-live="polite">
+      <h3 id="moN">July</h3><div class="st2" id="moS">Open · high season</div>
+      <dl><div><dt>Sea</dt><dd id="moSea"></dd></div><div><dt>Afternoon</dt><dd id="moAir"></dd></div><div><dt>Sunset</dt><dd id="moSun"></dd></div><div><dt>Rainy days</dt><dd id="moRain"></dd></div></dl>
+      <p id="moT"></p>
+      <div class="mb"><button type="button" id="moP" aria-label="Previous month">←</button><button type="button" id="moX" aria-label="Next month">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="lt" aria-label="Letters from the terrace">
+  <div>
+    <div class="lab k">03 · By post, sort of</div>
+    <h2 class="sec-h">One letter <em>a season.</em></h2>
+    <p style="color:var(--ink2);max-width:42ch">Four emails a year from the terrace: what the sea is doing, what Chiara is cooking, and the dates that are still free. Never more, never a sale.</p>
+    <form id="nl" novalidate><label class="fl" for="nle" style="position:absolute;left:-9999px">Email</label><input id="nle" type="email" placeholder="Your email" autocomplete="email"><button class="btn" type="submit">Send me the letters</button></form>
+    <p class="msg" id="nlm" aria-live="polite"></p>
+  </div>
+  <div class="ph rv"><img data-par=".06" src="/newsamples/img/casa-lumen/room-azzurra.webp" alt="Indigo cushions on white linen beside a warm reading lamp" width="900" height="1350" loading="lazy"></div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="reader" id="reader" aria-label="Story" aria-hidden="true">
+  <div class="top"><span class="k" id="rK" style="color:var(--terra)">Kitchen</span><button class="x" id="rX" type="button" aria-label="Close story">×</button></div>
+  <div class="im"><img id="rImg" src="/newsamples/img/casa-lumen/table-limoncello.webp" alt="" width="600" height="900"></div>
+  <article><div class="meta" id="rM"></div><h2 id="rH"></h2><div class="body" id="rB"></div><p class="sig" id="rS"></p>
+    <div class="nx"><span class="k" style="color:var(--ink2)">Next story</span><button type="button" id="rN"></button></div></article>
+</aside>
+</main>
+
+<footer data-dark>
+  <div class="fbg" aria-hidden="true"></div>
+  <div class="fin">
+    <div class="fcols">
+      <div><h2 class="sec-h">See you on the <em>terrace.</em></h2></div>
+      <div><h5>The house</h5><p><a href="casa-lumen">Home</a><br><a href="casa-lumen-rooms">Rooms</a><br><a href="casa-lumen-dining">La Tavola</a><br><a href="casa-lumen-experiences">Experiences</a><br><a href="casa-lumen-village">The village</a><br><a href="casa-lumen-journal">Journal</a><br><a href="casa-lumen-book">Book a room</a></p></div>
+      <div><h5>Find us</h5><p>Via del Sole 14<br>84010 Marina di Lumen (SA)<br>Italy</p></div>
+      <div><h5>Talk to us</h5><p><a href="mailto:ciao@casalumen.example">ciao@casalumen.example</a><br>Front desk 07:00 to 23:00</p></div>
+      <div><h5>Getting here</h5><p>Naples airport 75 min by car<br>Ferry to Amalfi, then our boat</p></div>
+    </div>
+    <div class="wordmark"><span id="wordmark">Casa <em>Lumen</em></span></div>
+    <div class="fbase"><span>Casa Lumen is a fictional hotel made for a design demo.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<script src="/assets/smooth.js"></script>
+<script>
+const CL = (() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+const measures = [], frames = [];
+let vw = innerWidth, vh = innerHeight, raf = 0;
+const S = { $, $$, reduce, clamp, absTop, get vw() { return vw; }, get vh() { return vh; },
+onMeasure: f => measures.push(f), onFrame: f => frames.push(f), kick };
+/* nav: light over dark sections, solid once scrolled */
+const nav = $('#nav'); let dark = [], nl = null, ns = null;
+function renderNav(y) {
+if (nav.classList.contains('open')) return;
+const p = y + 34, l = dark.some(([a, b]) => p >= a && p < b);
+if (l !== nl) { nl = l; nav.classList.toggle('light', l); }
+const s = y > 30; if (s !== ns) { ns = s; nav.classList.toggle('solid', s); }
+}
+/* mobile menu */
+const bg = $('#burger'), mn = $('#mnav');
+const setMenu = on => { bg.setAttribute('aria-expanded', on); bg.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+mn.classList.toggle('on', on); nav.classList.toggle('open', on); document.body.classList.toggle('lock', on);
+if (on) nav.classList.remove('light'); else { nl = null; renderNav(scrollY); } };
+bg.addEventListener('click', () => setMenu(bg.getAttribute('aria-expanded') !== 'true'));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+$$('a', mn).forEach(a => a.addEventListener('click', () => setMenu(false)));
+/* parallax on images/panels only */
+const pars = $$('[data-par]').map(el => ({ el, k: +el.dataset.par, c: 0 }));
+/* footer wordmark fit */
+const wm = $('#wordmark');
+function measure() {
+vw = innerWidth; if (Math.abs(innerHeight - vh) > 120 || !vh) vh = innerHeight;
+dark = $$('[data-dark]').map(el => [absTop(el), absTop(el) + el.offsetHeight]);
+pars.forEach(o => { o.el.style.transform = ''; o.c = absTop(o.el) + o.el.offsetHeight / 2; });
+wm.style.fontSize = '100px'; const w = wm.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(wm.parentNode.parentNode).paddingLeft) || 20;
+wm.style.fontSize = Math.min(100 * (vw - 2 * pad) * .94 / w, 300) + 'px';
+measures.forEach(f => f());
+nl = null; kick();
+}
+function frame() {
+raf = 0; const y = scrollY;
+renderNav(y);
+if (!reduce) for (const o of pars) { const d = o.c - (y + vh / 2); if (Math.abs(d) < vh * 1.4) o.el.style.transform = `translate3d(0,${(d * o.k * -1).toFixed(1)}px,0)`; }
+frames.forEach(f => f(y));
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+addEventListener('scroll', kick, { passive: true });
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 80); }).observe(document.body);
+if (document.fonts) document.fonts.ready.then(measure);
+/* images and panels rise in once (never text) */
+if (!reduce && 'IntersectionObserver' in window) {
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach(el => { el.classList.add('pre'); io.observe(el); });
+}
+requestAnimationFrame(() => document.body.classList.add('go'));
+setTimeout(measure, 0);
+return S;
+})();
+
+(() => {
+const { $, $$, reduce, onFrame, kick } = CL;
+/* the fan opens wider as you scroll */
+const fcs = $$('.fc').map(el => ({ el, k: +el.dataset.k }));
+if (!reduce) onFrame(y => { if (y < innerHeight * 1.2) fcs.forEach(o => o.el.style.transform = `translate3d(${(y * o.k * 1.6).toFixed(1)}px,${(-y * .12).toFixed(1)}px,0) rotate(${(y * o.k * .03).toFixed(2)}deg)`); });
+/* stories */
+const I = '/newsamples/img/casa-lumen/';
+const S = [
+['Kitchen', 'Limoncello is a February job', '12 Feb', 4, 'table-limoncello.webp', 600, 900, '50% 50%', 'The hotel is shut, the terrace is wet and the lemons are ready. Six days, four hundred lemons and a lot of peeling.',
+['Everyone thinks limoncello is a summer thing. It is a winter one. The sfusato lemons on our terraces are at their best in February, when the skins are thick and the oil comes off on your fingers, and the house is closed so the kitchen is ours.',
+'We peel four hundred lemons by hand, only the yellow, never the white, which makes it bitter. The peel sits in pure alcohol for six days in the cold room, in big glass jars that my grandmother bought in Salerno in 1961. Then sugar, water, patience and a funnel.',
+'What you drink on your last night was made that week. If you are here in spring, ask for the tasting: this year\'s next to last year\'s. Last year\'s is better. It always is.'], 'Chiara'],
+['Coast', 'Golden hour, minute by minute', '30 Aug', 3, 'day-gold.webp', 1600, 1200, '50% 50%', 'From the west terrace in late August, the light does something new every five minutes. We wrote it down.',
+['19:05. The cliff behind the house goes from white to cream. Nobody notices yet; everyone is still in the water.', '19:25. The houses below turn apricot, then terracotta. The first spritz goes out. The swifts come over the roofs in a pack, screaming.', '19:40. Capri goes violet. Positano, round the headland, lights its first windows. The sea flattens out like someone ironed it.', '19:53. The sun touches the horizon and the whole terrace goes quiet for about forty seconds. Then someone asks what is for dinner.'], 'Marco, front desk'],
+['Coast', 'Ninety-four steps, counted twice', '3 Jul', 2, 'day-swim.webp', 1600, 1202, '35% 50%', 'How the stairs to the swimming rock were cut, and why there are ninety-four and not a hundred.',
+['My great-grandfather cut the first steps in 1931 so he could get to his boat without going round by the harbour. He stopped at ninety-four because the rock underneath turned hard and he ran out of patience.', 'They were rebuilt in 1987 after a winter storm took the bottom twelve. We count them every spring when we paint the handrail. It is still ninety-four. Children always get ninety-three or ninety-six.', 'Going down takes three minutes. Coming back up after a swim takes about six, and is the reason the lemon granita is waiting at the top.'], 'Luca'],
+['House', 'Why the tiles over the Limone beds are blue', '18 May', 3, 'room-limone.webp', 1300, 867, '15% 35%', 'A wall of maiolica, a family in Vietri and a decision made by Nonna Teresa in 1968 that nobody has dared to change.',
+['In 1968 my grandmother went to Vietri sul Mare to buy six tiles for a kitchen splashback and came back with nine hundred. The family who painted them, the Solimenes, still make ours.', 'She wanted the garden rooms to feel like the sea even though they look at lemons. So: blue and white over every bed, a pattern of waves and leaves, each tile slightly different because each was painted by hand.', 'If one cracks we drive to Vietri with the broken one wrapped in a towel. They match it by eye. You can paint your own there too: ask us.'], 'Chiara'],
+['Kitchen', 'Acqua pazza, the way Chiara makes it', '9 Jun', 4, 'table-pergola.webp', 1600, 1068, '65% 55%', 'Fish in crazy water: the simplest thing on the menu and the one guests ask for the recipe of most.',
+['You need one whole fish of about a kilo, very fresh. Pezzogna if you can, but orata is fine. Ask the fisherman to clean it and leave the head on.', 'In a wide pan: olive oil, two cloves of garlic, a handful of datterini cut in half, a spoon of capers, a little chilli. Two minutes, then the fish, then water to come half way up it. That is the crazy water.', 'Lid on, low heat, twenty minutes. Spoon the water over it now and then. Parsley at the end, bread for the juice, a glass of Falanghina. Nothing else. Do not add anything else.'], 'Chiara'],
+['Coast', 'Reading the sea from the terrace', '21 Sep', 2, 'hero.webp', 1600, 1000, '50% 70%', 'Will the boat go out tomorrow? Giuseppe knows by eight in the evening. Here is how.',
+['Look at Capri. If you can see the houses on it, tomorrow will be clear and probably still. If it has vanished, the libeccio is coming from the south west and the boat stays in.', 'Look at the water under the rock. Flat and glassy at sunset means a calm morning. Little white lines out past the headland mean the wind has already turned.', 'Or ask Giuseppe at the bar at eight. He will tell you, and then he will tell you again in the morning, and he is right about nine times in ten.'], 'Marco, front desk'],
+['House', 'What to pack, and what to leave', '2 Apr', 2, 'room-azzurra.webp', 900, 1350, '50% 55%', 'Shoes for steps, something for the evening breeze, and a list of things we already have so you do not have to bring them.',
+['Bring: flat shoes with grip for the village steps, a swimsuit you do not mind on rock, a light jumper for the terrace after ten, and a book for the window seat.', 'Leave at home: beach towels, a hairdryer, an adapter (there is one in every room), an umbrella (we have twenty), and anything you would hate to carry up ninety-four steps.', 'We will carry your bags from the road. We will not carry your third suitcase from the road with a smile. We will carry it, though.'], 'Luca'],
+];
+let filter = 'all', cur = 0;
+function draw() {
+const vis = S.map((s, i) => [s, i]).filter(([s]) => filter === 'all' || s[0] === filter);
+const [f, ...rest] = vis;
+const card = ([s, i], big) => big
+? `<article class="feat"><div class="im"><img src="${I + s[4]}" alt="${s[1]}" width="${s[5]}" height="${s[6]}" loading="lazy" style="object-position:${s[7]}"></div><div><div class="meta"><b>${s[0]}</b><span>${s[2]}</span><span>${s[3]} min read</span></div><h3>${s[1]}</h3><p>${s[8]}</p><button class="rd" type="button" data-i="${i}">Read the story <span aria-hidden="true">→</span></button></div></article>`
+: `<button class="sc" type="button" data-i="${i}"><div class="im"><img src="${I + s[4]}" alt="${s[1]}" width="${s[5]}" height="${s[6]}" loading="lazy" style="object-position:${s[7]}"></div><div class="meta"><b>${s[0]}</b><span>${s[2]}</span><span>${s[3]} min</span></div><h3>${s[1]}</h3><p>${s[8]}</p></button>`;
+$('#stories').innerHTML = card(f, true) + `<div class="grid">${rest.map(r => card(r)).join('')}</div>`;
+$$('#stories [data-i]').forEach(b => b.onclick = () => open(+b.dataset.i));
+kick();
+}
+$$('#jf button').forEach(b => b.onclick = () => { filter = b.dataset.f; $$('#jf button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+draw();
+const rd = $('#reader'), sc = $('#scrim'); let last = null;
+function fill(i) {
+cur = i; const s = S[i];
+$('#rK').textContent = s[0]; $('#rImg').src = I + s[4]; $('#rImg').alt = s[1]; $('#rImg').width = s[5]; $('#rImg').height = s[6]; $('#rImg').style.objectPosition = s[7];
+$('#rM').innerHTML = `<span>${s[2]}</span><span>${s[3]} min read</span>`; $('#rH').textContent = s[1];
+$('#rB').innerHTML = ''; s[9].forEach(t => { const p = document.createElement('p'); p.textContent = t; $('#rB').appendChild(p); });
+$('#rS').textContent = '· ' + s[10]; $('#rN').textContent = S[(i + 1) % S.length][1] + ' →'; rd.scrollTop = 0;
+}
+function open(i) { last = document.activeElement; fill(i); rd.classList.add('on'); sc.classList.add('on'); rd.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); setTimeout(() => $('#rX').focus(), 50); }
+function close() { rd.classList.remove('on'); sc.classList.remove('on'); rd.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); if (last) last.focus(); }
+$('#rX').onclick = close; sc.onclick = close; addEventListener('keydown', e => { if (e.key === 'Escape' && rd.classList.contains('on')) close(); });
+$$('[data-open]').forEach(b => b.onclick = () => open(+b.dataset.open));
+$('#rN').onclick = () => fill((cur + 1) % S.length);
+/* the year */
+const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SEA = [15, 14, 14, 15, 18, 22, 25, 26, 24, 21, 18, 16], AIR = [13, 13, 15, 18, 22, 26, 29, 30, 27, 23, 18, 14];
+const SUN = ['16:55', '17:30', '18:05', '19:40', '20:10', '20:30', '20:28', '20:00', '19:15', '18:20', '16:50', '16:40'], RAIN = [10, 9, 8, 8, 6, 3, 2, 3, 6, 8, 11, 11];
+const TXT = ['We are closed. The sea is grey-green and wild, and the village belongs to the people who live in it.', 'Closed to guests. The lemons are ready, so this is limoncello month in the kitchen.', 'Closed. We repaint the shutters and the handrail on the steps, and count them again.', 'We open on the 1st. Wisteria on the pergola, the first brave swimmers, rates at their lowest.', 'Settimana del Limone in the village. Warm days, cool nights, the sea just about swimmable by the end.', 'Long light, the San Pietro procession on the 29th, the swimming rock busy before breakfast.', 'High summer. The sea is at its best and the terrace at its fullest. Book dinner when you book the room.', 'Hottest month. Ferragosto fireworks on the 15th. Siesta is not optional.', 'Our favourite month: the water still warm, the light softer, the village quieter. Pesce azzurro at the end.', 'Golden and slow, with the odd storm. The vines are picked in Tramonti; ask about the vineyard lunch.', 'Last weeks of the season. We close on the 30th with a long lunch for the village.', 'Closed. Christmas lights on the harbour and the presepe in San Pietro, if you are passing.'];
+const OPEN = m => m >= 3 && m <= 10, ST = m => !OPEN(m) ? 'Closed' : (m >= 5 && m <= 8 ? 'Open · high season' : 'Open · shoulder season');
+const bars = $('#bars'), MIN = 10, MAX = 28; let mo = 6;
+[26, 22, 18, 14].forEach(v => bars.insertAdjacentHTML('beforeend', `<div class="gl" style="bottom:${(v - MIN) / (MAX - MIN) * 100}%"><span>${v}</span></div>`));
+SEA.forEach((v, m) => { const h = (v - MIN) / (MAX - MIN) * 100; bars.insertAdjacentHTML('beforeend', `<div class="bar${OPEN(m) ? '' : ' cl'}" role="option" tabindex="${m === mo ? 0 : -1}" aria-label="${MO[m]}, sea ${v} degrees" data-m="${m}"><i style="height:${h}%;transition-delay:${m * 40}ms"></i><b style="bottom:calc(${h}% + 8px)">${v}°</b></div>`); });
+$('#mos').innerHTML = MO.map(m => `<span>${m.slice(0, 3)}</span>`).join('');
+const bl = $$('.bar');
+function selM(m) {
+mo = (m + 12) % 12; bl.forEach((b, i) => { b.classList.toggle('on', i === mo); b.setAttribute('aria-selected', i === mo); b.tabIndex = i === mo ? 0 : -1; });
+$('#moN').innerHTML = MO[mo]; $('#moS').textContent = ST(mo);
+$('#moSea').textContent = SEA[mo] + ' °C'; $('#moAir').textContent = AIR[mo] + ' °C'; $('#moSun').textContent = SUN[mo]; $('#moRain').textContent = RAIN[mo]; $('#moT').textContent = TXT[mo];
+}
+bl.forEach(b => { b.onclick = () => selM(+b.dataset.m); b.onmouseenter = () => selM(+b.dataset.m); });
+bars.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selM(mo + (e.key === 'ArrowRight' ? 1 : -1)); bl[mo].focus(); } });
+$('#moP').onclick = () => selM(mo - 1); $('#moX').onclick = () => selM(mo + 1);
+selM(new Date().getMonth());
+if (reduce) bars.classList.remove('pre'); else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { bars.classList.remove('pre'); o.disconnect(); } }), { threshold: .4 }).observe(bars);
+/* newsletter */
+$('#nl').onsubmit = e => { e.preventDefault(); const v = $('#nle').value.trim(); $('#nlm').textContent = /.+@.+\..+/.test(v) ? 'Thank you. In a real stay, the first letter would arrive with the autumn. (Demo: nothing was sent.)' : 'That email does not look quite right. Try again?'; };
+})();
+</script>
+</body>
+</html>

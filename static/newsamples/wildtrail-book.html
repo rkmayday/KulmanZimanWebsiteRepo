@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a place · Wildtrail</title>
+<meta name="description" content="Hold a place on a Wildtrail expedition in five steps: route, departure, your party, extras and details. A live price with the deposit and balance dates, and nothing to pay for seven days.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110D'/%3E%3Cpath d='M8 48 26 18l9 14 6-8 15 24z' fill='none' stroke='%23EEF2F3' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='24' r='4' fill='%23FF5B14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/wildtrail/x-patagonia.webp">
+<style>
+:root{
+  --earth:#14110D; --earth2:#1D1914; --earth3:#2A241C; --rock:#4A4036; --glacier:#EEF2F3; --mist:#A7AFB1; --dim:#7D8183;
+  --orange:#FF5B14; --orange2:#FF7A38; --line:rgba(238,242,243,.14);
+  --disp:'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif; --body:'Barlow', 'Helvetica Neue', Arial, sans-serif; --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --vh:1vh; --pad:clamp(18px, 4vw, 56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--earth);color:var(--glacier);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.o,.or{color:var(--orange)}
+.label{display:flex;align-items:center;gap:12px;color:var(--mist)}
+.label:before{content:"";width:24px;height:2px;background:var(--orange)}
+.topo-bg{position:absolute;inset:0;background:url(/newsamples/img/wildtrail/topo.webp) center/cover;opacity:.08;pointer-events:none}
+.h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(44px,5.4vw,96px);line-height:1;margin-top:16px}
+.lede{color:var(--mist);max-width:46ch}
+.sec{position:relative;padding:clamp(90px,11vw,160px) var(--pad)}
+.shd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+@media (max-width:899px){.shd{grid-template-columns:1fr;gap:16px}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);
+  background:linear-gradient(180deg,rgba(20,17,13,.78),rgba(20,17,13,0))}
+.nav:before{content:"";position:absolute;inset:0;background:rgba(20,17,13,.96);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .35s}
+.nav.solid:before{transform:none}
+.nav > *{position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.brand svg{width:30px;height:22px}
+.nl{display:flex;gap:clamp(16px,2vw,30px);list-style:none}
+.nl a{position:relative;display:block;padding:6px 0;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);transition:color .25s;white-space:nowrap}
+.nl a:hover,.nl a[aria-current]{color:var(--glacier)}
+.nl a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nl a[aria-current]:after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  background:var(--orange);color:#140B05;font-weight:500;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .25s,transform .25s}
+.btn:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--glacier);box-shadow:inset 0 0 0 1px rgba(238,242,243,.4);clip-path:none}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--glacier)}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.mbtn{display:none;width:44px;height:40px;position:relative;box-shadow:inset 0 0 0 1px rgba(238,242,243,.35)}
+.mbtn i{position:absolute;left:12px;right:12px;height:2px;background:var(--glacier);transition:transform .3s}
+.mbtn i:first-child{top:15px}.mbtn i:last-child{top:23px}
+.mbtn[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.mbtn[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--earth);padding:96px var(--pad) 28px;display:flex;flex-direction:column;justify-content:space-between;
+  transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;overflow:auto}
+.mnav.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mnav ul{list-style:none;position:relative}
+.mnav li{border-bottom:1px solid var(--line)}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:10px 0;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:clamp(34px,9.4vw,52px);line-height:1.05;text-transform:uppercase}
+.mnav li a .mono{color:var(--dim);font-size:11px;width:22px}
+.mnav li a[aria-current]{color:var(--orange)}
+.mfoot{position:relative;color:var(--mist);margin-top:24px;line-height:1.8}
+.mfoot a{color:var(--glacier)}
+@media (max-width:1079px){.nl{display:none}.mbtn{display:block}}
+@media (max-width:899px){.nav .btn{height:40px;padding:0 14px;font-size:11px}}
+@media (min-width:1080px){.mnav{display:none}}
+
+/* page hero shared */
+.phero{position:relative;height:calc(var(--vh)*100);min-height:560px;overflow:clip;background:var(--earth)}
+.phero .hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px)}
+.ph1{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(58px,9.6vw,172px);line-height:1;letter-spacing:0;margin:14px 0 18px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--glacier)}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--orange)}
+.hsub{max-width:46ch;color:rgba(238,242,243,.88);font-size:17.5px}
+@media (max-width:699px){.phero{min-height:600px}.ph1{font-size:clamp(50px,15.4vw,76px)}.hsub{font-size:15.5px}}
+
+/* image frames that settle in view (transform only) */
+.fr{overflow:hidden;position:relative;background:var(--earth3)}
+.fr img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.fr.in img{transform:none}
+
+/* forms */
+.fld{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fld input,.fld select,.fld textarea{height:48px;background:transparent;border:0;border-bottom:1px solid rgba(238,242,243,.3);font-family:var(--body);font-size:17px;color:var(--glacier);text-transform:none;letter-spacing:0;border-radius:0;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fld textarea{height:96px;padding-top:12px;resize:vertical}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A7AFB1' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.fld select option{background:var(--earth);color:var(--glacier)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--orange)}
+.chip{height:38px;padding:0 14px;border:1px solid rgba(238,242,243,.28);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.chip:hover{border-color:var(--glacier)}
+.chip[aria-pressed="true"],.chip.on{background:var(--glacier);color:var(--earth);border-color:var(--glacier)}
+.diff{display:inline-flex;gap:4px;vertical-align:middle}
+.diff i{width:16px;height:7px;background:rgba(238,242,243,.2)}
+.diff i.on{background:var(--orange)}
+
+/* FOOTER */
+footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(238,242,243,.1);position:relative;overflow:clip}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative}
+.fgrid h5{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.fgrid p,.fgrid a{font-size:15px;color:var(--mist);text-decoration:none;line-height:1.75}
+.fgrid a:hover{color:var(--orange)}
+.fword{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:0;white-space:nowrap;margin:clamp(60px,9vw,130px) 0 16px;position:relative}
+.fword span{display:inline-block}
+.fword .o{color:var(--orange)}
+.fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(238,242,243,.12);padding-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--dim);position:relative}
+.fbase a{color:var(--dim);text-decoration:none}
+.fbase a:hover{color:var(--glacier)}
+@media (max-width:699px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fr img{transform:none}}
+/* HERO: the window opens onto the Paine massif */
+.phero{height:calc(var(--vh)*82);min-height:540px}
+.win{position:absolute;inset:0;overflow:hidden;animation:win 1.6s cubic-bezier(.7,0,.2,1) both}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:wimg 1.6s cubic-bezier(.7,0,.2,1) both}
+@keyframes win{from{transform:scale(.42,.3)}to{transform:none}}
+@keyframes wimg{from{transform:scale(2.4,3.33)}to{transform:none}}
+.bsh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,13,.95) 0%,rgba(20,17,13,.5) 38%,rgba(20,17,13,0) 64%),linear-gradient(180deg,rgba(20,17,13,.5),rgba(20,17,13,0) 22%)}
+.crn{position:absolute;width:26px;height:26px;border:0 solid var(--orange);animation:crn 1.6s cubic-bezier(.7,0,.2,1) both}
+.crn.a{left:var(--pad);top:84px;border-width:2px 0 0 2px;--tx:30vw;--ty:28vh}.crn.b{right:var(--pad);top:84px;border-width:2px 2px 0 0;--tx:-30vw;--ty:28vh}
+.crn.c{left:var(--pad);bottom:24px;border-width:0 0 2px 2px;--tx:30vw;--ty:-28vh}.crn.d{right:var(--pad);bottom:24px;border-width:0 2px 2px 0;--tx:-30vw;--ty:-28vh}
+@keyframes crn{from{transform:translate(var(--tx),var(--ty))}to{transform:none}}
+.steps-h{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.steps-h span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;background:rgba(20,17,13,.7);border-top:2px solid rgba(238,242,243,.3)}
+.steps-h span:first-child{border-color:var(--orange)}
+.phero .hcopy{bottom:56px}
+@media (max-width:699px){.steps-h{display:none}.crn.c,.crn.d{bottom:16px}.phero .hcopy{bottom:44px}}
+
+/* booking */
+#booking{padding-top:clamp(60px,7vw,100px)}
+.bk{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:28px}
+.prog button{text-align:left;padding:10px 0 0;border-top:3px solid rgba(238,242,243,.15);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);position:relative}
+.prog button:before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prog button.done:before,.prog button.cur:before{transform:none}
+.prog button.cur{color:var(--glacier)}
+.prog button.done{color:var(--mist)}
+.prog button:disabled{cursor:default}
+.step{display:none}
+.step.on{display:block}
+.step h3{font-family:var(--disp);font-weight:700;font-size:clamp(36px,3.6vw,56px);text-transform:uppercase;line-height:1}
+.step h3 span{color:var(--orange)}
+.step > p{color:var(--mist);margin:10px 0 24px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);background:var(--earth2);transition:border-color .2s,background .2s}
+.rc img{width:96px;height:72px;object-fit:cover}
+.rc b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;text-transform:uppercase;line-height:1.05}
+.rc span{font-family:var(--mono);font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:.04em}
+.rc:hover{border-color:rgba(238,242,243,.45)}
+.rc[aria-pressed="true"]{border-color:var(--orange);background:rgba(255,91,20,.1)}
+.deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.dc{text-align:left;padding:14px;border:1px solid var(--line);background:var(--earth2);transition:border-color .2s,background .2s}
+.dc b{display:block;font-family:var(--disp);font-weight:700;font-size:26px;text-transform:uppercase;line-height:1.05}
+.dc span{display:block;font-family:var(--mono);font-size:11px;color:var(--mist);margin-top:4px}
+.dc em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--orange);margin-top:8px;text-transform:uppercase}
+.dc[aria-pressed="true"]{border-color:var(--orange);background:rgba(255,91,20,.1)}
+.dc:disabled{opacity:.45;cursor:not-allowed}
+.dc:disabled em{color:var(--dim)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row > div:first-child b{display:block;font-family:var(--disp);font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.1}
+.row > div:first-child span{color:var(--mist);font-size:14.5px}
+.stepper{display:flex;align-items:center;border:1px solid rgba(238,242,243,.3)}
+.stepper button{width:46px;height:46px;font-size:22px;transition:background .2s}
+.stepper button:hover{background:rgba(238,242,243,.08)}
+.stepper output{width:50px;text-align:center;font-family:var(--disp);font-weight:700;font-size:28px}
+.seg2{display:flex;gap:6px;flex-wrap:wrap}
+.xtra{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.xtra i{flex:0 0 24px;height:24px;border:1.5px solid rgba(238,242,243,.45);position:relative;transition:background .2s,border-color .2s}
+.xtra i:after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #140B05;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .2s}
+.xtra[aria-pressed="true"] i{background:var(--orange);border-color:var(--orange)}
+.xtra[aria-pressed="true"] i:after{transform:rotate(45deg) scale(1)}
+.xtra div{flex:1}
+.xtra b{display:block;font-family:var(--disp);font-weight:700;font-size:23px;text-transform:uppercase;line-height:1.1}
+.xtra span{color:var(--mist);font-size:14.5px}
+.xtra em{font-style:normal;font-family:var(--mono);font-size:12px;white-space:nowrap}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fgrid2 .full{grid-column:1/-1}
+.err{color:var(--orange2);font-family:var(--mono);font-size:12px;margin-top:14px;min-height:18px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nav2 .btn{height:52px}
+@media (max-width:699px){.routes{grid-template-columns:1fr}.fgrid2{grid-template-columns:1fr}.prog button{font-size:9px;letter-spacing:0}.row{flex-wrap:wrap}}
+
+/* summary */
+.sum{position:sticky;top:92px;background:var(--earth2);border-top:2px solid var(--orange)}
+.sum .fr{aspect-ratio:16/8}
+.sin{padding:clamp(18px,2.4vw,28px)}
+.sin .mono{color:var(--orange)}
+.sin h4{font-family:var(--disp);font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;margin:6px 0 4px}
+.sin .when{color:var(--mist);font-size:15px}
+.lines{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines li span:last-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.tot b{font-family:var(--disp);font-weight:800;font-size:48px;line-height:1}
+.pay{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-top:1px solid var(--line)}
+.pay div{padding:12px 0}
+.pay div + div{padding-left:14px;border-left:1px solid var(--line)}
+.pay dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.pay dd{font-family:var(--disp);font-weight:600;font-size:22px}
+.pay dd small{display:block;font-family:var(--mono);font-size:11px;color:var(--mist);font-weight:400}
+@media (max-width:899px){.bk{grid-template-columns:1fr}.sum{position:relative;top:auto;order:-1}}
+
+/* confirmation */
+.done{display:none;border-top:2px solid var(--orange);padding-top:26px}
+.done.show{display:block}
+.done .ref{font-family:var(--mono);font-size:14px;color:var(--orange);letter-spacing:.08em}
+.done h3{font-family:var(--disp);font-weight:700;font-size:clamp(44px,4.6vw,72px);text-transform:uppercase;line-height:1;margin:10px 0 14px}
+.done p{color:var(--mist);max-width:54ch}
+.tl2{list-style:none;margin-top:24px;border-left:2px solid var(--orange);padding-left:20px}
+.tl2 li{padding:8px 0;position:relative}
+.tl2 li:before{content:"";position:absolute;left:-27px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--earth);border:2px solid var(--orange)}
+.tl2 b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--glacier);text-transform:uppercase;display:block}
+.tl2 span{color:var(--mist);font-size:15px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="wildtrail" aria-label="Wildtrail, home">
+    <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 21 11 4l5 8 3-4 10 13" fill="none" stroke="#EEF2F3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.4" fill="#FF5B14"/></svg>
+    Wildtrail
+  </a>
+  <ul class="nl"><li><a href="wildtrail">Home</a></li><li><a href="wildtrail-expeditions">Expeditions</a></li><li><a href="wildtrail-dates">Dates</a></li><li><a href="wildtrail-grades">Grades</a></li><li><a href="wildtrail-story">Our story</a></li><li><a href="wildtrail-prepare">Before you go</a></li></ul>
+  <div class="nr"><a class="btn" href="wildtrail-book" aria-current="page">Book <span class="ar">→</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button></div>
+</nav>
+<div class="mnav" id="mnav">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <ul><li><a href="wildtrail"><span class="mono">01</span>Home</a></li><li><a href="wildtrail-expeditions"><span class="mono">02</span>Expeditions</a></li><li><a href="wildtrail-dates"><span class="mono">03</span>Dates</a></li><li><a href="wildtrail-grades"><span class="mono">04</span>Grades</a></li><li><a href="wildtrail-story"><span class="mono">05</span>Our story</a></li><li><a href="wildtrail-prepare"><span class="mono">06</span>Before you go</a></li><li><a href="wildtrail-book" aria-current="page"><span class="mono">07</span>Book a place</a></li></ul>
+  <p class="mono mfoot">Hafnarstræti 9, Reykjavík<br><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a></p>
+</div>
+<main id="top">
+<section class="phero" aria-label="Book a place">
+  <div class="win"><img src="/newsamples/img/wildtrail/x-patagonia.webp" alt="The horns of the Paine massif lit orange at sunrise" fetchpriority="high"></div>
+  <div class="bsh"></div>
+  <i class="crn a" aria-hidden="true"></i><i class="crn b" aria-hidden="true"></i><i class="crn c" aria-hidden="true"></i><i class="crn d" aria-hidden="true"></i>
+  <div class="hcopy">
+    <div class="eyebrow mono">Book a place · nothing to pay for 7 days</div>
+    <h1 class="ph1">Hold your place<br><span class="o">in five steps.</span></h1>
+    <p class="hsub">Choose a route and a date, tell us who is coming, and we keep the places for a week while you sort out flights. A guide calls you within two working days.</p>
+    <div class="steps-h" aria-hidden="true"><span>01 Route</span><span>02 Date</span><span>03 Party</span><span>04 Extras</span><span>05 Details</span></div>
+  </div>
+</section>
+
+<section class="sec" id="booking">
+  <div class="bk">
+    <form id="bform" novalidate>
+      <div class="prog" id="prog"></div>
+      <div class="step" data-s="0"><h3>Pick a <span>route.</span></h3><p>All eight, with their lowest price per person. Not sure? The <a href="wildtrail-grades#check" style="color:var(--orange)">fitness check</a> takes two minutes.</p><div class="routes" id="routes"></div></div>
+      <div class="step" data-s="1"><h3>Pick a <span>date.</span></h3><p id="depP">Grey dates are full; you can join their waitlist on the <a href="wildtrail-dates" style="color:var(--orange)">dates page</a>.</p><div class="deps" id="deps"></div></div>
+      <div class="step" data-s="2"><h3>Who is <span>coming?</span></h3><p>Shared rooms are twin, with another traveller of the same sex if you come alone.</p>
+        <div class="row"><div><b>Travellers</b><span id="maxN">Up to 10</span></div><div class="stepper"><button type="button" id="nMinus" aria-label="One fewer">−</button><output id="nOut">2</output><button type="button" id="nPlus" aria-label="One more">+</button></div></div>
+        <div class="row"><div><b>Rooms</b><span>Own room or tent is US$390 per person</span></div><div class="seg2" id="room"><button type="button" class="chip" aria-pressed="true" data-v="0">Share</button><button type="button" class="chip" aria-pressed="false" data-v="1">Own room</button></div></div>
+        <div class="row"><div><b>Experience</b><span>Helps the guide plan the first day</span></div><div class="seg2" id="exp"><button type="button" class="chip" aria-pressed="false">First trek</button><button type="button" class="chip" aria-pressed="true">Some</button><button type="button" class="chip" aria-pressed="false">Lots</button></div></div>
+      </div>
+      <div class="step" data-s="3"><h3>Any <span>extras?</span></h3><p>All optional, all per person, all changeable until the balance is due.</p><div id="extras"></div></div>
+      <div class="step" data-s="4"><h3>Your <span>details.</span></h3><p>The lead traveller. We ask for everyone else's details after the hold.</p>
+        <div class="fgrid2"><label class="fld">Full name<input name="n" autocomplete="name" placeholder="As on your passport"></label><label class="fld">Email<input name="e" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="fld">Phone<input name="p" type="tel" autocomplete="tel" placeholder="+44 7700 900000"></label><label class="fld">Country<input name="c" autocomplete="country-name" placeholder="Where you fly from"></label>
+        <label class="fld full">Anything we should know<textarea name="x" placeholder="Allergies, a knee that complains downhill, a birthday on the trip"></textarea></label></div>
+        <p style="color:var(--dim);font-size:13px;margin-top:16px">Demo form: nothing is sent anywhere.</p></div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <div class="nav2"><button type="button" class="btn ghost" id="back">← Back</button><button type="submit" class="btn" id="next">Continue <span class="ar">→</span></button></div>
+      <div class="done" id="done" aria-live="polite"></div>
+    </form>
+    <aside class="sum" id="sum" aria-live="polite"></aside>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="topo-bg" aria-hidden="true" style="opacity:.06"></div>
+  <div class="fgrid">
+    <div><h5>Base</h5><p>Wildtrail Expeditions<br>Hafnarstræti 9, 101 Reykjavík<br>Iceland</p></div>
+    <div><h5>Talk to a guide</h5><p><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a><br>Mon to Fri, 09:00 to 17:00 GMT</p></div>
+    <div><h5>Expeditions</h5><p><a href="wildtrail-expeditions#patagonia">Patagonia</a><br><a href="wildtrail-expeditions#iceland">Iceland</a><br><a href="wildtrail-expeditions#namibia">Namibia</a><br><a href="wildtrail-expeditions#himalaya">Himalaya</a></p></div>
+    <div><h5>Plan</h5><p><a href="wildtrail-dates">2027 dates</a><br><a href="wildtrail-grades">Grades and fitness</a><br><a href="wildtrail-story">Our story</a><br><a href="wildtrail-prepare">Before you go</a><br><a href="wildtrail-book">Book a place</a></p></div>
+  </div>
+  <div class="fword"><span id="fword">Wild<span class="o">trail</span></span></div>
+  <div class="fbase"><span>Wildtrail is a fictional company made for a design demo.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+(() => {
+  const root = document.documentElement; let lw = -1;
+  const vhset = () => { if (innerWidth !== lw) { lw = innerWidth; root.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  vhset(); addEventListener('resize', vhset);
+  const nv = $('.nav'); let sol = null; const sc = () => { const s = scrollY > 80; if (s !== sol) { sol = s; nv.classList.toggle('solid', s); } }; sc(); addEventListener('scroll', sc, { passive: true });
+  /* mobile menu */
+  const mb = $('.mbtn'), mn = $('#mnav');
+  const set = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mn.classList.toggle('open', o); document.body.classList.toggle('locked', o); };
+  mb.addEventListener('click', () => set(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+  /* footer word fits the width (measured on resize only) */
+  const fw = $('#fword');
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(fw.closest('footer')).paddingLeft); fw.style.fontSize = Math.min(100 * (innerWidth - 2 * pad) / w, 400) + 'px'; };
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(fit, 80); }).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(fit);
+  /* photo frames settle when they come into view */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  window.watchFr = el => REDUCE ? el.classList.add('in') : io.observe(el);
+  $$('.fr').forEach(watchFr);
+})();
+
+const TRIPS = [
+  { id: 'o-circuit', r: 'Patagonia', t: 'The O Circuit, Torres del Paine', d: 9, g: 4, n: 10, p: 4850, m: [11, 12, 1, 2, 3], alt: 1241, hi: 'John Gardner Pass', stay: 'Camps and refugios', img: 'x-patagonia', pos: '50% 38%', s: 'The full loop round the Paine massif, over John Gardner Pass and down beside the Grey glacier. 118 km, nine camps, one spare day.' },
+  { id: 'w-trek', r: 'Patagonia', t: 'The W and Grey ice', d: 6, g: 2, n: 10, p: 3200, m: [10, 11, 12, 1, 2, 3, 4], alt: 870, hi: 'Base Torres lookout', stay: 'Refugios', img: 'r-torres', pos: '40% 40%', s: 'The three great valleys of the park in six days, with a morning on crampons on the Grey glacier. Beds every night.' },
+  { id: 'vatnajokull', r: 'Iceland', t: 'Vatnajökull ice traverse', d: 7, g: 3, n: 8, p: 3900, m: [6, 7, 8, 9], alt: 1110, hi: 'Grímsfjall hut', stay: 'Glacier huts', img: 'x-iceland', pos: '50% 60%', s: 'Crampons on for five days across Europe\'s largest ice cap, roped in teams of four, sleeping in huts at the edge of the ice.' },
+  { id: 'skaftafell', r: 'Iceland', t: 'Skaftafell to the lagoon', d: 6, g: 2, n: 10, p: 2950, m: [6, 7, 8, 9], alt: 1126, hi: 'Kristínartindar', stay: 'Guesthouses', img: 'x-lagoon', pos: '50% 55%', s: 'Day walks off a single base under the ice cap: outlet glaciers, black beaches, and a boat among the bergs of Jökulsárlón.' },
+  { id: 'skeleton-coast', r: 'Namibia', t: 'Skeleton Coast to Sossusvlei', d: 10, g: 2, n: 10, p: 5400, m: [4, 5, 6, 7, 8, 9, 10], alt: 325, hi: 'Big Daddy dune', stay: 'Fly camps', img: 'x-deadvlei', pos: '55% 50%', s: 'Shipwreck coast, the Namib\'s oldest dunes and a night under a sky with no light for two hundred kilometres.' },
+  { id: 'naukluft', r: 'Namibia', t: 'Naukluft and the red dunes', d: 8, g: 3, n: 10, p: 3750, m: [5, 6, 7, 8, 9], alt: 1960, hi: 'Naukluft plateau', stay: 'Fly camps', img: 'x-namibia', pos: '45% 50%', s: 'Four days on foot through the Naukluft kloofs with water carried by the support truck, then dawn on the dunes at Sossusvlei.' },
+  { id: 'ama-dablam', r: 'Himalaya', t: 'Ama Dablam base camp', d: 16, g: 5, n: 10, p: 4250, m: [3, 4, 5, 10, 11], alt: 4600, hi: 'Base camp', stay: 'Teahouses and camp', img: 'x-himalaya', pos: '55% 40%', s: 'Sixteen days up the Khumbu with time to acclimatise properly, ending under the most beautiful mountain in Nepal.' },
+  { id: 'annapurna', r: 'Himalaya', t: 'Annapurna Sanctuary', d: 12, g: 3, n: 10, p: 3350, m: [3, 4, 10, 11, 12], alt: 4130, hi: 'Annapurna base camp', stay: 'Teahouses', img: 'g-pack', pos: '50% 35%', s: 'Up the Modi Khola gorge through rhododendron forest into a ring of seven-thousand-metre peaks. Teahouse beds all the way.' }
+];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const usd = v => 'US$' + v.toLocaleString('en-US');
+const diffHTML = g => `<span class="diff" aria-label="Grade ${g} of 5">${[1, 2, 3, 4, 5].map(i => `<i${i <= g ? ' class="on"' : ''}></i>`).join('')}</span>`;
+const IMG = n => `/newsamples/img/wildtrail/${n}.webp`;
+// departures for the 2027 season: [trip, start date, places left]
+const DEPS = [['ama-dablam','2027-03-20',0],['annapurna','2027-03-13',8],['annapurna','2027-04-03',10],['skeleton-coast','2027-04-10',5],['ama-dablam','2027-04-17',4],
+  ['naukluft','2027-05-15',6],['skeleton-coast','2027-06-05',1],['skaftafell','2027-06-12',4],['vatnajokull','2027-06-19',0],['naukluft','2027-07-10',10],
+  ['vatnajokull','2027-07-17',2],['skaftafell','2027-07-24',9],['skeleton-coast','2027-08-07',8],['vatnajokull','2027-08-14',7],['skaftafell','2027-08-28',10],
+  ['vatnajokull','2027-09-04',8],['naukluft','2027-09-11',9],['skeleton-coast','2027-10-02',10],['ama-dablam','2027-10-09',7],['w-trek','2027-10-16',6],
+  ['annapurna','2027-10-23',5],['ama-dablam','2027-11-06',10],['o-circuit','2027-11-14',7],['w-trek','2027-11-27',3],['annapurna','2027-12-04',10],
+  ['o-circuit','2027-12-12',10],['o-circuit','2028-01-08',4],['w-trek','2028-01-22',9],['o-circuit','2028-02-05',6],['w-trek','2028-03-04',10],['o-circuit','2028-03-04',10]];
+const tripById = id => TRIPS.find(t => t.id === id);
+const fmtDate = (s, y) => { const d = new Date(s + 'T12:00:00Z'); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + (y ? ' ' + d.getUTCFullYear() : ''); };
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+(() => {
+  const EX = [['kit', 'Kit bundle', 'Sleeping bag, down jacket and poles, waiting at the meeting point', 180], ['night', 'Night before', 'A room at the meeting point so you start rested', 140], ['transfer', 'Airport pick-up', 'Met at arrivals, taken to the start', 60], ['photo', 'Photo day', 'A spare-day session with a guide who shoots for us', 90]];
+  const q = new URLSearchParams(location.search);
+  const S = { s: 0, trip: tripById(q.get('trip')) ? q.get('trip') : '', dep: q.get('dep') || '', n: Math.min(10, Math.max(1, +q.get('private') || 2)), room: 0, ex: new Set(), max: 10 };
+  if (S.trip && !DEPS.some(d => d[0] === S.trip && d[1] === S.dep && d[2] > 0)) S.dep = '';
+  if (S.trip) S.s = S.dep ? 2 : 1;
+  const L = ['Route', 'Date', 'Party', 'Extras', 'Details'];
+  $('#prog').innerHTML = L.map((l, i) => `<button type="button" data-i="${i}">0${i + 1} ${l}</button>`).join('');
+  $$('#prog button').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i <= reach()) go(i); });
+  const reach = () => !S.trip ? 0 : !S.dep ? 1 : 4;
+
+  $('#routes').innerHTML = TRIPS.map(t => `<button type="button" class="rc" data-id="${t.id}" aria-pressed="false"><img src="${IMG(t.img)}" alt="" loading="lazy" width="1600" height="1067" style="object-position:${t.pos}"><div><b>${t.t}</b><span>${t.r} · ${t.d} days · G${t.g} · ${usd(t.p)}</span></div></button>`).join('');
+  $$('.rc').forEach(b => b.onclick = () => { if (S.trip !== b.dataset.id) { S.trip = b.dataset.id; S.dep = ''; } paint(); });
+  function deps() {
+    const ds = DEPS.filter(d => d[0] === S.trip).sort((a, b) => a[1] < b[1] ? -1 : 1);
+    $('#deps').innerHTML = ds.map(([, d, l]) => { const t = tripById(S.trip); return `<button type="button" class="dc" data-d="${d}" aria-pressed="${d === S.dep}"${l ? '' : ' disabled'}><b>${fmtDate(d)}</b><span>to ${fmtDate(addDays(d, t.d - 1), 1)}</span><em>${l ? (l <= 3 ? l + ' left' : l + ' places open') : 'Full'}</em></button>`; }).join('');
+    $$('.dc').forEach(b => b.onclick = () => { S.dep = b.dataset.d; paint(); });
+  }
+  $('#extras').innerHTML = EX.map(([k, n, s, p]) => `<button type="button" class="xtra" data-k="${k}" aria-pressed="false"><i></i><div><b>${n}</b><span>${s}</span></div><em>+${usd(p)} pp</em></button>`).join('');
+  $$('.xtra').forEach(b => b.onclick = () => { const k = b.dataset.k; S.ex.has(k) ? S.ex.delete(k) : S.ex.add(k); paint(); });
+  $('#nMinus').onclick = () => { S.n = Math.max(1, S.n - 1); paint(); };
+  $('#nPlus').onclick = () => { S.n = Math.min(S.max, S.n + 1); paint(); };
+  $$('#room .chip').forEach(b => b.onclick = () => { S.room = +b.dataset.v; paint(); });
+  $$('#exp .chip').forEach(b => b.onclick = () => $$('#exp .chip').forEach(x => x.setAttribute('aria-pressed', x === b)));
+
+  function price() {
+    const t = tripById(S.trip); if (!t) return null;
+    const lines = [[`${t.t.split(',')[0]} × ${S.n}`, t.p * S.n]];
+    if (S.room) lines.push([`Own room × ${S.n}`, 390 * S.n]);
+    EX.forEach(([k, n, , p]) => { if (S.ex.has(k)) lines.push([`${n} × ${S.n}`, p * S.n]); });
+    const tot = lines.reduce((s, l) => s + l[1], 0);
+    return { t, lines, tot, dep: Math.round(tot * .2) };
+  }
+  function summary() {
+    const P = price();
+    if (!P) { $('#sum').innerHTML = `<div class="fr in"><img src="${IMG('topo')}" alt="" style="opacity:.3"></div><div class="sin"><div class="mono">Your expedition</div><h4>Nothing chosen yet</h4><p class="when">Pick a route to see the price build up here.</p></div>`; return; }
+    const { t, lines, tot, dep } = P, bal = S.dep ? fmtDate(addDays(S.dep, -60), 1) : 'date to come';
+    $('#sum').innerHTML = `<div class="fr in"><img src="${IMG(t.img)}" alt="" style="object-position:${t.pos}"></div><div class="sin"><div class="mono">${t.r} · Grade ${t.g}</div><h4>${t.t}</h4>
+      <p class="when">${S.dep ? `${fmtDate(S.dep)} to ${fmtDate(addDays(S.dep, t.d - 1), 1)} · ${t.d} days` : 'Choose a departure'}</p>
+      <ul class="lines">${lines.map(([a, b]) => `<li><span>${a}</span><span>${usd(b)}</span></li>`).join('')}</ul>
+      <div class="tot"><span class="mono" style="color:var(--mist)">Total</span><b>${usd(tot)}</b></div>
+      <dl class="pay"><div><dt>Deposit, 20%</dt><dd>${usd(dep)}<small>after the 7-day hold</small></dd></div><div><dt>Balance</dt><dd>${usd(tot - dep)}<small>due ${bal}</small></dd></div></dl></div>`;
+  }
+  function paint() {
+    $$('.rc').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S.trip));
+    if (S.trip) { deps(); const d = DEPS.find(x => x[0] === S.trip && x[1] === S.dep); S.max = d ? d[2] : tripById(S.trip).n; S.n = Math.min(S.n, S.max); }
+    $('#maxN').textContent = `Up to ${S.max} on this departure`;
+    $('#nOut').textContent = S.n;
+    $$('#room .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === S.room));
+    $$('.xtra').forEach(b => b.setAttribute('aria-pressed', S.ex.has(b.dataset.k)));
+    $$('#prog button').forEach((b, i) => { b.className = i < S.s ? 'done' : i === S.s ? 'cur' : ''; b.disabled = i > reach(); });
+    $$('.step').forEach((el, i) => el.classList.toggle('on', i === S.s));
+    $('#back').style.visibility = S.s ? 'visible' : 'hidden';
+    $('#next').innerHTML = S.s === 4 ? 'Hold my place <span class="ar">→</span>' : 'Continue <span class="ar">→</span>';
+    $('#err').textContent = '';
+    summary();
+  }
+  function go(i) { S.s = i; paint(); const top = $('#booking').getBoundingClientRect().top + scrollY - 70; if (scrollY > top + 40) scrollTo({ top, behavior: REDUCE ? 'auto' : 'smooth' }); }
+  $('#back').onclick = () => go(Math.max(0, S.s - 1));
+  $('#bform').addEventListener('submit', e => {
+    e.preventDefault();
+    if (S.s === 0 && !S.trip) return $('#err').textContent = 'Pick a route to continue.';
+    if (S.s === 1 && !S.dep) return $('#err').textContent = 'Pick a departure date to continue.';
+    if (S.s < 4) return go(S.s + 1);
+    const f = e.target, name = f.n.value.trim(), mail = f.e.value.trim();
+    if (!name) return $('#err').textContent = 'We need the lead traveller\'s name.';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return $('#err').textContent = 'That email does not look right.';
+    const P = price(), ref = 'WT-27-' + String(Math.abs([...(name + S.dep)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) % 9000 + 1000), today = new Date().toISOString().slice(0, 10);
+    $$('.step,.nav2,#prog,#err').forEach(x => x.style.display = 'none');
+    $('#done').innerHTML = `<div class="ref">Hold reference ${ref}</div><h3>${S.n} place${S.n > 1 ? 's' : ''} held, <span class="o">${name.split(' ')[0]}.</span></h3>
+      <p>${P.t.t}, leaving ${fmtDate(S.dep, 1)}. In a real booking a confirmation would be on its way to ${mail.replace(/</g, '&lt;')}. Nothing is sent from this demo.</p>
+      <ol class="tl2"><li><b>Within 2 working days</b><span>Your guide calls to talk through fitness, kit and flights.</span></li><li><b>By ${fmtDate(addDays(today, 7), 1)}</b><span>Pay the ${usd(P.dep)} deposit to confirm, or let the hold lapse. No cost either way.</span></li>
+      <li><b>${fmtDate(addDays(S.dep, -60), 1)}</b><span>Balance of ${usd(P.tot - P.dep)} due.</span></li><li><b>${fmtDate(S.dep, 1)}</b><span>Meet your group. The weather day is already in the plan.</span></li></ol>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="wildtrail-prepare">Before you go <span class="ar">→</span></a><a class="btn ghost" href="wildtrail-grades#train">Training plan</a></div>`;
+    $('#done').classList.add('show');
+    go(4);
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

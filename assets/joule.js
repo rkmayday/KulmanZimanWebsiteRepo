@@ -268,6 +268,13 @@
   const stateAt = y => {
     if (reduce || !A) return K.hero;
     if (y < A.stop) { const p = parseFloat(stage.style.getPropertyValue('--p')) || 0; return lerpS(K.hero, K.focus, sm(p / .7)); }
+    // phones (Dec 9): after the stop the can scrolls up and away with the headline, instead of standing still while the
+    // text slid up through it; it comes back in for the first "why" card
+    if (narrow()) { const out = Math.min(A.stop + Hc * .8, (A.stop + A.b[0]) / 2 + Hc * .2), d = Math.min(y, out) - A.stop;
+      if (y < out) return { ...K.focus, fy: K.focus.fy + d / Hc };
+      const pts = [[out, { ...K.focus, fy: K.focus.fy + (out - A.stop) / Hc }], ...A.b.map((v, i) => [v, K.ben[i]]), [A.s, K.stmt], [A.l, K.line]];
+      for (let i = 0; i < pts.length - 1; i++) if (y < pts[i + 1][0]) return lerpS(pts[i][1], pts[i + 1][1], sm((y - pts[i][0]) / (pts[i + 1][0] - pts[i][0])));
+      return K.line; }
     const pts = [[A.stop, K.focus], ...A.b.map((v, i) => [v, K.ben[i]]), [A.s, K.stmt], [A.l, K.line]];
     for (let i = 0; i < pts.length - 1; i++) if (y < pts[i + 1][0]) return lerpS(pts[i][1], pts[i + 1][1], sm((y - pts[i][0]) / (pts[i + 1][0] - pts[i][0])));
     return K.line;

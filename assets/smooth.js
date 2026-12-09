@@ -21,69 +21,45 @@
     // mission/packages stage. Instead, a swipe down toward one of those stops is taken over: the page glides to the stop at a
     // set pace (long enough for the animation to finish), then stops there. The next swipe scrolls on as normal, and
     // scrolling back up is never taken over.
+    // Dec 9 (Ryder: "each demo is super glitchy on mobile, mainly the top"): the old way let the flick fly past a demo's
+    // stop and then yanked the page back to it (a visible jump). Now every stop works like the home page: a swipe down
+    // toward a stop close below is taken over and the page glides to it at a set pace, then stops. Scrolling up is never taken over.
     const homeStop = el => !!el.closest('.kz-stage, #ps');
-    if (document.querySelector('.kz-stage, #ps')) {
-      const homeStops = () => { const out = [];
-        for (const el of document.querySelectorAll('.kz-stage, #ps')) { if (el.__refreshStop) el.__refreshStop();
+    if (!document.querySelector('[data-stop-y], [data-stops], .stage[data-stop], .kz-stage, #ps')) return;
+    const homeStops = () => { const out = [];
+      for (const el of document.querySelectorAll('[data-stop-y], [data-stops]')) { if (el.__refreshStop) el.__refreshStop();
+        if (homeStop(el)) {
           // reach: how close (in screen heights) a swipe has to start for it to be taken over
           if (el.dataset.stopY) out.push({ k: 'intro', y: +el.dataset.stopY, d: 1900, reach: 1.7 });                              // the ZS intro
-          if (el.dataset.stops) el.dataset.stops.split(',').forEach((v, i) => out.push({ k: 'ps' + i, y: +v, d: i ? 1500 : 800, reach: i ? 1.7 : 1 })); }   // mission, then packages
-        return out.filter(o => o.y > 0).sort((a, b) => a.y - b.y); };
-      let gliding = false, taken = false, sx = 0, sy = 0, decided = false;
-      // the stop is re-measured every frame: the sections above it change height as the intro plays, which moves it
-      const glide = (from, key, dur) => {
-        gliding = true; const t0 = performance.now();
-        const st = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-          const s = homeStops().find(o => o.k === key), to = s ? s.y : from;
-          scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
-          if (k < 1) requestAnimationFrame(st); else setTimeout(() => { gliding = false; }, 150); };
-        requestAnimationFrame(st);
-      };
-      addEventListener('touchstart', e => { const p = e.touches[0]; sx = p.clientX; sy = p.clientY; decided = false; taken = false; }, { passive: true });
-      addEventListener('touchmove', e => {
-        if (gliding || taken) { if (e.cancelable) e.preventDefault(); return; }   // hold the page still while it glides, and for the rest of that swipe
-        if (decided || e.touches.length > 1) return;
-        const p = e.touches[0], dy = p.clientY - sy, dx = p.clientX - sx;
-        if (Math.abs(dy) < 6 || Math.abs(dx) > Math.abs(dy)) return;
-        decided = true;
-        if (dy > 0 || getComputedStyle(document.body).overflow === 'hidden') return;   // scrolling up, or a menu is open: leave it
-        const y = scrollY, next = homeStops().find(o => o.y > y + 4);
-        if (!next || next.y - y > innerHeight * next.reach) return;          // nothing close below: a normal scroll
-        if (!e.cancelable) return;                                          // the browser is already scrolling: leave it
-        e.preventDefault(); taken = true;
-        glide(y, next.k, next.d);
-      }, { passive: false });
-    }
-    if (![...document.querySelectorAll('[data-stop-y], [data-stops], .stage[data-stop]')].some(el => !homeStop(el))) return;
-    const root = document.documentElement;
-    const touchStops = () => { const out = [];
-      for (const el of document.querySelectorAll('[data-stop-y], [data-stops]')) { if (homeStop(el)) continue;
-        if (el.__refreshStop) el.__refreshStop();
-        if (el.dataset.stopY) out.push({ y: +el.dataset.stopY, up: !!el.dataset.stopUp });
-        if (el.dataset.stops) el.dataset.stops.split(',').forEach(v => out.push({ y: +v, up: true })); }
+          if (el.dataset.stops) el.dataset.stops.split(',').forEach((v, i) => out.push({ k: 'ps' + i, y: +v, d: i ? 1500 : 800, reach: i ? 1.7 : 1 }));   // mission, then packages
+        } else if (el.dataset.stopY) out.push({ k: 'demo' + out.length, y: +el.dataset.stopY, d: 0, reach: 1.6 });   // a demo's opening
+      }
       return out.filter(o => o.y > 0).sort((a, b) => a.y - b.y); };
-    let y0 = 0, touching = false, target = null, stopping = false;
-    addEventListener('touchstart', () => { touching = true; y0 = scrollY; target = null; }, { passive: true });
-    const lift = () => {
-      touching = false;
-      // the first stop this flick would cross: the next one down, or (if it allows it) the next one up
-      const list = touchStops(), down = list.find(o => o.y > y0 + 4), up = [...list].reverse().find(o => o.up && o.y < y0 - 4);
-      target = { down: down ? down.y : null, up: up ? up.y : null };
-      check();
+    let gliding = false, taken = false, sx = 0, sy = 0, decided = false;
+    // the stop is re-measured every frame: the sections above it change height as the intro plays, which moves it
+    const glide = (from, key, dur) => {
+      gliding = true; const t0 = performance.now();
+      const st = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        const s = homeStops().find(o => o.k === key), to = s ? s.y : from;
+        scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+        if (k < 1) requestAnimationFrame(st); else setTimeout(() => { gliding = false; }, 150); };
+      requestAnimationFrame(st);
     };
-    addEventListener('touchend', lift, { passive: true }); addEventListener('touchcancel', lift, { passive: true });
-    const stopAt = y => {
-      target = null; stopping = true;
-      root.style.overflow = 'hidden';              // ends the momentum
-      scrollTo({ top: y, behavior: 'instant' });   // straight to the stop (never the page's smooth scrolling)
-      setTimeout(() => { root.style.overflow = ''; scrollTo({ top: y, behavior: 'instant' }); stopping = false; }, 120);
-    };
-    const check = () => {
-      if (!target || touching || stopping) return;
-      if (target.down !== null && scrollY >= target.down) stopAt(target.down);
-      else if (target.up !== null && scrollY <= target.up) stopAt(target.up);
-    };
-    addEventListener('scroll', check, { passive: true });
+    addEventListener('touchstart', e => { const p = e.touches[0]; sx = p.clientX; sy = p.clientY; decided = false; taken = false; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (gliding || taken) { if (e.cancelable) e.preventDefault(); return; }   // hold the page still while it glides, and for the rest of that swipe
+      if (decided || e.touches.length > 1) return;
+      const p = e.touches[0], dy = p.clientY - sy, dx = p.clientX - sx;
+      if (Math.abs(dy) < 6 || Math.abs(dx) > Math.abs(dy)) return;
+      decided = true;
+      if (dy > 0 || getComputedStyle(document.body).overflow === 'hidden' || getComputedStyle(document.documentElement).overflow === 'hidden') return;   // scrolling up, or a menu is open: leave it
+      const y = scrollY, next = homeStops().find(o => o.y > y + 4);
+      if (!next || next.y - y > innerHeight * next.reach) return;          // nothing close below: a normal scroll
+      if (!e.cancelable) return;                                          // the browser is already scrolling: leave it
+      e.preventDefault(); taken = true;
+      // a demo's glide takes longer the further it has to go, so the opening can be seen (0.9s to 1.8s)
+      glide(y, next.k, next.d || Math.max(900, Math.min(1800, (next.y - y) / innerHeight * 1300)));
+    }, { passive: false });
     return;
   }
 

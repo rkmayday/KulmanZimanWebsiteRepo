@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journal, Halden Arkitekter, Oslo</title>
+<meta name="description" content="Notes from the drawing table on light, weather and joints, and a daylight instrument for every Halden site from Lista to Bodø.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f0eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1f0eb'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M20 18v28M44 18v28M20 32h24' stroke='%23141414' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23ff4d00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/halden/end.webp">
+<style>
+:root{--paper:#f1f0eb;--paper2:#e7e6df;--ink:#141414;--ink2:#55554f;--line:rgba(20,20,20,.16);--line2:rgba(20,20,20,.08);--sig:#ff4d00;--dark:#1b1b1a;--dark2:#262624;--vh:1vh;--pad:28px;--nav:56px;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"Archivo",system-ui,sans-serif;--ez:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--sig);color:#fff}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45}
+.sig{color:var(--sig)}
+section{position:relative}
+.wrap{padding:0 calc(var(--pad) + 14px)}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:56px}
+.shead .mono{color:var(--ink2)}
+.shead .mono:nth-child(1){grid-column:1/4}.shead .mono:nth-child(2){grid-column:4/9}.shead .mono:nth-child(3){grid-column:9/13;text-align:right}
+.dk .shead,.shead.dk{border-color:rgba(241,240,235,.5)}
+.dk .shead .mono,.shead.dk .mono{color:rgba(241,240,235,.55)}
+.h2{font-size:clamp(40px,4.8vw,80px);font-weight:700;font-stretch:108%;line-height:1.0}
+h1 em,.h2 em,h3 em{font-style:normal;color:var(--sig)}
+.sheet-frame{position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;z-index:3}
+.sheet-frame::before,.sheet-frame::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--ink)}
+.sheet-frame::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.sheet-frame::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:13px 18px;border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--sig);border-color:var(--sig)}
+.chip{border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip sup{font-size:9px;margin-left:3px;color:var(--sig)}
+.arr{display:inline-block;width:16px;height:16px;position:relative;flex:none}
+.arr::before{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:currentColor}
+.arr::after{content:"";position:absolute;right:0;top:3px;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:2px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.tag.live{color:var(--sig)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;padding:0 calc(var(--pad) + 14px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid,.nav.mopen{background:rgba(241,240,235,.96);border-color:var(--line)}
+.nav .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+.nav .brand small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.nav .sheet{display:flex;gap:14px;align-items:center;justify-self:center;white-space:nowrap}
+.nav .sheet b{font-weight:500;color:var(--ink)}
+.nav .sheet i{display:inline-block;width:7px;height:7px;background:var(--sig);border-radius:50%}
+.nav ul{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.nav ul a{position:relative;padding:6px 0;white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ez)}
+.nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav ul a[aria-current="page"]::after{transform:scaleX(1);background:var(--sig);height:2px}
+.nav .cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:7px 12px !important;border-radius:2px;transition:background .3s,color .3s}
+.nav .cta::after{display:none}
+.nav .cta:hover,.nav .cta[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav .cta i{width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.menu-btn{display:none;align-items:center;gap:10px;padding:8px 0 8px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.menu-btn i{position:relative;width:20px;height:9px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .4s var(--ez)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.mopen .menu-btn i::before{transform:translateY(3.75px) rotate(45deg)}
+.mopen .menu-btn i::after{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;background:var(--paper);padding:calc(var(--nav) + 18px) calc(var(--pad) + 14px) 24px;display:flex;flex-direction:column;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s var(--io),visibility 0s .6s}
+.menu.open{transform:none;visibility:visible;transition:transform .6s var(--io)}
+.menu ol{list-style:none;border-top:1px solid var(--ink)}
+.menu ol a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:clamp(28px,7.4vw,52px);font-weight:700;font-stretch:110%;line-height:1.08}
+.menu ol a .mono{color:var(--ink2)}
+.menu ol a[aria-current="page"]{color:var(--sig)}
+.menu ol a[aria-current="page"] .mono{color:var(--sig)}
+.menu .mfoot{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--ink2)}
+.menu .mfoot b{display:block;color:var(--ink);font-family:var(--sans);font-weight:550;font-size:15px;letter-spacing:0;text-transform:none;margin-top:4px}
+
+/* footer */
+.sfoot{background:var(--dark);color:var(--paper);padding:120px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px}
+.fcta{grid-column:1/8;display:inline-flex;align-items:flex-end;gap:24px;font-size:clamp(52px,8.6vw,148px);font-weight:800;font-stretch:112%;line-height:.98;align-self:start}
+.fcta em{font-style:normal;color:var(--sig)}
+.fcta .arr{width:clamp(34px,4vw,60px);height:clamp(34px,4vw,60px);margin-bottom:.12em;color:var(--sig);transition:transform .5s var(--ez)}
+.fcta .arr::before{top:50%;width:100%;height:3px}
+.fcta .arr::after{top:calc(50% - 30%);width:60%;height:60%;border-width:3px;transform:translateY(1.5px) rotate(45deg)}
+.fcta:hover .arr{transform:translateX(12px)}
+.findex{grid-column:9/13;list-style:none;border-top:1px solid rgba(241,240,235,.4)}
+.findex a{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(241,240,235,.14);color:rgba(241,240,235,.8);transition:color .3s}
+.findex a:hover{color:#fff}
+.findex a span:first-child{color:rgba(241,240,235,.45)}
+.findex a[aria-current="page"]{color:var(--sig)}
+.findex a .arr{width:12px;height:12px;opacity:.5}
+.findex a .arr::before{top:5px;width:12px}.findex a .arr::after{width:7px;height:7px;top:2px}
+.finfo{grid-column:1/8;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 20px;margin-top:64px;border-top:1px solid rgba(241,240,235,.25)}
+.finfo div{padding-top:16px}
+.finfo .mono{color:rgba(241,240,235,.5)}
+.finfo p,.finfo a{font-size:17px;line-height:1.45;margin-top:6px;display:block}
+.finfo a{text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:5px;text-decoration-thickness:2px}
+.foot{margin-top:110px;border-top:1px solid rgba(241,240,235,.18);padding:18px 0 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(241,240,235,.45)}
+.foot a.zs{color:rgba(241,240,235,.38);font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12px}
+.foot a.zs:hover{color:rgba(241,240,235,.75)}
+
+@media (max-width:1240px){.nav .sheet .ttl{display:none}}
+@media (max-width:1100px){.nav ul li:not(.c){display:none}.menu-btn{display:inline-flex}}
+@media (max-width:820px){
+  :root{--pad:16px;--nav:52px}
+  .nav{padding:0 16px;gap:12px}
+  .nav .brand small{display:none}
+  .nav .sheet{font-size:10px;gap:8px}
+  .nav>nav{display:none}
+  .sheet-frame{inset:8px}
+  .shead{grid-template-columns:1fr 1fr;margin-bottom:34px}
+  .shead .mono:nth-child(1){grid-column:1/2}.shead .mono:nth-child(2){display:none}.shead .mono:nth-child(3){grid-column:2/3}
+  .sfoot{padding-top:84px}
+  .fgrid{grid-template-columns:1fr}
+  .fcta,.findex,.finfo{grid-column:1/-1}
+  .fcta{font-size:min(15vw,74px)}
+  .findex{margin-top:48px}
+  .finfo{grid-template-columns:1fr;margin-top:40px;border:0}
+  .finfo div{border-top:1px solid rgba(241,240,235,.22);padding:14px 0 16px}
+  .foot{margin-top:50px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+/* hero: today's noon sun, measured */
+.jh{position:relative;min-height:calc(var(--vh) * 100);display:grid;grid-template-columns:7fr 5fr;gap:0 46px;padding:calc(var(--nav) + 38px) calc(var(--pad) + 14px) 34px}
+.jh .l{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:14px}
+.jh .l>.mono{display:flex;justify-content:space-between;color:var(--ink2)}
+.jh h1{font-size:clamp(48px,6.2vw,108px);font-weight:800;font-stretch:112%;line-height:.98;margin-top:38px}
+.dial{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end;margin-top:auto;padding-top:30px;border-bottom:1px solid var(--ink);padding-bottom:18px}
+.dial svg{width:clamp(200px,20vw,300px);height:auto;overflow:visible}
+.dial .arc{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dial .tk{stroke:var(--ink2);stroke-width:1}
+.dial .tt{font-family:var(--mono);font-size:9px;fill:var(--ink2)}
+.dial .ndl{transform-origin:150px 150px;transform:rotate(0deg);transition:transform 2s cubic-bezier(.16,1,.3,1) .4s}
+.dial .ndl line{stroke:var(--sig);stroke-width:2.5}
+.dial .ndl circle{fill:var(--sig)}
+.dial .sum{fill:none;stroke:var(--sig);stroke-width:1;stroke-dasharray:3 4}
+.dial .big{font-family:var(--mono);font-size:clamp(54px,5.4vw,92px);line-height:1;font-variant-numeric:tabular-nums}
+.dial .mono{color:var(--ink2);display:block;margin-top:10px;max-width:22em}
+.shaft{position:relative;overflow:hidden;background:#111;min-height:440px}
+.shaft img{width:100%;height:100%;object-fit:cover;animation:sh 2.4s var(--ez) both}
+@keyframes sh{from{transform:scale(1.12) translate3d(0,-3%,0)}to{transform:none}}
+.shaft .beam{position:absolute;top:-20%;bottom:-20%;left:-40%;width:38%;background:linear-gradient(90deg,transparent,rgba(255,250,235,.32),transparent);transform:translate3d(0,0,0) skewX(-18deg);animation:beam 2.6s cubic-bezier(.45,0,.2,1) .5s both}
+@keyframes beam{from{transform:translate3d(0,0,0) skewX(-18deg);opacity:1}to{transform:translate3d(420%,0,0) skewX(-18deg);opacity:0}}
+.shaft .mono{position:absolute;left:14px;bottom:12px;background:var(--paper);padding:4px 8px}
+
+/* daylight instrument */
+.dl{background:var(--dark);color:var(--paper);padding:120px 0}
+.dlh{display:grid;grid-template-columns:7fr 5fr;gap:0 40px;align-items:end;margin-bottom:40px}
+.dlh p{color:rgba(241,240,235,.7);font-size:17px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:16px 0;border-top:1px solid rgba(241,240,235,.35);border-bottom:1px solid rgba(241,240,235,.14)}
+.ctl .date{font-family:var(--mono);font-size:22px;min-width:7.5em}
+.ctl .qk{display:flex;gap:8px;flex-wrap:wrap}
+.dl .chip{border-color:rgba(241,240,235,.3)}
+.dl .chip:hover{border-color:var(--paper)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(241,240,235,.35)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(241,240,235,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;background:var(--sig);border:3px solid var(--dark);border-radius:50%}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--sig);border:3px solid var(--dark);border-radius:50%}
+.months{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--mono);font-size:10px;color:rgba(241,240,235,.45);margin-top:2px}
+.sites{list-style:none;margin-top:16px}
+.site{display:grid;grid-template-columns:230px 1fr 110px 130px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(241,240,235,.12)}
+.site b{font-size:19px;font-weight:600}
+.site b small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,240,235,.45)}
+.day{position:relative;height:18px;background:#121211}
+.day i{position:absolute;top:0;bottom:0;left:0;width:100%;background:linear-gradient(90deg,#ffb27a,var(--sig) 50%,#ffb27a);transform-origin:0 0;transition:transform .5s var(--ez)}
+.day::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(241,240,235,.4)}
+.site .h{font-family:var(--mono);font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.site .rs{font-family:var(--mono);font-size:12px;color:rgba(241,240,235,.6);text-align:right;font-variant-numeric:tabular-nums}
+
+/* notes */
+.nt{padding:140px 0 120px}
+.feat{display:grid;grid-template-columns:6fr 6fr;gap:0 46px;align-items:center;margin-bottom:80px}
+.feat .im{aspect-ratio:4/3;overflow:hidden}
+.feat .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ez)}
+.feat:hover .im img{transform:scale(1.04)}
+.feat .mono{color:var(--ink2)}
+.feat h2{font-size:clamp(32px,3.4vw,56px);font-weight:700;font-stretch:106%;line-height:1.04;margin:14px 0 16px}
+.feat p{font-size:17px;color:#2e2e2b;max-width:32em}
+.feat .btn{margin-top:22px}
+.nbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.notes{list-style:none;border-top:1px solid var(--ink)}
+.note{border-bottom:1px solid var(--line)}
+.note.hide{display:none}
+.note>button{width:100%;display:grid;grid-template-columns:110px 1fr 140px 90px 20px;gap:20px;align-items:baseline;padding:22px 0;text-align:left}
+.note .d,.note .t,.note .r{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.note .r{text-align:right}
+.note b{font-size:clamp(20px,1.8vw,28px);font-weight:620;line-height:1.15}
+.note .pm{position:relative;width:14px;height:14px;justify-self:end}
+.note .pm::before,.note .pm::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--ink);transition:transform .4s var(--ez)}
+.note .pm::after{transform:rotate(90deg)}
+.note.open .pm::after{transform:none}
+.note.open b{color:var(--sig)}
+.note .body{display:none;padding:0 0 30px 130px;max-width:860px}
+.note.open .body{display:block}
+.note .body p{font-size:17px;color:#2e2e2b;margin-top:12px;max-width:38em}
+.note .body p:first-child{margin-top:0}
+
+/* letter */
+.lt{background:var(--paper2);padding:110px 0}
+.ltg{display:grid;grid-template-columns:6fr 6fr;gap:0 46px;align-items:end}
+.ltg p{font-size:17px;color:var(--ink2);margin-top:16px;max-width:30em}
+.lform{display:grid;grid-template-columns:1fr auto;border-bottom:2px solid var(--ink)}
+.lform input{border:0;background:transparent;padding:16px 0;font-size:20px;outline:none;min-width:0}
+.lform .btn{border:0;border-radius:0}
+.lok{display:none;padding:18px 0;border-bottom:2px solid var(--sig);font-size:19px;font-weight:600}
+.lok.on{display:block}
+.lok span{color:var(--sig)}
+.lerr{font-family:var(--mono);font-size:11px;color:var(--sig);margin-top:8px;min-height:16px;letter-spacing:.06em}
+
+@media (max-width:1100px){.site{grid-template-columns:200px 1fr 90px}.site .rs{display:none}}
+@media (max-width:820px){
+  .jh{grid-template-columns:1fr;padding:calc(var(--nav) + 20px) 20px 24px;min-height:0}
+  .jh h1{font-size:min(12.4vw,56px);margin-top:22px}
+  .dial{gap:16px;padding-top:26px}
+  .dial svg{width:150px}
+  .dial .big{font-size:48px}
+  .dial .mono{font-size:10px}
+  .shaft{min-height:0;aspect-ratio:4/3.6;margin-top:24px}
+  .dl,.lt{padding:84px 0}
+  .dlh{grid-template-columns:1fr}
+  .dlh p{margin-top:16px}
+  .ctl{grid-template-columns:1fr;gap:10px}
+  .months span:nth-child(even){visibility:hidden}
+  .site{grid-template-columns:1fr 70px;gap:6px 12px}
+  .day{grid-column:1/-1;grid-row:2;height:12px}
+  .site .h{font-size:17px}
+  .nt{padding:84px 0}
+  .feat{grid-template-columns:1fr;margin-bottom:56px}
+  .feat .txt{margin-top:22px}
+  .nbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .note>button{grid-template-columns:1fr 20px;gap:6px 12px;padding:18px 0}
+  .note .d{grid-row:1}.note b{grid-row:2;grid-column:1}.note .t,.note .r{display:none}.note .pm{grid-row:1/3;grid-column:2;align-self:center}
+  .note .body{padding:0 0 24px}
+  .ltg{grid-template-columns:1fr}
+  .lform{margin-top:30px}
+  .lform input{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.shaft .beam{display:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="halden" aria-label="Halden Arkitekter, home">HALDEN <small>Arkitekter AS</small></a>
+  <div class="sheet mono" aria-hidden="true"><i></i><b id="sheetNo">F-001</b><span class="ttl" id="sheetTitle">Journal</span></div>
+  <nav aria-label="Main"><ul class="mono"><li><a href="halden-work">Work</a></li><li><a href="halden-brekke">Hus Brekke</a></li><li><a href="halden-studio">Studio</a></li><li><a href="halden-process">Process</a></li><li><a href="halden-journal" aria-current="page">Journal</a></li><li class="c"><a class="cta" href="halden-contact"><i></i>Start a project</a></li></ul></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bl">Menu</span><i></i></button>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <ol><li><a href="halden"><span class="mono">A-001</span>Home<span class="arr"></span></a></li><li><a href="halden-work"><span class="mono">B-001</span>Work<span class="arr"></span></a></li><li><a href="halden-brekke"><span class="mono">C-001</span>Hus Brekke<span class="arr"></span></a></li><li><a href="halden-studio"><span class="mono">D-001</span>Studio<span class="arr"></span></a></li><li><a href="halden-process"><span class="mono">E-001</span>Process<span class="arr"></span></a></li><li><a href="halden-journal" aria-current="page"><span class="mono">F-001</span>Journal<span class="arr"></span></a></li><li><a href="halden-contact"><span class="mono">G-001</span>Start a project<span class="arr"></span></a></li></ol>
+  <div class="mfoot mono"><div>Write<b>studio@halden-arkitekter.no</b></div><div>Visit<b>Hagegata 23, Oslo</b></div></div>
+</div>
+<main id="top">
+<section class="jh" data-sheet="F-001|Journal" aria-label="Journal">
+  <div class="sheet-frame"></div>
+  <div class="l">
+    <div class="mono"><span>F-001 / Journal</span><span>Four letters a year</span></div>
+    <h1>Notes on light, weather <em>and joints.</em></h1>
+    <div class="dial">
+      <svg viewBox="0 0 300 160" aria-hidden="true" id="dialSvg"></svg>
+      <div><div class="big" id="alt">7.2&deg;</div><span class="mono" id="altTxt">Noon sun over Oslo today. At midsummer it reaches 53.6&deg;.</span></div>
+    </div>
+  </div>
+  <div class="shaft" aria-hidden="true">
+    <img src="/newsamples/img/halden/end.webp" alt="" width="1000" height="1333" fetchpriority="high">
+    <span class="beam"></span>
+    <span class="mono">Light shaft, Vik Culture House</span>
+  </div>
+</section>
+
+<section class="dl dk" data-sheet="F-101|Daylight table">
+  <div class="wrap">
+    <div class="shead"><span class="mono">F-101 / Daylight table</span><span class="mono">Every site we build on</span><span class="mono">Drag the date</span></div>
+    <div class="dlh"><h2 class="h2">How much light a site gets<em>.</em></h2><p>The first thing we measure. A window in Bodø has to work through six weeks without sun and six weeks without night. Drag through the year.</p></div>
+    <div class="ctl">
+      <span class="date" id="dDate">9 Dec</span>
+      <div><input type="range" id="doy" min="1" max="365" value="343" aria-label="Day of the year"><div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+      <div class="qk"><button class="chip" data-d="today">Today</button><button class="chip" data-d="172">Midsummer</button><button class="chip" data-d="355">Midwinter</button></div>
+    </div>
+    <ul class="sites" id="sites"></ul>
+  </div>
+</section>
+
+<section class="nt" data-sheet="F-201|Notes">
+  <div class="wrap">
+    <div class="shead"><span class="mono">F-201 / Notes</span><span class="mono">Written at the table, read on site</span><span class="mono">Open one</span></div>
+    <article class="feat">
+      <div class="im"><img src="/newsamples/img/halden/s3.webp" alt="Concrete wall and a curved form in hard light" loading="lazy" width="1000" height="1000"></div>
+      <div class="txt"><span class="mono">Essay / 3 Nov 2026 / 7 min</span><h2>Board marks, and why we never sand them off<em class="sig">.</em></h2><p>A concrete wall remembers the wood it was cast against. We choose the boards the way other offices choose stone, and then we give them away.</p><button class="btn" data-open="0">Read the essay <span class="arr"></span></button></div>
+    </article>
+    <div class="nbar" role="group" aria-label="Filter notes" id="nbar">
+      <button class="chip" data-v="all" aria-pressed="true">All</button>
+      <button class="chip" data-v="Essay" aria-pressed="false">Essays</button>
+      <button class="chip" data-v="Site" aria-pressed="false">Site notes</button>
+      <button class="chip" data-v="Detail" aria-pressed="false">Details</button>
+      <button class="chip" data-v="Studio" aria-pressed="false">Studio</button>
+    </div>
+    <ul class="notes" id="notes"></ul>
+  </div>
+</section>
+
+<section class="lt" data-sheet="F-301|The letter">
+  <div class="wrap">
+    <div class="ltg">
+      <div><h2 class="h2">A letter from Tøyen<em>.</em></h2><p>Four times a year: one essay, one detail drawn at 1:5, and the date of the next open studio. Nothing else.</p></div>
+      <div>
+        <form class="lform" id="lform" novalidate><input type="email" id="lmail" placeholder="Your email address" aria-label="Email address" autocomplete="email"><button class="btn solid" type="submit">Subscribe <span class="arr"></span></button></form>
+        <div class="lok" id="lok" role="status"></div>
+        <div class="lerr" id="lerr" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sfoot" data-sheet="Z-001|Sheet index">
+  <div class="wrap">
+    <div class="shead dk"><span class="mono">Z-001 / Sheet index</span><span class="mono">Seven sheets, one practice</span><span class="mono">Reply within two working days</span></div>
+    <div class="fgrid">
+      <a class="fcta" href="halden-contact"><span>Bring us a site<em>.</em></span><span class="arr"></span></a>
+      <ol class="findex mono"><li><a href="halden"><span>A-001</span><span>Home</span><span class="arr"></span></a></li><li><a href="halden-work"><span>B-001</span><span>Work</span><span class="arr"></span></a></li><li><a href="halden-brekke"><span>C-001</span><span>Hus Brekke</span><span class="arr"></span></a></li><li><a href="halden-studio"><span>D-001</span><span>Studio</span><span class="arr"></span></a></li><li><a href="halden-process"><span>E-001</span><span>Process</span><span class="arr"></span></a></li><li><a href="halden-journal" aria-current="page"><span>F-001</span><span>Journal</span><span class="arr"></span></a></li><li><a href="halden-contact"><span>G-001</span><span>Contact</span><span class="arr"></span></a></li></ol>
+      <div class="finfo">
+        <div><span class="mono">Write</span><a href="mailto:studio@halden-arkitekter.no">studio@halden-arkitekter.no</a></div>
+        <div><span class="mono">Visit</span><p>Hagegata 23<br>0653 Oslo, Norway</p></div>
+        <div><span class="mono">Open studio</span><p>Thursdays 16:00 to 18:00</p></div>
+      </div>
+    </div>
+    <div class="foot mono"><span>Halden Arkitekter AS, Oslo. Sheet 6 of 7.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const H = (() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const root = document.documentElement; let vh = innerHeight, lastW = innerWidth;
+  const setVh = () => root.style.setProperty('--vh', (vh / 100) + 'px'); setVh();
+  const frames = [], measures = []; let q = false, lastSheet = '';
+  const nav = $('#nav'), btn = $('#menuBtn'), menu = $('#menu');
+  const setMenu = o => { menu.classList.toggle('open', o); nav.classList.toggle('mopen', o); btn.setAttribute('aria-expanded', o); $('.bl', btn).textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  const sheets = $$('[data-sheet]').map(el => ({ el, t: 0, v: el.dataset.sheet.split('|') }));
+  const sNo = $('#sheetNo'), sTi = $('#sheetTitle');
+  function measure() { if (innerWidth !== lastW) { lastW = innerWidth; vh = innerHeight; setVh(); } sheets.forEach(s => s.t = docTop(s.el)); measures.forEach(f => f(vh)); kick(); }
+  function kick() { if (!q) { q = true; requestAnimationFrame(frame); } }
+  function frame() {
+    q = false; const y = scrollY;
+    nav.classList.toggle('solid', y > 30);
+    let cur = sheets[0]; for (const s of sheets) if (y + vh * .4 >= s.t) cur = s;
+    if (cur && cur.v[0] !== lastSheet) { sNo.textContent = cur.v[0]; sTi.textContent = cur.v[1]; lastSheet = cur.v[0]; }
+    for (const f of frames) f(y, vh);
+  }
+  addEventListener('scroll', kick, { passive: true });
+  const start = () => { new ResizeObserver(measure).observe(document.body); if (document.fonts) document.fonts.ready.then(measure); addEventListener('load', measure); measure(); };
+  return { rm, $, $$, clamp, seg, ease, docTop, frames, measures, kick, start, get vh() { return vh; } };
+})();
+const { $, $$, rm, clamp } = H;
+const RAD = Math.PI / 180;
+const decl = n => 23.44 * Math.sin(2 * Math.PI * (284 + n) / 365);
+const doyOf = d => Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+
+/* dial: noon altitude over Oslo */
+(() => {
+  const n = doyOf(new Date()), alt = 90 - 59.91 + decl(n), sum = 90 - 59.91 + 23.44;
+  let s = '<path class="arc" d="M10 150 A140 140 0 0 1 290 150"/>';
+  for (let a = 0; a <= 90; a += 10) { const r = (180 - a) * RAD; s += `<line class="tk" x1="${150 + 140 * Math.cos(r)}" y1="${150 - 140 * Math.sin(r)}" x2="${150 + 128 * Math.cos(r)}" y2="${150 - 128 * Math.sin(r)}"/>`; if (a % 30 === 0) s += `<text class="tt" x="${150 + 112 * Math.cos(r) - 6}" y="${150 - 112 * Math.sin(r) + 3}">${a}&#176;</text>`; }
+  const sr = (180 - sum) * RAD;
+  s += `<line class="sum" x1="150" y1="150" x2="${150 + 140 * Math.cos(sr)}" y2="${150 - 140 * Math.sin(sr)}"/><line x1="0" y1="150" x2="300" y2="150" class="arc"/>`;
+  s += `<g class="ndl" id="ndl"><line x1="150" y1="150" x2="20" y2="150"/><circle cx="20" cy="150" r="6"/></g><circle cx="150" cy="150" r="4" fill="#141414"/>`;
+  $('#dialSvg').innerHTML = s;
+  $('#alt').textContent = alt.toFixed(1) + '°';
+  $('#altTxt').textContent = `Noon sun over Oslo today. At midsummer it reaches ${sum.toFixed(1)}°, at midwinter 6.7°.`;
+  const ndl = $('#ndl');
+  requestAnimationFrame(() => requestAnimationFrame(() => ndl.style.transform = `rotate(${alt.toFixed(1)}deg)`));
+})();
+
+/* daylight table */
+const SITES = [['Lista', 'House on the dunes', 58.10, 6.65], ['Oslo', 'The studio', 59.91, 10.77], ['Rjukan', 'Gaustad, in the valley', 59.88, 8.59], ['Vik i Sogn', 'Culture house', 61.09, 6.58], ['Stadlandet', 'Three houses', 62.15, 5.20], ['Bodø', 'Stair tower', 67.28, 14.40]];
+$('#sites').innerHTML = SITES.map(s => `<li class="site"><b>${s[0]}<small>${s[1]}, ${s[2].toFixed(1)}° N</small></b><span class="day"><i></i></span><span class="h">--</span><span class="rs">--</span></li>`).join('');
+const rows = $$('#sites .site');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const hm = h => { h = (h + 24) % 24; const H2 = Math.floor(h), M = Math.round((h - H2) * 60); return String(M === 60 ? H2 + 1 : H2).padStart(2, '0') + ':' + String(M % 60).padStart(2, '0'); };
+function day(n) {
+  const d = new Date(2026, 0, n); $('#dDate').textContent = d.getDate() + ' ' + MON[d.getMonth()];
+  const B = 2 * Math.PI * (n - 81) / 364, eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const dst = n >= 88 && n < 298 ? 2 : 1, dc = decl(n) * RAD;
+  SITES.forEach((s, i) => {
+    const lat = s[2] * RAD, cosH = (Math.sin(-0.833 * RAD) - Math.sin(lat) * Math.sin(dc)) / (Math.cos(lat) * Math.cos(dc));
+    const hrs = cosH >= 1 ? 0 : cosH <= -1 ? 24 : 2 * Math.acos(cosH) / RAD / 15;
+    const noon = 12 - (s[3] / 15) + dst - eot / 60;
+    const r = rows[i];
+    r.querySelector('i').style.transform = `translateX(${((1 - hrs / 24) / 2 * 100).toFixed(2)}%) scaleX(${(hrs / 24).toFixed(4)})`;
+    r.querySelector('.h').textContent = hrs === 0 ? 'Polar night' : hrs === 24 ? 'No night' : Math.floor(hrs) + 'h ' + String(Math.round((hrs % 1) * 60) % 60).padStart(2, '0');
+    r.querySelector('.rs').textContent = hrs === 0 || hrs === 24 ? (hrs ? 'Sun all night' : 'No sunrise') : hm(noon - hrs / 2) + ' to ' + hm(noon + hrs / 2);
+  });
+}
+const doy = $('#doy'); doy.value = doyOf(new Date()); doy.addEventListener('input', () => day(+doy.value));
+$$('.qk .chip').forEach(b => b.addEventListener('click', () => { doy.value = b.dataset.d === 'today' ? doyOf(new Date()) : b.dataset.d; day(+doy.value); }));
+day(+doy.value);
+
+/* notes */
+const N = [
+  ['3 Nov 2026', 'Essay', '7 min', 'Board marks, and why we never sand them off', ['A concrete wall remembers the wood it was cast against. Rough-sawn spruce leaves its grain, its knots and the small step where one board meets the next. Sand it and you have a grey wall. Leave it and you have a record of how it was made.', 'We order the boards for each wall ourselves, 120 mm wide, sawn the same week. They are used once. On Hus Brekke they went to the neighbour, who built a shed with them. The shed is the best building on the street.']],
+  ['14 Sep 2026', 'Site', '4 min', 'Bodø, week 61: the last flight of steps', ['The precast flights for the top of the tower arrived by sea on Tuesday. Wind at 14 m/s, so the crane waited until Thursday. Each flight weighs 6.2 tonnes and was set within 3 mm of the drawing.', 'From the top landing you can now see Landegode and the Lofoten wall on a clear day. We counted 184 steps. The public gets them in spring.']],
+  ['22 Jun 2026', 'Detail', '5 min', 'The eaves at 1:5, and the eleven ways they leak', ['Every roof edge we have drawn in seventeen years is pinned to one wall of the studio, at full size. Water does not read drawings, but it reliably finds the one joint that was described instead of drawn.', 'This letter is the drawing of the eaves on the Gaustad Visitor Centre, with the eleven places it could fail circled in red, and what we did about each one.']],
+  ['2 May 2026', 'Studio', '3 min', 'Why the table is nine metres long', ['We bought it in 2014, when we were six and the room we rented was eight metres long. It stood diagonally for two years.', 'One table means nobody has an office and every drawing is seen by everyone on the way to the coffee. It is the cheapest quality control we know.']],
+  ['17 Feb 2026', 'Essay', '8 min', 'Designing for six weeks without sun', ['In Bodø the sun does not rise from early December to early January. A window there is not a view, it is a lamp: what matters is how the low blue light of noon reaches into the room and how the room glows back at the street.', 'We now draw every northern project at noon on the darkest day first, and only then at midsummer.']],
+  ['30 Nov 2025', 'Site', '4 min', 'Lista, two winters on', ['We went back to the house on the dunes after its second winter. The charred pine on the west wall has gone silver at the bottom where the sand blasts it. It was meant to. The east wall is still black.', 'One door needed planing. The family asked us to leave the sand that blows in under it.']],
+];
+$('#notes').innerHTML = N.map((n, i) => `<li class="note" data-t="${n[1]}"><button aria-expanded="false"><span class="d">${n[0]}</span><b>${n[3]}</b><span class="t">${n[1] === 'Site' ? 'Site note' : n[1]}</span><span class="r">${n[2]}</span><span class="pm"></span></button><div class="body">${n[4].map(p => `<p>${p}</p>`).join('')}</div></li>`).join('');
+const notes = $$('#notes .note');
+const openN = (i, force) => { const el = notes[i], o = force || !el.classList.contains('open'); el.classList.toggle('open', o); el.firstChild.setAttribute('aria-expanded', o); };
+notes.forEach((el, i) => el.firstChild.addEventListener('click', () => openN(i)));
+$('[data-open]').addEventListener('click', () => { $$('#nbar .chip').forEach((x, k) => x.setAttribute('aria-pressed', k === 0)); notes.forEach(n => n.classList.remove('hide')); openN(0, true); notes[0].scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }); });
+$$('#nbar .chip').forEach(c => c.addEventListener('click', () => { $$('#nbar .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); notes.forEach(n => n.classList.toggle('hide', c.dataset.v !== 'all' && n.dataset.t !== c.dataset.v)); }));
+
+/* the letter */
+$('#lform').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('#lmail').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { $('#lerr').textContent = 'That address does not look right. Try again.'; return; }
+  $('#lerr').textContent = ''; $('#lform').style.display = 'none';
+  const ok = $('#lok'); ok.classList.add('on'); ok.innerHTML = `Done. The next letter goes to <span></span> in March.`; ok.querySelector('span').textContent = v;
+});
+H.start();
+})();
+</script>
+</body>
+</html>

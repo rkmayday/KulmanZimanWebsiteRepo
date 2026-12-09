@@ -240,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;overflow:hidden}
 .fword span{display:inline-block}
 .fword{font-family:var(--disp);text-transform:uppercase;line-height:1;white-space:nowrap;text-align:center;background:linear-gradient(180deg,var(--sun),var(--mag) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
-.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,241,224,.14);font-size:15px;color:rgba(255,241,224,.78)}
+.fcols{display:grid;gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,241,224,.14);font-size:15px;color:rgba(255,241,224,.78)}
 .fcols b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:10px;font-weight:400}
 .fcols a:hover{color:var(--cream)}
 .credit{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,241,224,.38)}
@@ -248,11 +248,9 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
 
 /* ---------- phone ---------- */
 @media (max-width: 860px){
-  .links{display:none}
   .tiers{grid-template-columns:1fr}
   .tier{min-height:0}
   .camp .wrap{grid-template-columns:1fr}
-  .fcols{grid-template-columns:1fr 1fr}
   .facts{grid-template-columns:1fr 1fr}
   .facts div:nth-child(2){border-right:0}
   .facts div:nth-child(3){padding-left:0}
@@ -303,7 +301,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   .count .sep{display:none}
   .count{gap:14px}
   .count b{font-size:64px}
-  .fcols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .fcols{gap:28px 18px}
 }
 @media (min-width: 700px){ .bar .row2{display:contents} }
 
@@ -314,20 +312,46 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   .scrollcue i{animation:none}
   *{transition:none!important}
 }
+
+.links{gap:24px}
+.links a{position:relative;padding:6px 0}
+.links a[aria-current]{opacity:1;color:var(--sun)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--mag))}
+.burger{display:none;position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.25)}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--cream);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger i:first-child{top:16px}.burger i:last-child{top:24px}
+.menu-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px var(--pad) 26px;background:linear-gradient(172deg,#12061f 0%,#2a0b48 50%,#5a1240 82%,#b8381e 118%);transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;overflow-y:auto}
+.menu-open .menu{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.menu-open{overflow:hidden}
+.mlinks a{display:flex;align-items:baseline;gap:14px;padding:5px 0;border-bottom:1px solid rgba(255,241,224,.12);font-family:var(--disp);font-size:clamp(34px,8.6vw,64px);line-height:1.1;text-transform:uppercase}
+.mlinks small{font-family:var(--mono);font-size:11px;color:var(--dim);width:2.4ch;flex:none}
+.mlinks em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:right}
+.mlinks a[aria-current]{color:var(--sun)}
+.mfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--dim);line-height:1.7}
+.fcols{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1279px){ #cday{display:none} }
+@media (max-width:1079px){ .links{display:none} .burger{display:block} .fcols{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:699px){ .fcols{grid-template-columns:1fr 1fr} .mlinks em{display:none} .nav-r{gap:8px} .nav .pill{padding:9px 13px} }
+@media (max-width:379px){ .clock{display:none} }
 </style>
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Solstice, back to top"><i></i>Solstice<span>&nbsp;2027</span></a>
-  <nav class="links" aria-label="Sections">
-    <a href="#lineup">Lineup</a><a href="#schedule">Set times</a><a href="#tickets">Tickets</a><a href="#camp">Camp &amp; travel</a>
-  </nav>
+  <a class="brand" href="#top" aria-label="Solstice, home"><i></i>Solstice<span>&nbsp;2027</span></a>
+  <nav class="links" aria-label="Pages"><a href="solstice-lineup">Lineup</a><a href="solstice-tickets">Tickets</a><a href="solstice-camp">Camp</a><a href="solstice-travel">Travel</a><a href="solstice-map">Site map</a><a href="solstice-info">Info</a></nav>
   <div class="nav-r">
     <div class="clock" id="clock" title="Desert time, following your scroll from sunset to sunrise"><span class="dot"></span><span id="cday">Sunset</span><b id="ctime">19:52</b></div>
     <a class="pill hot" href="#tickets">Tickets</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav class="mlinks" aria-label="All pages"><a class="big" href="solstice" aria-current="page"><small>00</small>Home<em>Sunset to sunrise</em></a><a class="big" href="solstice-lineup"><small>01</small>Lineup<em>Every set, every night</em></a><a class="big" href="solstice-tickets"><small>02</small>Tickets<em>Passes and add-ons</em></a><a class="big" href="solstice-camp"><small>03</small>Camp<em>Sleep on the lake bed</em></a><a class="big" href="solstice-travel"><small>04</small>Travel<em>Shuttles and the drive</em></a><a class="big" href="solstice-map"><small>05</small>Site map<em>Stages, water, gates</em></a><a class="big" href="solstice-info"><small>06</small>Info<em>Heat, rules, questions</em></a></nav>
+  <div class="mfoot mono"><span>Lone Mesa Dry Lake, NV<br>18 to 21 June 2027</span><a class="pill hot" href="solstice-tickets">Get tickets</a></div>
+</div>
 
 <main id="top">
 <section class="hero" id="hero" aria-label="Solstice 2027">
@@ -369,7 +393,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   <div class="glow"></div>
   <div class="sechead">
     <h2>The lineup</h2>
-    <p>Billed by size, played by night. Every act below plays once, and nothing on the Sundial clashes with anything else on the Sundial.</p>
+    <p>Billed by size, played by night. Nothing on the Sundial clashes with anything else on the Sundial. <a href="solstice-lineup" style="color:var(--sun)">See every set</a>.</p>
   </div>
   <div class="wall" id="wall">
     <div class="row t1" data-dir="-1"><span>Velvet Armada</span><span>Kaio Vanta</span><span>Isadora Hex</span><span>Velvet Armada</span><span>Kaio Vanta</span><span>Isadora Hex</span></div>
@@ -378,7 +402,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
     <div class="row t4" data-dir="1"><span>Pale Fever</span><span>Rio Cassidy</span><span>The Long Shadows</span><span>Basin Twins</span><span>Coral Motel</span><span>Yuki Argent</span><span>Pale Fever</span><span>Rio Cassidy</span><span>The Long Shadows</span><span>Basin Twins</span><span>Coral Motel</span><span>Yuki Argent</span></div>
     <div class="row t5" data-dir="-1"><span>Desert Radio Society</span><span>Low Sun Club</span><span>Feral Pastel</span><span>Ana Luz</span><span>Cruz Moreau</span><span>Night Bus Orchestra</span><span>Bex Tanaka</span><span>Moss &amp; Mirror</span><span>Polly Vega</span><span>Hollow Palms</span><span>Tide Engine</span><span>Vera Solano</span><span>Desert Radio Society</span><span>Low Sun Club</span><span>Feral Pastel</span><span>Ana Luz</span><span>Cruz Moreau</span><span>Night Bus Orchestra</span></div>
   </div>
-  <div class="note mono"><span>Day splits drop in March</span><span>All ages 18+ / ID at the gate</span></div>
+  <div class="note mono"><a href="solstice-lineup">Full lineup and your own plan &rarr;</a><span>All ages 18+ / ID at the gate</span></div>
 </section>
 
 <section class="sched" id="schedule" aria-label="Set times">
@@ -496,6 +520,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   <div class="fcols">
     <div><b>Where</b>Lone Mesa Dry Lake<br>Nye County, Nevada</div>
     <div><b>When</b>18 to 21 June 2027<br>Sunset to sunrise</div>
+    <div><b>Festival</b><a href="solstice-lineup">Lineup</a><br><a href="solstice-tickets">Tickets</a><br><a href="solstice-camp">Camp</a><br><a href="solstice-travel">Travel</a><br><a href="solstice-map">Site map</a><br><a href="solstice-info">Info</a><br></div>
     <div><b>Help</b><a href="mailto:hello@solstice.example">hello@solstice.example</a><br>Accessibility: ramps and viewing platforms at every stage</div>
     <div><b>Follow</b><a href="#top">Newsletter</a><br><a href="#top">Instagram</a></div>
   </div>
@@ -504,6 +529,15 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
 
 <script src="/assets/smooth.js"></script>
 <script>
+(() => {
+  const root = document.documentElement, b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!b) return;
+  const set = o => { root.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+})();
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;

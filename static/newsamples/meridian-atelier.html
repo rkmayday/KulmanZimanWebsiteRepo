@@ -127,7 +127,7 @@ button{background:none;border:0;cursor:pointer}
 .ev .im img{width:100%;height:100%;object-fit:cover}
 .bn header{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:7vh}
 .bn header .lede{max-width:440px}
-.bench{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.bench{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .bench article{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 22px 24px;display:flex;flex-direction:column;gap:14px;min-height:380px;transition:background .4s}
 .bench article:hover{background:var(--ink2)}
 .bench .no{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
@@ -154,7 +154,7 @@ button{background:none;border:0;cursor:pointer}
 .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.88),rgba(10,9,7,.2) 70%)}
 .wide .tx{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);z-index:2;max-width:620px}
 .wide h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,90px);line-height:1.04;margin:16px 0 28px}
-@media (max-width:1100px){.bench{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.bench{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.intro,.tl .wrap,.day .top{grid-template-columns:1fr;gap:48px}.yr{top:64px;background:var(--ink2);z-index:2;padding:14px 0 10px;margin:0 calc(var(--gut)*-1);padding-left:var(--gut)}.yr .y{font-size:72px;margin-top:4px}.yr .h2{display:none}}
 @media (max-width:700px){
   .ah{min-height:640px}
@@ -166,7 +166,8 @@ button{background:none;border:0;cursor:pointer}
   .ah .sh{background:linear-gradient(180deg,rgba(10,9,7,.7),rgba(10,9,7,0) 24%,rgba(10,9,7,.1) 38%,rgba(10,9,7,.9) 66%,var(--ink))}
   .sec{padding:12vh 0}
   .intro .ph{aspect-ratio:4/3}
-  .bench{grid-template-columns:1fr 1fr}
+  .bench{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bench dl{grid-template-columns:1fr;gap:0}.bench dd{text-align:left;margin-bottom:6px}
   .bench article{min-height:0;padding:20px 16px}
   .bench article:first-child{grid-column:1/-1}
   .bench .sig{font-size:26px}

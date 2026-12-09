@@ -32,20 +32,47 @@ button{background:none;border:0;cursor:pointer}
 .or{color:var(--orange)}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);
-  background:linear-gradient(180deg,rgba(20,17,13,.7),rgba(20,17,13,0))}
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);
+  background:linear-gradient(180deg,rgba(20,17,13,.78),rgba(20,17,13,0))}
+.nav:before{content:"";position:absolute;inset:0;background:rgba(20,17,13,.96);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .35s}
+.nav.solid:before{transform:none}
+.nav > *{position:relative}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
 .brand svg{width:30px;height:22px}
-.nav ul{display:flex;gap:30px;list-style:none}
-.nav ul a{text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);transition:color .25s}
-.nav ul a:hover{color:var(--glacier)}
+.nl{display:flex;gap:clamp(16px,2vw,30px);list-style:none}
+.nl a{position:relative;display:block;padding:6px 0;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);transition:color .25s;white-space:nowrap}
+.nl a:hover,.nl a[aria-current]{color:var(--glacier)}
+.nl a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nl a[aria-current]:after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
   background:var(--orange);color:#140B05;font-weight:500;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .25s,transform .25s}
 .btn:hover{background:var(--orange2);transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--glacier);box-shadow:inset 0 0 0 1px rgba(238,242,243,.4);clip-path:none}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--glacier)}
 .btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
-@media (max-width:899px){.nav ul{display:none}.nav .btn{height:40px;padding:0 14px;font-size:11px}}
+.mbtn{display:none;width:44px;height:40px;position:relative;box-shadow:inset 0 0 0 1px rgba(238,242,243,.35)}
+.mbtn i{position:absolute;left:12px;right:12px;height:2px;background:var(--glacier);transition:transform .3s}
+.mbtn i:first-child{top:15px}.mbtn i:last-child{top:23px}
+.mbtn[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.mbtn[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--earth);padding:96px var(--pad) 28px;display:flex;flex-direction:column;justify-content:space-between;
+  transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;overflow:auto}
+.mnav.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mnav ul{list-style:none;position:relative}
+.mnav li{border-bottom:1px solid var(--line)}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:10px 0;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:clamp(34px,9.4vw,52px);line-height:1.05;text-transform:uppercase}
+.mnav li a .mono{color:var(--dim);font-size:11px;width:22px}
+.mnav li a[aria-current]{color:var(--orange)}
+.mfoot{position:relative;color:var(--mist);margin-top:24px;line-height:1.8}
+.mfoot a{color:var(--glacier)}
+@media (max-width:1079px){.nl{display:none}.mbtn{display:block}}
+@media (max-width:899px){.nav .btn{height:40px;padding:0 14px;font-size:11px}}
+@media (min-width:1080px){.mnav{display:none}}
+
+.mnav .topo-bg{position:absolute;inset:0;background:url(/newsamples/img/wildtrail/topo.webp) center/cover;opacity:.08;pointer-events:none}
+:root{--line:rgba(238,242,243,.14)}
+body.locked{overflow:hidden}
 
 .stage{position:relative}
 .pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip}
@@ -331,14 +358,14 @@ footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(2
     <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 21 11 4l5 8 3-4 10 13" fill="none" stroke="#EEF2F3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.4" fill="#FF5B14"/></svg>
     Wildtrail
   </a>
-  <ul>
-    <li><a href="#trips">Expeditions</a></li>
-    <li><a href="#route">Day by day</a></li>
-    <li><a href="#safety">Safety</a></li>
-    <li><a href="#pack">Kit list</a></li>
-  </ul>
-  <a class="btn" href="#enquire">Enquire <span class="ar">→</span></a>
+  <ul class="nl"><li><a href="wildtrail" aria-current="page">Home</a></li><li><a href="wildtrail-expeditions">Expeditions</a></li><li><a href="wildtrail-dates">Dates</a></li><li><a href="wildtrail-grades">Grades</a></li><li><a href="wildtrail-story">Our story</a></li><li><a href="wildtrail-prepare">Before you go</a></li></ul>
+  <div class="nr"><a class="btn" href="wildtrail-book">Book <span class="ar">→</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button></div>
 </nav>
+<div class="mnav" id="mnav">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <ul><li><a href="wildtrail" aria-current="page"><span class="mono">01</span>Home</a></li><li><a href="wildtrail-expeditions"><span class="mono">02</span>Expeditions</a></li><li><a href="wildtrail-dates"><span class="mono">03</span>Dates</a></li><li><a href="wildtrail-grades"><span class="mono">04</span>Grades</a></li><li><a href="wildtrail-story"><span class="mono">05</span>Our story</a></li><li><a href="wildtrail-prepare"><span class="mono">06</span>Before you go</a></li><li><a href="wildtrail-book"><span class="mono">07</span>Book a place</a></li></ul>
+  <p class="mono mfoot">Hafnarstræti 9, Reykjavík<br><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a></p>
+</div>
 
 <main id="top">
 <!-- HERO: the map develops into the mountain -->
@@ -537,8 +564,8 @@ footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(2
   <div class="fgrid">
     <div><h5>Base</h5><p>Wildtrail Expeditions<br>Hafnarstræti 9, 101 Reykjavík<br>Iceland</p></div>
     <div><h5>Talk to a guide</h5><p><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a><br>Mon to Fri, 09:00 to 17:00 GMT</p></div>
-    <div><h5>Expeditions</h5><p><a href="#trips">Patagonia</a><br><a href="#trips">Iceland</a><br><a href="#trips">Namibia</a><br><a href="#trips">Himalaya</a></p></div>
-    <div><h5>Before you go</h5><p><a href="#safety">Safety</a><br><a href="#pack">Kit list</a><br><a href="#route">Day by day</a></p></div>
+    <div><h5>Expeditions</h5><p><a href="wildtrail-expeditions#patagonia">Patagonia</a><br><a href="wildtrail-expeditions#iceland">Iceland</a><br><a href="wildtrail-expeditions#namibia">Namibia</a><br><a href="wildtrail-expeditions#himalaya">Himalaya</a></p></div>
+    <div><h5>Plan</h5><p><a href="wildtrail-dates">2027 dates</a><br><a href="wildtrail-grades">Grades and fitness</a><br><a href="wildtrail-story">Our story</a><br><a href="wildtrail-prepare">Before you go</a><br><a href="wildtrail-book">Book a place</a></p></div>
   </div>
   <div class="fword"><span id="fword">Wild<span class="o">trail</span></span></div>
   <div class="fbase"><span>Wildtrail is a fictional company made for a design demo.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
@@ -847,6 +874,17 @@ void main(){
   measure(); initGL();
   if (!gl) { HS.draw = 1.1; HS.intro = 1; }
   { const t0 = performance.now(); const a = () => { if (!heroRaf) renderHero(); if (performance.now() - t0 < 1700) requestAnimationFrame(a); }; requestAnimationFrame(a); }
+})();
+</script>
+<script>
+(() => {
+  const nv = document.querySelector('.nav'), mb = nv.querySelector('.mbtn'), mn = document.getElementById('mnav'); let sol = null;
+  const sc = () => { const v = scrollY > 80; if (v !== sol) { sol = v; nv.classList.toggle('solid', v); } }; sc(); addEventListener('scroll', sc, { passive: true });
+  const set = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mn.classList.toggle('open', o); document.body.classList.toggle('locked', o); };
+  mb.addEventListener('click', () => set(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
 })();
 </script>
 </body>

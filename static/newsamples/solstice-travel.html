@@ -232,7 +232,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 <main id="top">
 <section class="vhero" id="vhero" aria-label="Getting there">
-  <svg class="map" id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="map" id="map" viewBox="-330 -40 1330 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="rgrad" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2e88"/><stop offset=".6" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ffb020"/></linearGradient>
       <radialGradient id="sung"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a1a"/></radialGradient>
@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <g class="town"><circle cx="332" cy="262" r="5"/><text x="346" y="266">Hawthorne</text></g>
     <g class="town"><circle cx="520" cy="362" r="5"/><text x="470" y="392">Tonopah</text><text class="s" x="470" y="408">Last fuel</text></g>
     <g class="town"><circle cx="700" cy="468" r="5"/><text x="716" y="472">Beatty</text></g>
-    <g class="town"><circle cx="862" cy="568" r="7"/><text x="760" y="600">Las Vegas</text><text class="s" x="878" y="574">171 mi</text></g>
+    <g class="town"><circle cx="862" cy="568" r="7"/><text x="760" y="600">Las Vegas</text><text class="s" x="760" y="617">171 mi / 2 h 40</text></g>
     <g class="dest"><circle class="ring" cx="604" cy="272" r="14"/><circle class="ring b" cx="604" cy="272" r="14"/><circle class="c" cx="604" cy="272" r="11"/><text x="626" y="262">Lone Mesa</text></g>
     <g class="bus" id="bus"><circle class="halo" r="14"/><circle r="6"/></g>
   </svg>
@@ -411,6 +411,8 @@ function loop(now) {
 }
 if (RM) put(.55); else requestAnimationFrame(loop);
 
+const map = $('map'), fitMap = () => map.setAttribute('viewBox', innerWidth < 700 ? '470 -443 567 1233' : innerWidth < 1000 ? '60 -20 900 900' : '-330 -40 1330 720');
+fitMap(); addEventListener('resize', fitMap);
 /* tabs */
 const mt = [...document.querySelectorAll('#mtabs .chip')];
 mt.forEach(b => b.addEventListener('click', () => { mt.forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); }));

@@ -294,123 +294,123 @@ footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 
 <script src="/assets/smooth.js"></script>
 <script>
 const CL = (() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
-  const measures = [], frames = [];
-  let vw = innerWidth, vh = innerHeight, raf = 0;
-  const S = { $, $$, reduce, clamp, absTop, get vw() { return vw; }, get vh() { return vh; },
-    onMeasure: f => measures.push(f), onFrame: f => frames.push(f), kick };
-  /* nav: light over dark sections, solid once scrolled */
-  const nav = $('#nav'); let dark = [], nl = null, ns = null;
-  function renderNav(y) {
-    if (nav.classList.contains('open')) return;
-    const p = y + 34, l = dark.some(([a, b]) => p >= a && p < b);
-    if (l !== nl) { nl = l; nav.classList.toggle('light', l); }
-    const s = y > 30; if (s !== ns) { ns = s; nav.classList.toggle('solid', s); }
-  }
-  /* mobile menu */
-  const bg = $('#burger'), mn = $('#mnav');
-  const setMenu = on => { bg.setAttribute('aria-expanded', on); bg.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
-    mn.classList.toggle('on', on); nav.classList.toggle('open', on); document.body.classList.toggle('lock', on);
-    if (on) nav.classList.remove('light'); else { nl = null; renderNav(scrollY); } };
-  bg.addEventListener('click', () => setMenu(bg.getAttribute('aria-expanded') !== 'true'));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  $$('a', mn).forEach(a => a.addEventListener('click', () => setMenu(false)));
-  /* parallax on images/panels only */
-  const pars = $$('[data-par]').map(el => ({ el, k: +el.dataset.par, c: 0 }));
-  /* footer wordmark fit */
-  const wm = $('#wordmark');
-  function measure() {
-    vw = innerWidth; if (Math.abs(innerHeight - vh) > 120 || !vh) vh = innerHeight;
-    dark = $$('[data-dark]').map(el => [absTop(el), absTop(el) + el.offsetHeight]);
-    pars.forEach(o => { o.el.style.transform = ''; o.c = absTop(o.el) + o.el.offsetHeight / 2; });
-    wm.style.fontSize = '100px'; const w = wm.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(wm.parentNode.parentNode).paddingLeft) || 20;
-    wm.style.fontSize = Math.min(100 * (vw - 2 * pad) * .94 / w, 300) + 'px';
-    measures.forEach(f => f());
-    nl = null; kick();
-  }
-  function frame() {
-    raf = 0; const y = scrollY;
-    renderNav(y);
-    if (!reduce) for (const o of pars) { const d = o.c - (y + vh / 2); if (Math.abs(d) < vh * 1.4) o.el.style.transform = `translate3d(0,${(d * o.k * -1).toFixed(1)}px,0)`; }
-    frames.forEach(f => f(y));
-  }
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-  addEventListener('scroll', kick, { passive: true });
-  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 80); }).observe(document.body);
-  if (document.fonts) document.fonts.ready.then(measure);
-  /* images and panels rise in once (never text) */
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.rv').forEach(el => { el.classList.add('pre'); io.observe(el); });
-  }
-  requestAnimationFrame(() => document.body.classList.add('go'));
-  setTimeout(measure, 0);
-  return S;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+const measures = [], frames = [];
+let vw = innerWidth, vh = innerHeight, raf = 0;
+const S = { $, $$, reduce, clamp, absTop, get vw() { return vw; }, get vh() { return vh; },
+onMeasure: f => measures.push(f), onFrame: f => frames.push(f), kick };
+/* nav: light over dark sections, solid once scrolled */
+const nav = $('#nav'); let dark = [], nl = null, ns = null;
+function renderNav(y) {
+if (nav.classList.contains('open')) return;
+const p = y + 34, l = dark.some(([a, b]) => p >= a && p < b);
+if (l !== nl) { nl = l; nav.classList.toggle('light', l); }
+const s = y > 30; if (s !== ns) { ns = s; nav.classList.toggle('solid', s); }
+}
+/* mobile menu */
+const bg = $('#burger'), mn = $('#mnav');
+const setMenu = on => { bg.setAttribute('aria-expanded', on); bg.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+mn.classList.toggle('on', on); nav.classList.toggle('open', on); document.body.classList.toggle('lock', on);
+if (on) nav.classList.remove('light'); else { nl = null; renderNav(scrollY); } };
+bg.addEventListener('click', () => setMenu(bg.getAttribute('aria-expanded') !== 'true'));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+$$('a', mn).forEach(a => a.addEventListener('click', () => setMenu(false)));
+/* parallax on images/panels only */
+const pars = $$('[data-par]').map(el => ({ el, k: +el.dataset.par, c: 0 }));
+/* footer wordmark fit */
+const wm = $('#wordmark');
+function measure() {
+vw = innerWidth; if (Math.abs(innerHeight - vh) > 120 || !vh) vh = innerHeight;
+dark = $$('[data-dark]').map(el => [absTop(el), absTop(el) + el.offsetHeight]);
+pars.forEach(o => { o.el.style.transform = ''; o.c = absTop(o.el) + o.el.offsetHeight / 2; });
+wm.style.fontSize = '100px'; const w = wm.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(wm.parentNode.parentNode).paddingLeft) || 20;
+wm.style.fontSize = Math.min(100 * (vw - 2 * pad) * .94 / w, 300) + 'px';
+measures.forEach(f => f());
+nl = null; kick();
+}
+function frame() {
+raf = 0; const y = scrollY;
+renderNav(y);
+if (!reduce) for (const o of pars) { const d = o.c - (y + vh / 2); if (Math.abs(d) < vh * 1.4) o.el.style.transform = `translate3d(0,${(d * o.k * -1).toFixed(1)}px,0)`; }
+frames.forEach(f => f(y));
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+addEventListener('scroll', kick, { passive: true });
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 80); }).observe(document.body);
+if (document.fonts) document.fonts.ready.then(measure);
+/* images and panels rise in once (never text) */
+if (!reduce && 'IntersectionObserver' in window) {
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach(el => { el.classList.add('pre'); io.observe(el); });
+}
+requestAnimationFrame(() => document.body.classList.add('go'));
+setTimeout(measure, 0);
+return S;
 })();
 
 (() => {
-  const { $, $$, reduce, onFrame, onMeasure, kick, absTop } = CL;
-  /* rivers: duplicate for a seamless loop, drift further with the scroll */
-  $$('.row').forEach(r => r.innerHTML += r.innerHTML);
-  const rx1 = $('#rx1'), rx2 = $('#rx2');
-  const rows = $$('.row'); new IntersectionObserver(es => es.forEach(e => rows.forEach(r => r.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'))).observe($('.rivers'));
-  if (!reduce) onFrame(y => { if (y < innerHeight * 1.3) { rx1.style.transform = `translate3d(${(-y * .35).toFixed(1)}px,0,0)`; rx2.style.transform = `translate3d(${(y * .35).toFixed(1)}px,0,0)`; } });
-  /* experiences */
-  const I = '/newsamples/img/casa-lumen/';
-  const X = [
-    ['rock', 'Sea', 'The swimming rock', 'Ninety-four steps down to a flat shelf of limestone, a ladder into deep water and towels waiting. Go before breakfast.', 'Any time', 'Every day', 0, 'pp', 'day-swim.webp', '30% 45%', 1600, 1202],
-    ['gozzo', 'Sea', 'A day on the gozzo', "Giuseppe's wooden boat for six hours: the grottos, the Li Galli islands from the water, a swim in Crapolla bay and lunch wherever he says.", '6 hours', 'Daily, 10:00', 620, 'boat', 'hero.webp', '55% 80%', 1600, 1000],
-    ['sunset', 'Sea', 'Sunset on the water', 'Two hours out of the harbour at golden hour with a spritz and a plate of alici fritte. Back in time for dinner.', '2 hours', '18:30', 75, 'pp', 'day-gold.webp', '50% 50%', 1600, 1200],
-    ['gods', 'Land', 'The Path of the Gods', 'Bomerano to Nocelle with Luca, who grew up on it. Five hours of the best view in Italy, then the bus or the 1,700 steps down.', '5 hours', 'Tue, Thu, Sat', 60, 'pp', 'hero.webp', '18% 22%', 1600, 1000],
-    ['amalfi', 'Land', 'A morning in Amalfi', 'The 09:10 ferry, a coffee at the harbour, the cathedral steps before the crowds and our boat back for lunch.', '4 hours', 'Daily, 09:10', 18, 'pp', 'table-harbour.webp', '50% 62%', 820, 1458],
-    ['vietri', 'Land', 'Tiles in Vietri', 'Paint your own maiolica tile with the family who made the wall above the Limone beds. We fire it and post it home.', 'Half a day', 'Mon, Wed, Fri', 85, 'pp', 'room-limone.webp', '14% 30%', 1300, 867],
-    ['cook', 'Table', 'Cooking with Chiara', 'Scialatielli by hand, a sauce from whatever came in on the boat, and the lunch you made under the pergola afterwards.', '3 hours', 'Wed and Sat, 10:00', 95, 'pp', 'table-pergola.webp', '72% 60%', 1600, 1068],
-    ['lemons', 'Table', 'The lemon grove', 'Sfusato lemons, how we grow them on the terraces, and a tasting of this year\'s limoncello and last year\'s.', '90 minutes', 'Daily, 17:00', 35, 'pp', 'day-lunch.webp', '40% 45%', 1600, 1067],
-    ['rockdinner', 'Table', 'Dinner on the rock', 'A table for two set on the swimming rock after the last swimmer has gone. Candles, the menu of the day, the village lit above you.', '3 hours', 'One a night, 20:30', 240, 'couple', 'table-night.webp', '50% 55%', 1150, 920],
-  ];
-  const UNIT = { pp: 'per person', boat: 'per boat, up to 6', couple: 'for two' };
-  const DAYS = ['Any day', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
-  const plan = new Map(); let guests = 2, filter = 'all';
-  const cards = $('#cards');
-  cards.innerHTML = X.map(([id, ty, t, p, dur, when, pr, u, img, pos, w, h]) => `<article class="xc" data-id="${id}" data-ty="${ty}"><div class="im"><img src="${I + img}" alt="${t}" width="${w}" height="${h}" loading="lazy" style="object-position:${pos}"><span class="ty">${ty}</span></div><h3>${t}</h3><p>${p}</p><div class="mt"><span><b>${dur}</b></span><span>${when}</span><span><b>${pr ? '€' + pr : 'Included'}</b> ${pr ? UNIT[u] : ''}</span></div><button class="add" type="button" aria-pressed="false"><span>Add to my week</span><i aria-hidden="true">+</i></button></article>`).join('');
-  $$('.xc').forEach(c => c.querySelector('.add').onclick = () => { const id = c.dataset.id; plan.has(id) ? plan.delete(id) : plan.set(id, 0); draw(); });
-  $$('#xf button').forEach(b => b.onclick = () => { filter = b.dataset.f; $$('#xf button').forEach(x => x.classList.toggle('on', x === b)); $$('.xc').forEach(c => c.hidden = filter !== 'all' && c.dataset.ty !== filter); kick(); });
-  const cost = ([, , , , , , pr, u]) => u === 'pp' ? pr * guests : u === 'boat' ? pr * Math.ceil(guests / 6) : pr * Math.ceil(guests / 2);
-  function draw() {
-    const pl = $('#pl'); pl.innerHTML = ''; let tot = 0;
-    const items = [...plan].sort((a, b) => (a[1] || 9) - (b[1] || 9));
-    items.forEach(([id, d]) => {
-      const x = X.find(e => e[0] === id); tot += cost(x);
-      const li = document.createElement('li'), b = document.createElement('b'); b.textContent = x[2];
-      const s = document.createElement('select'); s.setAttribute('aria-label', 'Which day for ' + x[2]);
-      DAYS.forEach((t, i) => { const o = document.createElement('option'); o.value = i; o.textContent = t; if (i === d) o.selected = true; s.appendChild(o); });
-      s.onchange = () => { plan.set(id, +s.value); draw(); };
-      const r = document.createElement('button'); r.type = 'button'; r.className = 'x'; r.textContent = '×'; r.setAttribute('aria-label', 'Remove ' + x[2]); r.onclick = () => { plan.delete(id); draw(); };
-      li.append(b, r, s); pl.appendChild(li);
-    });
-    $('#pe').style.display = plan.size ? 'none' : '';
-    $('#xn').textContent = guests; $('#xt').innerHTML = '<span class="eu">€</span>' + tot.toLocaleString('en-GB');
-    $('#xs').disabled = !plan.size; $('#xd').classList.remove('on');
-    $$('.xc').forEach(c => { const on = plan.has(c.dataset.id); const b = c.querySelector('.add'); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? 'In your week' : 'Add to my week'; });
-    $('#mbt').textContent = `${plan.size} in your week · €${tot.toLocaleString('en-GB')}`;
-    mbar(); kick();
-  }
-  $('#xm').onclick = () => { guests = Math.max(1, guests - 1); draw(); };
-  $('#xp').onclick = () => { guests = Math.min(8, guests + 1); draw(); };
-  $('#xs').onclick = () => { const d = $('#xd'); d.textContent = `Sent. In a real stay the front desk would book all ${plan.size}, check the sea forecast and slide a printed plan under your door the night you arrive.`; d.classList.add('on'); };
-  /* phone: a small bar while the plan is out of view */
-  const mb = $('#mbar'), pe = $('#plan'); let planVis = false;
-  new IntersectionObserver(es => es.forEach(e => { planVis = e.isIntersecting; mbar(); })).observe(pe);
-  function mbar() { mb.classList.toggle('on', plan.size > 0 && !planVis); }
-  /* suggested week */
-  const WK = [['Arrive slowly', 'Lunch under the pergola, the swimming rock at five, the lemon grove at sunset.', 'lemons'], ['The sea', 'A whole day on the gozzo with Giuseppe. Sleep well.', 'gozzo'], ['Into Amalfi', 'Ferry, coffee, cathedral, back for a late lunch.', 'amalfi'], ['The walk', 'The Path of the Gods with Luca, then nothing at all.', 'gods'], ['Hands busy', 'Cooking with Chiara in the morning, the rock all afternoon.', 'cook'], ['Colour', 'Tiles in Vietri, then sunset on the water.', 'vietri'], ['Last night', 'Dinner on the rock. We will bring the limoncello.', 'rockdinner']];
-  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  $('#days7').innerHTML = WK.map(([t, p], i) => `<div class="d7"><div class="n">${String(i + 1).padStart(2, '0')}</div><div class="dn">Day ${i + 1}</div><b>${t}</b><p>${p}</p></div>`).join('');
-  $('#useWk').onclick = () => { plan.clear(); WK.forEach(([, , id], i) => plan.set(id, i + 1)); plan.set('sunset', 6); draw(); $('#plan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
-  draw();
+const { $, $$, reduce, onFrame, onMeasure, kick, absTop } = CL;
+/* rivers: duplicate for a seamless loop, drift further with the scroll */
+$$('.row').forEach(r => r.innerHTML += r.innerHTML);
+const rx1 = $('#rx1'), rx2 = $('#rx2');
+const rows = $$('.row'); new IntersectionObserver(es => es.forEach(e => rows.forEach(r => r.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'))).observe($('.rivers'));
+if (!reduce) onFrame(y => { if (y < innerHeight * 1.3) { rx1.style.transform = `translate3d(${(-y * .35).toFixed(1)}px,0,0)`; rx2.style.transform = `translate3d(${(y * .35).toFixed(1)}px,0,0)`; } });
+/* experiences */
+const I = '/newsamples/img/casa-lumen/';
+const X = [
+['rock', 'Sea', 'The swimming rock', 'Ninety-four steps down to a flat shelf of limestone, a ladder into deep water and towels waiting. Go before breakfast.', 'Any time', 'Every day', 0, 'pp', 'day-swim.webp', '30% 45%', 1600, 1202],
+['gozzo', 'Sea', 'A day on the gozzo', "Giuseppe's wooden boat for six hours: the grottos, the Li Galli islands from the water, a swim in Crapolla bay and lunch wherever he says.", '6 hours', 'Daily, 10:00', 620, 'boat', 'hero.webp', '55% 80%', 1600, 1000],
+['sunset', 'Sea', 'Sunset on the water', 'Two hours out of the harbour at golden hour with a spritz and a plate of alici fritte. Back in time for dinner.', '2 hours', '18:30', 75, 'pp', 'day-gold.webp', '50% 50%', 1600, 1200],
+['gods', 'Land', 'The Path of the Gods', 'Bomerano to Nocelle with Luca, who grew up on it. Five hours of the best view in Italy, then the bus or the 1,700 steps down.', '5 hours', 'Tue, Thu, Sat', 60, 'pp', 'hero.webp', '18% 22%', 1600, 1000],
+['amalfi', 'Land', 'A morning in Amalfi', 'The 09:10 ferry, a coffee at the harbour, the cathedral steps before the crowds and our boat back for lunch.', '4 hours', 'Daily, 09:10', 18, 'pp', 'table-harbour.webp', '50% 62%', 820, 1458],
+['vietri', 'Land', 'Tiles in Vietri', 'Paint your own maiolica tile with the family who made the wall above the Limone beds. We fire it and post it home.', 'Half a day', 'Mon, Wed, Fri', 85, 'pp', 'room-limone.webp', '14% 30%', 1300, 867],
+['cook', 'Table', 'Cooking with Chiara', 'Scialatielli by hand, a sauce from whatever came in on the boat, and the lunch you made under the pergola afterwards.', '3 hours', 'Wed and Sat, 10:00', 95, 'pp', 'table-pergola.webp', '72% 60%', 1600, 1068],
+['lemons', 'Table', 'The lemon grove', 'Sfusato lemons, how we grow them on the terraces, and a tasting of this year\'s limoncello and last year\'s.', '90 minutes', 'Daily, 17:00', 35, 'pp', 'day-lunch.webp', '40% 45%', 1600, 1067],
+['rockdinner', 'Table', 'Dinner on the rock', 'A table for two set on the swimming rock after the last swimmer has gone. Candles, the menu of the day, the village lit above you.', '3 hours', 'One a night, 20:30', 240, 'couple', 'table-night.webp', '50% 55%', 1150, 920],
+];
+const UNIT = { pp: 'per person', boat: 'per boat, up to 6', couple: 'for two' };
+const DAYS = ['Any day', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+const plan = new Map(); let guests = 2, filter = 'all';
+const cards = $('#cards');
+cards.innerHTML = X.map(([id, ty, t, p, dur, when, pr, u, img, pos, w, h]) => `<article class="xc" data-id="${id}" data-ty="${ty}"><div class="im"><img src="${I + img}" alt="${t}" width="${w}" height="${h}" loading="lazy" style="object-position:${pos}"><span class="ty">${ty}</span></div><h3>${t}</h3><p>${p}</p><div class="mt"><span><b>${dur}</b></span><span>${when}</span><span><b>${pr ? '€' + pr : 'Included'}</b> ${pr ? UNIT[u] : ''}</span></div><button class="add" type="button" aria-pressed="false"><span>Add to my week</span><i aria-hidden="true">+</i></button></article>`).join('');
+$$('.xc').forEach(c => c.querySelector('.add').onclick = () => { const id = c.dataset.id; plan.has(id) ? plan.delete(id) : plan.set(id, 0); draw(); });
+$$('#xf button').forEach(b => b.onclick = () => { filter = b.dataset.f; $$('#xf button').forEach(x => x.classList.toggle('on', x === b)); $$('.xc').forEach(c => c.hidden = filter !== 'all' && c.dataset.ty !== filter); kick(); });
+const cost = ([, , , , , , pr, u]) => u === 'pp' ? pr * guests : u === 'boat' ? pr * Math.ceil(guests / 6) : pr * Math.ceil(guests / 2);
+function draw() {
+const pl = $('#pl'); pl.innerHTML = ''; let tot = 0;
+const items = [...plan].sort((a, b) => (a[1] || 9) - (b[1] || 9));
+items.forEach(([id, d]) => {
+const x = X.find(e => e[0] === id); tot += cost(x);
+const li = document.createElement('li'), b = document.createElement('b'); b.textContent = x[2];
+const s = document.createElement('select'); s.setAttribute('aria-label', 'Which day for ' + x[2]);
+DAYS.forEach((t, i) => { const o = document.createElement('option'); o.value = i; o.textContent = t; if (i === d) o.selected = true; s.appendChild(o); });
+s.onchange = () => { plan.set(id, +s.value); draw(); };
+const r = document.createElement('button'); r.type = 'button'; r.className = 'x'; r.textContent = '×'; r.setAttribute('aria-label', 'Remove ' + x[2]); r.onclick = () => { plan.delete(id); draw(); };
+li.append(b, r, s); pl.appendChild(li);
+});
+$('#pe').style.display = plan.size ? 'none' : '';
+$('#xn').textContent = guests; $('#xt').innerHTML = '<span class="eu">€</span>' + tot.toLocaleString('en-GB');
+$('#xs').disabled = !plan.size; $('#xd').classList.remove('on');
+$$('.xc').forEach(c => { const on = plan.has(c.dataset.id); const b = c.querySelector('.add'); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? 'In your week' : 'Add to my week'; });
+$('#mbt').textContent = `${plan.size} in your week · €${tot.toLocaleString('en-GB')}`;
+mbar(); kick();
+}
+$('#xm').onclick = () => { guests = Math.max(1, guests - 1); draw(); };
+$('#xp').onclick = () => { guests = Math.min(8, guests + 1); draw(); };
+$('#xs').onclick = () => { const d = $('#xd'); d.textContent = `Sent. In a real stay the front desk would book all ${plan.size}, check the sea forecast and slide a printed plan under your door the night you arrive.`; d.classList.add('on'); };
+/* phone: a small bar while the plan is out of view */
+const mb = $('#mbar'), pe = $('#plan'); let planVis = false;
+new IntersectionObserver(es => es.forEach(e => { planVis = e.isIntersecting; mbar(); })).observe(pe);
+function mbar() { mb.classList.toggle('on', plan.size > 0 && !planVis); }
+/* suggested week */
+const WK = [['Arrive slowly', 'Lunch under the pergola, the swimming rock at five, the lemon grove at sunset.', 'lemons'], ['The sea', 'A whole day on the gozzo with Giuseppe. Sleep well.', 'gozzo'], ['Into Amalfi', 'Ferry, coffee, cathedral, back for a late lunch.', 'amalfi'], ['The walk', 'The Path of the Gods with Luca, then nothing at all.', 'gods'], ['Hands busy', 'Cooking with Chiara in the morning, the rock all afternoon.', 'cook'], ['Colour', 'Tiles in Vietri, then sunset on the water.', 'vietri'], ['Last night', 'Dinner on the rock. We will bring the limoncello.', 'rockdinner']];
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+$('#days7').innerHTML = WK.map(([t, p], i) => `<div class="d7"><div class="n">${String(i + 1).padStart(2, '0')}</div><div class="dn">Day ${i + 1}</div><b>${t}</b><p>${p}</p></div>`).join('');
+$('#useWk').onclick = () => { plan.clear(); WK.forEach(([, , id], i) => plan.set(id, i + 1)); plan.set('sunset', 6); draw(); $('#plan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+draw();
 })();
 </script>
 </body>
