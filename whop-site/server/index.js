@@ -61,8 +61,10 @@ export default {
 const WHOP_COMPANY = 'biz_jn6NIJFck0n2cB';
 const REVIEWS_Q = 'query fetchCompanyReviews($id: ID!) { publicCompany(id: $id) { reviews(first: 20) { nodes { id description stars createdAt userAccount { name username } } totalCount } } }';
 async function reviews(request) {
-  const cache = typeof caches !== 'undefined' && caches.default, key = new Request(new URL('/api/reviews', request.url).toString());
-  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  // Whop's dynamically-loaded workers throw on the Cache API (seen in Whop's logs, Dec 9): use it only if it works
+  let cache = null; try { cache = typeof caches !== 'undefined' && caches.default; if (cache) await cache.match('https://x/'); } catch (e) { cache = null; }
+  const key = new Request(new URL('/api/reviews', request.url).toString());
+  if (cache) { try { const hit = await cache.match(key); if (hit) return hit; } catch (e) { cache = null; } }
   let body = { reviews: [], count: 0, rating: 0 }, status = 200;
   try {
     const r = await fetch('https://whop.com/api/graphql/fetchCompanyReviews', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
@@ -73,6 +75,6 @@ async function reviews(request) {
     body = { reviews: list, count: rv.totalCount, rating: rv.nodes.length ? rv.nodes.reduce((t, n) => t + n.stars, 0) / rv.nodes.length : 0 };
   } catch (e) { status = 502; }
   const res = new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=900' } });
-  if (cache && status === 200) await cache.put(key, res.clone());
+  if (cache && status === 200) { try { await cache.put(key, res.clone()); } catch (e) {} }
   return res;
 }
