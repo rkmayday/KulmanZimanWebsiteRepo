@@ -192,7 +192,8 @@ body.zap em .nl{animation-name:zapY}
 .bolt .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px}
 .giant{display:flex;flex-direction:column;align-items:flex-end;line-height:1;gap:.06em}
 .giant b{position:relative;display:block;font:900 clamp(5rem,12vw,12rem)/1.02 var(--head);letter-spacing:-.02em;padding:0 .04em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.18)}
-.giant b::after{content:attr(data-t);position:absolute;inset:0;color:var(--volt);-webkit-text-stroke:0;padding:0 .04em;clip-path:inset(calc(100% - var(--f,0%)) -.2em -.2em -.2em)}
+.giant .fw{position:absolute;top:0;bottom:0;left:-.2em;right:-.2em;overflow:hidden;transform:translate3d(0,100%,0);will-change:transform}
+.giant .fi{display:block;padding:0 .24em;color:var(--volt);-webkit-text-stroke:0;transform:translate3d(0,-100%,0);will-change:transform}
 .giant b.full{-webkit-text-stroke-color:rgba(255,194,26,.5)}
 .bolt h2 em{font-style:normal;color:var(--volt)}
 .bolt .lede{margin-top:22px;color:#c2c7ce}
@@ -258,7 +259,9 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 .ring h2{font-size:clamp(2.6rem,7vw,6rem);font-weight:900;letter-spacing:-.025em;word-spacing:.06em;line-height:1.02}
 .ring .ph{display:inline-block;margin-top:26px;font:900 clamp(1.8rem,4.4vw,3.4rem)/1.1 var(--head);letter-spacing:-.01em;color:var(--volt);text-decoration:none}
 .ring .cta{display:flex;justify-content:center;gap:12px;margin-top:26px;flex-wrap:wrap}
-.flood{position:absolute;inset:0;display:flex;align-items:center;background:var(--volt);color:var(--ink);pointer-events:none;clip-path:circle(var(--r,0px) at 50% 50%)}
+.flood{position:absolute;inset:0;overflow:hidden;color:var(--ink);pointer-events:none}
+.fm{position:absolute;left:50%;top:50%;border-radius:50%;overflow:hidden;background:var(--volt);transform:scale(0);will-change:transform;visibility:hidden}
+.fc{position:absolute;left:50%;top:50%;display:flex;align-items:center;will-change:transform}
 .flood .k{color:var(--ink)}
 .flood .ph{color:var(--ink)}
 .flood .btn-volt{background:var(--ink);color:var(--volt)}
@@ -356,6 +359,7 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
   .tile{padding:14px 16px}
   footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+@media (hover:none),(max-width:760px){.grain{display:none}.glow{animation:none}}
 </style>
 </head>
 <body>
@@ -452,7 +456,7 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
       <p class="lede">Kitchens and panel upgrades at home. Generators, lighting retrofits and equipment circuits, like forklift charging, at work. Same standard everywhere.</p>
       <div class="two"><span>Residential</span><span>Commercial</span><span>Warehouses</span></div>
     </div>
-    <div class="giant" aria-hidden="true"><b data-t="HOME">HOME</b><b data-t="SHOP">SHOP</b></div>
+    <div class="giant" aria-hidden="true"><b>HOME<span class="fw"><span class="fi">HOME</span></span></b><b>SHOP<span class="fw"><span class="fi">SHOP</span></span></b></div>
   </div></div>
 </section>
 
@@ -507,12 +511,12 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
     <a class="ph" href="tel:+17322721111">(732) 272-1111</a>
     <div class="cta"><a class="btn btn-volt" href="#quote">Get a free quote</a><a class="btn btn-ghost" href="tel:+17322721111">Call Arik</a></div>
   </div>
-  <div class="flood" id="flood" aria-hidden="true"><div class="wrap ring-c">
+  <div class="flood" id="flood" aria-hidden="true"><div class="fm" id="fm"><div class="fc" id="fc"><div class="wrap ring-c">
     <p class="k" style="justify-content:center">Ready when you are</p>
     <h2 style="margin-top:18px">Need it done right?</h2>
     <a class="ph" href="tel:+17322721111" tabindex="-1">(732) 272-1111</a>
     <div class="cta"><a class="btn btn-volt" href="#quote" tabindex="-1">Get a free quote</a><a class="btn btn-ghost" href="tel:+17322721111" tabindex="-1">Call Arik</a></div>
-  </div></div>
+  </div></div></div></div>
   </div>
 </section>
 </main>
@@ -604,28 +608,43 @@ footer{background:var(--ink);color:#d8dce2;padding:80px 0 0;overflow:hidden;z-in
   rowsEl.innerHTML='<div class="trow">'+rowHtml(TOWNS.slice(0,7),0)+'</div><div class="trow">'+rowHtml(TOWNS.slice(7),1)+'</div>';
   var trows=$$('.trow',rowsEl);
 
-  /* ---------------- scroll-driven bits, one rAF per frame ---------------- */
-  var bolt=$('#bolt'),ring=$('#ring'),flood=$('#flood'),gW=$$('.giant b'),nav=$('#nav'),path=$('#path'),line=$('.line i',path),steps=$$('.step',path),bar=$('#bar'),qs=$('#quote'),hero=$('#hero'),tape=$('#tapet'),area=$('#area'),qd=false,lastY=scrollY,vel=0,tapeX=0;
-  function frame(){qd=false;var vh=innerHeight,y=scrollY;
+  /* ---------------- scroll-driven bits, one rAF per frame; layout is measured once, not every frame ---------------- */
+  var bolt=$('#bolt'),ring=$('#ring'),flood=$('#flood'),fm=$('#fm'),fc=$('#fc'),fws=$$('.giant .fw'),fis=$$('.giant .fi'),gB=$$('.giant b'),nav=$('#nav'),path=$('#path'),line=$('.line i',path),steps=$$('.step',path),bar=$('#bar'),qs=$('#quote'),hero=$('#hero'),tape=$('#tapet'),tapeBox=tape.parentNode,area=$('#area'),qd=false,lastY=scrollY,vel=0,tapeX=0;
+  var M={},vh=innerHeight;
+  function top(el){return el.getBoundingClientRect().top+scrollY}
+  function measure(){vh=innerHeight;var y=scrollY;
+    M.st=top(straight);M.sh=straight.offsetHeight;M.bt=top(bolt);M.bh=bolt.offsetHeight;M.rt=top(ring);M.rh=ring.offsetHeight;
+    M.it=top(idx);M.ih=idx.offsetHeight;M.li=lis.map(function(l){return top(l)});M.pt=top(path);M.ph=path.offsetHeight;
+    M.at=top(area);M.ah=area.offsetHeight;M.qt=top(qs);M.qh=qs.offsetHeight;M.hh=hero.offsetHeight;M.tt=top(tapeBox);M.th=tapeBox.offsetHeight;M.tw=tape.scrollWidth/3;M.r1=trows[1].scrollWidth/2;
+    var w=flood.offsetWidth,h=flood.offsetHeight,D=Math.ceil(Math.hypot(w,h))+4;
+    fm.style.width=fm.style.height=D+'px';fm.style.margin=(-D/2)+'px 0 0 '+(-D/2)+'px';fc.style.width=w+'px';fc.style.height=h+'px';fc.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';
+    req()}
+  var lastF=[-1,-1],lastS=-1;
+  function frame(){qd=false;var y=scrollY;
     nav.classList.toggle('pill',y>40);
-    var r=straight.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh),0,1);
+    var p=clamp((y-M.st)/(M.sh-vh),0,1);
     var n=reduce?words.length:Math.round(clamp(p/.55,0,1)*words.length);words.forEach(function(w,i){w.classList.toggle('lit',i<n)});
     after.classList.toggle('on',p>.62);
-    var br=bolt.getBoundingClientRect();if(br.bottom>0&&br.top<vh){var bp=reduce?1:clamp(-br.top/(br.height-vh),0,1);
-      gW.forEach(function(g,i){var f=clamp(bp*2.2-i*1.0,0,1);g.style.setProperty('--f',(f*100).toFixed(1)+'%');g.classList.toggle('full',f>=1)})}
-    var rr=ring.getBoundingClientRect();if(rr.bottom>0&&rr.top<vh){var rp=reduce?1:clamp(-rr.top/(rr.height-vh)/.75,0,1);
-      flood.style.setProperty('--r',(sm(rp)*Math.hypot(innerWidth,vh)*.56).toFixed(1)+'px')}
-    if(pinned<0){var ir=idx.getBoundingClientRect();if(ir.top<vh*.7&&ir.bottom>vh*.2){var best=0,bd=1e9;lis.forEach(function(l,i){var c=l.getBoundingClientRect().top+30-vh*.45;if(Math.abs(c)<bd){bd=Math.abs(c);best=i}});act(best)}}
-    var pr=path.getBoundingClientRect(),pp=reduce?1:clamp((vh*.8-pr.top)/(pr.height*.9),0,1);
-    line.style.setProperty('--p',pp.toFixed(3));steps.forEach(function(s,i){s.classList.toggle('on',pp>=i/(steps.length-1)-.02||(i===0&&pp>0))});
-    var ar=area.getBoundingClientRect();if(ar.bottom>0&&ar.top<vh){var o=(vh-ar.top)*.35;trows[0].style.transform='translate3d('+(-o)+'px,0,0)';trows[1].style.transform='translate3d('+(o-trows[1].scrollWidth/2)+'px,0,0)'}
-    var qr=qs.getBoundingClientRect();bar.classList.toggle('show',y>hero.offsetHeight*.7&&(qr.top>vh*.6||qr.bottom<0))}
+    if(y+vh>M.bt&&y<M.bt+M.bh){var bp=reduce?1:clamp((y-M.bt)/(M.bh-vh),0,1);
+      fws.forEach(function(fw,i){var f=Math.round(clamp(bp*2.2-i,0,1)*400)/400;if(f===lastF[i])return;lastF[i]=f;var o=((1-f)*100).toFixed(2);
+        fw.style.transform='translate3d(0,'+o+'%,0)';fis[i].style.transform='translate3d(0,-'+o+'%,0)';gB[i].classList.toggle('full',f>=1)})}
+    if(y+vh>M.rt&&y<M.rt+M.rh){var rp=reduce?1:clamp((y-M.rt)/(M.rh-vh)/.75,0,1),sc=Math.round(sm(rp)*500)/500;
+      if(sc!==lastS){lastS=sc;if(sc<.01){fm.style.visibility='hidden'}else{fm.style.visibility='visible';fm.style.transform='scale('+sc+')';fc.style.transform='scale('+(1/sc).toFixed(4)+')'}}}
+    if(pinned<0&&y+vh*.7>M.it&&y+vh*.2<M.it+M.ih){var best=0,bd=1e9;M.li.forEach(function(t,i){var c=t-y+30-vh*.45;if(Math.abs(c)<bd){bd=Math.abs(c);best=i}});act(best)}
+    var pp=reduce?1:clamp((vh*.8-(M.pt-y))/(M.ph*.9),0,1);
+    line.style.transform=(innerWidth<=900?'scaleY(':'scaleX(')+pp.toFixed(3)+')';steps.forEach(function(s,i){s.classList.toggle('on',pp>=i/(steps.length-1)-.02||(i===0&&pp>0))});
+    if(y+vh>M.at&&y<M.at+M.ah){var o=(y+vh-M.at)*.35;trows[0].style.transform='translate3d('+(-o).toFixed(1)+'px,0,0)';trows[1].style.transform='translate3d('+(o-M.r1).toFixed(1)+'px,0,0)'}
+    bar.classList.toggle('show',y>M.hh*.7&&(M.qt-y>vh*.6||M.qt+M.qh-y<0))}
   function req(){if(!qd){qd=true;requestAnimationFrame(frame)}}
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',function(){clearTimeout(measure.t);measure.t=setTimeout(measure,100)});
+  addEventListener('load',measure);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(measure);
+  if(window.ResizeObserver){var roT;new ResizeObserver(function(){cancelAnimationFrame(roT);roT=requestAnimationFrame(measure)}).observe(d.body)}
+  measure();frame();
   /* the tape runs on its own and speeds up with the scroll */
   (function loop(){requestAnimationFrame(loop);var y=scrollY;vel=vel*.9+(y-lastY)*.1;lastY=y;if(reduce)return;
-    var tr=tape.getBoundingClientRect();if(tr.bottom<0||tr.top>innerHeight)return;
-    tapeX-=.6+Math.min(12,Math.abs(vel)*.25);var w=tape.scrollWidth/3;if(-tapeX>w)tapeX+=w;tape.style.transform='translate3d('+tapeX+'px,0,0)'})();
+    if(y>M.tt+M.th||y+vh<M.tt)return;
+    tapeX-=.6+Math.min(12,Math.abs(vel)*.25);if(-tapeX>M.tw)tapeX+=M.tw;tape.style.transform='translate3d('+tapeX.toFixed(1)+'px,0,0)'})();
 
   /* ---------------- quote form ---------------- */
   var JOBS=['Panel upgrade','Lighting','Generator','Renovation','New circuit','Outdoor lighting','Repair','Commercial','Something else'];
