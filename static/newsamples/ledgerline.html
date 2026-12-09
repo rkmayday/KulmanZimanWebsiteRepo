@@ -442,9 +442,16 @@ footer{background:var(--ink);color:var(--paper);padding:20px var(--pad) 30px;bor
   .hero .pin{position:relative;height:auto;min-height:100vh;padding-bottom:40px}
   .scrub .pin{position:relative;height:auto;min-height:100vh}
   .h1 .w,.fade-in,.reveal,.chips .cw{opacity:1;transform:none;transition:none}
-  .dash{position:relative;transform:none!important}
+  .dash{transform:none!important}
+  .chips{display:none}
+  .hero .pin{background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px)}
   .tape-t,.chip-b,.scrollcue span{animation:none}
   .rc{position:relative;top:auto}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:759px){
+  .hero .pin{min-height:0;height:auto}
+  .hero-copy{position:relative;top:auto!important;left:auto;right:auto;padding:84px var(--pad) 0}
+  .dash{position:relative;left:auto;right:auto;bottom:auto;margin:28px 12px 34px}
 }
 </style>
 </head>
@@ -831,7 +838,7 @@ function frame() {
   raf = 0; const y = scrollY;
   for (const s of stages) {
     const range = Math.max(1, s.h - vh);
-    const p = clamp((y - s.top) / range, -1, 2);
+    const p = RM ? 1 : clamp((y - s.top) / range, -1, 2);
     const pc = clamp(p);
     const vis = y + vh > s.top - 40 && y < s.top + s.h + 40;
     if (!vis && s.last !== -1 && (s.last === 0 || s.last === 1) && pc === s.last) continue;
@@ -861,7 +868,7 @@ const heroStage = stage(hero, p => {
     el.style.transform = mob ? `translate3d(0,${-c * vh * .25}px,0) scale(${1 - c * .25})` : `translate3d(${tx * c * vw}px,${ty * c * vh}px,0) scale(${1 - c * .35})`;
     el.style.opacity = c > 0 ? 1 - seg(c, .45, .95) : '';
   });
-  if (mob) {
+  if (mob && !RM) {
     const f = seg(p, .02, .3);
     $('#lede').style.opacity = 1 - f; $('#ctas').style.opacity = 1 - f;
     $('#lede').style.transform = `translate3d(0,${-f * 20}px,0)`; $('#ctas').style.transform = `translate3d(0,${-f * 20}px,0)`;
@@ -1081,7 +1088,7 @@ stage($('#stack'), () => {
 /* ---------- built-for parallax (desktop) ---------- */
 const fcs = $$('.fc');
 stage($('#for'), p => {
-  if (mob) return;
+  if (mob || RM) return;
   fcs.forEach(f => f.style.transform = `translate3d(0,${(p - .5) * +f.dataset.sp * vh * 2}px,0)`);
 });
 

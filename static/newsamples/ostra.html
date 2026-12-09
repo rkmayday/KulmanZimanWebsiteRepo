@@ -52,21 +52,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #hero .pin{background:radial-gradient(90% 70% at 50% 40%,#10283a 0%,#0a1b28 45%,var(--ink) 100%)}
 #caustic{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2s}
 #caustic.on{opacity:1}
-.h-word{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-weight:300;font-size:min(33vw,58vh);line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--pearl);white-space:nowrap;pointer-events:none}
+.h-word{position:absolute;left:0;right:0;top:39%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-weight:300;font-style:italic;font-size:min(27vw,50vh);line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--pearl);white-space:nowrap;pointer-events:none}
 .h-word span{display:inline-block;will-change:transform,opacity}
 .h-word .in{display:inline-block;animation:wordIn 1.8s cubic-bezier(.16,.8,.2,1) both}
 .h-word span:nth-child(2) .in{animation-delay:.07s}.h-word span:nth-child(3) .in{animation-delay:.14s}.h-word span:nth-child(4) .in{animation-delay:.21s}.h-word span:nth-child(5) .in{animation-delay:.28s}
 @keyframes wordIn{from{opacity:0;transform:translateY(.18em)}to{opacity:1;transform:none}}
-.h-oyster{position:absolute;left:50%;top:58%;width:min(50vw,82vh);margin-left:calc(min(50vw,82vh) / -2);will-change:transform}
+.h-oyster{position:absolute;left:50%;top:44%;width:min(39vw,64vh);margin-left:calc(min(39vw,64vh) / -2);will-change:transform}
 .h-oyster .float{animation:bob 7s ease-in-out infinite}
 .h-oyster img{width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:oyIn 2.2s .2s cubic-bezier(.16,.8,.2,1) both}
 @keyframes oyIn{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(-1.2%) rotate(-.6deg)}50%{transform:translateY(1.2%) rotate(.6deg)}}
-.h-copy{position:absolute;left:var(--gut);bottom:42px;max-width:min(560px,44vw);animation:fade 1.6s .7s both}
+.h-copy{position:absolute;left:var(--gut);bottom:42px;max-width:min(470px,29vw);animation:fade 1.6s .7s both}
 .h-copy .mono{color:var(--coral);display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .h-copy .mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.h-copy h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,3.9vw,66px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
-.h-copy h1 em{font-weight:400}
+.h-copy h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.4vw,60px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.h-copy h1 em{font-weight:400;margin-left:.04em}
 .h-copy .ctas{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .tide{position:absolute;right:var(--gut);bottom:42px;width:300px;animation:fade 1.6s .9s both}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- MANIFESTO (pearl) ---------- */
 .pearl{position:relative;z-index:5;background:var(--pearl);color:var(--ink);margin-top:-1px}
-.pearl .edge svg path{fill:var(--pearl)}
+.pearl .edge svg{fill:var(--pearl)}
 .manifesto{padding:16vh var(--gut) 14vh;max-width:1400px;margin:0 auto}
 .manifesto .mono{color:#b0432b;margin-bottom:36px;display:block}
 .words{font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(30px,3.9vw,62px);line-height:1.14;letter-spacing:-.018em}
@@ -103,13 +103,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .facts b{display:block;font-family:var(--serif);font-weight:300;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(40px,4vw,68px);line-height:1;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
 
 /* ---------- TIDE MENU ---------- */
-#menu{background:var(--ink)}
+#menu{background:var(--ink);z-index:6}
+#menu > .edge svg{fill:#0a1823}
+.panel .glow{position:absolute;left:0;right:0;top:0;height:38vh;background:linear-gradient(180deg,rgba(120,190,205,.16),rgba(120,190,205,0));pointer-events:none}
 .panel{position:absolute;inset:0;will-change:transform}
 .panel .clip{position:absolute;inset:0;overflow:hidden}
 .panel .content{position:absolute;inset:0;will-change:transform}
 .panel .edge{height:70px}
 .panel .edge svg{animation-duration:9s}
-.panel .edge .foam{fill:none;stroke:rgba(236,229,216,.4);stroke-width:1.4}
+.panel .edge .foam{fill:none;stroke:rgba(236,229,216,.75);stroke-width:2}
 .course{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:0 var(--gut) 0 calc(var(--gut) + 110px);gap:5vw}
 .plate{position:relative;width:min(64vh,40vw);aspect-ratio:1;justify-self:center}
 .plate .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5);will-change:transform}
@@ -183,7 +185,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- RESERVE ---------- */
 .reserve{position:relative;background:var(--deep);z-index:5}
-.reserve .edge svg path{fill:var(--deep)}
+.reserve .edge svg{fill:var(--deep)}
 .reserve .in{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:16vh var(--gut) 14vh;max-width:1500px;margin:0 auto}
 .reserve .mono.k{color:var(--coral)}
 .reserve h2{font-family:var(--serif);font-weight:300;font-size:clamp(60px,7.6vw,132px);line-height:.96;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;margin-top:16px}
@@ -237,12 +239,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .logo{font-size:24px}.logo small{display:none}
   .pillbtn{padding:11px 16px;font-size:10px}
   #hero{height:170vh}
-  .h-word{top:31%;font-size:34vw}
-  .h-oyster{top:36%;width:96vw;margin-left:-48vw}
+  .h-word{top:29%;font-size:35vw}
+  .h-oyster{top:33%;width:94vw;margin-left:-47vw}
   .h-left{top:76px;font-size:9.5px}
   .h-tag{display:none}
   .h-copy{max-width:none;right:var(--gut);bottom:118px}
-  .h-copy .mono{font-size:10px;margin-bottom:12px}
+  .h-copy .mono{display:none}
   .h-copy h1{font-size:clamp(36px,10.6vw,48px)}
   .h-copy .ctas{margin-top:20px}
   .tide{left:var(--gut);right:var(--gut);width:auto;bottom:20px}
@@ -263,8 +265,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ctext p{font-size:14.5px;margin-top:12px;line-height:1.5}
   .ctext .src{margin-top:14px;padding-top:12px;gap:18px}
   .m-head{left:var(--gut);top:70px}
-  .m-head h2{font-size:18px}
-  .m-head .mono{font-size:9.5px}
+  .m-head h2{font-size:19px;white-space:nowrap}
+  .m-head .mono{display:none}
   .gauge{left:auto;right:var(--gut);top:118px;bottom:auto;height:calc(min(70vw,40vh) + 10px);width:36px}
   .gauge .tick span{display:none}
   .gauge .lbl{display:none}
@@ -353,6 +355,7 @@ html.rm #hero{height:100vh}
 
 <!-- ============ TIDE MENU (signature) ============ -->
 <section class="stage" id="menu" data-stage="menu">
+  <div class="edge"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#wv"/><use href="#wv" x="1440"/></svg></div>
   <div class="pin" id="mPin">
     <div class="m-head"><h2>The winter tide <em class="it">menu</em></h2><span class="mono">December to February · €165 · pairing €95</span></div>
     <div class="gauge" id="gauge"><span class="lbl">Ría, metres</span><div class="scale" id="gScale"></div><div class="water" id="gWater"></div><div class="mark" id="gMark"><i></i><b id="gVal">1.2 m</b></div></div>
@@ -478,11 +481,11 @@ html.rm #hero{height:100vh}
     float band(vec2 p,float t){vec2 q=p;for(int k=0;k<3;k++){float f=float(k);q+=.55*vec2(sin(q.y*1.6+t*.8+f*1.7),cos(q.x*1.4-t*.65+f*2.3));}
       float v=abs(sin(q.x)+sin(q.y))*.5;return pow(clamp(1.-v,0.,1.),7.);}
     void main(){vec2 uv=gl_FragCoord.xy/r.y;vec2 c=gl_FragCoord.xy/r-.5;
-      float a=band(uv*3.2+vec2(0.,t*.05),t*.55)*.85+band(uv*5.6-vec2(t*.03,0.),t*.4+3.)*.5;
+      float a=band(uv*6.5+vec2(0.,t*.08),t*.6)*.8+band(uv*11.-vec2(t*.05,0.),t*.45+3.)*.45;
       float vig=smoothstep(.95,.15,length(c*vec2(1.15,1.)));
       float top=smoothstep(-.6,.5,c.y+.2);
       vec3 col=mix(vec3(.18,.45,.55),vec3(.75,.9,.92),a);
-      float al=a*.42*vig*(.55+.45*top);
+      float al=a*.8*vig*(.5+.5*top);
       gl_FragColor=vec4(col*al,al);}`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
@@ -527,7 +530,7 @@ html.rm #hero{height:100vh}
   pWrap.innerHTML = COURSES.map((c, i) => `
     <div class="panel" style="z-index:${i + 1}">
       ${i ? `<div class="edge"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><g fill="${c.bg}"><use href="#wv"/><use href="#wv" x="1440"/></g><g class="foam"><use href="#wvf"/><use href="#wvf" x="1440"/></g></svg></div>` : ''}
-      <div class="clip" style="background:${c.bg}"><div class="content">
+      <div class="clip" style="background:${c.bg}">${i ? '<div class="glow"></div>' : ''}<div class="content">
         <div class="course">
           <div class="plate"><div class="ring"></div><div class="disc"><img src="/newsamples/img/ostra/course-${c.img}.webp" width="1000" height="1000" alt="${c.gl}: ${c.en}" ${i ? 'loading="lazy"' : ''}></div><span class="num">${c.n}</span></div>
           <div class="ctext"><div class="when"><span>${c.time}</span><i></i><span>Tide ${c.h.toFixed(1)} m</span></div><h3>${c.gl}</h3><div class="en">${c.en}</div><p>${c.p}</p>
@@ -594,7 +597,7 @@ html.rm #hero{height:100vh}
     wTop = absTop(words); wH = words.offsetHeight;
     pars.forEach(o => { o.top = absTop(o.el.parentElement); o.h = o.el.parentElement.offsetHeight; });
     roomTop = absTop(room); roomH = room.offsetHeight;
-    const box = fword.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / fword.offsetWidth, 520) + 'px';
+    const box = fword.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / fword.offsetWidth, 900) + 'px';
     hero.el.__refreshStop();
     dirty = true;
   }

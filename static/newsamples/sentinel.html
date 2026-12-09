@@ -200,7 +200,7 @@ img{display:block;max-width:100%}
 .ppl-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,9,11,.15) 30%,rgba(7,9,11,.25) 60%,var(--bg) 100%)}
 .scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 1px,transparent 1px 4px);z-index:1;pointer-events:none}
 .ppl-copy{position:absolute;left:var(--pad);bottom:calc(var(--vh)*10);z-index:2;max-width:760px}
-.ppl-row{display:grid;grid-template-columns:420px 1fr;gap:clamp(30px,5vw,90px);padding:40px var(--pad) clamp(40px,5vw,70px);align-items:start;position:relative;z-index:2}
+.ppl-row{display:grid;grid-template-columns:340px 1fr;gap:clamp(30px,5vw,90px);padding:40px var(--pad) clamp(40px,5vw,70px);align-items:start;position:relative;z-index:2}
 .portrait{position:relative}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .portrait .cap{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
@@ -728,6 +728,7 @@ const mark = $('#mark'), br = $('#br'), tcV = $('#tcV'), wall = $('#wall'), rail
 const INTRO = .1; const hostsEl = $('#hosts');
 let lastSec = -1, curStep = -1, markIso = false;
 stage(field, p => {
+  if (RM) return;
   const a = eio(seg(p, 0, INTRO));
   // hero copy steps back; the field slides under the incident
   if (mob) {
@@ -846,7 +847,7 @@ addEventListener('scroll', () => { const s = scrollY > (nav.__end || 0); if (s !
 measure();
 new ResizeObserver(() => measure()).observe(document.body);
 let decoded = false; const goDecode = () => { if (decoded) return; decoded = true; decode($('#h1'), 1300, 100); $('#h1').classList.add('vis'); };
-if (document.fonts && !RM) { document.fonts.ready.then(goDecode); setTimeout(goDecode, 1800); } else goDecode();
+if (document.fonts) { document.fonts.ready.then(goDecode); setTimeout(goDecode, 1800); } else goDecode();
 if (document.fonts) document.fonts.ready.then(measure);
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 if (RM) { words.forEach(w => w.classList.add('on')); $$('.rv').forEach(e => e.classList.add('in')); }

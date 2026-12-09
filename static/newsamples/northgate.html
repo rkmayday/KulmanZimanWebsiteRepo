@@ -56,15 +56,15 @@ button,input,select{font:inherit;color:inherit}
 .hero .pin{position:sticky;top:0;height:calc(var(--vh) * 100);overflow:clip}
 .hphoto{position:absolute;inset:0;transform-origin:50% 62%;will-change:transform}
 .hphoto .kb{position:absolute;inset:0;animation:kb 7s cubic-bezier(.2,.7,.2,1) both}
-.hphoto img{width:100%;height:100%;object-fit:cover;object-position:58% 60%}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 @keyframes kb{from{transform:scale(1.1)}to{transform:none}}
-.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(243,238,228,.0) 30%,rgba(28,32,24,.0) 55%,rgba(28,32,24,.62) 100%);pointer-events:none}
-.hcopy{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 6vh);color:var(--ink)}
-.hcopy .eyebrow{display:flex;align-items:center;gap:16px;color:var(--olive)}
+.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,24,30,.3) 0%,rgba(28,24,30,.06) 30%,rgba(28,32,24,0) 55%,rgba(20,24,16,.58) 100%);pointer-events:none}
+.hcopy{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 6vh);color:var(--ivory);text-shadow:0 2px 24px rgba(30,20,20,.25)}
+.hcopy .eyebrow{display:flex;align-items:center;gap:16px;color:var(--ivory)}
 .hcopy .eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
-.hcopy h1{font-family:var(--serif);font-weight:300;font-size:clamp(54px,7.4vw,128px);line-height:1.0;letter-spacing:-.012em;margin-top:22px;color:var(--olive)}
+.hcopy h1{font-family:var(--serif);font-weight:300;font-size:clamp(54px,7.4vw,128px);line-height:1.0;letter-spacing:-.012em;margin-top:22px;color:var(--ivory)}
 .hcopy h1 .ln{display:block}
-.hcopy h1 em{font-style:italic;font-weight:300;color:#7a5f2e}
+.hcopy h1 em{font-style:italic;font-weight:300;color:#f1d9a6}
 .hbar{position:absolute;left:var(--pad);right:var(--pad);bottom:32px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;color:var(--ivory);border-top:1px solid rgba(211,182,124,.6);padding-top:18px}
 .hbar .facts{display:flex;gap:46px}
 .hbar .facts div{display:flex;flex-direction:column;gap:4px}
@@ -74,7 +74,7 @@ button,input,select{font:inherit;color:inherit}
 .hcopy .ln,.hcopy .eyebrow,.hbar{will-change:transform,opacity}
 
 .gate{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 50%;pointer-events:none;z-index:5}
-.door{position:absolute;top:0;bottom:0;width:50.2%;transform-style:flat;will-change:transform}
+.door{position:absolute;top:0;bottom:0;width:50.2%;transform-style:flat;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .door.l{left:0;transform-origin:0 50%}
 .door.r{right:0;transform-origin:100% 50%}
 .door .in{position:absolute;inset:0;background:linear-gradient(90deg,#20251a,#2a3021 60%,#2e3424);animation:part 1.9s .35s cubic-bezier(.65,0,.25,1) both}
@@ -255,7 +255,7 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
   .logo{font-size:17px;letter-spacing:.26em;gap:11px}
   .nav .btn{height:38px;padding:0 15px;font-size:10px;letter-spacing:.18em}
   .hero{height:calc(var(--vh) * 210)}
-  .hphoto img{object-position:62% 50%}
+  .hphoto img{object-position:53% 50%}
   .hcopy{top:calc(var(--nav) + 4vh)}
   .hcopy h1{font-size:min(13.6vw,64px);line-height:1.02;margin-top:16px}
   .hcopy .eyebrow{font-size:10px;letter-spacing:.2em;gap:12px}
@@ -384,7 +384,7 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
 <!-- HERO: the gate opens on the first scroll -->
 <section class="hero" id="hero" aria-label="Northgate Private Estates">
   <div class="pin">
-    <div class="hphoto" id="hphoto"><div class="kb"><img src="/newsamples/img/northgate/hero.webp" srcset="/newsamples/img/northgate/hero-s.webp 1000w, /newsamples/img/northgate/hero.webp 2000w" sizes="100vw" alt="A white coastal house glowing at dusk across calm water, framed by old trees" fetchpriority="high"></div></div>
+    <div class="hphoto" id="hphoto"><div class="kb"><img src="/newsamples/img/northgate/hero.webp" srcset="/newsamples/img/northgate/hero-s.webp 1000w, /newsamples/img/northgate/hero.webp 2000w" sizes="100vw" alt="A cedar-shingled house with a tall lookout tower behind the dunes at sunset" fetchpriority="high"></div></div>
     <div class="hshade"></div>
     <div class="hcopy" id="hcopy">
       <div class="eyebrow">Private estates, North Shore, Massachusetts</div>
@@ -625,12 +625,12 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
     if (y < G.hero + G.heroH) {
       const p = clamp((y - G.hero) / Math.max(1, G.heroH - vh));
       const d = eio(seg(p, 0, .66));
-      const ang = 104 * d;
+      const ang = 92 * d;
       doors[0].style.transform = `rotateY(${ang.toFixed(2)}deg)`;
       doors[1].style.transform = `rotateY(${(-ang).toFixed(2)}deg)`;
-      const fade = 1 - seg(p, .5, .66);
-      doors[0].style.opacity = doors[1].style.opacity = fade.toFixed(3);
-      darks[0].style.opacity = darks[1].style.opacity = (d * .7).toFixed(3);
+      const vis = d < .999 ? 'visible' : 'hidden';
+      doors[0].style.visibility = doors[1].style.visibility = vis;
+      darks[0].style.opacity = darks[1].style.opacity = (d * .75).toFixed(3);
       hphoto.style.transform = `scale(${(1.2 - .2 * eo(seg(p, 0, .9))).toFixed(4)})`;
       const hl = [seg(p, .36, .74), seg(p, .44, .82)];
       heyebrow.style.opacity = seg(p, .3, .6).toFixed(3);
@@ -639,9 +639,9 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
       const b = eo(seg(p, .6, .95));
       hbar.style.opacity = b.toFixed(3); hbar.style.transform = `translate3d(0,${((1 - b) * 26).toFixed(1)}px,0)`;
       cue.classList.toggle('off', p > .03);
-      var navState = p < .3 ? '' : 'dark';
+      var navState = '';
     }
-    const ns = y >= G.hero + G.heroH - vh - 2 ? (y > G.hero + G.heroH - 80 ? 'solid' : 'dark') : (navState || '');
+    const ns = y > G.hero + G.heroH - 80 ? 'solid' : '';
     nav.classList.toggle('gated', y < G.hero + (G.heroH - vh) * .3);
     if (ns !== lastNav) { nav.classList.toggle('dark', ns === 'dark'); nav.classList.toggle('solid', ns === 'solid'); lastNav = ns; }
 

@@ -443,7 +443,7 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
     <div><h4>Studio</h4><a href="#times">Timetable</a><a href="#offer">Prices</a><a href="#visit">Find us</a></div>
     <div><h4>Say hello</h4><a href="mailto:ola@still.example">ola@still.example</a><a href="#visit">+351 21 000 0458</a></div>
   </div>
-  <div class="big" id="big" aria-hidden="true">Still</div>
+  <div class="big" id="big" aria-hidden="true"><span>Still</span></div>
   <div class="legal"><span>© 2026 Still Studio. A fictional studio.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
 </footer>
 
@@ -634,7 +634,7 @@ function breathTick(nowT) {
   heroRender();
 }
 addStage(hero, p => {
-  heroP = p;
+  heroP = RM ? 0 : p;
   const vis = scrollY < G.bottom;
   if (vis && !RM) tickers.add(breathTick); else tickers.delete(breathTick);
   heroRender();
@@ -679,7 +679,7 @@ addEventListener('scroll', () => { const y = scrollY, past = y > G.bottom - 80;
 
 /* ---------- footer wordmark ---------- */
 const big = $('#big');
-const fit = () => { big.style.fontSize = '100px'; const w = big.scrollWidth; big.style.fontSize = Math.min(100 * big.parentElement.clientWidth / w * .98, vh * .5) + 'px'; };
+const fit = () => { big.style.fontSize = '100px'; const w = big.firstElementChild.getBoundingClientRect().width; big.style.fontSize = Math.min(100 * big.clientWidth / w * .98, vh * .46) + 'px'; };
 document.fonts.ready.then(() => { fit(); measure(); }); addEventListener('resize', fit);
 
 measure();

@@ -35,6 +35,9 @@ em{font-style:italic}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
   padding:18px var(--pad);color:var(--ink);transition:color .45s ease}
 .nav.light{color:#fff}
+.nav:before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;opacity:0;transition:opacity .4s,background .4s;background:linear-gradient(180deg,rgba(243,236,225,.96) 40%,rgba(243,236,225,0));pointer-events:none}
+.nav.solid:before{opacity:1}
+.nav.solid.light:before{background:linear-gradient(180deg,rgba(14,24,38,.55) 30%,rgba(14,24,38,0))}
 .nav .brand{font-family:var(--serif);font-size:22px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
 .nav .brand i{font-style:italic;color:var(--terra);transition:color .45s}
 .nav.light .brand i{color:var(--lemon)}
@@ -842,10 +845,11 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
     const r = el => [absTop(el), absTop(el) + el.offsetHeight];
     darkRanges = [[H.top + (H.h - vh) * .42, H.top + H.h], r(day), r($('#table')), r($('#book')), r($('footer'))];
   }
-  let navLight = null;
+  let navLight = null, navSolid = null;
   function renderNav(y) {
     const probe = y + 30; const light = darkRanges.some(([a, b]) => probe >= a && probe < b);
     if (light !== navLight) { navLight = light; nav.classList.toggle('light', light); }
+    const solid = y > H.top + H.h - vh * .2; if (solid !== navSolid) { navSolid = solid; nav.classList.toggle('solid', solid); }
   }
 
   /* ---- measure + loop ---- */

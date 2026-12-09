@@ -96,8 +96,8 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .h-two h2{font-family:var(--serif);font-weight:400;font-size:clamp(54px,8.4vw,140px);line-height:.98;letter-spacing:-.025em;color:var(--ink)}
 .h-two h2 em{color:var(--iris)}
 .specs{display:flex;justify-content:center;gap:clamp(18px,4vw,64px);margin-top:26px}
-.specs div{text-align:left;border-top:1px solid rgba(27,36,51,.35);padding-top:10px;min-width:150px}
-.specs b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.specs div{text-align:left;border-top:1px solid rgba(27,36,51,.35);padding-top:10px;min-width:150px;max-width:250px}
+.specs b{display:block;font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;margin-bottom:6px}
 .specs span{font-size:13.5px;color:var(--ink2)}
 .cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink2);opacity:.8}
 .cue i{width:1px;height:34px;background:linear-gradient(var(--ink2),transparent);display:block;animation:cue 2s infinite;transform-origin:top}
@@ -188,7 +188,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .card:hover{transform:translateY(-6px)}
 .card .im{border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.card.tint .im{background:#bfd0ee}.card.tint .im img{mix-blend-mode:multiply}
+.card.tint .im{background:#c9d9f2}.card.tint .im img{mix-blend-mode:luminosity;filter:brightness(1.12)}
 .card:hover .im img{transform:scale(1.05)}
 .card .im .pc{position:absolute;left:12px;top:12px;background:rgba(250,248,245,.86);border-radius:99px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.04em}
 .card h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:16px 6px 4px}
@@ -311,7 +311,7 @@ footer{background:var(--ink);color:#cfd5e2;padding:64px var(--pad) 28px;overflow
 
 <main id="top">
 <!-- HERO: condensation on glass, the brand word written through it; scrolling wipes the glass clear -->
-<section class="stage" id="hero" data-stop-y="1">
+<section class="stage" id="hero" data-stop-y="0">
   <div class="pin">
     <div class="hero-bg"><img src="/newsamples/img/dew-theory/hero.webp" alt="" width="2000" height="1333" fetchpriority="high"></div>
     <canvas id="glass" aria-hidden="true"></canvas>
@@ -490,7 +490,7 @@ footer{background:var(--ink);color:#cfd5e2;padding:64px var(--pad) 28px;overflow
     <div><h4>Learn</h4><a href="#actives">The actives</a><a href="#ritual">The ritual</a><a href="#top">Full ingredient lists</a></div>
     <div><h4>Help</h4><a href="#top">Shipping and returns</a><a href="#top">Refills</a><a href="mailto:hello@dewtheory.example">hello@dewtheory.example</a></div>
   </div>
-  <div class="big" id="big" aria-hidden="true">Dew Theory</div>
+  <div class="big" id="big" aria-hidden="true"><span>Dew Theory</span></div>
   <div class="legal"><span>© 2026 Dew Theory. A fictional brand.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
 </footer>
 
@@ -693,7 +693,7 @@ function heroTick(now) {
   lastDraw = now; drawGL(now);
 }
 const heroStage = addStage(hero, p => {
-  heroP = p;
+  heroP = RM ? 0 : p;
   heroVisible = scrollY < heroStage.top + heroStage.h;
   if (heroVisible) { if (!RM && gl && ready >= 2 && !tickers.has(heroTick)) tickers.add(heroTick); }
   else tickers.delete(heroTick);
@@ -733,6 +733,7 @@ function digits(el, t) {
 }
 const nums = $$('.num', apin);
 addStage($('#actives'), p => {
+  if (RM) return;
   worlds.forEach((w, i) => {
     const [a, b] = segs[i], t = seg(p, a, b), g = geo[i]; if (!g) return;
     const e = eio(t), s = Math.max(.0001, g.s0 + (1 - g.s0) * e);
@@ -766,6 +767,7 @@ if (RM) nums.forEach(n => digits(n, 1)); else digits(nums[0], 1);
 const rimgs = $$('.dial .ph img'), orb = $('#orb'), timer = $('#timer'), steps = $$('#steps li');
 let lastSec = -1, lastStep = -1;
 addStage($('#ritual'), p => {
+  if (RM) return;
   const t = seg(p, .06, .94), sec = Math.round(t * 90);
   orb.style.transform = `rotate(${t * 360}deg)`;
   if (sec !== lastSec) { lastSec = sec; timer.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')} / 01:30`; }
@@ -813,7 +815,7 @@ $('#join').addEventListener('submit', e => { e.preventDefault(); const f = e.cur
 
 /* ---------- footer wordmark fit ---------- */
 const big = $('#big');
-const fit = () => { big.style.fontSize = '100px'; const w = big.scrollWidth; big.style.fontSize = (100 * big.parentElement.clientWidth / w) * .995 + 'px'; };
+const fit = () => { big.style.fontSize = '100px'; const w = big.firstElementChild.getBoundingClientRect().width; big.style.fontSize = (100 * big.clientWidth / w) * .97 + 'px'; };
 document.fonts.ready.then(fit); addEventListener('resize', fit);
 
 measure();

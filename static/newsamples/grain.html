@@ -222,6 +222,7 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 }
 @media (max-width: 699px){
   .logo{font-size:23px}
+  .hero .conc{background-image:url(/newsamples/img/grain/concrete-m.webp)}
   .hud .tl,.hud .tr{top:66px}
   .hud .tr{display:none}
   .pcd{display:flex!important;flex-direction:column;gap:4px;left:var(--pad);top:112px}
@@ -507,9 +508,10 @@ function layoutHero() {
   [fig, fighead].forEach(f => { f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.left = fleft + 'px'; f.style.top = ftop + 'px'; f.style.bottom = 'auto'; });
   // the word: cap height is ~.74em of the 1.0 line; place its centre at the chest (0.56 of the figure)
   const lineH = fs; const half = lineH / 2;
-  halves.forEach((h, i) => { h.style.height = half + 'px'; h.firstChild.style.transform = `translateY(${-i * half}px)`; });
-  const cy = ftop + fh * (phone ? .5 : .5);
-  word.style.top = (cy - half) + 'px';
+  const hh = Math.round(half);
+  halves.forEach((h, i) => { h.style.height = (hh + 1 - i) + 'px'; h.firstChild.style.transform = `translateY(${-i * hh}px)`; });
+  const cy = ftop + fh * .5;
+  word.style.top = Math.round(cy - half) + 'px';
   W.fs = fs; W.half = half;
 }
 

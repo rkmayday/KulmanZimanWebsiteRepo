@@ -278,7 +278,7 @@ footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;over
   .day{padding:18px 16px 20px}
   .day .dh{margin-bottom:12px;gap:10px}
   .list{display:flex;flex-direction:column;gap:0;flex:1;min-height:0}
-  .list li{list-style:none;display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,241,224,.1)}
+  .list li{list-style:none;display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;padding:6.5px 0;border-bottom:1px solid rgba(255,241,224,.1)}
   .list time{font-family:var(--mono);font-size:12px;color:var(--dim)}
   .list b{font-family:var(--disp);font-weight:400;font-size:19px;text-transform:uppercase;line-height:1.1}
   .list li.big b{font-size:24px;color:var(--sun)}
@@ -544,7 +544,7 @@ track.innerHTML = DAYS.map((d, di) => {
   }
   return `<div class="day" role="tabpanel" aria-label="${d.t}"><div class="dh"><b>${d.t}</b><span class="mono">${d.n} / sunset ${fmt(d.sun[0])} / sunrise ${fmt(d.sun[1])}</span></div>
     <div class="grid"><div class="hours">${hours}</div>${lanes}<div class="now"><i><span class="nowt">Now</span></i></div><div class="hours" style="grid-row:1;grid-column:2;pointer-events:none"><div class="sunline" style="left:${pct(d.sun[0])};height:0"><span>Sunset ${fmt(d.sun[0])}</span></div><div class="sunline" style="left:${pct(d.sun[1])};height:0"><span style="left:auto;right:6px">Sunrise ${fmt(d.sun[1])}</span></div></div></div>
-    <ul class="list">${items.slice(0, 12).join('')}</ul></div>`;
+    <ul class="list">${items.slice(0, 13).join('')}</ul></div>`;
 }).join('');
 
 /* ---------- split the manifesto into words ---------- */
