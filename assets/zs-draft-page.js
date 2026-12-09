@@ -18,13 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (fineP) {
     const cur = document.createElement('div'); cur.className = 'blend-cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    // over a round button (settings, menu, close...) the cursor stays a small dot, no ring: a second ring off-centre around a centred icon looked wrong (Ryder, Dec 9)
+    const round = el => { if (!el) return null; const r = el.getBoundingClientRect(); if (r.width > 72 || Math.abs(r.width - r.height) > 2) return null; const br = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return br >= r.width / 2 - 1 ? el : null; };
     const tick = () => { cx = x; cy = y; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = 0; };   // sits exactly on the mouse, no trailing (Dec 9)
     const show = v => { if (v !== on) { on = v; cur.classList.toggle('on', v); html.classList.toggle('blend-on', v); } };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
       if (!set.cursor) { show(false); return; } if (!on) { cx = x; cy = y; show(true); } if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
     const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
     document.addEventListener('pointerover', e => { const t = e.target instanceof Element ? e.target : null;
-      cur.classList.toggle('big', !!(t && t.closest(HOT)));
+      const hot = t && t.closest(HOT); cur.classList.toggle('big', !!hot && !round(hot));
       cur.classList.toggle('text', !!(t && t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]'))); }, { passive: true });
     html.addEventListener('mouseleave', () => show(false)); addEventListener('blur', () => show(false));
     addEventListener('pointerdown', () => cur.classList.add('down'), { passive: true }); addEventListener('pointerup', () => cur.classList.remove('down'), { passive: true });

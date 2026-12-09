@@ -40,7 +40,20 @@ em{font-style:italic}
 .nav{display:flex;gap:30px;font-size:14.5px}
 .nav a{position:relative;padding:4px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.nav a:hover::after{transform:scaleX(1)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{font-weight:500}
+.mbtn{display:none;height:38px;padding:0 15px;border-radius:999px;border:1px solid currentColor;font-size:13.5px;align-items:center;gap:8px}
+.mbtn i{display:grid;gap:4px}.mbtn i::before,.mbtn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--cob3);color:var(--por);display:flex;flex-direction:column;padding:0 16px 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mnav .mtop{height:60px;display:flex;align-items:center;justify-content:space-between}
+.mnav nav{margin-top:26px;border-top:1px solid rgba(238,240,248,.14)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.1;padding:14px 0;border-bottom:1px solid rgba(238,240,248,.14)}
+.mnav nav a[aria-current]{color:var(--butter)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(238,240,248,.5)}
+.mnav .pill{margin-top:auto;justify-content:center}
+.fnav{display:flex;gap:26px;flex-wrap:wrap;max-width:1376px;margin:0 auto 30px;font-size:14.5px;color:rgba(238,240,248,.78)}
+.fnav a:hover,.fnav a[aria-current]{color:var(--butter)}
 .hd-r{display:flex;align-items:center;gap:18px}
 .open{display:flex;align-items:center;gap:8px}
 .open i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
@@ -314,6 +327,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 /* ---------- phones ---------- */
 @media (max-width: 960px){
   .nav{display:none}
+  .mbtn{display:inline-flex}
 }
 @media (max-width: 760px){
   .hd{height:60px}
@@ -419,10 +433,15 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 <body>
 
 <header class="hd" id="hd">
-  <a class="brand" href="/newsamples/hush" aria-label="Hush Dental Studio, home"><b>H<i>u</i>sh</b><span class="mono">Dental studio</span></a>
-  <nav class="nav" aria-label="Sections"><a href="#quiet">Why Hush</a><a href="#prices">Prices</a><a href="#visit">Your visit</a><a href="#book">Book</a></nav>
-  <div class="hd-r"><span class="open mono" id="open"><i></i><span id="openTxt">Hours</span></span><a class="pill b" href="#book">Book a visit</a></div>
+  <a class="brand" href="hush" aria-label="Hush Dental Studio, home"><b>H<i>u</i>sh</b><span class="mono">Dental studio</span></a>
+  <nav class="nav" aria-label="Pages"><a href="hush" aria-current="page">Home</a><a href="hush-treatments">Treatments</a><a href="hush-studio">The studio</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
+  <div class="hd-r"><span class="open mono" id="open"><i></i><span id="openTxt">Hours</span></span><a class="pill b" href="#book">Book a visit</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav"><i></i>Menu</button></div>
 </header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="brand" href="hush"><b>H<i>u</i>sh</b></a><button class="mbtn" id="mclose" style="display:inline-flex">Close</button></div>
+  <nav><a href="hush" aria-current="page">Home<span>01</span></a><a href="hush-treatments">Treatments<span>02</span></a><a href="hush-studio">The studio<span>03</span></a><a href="#prices">Prices<span>04</span></a><a href="#book">Book<span>05</span></a></nav>
+  <a class="pill b" href="#book">Book a quiet visit <span class="ar">→</span></a>
+</div>
 
 <main>
 <section class="hero" id="hero">
@@ -541,6 +560,7 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
 
 <footer class="ft">
   <div class="ft-top"><p>Come in for a check-up. Leave having had the <em>quietest hour</em> of your week.</p><a class="pill b" href="#book">Book a visit <span class="ar">→</span></a></div>
+  <nav class="fnav" aria-label="Footer"><a href="hush" aria-current="page">Home</a><a href="hush-treatments">Treatments</a><a href="hush-studio">The studio</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
   <div class="flat" id="flat" aria-hidden="true"></div>
   <div class="fit" id="fit"><span id="fitw">H<em>u</em>sh Dental Studio</span></div>
   <div class="legal"><span>© 2026 Hush Dental Studio. A fictional studio. Prices shown are examples.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
@@ -920,6 +940,12 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
   });
   renderDays(); tk(); go(0);
   addEventListener('resize', () => go(step));
+
+  /* ---------- mobile menu ---------- */
+  const mb = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+  mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
   /* ---------- FAQ ---------- */
   const FAQ = [

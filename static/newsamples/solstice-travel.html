@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Travel | Solstice 2027</title>
+<meta name="description" content="Getting to Solstice on Lone Mesa Dry Lake: shuttles from Las Vegas and Reno, a car-share cost calculator, the best time to arrive and the last miles of road.">
+<meta name="theme-color" content="#1a0830">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb020'/%3E%3Cstop offset='.55' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%234a1590'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2314061f'/%3E%3Ccircle cx='32' cy='36' r='18' fill='url(%23g)'/%3E%3Crect x='8' y='40' width='48' height='16' fill='%2314061f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#ffb020; --ember:#ff6a1a; --mag:#ff2e88; --vio:#6b2bd9; --plum:#2a0b48; --night:#12061f; --ink:#0b0414;
+  --cream:#fff1e0; --dim:rgba(255,241,224,.62);
+  --disp:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body:'Bricolage Grotesque', system-ui, sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+  --pad:clamp(16px, 3.2vw, 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:0;line-height:1.02;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(rgba(13,4,24,.92),rgba(13,4,24,.7) 60%,transparent);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.nav.solid::before{opacity:1}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);pointer-events:none}
+.nav > *{pointer-events:auto}
+.brand{font-family:var(--disp);font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:linear-gradient(var(--sun),var(--mag));display:block;box-shadow:0 0 16px rgba(255,120,40,.7)}
+.links{display:flex}
+.links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.86;transition:opacity .2s}
+.links a:hover{opacity:1}
+.nav-r{display:flex;align-items:center;gap:10px}
+.clock{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.18);font-family:var(--mono);font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.clock b{font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch;display:inline-block}
+.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun);transition:background .6s, box-shadow .6s}
+.clock.night .dot{background:#c9b8ff;box-shadow:0 0 10px #c9b8ff}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s cubic-bezier(.2,.8,.2,1), background .25s}
+.pill:hover{transform:translateY(-2px);background:#fff}
+.pill.hot{background:linear-gradient(100deg,var(--sun),var(--mag));color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--cream);border:1px solid rgba(255,241,224,.5)}
+.pill.ghost:hover{background:rgba(255,241,224,.1)}
+.nav .pill{padding:10px 16px}
+.sec{position:relative;padding:clamp(70px,8vw,120px) var(--pad)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(34px,5vw,70px)}
+.sechead h2{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8vw,128px);line-height:1;text-transform:uppercase}
+.sechead p{max-width:38ch;color:var(--dim)}
+.kick{display:block;color:var(--sun);margin-bottom:16px}
+.grad{background:linear-gradient(90deg,var(--sun),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 15px;border-radius:99px;border:1px solid rgba(255,241,224,.25);transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:rgba(255,241,224,.6)}
+.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.field{display:grid;gap:8px}
+.field span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,241,224,.06);border:1px solid rgba(255,241,224,.2);color:var(--cream);font:inherit;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sun);background:rgba(255,241,224,.1)}
+.field select option{background:#1a0830}
+footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;overflow:hidden}
+.fword span{display:inline-block}
+.fword{font-family:var(--disp);text-transform:uppercase;line-height:1;white-space:nowrap;text-align:center;background:linear-gradient(180deg,var(--sun),var(--mag) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.fcols{display:grid;gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,241,224,.14);font-size:15px;color:rgba(255,241,224,.78)}
+.fcols b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:10px;font-weight:400}
+.fcols a:hover{color:var(--cream)}
+.credit{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,241,224,.38)}
+.credit a:hover{color:rgba(255,241,224,.7)}
+@media (max-width:699px){
+  body{font-size:16px}
+  .nav{padding:12px 16px}
+  .brand{font-size:19px}
+  .brand span{display:none}
+  .clock{padding:7px 10px;font-size:11px}
+  .nav .pill{font-size:11px}
+  .sechead{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+
+.links{gap:24px}
+.links a{position:relative;padding:6px 0}
+.links a[aria-current]{opacity:1;color:var(--sun)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--mag))}
+.burger{display:none;position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.25)}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--cream);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger i:first-child{top:16px}.burger i:last-child{top:24px}
+.menu-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px var(--pad) 26px;background:linear-gradient(172deg,#12061f 0%,#2a0b48 50%,#5a1240 82%,#b8381e 118%);transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;overflow-y:auto}
+.menu-open .menu{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.menu-open{overflow:hidden}
+.mlinks a{display:flex;align-items:baseline;gap:14px;padding:5px 0;border-bottom:1px solid rgba(255,241,224,.12);font-family:var(--disp);font-size:clamp(34px,8.6vw,64px);line-height:1.1;text-transform:uppercase}
+.mlinks small{font-family:var(--mono);font-size:11px;color:var(--dim);width:2.4ch;flex:none}
+.mlinks em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:right}
+.mlinks a[aria-current]{color:var(--sun)}
+.mfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--dim);line-height:1.7}
+.fcols{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1279px){ #cday{display:none} }
+@media (max-width:1079px){ .links{display:none} .burger{display:block} .fcols{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:699px){ .fcols{grid-template-columns:1fr 1fr} .mlinks em{display:none} .nav-r{gap:8px} .nav .pill{padding:9px 13px} }
+@media (max-width:379px){ .clock{display:none} }
+
+.vhero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(80% 70% at 70% 60%,#3a1260 0%,#1d0836 55%,#0f0420 100%)}
+.vhero .map{position:absolute;inset:0;width:100%;height:100%}
+.vhero .topo path{fill:none;stroke:rgba(255,241,224,.07);stroke-width:1}
+.vhero .road{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vhero .r-reno{stroke:rgba(201,184,255,.55);stroke-width:2.5;stroke-dasharray:2 9}
+.vhero .r-lv{stroke:url(#rgrad);stroke-width:5}
+.vhero .r-glow{stroke:rgba(255,106,26,.25);stroke-width:18}
+.vhero .town circle{fill:#12061f;stroke:var(--cream);stroke-width:2}
+.vhero .town text{fill:var(--cream);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.vhero .town text.s{fill:rgba(255,241,224,.6);font-size:11px}
+.vhero .dest circle.c{fill:url(#sung)}
+.vhero .dest text{font-family:var(--disp);font-size:30px;fill:var(--cream);letter-spacing:.02em}
+.vhero .ring{fill:none;stroke:var(--sun);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+.vhero .ring.b{animation-delay:1.2s}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+.bus{will-change:transform}
+.bus circle{fill:var(--cream)}
+.bus .halo{fill:rgba(255,241,224,.25)}
+.vhero .copy{position:absolute;left:var(--pad);top:120px;max-width:560px}
+.vhero h1{font-family:var(--disp);font-weight:400;font-size:clamp(80px,10vw,170px);line-height:.98;text-transform:uppercase}
+.vhero .lede{font-size:clamp(18px,1.4vw,21px);max-width:34ch;margin:18px 0 0;color:rgba(255,241,224,.88)}
+.live{position:absolute;left:var(--pad);bottom:36px;display:grid;grid-template-columns:auto auto auto;gap:0;border-radius:20px;background:rgba(11,4,20,.72);border:1px solid rgba(255,241,224,.16)}
+.live div{padding:16px 22px;border-right:1px solid rgba(255,241,224,.12)}
+.live div:last-child{border-right:0}
+.live b{display:block;font-family:var(--disp);font-weight:400;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums;min-width:3.2ch}
+.live span{color:var(--dim)}
+.live .lab{grid-column:1/-1;padding:12px 22px 0;border:0;color:var(--sun)}
+
+/* modes */
+.modes{background:linear-gradient(#0f0420,#1d0836)}
+.mtabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.panel{display:none}
+.panel.on{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+.tt{width:100%;border-collapse:collapse}
+.tt th,.tt td{padding:13px 0;text-align:left;border-bottom:1px solid rgba(255,241,224,.1);font-size:15px}
+.tt th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.tt td:first-child{font-family:var(--disp);font-size:22px}
+.tt td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+.card{border-radius:22px;padding:26px;background:rgba(255,241,224,.05);border:1px solid rgba(255,241,224,.14);display:grid;gap:16px}
+.card h3{font-family:var(--disp);font-weight:400;font-size:36px;line-height:1;text-transform:uppercase}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stepper{display:flex;align-items:center;gap:6px;background:rgba(255,241,224,.07);border:1px solid rgba(255,241,224,.2);border-radius:99px;padding:4px;justify-self:start}
+.stepper button{width:40px;height:40px;border-radius:50%;font-size:20px}
+.stepper button:hover{background:rgba(255,241,224,.1)}
+.stepper output{min-width:2.5ch;text-align:center;font-family:var(--disp);font-size:24px}
+.book .pill{justify-self:stretch}
+.ok{display:none;border-radius:16px;padding:18px 20px;background:linear-gradient(120deg,var(--sun),var(--mag));color:var(--ink)}
+.ok b{display:block;font-family:var(--disp);font-weight:400;font-size:28px;text-transform:uppercase;line-height:1.1;margin:2px 0 6px}
+.book.done .ok{display:block}
+.book.done .form{display:none}
+.calc .out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc .out div{border-radius:16px;padding:18px;background:var(--cream);color:var(--ink)}
+.calc .out b{display:block;font-family:var(--disp);font-weight:400;font-size:52px;line-height:1}
+.calc .out span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.calc .out div.alt{background:rgba(255,241,224,.08);color:var(--cream)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:rgba(255,241,224,.2);outline:none;margin:12px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(var(--sun),var(--mag));border:3px solid var(--cream);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--sun);border:3px solid var(--cream)}
+.rv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.rv b{color:var(--cream)}
+.air{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.air .card b{font-family:var(--disp);font-weight:400;font-size:64px;line-height:1;color:var(--sun)}
+.air .card p{color:rgba(255,241,224,.8)}
+
+/* arrival */
+.arr{background:#1d0836}
+.chart{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-items:end;height:300px;padding:0 0 0;border-bottom:1px solid rgba(255,241,224,.2)}
+.chart .c{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.chart .bar{height:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--mag),var(--vio));transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.chart .bar.best{background:linear-gradient(180deg,var(--sun),var(--ember))}
+.chart .v{position:absolute;left:0;right:0;text-align:center;font-family:var(--disp);font-size:24px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.xl{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:10px;text-align:center;color:var(--dim)}
+.tip{margin-top:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tip b{font-family:var(--disp);font-weight:400;font-size:28px;color:var(--sun);text-transform:uppercase}
+
+/* last miles */
+.last{background:linear-gradient(#1d0836,#12061f)}
+.miles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,241,224,.18)}
+.miles div{padding:24px 20px 0 0;border-right:1px solid rgba(255,241,224,.1);padding-left:20px}
+.miles div:first-child{padding-left:0}
+.miles div:last-child{border-right:0}
+.miles b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(44px,5vw,80px);line-height:1}
+.miles h3{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sun);font-weight:400;margin:8px 0}
+.miles p{color:rgba(255,241,224,.78);font-size:15px}
+
+@media (max-width:1000px){ .two{grid-template-columns:1fr} .air{grid-template-columns:1fr} .miles{grid-template-columns:1fr 1fr} .miles div:nth-child(2){border-right:0} .miles div:nth-child(3){padding-left:0} .miles div{padding-bottom:24px} }
+@media (max-width:699px){
+  .vhero .copy{top:96px;right:16px}
+  .vhero h1{font-size:21vw}
+  .vhero .lede{font-size:16px;max-width:30ch}
+  .live{left:16px;right:16px;bottom:20px;grid-template-columns:1fr 1fr 1fr}
+  .live div{padding:12px 12px}
+  .live .lab{padding:10px 12px 0}
+  .live b{font-size:28px}
+  .live span{font-size:10px}
+  .row2{grid-template-columns:1fr}
+  .card{padding:20px}
+  .calc .out b{font-size:40px}
+  .chart{height:220px;gap:5px}
+  .chart .v{font-size:16px}
+  .xl{gap:5px;font-size:9px;letter-spacing:0}
+  .chart .bar{border-radius:7px 7px 0 0}
+}
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="solstice" aria-label="Solstice, home"><i></i>Solstice<span>&nbsp;2027</span></a>
+  <nav class="links" aria-label="Pages"><a href="solstice-lineup">Lineup</a><a href="solstice-tickets">Tickets</a><a href="solstice-camp">Camp</a><a href="solstice-travel" aria-current="page">Travel</a><a href="solstice-map">Site map</a><a href="solstice-info">Info</a></nav>
+  <div class="nav-r">
+    <div class="clock" id="clock" title="Desert time, following your scroll from sunset to sunrise"><span class="dot"></span><span id="cday">Sunset</span><b id="ctime">19:52</b></div>
+    <a class="pill hot" href="solstice-tickets">Tickets</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav class="mlinks" aria-label="All pages"><a class="big" href="solstice"><small>00</small>Home<em>Sunset to sunrise</em></a><a class="big" href="solstice-lineup"><small>01</small>Lineup<em>Every set, every night</em></a><a class="big" href="solstice-tickets"><small>02</small>Tickets<em>Passes and add-ons</em></a><a class="big" href="solstice-camp"><small>03</small>Camp<em>Sleep on the lake bed</em></a><a class="big" href="solstice-travel" aria-current="page"><small>04</small>Travel<em>Shuttles and the drive</em></a><a class="big" href="solstice-map"><small>05</small>Site map<em>Stages, water, gates</em></a><a class="big" href="solstice-info"><small>06</small>Info<em>Heat, rules, questions</em></a></nav>
+  <div class="mfoot mono"><span>Lone Mesa Dry Lake, NV<br>18 to 21 June 2027</span><a class="pill hot" href="solstice-tickets">Get tickets</a></div>
+</div>
+
+<main id="top">
+<section class="vhero" id="vhero" aria-label="Getting there">
+  <svg class="map" id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rgrad" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2e88"/><stop offset=".6" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ffb020"/></linearGradient>
+      <radialGradient id="sung"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a1a"/></radialGradient>
+    </defs>
+    <g class="topo"><path d="M428 160 L422 170 L408 176 L397 180 L386 183 L374 184 L358 185 L343 181 L343 169 L350 160 L349 152 L348 142 L358 135 L373 132 L387 133 L397 140 L403 147 L416 151Z"/><path d="M477 160 L454 178 L426 186 L414 199 L394 213 L365 216 L336 211 L315 197 L316 175 L321 160 L307 142 L307 119 L336 109 L367 111 L392 113 L414 121 L434 130 L463 140Z"/><path d="M509 160 L473 183 L448 198 L439 229 L404 252 L358 245 L322 227 L296 207 L287 183 L275 160 L253 129 L269 98 L322 93 L364 99 L398 91 L439 91 L476 107 L507 129Z"/><path d="M527 160 L500 189 L486 220 L472 266 L413 286 L354 260 L316 234 L272 221 L236 195 L215 160 L206 118 L247 86 L316 86 L359 81 L408 55 L472 54 L511 87 L530 124Z"/><path d="M557 160 L553 202 L538 248 L498 297 L417 301 L353 263 L303 249 L226 246 L170 211 L167 160 L187 113 L239 81 L303 71 L350 45 L420 7 L498 23 L524 79 L537 122Z"/><path d="M621 160 L624 219 L577 270 L508 307 L418 304 L349 277 L274 283 L165 280 L119 223 L153 160 L184 113 L219 70 L274 37 L337 -3 L430 -30 L508 13 L523 80 L558 117Z"/><path d="M707 160 L678 232 L586 275 L506 305 L422 319 L338 318 L233 330 L118 306 L105 227 L161 160 L165 108 L167 41 L233 -10 L327 -40 L433 -41 L506 15 L536 72 L618 102Z"/><path d="M808 300 L802 310 L788 316 L777 320 L766 323 L754 324 L738 325 L723 321 L723 309 L730 300 L729 292 L728 282 L738 275 L753 272 L767 273 L777 280 L783 287 L796 291Z"/><path d="M857 300 L834 318 L806 326 L794 339 L774 353 L745 356 L716 351 L695 337 L696 315 L701 300 L687 282 L687 259 L716 249 L747 251 L772 253 L794 261 L814 270 L843 280Z"/><path d="M889 300 L853 323 L828 338 L819 369 L784 392 L738 385 L702 367 L676 347 L667 323 L655 300 L633 269 L649 238 L702 233 L744 239 L778 231 L819 231 L856 247 L887 269Z"/><path d="M907 300 L880 329 L866 360 L852 406 L793 426 L734 400 L696 374 L652 361 L616 335 L595 300 L586 258 L627 226 L696 226 L739 221 L788 195 L852 194 L891 227 L910 264Z"/><path d="M937 300 L933 342 L918 388 L878 437 L797 441 L733 403 L683 389 L606 386 L550 351 L547 300 L567 253 L619 221 L683 211 L730 185 L800 147 L878 163 L904 219 L917 262Z"/><path d="M1001 300 L1004 359 L957 410 L888 447 L798 444 L729 417 L654 423 L545 420 L499 363 L533 300 L564 253 L599 210 L654 177 L717 137 L810 110 L888 153 L903 220 L938 257Z"/><path d="M298 470 L292 480 L278 486 L267 490 L256 493 L244 494 L228 495 L213 491 L213 479 L220 470 L219 462 L218 452 L228 445 L243 442 L257 443 L267 450 L273 457 L286 461Z"/><path d="M347 470 L324 488 L296 496 L284 509 L264 523 L235 526 L206 521 L185 507 L186 485 L191 470 L177 452 L177 429 L206 419 L237 421 L262 423 L284 431 L304 440 L333 450Z"/><path d="M379 470 L343 493 L318 508 L309 539 L274 562 L228 555 L192 537 L166 517 L157 493 L145 470 L123 439 L139 408 L192 403 L234 409 L268 401 L309 401 L346 417 L377 439Z"/><path d="M397 470 L370 499 L356 530 L342 576 L283 596 L224 570 L186 544 L142 531 L106 505 L85 470 L76 428 L117 396 L186 396 L229 391 L278 365 L342 364 L381 397 L400 434Z"/><path d="M427 470 L423 512 L408 558 L368 607 L287 611 L223 573 L173 559 L96 556 L40 521 L37 470 L57 423 L109 391 L173 381 L220 355 L290 317 L368 333 L394 389 L407 432Z"/><path d="M608 520 L602 530 L588 536 L577 540 L566 543 L554 544 L538 545 L523 541 L523 529 L530 520 L529 512 L528 502 L538 495 L553 492 L567 493 L577 500 L583 507 L596 511Z"/><path d="M657 520 L634 538 L606 546 L594 559 L574 573 L545 576 L516 571 L495 557 L496 535 L501 520 L487 502 L487 479 L516 469 L547 471 L572 473 L594 481 L614 490 L643 500Z"/><path d="M689 520 L653 543 L628 558 L619 589 L584 612 L538 605 L502 587 L476 567 L467 543 L455 520 L433 489 L449 458 L502 453 L544 459 L578 451 L619 451 L656 467 L687 489Z"/><path d="M707 520 L680 549 L666 580 L652 626 L593 646 L534 620 L496 594 L452 581 L416 555 L395 520 L386 478 L427 446 L496 446 L539 441 L588 415 L652 414 L691 447 L710 484Z"/></g>
+    <path class="road r-reno" d="M170 70 C215 95 240 100 262 122 S315 210 332 262 S440 318 520 362 S585 300 604 272"/>
+    <path class="road r-glow" d="M862 568 C820 545 790 525 760 508 S715 480 700 468 S670 410 655 370 S620 300 604 272"/>
+    <path class="road r-lv" id="lv" d="M862 568 C820 545 790 525 760 508 S715 480 700 468 S670 410 655 370 S620 300 604 272"/>
+    <g class="town"><circle cx="170" cy="70" r="6"/><text x="186" y="66">Reno</text><text class="s" x="186" y="84">5 h / 300 mi</text></g>
+    <g class="town"><circle cx="332" cy="262" r="5"/><text x="346" y="266">Hawthorne</text></g>
+    <g class="town"><circle cx="520" cy="362" r="5"/><text x="470" y="392">Tonopah</text><text class="s" x="470" y="408">Last fuel</text></g>
+    <g class="town"><circle cx="700" cy="468" r="5"/><text x="716" y="472">Beatty</text></g>
+    <g class="town"><circle cx="862" cy="568" r="7"/><text x="760" y="600">Las Vegas</text><text class="s" x="878" y="574">171 mi</text></g>
+    <g class="dest"><circle class="ring" cx="604" cy="272" r="14"/><circle class="ring b" cx="604" cy="272" r="14"/><circle class="c" cx="604" cy="272" r="11"/><text x="626" y="262">Lone Mesa</text></g>
+    <g class="bus" id="bus"><circle class="halo" r="14"/><circle r="6"/></g>
+  </svg>
+  <div class="copy">
+    <span class="kick mono">2 h 40 min from Las Vegas</span>
+    <h1>Getting<br><span class="grad">there</span></h1>
+    <p class="lede">One road in, one dry lake at the end of it. Ride the shuttle, share a car, or fly into Las Vegas and let us do the driving.</p>
+  </div>
+  <div class="live mono" aria-hidden="true">
+    <span class="lab">Shuttle LV-04 / Fri 18 June</span>
+    <div><b id="mi">171</b><span>Miles to go</span></div>
+    <div><b id="eta">2:40</b><span>Time left</span></div>
+    <div><b id="arr">15:40</b><span>Arrives</span></div>
+  </div>
+</section>
+
+<section class="sec modes" id="modes" aria-label="How to get there">
+  <div class="sechead"><h2>Pick your ride</h2><p>Gates open Friday at 16:00 and camp from Thursday noon. The shuttle is the easiest way in, and it skips the car queue.</p></div>
+  <div class="mtabs" role="tablist" id="mtabs"><button class="chip" role="tab" aria-selected="true" data-p="shuttle">Shuttle</button><button class="chip" role="tab" aria-selected="false" data-p="drive">Drive</button><button class="chip" role="tab" aria-selected="false" data-p="fly">Fly in</button></div>
+
+  <div class="panel on" id="p-shuttle" role="tabpanel">
+    <div class="two">
+      <div>
+        <table class="tt"><thead><tr><th>From</th><th>Departs</th><th>Return</th></tr></thead><tbody>
+          <tr><td>Las Vegas Strip</td><td>Thu &amp; Fri, every 30 min, 08:00 to 14:00</td><td>$89</td></tr>
+          <tr><td>Las Vegas airport</td><td>Thu &amp; Fri, hourly, 09:00 to 15:00</td><td>$89</td></tr>
+          <tr><td>Reno downtown</td><td>Thu &amp; Fri, 07:00 and 10:00</td><td>$119</td></tr>
+          <tr><td>Return to all</td><td>Mon 21, from 07:00 until 13:00</td><td>Included</td></tr>
+        </tbody></table>
+        <p style="color:var(--dim);margin-top:18px;font-size:15px">Coaches are air-conditioned with chilled water on board. One large bag and one day bag each. Tents ride free in the hold.</p>
+      </div>
+      <div class="card book" id="book">
+        <h3>Book a seat</h3>
+        <div class="form" style="display:grid;gap:16px">
+          <label class="field"><span>Pick up</span><select id="from"><option value="lv">Las Vegas Strip</option><option value="air">Las Vegas airport</option><option value="reno">Reno downtown</option></select></label>
+          <div class="field"><span>Day</span><div class="chips" id="sday"><button class="chip" aria-pressed="true" data-v="Thu 17">Thu 17</button><button class="chip" aria-pressed="false" data-v="Fri 18">Fri 18</button></div></div>
+          <div class="field"><span>Departure</span><div class="chips" id="stime"></div></div>
+          <div class="field"><span>Riders</span><div class="stepper"><button id="sm" aria-label="One fewer">&minus;</button><output id="sq">2</output><button id="sp" aria-label="One more">+</button></div></div>
+          <button class="pill hot" id="sbook">Book for <span id="stot">$178</span></button>
+        </div>
+        <div class="ok" aria-live="polite"><span class="mono">Seats held</span><b id="sref"></b><span id="stxt"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-drive" role="tabpanel">
+    <div class="two">
+      <div class="card calc">
+        <h3>Share the fuel</h3>
+        <div class="row2">
+          <label class="field"><span>Driving from</span><select id="city"><option value="171">Las Vegas (171 mi)</option><option value="300">Reno (300 mi)</option><option value="440">Los Angeles (440 mi)</option><option value="470">Phoenix (470 mi)</option><option value="520">Salt Lake City (520 mi)</option><option value="545">San Francisco (545 mi)</option></select></label>
+          <label class="field"><span>Gas, $ per gallon</span><input id="gas" type="number" step="0.1" min="2" max="9" value="4.6"></label>
+        </div>
+        <div><div class="rv"><span>People in the car</span><b id="pv">3</b></div><input type="range" id="ppl" min="1" max="5" value="3" aria-label="People in the car"></div>
+        <div><div class="rv"><span>Fuel economy</span><b id="mv">30 mpg</b></div><input type="range" id="mpg" min="15" max="55" value="30" aria-label="Fuel economy"></div>
+        <div class="out"><div><b id="pp">$0</b><span>Each, there and back</span></div><div class="alt"><b id="co">0</b><span>kg CO&#8322; each</span></div></div>
+      </div>
+      <div>
+        <table class="tt"><tbody>
+          <tr><td>Car pass</td><td>Included with Car Camp, $60 otherwise</td><td>Per car</td></tr>
+          <tr><td>Full car bonus</td><td>4 or more people: free express lane</td><td>Free</td></tr>
+          <tr><td>Last fuel</td><td>Tonopah or Beatty, fill up both ways</td><td>No fuel on site</td></tr>
+          <tr><td>Car gate</td><td>Opens Thu 12:00 for Car Camp</td><td>Fri 12:00 for all</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-fly" role="tabpanel">
+    <div class="air">
+      <div class="card"><span class="mono" style="color:var(--dim)">Best</span><b>LAS</b><h3>Las Vegas</h3><p>Hundreds of daily flights. Our shuttle leaves from the airport every hour on Thursday and Friday.</p></div>
+      <div class="card"><span class="mono" style="color:var(--dim)">North</span><b>RNO</b><h3>Reno</h3><p>Five hours by road. Two shuttles a day, or rent a car and drive through the mountains.</p></div>
+      <div class="card"><span class="mono" style="color:var(--dim)">Private only</span><b>TPH</b><h3>Tonopah</h3><p>A small airstrip 40 minutes away for private planes. Book a transfer with the help desk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec arr" aria-label="When to arrive">
+  <div class="sechead"><h2>When to arrive</h2><p>Our forecast of the wait at the car gate, from last year's traffic plan. Shuttles use their own lane, so they never queue.</p></div>
+  <div class="chips" id="aday" style="margin-bottom:26px"><button class="chip" aria-pressed="true" data-d="0">Thursday 17</button><button class="chip" aria-pressed="false" data-d="1">Friday 18</button></div>
+  <div class="chart" id="chart"></div>
+  <div class="xl mono" id="xl"></div>
+  <div class="tip"><span class="mono" style="color:var(--dim)">Best time</span><b id="best"></b></div>
+</section>
+
+<section class="sec last" aria-label="The last miles">
+  <div class="sechead"><h2>The last miles</h2><p>The final 18 miles leave the highway for a graded road across the lake bed. Slow down and enjoy the view.</p></div>
+  <div class="miles">
+    <div><b>18 mi</b><h3>Graded road</h3><p>Smooth enough for any car. Follow the sun-yellow markers.</p></div>
+    <div><b>25</b><h3>mph on the road</h3><p>Then 15 mph inside the site. Dust travels further than you think.</p></div>
+    <div><b>0</b><h3>Bars of signal</h3><p>Download your ticket and the map before you leave Tonopah.</p></div>
+    <div><b>2 L</b><h3>Water per person</h3><p>In the car, for the drive. Refills are free once you are in.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fword"><span id="fword">Solstice</span></div>
+  <div class="fcols">
+    <div><b>Where</b>Lone Mesa Dry Lake<br>Nye County, Nevada</div>
+    <div><b>When</b>18 to 21 June 2027<br>Sunset to sunrise</div>
+    <div><b>Festival</b><a href="solstice-lineup">Lineup</a><br><a href="solstice-tickets">Tickets</a><br><a href="solstice-camp">Camp</a><br><a href="solstice-travel">Travel</a><br><a href="solstice-map">Site map</a><br><a href="solstice-info">Info</a><br></div>
+    <div><b>Help</b><a href="mailto:hello@solstice.example">hello@solstice.example</a><br>Accessibility: ramps and viewing platforms at every stage</div>
+    <div><b>Follow</b><a href="#top">Newsletter</a><br><a href="#top">Instagram</a></div>
+  </div>
+  <div class="credit"><span>Solstice is a fictional festival.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js"></script>
+<script>
+(() => {
+  const root = document.documentElement, b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!b) return;
+  const set = o => { root.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+})();
+(() => {
+  const nav = document.querySelector('.nav'), ctime = document.getElementById('ctime'), cday = document.getElementById('cday'), clock = document.getElementById('clock'), fw = document.getElementById('fword');
+  let doc = 1, vh = innerHeight, last = -1, solid = false, queued = false;
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.offsetWidth; fw.style.fontSize = (100 * fw.parentNode.clientWidth / w) * .985 + 'px'; };
+  const measure = () => { vh = innerHeight; doc = Math.max(1, document.documentElement.scrollHeight - vh); fit(); last = -1; upd(); };
+  function upd() {
+    queued = false;
+    const y = scrollY, f = Math.min(1, Math.max(0, y / doc));
+    const mins = 19 * 60 + 52 + Math.round(f * (9 * 60 + 29));
+    if (mins !== last) {
+      last = mins;
+      ctime.textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+      cday.textContent = mins < 20 * 60 + 25 ? 'Sunset' : mins < 28 * 60 + 40 ? 'Night' : 'Sunrise';
+      clock.classList.toggle('night', mins > 20 * 60 + 20 && mins < 29 * 60);
+    }
+    const s = y > 40; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); }
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  new ResizeObserver(measure).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+(() => {
+const $ = id => document.getElementById(id);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero: the shuttle runs the route, read once from the path, moved with transform only */
+const path = $('lv'), bus = $('bus'), L = path.getTotalLength(), N = 240, pts = [];
+for (let i = 0; i <= N; i++) { const p = path.getPointAtLength(L * i / N); pts.push([p.x, p.y]); }
+const mi = $('mi'), eta = $('eta'), arr = $('arr');
+let vis = true, t0 = performance.now(), lastMi = -1;
+new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(loop); }).observe($('vhero'));
+const DUR = 9000, HOLD = 2200;
+function put(k) {
+  const f = k * N, i = Math.min(N - 1, Math.floor(f)), r = f - i, a = pts[i], b = pts[i + 1];
+  bus.setAttribute('transform', `translate(${(a[0] + (b[0] - a[0]) * r).toFixed(1)} ${(a[1] + (b[1] - a[1]) * r).toFixed(1)})`);
+  const m = Math.round(171 * (1 - k));
+  if (m !== lastMi) { lastMi = m; mi.textContent = m; const left = Math.round(160 * (1 - k)); eta.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); }
+}
+function loop(now) {
+  if (!vis) return;
+  const t = (now - t0) % (DUR + HOLD), k = Math.min(1, t / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  put(e);
+  requestAnimationFrame(loop);
+}
+if (RM) put(.55); else requestAnimationFrame(loop);
+
+/* tabs */
+const mt = [...document.querySelectorAll('#mtabs .chip')];
+mt.forEach(b => b.addEventListener('click', () => { mt.forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); }));
+
+/* shuttle booking */
+const TIMES = { lv: ['08:00', '09:30', '11:00', '12:30', '14:00'], air: ['09:00', '11:00', '13:00', '15:00'], reno: ['07:00', '10:00'] };
+const PRICE = { lv: 89, air: 89, reno: 119 }, NAME = { lv: 'Las Vegas Strip', air: 'Las Vegas airport', reno: 'Reno downtown' };
+let from = 'lv', day = 'Thu 17', time = '', q = 2;
+const single = (box, b) => box.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+function times() { const tt = TIMES[from]; time = tt[0]; $('stime').innerHTML = tt.map((t, i) => `<button class="chip" aria-pressed="${!i}" data-v="${t}">${t}</button>`).join(''); }
+function tot() { $('sq').textContent = q; $('stot').textContent = '$' + PRICE[from] * q; }
+$('from').onchange = e => { from = e.target.value; times(); tot(); };
+$('sday').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; single($('sday'), b); day = b.dataset.v; };
+$('stime').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; single($('stime'), b); time = b.dataset.v; };
+$('sm').onclick = () => { q = Math.max(1, q - 1); tot(); };
+$('sp').onclick = () => { q = Math.min(8, q + 1); tot(); };
+$('sbook').onclick = () => {
+  $('sref').textContent = 'Shuttle ' + (from === 'reno' ? 'RN' : 'LV') + '-' + time.replace(':', '') + ' / ' + day;
+  $('stxt').textContent = `${q} ${q > 1 ? 'seats' : 'seat'} from ${NAME[from]} at ${time}, return on Monday included, $${PRICE[from] * q}. This is a demo, so nothing is booked.`;
+  $('book').classList.add('done');
+};
+times(); tot();
+
+/* fuel share */
+function calc() {
+  const d = +$('city').value * 2, p = +$('ppl').value, m = +$('mpg').value, g = Math.max(0, +$('gas').value || 0);
+  const gal = d / m;
+  $('pv').textContent = p; $('mv').textContent = m + ' mpg';
+  $('pp').textContent = '$' + Math.round(gal * g / p);
+  $('co').textContent = Math.round(gal * 8.9 / p);
+}
+['city', 'ppl', 'mpg', 'gas'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+
+/* arrival chart */
+const SLOTS = [['12', '14', '16', '18', '20', '22', '00', '02'], ['08', '10', '12', '14', '16', '18', '20', '22']];
+const WAIT = [[25, 15, 10, 20, 35, 30, 15, 5], [40, 55, 75, 90, 70, 45, 30, 20]];
+const chart = $('chart');
+chart.innerHTML = WAIT[0].map(() => '<div class="c"><span class="v"></span><div class="bar"></div></div>').join('');
+const bars = [...chart.querySelectorAll('.bar')], vals = [...chart.querySelectorAll('.v')];
+function showDay(d) {
+  const w = WAIT[d], max = 100, best = w.indexOf(Math.min(...w));
+  bars.forEach((b, i) => { b.style.transform = `scaleY(${(w[i] / max).toFixed(3)})`; b.classList.toggle('best', i === best); });
+  vals.forEach((v, i) => { v.textContent = w[i] + "'"; v.style.bottom = '0'; v.style.transform = `translateY(${-(w[i] / max) * chart.offsetHeight - 8}px)`; });
+  $('xl').innerHTML = SLOTS[d].map(s => `<span>${s}:00</span>`).join('');
+  $('best').textContent = (d ? 'Friday ' : 'Thursday ') + SLOTS[d][best] + ':00, about ' + w[best] + ' min';
+}
+let curD = 0;
+$('aday').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; single($('aday'), b); curD = +b.dataset.d; showDay(curD); };
+addEventListener('resize', () => showDay(curD));
+showDay(0);
+})();
+
+</script>
+</body>
+</html>

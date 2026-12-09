@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The atelier | Meridian, Le Brassus</title>
+<meta name="description" content="A 1780 farmhouse above Le Brassus, five benches and one rule: one watch, one pair of hands. The story of Meridian since 1991, the watchmakers and a day at the bench.">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0907'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d8c39a' stroke-width='2'/%3E%3Cpath d='M32 13v19l9 7' stroke='%23d8c39a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/meridian/atelier-1.webp">
+<style>
+:root{--ink:#0a0907;--ink2:#13100c;--ink3:#1b1712;--champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.66);--faint:rgba(239,232,218,.52);--line:rgba(216,195,154,.28);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;--gut:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory);-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{background:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.it{font-style:italic;color:var(--champ)}
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(10,9,7,.94);padding-top:14px;padding-bottom:14px;border-color:rgba(216,195,154,.12)}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:500;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mute);margin-top:2px}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;padding:6px 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav a:hover{color:var(--ivory)}.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav a[aria-current=page]{color:var(--champ)}
+.hd-r{display:flex;align-items:center;gap:18px}
+.mbtn{display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0 10px 6px}
+.mbtn i{width:22px;height:8px;border-top:1px solid var(--champ);border-bottom:1px solid var(--champ);transition:transform .4s}
+.mbtn[aria-expanded=true] i{transform:scaleX(.6)}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--ink2);padding:104px var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.mnav.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mnav .l{display:flex;align-items:baseline;gap:16px;font-family:var(--serif);font-size:clamp(30px,8.6vw,54px);line-height:1.2;padding:7px 0;border-bottom:1px solid rgba(216,195,154,.12)}
+.mnav .l small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--champ);min-width:26px}
+.mnav .l[aria-current=page]{color:var(--champ)}
+.mnav .mf{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.7}
+.mnav .mf b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--champ);color:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .45s;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--ink)}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.fill{background:var(--champ);color:var(--ink)}.btn.fill::before{background:var(--ivory)}
+.btn i{width:16px;height:1px;background:currentColor;display:inline-block;position:relative}
+.btn i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);display:flex;align-items:center;gap:14px}
+.kick::before{content:"";width:34px;height:1px;background:var(--champ)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,80px);line-height:1.04;margin:18px 0 22px}
+.lede{color:var(--mute);font-size:17px;max-width:540px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:10px 14px;border:1px solid rgba(216,195,154,.26);color:var(--mute);transition:border-color .3s,color .3s,background .3s;text-align:left}
+.chip:hover{border-color:var(--champ);color:var(--ivory)}
+.chip[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.chip small{display:block;font-size:10px;opacity:.75;letter-spacing:.12em;text-transform:uppercase}
+.fld{display:block}
+.fld span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.fld input,.fld select,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:16px;color:var(--ivory);border-radius:0;outline:0;transition:border-color .3s}
+.fld select{appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--champ) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--champ) 50%) right 0 center/6px 6px no-repeat}
+.fld select option{background:var(--ink2);color:var(--ivory)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--champ)}
+.fld textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:1px solid var(--champ);outline-offset:3px}
+.ft{padding:12vh var(--gut) 26px;border-top:1px solid rgba(216,195,154,.12);background:var(--ink)}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;color:var(--mute);font-size:14px;line-height:1.9}
+.ft .cols b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:10px}
+.ft .cols p{max-width:340px}
+.ft .cols a:hover{color:var(--ivory)}
+.ft .cols a[aria-current=page]{color:var(--champ)}
+.word{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;white-space:nowrap;margin-top:12vh;color:var(--ivory);font-size:16vw;text-align:center}
+.word span{display:inline-block}
+.ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.ft .base a:hover{color:var(--champ)}
+.rv{overflow:hidden}
+.rv img{transform:scale(1.1);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.rv.in img{transform:scale(1)}
+@media (max-width:1100px){.nav{display:none}.mbtn{display:inline-flex}}
+@media (max-width:700px){
+  .hd{padding:16px var(--gut)}.hd.solid{padding-top:12px;padding-bottom:12px}
+  .hd-cta{display:none}
+  .brand{font-size:17px}
+  .h2{font-size:clamp(38px,11vw,52px)}
+  .lede{font-size:16px}
+  .ft .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .ft .cols > div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv img{transform:none}}
+.ah{position:relative;height:100vh;height:calc(var(--vh,1vh)*100);min-height:600px;overflow:hidden}
+.ah .ph{position:absolute;inset:0;animation:push 3.4s cubic-bezier(.2,.7,.1,1) both}
+.ah .ph img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1)}}
+.ah .sl{position:absolute;inset:0;display:flex}
+.ah .sl i{flex:1;background:var(--ink);transform-origin:50% 0;animation:slat 1.3s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--i)*.07s + .1s);margin-right:-1px}
+@keyframes slat{to{transform:scaleY(0)}}
+.ah .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.6),rgba(10,9,7,0) 26%,rgba(10,9,7,0) 46%,rgba(10,9,7,.9) 86%,var(--ink)),linear-gradient(90deg,rgba(10,9,7,.55),rgba(10,9,7,0) 60%)}
+.ah .cp{position:absolute;left:var(--gut);right:var(--gut);bottom:7vh;display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:end}
+.ah h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,7.8vw,140px);line-height:1;margin-top:18px}
+.ah .cp p{color:var(--mute);font-size:17px;max-width:420px}
+.ah .geo{position:absolute;right:var(--gut);top:108px;text-align:right;color:var(--mute);line-height:2}
+.ah .geo b{font-weight:400;color:var(--ivory)}
+.sec{padding:16vh 0}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;align-items:end}
+.intro .big{font-family:var(--serif);font-size:clamp(28px,3vw,48px);line-height:1.22}
+.intro .big em{color:var(--champ)}
+.intro .ph{aspect-ratio:3/4}
+.intro .ph img{width:100%;height:100%;object-fit:cover}
+.intro .ph + .mono{display:block;margin-top:12px;color:var(--faint)}
+.tl{background:var(--ink2)}
+.tl .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}
+.yr{position:sticky;top:18vh;align-self:start}
+.yr .y{font-family:var(--serif);font-size:clamp(110px,15vw,240px);line-height:1;color:var(--champ);font-variant-numeric:lining-nums;display:block;margin-top:14px}
+.yr .bar{height:1px;background:var(--line);margin-top:20px;position:relative;max-width:420px}
+.yr .bar i{position:absolute;inset:0;background:var(--champ);transform-origin:0 0;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.ev{padding:9vh 0;border-bottom:1px solid var(--line)}
+.ev:first-child{padding-top:2vh}
+.ev .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--champ)}
+.ev h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.8vw,44px);line-height:1.1;margin:10px 0 14px}
+.ev p{color:var(--mute);max-width:520px}
+.ev .im{margin-top:26px;aspect-ratio:16/9;max-width:560px}
+.ev .im img{width:100%;height:100%;object-fit:cover}
+.bn header{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:7vh}
+.bn header .lede{max-width:440px}
+.bench{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.bench article{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 22px 24px;display:flex;flex-direction:column;gap:14px;min-height:380px;transition:background .4s}
+.bench article:hover{background:var(--ink2)}
+.bench .no{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.bench .sig{font-family:var(--serif);font-style:italic;font-size:32px;line-height:1.1;color:var(--champ);margin-top:auto}
+.bench h3{font-family:var(--sans);font-weight:400;font-size:16px}
+.bench p{color:var(--mute);font-size:14px}
+.bench dl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;border-top:1px solid rgba(216,195,154,.14);padding-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;color:var(--faint)}
+.bench dd{color:var(--ivory);text-align:right}
+.day{background:var(--ink2)}
+.day .top{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;margin-bottom:8vh}
+.now{border:1px solid var(--line);padding:26px 28px}
+.now .t{font-family:var(--serif);font-size:56px;line-height:1}
+.now h4{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--champ);margin-top:10px}
+.now p{color:var(--mute);margin-top:8px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line)}
+.rail button{text-align:left;padding:22px 16px 0 0;color:var(--mute);border-left:1px solid rgba(216,195,154,.14);padding-left:14px;transition:color .3s}
+.rail button b{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;color:var(--champ)}
+.rail button span{display:block;font-family:var(--serif);font-size:21px;line-height:1.2;margin-top:8px}
+.rail button[aria-pressed=true]{color:var(--ivory)}
+.rail button[aria-pressed=true] span{color:var(--champ)}
+.rail .mk{position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--champ);margin-left:-3px;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.wide{position:relative;height:80vh;overflow:hidden}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.88),rgba(10,9,7,.2) 70%)}
+.wide .tx{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);z-index:2;max-width:620px}
+.wide h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,90px);line-height:1.04;margin:16px 0 28px}
+@media (max-width:1100px){.bench{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.intro,.tl .wrap,.day .top{grid-template-columns:1fr;gap:48px}.yr{top:64px;background:var(--ink2);z-index:2;padding:14px 0 10px;margin:0 calc(var(--gut)*-1);padding-left:var(--gut)}.yr .y{font-size:72px;margin-top:4px}.yr .h2{display:none}}
+@media (max-width:700px){
+  .ah{min-height:640px}
+  .ah .ph img{object-position:70% 30%}
+  .ah .cp{grid-template-columns:1fr;gap:16px;bottom:5vh}
+  .ah h1{font-size:clamp(50px,14.6vw,66px)}
+  .ah .cp p{font-size:15px}
+  .ah .geo{top:84px;font-size:9.5px;line-height:1.9}
+  .ah .sh{background:linear-gradient(180deg,rgba(10,9,7,.7),rgba(10,9,7,0) 24%,rgba(10,9,7,.1) 38%,rgba(10,9,7,.9) 66%,var(--ink))}
+  .sec{padding:12vh 0}
+  .intro .ph{aspect-ratio:4/3}
+  .bench{grid-template-columns:1fr 1fr}
+  .bench article{min-height:0;padding:20px 16px}
+  .bench article:first-child{grid-column:1/-1}
+  .bench .sig{font-size:26px}
+  .rail{grid-template-columns:1fr;border-top:0}
+  .rail button{display:grid;grid-template-columns:70px 1fr;align-items:baseline;padding:14px 0;border-left:0;border-top:1px solid rgba(216,195,154,.14)}
+  .rail button span{margin-top:0;font-size:19px}
+  .rail .mk{display:none}
+  .now .t{font-size:44px}
+  .wide{height:70vh}
+  .wide::after{background:linear-gradient(180deg,rgba(10,9,7,.3),rgba(10,9,7,.9))}
+  .wide .tx{top:auto;bottom:8vh;transform:none;right:var(--gut)}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a href="meridian" class="brand">Meridian<small>Le Brassus · Vallée de Joux</small></a>
+  <nav class="nav" aria-label="Main"><a href="meridian-collection">Collection</a><a href="meridian-calibre">Calibre</a><a href="meridian-atelier" aria-current="page">Atelier</a><a href="meridian-commission">Commission</a><a href="meridian-service">Service</a><a href="meridian-visit">Visit</a></nav>
+  <div class="hd-r"><a href="meridian-visit#book" class="btn hd-cta">Book a viewing</a><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><span>Menu</span></button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <nav><a class="l" href="meridian"><small>00</small>Home</a><a class="l" href="meridian-collection"><small>01</small>The collection</a><a class="l" href="meridian-calibre"><small>02</small>Calibre M.01</a><a class="l" href="meridian-atelier" aria-current="page"><small>03</small>The atelier</a><a class="l" href="meridian-commission"><small>04</small>Pièce unique</a><a class="l" href="meridian-service"><small>05</small>Care &amp; service</a><a class="l" href="meridian-visit"><small>06</small>Visit us</a></nav>
+  <div class="mf"><div><b>Atelier</b>Chemin des Places 4, 1348 Le Brassus</div><div><b>Salon</b>Rue du Rhône 48, 1204 Genève</div><a class="btn fill" href="meridian-visit#book">Book a viewing <i></i></a></div>
+</div>
+<main>
+<section class="ah">
+  <div class="ph"><img src="/newsamples/img/meridian/atelier-1.webp" width="1500" height="1125" alt="A watchmaker wearing a loupe examines a movement at the bench" fetchpriority="high"></div>
+  <div class="sl" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
+  <div class="sh"></div>
+  <div class="geo mono">46°34′N · 6°13′E<br>1,024 m above the sea<br>Le Brassus <b id="lt">--:--</b></div>
+  <div class="cp">
+    <div><span class="kick">The atelier · since 1991</span><h1>A farmhouse, <span class="it">five benches.</span></h1></div>
+    <p>No assembly line, no hand-offs. A watch is given to one watchmaker on its first day, and it does not leave their bench until it leaves the house.</p>
+  </div>
+</section>
+<section class="sec"><div class="wrap intro">
+  <p class="big">The farmhouse on Chemin des Places was built in 1780 for a family who made watch parts through the winter, when the snow closed the roads. <em>We kept the north windows</em>, because the light that comes through them is still the best there is for finishing steel.</p>
+  <div><div class="ph rv"><img src="/newsamples/img/meridian/atelier-2.webp" width="900" height="1200" alt="Hands holding a fine screwdriver over a movement" loading="lazy"></div><span class="mono">North light, bench three, 10:40</span></div>
+</div></section>
+<section class="sec tl"><div class="wrap">
+  <div class="yr"><span class="kick">Thirty-five years</span><span class="y" id="yr">1991</span><div class="bar"><i id="yb"></i></div></div>
+  <div id="evs">
+    <article class="ev" data-y="1991"><span class="k">1991</span><h3>Two benches in a cold farmhouse.</h3><p>André Meylan leaves a large manufacture in the valley with one apprentice and a lathe. They buy the farmhouse, heat two rooms and restore vintage movements to pay for the roof.</p></article>
+    <article class="ev" data-y="1994"><span class="k">1994</span><h3>Watch No. 001.</h3><p>The first Meridian is a time-only piece on a modified ébauche, finished by hand over five months. André keeps it. It is still on his wrist.</p></article>
+    <article class="ev" data-y="2003"><span class="k">2003</span><h3>Calibre M.01, drawn in the attic.</h3><p>Nine years of drawings become our own movement: hand-wound, three days of reserve, built to be serviced with ordinary tools for a century.</p><div class="im rv"><img src="/newsamples/img/meridian/anatomy.webp" width="3600" height="2220" alt="Calibre M.01" loading="lazy" style="object-position:40% 50%"></div></article>
+    <article class="ev" data-y="2011"><span class="k">2011</span><h3>The chronograph, M.21.</h3><p>A column wheel added on top of M.01, tuned until starting and stopping need the same push. It took four watchmakers two years.</p></article>
+    <article class="ev" data-y="2016"><span class="k">2016</span><h3>A salon on the Rue du Rhône.</h3><p>For clients who cannot climb to the valley, a single room in Geneva with one table, one watchmaker on duty and no shop window.</p></article>
+    <article class="ev" data-y="2026"><span class="k">2026</span><h3>Five benches, still one rule.</h3><p>Fewer than three hundred watches a year. Every one signed under the balance by the person who made it. We have no plans to grow.</p></article>
+  </div>
+</div></section>
+<section class="sec bn"><div class="wrap">
+  <header><div><span class="kick">The benches</span><h2 class="h2">Five people. <span class="it">Five signatures.</span></h2></div><p class="lede">When you commission a Meridian, you meet the watchmaker who will build it. Their name is engraved inside, where you will see it at every service.</p></header>
+  <div class="bench">
+    <article><div class="no"><span>Bench i</span><span>Since 1991</span></div><span class="sig">A. Meylan</span><h3>André Meylan, founder</h3><p>Still at the bench three days a week. Builds most of the pièces uniques himself.</p><dl><dt>Speciality</dt><dd>Regulation</dd><dt>Trained</dt><dd>Le Sentier</dd></dl></article>
+    <article><div class="no"><span>Bench ii</span><span>Since 2004</span></div><span class="sig">É. Rochat</span><h3>Élise Rochat</h3><p>Leads the atelier. Wrote our finishing standard, all forty pages of it.</p><dl><dt>Speciality</dt><dd>Anglage</dd><dt>Trained</dt><dd>Geneva</dd></dl></article>
+    <article><div class="no"><span>Bench iii</span><span>Since 2009</span></div><span class="sig">M. Aubert</span><h3>Martin Aubert</h3><p>Builds every chronograph. Can hear a column wheel that is a hundredth out.</p><dl><dt>Speciality</dt><dd>Chronographs</dd><dt>Trained</dt><dd>Le Locle</dd></dl></article>
+    <article><div class="no"><span>Bench iv</span><span>Since 2015</span></div><span class="sig">S. Berney</span><h3>Sofia Berney</h3><p>Openworks the Squelette movements, one bridge at a time, with a hand saw.</p><dl><dt>Speciality</dt><dd>Openworking</dd><dt>Trained</dt><dd>Le Sentier</dd></dl></article>
+    <article><div class="no"><span>Bench v</span><span>Since 2021</span></div><span class="sig">J. Reymond</span><h3>Jonas Reymond</h3><p>Our first apprentice to stay. Runs service and restoration of watches back from their owners.</p><dl><dt>Speciality</dt><dd>Service</dd><dt>Trained</dt><dd>Here</dd></dl></article>
+  </div>
+</div></section>
+<section class="sec day"><div class="wrap">
+  <div class="top"><div><span class="kick">A day at the bench</span><h2 class="h2">The house <span class="it">keeps its own time.</span></h2></div>
+  <div class="now" aria-live="polite"><span class="mono" style="color:var(--faint)" id="nl">Right now in Le Brassus</span><div class="t" id="nt">--:--</div><h4 id="nh">Timing</h4><p id="np"></p></div></div>
+  <div class="rail" id="rail"><i class="mk" id="mk"></i></div>
+</div></section>
+<section class="wide"><img src="/newsamples/img/meridian/atelier-3.webp" width="1600" height="1600" alt="A movement held in a brass movement holder on a blue tray" loading="lazy"><div class="tx"><span class="kick">Come up the hill</span><h2>Sit at the bench <span class="it">for an hour.</span></h2><a class="btn fill" href="meridian-visit#book">Book a visit <i></i></a></div></section>
+</main>
+<footer class="ft">
+  <div class="cols">
+    <div><b>Meridian SA</b><p>An independent manufacture in the Vallée de Joux. One calibre, five references, fewer than three hundred watches a year.</p></div>
+    <div><b>Watches</b><a href="meridian-collection">Collection</a><br><a href="meridian-calibre">Calibre M.01</a><br><a href="meridian-commission">Pièce unique</a></div>
+    <div><b>House</b><a href="meridian-atelier" aria-current="page">Atelier</a><br><a href="meridian-service">Care &amp; service</a><br><a href="meridian-visit">Visit</a></div>
+    <div><b>Contact</b><a href="mailto:atelier@meridian-watches.ch">atelier@meridian-watches.ch</a><br><a href="tel:+41218450000">+41 21 845 00 00</a></div>
+  </div>
+  <div class="word"><span id="word">Meridian</span></div>
+  <div class="base"><span>© Meridian SA, Le Brassus</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const de = document.documentElement;
+  let lastW = 0;
+  const setVH = () => { if (innerWidth !== lastW) { lastW = innerWidth; de.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  setVH();
+  const hd = $('#hd'); let solid = null;
+  const onS = () => { const s = scrollY > 40; if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  addEventListener('scroll', onS, { passive: true }); onS();
+  const mb = $('#mbtn'), mn = $('#mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.lastChild.textContent = o ? 'Close' : 'Menu'; mn.classList.toggle('open', o); de.classList.toggle('lock', o); hd.classList.toggle('solid', o || scrollY > 40); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') setMenu(false); });
+  const word = $('#word');
+  const fit = () => { const box = word.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / word.offsetWidth, 420) + 'px'; };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  addEventListener('resize', () => { setVH(); fit(); });
+  document.fonts && document.fonts.ready.then(fit); fit();
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const tf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', hour12: false });
+  const D = [
+    ['07:30', 'Coffee and light', 'The benches face north. First job: check the timing machine for the watches that ran overnight.'],
+    ['08:00', 'Finishing', 'The best light of the day goes to bevels and black polish. No phones, no radio, no visitors.'],
+    ['10:30', 'Assembly', 'Gear trains go in, are checked, come out, go in again. Every movement is assembled twice.'],
+    ['12:00', 'Lunch at one table', 'Everyone eats together in the old kitchen. Watches are not discussed, in theory.'],
+    ['13:30', 'Visitors', 'Afternoons are for clients. One at a time, at a spare bench, with a loupe of their own.'],
+    ['15:00', 'Timing', 'Movements go on the machine in five positions. Results are written by hand in the bench book.'],
+    ['17:00', 'Benches covered', 'Every bench is cleared and covered. Unfinished work sleeps under glass domes.']
+  ];
+  const rail = $('#rail'), mk = $('#mk');
+  rail.insertAdjacentHTML('beforeend', D.map((d, i) => `<button type="button" aria-pressed="false" data-i="${i}"><b>${d[0]}</b><span>${d[1]}</span></button>`).join(''));
+  const btns = [...rail.querySelectorAll('button')];
+  const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  function sel(i, live) {
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    $('#nh').textContent = D[i][1]; $('#np').textContent = D[i][2];
+    $('#nt').textContent = live ? tf.format(new Date()) : D[i][0];
+    $('#nl').textContent = live ? 'Right now in Le Brassus' : 'At the atelier';
+    mk.style.transform = `translateX(${btns[i].offsetLeft}px)`;
+  }
+  function liveIdx() { const m = mins(tf.format(new Date())); let k = 6; for (let i = 0; i < 6; i++) if (m >= mins(D[i][0]) && m < mins(D[i + 1][0])) k = i; return k; }
+  rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) sel(+b.dataset.i, false); });
+  const lt = $('#lt'); const clock = () => lt.textContent = tf.format(new Date()); clock(); setInterval(clock, 15000);
+  sel(liveIdx(), true); addEventListener('resize', () => { const i = btns.findIndex(b => b.getAttribute('aria-pressed') === 'true'); mk.style.transform = `translateX(${btns[i].offsetLeft}px)`; });
+  // sticky year
+  const evs = [...document.querySelectorAll('.ev')], yr = $('#yr'), yb = $('#yb');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = evs.indexOf(e.target); yr.textContent = e.target.dataset.y; yb.style.transform = `scaleX(${(i + 1) / evs.length})`; } }), { rootMargin: '-45% 0px -50% 0px' });
+  evs.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>

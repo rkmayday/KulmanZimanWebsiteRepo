@@ -64,25 +64,25 @@ em{font-style:italic}
 .mnav .pill{margin-top:auto;justify-content:center}
 
 /* hero: the doors open on a quiet room */
-.hero{position:relative;height:min(100vh,940px);min-height:640px;background:var(--cob3);color:var(--por);overflow:clip}
-.room{position:absolute;inset:0;overflow:hidden}
+.hero{position:relative;height:min(100vh,940px);min-height:640px;background:radial-gradient(110% 90% at 0% 100%, #262D7C 0%, rgba(38,45,124,0) 60%),var(--cob);color:var(--por);overflow:clip}
+.room{position:absolute;top:96px;right:var(--g);bottom:var(--g);width:min(48vw,820px);border-radius:26px;overflow:hidden}
 .room img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.12);animation:settle 2.6s cubic-bezier(.2,.8,.2,1) .2s both}
 @keyframes settle{to{transform:scale(1)}}
-.room::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,19,63,.88) 0%,rgba(16,19,63,.55) 42%,rgba(16,19,63,0) 70%),linear-gradient(0deg,rgba(16,19,63,.55),rgba(16,19,63,0) 40%)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,19,63,.45),rgba(16,19,63,0) 40%)}
 .door{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:var(--cob);display:flex;align-items:center;will-change:transform}
 .door.l{left:0;justify-content:flex-end;animation:dl 1.6s cubic-bezier(.7,0,.2,1) .35s both}
-.door.r{right:0;justify-content:flex-start;background:var(--cob2);animation:dr 1.6s cubic-bezier(.7,0,.2,1) .35s both}
+.door.r{right:0;justify-content:flex-start;background:var(--cob3);animation:dr 1.6s cubic-bezier(.7,0,.2,1) .35s both}
 .door i{display:block;width:4px;height:110px;border-radius:4px;background:var(--butter);margin:0 26px}
 @keyframes dl{to{transform:translate3d(-101%,0,0)}}
 @keyframes dr{to{transform:translate3d(101%,0,0)}}
-.hcopy{position:absolute;z-index:3;left:var(--g);bottom:clamp(36px,7vh,72px);max-width:620px}
+.hcopy{position:absolute;z-index:3;left:var(--g);bottom:clamp(36px,7vh,72px);width:calc(52vw - var(--g) * 2.6);max-width:640px}
 .kick{display:flex;gap:12px;align-items:center;color:var(--butter);margin-bottom:24px}
 .kick::before{content:"";width:28px;height:1px;background:currentColor}
 h1{font-family:var(--serif);font-weight:300;font-size:clamp(50px, 6.6vw, 112px);line-height:1;letter-spacing:0;font-variation-settings:'opsz' 72}
 h1 em{color:var(--butter);font-weight:300}
 .h-p{max-width:470px;margin:22px 0 28px;font-size:16.5px;color:rgba(238,240,248,.88)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.sign{position:absolute;z-index:3;right:var(--g);bottom:clamp(36px,7vh,72px);background:rgba(238,240,248,.95);color:var(--ink);border-radius:20px;padding:18px 20px;width:300px}
+.sign{position:absolute;z-index:3;right:calc(var(--g) + 20px);bottom:calc(var(--g) + 20px);background:rgba(238,240,248,.95);color:var(--ink);border-radius:20px;padding:18px 20px;width:300px}
 .sign .mono{color:var(--mut);display:flex;justify-content:space-between}
 .sign b{display:block;font-family:var(--serif);font-weight:300;font-size:58px;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
 .sign b small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--cob2);margin-left:6px}
@@ -209,13 +209,14 @@ h1 em{color:var(--butter);font-weight:300}
   .brand b{font-size:26px}
   .brand span,.hd .pill{display:none}
   .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .room{position:relative;inset:auto;height:52vh;margin:68px 12px 0;border-radius:22px}
+  .room{position:relative;inset:auto;width:auto;height:52vh;margin:68px 12px 0;border-radius:22px}
   .room::after{background:linear-gradient(0deg,rgba(16,19,63,.5),rgba(16,19,63,0) 45%)}
   .door i{height:70px;margin:0 14px}
   .sign{right:24px;left:auto;top:calc(68px + 52vh - 104px);bottom:auto;width:auto;padding:10px 14px;border-radius:14px}
   .sign b{font-size:34px;margin:4px 0 0}
   .sign p,.sign .eq{display:none}
-  .hcopy{position:relative;left:auto;bottom:auto;padding:26px 16px 40px}
+  .hcopy{position:relative;left:auto;bottom:auto;width:auto;padding:26px 16px 40px}
+  .sign .mono span:last-child{display:none}
   .kick{margin-bottom:16px}
   h1{font-size:clamp(42px,11.6vw,56px)}
   .h-p{font-size:15px;margin:16px 0 22px}
@@ -338,7 +339,7 @@ h1 em{color:var(--butter);font-weight:300}
         <g class="poi"><circle cx="300" cy="400" r="6"/><text x="312" y="404">GARAGE · GREEN ST</text></g>
         <g class="poi"><circle cx="210" cy="250" r="5"/><text x="222" y="262">BIKE RACK</text></g>
         <g class="pin"><circle class="pulse" cx="180" cy="225" r="14"/><circle cx="180" cy="225" r="10"/></g>
-        <text x="40" y="214" style="fill:#F3D77F">HUSH · 2210</text>
+        <text x="198" y="210" style="fill:#F3D77F">HUSH · 2210</text>
       </svg>
     </div>
     <div>

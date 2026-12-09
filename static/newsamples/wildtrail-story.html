@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our story · Wildtrail</title>
+<meta name="description" content="Wildtrail began in Reykjavík in 2011 with one closed pass and a spare day. Meet the guides who lead every trip, see where the money from a booking goes, and read what we promise.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110D'/%3E%3Cpath d='M8 48 26 18l9 14 6-8 15 24z' fill='none' stroke='%23EEF2F3' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='24' r='4' fill='%23FF5B14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/wildtrail/cta.webp">
+<style>
+:root{
+  --earth:#14110D; --earth2:#1D1914; --earth3:#2A241C; --rock:#4A4036; --glacier:#EEF2F3; --mist:#A7AFB1; --dim:#7D8183;
+  --orange:#FF5B14; --orange2:#FF7A38; --line:rgba(238,242,243,.14);
+  --disp:'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif; --body:'Barlow', 'Helvetica Neue', Arial, sans-serif; --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --vh:1vh; --pad:clamp(18px, 4vw, 56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--earth);color:var(--glacier);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.o,.or{color:var(--orange)}
+.label{display:flex;align-items:center;gap:12px;color:var(--mist)}
+.label:before{content:"";width:24px;height:2px;background:var(--orange)}
+.topo-bg{position:absolute;inset:0;background:url(/newsamples/img/wildtrail/topo.webp) center/cover;opacity:.08;pointer-events:none}
+.h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(44px,5.4vw,96px);line-height:1;margin-top:16px}
+.lede{color:var(--mist);max-width:46ch}
+.sec{position:relative;padding:clamp(90px,11vw,160px) var(--pad)}
+.shd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+@media (max-width:899px){.shd{grid-template-columns:1fr;gap:16px}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);
+  background:linear-gradient(180deg,rgba(20,17,13,.78),rgba(20,17,13,0))}
+.nav:before{content:"";position:absolute;inset:0;background:rgba(20,17,13,.96);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .35s}
+.nav.solid:before{transform:none}
+.nav > *{position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.brand svg{width:30px;height:22px}
+.nl{display:flex;gap:clamp(16px,2vw,30px);list-style:none}
+.nl a{position:relative;display:block;padding:6px 0;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);transition:color .25s;white-space:nowrap}
+.nl a:hover,.nl a[aria-current]{color:var(--glacier)}
+.nl a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nl a[aria-current]:after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  background:var(--orange);color:#140B05;font-weight:500;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .25s,transform .25s}
+.btn:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--glacier);box-shadow:inset 0 0 0 1px rgba(238,242,243,.4);clip-path:none}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--glacier)}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.mbtn{display:none;width:44px;height:40px;position:relative;box-shadow:inset 0 0 0 1px rgba(238,242,243,.35)}
+.mbtn i{position:absolute;left:12px;right:12px;height:2px;background:var(--glacier);transition:transform .3s}
+.mbtn i:first-child{top:15px}.mbtn i:last-child{top:23px}
+.mbtn[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.mbtn[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--earth);padding:96px var(--pad) 28px;display:flex;flex-direction:column;justify-content:space-between;
+  transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;overflow:auto}
+.mnav.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mnav ul{list-style:none;position:relative}
+.mnav li{border-bottom:1px solid var(--line)}
+.mnav a{display:flex;align-items:baseline;gap:16px;padding:10px 0;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:clamp(34px,9.4vw,52px);line-height:1.05;text-transform:uppercase}
+.mnav a .mono{color:var(--dim);font-size:11px;width:22px}
+.mnav a[aria-current]{color:var(--orange)}
+.mfoot{position:relative;color:var(--mist);margin-top:24px;line-height:1.8}
+.mfoot a{color:var(--glacier)}
+@media (max-width:1079px){.nl{display:none}.mbtn{display:block}}
+@media (max-width:899px){.nav .btn{height:40px;padding:0 14px;font-size:11px}}
+@media (min-width:1080px){.mnav{display:none}}
+
+/* page hero shared */
+.phero{position:relative;height:calc(var(--vh)*100);min-height:560px;overflow:clip;background:var(--earth)}
+.phero .hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px)}
+.ph1{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(58px,9.6vw,172px);line-height:1;letter-spacing:0;margin:14px 0 18px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--glacier)}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--orange)}
+.hsub{max-width:46ch;color:rgba(238,242,243,.88);font-size:17.5px}
+@media (max-width:699px){.phero{min-height:600px}.ph1{font-size:clamp(50px,15.4vw,76px)}.hsub{font-size:15.5px}}
+
+/* image frames that settle in view (transform only) */
+.fr{overflow:hidden;position:relative;background:var(--earth3)}
+.fr img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.fr.in img{transform:none}
+
+/* forms */
+.fld{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fld input,.fld select,.fld textarea{height:48px;background:transparent;border:0;border-bottom:1px solid rgba(238,242,243,.3);font-family:var(--body);font-size:17px;color:var(--glacier);text-transform:none;letter-spacing:0;border-radius:0;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fld textarea{height:96px;padding-top:12px;resize:vertical}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A7AFB1' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.fld select option{background:var(--earth);color:var(--glacier)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--orange)}
+.chip{height:38px;padding:0 14px;border:1px solid rgba(238,242,243,.28);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.chip:hover{border-color:var(--glacier)}
+.chip[aria-pressed="true"],.chip.on{background:var(--glacier);color:var(--earth);border-color:var(--glacier)}
+.diff{display:inline-flex;gap:4px;vertical-align:middle}
+.diff i{width:16px;height:7px;background:rgba(238,242,243,.2)}
+.diff i.on{background:var(--orange)}
+
+/* FOOTER */
+footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(238,242,243,.1);position:relative;overflow:clip}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative}
+.fgrid h5{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.fgrid p,.fgrid a{font-size:15px;color:var(--mist);text-decoration:none;line-height:1.75}
+.fgrid a:hover{color:var(--orange)}
+.fword{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:0;white-space:nowrap;margin:clamp(60px,9vw,130px) 0 16px;position:relative}
+.fword span{display:inline-block}
+.fword .o{color:var(--orange)}
+.fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(238,242,243,.12);padding-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--dim);position:relative}
+.fbase a{color:var(--dim);text-decoration:none}
+.fbase a:hover{color:var(--glacier)}
+@media (max-width:699px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fr img{transform:none}}
+/* HERO: the photo slides in, the horizon draws out from the walker */
+.phero{display:grid;grid-template-columns:1fr 1.15fr}
+.sl{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(40px,8vh,90px);background:var(--earth)}
+.sl .topo-bg{opacity:.07}
+.sl > *{position:relative}
+.sr{position:relative;overflow:hidden;animation:slin 1.4s cubic-bezier(.7,0,.2,1) both}
+.sr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 50%;animation:slimg 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+@keyframes slimg{from{transform:translateX(-30%) scale(1.25)}to{transform:none}}
+.hz{position:absolute;left:0;right:0;top:57.5%;height:1px;background:rgba(255,91,20,.8);transform:scaleX(0);animation:hz 1.6s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes hz{to{transform:scaleX(1)}}
+.yr{position:absolute;right:24px;bottom:24px;font-family:var(--mono);font-size:12px;color:var(--glacier);background:rgba(20,17,13,.6);padding:6px 10px}
+.sl .ph1{font-size:clamp(56px,7.4vw,136px)}
+@media (max-width:899px){
+  .phero{grid-template-columns:1fr;grid-template-rows:52% 48%}
+  .sr{grid-row:1;animation-name:slup}.sl{grid-row:2;justify-content:flex-start;padding-top:22px;padding-bottom:26px}
+  @keyframes slup{from{transform:translateY(-100%)}to{transform:none}}
+  .sr img{animation-name:slimg2}
+  @keyframes slimg2{from{transform:translateY(30%) scale(1.25)}to{transform:none}}
+  .sl .ph1{font-size:clamp(46px,13vw,70px);margin:10px 0 12px}
+}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,5vw,90px)}
+.intro .lead{font-family:var(--disp);font-weight:600;font-size:clamp(30px,3.2vw,50px);line-height:1.1;text-transform:uppercase}
+.intro .cols{columns:2;column-gap:40px;color:var(--mist)}
+.intro .cols p + p{margin-top:16px}
+@media (max-width:899px){.intro{grid-template-columns:1fr}.intro .cols{columns:1}}
+
+/* timeline */
+#years{position:relative;background:var(--earth2)}
+.ypin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:90px 0 40px}
+.yhead{display:flex;justify-content:space-between;align-items:end;padding:0 var(--pad);margin-bottom:28px;gap:20px}
+.yhead .h2{font-size:clamp(40px,4.4vw,76px)}
+.ybar{width:220px;height:2px;background:rgba(238,242,243,.2);position:relative;flex:0 0 auto;margin-bottom:12px}
+.ybar b{position:absolute;inset:0;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+.track{display:flex;gap:24px;padding:0 var(--pad);will-change:transform;width:max-content}
+.yc{width:min(420px,78vw);flex:0 0 auto;background:var(--earth);display:flex;flex-direction:column}
+.yc .fr{aspect-ratio:16/10}
+.yc div.t{padding:20px 22px 24px;border-top:2px solid var(--orange)}
+.yc b{font-family:var(--disp);font-weight:800;font-size:64px;line-height:1;color:var(--orange)}
+.yc h3{font-family:var(--disp);font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.05;margin:6px 0 8px}
+.yc p{color:var(--mist);font-size:15px}
+@media (max-width:899px), (prefers-reduced-motion:reduce){
+  #years{height:auto!important}
+  .ypin{position:relative;height:auto;padding:90px 0 70px}
+  .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important;padding-bottom:6px}
+  .track::-webkit-scrollbar{display:none}
+  .yc{scroll-snap-align:center}
+  .ybar{display:none}
+}
+
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.gd{background:var(--earth2);position:relative}
+.gd .fr{aspect-ratio:3/2}
+.gd .fr img{filter:grayscale(1) contrast(1.1)}
+.gd .fr:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,91,20,.0),rgba(255,91,20,.55));mix-blend-mode:multiply;pointer-events:none}
+.gd .rt{position:absolute;left:14px;top:14px;z-index:1;background:rgba(20,17,13,.8);padding:5px 9px;color:var(--glacier)}
+.gb{padding:20px 22px 24px}
+.gb .mono{color:var(--orange)}
+.gb h3{font-family:var(--disp);font-weight:700;font-size:32px;text-transform:uppercase;line-height:1.05;margin:6px 0 10px}
+.gb p{color:var(--mist);font-size:15px}
+.gb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+.gb dt{color:var(--dim);text-transform:uppercase}
+.gb dd{text-align:right}
+@media (max-width:1079px){.guides{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.guides{grid-template-columns:1fr}}
+
+/* money */
+#money{background:var(--earth2);overflow:clip}
+.mbar{display:flex;height:120px;margin-top:10px;position:relative;gap:3px}
+.mbar button{position:relative;height:100%;flex:var(--w) 1 0;min-width:0;text-align:left;padding:12px;background:var(--c);transform-origin:left;transition:transform .25s}
+.mbar button b{font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.4vw,40px);line-height:1;color:#140B05}
+.mbar button[aria-pressed="true"]{box-shadow:inset 0 -6px 0 var(--glacier)}
+.mbar button:hover{transform:translateY(-4px)}
+.mdet{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:28px;border-top:1px solid var(--line);padding-top:22px;position:relative}
+.mdet h3{font-family:var(--disp);font-weight:700;font-size:clamp(34px,3.4vw,54px);text-transform:uppercase;line-height:1}
+.mdet h3 span{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--orange);margin-bottom:8px;letter-spacing:.06em}
+.mdet p{color:var(--mist)}
+.mkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--mist);position:relative}
+.mkey i{display:inline-block;width:10px;height:10px;background:var(--c);margin-right:6px;vertical-align:-1px}
+@media (max-width:899px){.mbar{height:84px}.mbar button{padding:8px 6px}.mbar button b{font-size:16px}.mdet{grid-template-columns:1fr;gap:12px}}
+@media (max-width:499px){.mbar button b{display:none}}
+
+/* promises */
+.prom{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.prom div{padding:26px 24px 0 0}
+.prom div + div{padding-left:24px;border-left:1px solid var(--line)}
+.prom b{font-family:var(--disp);font-weight:800;font-size:56px;color:var(--orange);line-height:1}
+.prom h3{font-family:var(--disp);font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.05;margin:10px 0 8px}
+.prom p{color:var(--mist);font-size:15px}
+.cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:56px}
+@media (max-width:899px){.prom{grid-template-columns:1fr 1fr;row-gap:30px}.prom div:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:499px){.prom{grid-template-columns:1fr}.prom div + div{padding-left:0;border-left:0}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="wildtrail" aria-label="Wildtrail, home">
+    <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 21 11 4l5 8 3-4 10 13" fill="none" stroke="#EEF2F3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.4" fill="#FF5B14"/></svg>
+    Wildtrail
+  </a>
+  <ul class="nl"><li><a href="wildtrail">Home</a></li><li><a href="wildtrail-expeditions">Expeditions</a></li><li><a href="wildtrail-dates">Dates</a></li><li><a href="wildtrail-grades">Grades</a></li><li><a href="wildtrail-story" aria-current="page">Our story</a></li><li><a href="wildtrail-prepare">Before you go</a></li></ul>
+  <div class="nr"><a class="btn" href="wildtrail-book">Book <span class="ar">→</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button></div>
+</nav>
+<div class="mnav" id="mnav">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <ul><li><a href="wildtrail"><span class="mono">01</span>Home</a></li><li><a href="wildtrail-expeditions"><span class="mono">02</span>Expeditions</a></li><li><a href="wildtrail-dates"><span class="mono">03</span>Dates</a></li><li><a href="wildtrail-grades"><span class="mono">04</span>Grades</a></li><li><a href="wildtrail-story" aria-current="page"><span class="mono">05</span>Our story</a></li><li><a href="wildtrail-prepare"><span class="mono">06</span>Before you go</a></li><li><a href="wildtrail-book"><span class="mono">07</span>Book a place</a></li></ul>
+  <p class="mono mfoot">Hafnarstræti 9, Reykjavík<br><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a></p>
+</div>
+<main id="top">
+<section class="phero" aria-label="Our story">
+  <div class="sl">
+    <div class="topo-bg" aria-hidden="true"></div>
+    <div class="eyebrow mono">Our story · Reykjavík, since 2011</div>
+    <h1 class="ph1">It began with<br><span class="o">a closed pass.</span></h1>
+    <p class="hsub">Fifteen years, four ranges, the same rule we wrote on day one: if the mountain says wait, we wait. Here is who we are and how the trips are run.</p>
+  </div>
+  <div class="sr"><img src="/newsamples/img/wildtrail/cta.webp" alt="A walker on a ridge, silhouetted against the setting sun" fetchpriority="high"><i class="hz" aria-hidden="true"></i><span class="yr">Fimmvörðuháls · 2011</span></div>
+</section>
+
+<section class="sec" id="begin">
+  <div class="intro">
+    <div><div class="label mono">01 · How it started</div><p class="lead" style="margin-top:22px">Eight walkers, one guide, and a pass closed by wind for a whole day. Nobody was in a hurry. <span class="o">That day became the company.</span></p></div>
+    <div class="cols">
+      <p>In June 2011 Sigrún Hallsdóttir was leading a group over Fimmvörðuháls for another operator when the wind shut the pass. The itinerary had no slack, so the choice was to push on or lose the trip. She sat it out in the hut, played cards, and took them over the next morning in sunshine.</p>
+      <p>The group wrote to ask whether she would run the trip again, her way. That autumn she founded Wildtrail with two rules: a spare weather day in every itinerary, and never more than ten people.</p>
+      <p>We have added three continents since, and the rules have not changed. Every route is run with guides who live in the range, and every trip still has a day in it that nobody plans to use.</p>
+      <p>We are still small: nineteen guides, an ops desk of four in Reykjavík, and a season of thirty-one departures. That is on purpose.</p>
+    </div>
+  </div>
+</section>
+
+<section id="years" aria-label="Timeline">
+  <div class="ypin">
+    <div class="yhead"><div><div class="label mono">02 · Fifteen years</div><h2 class="h2">From one hut <span class="o">to four ranges.</span></h2></div><div class="ybar"><b id="ybar"></b></div></div>
+    <div class="track" id="track">
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/x-lagoon.webp" alt="" loading="lazy" width="1200" height="800"></div><div class="t"><b>2011</b><h3>Reykjavík, one guide</h3><p>Sigrún runs four departures of the south coast glaciers from a flat on Hafnarstræti. The weather day is in the first itinerary.</p></div></article>
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/x-iceland.webp" alt="" loading="lazy" width="1600" height="1067" style="object-position:30% 50%"></div><div class="t"><b>2013</b><h3>Onto the ice cap</h3><p>Hrafn Ólafsson joins and the Vatnajökull traverse begins: five days roped in teams of four, huts at the ice edge.</p></div></article>
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/r-grey.webp" alt="" loading="lazy" width="1400" height="933"></div><div class="t"><b>2014</b><h3>South to Patagonia</h3><p>The first O Circuit with Matías Oyarzún from Puerto Natales. Nine days, one spare, John Gardner Pass on day four.</p></div></article>
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/x-deadvlei.webp" alt="" loading="lazy" width="1200" height="800"></div><div class="t"><b>2016</b><h3>The Namib</h3><p>Ndapewa Shikongo sets up our desert routes with fly camps and a support truck carrying every litre of water.</p></div></article>
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/g-pack.webp" alt="" loading="lazy" width="1200" height="774"></div><div class="t"><b>2019</b><h3>Into the Khumbu</h3><p>A partnership with Pemba Dorje Sherpa's family outfitter in Namche. Sixteen days to Ama Dablam, two of them for rest.</p></div></article>
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/g-glacier.webp" alt="" loading="lazy" width="1200" height="800"></div><div class="t"><b>2022</b><h3>The ops desk</h3><p>Every group carries two satellite messengers. Reykjavík sees each team's position every ten minutes, day and night.</p></div></article>
+      <article class="yc"><div class="fr"><img src="/newsamples/img/wildtrail/r-dawn.webp" alt="" loading="lazy" width="1400" height="933"></div><div class="t"><b>2027</b><h3>Eight routes</h3><p>Thirty-one departures, still ten people at most, still one guide for every five, still a day nobody plans to use.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="guides">
+  <div class="shd">
+    <div><div class="label mono">03 · The guides</div><h2 class="h2">People who <span class="o">live in the range.</span></h2></div>
+    <p class="lede">Every lead guide holds a Wilderness First Responder certificate and has walked their route at least twenty times before leading it for us.</p>
+  </div>
+  <div class="guides" id="glist"></div>
+</section>
+
+<section class="sec" id="money">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <div class="shd" style="position:relative">
+    <div><div class="label mono">04 · Where it goes</div><h2 class="h2">Your <span class="o">US$4,850,</span> split.</h2></div>
+    <p class="lede">The O Circuit, per person, on a full departure. Tap a block to see what it pays for. Most of it never leaves Patagonia.</p>
+  </div>
+  <div class="mbar" id="mbar"></div>
+  <div class="mkey" id="mkey"></div>
+  <div class="mdet" id="mdet" aria-live="polite"></div>
+</section>
+
+<section class="sec" id="promise">
+  <div class="label mono">05 · What we promise</div>
+  <h2 class="h2" style="margin-bottom:40px">Four rules, <span class="o">since day one.</span></h2>
+  <div class="prom">
+    <div><b>10</b><h3>People at most</h3><p>One hut, one boat, one table. Groups never merge to fill a departure.</p></div>
+    <div><b>1:5</b><h3>Guide ratio</h3><p>A second guide joins from the sixth traveller, so nobody's slow day is everyone's long day.</p></div>
+    <div><b>+1</b><h3>Weather day</h3><p>Built into every itinerary. Unused, it becomes a rest day and a lie-in.</p></div>
+    <div><b>0</b><h3>Trace left</h3><p>Everything carried in is carried out, including the toilet waste on the ice cap.</p></div>
+  </div>
+  <div class="cta2"><a class="btn" href="wildtrail-expeditions">See the expeditions <span class="ar">→</span></a><a class="btn ghost" href="wildtrail-book">Book a place</a></div>
+</section>
+</main>
+<footer>
+  <div class="topo-bg" aria-hidden="true" style="opacity:.06"></div>
+  <div class="fgrid">
+    <div><h5>Base</h5><p>Wildtrail Expeditions<br>Hafnarstræti 9, 101 Reykjavík<br>Iceland</p></div>
+    <div><h5>Talk to a guide</h5><p><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a><br>Mon to Fri, 09:00 to 17:00 GMT</p></div>
+    <div><h5>Expeditions</h5><p><a href="wildtrail-expeditions#patagonia">Patagonia</a><br><a href="wildtrail-expeditions#iceland">Iceland</a><br><a href="wildtrail-expeditions#namibia">Namibia</a><br><a href="wildtrail-expeditions#himalaya">Himalaya</a></p></div>
+    <div><h5>Plan</h5><p><a href="wildtrail-dates">2027 dates</a><br><a href="wildtrail-grades">Grades and fitness</a><br><a href="wildtrail-story">Our story</a><br><a href="wildtrail-prepare">Before you go</a><br><a href="wildtrail-book">Book a place</a></p></div>
+  </div>
+  <div class="fword"><span id="fword">Wild<span class="o">trail</span></span></div>
+  <div class="fbase"><span>Wildtrail is a fictional company made for a design demo.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+(() => {
+  const root = document.documentElement; let lw = -1;
+  const vhset = () => { if (innerWidth !== lw) { lw = innerWidth; root.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  vhset(); addEventListener('resize', vhset);
+  const nv = $('.nav'); let sol = null; const sc = () => { const s = scrollY > 80; if (s !== sol) { sol = s; nv.classList.toggle('solid', s); } }; sc(); addEventListener('scroll', sc, { passive: true });
+  /* mobile menu */
+  const mb = $('.mbtn'), mn = $('#mnav');
+  const set = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mn.classList.toggle('open', o); document.body.classList.toggle('locked', o); };
+  mb.addEventListener('click', () => set(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+  /* footer word fits the width (measured on resize only) */
+  const fw = $('#fword');
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(fw.closest('footer')).paddingLeft); fw.style.fontSize = Math.min(100 * (innerWidth - 2 * pad) / w, 400) + 'px'; };
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(fit, 80); }).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(fit);
+  /* photo frames settle when they come into view */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  window.watchFr = el => REDUCE ? el.classList.add('in') : io.observe(el);
+  $$('.fr').forEach(watchFr);
+})();
+
+const TRIPS = [
+  { id: 'o-circuit', r: 'Patagonia', t: 'The O Circuit, Torres del Paine', d: 9, g: 4, n: 10, p: 4850, m: [11, 12, 1, 2, 3], alt: 1241, hi: 'John Gardner Pass', stay: 'Camps and refugios', img: 'x-patagonia', pos: '50% 38%', s: 'The full loop round the Paine massif, over John Gardner Pass and down beside the Grey glacier. 118 km, nine camps, one spare day.' },
+  { id: 'w-trek', r: 'Patagonia', t: 'The W and Grey ice', d: 6, g: 2, n: 10, p: 3200, m: [10, 11, 12, 1, 2, 3, 4], alt: 870, hi: 'Base Torres lookout', stay: 'Refugios', img: 'r-torres', pos: '40% 40%', s: 'The three great valleys of the park in six days, with a morning on crampons on the Grey glacier. Beds every night.' },
+  { id: 'vatnajokull', r: 'Iceland', t: 'Vatnajökull ice traverse', d: 7, g: 3, n: 8, p: 3900, m: [6, 7, 8, 9], alt: 1110, hi: 'Grímsfjall hut', stay: 'Glacier huts', img: 'x-iceland', pos: '50% 60%', s: 'Crampons on for five days across Europe\'s largest ice cap, roped in teams of four, sleeping in huts at the edge of the ice.' },
+  { id: 'skaftafell', r: 'Iceland', t: 'Skaftafell to the lagoon', d: 6, g: 2, n: 10, p: 2950, m: [6, 7, 8, 9], alt: 1126, hi: 'Kristínartindar', stay: 'Guesthouses', img: 'x-lagoon', pos: '50% 55%', s: 'Day walks off a single base under the ice cap: outlet glaciers, black beaches, and a boat among the bergs of Jökulsárlón.' },
+  { id: 'skeleton-coast', r: 'Namibia', t: 'Skeleton Coast to Sossusvlei', d: 10, g: 2, n: 10, p: 5400, m: [4, 5, 6, 7, 8, 9, 10], alt: 325, hi: 'Big Daddy dune', stay: 'Fly camps', img: 'x-deadvlei', pos: '55% 50%', s: 'Shipwreck coast, the Namib\'s oldest dunes and a night under a sky with no light for two hundred kilometres.' },
+  { id: 'naukluft', r: 'Namibia', t: 'Naukluft and the red dunes', d: 8, g: 3, n: 10, p: 3750, m: [5, 6, 7, 8, 9], alt: 1960, hi: 'Naukluft plateau', stay: 'Fly camps', img: 'x-namibia', pos: '45% 50%', s: 'Four days on foot through the Naukluft kloofs with water carried by the support truck, then dawn on the dunes at Sossusvlei.' },
+  { id: 'ama-dablam', r: 'Himalaya', t: 'Ama Dablam base camp', d: 16, g: 5, n: 10, p: 4250, m: [3, 4, 5, 10, 11], alt: 4600, hi: 'Base camp', stay: 'Teahouses and camp', img: 'x-himalaya', pos: '55% 40%', s: 'Sixteen days up the Khumbu with time to acclimatise properly, ending under the most beautiful mountain in Nepal.' },
+  { id: 'annapurna', r: 'Himalaya', t: 'Annapurna Sanctuary', d: 12, g: 3, n: 10, p: 3350, m: [3, 4, 10, 11, 12], alt: 4130, hi: 'Annapurna base camp', stay: 'Teahouses', img: 'g-pack', pos: '50% 35%', s: 'Up the Modi Khola gorge through rhododendron forest into a ring of seven-thousand-metre peaks. Teahouse beds all the way.' }
+];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const usd = v => 'US$' + v.toLocaleString('en-US');
+const diffHTML = g => `<span class="diff" aria-label="Grade ${g} of 5">${[1, 2, 3, 4, 5].map(i => `<i${i <= g ? ' class="on"' : ''}></i>`).join('')}</span>`;
+const IMG = n => `/newsamples/img/wildtrail/${n}.webp`;
+// departures for the 2027 season: [trip, start date, places left]
+const DEPS = [['ama-dablam','2027-03-20',0],['annapurna','2027-03-13',8],['annapurna','2027-04-03',10],['skeleton-coast','2027-04-10',5],['ama-dablam','2027-04-17',4],
+  ['naukluft','2027-05-15',6],['skeleton-coast','2027-06-05',1],['skaftafell','2027-06-12',4],['vatnajokull','2027-06-19',0],['naukluft','2027-07-10',10],
+  ['vatnajokull','2027-07-17',2],['skaftafell','2027-07-24',9],['skeleton-coast','2027-08-07',8],['vatnajokull','2027-08-14',7],['skaftafell','2027-08-28',10],
+  ['vatnajokull','2027-09-04',8],['naukluft','2027-09-11',9],['skeleton-coast','2027-10-02',10],['ama-dablam','2027-10-09',7],['w-trek','2027-10-16',6],
+  ['annapurna','2027-10-23',5],['ama-dablam','2027-11-06',10],['o-circuit','2027-11-14',7],['w-trek','2027-11-27',3],['annapurna','2027-12-04',10],
+  ['o-circuit','2027-12-12',10],['o-circuit','2028-01-08',4],['w-trek','2028-01-22',9],['o-circuit','2028-02-05',6],['w-trek','2028-03-04',10],['o-circuit','2028-03-04',10]];
+const tripById = id => TRIPS.find(t => t.id === id);
+const fmtDate = (s, y) => { const d = new Date(s + 'T12:00:00Z'); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + (y ? ' ' + d.getUTCFullYear() : ''); };
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+(() => {
+  /* guides */
+  const GD = [
+    ['Sigrún Hallsdóttir', 'Founder · Iceland', 'Led her first glacier walk at nineteen. Still guides the first Skaftafell departure of every summer.', 'x-lagoon', 'Skaftafell', 'Icelandic, English', 'Since 2011', 'WFR, glacier guide 3'],
+    ['Matías Oyarzún', 'Lead · Patagonia', 'Grew up in Puerto Natales. Has crossed John Gardner Pass more than 140 times and still stops at the top.', 'r-grey', 'The O Circuit', 'Spanish, English', 'Since 2014', 'WFR, park licence'],
+    ['Pemba Dorje Sherpa', 'Lead · Himalaya', 'From Khumjung, above Namche. Runs our acclimatisation plans and the oximeter book on every Khumbu trip.', 'x-himalaya', 'Ama Dablam BC', 'Nepali, Sherpa, English', 'Since 2019', 'WFR, NMA trekking guide'],
+    ['Ndapewa Shikongo', 'Lead · Namibia', 'Trained as a geologist in Windhoek. Can tell you the age of the dune you are standing on, give or take.', 'x-namibia', 'Naukluft', 'Oshiwambo, Afrikaans, English', 'Since 2016', 'WFR, NTB guide'],
+    ['Hrafn Ólafsson', 'Ice lead · Iceland', 'Ropes up every traverse team on Vatnajökull and reads crevasse fields the way others read a map.', 'x-iceland', 'Vatnajökull', 'Icelandic, English, German', 'Since 2013', 'WFR, glacier guide 4'],
+    ['Camila Reyes', 'Guide · Patagonia', 'Leads the W and the Grey ice day. Former park ranger, keeper of the best route to the Francés lookout.', 'r-torres', 'The W', 'Spanish, Portuguese, English', 'Since 2020', 'WFR, ice guide 2']
+  ];
+  $('#glist').innerHTML = GD.map(([n, r, s, img, rt, l, y, c]) => `<article class="gd"><div class="fr"><img src="/newsamples/img/wildtrail/${img}.webp" alt="" loading="lazy" width="1400" height="933"></div><span class="rt mono">Home route · ${rt}</span>
+    <div class="gb"><div class="mono">${r}</div><h3>${n}</h3><p>${s}</p><dl><dt>Speaks</dt><dd>${l}</dd><dt>With us</dt><dd>${y}</dd><dt>Holds</dt><dd>${c}</dd></dl></div></article>`).join('');
+  $$('#glist .fr').forEach(watchFr);
+
+  /* money split */
+  const M = [['Local guides and porters', 1650, '#FF5B14', 'Two Patagonian guides for the whole nine days, paid a day rate set with the guides\' association, plus the porter team on the pass day.'],
+    ['Camps, refugios and park fees', 1070, '#E2622A', 'Nine nights of pitches and refugio beds booked a season ahead, and the Torres del Paine entry fee that funds the rangers.'],
+    ['Transport', 630, '#B8592F', 'Transfers from Punta Arenas, the park bus, and the boat across Lago Grey when the wind lets it run.'],
+    ['Food', 530, '#8C4F33', 'Bought in Puerto Natales and cooked by the guides. Three meals a day, more on the pass day.'],
+    ['Safety kit and insurance', 290, '#6B4A36', 'Two satellite messengers, the beacon, first-aid and rescue cover for the whole group.'],
+    ['Ops desk and office', 440, '#4A4036', 'Our four people in Reykjavík: planning, the 24-hour tracking desk and your pre-trip calls.'],
+    ['What we keep', 240, '#A7AFB1', 'About five per cent, put back into new routes and the guides\' winter training.']];
+  const tot = M.reduce((s, m) => s + m[1], 0);
+  $('#mbar').innerHTML = M.map(([n, v, c], i) => `<button type="button" style="--w:${v};--c:${c}" aria-label="${n}, ${usd(v)}" data-i="${i}"><b>${Math.round(v / tot * 100)}%</b></button>`).join('');
+  $('#mkey').innerHTML = M.map(([n, v, c]) => `<span style="--c:${c}"><i></i>${n}</span>`).join('');
+  const show = i => { $$('#mbar button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const [n, v, , t] = M[i];
+    $('#mdet').innerHTML = `<h3><span>${Math.round(v / tot * 100)}% · ${usd(v)}</span>${n}</h3><p>${t}</p>`; };
+  $$('#mbar button').forEach(b => b.onclick = () => show(+b.dataset.i)); show(0);
+
+  /* pinned horizontal timeline (computers only): measure on resize, transform on scroll */
+  const sec = $('#years'), track = $('#track'), bar = $('#ybar'); const Y = { on: false, top: 0, dist: 0 };
+  const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  function measure() {
+    Y.on = innerWidth >= 900 && !REDUCE;
+    if (!Y.on) { sec.style.height = ''; track.style.transform = ''; return; }
+    Y.dist = Math.max(0, track.scrollWidth - innerWidth);
+    sec.style.height = (innerHeight + Y.dist) + 'px'; Y.top = absTop(sec); frame();
+  }
+  let raf = 0;
+  function frame() { raf = 0; if (!Y.on) return; const p = clamp((scrollY - Y.top) / (Y.dist || 1)); track.style.transform = `translate3d(${-p * Y.dist}px,0,0)`; bar.style.transform = `scaleX(${p})`; }
+  addEventListener('scroll', () => { if (Y.on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 80); }).observe(document.body);
+  measure();
+})();
+</script>
+</body>
+</html>

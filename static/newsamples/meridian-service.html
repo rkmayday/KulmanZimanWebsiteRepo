@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Care and service | Meridian, Le Brassus</title>
+<meta name="description" content="Every Meridian ever made can come home to the bench that built it. Track a service, see service prices and intervals, learn how to wind and care for your watch, and arrange an insured collection.">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0907'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d8c39a' stroke-width='2'/%3E%3Cpath d='M32 13v19l9 7' stroke='%23d8c39a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/meridian/atelier-3.webp">
+<style>
+:root{--ink:#0a0907;--ink2:#13100c;--ink3:#1b1712;--champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.66);--faint:rgba(239,232,218,.52);--line:rgba(216,195,154,.28);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;--gut:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory);-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{background:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.it{font-style:italic;color:var(--champ)}
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(10,9,7,.94);padding-top:14px;padding-bottom:14px;border-color:rgba(216,195,154,.12)}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:500;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mute);margin-top:2px}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;padding:6px 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav a:hover{color:var(--ivory)}.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav a[aria-current=page]{color:var(--champ)}
+.hd-r{display:flex;align-items:center;gap:18px}
+.mbtn{display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0 10px 6px}
+.mbtn i{width:22px;height:8px;border-top:1px solid var(--champ);border-bottom:1px solid var(--champ);transition:transform .4s}
+.mbtn[aria-expanded=true] i{transform:scaleX(.6)}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--ink2);padding:104px var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.mnav.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mnav .l{display:flex;align-items:baseline;gap:16px;font-family:var(--serif);font-size:clamp(30px,8.6vw,54px);line-height:1.2;padding:7px 0;border-bottom:1px solid rgba(216,195,154,.12)}
+.mnav .l small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--champ);min-width:26px}
+.mnav .l[aria-current=page]{color:var(--champ)}
+.mnav .mf{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.7}
+.mnav .mf b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--champ);color:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .45s;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--ink)}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.fill{background:var(--champ);color:var(--ink)}.btn.fill::before{background:var(--ivory)}
+.btn i{width:16px;height:1px;background:currentColor;display:inline-block;position:relative}
+.btn i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);display:flex;align-items:center;gap:14px}
+.kick::before{content:"";width:34px;height:1px;background:var(--champ)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,80px);line-height:1.04;margin:18px 0 22px}
+.lede{color:var(--mute);font-size:17px;max-width:540px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:10px 14px;border:1px solid rgba(216,195,154,.26);color:var(--mute);transition:border-color .3s,color .3s,background .3s;text-align:left}
+.chip:hover{border-color:var(--champ);color:var(--ivory)}
+.chip[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.chip small{display:block;font-size:10px;opacity:.75;letter-spacing:.12em;text-transform:uppercase}
+.fld{display:block}
+.fld span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.fld input,.fld select,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:16px;color:var(--ivory);border-radius:0;outline:0;transition:border-color .3s}
+.fld select{appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--champ) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--champ) 50%) right 0 center/6px 6px no-repeat}
+.fld select option{background:var(--ink2);color:var(--ivory)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--champ)}
+.fld textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:1px solid var(--champ);outline-offset:3px}
+.ft{padding:12vh var(--gut) 26px;border-top:1px solid rgba(216,195,154,.12);background:var(--ink)}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;color:var(--mute);font-size:14px;line-height:1.9}
+.ft .cols b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:10px}
+.ft .cols p{max-width:340px}
+.ft .cols a:hover{color:var(--ivory)}
+.ft .cols a[aria-current=page]{color:var(--champ)}
+.word{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;white-space:nowrap;margin-top:12vh;color:var(--ivory);font-size:16vw;text-align:center}
+.word span{display:inline-block}
+.ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.ft .base a:hover{color:var(--champ)}
+.rv{overflow:hidden}
+.rv img{transform:scale(1.1);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.rv.in img{transform:scale(1)}
+@media (max-width:1100px){.nav{display:none}.mbtn{display:inline-flex}}
+@media (max-width:700px){
+  .hd{padding:16px var(--gut)}.hd.solid{padding-top:12px;padding-bottom:12px}
+  .hd-cta{display:none}
+  .brand{font-size:17px}
+  .h2{font-size:clamp(38px,11vw,52px)}
+  .lede{font-size:16px}
+  .ft .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .ft .cols > div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv img{transform:none}}
+.sh0{position:relative;height:100vh;height:calc(var(--vh,1vh)*100);min-height:640px;overflow:hidden}
+.sh0 .bg{position:absolute;inset:0;animation:push 3.2s cubic-bezier(.2,.7,.1,1) both}
+.sh0 .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+@keyframes push{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.sh0 .sd{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.92),rgba(10,9,7,.62) 45%,rgba(10,9,7,.15)),linear-gradient(180deg,rgba(10,9,7,.6),rgba(10,9,7,0) 25%,rgba(10,9,7,0) 75%,var(--ink))}
+.sh0 .cp{position:absolute;left:var(--gut);top:50%;transform:translateY(-42%);max-width:min(640px,50vw)}
+.sh0 h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,7.4vw,130px);line-height:1;margin:22px 0 24px}
+.tk{position:absolute;right:8vw;top:52%;width:300px;margin-top:-200px;transform-origin:50% -40px;animation:hang 2.4s cubic-bezier(.3,1.5,.4,1) .4s both}
+@keyframes hang{from{transform:translate3d(0,-120vh,0) rotate(-14deg)}to{transform:rotate(-5deg)}}
+.tk::before{content:"";position:absolute;left:50%;top:-80px;width:1px;height:80px;background:rgba(216,195,154,.6)}
+.tk .pp{background:#ece3cf;color:#1d1810;padding:24px 22px 20px;box-shadow:0 30px 60px rgba(0,0,0,.6);font-family:var(--mono);font-size:11px;letter-spacing:.08em;position:relative}
+.tk .pp::before{content:"";position:absolute;left:50%;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px #c9bfa8}
+.tk .pp h4{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:0;margin:18px 0 4px;text-transform:none}
+.tk .pp .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(29,24,16,.3);text-transform:uppercase}
+.tk .pp .r b{font-weight:500}
+.tk .pp .st{margin-top:14px;padding:8px;border:1.5px solid #8c2f1d;color:#8c2f1d;text-align:center;text-transform:uppercase;letter-spacing:.16em;transform:rotate(-3deg)}
+.sec{padding:16vh 0}
+.trk{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start}
+.tf{display:flex;gap:16px;align-items:end;margin-top:28px}
+.tf .fld{flex:1}
+.prog{list-style:none;border-left:1px solid var(--line);margin-left:6px}
+.prog li{position:relative;padding:0 0 26px 30px;color:var(--faint)}
+.prog li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:1px solid var(--line)}
+.prog li b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;color:var(--mute)}
+.prog li.done::before{background:var(--champ);border-color:var(--champ)}
+.prog li.done b{color:var(--ivory)}
+.prog li.now::before{background:var(--champ);border-color:var(--champ);box-shadow:0 0 0 5px rgba(216,195,154,.2)}
+.prog li.now b{color:var(--champ)}
+.prog li span{font-size:14px}
+.prog li.now span,.prog li.done span{color:var(--mute)}
+.tres{border:1px solid var(--line);padding:30px}
+.tres .hd2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tres .hd2 b{font-family:var(--serif);font-weight:400;font-size:26px;display:block}
+.menu{background:var(--ink2)}
+.menu .wrap > div:first-child{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:6vh}
+.pt{width:100%;border-collapse:collapse}
+.pt th{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 16px 14px 0;border-bottom:1px solid var(--line)}
+.pt td{padding:22px 16px 22px 0;border-bottom:1px solid rgba(216,195,154,.14);vertical-align:top;color:var(--mute);font-size:15px}
+.pt td:first-child{color:var(--ivory);font-family:var(--serif);font-size:24px;line-height:1.2;width:30%}
+.pt td:first-child small{display:block;font-family:var(--sans);font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
+.pt td.c{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--champ);white-space:nowrap}
+.plan{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:24px;align-items:end;margin-top:8vh;border:1px solid var(--line);padding:30px}
+.plan .out{font-family:var(--serif);font-size:24px;line-height:1.3}
+.plan .out em{color:var(--champ)}
+.care{display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}
+.ct{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.cp2{display:none}
+.cp2.on{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cp2 .im{aspect-ratio:4/5;overflow:hidden}
+.cp2 .im img{width:100%;height:100%;object-fit:cover}
+.cp2 ol{list-style:none;counter-reset:s}
+.cp2 li{counter-increment:s;padding:14px 0 14px 46px;border-bottom:1px solid rgba(216,195,154,.14);position:relative;color:var(--mute);font-size:15px}
+.cp2 li::before{content:counter(s,lower-roman)".";position:absolute;left:0;top:12px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--champ)}
+.cp2 li b{color:var(--ivory);font-weight:400}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:var(--serif);font-size:24px;line-height:1.25;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--champ);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 24px;max-width:720px}
+.snd{background:var(--ink2)}
+.snd .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sf .full{grid-column:1/-1}
+.sf .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:12px}
+.okc{display:none;border:1px solid var(--champ);padding:30px}
+.okc.on{display:block}
+.okc h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:10px 0 12px;line-height:1.1}
+.okc p{color:var(--mute)}
+@media (max-width:1000px){.trk,.care,.snd .wrap{grid-template-columns:1fr;gap:48px}.plan{grid-template-columns:1fr 1fr}.plan .out{grid-column:1/-1}.tk{right:4vw;width:250px}}
+@media (max-width:700px){
+  .sh0{min-height:720px}
+  .sh0 .sd{background:linear-gradient(180deg,rgba(10,9,7,.6),rgba(10,9,7,.3) 30%,rgba(10,9,7,.85) 56%,var(--ink) 90%)}
+  .sh0 .cp{top:auto;bottom:34px;transform:none;max-width:none;right:var(--gut)}
+  .sh0 h1{font-size:clamp(50px,14.4vw,66px);margin:14px 0 14px}
+  .sh0 .cp .lede{font-size:15px}
+  .tk{right:auto;left:50%;top:150px;width:228px;margin:0 0 0 -114px}
+  .tk .pp{padding:18px 16px 14px;font-size:9.5px}.tk .pp h4{font-size:18px;margin-top:14px}.tk .pp .r{padding:5px 0}
+  .tk::before{top:-60px;height:60px}
+  .sec{padding:12vh 0}
+  .tres{padding:22px 18px}
+  .pt thead{display:none}
+  .pt tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid rgba(216,195,154,.14);padding:16px 0}
+  .pt td{border:0;padding:4px 0}
+  .pt td:first-child{grid-column:1/-1;width:auto;font-size:22px}
+  .pt td.i{grid-column:1/-1}
+  .plan{grid-template-columns:1fr;padding:22px 18px}
+  .cp2.on{grid-template-columns:1fr}
+  .cp2 .im{aspect-ratio:16/10}
+  .faq summary{font-size:20px}
+  .sf{grid-template-columns:1fr}
+  .tf{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a href="meridian" class="brand">Meridian<small>Le Brassus · Vallée de Joux</small></a>
+  <nav class="nav" aria-label="Main"><a href="meridian-collection">Collection</a><a href="meridian-calibre">Calibre</a><a href="meridian-atelier">Atelier</a><a href="meridian-commission">Commission</a><a href="meridian-service" aria-current="page">Service</a><a href="meridian-visit">Visit</a></nav>
+  <div class="hd-r"><a href="meridian-visit#book" class="btn hd-cta">Book a viewing</a><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><span>Menu</span></button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <nav><a class="l" href="meridian"><small>00</small>Home</a><a class="l" href="meridian-collection"><small>01</small>The collection</a><a class="l" href="meridian-calibre"><small>02</small>Calibre M.01</a><a class="l" href="meridian-atelier"><small>03</small>The atelier</a><a class="l" href="meridian-commission"><small>04</small>Pièce unique</a><a class="l" href="meridian-service" aria-current="page"><small>05</small>Care &amp; service</a><a class="l" href="meridian-visit"><small>06</small>Visit us</a></nav>
+  <div class="mf"><div><b>Atelier</b>Chemin des Places 4, 1348 Le Brassus</div><div><b>Salon</b>Rue du Rhône 48, 1204 Genève</div><a class="btn fill" href="meridian-visit#book">Book a viewing <i></i></a></div>
+</div>
+<main>
+<section class="sh0">
+  <div class="bg"><img src="/newsamples/img/meridian/atelier-3.webp" width="1600" height="1600" alt="A Meridian movement held in a movement holder on the service bench" fetchpriority="high"></div>
+  <div class="sd"></div>
+  <div class="cp">
+    <span class="kick">Care &amp; service</span>
+    <h1>Built to come <span class="it">home again.</span></h1>
+    <p class="lede">Every Meridian made since 1994 can be serviced at the bench that built it, with parts we have kept for it. Every watch, for ever. That is the promise.</p>
+  </div>
+  <div class="tk" aria-hidden="true"><div class="pp"><div class="r"><span>Service ticket</span><b>S-26-0412</b></div><h4>Nuit Date, M.01.12</h4><div class="r"><span>Received</span><b>14 Oct</b></div><div class="r"><span>Bench</span><b>v · J. Reymond</b></div><div class="r"><span>Work</span><b>Complete service</b></div><div class="r"><span>Timing</span><b>Day 14 / 21</b></div><div class="st">On the machine</div></div></div>
+</section>
+<section class="sec"><div class="wrap trk">
+  <div><span class="kick">01 · Track a service</span><h2 class="h2">Where is <span class="it">my watch?</span></h2><p class="lede">Your service number is on the receipt we emailed when the watch arrived. Try S-26-0412 to see an example.</p>
+  <form class="tf" id="tf"><label class="fld"><span>Service number</span><input id="tn" value="S-26-0412" autocomplete="off" spellcheck="false"></label><button class="btn fill" type="submit">Track <i></i></button></form></div>
+  <div class="tres" aria-live="polite"><div class="hd2"><div><span class="mono" style="color:var(--faint)" id="tid">S-26-0412</span><b id="tw">Nuit Date, M.01.12</b></div><div style="text-align:right"><span class="mono" style="color:var(--faint)">Estimated return</span><b id="te">18 Nov</b></div></div><ol class="prog" id="prog"></ol></div>
+</div></section>
+<section class="sec menu"><div class="wrap">
+  <div><div><span class="kick">02 · Services and prices</span><h2 class="h2">Honest prices, <span class="it">published.</span></h2></div><p class="lede" style="max-width:420px">Prices in Swiss francs, VAT included, with insured return shipping. Work during the five-year guarantee is free.</p></div>
+  <table class="pt"><thead><tr><th>Service</th><th>What we do</th><th>Time</th><th>Price</th></tr></thead><tbody>
+    <tr><td>Complete service<small>Every 6 to 8 years</small></td><td class="i">Movement fully dismantled, cleaned, worn parts replaced, oiled, reassembled and timed for 21 days. Case and bracelet refinished on request.</td><td class="c">6 weeks</td><td class="c">from 1,250</td></tr>
+    <tr><td>Chronograph service<small>M.21 calibres</small></td><td class="i">As complete service, plus column wheel, clutch and hammers adjusted until the pushers feel as they did on day one.</td><td class="c">8 weeks</td><td class="c">from 1,900</td></tr>
+    <tr><td>Check and regulation<small>If it runs fast or slow</small></td><td class="i">Demagnetised, timed in five positions and regulated. Water resistance tested.</td><td class="c">10 days</td><td class="c">280</td></tr>
+    <tr><td>Water resistance<small>Once a year if you swim</small></td><td class="i">Pressure test, new gaskets, crown checked.</td><td class="c">While you wait</td><td class="c">90</td></tr>
+    <tr><td>Dial and hands<small>Restoration</small></td><td class="i">Lacquer, enamel and hands restored by the workshops that made them. We tell you honestly if it is better left alone.</td><td class="c">On quote</td><td class="c">on quote</td></tr>
+  </tbody></table>
+  <div class="plan"><label class="fld"><span>Your watch</span><select id="pw"><option value="t">Nuit Date</option><option value="t">Glacier</option><option value="t">Squelette</option><option value="c">Ardoise Chronographe</option><option value="c">Tachymètre Noir</option><option value="t">A pièce unique</option></select></label><label class="fld"><span>Year it came home</span><select id="py"></select></label><p class="out" id="po"></p></div>
+</div></section>
+<section class="sec"><div class="wrap care">
+  <div><span class="kick">03 · Living with it</span><h2 class="h2">A few minutes <span class="it">a week.</span></h2><p class="lede">A hand-wound watch asks a little of you. In return it will outlive you. Here is everything our watchmakers tell owners at handover.</p></div>
+  <div><div class="ct chips" id="ct" role="tablist"><button class="chip" aria-pressed="true" data-t="0" type="button">Winding</button><button class="chip" aria-pressed="false" data-t="1" type="button">Setting</button><button class="chip" aria-pressed="false" data-t="2" type="button">Water</button><button class="chip" aria-pressed="false" data-t="3" type="button">Magnetism</button></div>
+    <div class="cp2 on"><div class="im"><img src="/newsamples/img/meridian/watch-3.webp" width="900" height="1125" alt="Nuit Date with its crown" loading="lazy" style="object-position:62% 40%"></div><ol><li><b>Same time each morning.</b> Wind before you put it on, not on the wrist, so there is no sideways force on the stem.</li><li><b>Twenty-eight turns</b> from empty. You will feel the resistance build. Stop when it stops; you cannot overwind an M.01.</li><li><b>Twice a week</b> is enough if you prefer. The reserve lasts three days.</li></ol></div>
+    <div class="cp2"><div class="im"><img src="/newsamples/img/meridian/dial.webp" width="1600" height="1067" alt="Dial with polished indices" loading="lazy" style="object-position:45% 50%"></div><ol><li><b>Pull the crown</b> gently to the second position. The seconds hand stops, so you can set it to the second.</li><li><b>Turn forwards</b> past the hour you want, then come back to it. The hands sit tighter that way.</li><li><b>Date models:</b> do not change the date between 21:00 and 03:00, while the mechanism is engaged.</li></ol></div>
+    <div class="cp2"><div class="im"><img src="/newsamples/img/meridian/watch-4.webp" width="900" height="1125" alt="Glacier in steel" loading="lazy" style="object-position:50% 40%"></div><ol><li><b>Rain and hand washing</b> are fine for every reference.</li><li><b>Swimming:</b> Tachymètre Noir only, at 100 m. Leather straps do not enjoy it either way.</li><li><b>Never operate the crown or pushers</b> under water, and avoid saunas: heat expands gaskets.</li></ol></div>
+    <div class="cp2"><div class="im"><img src="/newsamples/img/meridian/hero.webp" width="1600" height="1060" alt="Balance wheel and hairspring" loading="lazy" style="object-position:34% 40%"></div><ol><li><b>Speakers, tablets and bag clasps</b> hold strong magnets. Keep the watch ten centimetres away.</li><li><b>If it suddenly gains minutes a day</b>, the hairspring is probably magnetised. It is not damaged.</li><li><b>Demagnetising is free,</b> for life, at the atelier or the salon. It takes two minutes.</li></ol></div>
+  </div>
+</div></section>
+<section class="sec faq" style="padding-top:0"><div class="wrap">
+  <span class="kick">04 · Questions</span><h2 class="h2" style="margin-bottom:5vh">Asked at <span class="it">the bench.</span></h2>
+  <details><summary>Do you service watches bought second-hand?</summary><p>Yes. Every Meridian has its number in our bench book, whoever owns it now. We record the new owner, and the guarantee follows the watch, not the receipt.</p></details>
+  <details><summary>How long will you keep parts?</summary><p>For ever is the honest answer. We make our own wheels and bridges, so we can make them again. Watch No. 001 from 1994 was serviced last spring with new parts from the original drawings.</p></details>
+  <details><summary>Will you polish out the scratches?</summary><p>Only if you ask. Many owners prefer the marks of their own life on the case. We note your choice on the ticket and never polish by default.</p></details>
+  <details><summary>Can I visit while it is being serviced?</summary><p>Yes. Ask for an hour at the atelier and Jonas will show you your movement on the bench, in pieces.</p></details>
+</div></section>
+<section class="sec snd" id="send"><div class="wrap">
+  <div><span class="kick">05 · Send it home</span><h2 class="h2">We collect it, <span class="it">insured.</span></h2><p class="lede">Tell us about the watch and we will send an insured courier box, or bring it to Le Brassus or Geneva yourself. You receive a quote before any work starts.</p></div>
+  <div><form class="sf" id="sf">
+    <label class="fld"><span>Name</span><input required name="n" autocomplete="name"></label>
+    <label class="fld"><span>Email</span><input required type="email" name="e" autocomplete="email"></label>
+    <label class="fld"><span>Reference</span><select name="r"><option>Nuit Date</option><option>Glacier</option><option>Squelette</option><option>Ardoise Chronographe</option><option>Tachymètre Noir</option><option>Pièce unique</option></select></label>
+    <label class="fld"><span>Watch number (on the caseback)</span><input name="no" placeholder="e.g. 3912" inputmode="numeric"></label>
+    <div class="full"><span class="lbl">What is it doing?</span><div class="chips" id="iss"><button class="chip" type="button" aria-pressed="true">Due for service</button><button class="chip" type="button" aria-pressed="false">Runs fast or slow</button><button class="chip" type="button" aria-pressed="false">Stopped</button><button class="chip" type="button" aria-pressed="false">Moisture</button><button class="chip" type="button" aria-pressed="false">Strap or crystal</button></div></div>
+    <div class="full"><span class="lbl">How will it reach us?</span><div class="chips" id="how"><button class="chip" type="button" aria-pressed="true">Insured courier box</button><button class="chip" type="button" aria-pressed="false">I'll bring it to Le Brassus</button><button class="chip" type="button" aria-pressed="false">I'll bring it to Geneva</button></div></div>
+    <div class="full"><button class="btn fill" type="submit">Open a service ticket <i></i></button></div>
+  </form><div class="okc" id="okc" aria-live="polite"></div></div>
+</div></section>
+</main>
+<footer class="ft">
+  <div class="cols">
+    <div><b>Meridian SA</b><p>An independent manufacture in the Vallée de Joux. One calibre, five references, fewer than three hundred watches a year.</p></div>
+    <div><b>Watches</b><a href="meridian-collection">Collection</a><br><a href="meridian-calibre">Calibre M.01</a><br><a href="meridian-commission">Pièce unique</a></div>
+    <div><b>House</b><a href="meridian-atelier">Atelier</a><br><a href="meridian-service" aria-current="page">Care &amp; service</a><br><a href="meridian-visit">Visit</a></div>
+    <div><b>Contact</b><a href="mailto:atelier@meridian-watches.ch">atelier@meridian-watches.ch</a><br><a href="tel:+41218450000">+41 21 845 00 00</a></div>
+  </div>
+  <div class="word"><span id="word">Meridian</span></div>
+  <div class="base"><span>© Meridian SA, Le Brassus</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const de = document.documentElement;
+  let lastW = 0;
+  const setVH = () => { if (innerWidth !== lastW) { lastW = innerWidth; de.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  setVH();
+  const hd = $('#hd'); let solid = null;
+  const onS = () => { const s = scrollY > 40; if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  addEventListener('scroll', onS, { passive: true }); onS();
+  const mb = $('#mbtn'), mn = $('#mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.lastChild.textContent = o ? 'Close' : 'Menu'; mn.classList.toggle('open', o); de.classList.toggle('lock', o); hd.classList.toggle('solid', o || scrollY > 40); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') setMenu(false); });
+  const word = $('#word');
+  const fit = () => { const box = word.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / word.offsetWidth, 420) + 'px'; };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  addEventListener('resize', () => { setVH(); fit(); });
+  document.fonts && document.fonts.ready.then(fit); fit();
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const ST = [['Received', 'Unpacked, photographed and logged in the bench book.'], ['Assessed', 'Quote sent and approved.'], ['Dismantled and cleaned', 'Every part out, cleaned and inspected under the loupe.'], ['Reassembled', 'Worn parts replaced, oiled and assembled by hand.'], ['On the timing machine', 'Five positions, twenty-one days.'], ['Returned', 'Insured courier, signature on delivery.']];
+  const N = ['Nuit Date, M.01.12', 'Glacier, M.01.03', 'Squelette, M.07.01', 'Ardoise Chronographe, M.21.04', 'Tachymètre Noir, M.21.09'];
+  const df = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+  function track(v) {
+    v = (v || '').trim().toUpperCase() || 'S-26-0412';
+    let h = 0; for (const c of v) h = (h * 31 + c.charCodeAt(0)) % 9973;
+    const at = v === 'S-26-0412' ? 4 : h % 6, w = v === 'S-26-0412' ? 0 : h % 5;
+    $('#tid').textContent = v; $('#tw').textContent = N[w];
+    $('#te').textContent = at === 5 ? 'Delivered' : df.format(new Date(Date.now() + (6 - at) * 6 * 864e5));
+    $('#prog').innerHTML = ST.map((s, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><b>${s[0]}</b><span>${i === at && at === 4 ? 'Day 14 of 21. ' : ''}${s[1]}</span></li>`).join('');
+  }
+  $('#tf').addEventListener('submit', e => { e.preventDefault(); track($('#tn').value); });
+  track();
+  // planner
+  const py = $('#py'), Y = new Date().getFullYear();
+  for (let y = Y; y >= 1994; y--) py.insertAdjacentHTML('beforeend', `<option${y === Y - 5 ? ' selected' : ''}>${y}</option>`);
+  function plan() {
+    const c = $('#pw').value === 'c', y = +py.value, due = y + (c ? 6 : 7), g = y + 5, age = Y - y;
+    $('#po').innerHTML = (Y < g ? `Under guarantee until <em>${g}</em>. ` : '') + (due <= Y ? `A complete service is <em>due now</em>, about <em>CHF ${c ? '1,900' : '1,250'}</em>.` : `Next complete service around <em>${due}</em>, about <em>CHF ${c ? '1,900' : '1,250'}</em>.`) + (age > 0 && age < 2 ? ' Enjoy it.' : '');
+  }
+  $('#pw').addEventListener('change', plan); py.addEventListener('change', plan); plan();
+  // care tabs
+  const panes = [...document.querySelectorAll('.cp2')];
+  $('#ct').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $('#ct').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); panes.forEach((p, i) => p.classList.toggle('on', i === +b.dataset.t)); });
+  // single-choice chips
+  ['#iss', '#how'].forEach(id => $(id).addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $(id).querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); }));
+  $('#sf').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target, esc = s => s.replace(/[<>&]/g, '');
+    const no = 'S-' + String(Y).slice(2) + '-' + String(Math.floor(1000 + Math.random() * 8999));
+    const how = $('#how [aria-pressed=true]').textContent;
+    $('#okc').innerHTML = `<span class="mono" style="color:var(--champ)">Ticket opened · ${no}</span><h3>Your ${esc(f.r.value)} is expected.</h3><p>${how.startsWith('Insured') ? `An insured courier box will reach you within three working days, with a prepaid label.` : `Bring it any opening day; the ticket is waiting under your name.`} We will email ${esc(f.e.value)} a quote before touching it. You can follow it above with number ${no}.</p>`;
+    $('#okc').classList.add('on'); f.style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>

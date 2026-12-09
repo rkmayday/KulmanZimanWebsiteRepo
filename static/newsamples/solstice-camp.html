@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Camp | Solstice 2027</title>
+<meta name="description" content="Camping at Solstice: four camps on Lone Mesa Dry Lake, a day at camp hour by hour, facilities and a packing list you can tick off.">
+<meta name="theme-color" content="#1a0830">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb020'/%3E%3Cstop offset='.55' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%234a1590'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2314061f'/%3E%3Ccircle cx='32' cy='36' r='18' fill='url(%23g)'/%3E%3Crect x='8' y='40' width='48' height='16' fill='%2314061f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/solstice/stars.webp">
+<style>
+:root{
+  --sun:#ffb020; --ember:#ff6a1a; --mag:#ff2e88; --vio:#6b2bd9; --plum:#2a0b48; --night:#12061f; --ink:#0b0414;
+  --cream:#fff1e0; --dim:rgba(255,241,224,.62);
+  --disp:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body:'Bricolage Grotesque', system-ui, sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+  --pad:clamp(16px, 3.2vw, 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:0;line-height:1.02;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.nav::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(rgba(13,4,24,.92),rgba(13,4,24,.7) 60%,transparent);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.nav.solid::before{opacity:1}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);pointer-events:none}
+.nav > *{pointer-events:auto}
+.brand{font-family:var(--disp);font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:linear-gradient(var(--sun),var(--mag));display:block;box-shadow:0 0 16px rgba(255,120,40,.7)}
+.links{display:flex}
+.links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.86;transition:opacity .2s}
+.links a:hover{opacity:1}
+.nav-r{display:flex;align-items:center;gap:10px}
+.clock{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.18);font-family:var(--mono);font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.clock b{font-weight:700;font-variant-numeric:tabular-nums;min-width:5ch;display:inline-block}
+.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun);transition:background .6s, box-shadow .6s}
+.clock.night .dot{background:#c9b8ff;box-shadow:0 0 10px #c9b8ff}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s cubic-bezier(.2,.8,.2,1), background .25s}
+.pill:hover{transform:translateY(-2px);background:#fff}
+.pill.hot{background:linear-gradient(100deg,var(--sun),var(--mag));color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--cream);border:1px solid rgba(255,241,224,.5)}
+.pill.ghost:hover{background:rgba(255,241,224,.1)}
+.nav .pill{padding:10px 16px}
+.sec{position:relative;padding:clamp(70px,8vw,120px) var(--pad)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(34px,5vw,70px)}
+.sechead h2{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8vw,128px);line-height:1;text-transform:uppercase}
+.sechead p{max-width:38ch;color:var(--dim)}
+.kick{display:block;color:var(--sun);margin-bottom:16px}
+.grad{background:linear-gradient(90deg,var(--sun),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 15px;border-radius:99px;border:1px solid rgba(255,241,224,.25);transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:rgba(255,241,224,.6)}
+.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.field{display:grid;gap:8px}
+.field span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,241,224,.06);border:1px solid rgba(255,241,224,.2);color:var(--cream);font:inherit;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sun);background:rgba(255,241,224,.1)}
+.field select option{background:#1a0830}
+footer{position:relative;background:var(--ink);padding:70px var(--pad) 26px;overflow:hidden}
+.fword span{display:inline-block}
+.fword{font-family:var(--disp);text-transform:uppercase;line-height:1;white-space:nowrap;text-align:center;background:linear-gradient(180deg,var(--sun),var(--mag) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.fcols{display:grid;gap:24px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,241,224,.14);font-size:15px;color:rgba(255,241,224,.78)}
+.fcols b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:10px;font-weight:400}
+.fcols a:hover{color:var(--cream)}
+.credit{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,241,224,.38)}
+.credit a:hover{color:rgba(255,241,224,.7)}
+@media (max-width:699px){
+  body{font-size:16px}
+  .nav{padding:12px 16px}
+  .brand{font-size:19px}
+  .brand span{display:none}
+  .clock{padding:7px 10px;font-size:11px}
+  .nav .pill{font-size:11px}
+  .sechead{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+
+.links{gap:24px}
+.links a{position:relative;padding:6px 0}
+.links a[aria-current]{opacity:1;color:var(--sun)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--mag))}
+.burger{display:none;position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:rgba(18,6,31,.55);border:1px solid rgba(255,241,224,.25)}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--cream);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger i:first-child{top:16px}.burger i:last-child{top:24px}
+.menu-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px var(--pad) 26px;background:linear-gradient(172deg,#12061f 0%,#2a0b48 50%,#5a1240 82%,#b8381e 118%);transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;overflow-y:auto}
+.menu-open .menu{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.menu-open{overflow:hidden}
+.mlinks a{display:flex;align-items:baseline;gap:14px;padding:5px 0;border-bottom:1px solid rgba(255,241,224,.12);font-family:var(--disp);font-size:clamp(34px,8.6vw,64px);line-height:1.1;text-transform:uppercase}
+.mlinks small{font-family:var(--mono);font-size:11px;color:var(--dim);width:2.4ch;flex:none}
+.mlinks em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:right}
+.mlinks a[aria-current]{color:var(--sun)}
+.mfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--dim);line-height:1.7}
+.fcols{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1279px){ #cday{display:none} }
+@media (max-width:1079px){ .links{display:none} .burger{display:block} .fcols{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:699px){ .fcols{grid-template-columns:1fr 1fr} .mlinks em{display:none} .nav-r{gap:8px} .nav .pill{padding:9px 13px} }
+@media (max-width:379px){ .clock{display:none} }
+
+.chero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(180deg,#07031a 0%,#120a3a 45%,#2a0b48 68%,#6a1b5a 84%,#c2452e 100%);display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:40px;padding:130px var(--pad) 70px}
+.trails{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;animation:turn 220s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.chero .hz{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(42,11,72,0) 0%,rgba(58,14,70,.85) 45%,#5a1848 72%,#a8392e 100%);pointer-events:none}
+.chero .pole{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.6);transform:translate(-50%,-50%)}
+.chero > .copy,.chero > .pics{position:relative}
+.chero h1{font-family:var(--disp);font-weight:400;font-size:clamp(84px,11vw,190px);line-height:.98;text-transform:uppercase}
+.chero .lede{font-size:clamp(18px,1.5vw,22px);max-width:36ch;margin:20px 0 28px;color:rgba(255,241,224,.9)}
+.chero .meta{display:flex;gap:28px;flex-wrap:wrap;color:var(--dim)}
+.chero .meta b{display:block;font-family:var(--disp);font-weight:400;font-size:34px;color:var(--cream);letter-spacing:0}
+.pics{height:min(66vh,620px);position:relative}
+.pics figure{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(5,2,20,.55)}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pics .a{right:0;top:0;width:62%;height:100%;transform:translate3d(0,40px,0);animation:up 1.6s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.pics .b{left:4%;bottom:6%;width:46%;aspect-ratio:1.38;transform:translate3d(0,80px,0) rotate(-4deg);animation:up2 1.8s cubic-bezier(.2,.8,.2,1) .35s forwards}
+@keyframes up{to{transform:none}}
+@keyframes up2{to{transform:rotate(-4deg)}}
+.pics .a figcaption{left:auto;right:14px;top:12px;bottom:auto}
+.pics figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+/* camps */
+.camps{background:linear-gradient(#a8392e 0,#5a1848 3%,#2a0b48 14%,#1d0836)}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cview{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,40px);align-items:stretch}
+.cphoto{position:relative;border-radius:22px;overflow:hidden;min-height:440px;background:#2a0b48}
+.cphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cphoto img:not(.on){opacity:0;transform:scale(1.06)}
+.cphoto .tint{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,4,20,.6))}
+.cphoto .tag{position:absolute;left:18px;bottom:16px}
+.cinfo{display:flex;flex-direction:column;gap:16px;padding:8px 0}
+.cinfo h3{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5vw,80px);line-height:1;text-transform:uppercase}
+.cinfo p{color:rgba(255,241,224,.85);font-size:18px;max-width:42ch}
+.kvs{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid rgba(255,241,224,.16);margin-top:auto}
+.kvs div{padding:14px 0;border-bottom:1px solid rgba(255,241,224,.12)}
+.kvs div:nth-child(odd){padding-right:14px}
+.kvs b{display:block;font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.1}
+.kvs span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+/* a day */
+.day{background:#1d0836;padding-left:0;padding-right:0}
+.day .sechead{padding:0 var(--pad)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 24px;scrollbar-width:thin;scrollbar-color:rgba(255,241,224,.3) transparent;overscroll-behavior-x:contain}
+.hour{flex:none;width:280px;scroll-snap-align:start;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:300px;color:var(--ink)}
+.hour time{font-family:var(--disp);font-size:56px;line-height:1}
+.hour b{font-family:var(--disp);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.1}
+.hour p{font-size:15px;flex:1}
+.hour .tc{font-family:var(--mono);font-size:12px;font-weight:700;display:flex;justify-content:space-between;border-top:1px solid currentColor;padding-top:10px;opacity:.85}
+.hour.dark{color:var(--cream)}
+
+.arrows{display:flex;gap:8px;margin-top:16px}
+/* facilities */
+.fac{background:linear-gradient(#1d0836,#160629)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fgrid div{border-radius:18px;padding:22px;background:rgba(255,241,224,.05);border:1px solid rgba(255,241,224,.12)}
+.fgrid b{display:block;font-family:var(--disp);font-weight:400;font-size:64px;line-height:1;margin-bottom:6px}
+.fgrid h3{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--sun);margin-bottom:6px}
+.fgrid p{font-size:15px;color:rgba(255,241,224,.78)}
+
+/* packing */
+.pack{background:#160629}
+.pwrap{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.ring{position:sticky;top:100px;display:grid;justify-items:center;gap:16px;text-align:center}
+.ring svg{width:220px;height:220px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bgc{stroke:rgba(255,241,224,.1)}
+.ring .fg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;top:0;left:0;right:0;height:220px;display:grid;place-items:center;font-family:var(--disp);font-size:64px}
+.ring .num small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center;margin-top:-10px}
+.ring .wrapr{position:relative}
+.ring p{color:var(--dim);max-width:26ch}
+.lists{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 30px}
+.lists h3{font-family:var(--disp);font-weight:400;font-size:30px;text-transform:uppercase;margin-bottom:8px}
+.lists label{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,241,224,.1);cursor:pointer}
+.lists input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,241,224,.4);display:grid;place-items:center;margin:0;transition:background .2s,border-color .2s}
+.lists input::after{content:"";width:10px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.lists input:checked{background:var(--sun);border-color:var(--sun)}
+.lists input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.lists input:checked + span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,241,224,.4)}
+.lists .no h3{color:var(--mag)}
+.lists .no li{list-style:none;display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,241,224,.1)}
+.lists .no li::before{content:"";flex:none;width:14px;height:2px;background:var(--mag);margin-top:11px}
+.reset{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:underline}
+
+@media (max-width:1000px){
+  .chero{grid-template-columns:1fr;align-items:start}
+  .pics{height:420px}
+  .cview{grid-template-columns:1fr}
+  .cphoto{min-height:320px}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .pwrap{grid-template-columns:1fr}
+  .ring{position:relative;top:0}
+}
+@media (max-width:699px){
+  .chero{padding:104px 16px 40px;gap:28px}
+  .chero h1{font-size:23vw}
+  .chero .meta{gap:18px}
+  .chero .meta b{font-size:28px}
+  .pics{height:360px}
+  .pics .a{width:66%}
+  .pics .b{width:56%;left:0;bottom:4%}
+  .kvs b{font-size:23px}
+  .hour{width:250px;min-height:270px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .fgrid div{padding:16px}
+  .fgrid b{font-size:46px}
+  .lists{grid-template-columns:1fr}
+  .ring svg{width:180px;height:180px}
+  .ring .num{height:180px;font-size:52px}
+}
+@media (prefers-reduced-motion: reduce){ .pics .a{transform:none} .pics .b{transform:rotate(-4deg)} }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="solstice" aria-label="Solstice, home"><i></i>Solstice<span>&nbsp;2027</span></a>
+  <nav class="links" aria-label="Pages"><a href="solstice-lineup">Lineup</a><a href="solstice-tickets">Tickets</a><a href="solstice-camp" aria-current="page">Camp</a><a href="solstice-travel">Travel</a><a href="solstice-map">Site map</a><a href="solstice-info">Info</a></nav>
+  <div class="nav-r">
+    <div class="clock" id="clock" title="Desert time, following your scroll from sunset to sunrise"><span class="dot"></span><span id="cday">Sunset</span><b id="ctime">19:52</b></div>
+    <a class="pill hot" href="solstice-tickets">Tickets</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav class="mlinks" aria-label="All pages"><a class="big" href="solstice"><small>00</small>Home<em>Sunset to sunrise</em></a><a class="big" href="solstice-lineup"><small>01</small>Lineup<em>Every set, every night</em></a><a class="big" href="solstice-tickets"><small>02</small>Tickets<em>Passes and add-ons</em></a><a class="big" href="solstice-camp" aria-current="page"><small>03</small>Camp<em>Sleep on the lake bed</em></a><a class="big" href="solstice-travel"><small>04</small>Travel<em>Shuttles and the drive</em></a><a class="big" href="solstice-map"><small>05</small>Site map<em>Stages, water, gates</em></a><a class="big" href="solstice-info"><small>06</small>Info<em>Heat, rules, questions</em></a></nav>
+  <div class="mfoot mono"><span>Lone Mesa Dry Lake, NV<br>18 to 21 June 2027</span><a class="pill hot" href="solstice-tickets">Get tickets</a></div>
+</div>
+
+<main id="top">
+<section class="chero" id="chero" aria-label="Camp">
+  <canvas class="trails" id="trails" aria-hidden="true"></canvas>
+  <span class="pole" id="pole" aria-hidden="true"></span>
+  <div class="hz"></div>
+  <div class="copy">
+    <span class="kick mono">Camp opens Thu 17 June, 12:00</span>
+    <h1>Sleep on<br>the <span class="grad">lake</span></h1>
+    <p class="lede">Four camps on the dry lake bed, ten minutes or less from every stage. The sky turns overhead all night. You can watch it from your tent.</p>
+    <div class="meta mono"><div><b>4</b>Camps</div><div><b>14&deg;C</b>Night low</div><div><b>05:21</b>First light</div></div>
+  </div>
+  <div class="pics">
+    <figure class="a"><img src="/newsamples/img/solstice/stars.webp" alt="Dunes under a violet night sky full of stars" width="1100" height="1467" fetchpriority="high"><figcaption>Lights out: never</figcaption></figure>
+    <figure class="b"><img src="/newsamples/img/solstice/camp.webp" alt="Tents pitched on open ground at dusk, a camper dancing" width="1600" height="1164"><figcaption>Camp West, Friday</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec camps" aria-label="The four camps">
+  <div class="sechead"><h2>Pick a camp</h2><p>Your pass decides where you can pitch. Walk-in tents choose East or West at the gate, first come first served.</p></div>
+  <div class="ctabs" role="tablist" id="ctabs"><button class="chip" role="tab" aria-selected="true" data-i="0">Camp East</button><button class="chip" role="tab" aria-selected="false" data-i="1">Camp West</button><button class="chip" role="tab" aria-selected="false" data-i="2">North Car Camp</button><button class="chip" role="tab" aria-selected="false" data-i="3">Golden Hour Village</button></div>
+  <div class="cview">
+    <div class="cphoto" id="cphoto"><img class="on" src="/newsamples/img/solstice/camp.webp" alt="" loading="lazy" style="object-position:50% 60%"><img class="" src="/newsamples/img/solstice/hero-mag.webp" alt="" loading="lazy" style="object-position:40% 50%"><img class="" src="/newsamples/img/solstice/dunes.webp" alt="" loading="lazy" style="object-position:50% 75%"><img class="" src="/newsamples/img/solstice/hero.webp" alt="" loading="lazy" style="object-position:62% 45%"><div class="tint"></div><span class="tag mono" id="ctag"></span></div>
+    <div class="cinfo" role="tabpanel" id="cpanel">
+      <span class="kick mono" id="ckick"></span>
+      <h3 id="cname"></h3>
+      <p id="cdesc"></p>
+      <div class="kvs"><div><b id="cwalk"></b><span>Walk to the arena</span></div><div><b id="cquiet"></b><span>Quiet from</span></div><div><b id="cpass"></b><span>Who can pitch</span></div><div><b id="cfor"></b><span>Best for</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec day" aria-label="A day at camp">
+  <div class="sechead"><h2>A day at camp</h2><div><p>Swipe through a full turn of the sun. The desert swings 24&deg;C between dawn and mid afternoon, so plan around it.</p><div class="arrows"><button class="chip" id="prev" aria-label="Earlier">&larr; Earlier</button><button class="chip" id="next" aria-label="Later">Later &rarr;</button></div></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Hours of the day"><article class="hour" style="background:linear-gradient(160deg,#ffd27a,#ff9a5a)"><time>05:21</time><b>First light</b><p>The sun clears the ridge behind the Sundial. Half the camp is going to bed, half is getting up to watch.</p><div class="tc"><span>Sunrise</span><span>14°C</span></div></article><article class="hour" style="background:linear-gradient(160deg,#ffe3b0,#ffb020)"><time>09:00</time><b>Coffee and shade</b><p>The coffee truck opens in Camp West. Get your canopy up before the heat does.</p><div class="tc"><span>Warm</span><span>27°C</span></div></article><article class="hour" style="background:linear-gradient(160deg,#ffb020,#ff6a1a)"><time>12:00</time><b>Hide</b><p>The hottest hours. Nap in the shade, refill your bottle, stay off the lake bed.</p><div class="tc"><span>Peak heat</span><span>36°C</span></div></article><article class="hour" style="background:linear-gradient(160deg,#ff8a3d,#ff2e88)"><time>16:00</time><b>Gates open</b><p>The Oasis pool deck starts the day with slow records. Showers are quietest now.</p><div class="tc"><span>Hot</span><span>38°C</span></div></article><article class="hour" style="background:linear-gradient(160deg,#ff2e88,#6b2bd9)"><time>20:03</time><b>Sunset</b><p>Everybody stops. The Sundial turns to face the colour. Grab a layer on the way.</p><div class="tc"><span>Golden hour</span><span>29°C</span></div></article><article class="hour dark" style="background:linear-gradient(160deg,#3a1590,#12061f)"><time>23:00</time><b>Headliner</b><p>The big set on the Sundial. Camp is empty, the sky is not.</p><div class="tc"><span>Night</span><span>19°C</span></div></article><article class="hour dark" style="background:linear-gradient(160deg,#1d0836,#0b0414)"><time>03:00</time><b>The Basin</b><p>Techno until it gets light. Camp East is fast asleep a long way away.</p><div class="tc"><span>Coldest</span><span>14°C</span></div></article></div>
+</section>
+
+<section class="sec fac" aria-label="Facilities">
+  <div class="sechead"><h2>On site</h2><p>Everything below is free with every pass, except the showers outside Golden Hour Village ($8 a go).</p></div>
+  <div class="fgrid">
+    <div><b>22</b><h3>Water points</h3><p>Cold, filtered and free. Every camp has two.</p></div>
+    <div><b>64</b><h3>Showers</h3><p>Solar heated. Quietest between 14:00 and 17:00.</p></div>
+    <div><b>3</b><h3>Medical tents</h3><p>Open 24 hours, staffed by desert medics.</p></div>
+    <div><b>24 h</b><h3>Help tent</h3><p>Lost friends, lost keys, lost tent pegs.</p></div>
+    <div><b>8</b><h3>Charging bars</h3><p>Solar powered. Lockers bookable with your pass.</p></div>
+    <div><b>$0</b><h3>Cup deposit back</h3><p>Return your cup, get your $3 back at any bar.</p></div>
+    <div><b>0</b><h3>Generators in camp</h3><p>Quiet nights, clean air. The arena runs on solar and storage.</p></div>
+    <div><b>15</b><h3>mph on the lake</h3><p>Marked lanes only. The lake bed is fragile.</p></div>
+  </div>
+</section>
+
+<section class="sec pack" aria-label="Packing list">
+  <div class="sechead"><h2>Pack list</h2><p>Tick it off as you go. Your list stays on this device until you reset it.</p></div>
+  <div class="pwrap">
+    <div class="ring">
+      <div class="wrapr"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs><circle class="bgc" cx="110" cy="110" r="96"/><circle class="fg" id="arc" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="603.2"/></svg><div class="num"><div><span id="pct">0</span><small>packed</small></div></div></div>
+      <p id="pmsg">Start with the hat. Then the water.</p>
+      <button class="reset" id="reset">Reset the list</button>
+    </div>
+    <div class="lists" id="lists"><div><h3>Sun</h3><label><input type="checkbox" data-k="0"><span>Wide-brim hat</span></label><label><input type="checkbox" data-k="1"><span>SPF 50 and lip balm</span></label><label><input type="checkbox" data-k="2"><span>Sunglasses, a spare pair</span></label><label><input type="checkbox" data-k="3"><span>A 2 L refillable bottle</span></label><label><input type="checkbox" data-k="4"><span>Electrolyte tablets</span></label></div><div><h3>Night</h3><label><input type="checkbox" data-k="5"><span>A warm layer for 14°C</span></label><label><input type="checkbox" data-k="6"><span>Head torch with red light</span></label><label><input type="checkbox" data-k="7"><span>Earplugs</span></label><label><input type="checkbox" data-k="8"><span>Dust mask or bandana</span></label></div><div><h3>Camp</h3><label><input type="checkbox" data-k="9"><span>Tent rated for wind</span></label><label><input type="checkbox" data-k="10"><span>Long ground stakes (30 cm)</span></label><label><input type="checkbox" data-k="11"><span>Shade canopy or tarp</span></label><label><input type="checkbox" data-k="12"><span>Sleeping pad and bag</span></label><label><input type="checkbox" data-k="13"><span>Bin bags for pack-out</span></label></div>
+      <div class="no"><h3>Leave at home</h3><ul><li>Glass of any kind</li><li>Fireworks, sky lanterns, open fires</li><li>Drones</li><li>Generators and gas heaters</li><li>Pets (service animals welcome)</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fword"><span id="fword">Solstice</span></div>
+  <div class="fcols">
+    <div><b>Where</b>Lone Mesa Dry Lake<br>Nye County, Nevada</div>
+    <div><b>When</b>18 to 21 June 2027<br>Sunset to sunrise</div>
+    <div><b>Festival</b><a href="solstice-lineup">Lineup</a><br><a href="solstice-tickets">Tickets</a><br><a href="solstice-camp">Camp</a><br><a href="solstice-travel">Travel</a><br><a href="solstice-map">Site map</a><br><a href="solstice-info">Info</a><br></div>
+    <div><b>Help</b><a href="mailto:hello@solstice.example">hello@solstice.example</a><br>Accessibility: ramps and viewing platforms at every stage</div>
+    <div><b>Follow</b><a href="#top">Newsletter</a><br><a href="#top">Instagram</a></div>
+  </div>
+  <div class="credit"><span>Solstice is a fictional festival.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js"></script>
+<script>
+(() => {
+  const root = document.documentElement, b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!b) return;
+  const set = o => { root.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!root.classList.contains('menu-open')));
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1080) set(false); });
+})();
+(() => {
+  const nav = document.querySelector('.nav'), ctime = document.getElementById('ctime'), cday = document.getElementById('cday'), clock = document.getElementById('clock'), fw = document.getElementById('fword');
+  let doc = 1, vh = innerHeight, last = -1, solid = false, queued = false;
+  const fit = () => { fw.style.fontSize = '100px'; const w = fw.offsetWidth; fw.style.fontSize = (100 * fw.parentNode.clientWidth / w) * .985 + 'px'; };
+  const measure = () => { vh = innerHeight; doc = Math.max(1, document.documentElement.scrollHeight - vh); fit(); last = -1; upd(); };
+  function upd() {
+    queued = false;
+    const y = scrollY, f = Math.min(1, Math.max(0, y / doc));
+    const mins = 19 * 60 + 52 + Math.round(f * (9 * 60 + 29));
+    if (mins !== last) {
+      last = mins;
+      ctime.textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+      cday.textContent = mins < 20 * 60 + 25 ? 'Sunset' : mins < 28 * 60 + 40 ? 'Night' : 'Sunrise';
+      clock.classList.toggle('night', mins > 20 * 60 + 20 && mins < 29 * 60);
+    }
+    const s = y > 40; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); }
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  new ResizeObserver(measure).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* star trails: drawn once, then the whole sky turns with a CSS rotation (transform only) */
+const hero = document.getElementById('chero'), cv = document.getElementById('trails'), pole = document.getElementById('pole');
+let lastW = 0;
+function draw() {
+  const w = hero.offsetWidth, h = hero.offsetHeight;
+  if (w === lastW) return; lastW = w;
+  const px = w < 700 ? w * .74 : w * .62, py = h * .1;
+  const R = Math.ceil(Math.hypot(Math.max(px, w - px), h * .78 - py));
+  const D = R * 2, dpr = w < 700 ? 1 : Math.min(devicePixelRatio || 1, 1.25);
+  cv.width = Math.round(D * dpr); cv.height = Math.round(D * dpr);
+  cv.style.width = D + 'px'; cv.style.height = D + 'px';
+  cv.style.left = (px - R) + 'px'; cv.style.top = (py - R) + 'px';
+  cv.style.transformOrigin = '50% 50%';
+  pole.style.left = px + 'px'; pole.style.top = py + 'px';
+  const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const n = Math.round(D * D / 5200);
+  c.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const r = 14 + Math.pow(rnd(), .8) * R, a = rnd() * Math.PI * 2, len = .1 + rnd() * .22;
+    const hue = rnd();
+    const col = hue < .2 ? '255,200,150' : hue < .4 ? '200,180,255' : '255,245,255';
+    const al = .1 + rnd() * .32;
+    c.strokeStyle = `rgba(${col},${al})`; c.lineWidth = .6 + rnd() * 1.1;
+    c.beginPath(); c.arc(R, R, r, a, a + len); c.stroke();
+    if (rnd() < .5) { c.fillStyle = `rgba(${col},${Math.min(1, al * 2.6)})`; c.beginPath(); c.arc(R + Math.cos(a + len) * r, R + Math.sin(a + len) * r, .7 + rnd() * 1.1, 0, 7); c.fill(); }
+  }
+}
+draw();
+addEventListener('resize', draw);
+new IntersectionObserver(es => { cv.style.animationPlayState = es[0].isIntersecting ? 'running' : 'paused'; }).observe(hero);
+
+const strip = document.getElementById('strip');
+document.getElementById('prev').onclick = () => strip.scrollBy({ left: -300, behavior: 'smooth' });
+document.getElementById('next').onclick = () => strip.scrollBy({ left: 300, behavior: 'smooth' });
+/* camps */
+const CAMPS = [["east", "Camp East", "The quiet one", "Closest to sunrise and furthest from the Basin. Quiet from 01:00, so you can sleep between sets and still wake for the first light.", "8 min", "01:00", "Walk-in tents", "Light sleepers"], ["west", "Camp West", "The social one", "Big communal shade, a morning coffee truck and the shortest walk to the Mirage. Expect neighbours who become friends by Saturday.", "5 min", "None", "Walk-in tents", "Groups and first-timers"], ["north", "North Car Camp", "Bring the cooler", "A 6 by 9 m plot beside your car, arrive from Thursday noon. Wide lanes, a fuel-free zone at night and a 24 hour help tent.", "14 min", "02:00", "Car Camp pass", "Crews with gear"], ["golden", "Golden Hour Village", "Shade and showers", "Pitched bell tents, flush toilets, hot showers and a shaded lounge that opens at 10:00. Three minutes from the raised deck at the Sundial.", "3 min", "02:00", "Golden Hour pass", "Comfort first"]];
+const tabs = [...document.querySelectorAll('#ctabs .chip')], imgs = [...document.querySelectorAll('#cphoto img')];
+const $ = id => document.getElementById(id);
+function show(i) {
+  const c = CAMPS[i];
+  tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+  imgs.forEach((m, k) => m.classList.toggle('on', k === i));
+  $('ckick').textContent = c[2]; $('cname').textContent = c[1]; $('cdesc').textContent = c[3];
+  $('cwalk').textContent = c[4]; $('cquiet').textContent = c[5]; $('cpass').textContent = c[6]; $('cfor').textContent = c[7];
+  $('ctag').textContent = c[1] + ' / ' + c[4] + ' to the arena';
+}
+tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+show(0);
+
+/* packing list */
+const boxes = [...document.querySelectorAll('#lists input')], arc = $('arc'), C = 603.2;
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem('solstice-pack') || '[]'); } catch (e) {}
+boxes.forEach(b => { b.checked = saved.includes(+b.dataset.k); });
+const MSG = ['Start with the hat. Then the water.', 'Good start. Keep going.', 'Halfway. Do not forget the warm layer.', 'Nearly there. Check the stakes.', 'Packed. See you on the lake.'];
+function prog() {
+  const on = boxes.filter(b => b.checked), p = on.length / boxes.length;
+  arc.style.strokeDashoffset = (C * (1 - p)).toFixed(1);
+  $('pct').textContent = Math.round(p * 100) + '%';
+  $('pmsg').textContent = MSG[p === 1 ? 4 : p >= .75 ? 3 : p >= .4 ? 2 : p > 0 ? 1 : 0];
+  try { localStorage.setItem('solstice-pack', JSON.stringify(on.map(b => +b.dataset.k))); } catch (e) {}
+}
+boxes.forEach(b => b.addEventListener('change', prog));
+$('reset').onclick = () => { boxes.forEach(b => b.checked = false); prog(); };
+prog();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio, Halden Arkitekter, Oslo</title>
+<meta name="description" content="Eleven architects at one long table in a 1931 print works on Tøyen. The people, the building, the years, and what we will not do.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f0eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1f0eb'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M20 18v28M44 18v28M20 32h24' stroke='%23141414' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23ff4d00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/halden/p3.webp">
+<style>
+:root{--paper:#f1f0eb;--paper2:#e7e6df;--ink:#141414;--ink2:#55554f;--line:rgba(20,20,20,.16);--line2:rgba(20,20,20,.08);--sig:#ff4d00;--dark:#1b1b1a;--dark2:#262624;--vh:1vh;--pad:28px;--nav:56px;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"Archivo",system-ui,sans-serif;--ez:cubic-bezier(.2,.8,.2,1);--io:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--sig);color:#fff}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45}
+.sig{color:var(--sig)}
+section{position:relative}
+.wrap{padding:0 calc(var(--pad) + 14px)}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:56px}
+.shead .mono{color:var(--ink2)}
+.shead .mono:nth-child(1){grid-column:1/4}.shead .mono:nth-child(2){grid-column:4/9}.shead .mono:nth-child(3){grid-column:9/13;text-align:right}
+.dk .shead,.shead.dk{border-color:rgba(241,240,235,.5)}
+.dk .shead .mono,.shead.dk .mono{color:rgba(241,240,235,.55)}
+.h2{font-size:clamp(40px,4.8vw,80px);font-weight:700;font-stretch:108%;line-height:1.0}
+h1 em,.h2 em,h3 em{font-style:normal;color:var(--sig)}
+.sheet-frame{position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;z-index:3}
+.sheet-frame::before,.sheet-frame::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--ink)}
+.sheet-frame::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.sheet-frame::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:13px 18px;border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--sig);border-color:var(--sig)}
+.chip{border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip sup{font-size:9px;margin-left:3px;color:var(--sig)}
+.arr{display:inline-block;width:16px;height:16px;position:relative;flex:none}
+.arr::before{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:currentColor}
+.arr::after{content:"";position:absolute;right:0;top:3px;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:2px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.tag.live{color:var(--sig)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;padding:0 calc(var(--pad) + 14px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid,.nav.mopen{background:rgba(241,240,235,.96);border-color:var(--line)}
+.nav .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:118%;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+.nav .brand small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.nav .sheet{display:flex;gap:14px;align-items:center;justify-self:center;white-space:nowrap}
+.nav .sheet b{font-weight:500;color:var(--ink)}
+.nav .sheet i{display:inline-block;width:7px;height:7px;background:var(--sig);border-radius:50%}
+.nav ul{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.nav ul a{position:relative;padding:6px 0;white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ez)}
+.nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav ul a[aria-current="page"]::after{transform:scaleX(1);background:var(--sig);height:2px}
+.nav .cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:7px 12px !important;border-radius:2px;transition:background .3s,color .3s}
+.nav .cta::after{display:none}
+.nav .cta:hover,.nav .cta[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav .cta i{width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.menu-btn{display:none;align-items:center;gap:10px;padding:8px 0 8px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.menu-btn i{position:relative;width:20px;height:9px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .4s var(--ez)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.mopen .menu-btn i::before{transform:translateY(3.75px) rotate(45deg)}
+.mopen .menu-btn i::after{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:49;background:var(--paper);padding:calc(var(--nav) + 18px) calc(var(--pad) + 14px) 24px;display:flex;flex-direction:column;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s var(--io),visibility 0s .6s}
+.menu.open{transform:none;visibility:visible;transition:transform .6s var(--io)}
+.menu ol{list-style:none;border-top:1px solid var(--ink)}
+.menu ol a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:clamp(28px,7.4vw,52px);font-weight:700;font-stretch:110%;line-height:1.08}
+.menu ol a .mono{color:var(--ink2)}
+.menu ol a[aria-current="page"]{color:var(--sig)}
+.menu ol a[aria-current="page"] .mono{color:var(--sig)}
+.menu .mfoot{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--ink2)}
+.menu .mfoot b{display:block;color:var(--ink);font-family:var(--sans);font-weight:550;font-size:15px;letter-spacing:0;text-transform:none;margin-top:4px}
+
+/* footer */
+.sfoot{background:var(--dark);color:var(--paper);padding:120px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px}
+.fcta{grid-column:1/8;display:inline-flex;align-items:flex-end;gap:24px;font-size:clamp(52px,8.6vw,148px);font-weight:800;font-stretch:112%;line-height:.98;align-self:start}
+.fcta em{font-style:normal;color:var(--sig)}
+.fcta .arr{width:clamp(34px,4vw,60px);height:clamp(34px,4vw,60px);margin-bottom:.12em;color:var(--sig);transition:transform .5s var(--ez)}
+.fcta .arr::before{top:50%;width:100%;height:3px}
+.fcta .arr::after{top:calc(50% - 30%);width:60%;height:60%;border-width:3px;transform:translateY(1.5px) rotate(45deg)}
+.fcta:hover .arr{transform:translateX(12px)}
+.findex{grid-column:9/13;list-style:none;border-top:1px solid rgba(241,240,235,.4)}
+.findex a{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(241,240,235,.14);color:rgba(241,240,235,.8);transition:color .3s}
+.findex a:hover{color:#fff}
+.findex a span:first-child{color:rgba(241,240,235,.45)}
+.findex a[aria-current="page"]{color:var(--sig)}
+.findex a .arr{width:12px;height:12px;opacity:.5}
+.findex a .arr::before{top:5px;width:12px}.findex a .arr::after{width:7px;height:7px;top:2px}
+.finfo{grid-column:1/8;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 20px;margin-top:64px;border-top:1px solid rgba(241,240,235,.25)}
+.finfo div{padding-top:16px}
+.finfo .mono{color:rgba(241,240,235,.5)}
+.finfo p,.finfo a{font-size:17px;line-height:1.45;margin-top:6px;display:block}
+.finfo a{text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:5px;text-decoration-thickness:2px}
+.foot{margin-top:110px;border-top:1px solid rgba(241,240,235,.18);padding:18px 0 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(241,240,235,.45)}
+.foot a.zs{color:rgba(241,240,235,.38);font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12px}
+.foot a.zs:hover{color:rgba(241,240,235,.75)}
+
+@media (max-width:1240px){.nav .sheet .ttl{display:none}}
+@media (max-width:1100px){.nav ul li:not(.c){display:none}.menu-btn{display:inline-flex}}
+@media (max-width:820px){
+  :root{--pad:16px;--nav:52px}
+  .nav{padding:0 16px;gap:12px}
+  .nav .brand small{display:none}
+  .nav .sheet{font-size:10px;gap:8px}
+  .nav>nav{display:none}
+  .sheet-frame{inset:8px}
+  .shead{grid-template-columns:1fr 1fr;margin-bottom:34px}
+  .shead .mono:nth-child(1){grid-column:1/2}.shead .mono:nth-child(2){display:none}.shead .mono:nth-child(3){grid-column:2/3}
+  .sfoot{padding-top:84px}
+  .fgrid{grid-template-columns:1fr}
+  .fcta,.findex,.finfo{grid-column:1/-1}
+  .fcta{font-size:min(15vw,74px)}
+  .findex{margin-top:48px}
+  .finfo{grid-template-columns:1fr;margin-top:40px;border:0}
+  .finfo div{border-top:1px solid rgba(241,240,235,.22);padding:14px 0 16px}
+  .foot{margin-top:50px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+/* hero: years roll on an odometer while the print works slides open */
+.sh{position:relative;min-height:calc(var(--vh) * 100);display:grid;grid-template-columns:5fr 7fr;gap:0 46px;padding:calc(var(--nav) + 38px) calc(var(--pad) + 14px) 34px}
+.sh .l{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:14px}
+.sh .l>.mono{display:flex;justify-content:space-between;color:var(--ink2)}
+.sh h1{font-size:clamp(44px,5.2vw,90px);font-weight:780;font-stretch:110%;line-height:1.0;margin-top:34px}
+.odo{display:flex;align-items:flex-end;gap:16px;margin-top:auto;padding-top:30px}
+.odo .num{display:flex;font-family:var(--mono);font-size:clamp(110px,12vw,200px);line-height:1;height:1em;overflow:hidden}
+.odo .col{display:flex;flex-direction:column;transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+.odo .col span{height:1em;display:block}
+.odo .mono{color:var(--ink2);padding-bottom:.9em}
+.board{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--ink);margin-top:24px}
+.board div{padding:9px 12px 0;border-left:1px solid var(--line)}
+.board div:first-child{border-left:0;padding-left:0}
+.board .mono{font-size:10px;color:var(--ink2)}
+.board p{font-size:15px;font-weight:550;margin-top:2px;font-variant-numeric:tabular-nums}
+.board .st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink2);margin-right:7px;vertical-align:1px}
+.board .st.open i{background:#2bb24c}
+.win{position:relative;overflow:hidden;align-self:stretch;min-height:440px;background:var(--paper2)}
+.win .in{position:absolute;inset:0;animation:wipe 1.3s var(--io) .15s both}
+.win .in>div{position:absolute;inset:0;animation:wipeIn 1.3s var(--io) .15s both}
+@keyframes wipe{from{transform:translate3d(-100%,0,0)}to{transform:none}}
+@keyframes wipeIn{from{transform:translate3d(100%,0,0)}to{transform:none}}
+.win img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.win .tagl{position:absolute;left:14px;bottom:12px;background:var(--paper);padding:4px 8px}
+.win .rail{position:absolute;left:0;right:0;top:18%;height:2px;background:var(--sig);transform-origin:0 50%;animation:grow 1s var(--io) 1.2s both}
+.win .rail+span{position:absolute;right:14px;top:calc(18% + 8px);background:var(--sig);color:#fff;padding:3px 7px}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* people */
+.pp{padding:140px 0 120px}
+.pph{display:grid;grid-template-columns:7fr 5fr;gap:0 40px;align-items:end;margin-bottom:40px}
+.pph p{font-size:17px;color:var(--ink2);max-width:28em}
+.ppf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.people{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.per{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 16px 18px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:230px;position:relative;transition:background .3s}
+.per:hover{background:var(--paper2)}
+.per.dim{display:none}
+.per .ini{font-size:64px;font-weight:850;font-stretch:125%;line-height:1;margin-bottom:auto;padding-bottom:22px;display:flex;justify-content:space-between;align-items:flex-start}
+.per .ini small{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.08em;color:var(--ink2)}
+.per b{font-size:19px;font-weight:650;line-height:1.15}
+.per .mono{color:var(--ink2)}
+.per .d{font-size:14px;color:#3a3a36;margin-top:6px;display:none}
+.per[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.per[aria-expanded="true"] .mono,.per[aria-expanded="true"] .ini small{color:rgba(241,240,235,.6)}
+.per[aria-expanded="true"] .d{display:block;color:rgba(241,240,235,.85)}
+.per[aria-expanded="true"] .ini{color:var(--sig)}
+
+/* years */
+.yr{background:var(--dark);color:var(--paper);padding:120px 0}
+.yrg{display:grid;grid-template-columns:5fr 7fr;gap:0 50px}
+.ystick{position:sticky;top:calc(var(--nav) + 40px);align-self:start}
+.ybig{display:flex;font-family:var(--mono);font-size:clamp(90px,11vw,180px);line-height:1;height:1em;overflow:hidden;color:var(--sig);margin-top:30px}
+.ybig .col{display:flex;flex-direction:column;transition:transform .8s var(--ez)}
+.ybig .col span{height:1em}
+.ystick p{color:rgba(241,240,235,.6);margin-top:18px;max-width:24em}
+.ylist{list-style:none;border-top:1px solid rgba(241,240,235,.35)}
+.ylist li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid rgba(241,240,235,.14)}
+.ylist li .mono{color:rgba(241,240,235,.5);font-size:13px}
+.ylist li.on .mono{color:var(--sig)}
+.ylist h3{font-size:clamp(22px,2vw,30px);font-weight:620;line-height:1.12}
+.ylist p{color:rgba(241,240,235,.72);margin-top:8px;max-width:34em}
+
+/* building */
+.bd{padding:140px 0 120px}
+.bdg{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;align-items:start}
+.bdg .a{grid-column:1/8;aspect-ratio:16/11;overflow:hidden}
+.bdg .b{grid-column:9/13;aspect-ratio:1;overflow:hidden;margin-top:120px}
+.bdg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.bdg .t{grid-column:1/7;margin-top:50px}
+.bdg .t p{font-size:18px;color:#2e2e2b;margin-top:18px;max-width:32em}
+.bdg dl{grid-column:8/13;margin-top:50px;border-top:1px solid var(--ink)}
+.bdg dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.bdg dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.bdg dd{font-size:14px;font-weight:550;text-align:right}
+
+/* rules */
+.ru{background:var(--paper2);padding:120px 0}
+.rul{list-style:none;counter-reset:r;border-top:1px solid var(--ink);margin-top:50px}
+.rul li{counter-increment:r;display:grid;grid-template-columns:80px 5fr 6fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rul li::before{content:"0" counter(r);font-family:var(--mono);font-size:12px;color:var(--sig)}
+.rul b{font-size:clamp(22px,2.2vw,34px);font-weight:650;line-height:1.1}
+.rul p{font-size:16.5px;color:#3a3a36}
+.jobs{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:60px;padding:24px;border:1px solid var(--ink);background:var(--paper)}
+.jobs b{font-size:22px;font-weight:650}
+.jobs p{color:var(--ink2);margin-top:4px}
+
+@media (max-width:1100px){.people{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){
+  .sh{grid-template-columns:1fr;padding:calc(var(--nav) + 20px) 20px 24px;min-height:0}
+  .sh h1{font-size:min(11vw,50px);margin-top:22px}
+  .odo{padding-top:24px}.odo .num{font-size:96px}
+  .board{grid-template-columns:1fr 1fr}
+  .board div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:8px;padding-bottom:6px}
+  .win{min-height:0;aspect-ratio:4/3.4;margin-top:24px}
+  .pp,.bd{padding:84px 0}
+  .pph{grid-template-columns:1fr}
+  .pph p{margin-top:18px}
+  .ppf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .people{grid-template-columns:1fr 1fr}
+  .per{min-height:190px;padding:12px}
+  .per .ini{font-size:44px}
+  .per b{font-size:16.5px}
+  .yr,.ru{padding:84px 0}
+  .yrg{grid-template-columns:1fr}
+  .ystick{position:sticky;top:var(--nav);z-index:2;background:var(--dark);padding:10px 0 12px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(241,240,235,.2)}
+  .ystick h2,.ystick p{display:none}
+  .ybig{font-size:52px;margin-top:0}
+  .ylist{border:0}
+  .ylist li{grid-template-columns:1fr;gap:6px;padding:20px 0}
+  .bdg{grid-template-columns:1fr}
+  .bdg .a,.bdg .b,.bdg .t,.bdg dl{grid-column:1/-1}
+  .bdg .b{margin-top:14px;width:60%;justify-self:end}
+  .bdg .t,.bdg dl{margin-top:34px}
+  .rul li{grid-template-columns:40px 1fr;gap:6px 12px}
+  .rul li p{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.odo .col,.ybig .col{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="halden" aria-label="Halden Arkitekter, home">HALDEN <small>Arkitekter AS</small></a>
+  <div class="sheet mono" aria-hidden="true"><i></i><b id="sheetNo">D-001</b><span class="ttl" id="sheetTitle">Studio</span></div>
+  <nav aria-label="Main"><ul class="mono"><li><a href="halden-work">Work</a></li><li><a href="halden-brekke">Hus Brekke</a></li><li><a href="halden-studio" aria-current="page">Studio</a></li><li><a href="halden-process">Process</a></li><li><a href="halden-journal">Journal</a></li><li class="c"><a class="cta" href="halden-contact"><i></i>Start a project</a></li></ul></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bl">Menu</span><i></i></button>
+</header>
+<div class="menu" id="menu" aria-label="Menu">
+  <ol><li><a href="halden"><span class="mono">A-001</span>Home<span class="arr"></span></a></li><li><a href="halden-work"><span class="mono">B-001</span>Work<span class="arr"></span></a></li><li><a href="halden-brekke"><span class="mono">C-001</span>Hus Brekke<span class="arr"></span></a></li><li><a href="halden-studio" aria-current="page"><span class="mono">D-001</span>Studio<span class="arr"></span></a></li><li><a href="halden-process"><span class="mono">E-001</span>Process<span class="arr"></span></a></li><li><a href="halden-journal"><span class="mono">F-001</span>Journal<span class="arr"></span></a></li><li><a href="halden-contact"><span class="mono">G-001</span>Start a project<span class="arr"></span></a></li></ol>
+  <div class="mfoot mono"><div>Write<b>studio@halden-arkitekter.no</b></div><div>Visit<b>Hagegata 23, Oslo</b></div></div>
+</div>
+<main id="top">
+<section class="sh" data-sheet="D-001|Studio" aria-label="Studio">
+  <div class="sheet-frame"></div>
+  <div class="l">
+    <div class="mono"><span>D-001 / Studio</span><span>Hagegata 23, Tøyen</span></div>
+    <h1>Eleven people at one long table<em>.</em></h1>
+    <div class="odo"><div class="num" id="odo" aria-label="17"></div><span class="mono">Years at<br>the table</span></div>
+    <div class="board" aria-live="off">
+      <div class="st" id="st"><span class="mono">Studio now</span><p><i></i><span id="stTxt">Open</span></p></div>
+      <div><span class="mono">Oslo</span><p id="clk">--:--</p></div>
+      <div><span class="mono">Next open studio</span><p id="nxt">Thursday 16:00</p></div>
+    </div>
+  </div>
+  <div class="win" aria-hidden="true">
+    <div class="in"><div><img id="winImg" src="/newsamples/img/halden/p3.webp" alt="" width="1100" height="965" fetchpriority="high"></div></div>
+    <span class="rail"></span><span class="mono">Crane rail, 1931, kept</span>
+    <span class="tagl mono">The courtyard, cut in 2016</span>
+  </div>
+</section>
+
+<section class="pp" data-sheet="D-101|People">
+  <div class="wrap">
+    <div class="shead"><span class="mono">D-101 / People</span><span class="mono">Two partners, nine others</span><span class="mono">Tap a name</span></div>
+    <div class="pph"><h2 class="h2">Who draws here<em>.</em></h2><p>Nobody here only manages. Everyone draws, everyone goes to site, and everyone answers the phone when the builder calls.</p></div>
+    <div class="ppf" role="group" aria-label="Filter people" id="ppf">
+      <button class="chip" data-v="all" aria-pressed="true">Everyone</button>
+      <button class="chip" data-v="p" aria-pressed="false">Partners</button>
+      <button class="chip" data-v="a" aria-pressed="false">Architects</button>
+      <button class="chip" data-v="i" aria-pressed="false">Interiors</button>
+      <button class="chip" data-v="s" aria-pressed="false">Site and models</button>
+    </div>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="yr dk" id="yr" data-sheet="D-201|The years">
+  <div class="wrap">
+    <div class="shead"><span class="mono">D-201 / The years</span><span class="mono">2009 to now</span><span class="mono">Scroll the list</span></div>
+    <div class="yrg">
+      <div class="ystick"><h2 class="h2">Slowly, on purpose<em>.</em></h2><div class="ybig" id="ybig" aria-hidden="true"></div><p>We have never had more than one public building and three houses on the table at once. That is the limit, and we keep it.</p></div>
+      <ol class="ylist" id="ylist">
+        <li data-y="2009"><span class="mono">2009</span><div><h3>Two people in a rented room on Grünerløkka</h3><p>Ingrid Sæther and Tor Halden leave a large office with one client, one drawing board and a promise to build in timber and stone.</p></div></li>
+        <li data-y="2011"><span class="mono">2011</span><div><h3>The first house, at Hvaler</h3><p>A summer house on bare rock. We learned that the sea wind finds every joint you did not draw.</p></div></li>
+        <li data-y="2014"><span class="mono">2014</span><div><h3>Six at the table</h3><p>We buy the long table, nine metres of oak, before we have a building big enough for it.</p></div></li>
+        <li data-y="2016"><span class="mono">2016</span><div><h3>Into the Old Print Works</h3><p>A 1931 workshop on Tøyen, empty for twelve years. We cut a courtyard into it and moved in that October.</p></div></li>
+        <li data-y="2019"><span class="mono">2019</span><div><h3>Vik Culture House opens</h3><p>Our first public building. 320 seats, a library and a hall the village now uses for weddings.</p></div></li>
+        <li data-y="2021"><span class="mono">2021</span><div><h3>Hus Brekke is handed over</h3><p>The house with the long wall. It set the way we do aftercare: back after the first winter, every time.</p></div></li>
+        <li data-y="2024"><span class="mono">2024</span><div><h3>Lindern Row, seven homes</h3><p>Our first housing, and the first time we were the developer's architect rather than the family's.</p></div></li>
+        <li data-y="2026"><span class="mono">2026</span><div><h3>Bodø on site, Gaustad on the table</h3><p>Eleven people. The table is still nine metres long, and there is still room at the end.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bd" id="bd" data-sheet="D-301|The building">
+  <div class="wrap">
+    <div class="shead"><span class="mono">D-301 / The building</span><span class="mono">Hagegata 23, built 1931</span><span class="mono">Open Thursdays</span></div>
+    <div class="bdg">
+      <div class="a"><img src="/newsamples/img/halden/p3.webp" alt="Courtyard of the print works with concrete galleries" loading="lazy" width="1100" height="965" data-par=".06"></div>
+      <div class="b"><img src="/newsamples/img/halden/s3.webp" alt="Board-marked concrete wall meeting a curved form" loading="lazy" width="1000" height="1000" data-par="-.05"></div>
+      <div class="t"><h2 class="h2">A print works, still working<em>.</em></h2><p>The presses printed timetables for the tram company until 1998. We kept the crane rail, the oil stains on the floor and the north-light roof, and cut one courtyard into the middle so every desk sees the sky. The model workshop is where the type was set.</p></div>
+      <dl>
+        <div><dt>Floor area</dt><dd>640 m&sup2; on two floors</dd></div>
+        <div><dt>Desks</dt><dd>14, at one table</dd></div>
+        <div><dt>Model workshop</dt><dd>Band saw, laser, plaster</dd></div>
+        <div><dt>Nearest T-bane</dt><dd>Tøyen, 4 minutes</dd></div>
+        <div><dt>Open studio</dt><dd>Thursdays 16:00 to 18:00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="ru" data-sheet="D-401|House rules">
+  <div class="wrap">
+    <div class="shead"><span class="mono">D-401 / House rules</span><span class="mono">Written on the wall by the door</span><span class="mono">Five of them</span></div>
+    <h2 class="h2">What we will not do<em>.</em></h2>
+    <ol class="rul">
+      <li><b>Draw before we have stood on the site.</b><p>At dawn and at dusk, in the weather the house will have to live with.</p></li>
+      <li><b>Hand the builder an intention.</b><p>Every joint is drawn. If it is not on a sheet, it is our mistake, not theirs.</p></li>
+      <li><b>Paint over a material.</b><p>Stone, timber and concrete are chosen to age well as they are.</p></li>
+      <li><b>Take more work than the table holds.</b><p>One public building and three houses at a time. Then we say next year.</p></li>
+      <li><b>Leave after the keys.</b><p>We come back after the first winter and fix what the weather found.</p></li>
+    </ol>
+    <div class="jobs"><div><b>We hire once a year, in March.</b><p>Portfolios of drawings, not renderings, to jobs@halden-arkitekter.no.</p></div><a class="btn solid" href="halden-contact">Visit on a Thursday <span class="arr"></span></a></div>
+  </div>
+</section>
+</main>
+<footer class="sfoot" data-sheet="Z-001|Sheet index">
+  <div class="wrap">
+    <div class="shead dk"><span class="mono">Z-001 / Sheet index</span><span class="mono">Seven sheets, one practice</span><span class="mono">Reply within two working days</span></div>
+    <div class="fgrid">
+      <a class="fcta" href="halden-contact"><span>Bring us a site<em>.</em></span><span class="arr"></span></a>
+      <ol class="findex mono"><li><a href="halden"><span>A-001</span><span>Home</span><span class="arr"></span></a></li><li><a href="halden-work"><span>B-001</span><span>Work</span><span class="arr"></span></a></li><li><a href="halden-brekke"><span>C-001</span><span>Hus Brekke</span><span class="arr"></span></a></li><li><a href="halden-studio" aria-current="page"><span>D-001</span><span>Studio</span><span class="arr"></span></a></li><li><a href="halden-process"><span>E-001</span><span>Process</span><span class="arr"></span></a></li><li><a href="halden-journal"><span>F-001</span><span>Journal</span><span class="arr"></span></a></li><li><a href="halden-contact"><span>G-001</span><span>Contact</span><span class="arr"></span></a></li></ol>
+      <div class="finfo">
+        <div><span class="mono">Write</span><a href="mailto:studio@halden-arkitekter.no">studio@halden-arkitekter.no</a></div>
+        <div><span class="mono">Visit</span><p>Hagegata 23<br>0653 Oslo, Norway</p></div>
+        <div><span class="mono">Open studio</span><p>Thursdays 16:00 to 18:00</p></div>
+      </div>
+    </div>
+    <div class="foot mono"><span>Halden Arkitekter AS, Oslo. Sheet 4 of 7.</span><a class="zs" href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const H = (() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const root = document.documentElement; let vh = innerHeight, lastW = innerWidth;
+  const setVh = () => root.style.setProperty('--vh', (vh / 100) + 'px'); setVh();
+  const frames = [], measures = []; let q = false, lastSheet = '';
+  const nav = $('#nav'), btn = $('#menuBtn'), menu = $('#menu');
+  const setMenu = o => { menu.classList.toggle('open', o); nav.classList.toggle('mopen', o); btn.setAttribute('aria-expanded', o); $('.bl', btn).textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  const sheets = $$('[data-sheet]').map(el => ({ el, t: 0, v: el.dataset.sheet.split('|') }));
+  const sNo = $('#sheetNo'), sTi = $('#sheetTitle');
+  function measure() { if (innerWidth !== lastW) { lastW = innerWidth; vh = innerHeight; setVh(); } sheets.forEach(s => s.t = docTop(s.el)); measures.forEach(f => f(vh)); kick(); }
+  function kick() { if (!q) { q = true; requestAnimationFrame(frame); } }
+  function frame() {
+    q = false; const y = scrollY;
+    nav.classList.toggle('solid', y > 30);
+    let cur = sheets[0]; for (const s of sheets) if (y + vh * .4 >= s.t) cur = s;
+    if (cur && cur.v[0] !== lastSheet) { sNo.textContent = cur.v[0]; sTi.textContent = cur.v[1]; lastSheet = cur.v[0]; }
+    for (const f of frames) f(y, vh);
+  }
+  addEventListener('scroll', kick, { passive: true });
+  const start = () => { new ResizeObserver(measure).observe(document.body); if (document.fonts) document.fonts.ready.then(measure); addEventListener('load', measure); measure(); };
+  return { rm, $, $$, clamp, seg, ease, docTop, frames, measures, kick, start, get vh() { return vh; } };
+})();
+const { $, $$, rm, clamp } = H;
+/* odometer helper: builds digit columns and rolls them */
+const mkOdo = (el, digits) => { el.innerHTML = digits.map(() => `<span class="col">${[...Array(10)].map((_, i) => `<span>${i}</span>`).join('')}</span>`).join(''); return $$('.col', el); };
+const roll = (cols, str) => [...str].forEach((d, i) => cols[i].style.transform = `translateY(${-d}em)`);
+const years = new Date().getFullYear() - 2009;
+const oc = mkOdo($('#odo'), [...String(years)]);
+roll(oc, '00'.slice(0, String(years).length));
+requestAnimationFrame(() => setTimeout(() => roll(oc, String(years)), rm ? 0 : 350));
+
+/* live studio board, Oslo time */
+const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+function board() {
+  const parts = Object.fromEntries(fmt.formatToParts(new Date()).map(p => [p.type, p.value]));
+  const d = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(parts.weekday), m = +parts.hour * 60 + +parts.minute;
+  $('#clk').textContent = parts.weekday + ' ' + parts.hour + ':' + parts.minute;
+  const open = d < 5 && m >= 510 && m < 1020, os = d === 3 && m >= 960 && m < 1080;
+  $('#st').classList.toggle('open', open || os);
+  $('#stTxt').textContent = os ? 'Open studio now' : open ? 'Open until 17:00' : d < 4 || (d === 4 && m < 510) ? 'Closed, opens 08:30' : 'Closed, opens Monday';
+  $('#nxt').textContent = os ? 'Now, until 18:00' : (d < 3 || (d === 3 && m < 960)) ? (d === 3 ? 'Today 16:00' : 'Thursday 16:00') : 'Next Thursday 16:00';
+}
+board(); setInterval(board, 20000);
+
+/* people */
+const PEOPLE = [
+  ['Ingrid Sæther', 'Partner, architect', 'p', 2009, 'Draws the section first, always. Runs the public work.'],
+  ['Tor Halden', 'Partner, architect', 'p', 2009, 'Draws the joints. Will not sign a sheet without a 1:5 of the eaves.'],
+  ['Sigrid Vold', 'Architect', 'a', 2013, 'Houses on difficult ground. Led Hus Brekke from first walk to handover.'],
+  ['Eirik Brenna', 'Architect', 'a', 2015, 'Timber frames and the arithmetic behind them. Lindern Row.'],
+  ['Hanne Moe', 'Interior architect', 'i', 2016, 'Kitchens, stairs and every handle you will touch.'],
+  ['Jonas Aas', 'Architect', 'a', 2018, 'Lead on the Bodø Stair Tower. Lives on site until it opens.'],
+  ['Linnea Strand', 'Architect', 'a', 2019, 'Mountain buildings. Gaustad Visitor Centre, now on the table.'],
+  ['Ola Kvam', 'Site architect', 's', 2017, 'The weekly site visit. Former carpenter, still owns the tools.'],
+  ['Siri Hovland', 'Interior architect', 'i', 2021, 'Light, textiles and what a room sounds like.'],
+  ['Anders Rød', 'Model maker', 's', 2016, 'Every model in the workshop, in plaster, oak or card.'],
+  ['Nora Fjell', 'Architect', 'a', 2024, 'Our newest. Drawing the details for Stad\'s second phase.'],
+];
+const ini = n => n.split(' ').map(w => w[0]).join('');
+$('#people').innerHTML = PEOPLE.map((p, i) => `<button class="per" data-g="${p[2]}" aria-expanded="false"><span class="ini">${ini(p[0])}<small>${String(i + 1).padStart(2, '0')}</small></span><b>${p[0]}</b><span class="mono">${p[1]}, since ${p[3]}</span><span class="d">${p[4]}</span></button>`).join('')
+  + `<div class="per" aria-hidden="true" style="justify-content:flex-end"><span class="mono">Seat 12</span><b>Empty, until March</b></div>`;
+const pers = $$('#people button.per');
+pers.forEach(b => b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') === 'true'; pers.forEach(x => x.setAttribute('aria-expanded', 'false')); b.setAttribute('aria-expanded', !o); }));
+$$('#ppf .chip').forEach(c => c.addEventListener('click', () => { $$('#ppf .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); pers.forEach(p => p.classList.toggle('dim', c.dataset.v !== 'all' && p.dataset.g !== c.dataset.v)); }));
+
+/* the years: sticky odometer follows the list */
+const yc = mkOdo($('#ybig'), [0, 0, 0, 0]); roll(yc, '2009');
+const lis = $$('#ylist li'); let Y = [], lastY = '';
+H.measures.push(() => { Y = lis.map(l => H.docTop(l)); });
+H.frames.push((y, vh) => {
+  let k = 0; Y.forEach((t, i) => { if (y + vh * .55 >= t) k = i; });
+  const v = lis[k].dataset.y; if (v !== lastY) { roll(yc, v); lis.forEach((l, i) => l.classList.toggle('on', i === k)); lastY = v; }
+});
+
+/* gentle drift on the building photos */
+const pars = $$('#bd img[data-par]'); let bdT = 0;
+H.measures.push(() => { bdT = H.docTop($('#bd')); });
+if (!rm) H.frames.push((y, vh) => { if (y < bdT - vh || y > bdT + 1600) return; const d = y - bdT; pars.forEach(im => im.style.transform = `translate3d(0,${(d * im.dataset.par).toFixed(1)}px,0) scale(1.12)`); });
+H.start();
+})();
+</script>
+</body>
+</html>

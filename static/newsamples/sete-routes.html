@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lisbon routes and hills | Sete Bicycles, Lisboa</title>
+<meta name="description" content="Sete's route book for Lisbon: elevation profiles for the Bica, Graça, the castle and Monsanto, how long each takes on a Sete Um, how much battery it uses, the city's steepest streets ranked, and Saturday group rides from Marvila.">
+<meta name="theme-color" content="#0c2420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2420'/%3E%3Cpath d='M12 46h12v-9h12v-9h16' fill='none' stroke='%23f7c331' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/sete/view.webp">
+<style>
+:root{
+  --ink:#0c2420;--ink2:#11302a;--moss:#1c4a3f;--chalk:#f2efe6;--chalk2:#e4dfd1;--tram:#f7c331;--tram2:#e8a90f;
+  --mute:rgba(242,239,230,.7);--faint:rgba(242,239,230,.42);--line:rgba(242,239,230,.16);
+  --imute:rgba(12,36,32,.68);--iline:rgba(12,36,32,.16);
+  --disp:"Unbounded",system-ui,sans-serif;--sans:"Onest",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.6vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--chalk);-webkit-text-size-adjust:100%}
+body{background:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.y{color:var(--tram)}
+:focus-visible{outline:2px solid var(--tram);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:16px 22px;border-radius:4px;background:var(--tram);color:var(--ink);font-weight:500;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#ffd35a}
+.btn .ar{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 1px rgba(242,239,230,.45)}
+.btn.ghost:hover{background:rgba(242,239,230,.1)}
+.btn.dark{background:var(--ink);color:var(--chalk)}
+.btn.dark:hover{background:var(--moss)}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);transition:background .5s,padding .5s}
+.hd.solid{background:rgba(12,36,32,.95);padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;font-size:23px;line-height:1}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--mute);font-weight:400;text-transform:uppercase;margin-left:4px;padding-top:3px}
+.nav{display:flex;gap:34px}
+.nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .3s;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tram);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover,.nav a[aria-current]{color:var(--chalk)}.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.hd-r{display:flex;align-items:center;gap:10px}
+.bagbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.4);transition:background .3s}
+.bagbtn:hover{background:rgba(242,239,230,.1)}
+.bagbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--tram);color:var(--ink);font-weight:500;font-size:10px;padding:0 5px}
+.hd .btn{padding:12px 16px}
+.mbtn{display:none}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--ink2);display:flex;flex-direction:column;padding:0 var(--gut) 28px;transform:translate3d(0,-102%,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.menu-open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.mnav nav{margin-top:24px;border-top:1px solid var(--line)}
+.mnav nav a{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-weight:600;font-size:30px;line-height:1.15;padding:16px 0;border-bottom:1px solid var(--line)}
+.mnav nav a span{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.mnav nav a[aria-current]{color:var(--tram)}
+.mnav .btn{margin-top:auto;justify-content:center}
+
+/* hero */
+.hero{position:relative;padding:104px var(--gut) 0;overflow:clip;background:radial-gradient(90% 70% at 100% 0%,rgba(28,74,63,.75),transparent 65%),var(--ink)}
+.htop{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,60px);align-items:end}
+.kick{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:28px}
+.kick b{color:var(--tram);font-weight:500}
+.kick::before{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(40px,5.6vw,92px);line-height:1.02;letter-spacing:0}
+.lead{max-width:46ch;color:var(--mute);font-size:17px;margin:24px 0 30px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hph{position:relative;height:min(44vh,470px);border-radius:6px;overflow:hidden}
+.hph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zo 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zo{to{transform:none}}
+.hph .tag{position:absolute;left:14px;top:14px;background:rgba(12,36,32,.82);padding:8px 12px;border-radius:4px}
+.hills{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,14px);align-items:end;height:clamp(200px,28vh,300px);margin-top:clamp(28px,4vh,48px)}
+.hl{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.hl .col{height:var(--h);background:linear-gradient(180deg,var(--moss),rgba(28,74,63,.35));border-top:3px solid var(--chalk);transform-origin:50% 100%;animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 90ms + .2s);will-change:transform}
+@keyframes grow{from{transform:scaleY(0)}}
+.hl .lb{position:absolute;left:10px;right:6px;bottom:calc(var(--h) + 10px)}
+.hl .lb b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(14px,1.4vw,20px);line-height:1.1}
+.hl .lb span{color:var(--mute)}
+.flatline{position:absolute;left:0;right:0;bottom:22px;height:6px;background:var(--tram);transform-origin:0 50%;animation:sweep 1.4s cubic-bezier(.7,0,.2,1) 1.4s both;z-index:2}
+@keyframes sweep{from{transform:scaleX(0)}}
+.flab{position:absolute;right:0;bottom:36px;z-index:2;background:var(--tram);color:var(--ink);padding:8px 12px;border-radius:4px;animation:pop .6s cubic-bezier(.2,.8,.2,1) 2.6s both}
+@keyframes pop{from{transform:translate3d(0,12px,0) scale(.9)}}
+
+/* sections */
+.sec{position:relative;padding:clamp(90px,11vw,160px) var(--gut)}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.top h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.4vw,68px);line-height:1.04;letter-spacing:0}
+.top p{color:var(--mute);max-width:44ch;justify-self:end}
+
+/* route finder */
+.rf{background:var(--chalk);color:var(--ink)}
+.rf .kick{color:var(--imute)}.rf .kick b{color:var(--ink)}
+.rf .top p{color:var(--imute)}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rtabs button{padding:12px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--iline);text-align:left;transition:background .25s,color .25s}
+.rtabs button strong{display:block;font-family:var(--disp);font-weight:600;font-size:14px}
+.rtabs button span{font-size:12.5px;color:var(--imute)}
+.rtabs button.on{background:var(--ink);color:var(--chalk)}
+.rtabs button.on span{color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.prof{background:#fff;border-radius:6px;padding:22px 22px 14px;position:relative}
+.prof .ph{display:flex;justify-content:space-between;gap:12px;color:var(--imute);margin-bottom:10px}
+.prof svg{width:100%;height:auto;display:block;overflow:visible}
+.prof .area{fill:url(#gr)}
+.prof .lineP{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.prof .feel{fill:none;stroke:var(--tram2);stroke-width:3;stroke-dasharray:6 6}
+.prof .grid line{stroke:var(--iline)}
+.prof .grid text,.prof .ax text{font-family:var(--mono);font-size:10px;fill:rgba(12,36,32,.55)}
+.prof .gwrap{transform-origin:0 100%;transform-box:fill-box;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.prof .gwrap.pre{transform:scaleY(.02);transition:none}
+.prof .steep circle{fill:var(--tram);stroke:var(--ink);stroke-width:2}
+.prof .steep text{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
+.prof .lg{display:flex;gap:18px;flex-wrap:wrap;color:var(--imute);margin-top:8px}
+.prof .lg i{display:inline-block;width:18px;height:3px;background:var(--ink);vertical-align:3px;margin-right:8px}
+.prof .lg i.f{background:var(--tram2)}
+.stats{background:var(--ink);color:var(--chalk);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.stats h3{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.15}
+.stats p{color:var(--mute);font-size:14.5px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.sg div{background:var(--ink);padding:12px 14px}
+.sg b{display:block;font-family:var(--disp);font-weight:600;font-size:24px;line-height:1.1;margin-top:4px}
+.sg b small{font-family:var(--mono);font-size:10px;color:var(--mute);margin-left:4px}
+.times{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:96px 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.tr .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.tr .bar i{display:block;height:100%;background:var(--chalk);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tr.me .bar i{background:var(--tram)}
+.tr span:last-child{text-align:right;font-family:var(--mono);font-size:12px}
+.bat{display:flex;gap:4px}
+.bat button{flex:1;padding:8px 4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:10.5px}
+.bat button.on{background:var(--tram);color:var(--ink);box-shadow:none}
+.cell{display:flex;align-items:center;gap:12px}
+.cell .cb{flex:1;height:26px;border:1.5px solid var(--chalk);border-radius:4px;padding:3px;position:relative}
+.cell .cb::after{content:"";position:absolute;right:-6px;top:7px;width:4px;height:9px;background:var(--chalk);border-radius:0 2px 2px 0}
+.cell .cb i{display:block;height:100%;background:var(--tram);border-radius:2px;transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.cell b{font-family:var(--disp);font-weight:600;font-size:20px;min-width:62px;text-align:right}
+
+/* hill index */
+.idx{border-top:1px solid var(--line)}
+.ir{display:grid;grid-template-columns:48px minmax(0,1.3fr) minmax(0,2fr) 90px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ir .n{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.ir h4{font-family:var(--disp);font-weight:600;font-size:17px;line-height:1.2}
+.ir h4 small{display:block;font-family:var(--sans);font-weight:400;font-size:13.5px;color:var(--mute);margin-top:3px}
+.ir .gb{position:relative;height:14px}
+.ir .gb i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--moss);transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ir .gb u{position:absolute;left:0;top:4px;height:6px;width:100%;background:var(--tram);transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) .25s;text-decoration:none}
+.idx.in .ir .gb i{transform:scaleX(var(--g))}
+.idx.in .ir .gb u{transform:scaleX(var(--f))}
+.ir .pc{font-family:var(--disp);font-weight:700;font-size:22px;text-align:right}
+.ir .pc small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--tram)}
+.ilg{display:flex;gap:22px;flex-wrap:wrap;color:var(--mute);margin-top:16px}
+.ilg i{display:inline-block;width:18px;height:8px;background:var(--moss);vertical-align:0;margin-right:8px}
+.ilg i.f{background:var(--tram);height:5px}
+
+/* group rides */
+.gr{background:var(--ink2)}
+.rides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ride{border-radius:6px;overflow:hidden;background:var(--ink);display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ride:hover{transform:translateY(-4px)}
+.ride .im{height:210px;overflow:hidden}
+.ride .im img{width:100%;height:100%;object-fit:cover}
+.ride .bd{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ride .when{color:var(--tram)}
+.ride h4{font-family:var(--disp);font-weight:600;font-size:20px;line-height:1.2}
+.ride p{color:var(--mute);font-size:14.5px;flex:1}
+.ride .meta{display:flex;justify-content:space-between;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
+.ride .join{margin-top:6px;justify-content:center}
+.ride.joined .join{background:var(--chalk)}
+.seats{display:flex;gap:3px;margin-top:4px}
+.seats i{flex:1;height:6px;border-radius:2px;background:var(--tram)}
+.seats i.t{background:var(--line)}
+.jf{display:none;gap:8px;margin-top:6px}
+.ride.ask .jf{display:flex}
+.ride.ask .join{display:none}
+.jf input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);border-radius:4px;padding:12px;color:var(--chalk)}
+.jf input.bad{border-color:var(--tram)}
+.ok{display:none;background:var(--tram);color:var(--ink);border-radius:4px;padding:12px 14px;font-size:14px}
+.ride.joined .ok{display:block}.ride.joined .jf,.ride.joined .join{display:none}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(50px,6vw,80px);padding-top:30px;border-top:1px solid var(--line)}
+.cta p{font-family:var(--disp);font-weight:600;font-size:clamp(20px,2.2vw,32px);line-height:1.2;max-width:28ch}
+
+/* footer */
+.ft{background:var(--ink);padding:clamp(60px,8vw,110px) var(--gut) 28px;border-top:1px solid var(--line);overflow:hidden}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:clamp(40px,6vw,80px)}
+.ft-top p{color:var(--mute);font-size:15px;max-width:34ch}
+.ft-top h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--mute);margin-bottom:14px}
+.ft-top ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ft-top a:hover,.ft-top a[aria-current]{color:var(--tram)}
+.ft-word{font-family:var(--disp);font-weight:800;line-height:1;white-space:nowrap;color:var(--chalk);display:flex;align-items:flex-end;gap:.06em;padding-bottom:.04em}
+.ft-word .st{display:block;width:.69em;height:.68em;margin:0 0 .125em .08em;flex:none;overflow:visible}
+.ft-word .st rect{fill:var(--tram);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.ft-word.flat .st rect:nth-child(2){transform:scaleY(.508)}
+.ft-word.flat .st rect:nth-child(3){transform:scaleY(.34);transition-delay:.12s}
+.base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:12.5px;color:var(--faint)}
+.base a:hover{color:var(--chalk)}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .mbtn{display:inline-flex}
+  .rides{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hd{padding-top:14px;padding-bottom:14px}
+  .logo small{display:none}
+  .hd .btn{display:none}
+  .hero{padding-top:84px}
+  .htop{grid-template-columns:1fr;gap:24px}
+  .hph{grid-row:1;height:auto;aspect-ratio:16/11}
+  .kick{margin-bottom:16px}
+  h1{font-size:clamp(30px,8.6vw,44px)}
+  .lead{font-size:15.5px;margin:16px 0 22px}
+  .ctas .btn{flex:1;justify-content:center;padding:15px 12px}
+  .hills{height:230px;gap:5px;margin-top:34px}
+  .hl .lb{left:3px;right:0}
+  .hl .lb b{font-family:var(--sans);font-weight:600;font-size:10px;line-height:1.15}
+  .hl .lb span{font-size:9px;letter-spacing:.02em}
+  .flab{left:0;right:auto;bottom:34px;font-size:9.5px}
+  .top{grid-template-columns:1fr;gap:16px}
+  .top p{justify-self:start}
+  .rtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut) * -1) 14px;padding:0 var(--gut)}
+  .rtabs::-webkit-scrollbar{display:none}
+  .rtabs button{flex:none}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .prof{padding:16px 12px 12px}
+  .ir{grid-template-columns:30px minmax(0,1fr) 64px;gap:6px 12px}
+  .ir .gb{grid-column:2 / -1;grid-row:2}
+  .ir .pc{font-size:19px}
+  .ir h4{font-size:15px}
+  .rides{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ft-top>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="sete" aria-label="Sete Bicycles, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    sete<small>Bicycles, Lisboa</small>
+  </a>
+  <nav class="nav" aria-label="Pages"><a href="sete">The bike</a><a href="sete-routes" aria-current="page">Routes</a><a href="sete-service">Service</a><a href="sete#build">Build yours</a><a href="sete#ride">Hill test</a></nav>
+  <div class="hd-r">
+    <a class="bagbtn" href="sete#build" aria-label="Bag">Bag <b id="bagN">0</b></a>
+    <a class="btn" href="sete#build">Build yours <span class="ar">&rarr;</span></a>
+    <button class="bagbtn mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <div class="mtop"><a class="logo" href="sete"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>sete</a><button class="bagbtn" id="mclose">Close</button></div>
+  <nav><a href="sete">The bike<span>01</span></a><a href="sete-routes" aria-current="page">Routes<span>02</span></a><a href="sete-service">Service<span>03</span></a><a href="sete#build">Build yours<span>04</span></a><a href="sete#ride">Hill test<span>05</span></a></nav>
+  <a class="btn" href="sete#ride">Book a hill test <span class="ar">&rarr;</span></a>
+</div>
+
+<main>
+<section class="hero" aria-label="Routes">
+  <div class="htop">
+    <div>
+      <div class="kick mono"><b>Routes</b> The Sete route book</div>
+      <h1>Seven hills. <span class="y">One flat line.</span></h1>
+      <p class="lead">Lisbon's climbs, measured with a Sete Um in Tour mode: the real gradient, what it feels like with the motor, how long it takes and how much battery it uses.</p>
+      <div class="ctas"><a class="btn" href="#finder">Pick a route <span class="ar">&rarr;</span></a><a class="btn ghost" href="#index">The steepest streets</a></div>
+    </div>
+    <div class="hph"><img src="/newsamples/img/sete/view.webp" alt="View over Lisbon's red rooftops toward the castle hill" width="1100" height="917" fetchpriority="high"><span class="tag mono">Miradouro da Graça &middot; 112 m</span></div>
+  </div>
+  <div class="hills" id="hills" aria-label="Lisbon's seven hills by height">
+    <div class="hl" style="--i:0;--h:62%"><div class="lb"><b>Graça</b><span class="mono">112 m</span></div><div class="col"></div></div>
+    <div class="hl" style="--i:1;--h:52%"><div class="lb"><b>Castelo</b><span class="mono">94 m</span></div><div class="col"></div></div>
+    <div class="hl" style="--i:2;--h:60%"><div class="lb"><b>Penha</b><span class="mono">108 m</span></div><div class="col"></div></div>
+    <div class="hl" style="--i:3;--h:48%"><div class="lb"><b>Estrela</b><span class="mono">86 m</span></div><div class="col"></div></div>
+    <div class="hl" style="--i:4;--h:43%"><div class="lb"><b>Bairro Alto</b><span class="mono">78 m</span></div><div class="col"></div></div>
+    <div class="hl" style="--i:5;--h:38%"><div class="lb"><b>Santa Catarina</b><span class="mono">68 m</span></div><div class="col"></div></div>
+    <div class="hl" style="--i:6;--h:56%"><div class="lb"><b>Santana</b><span class="mono">100 m</span></div><div class="col"></div></div>
+    <div class="flatline" aria-hidden="true"></div>
+    <span class="flab mono">On a Sete: every one feels like 2 to 4%</span>
+  </div>
+</section>
+
+<section class="sec rf" id="finder">
+  <div class="top"><div><div class="kick mono"><b>01</b> Route finder</div><h2>Choose a climb. See it flatten.</h2></div><p>Each profile is the street as surveyed. The dashed line is the gradient you feel with the motor adding its push, ridden in Tour mode by one of us.</p></div>
+  <div class="rtabs" id="rtabs"></div>
+  <div class="rgrid">
+    <div class="prof">
+      <div class="ph mono"><span id="pFrom">From</span><span id="pTo">To</span></div>
+      <svg viewBox="0 0 640 300" id="psvg" aria-label="Elevation profile"></svg>
+      <div class="lg mono"><span><i></i>Street height</span><span><i class="f"></i>What it feels like on a Sete</span></div>
+    </div>
+    <aside class="stats" aria-live="polite">
+      <div><h3 id="sName">Route</h3><p id="sNote"></p></div>
+      <div class="sg"><div><span class="mono">Distance</span><b id="sDist"></b></div><div><span class="mono">Climbing</span><b id="sClimb"></b></div><div><span class="mono">Steepest</span><b id="sMax"></b></div><div><span class="mono">Feels like</span><b id="sFeel"></b></div></div>
+      <div class="times" id="times"></div>
+      <div><span class="mono" style="color:var(--mute);display:block;margin-bottom:8px">Battery used, there and back</span>
+        <div class="bat" id="bat"><button data-wh="400">400 Wh</button><button data-wh="540" class="on">540 Wh</button><button data-wh="720">720 Wh</button></div>
+        <div class="cell" style="margin-top:12px"><div class="cb"><i id="cell"></i></div><b id="cellT">0%</b></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="index">
+  <div class="top"><div><div class="kick mono"><b>02</b> The hill index</div><h2>Lisbon's ten <span class="y">steepest</span> streets.</h2></div><p>Ranked by their steepest fifty metres. Green is the street; yellow is what it feels like on a Sete Um in Tour mode. All ten are on our hill test list.</p></div>
+  <div class="idx" id="idx"></div>
+  <div class="ilg mono"><span><i></i>Real gradient</span><span><i class="f"></i>Felt on a Sete</span></div>
+</section>
+
+<section class="sec gr" id="rides">
+  <div class="top"><div><div class="kick mono"><b>03</b> Saturday rides</div><h2>Ride them with us first.</h2></div><p>Free group rides from the workshop on Rua do A&ccedil;&uacute;car, eight riders each, slow enough to talk. Bring your Sete or borrow one of ours.</p></div>
+  <div class="rides" id="rideList"></div>
+  <div class="cta"><p>Want one hill, alone, at your pace? Book a <span class="y">hill test</span> instead.</p><a class="btn" href="sete#ride">Book a hill test <span class="ar">&rarr;</span></a></div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-top">
+    <div><p>Sete Bicycles builds one electric bike, in Marvila, for the hills of Lisbon. A fictional brand made for this demo.</p></div>
+    <div><h5>Workshop</h5><ul><li>Rua do A&ccedil;&uacute;car 64</li><li>1950-010 Lisboa</li><li>Tue to Sat, 10:00 to 19:00</li></ul></div>
+    <div><h5>Pages</h5><ul><li><a href="sete">The bike</a></li><li><a href="sete-routes" aria-current="page">Routes</a></li><li><a href="sete-service">Service</a></li><li><a href="sete#build">Build yours</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="sete#ride">Book a hill test</a></li><li><a href="mailto:ola@sete.example">ola@sete.example</a></li></ul></div>
+  </div>
+  <div class="ft-word" id="ftWord" aria-hidden="true">sete<svg class="st" viewBox="0 0 102 100" aria-hidden="true"><rect x="0" y="66" width="34" height="34"/><rect x="34" y="33" width="34" height="67"/><rect x="68" y="0" width="34" height="100"/></svg></div>
+  <div class="base"><span>&copy; 2026 Sete Bicycles, Lisboa. Demo content, a fictional brand.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* header, menu, bag count */
+const hd = $('#hd');
+const onScroll = () => hd.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const mb = $('#mbtn'), menu = o => { document.body.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); };
+mb.onclick = () => menu(true); $('#mclose').onclick = () => menu(false);
+$$('#mnav a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+try { $('#bagN').textContent = (JSON.parse(localStorage.getItem('sete-bag') || '[]') || []).reduce((a, b) => a + (b.q || 0), 0); } catch (e) {}
+
+/* route finder */
+const R = [
+  { n: 'The Bica', from: 'Cais do Sodré, 5 m', to: 'Bairro Alto, 90 m', d: 1.4, e: [5, 5, 6, 6, 7, 8, 10, 31, 52, 71, 85, 90], note: 'Up the funicular street on the cobbles beside the rails. Short and very steep: the classic first ride.' },
+  { n: 'Alfama to Graça', from: 'Santa Apolónia, 8 m', to: 'Senhora do Monte, 112 m', d: 2.1, e: [8, 9, 10, 14, 25, 41, 57, 72, 86, 98, 108, 112], note: 'A long, steady climb with the 28 tram for company. Ends at the best view in the city.' },
+  { n: 'Baixa to the castle', from: 'Rossio, 12 m', to: 'Castelo de São Jorge, 94 m', d: 1.6, e: [12, 12, 14, 22, 40, 58, 74, 86, 92, 94], note: 'Tight turns and tourists. Hill mode helps from a standstill on the polished stone.' },
+  { n: 'The river, flat', from: 'Marvila, 8 m', to: 'Parque das Nações, 5 m', d: 6.8, e: [8, 7, 6, 5, 5, 6, 5, 4, 5, 6, 5, 5, 5], note: 'Our test track. The riverside path north from the workshop, wide and flat, bike lane all the way.' },
+  { n: 'Belém to Monsanto', from: 'Belém, 6 m', to: 'Monsanto, 205 m', d: 7.5, e: [6, 8, 14, 29, 47, 70, 95, 122, 148, 170, 190, 205], note: 'Out of the city into the forest park. The longest climb we know inside the city limits.' }
+];
+const feelOf = g => Math.min(4.5, 1 + g * .17);
+const rt = $('#rtabs'); let cur = 0, wh = 540;
+rt.innerHTML = R.map((r, i) => `<button data-i="${i}"><strong>${r.n}</strong><span>${r.d} km</span></button>`).join('');
+const svg = $('#psvg'), W = 640, H = 300, PL = 44, PB = 26, PT = 30;
+function stat(r) {
+  const seg = r.d * 1000 / (r.e.length - 1); let climb = 0, mx = 0, mi = 0;
+  r.e.forEach((v, i) => { if (i) { const dz = v - r.e[i - 1]; if (dz > 0) climb += dz; const g = dz / seg * 100; if (g > mx) { mx = g; mi = i; } } });
+  return { climb, mx, mi, seg };
+}
+function draw(i) {
+  cur = i; const r = R[i], s = stat(r);
+  $$('button', rt).forEach((b, j) => b.classList.toggle('on', j === i));
+  const top = Math.max(120, Math.ceil(Math.max(...r.e) / 50) * 50);
+  const x = k => PL + k / (r.e.length - 1) * (W - PL - 10), y = v => H - PB - v / top * (H - PB - PT);
+  const pts = r.e.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`);
+  // what it feels like: each segment at its felt gradient, from the same start
+  let fv = r.e[0]; const fp = [`${x(0)},${y(fv)}`];
+  r.e.forEach((v, k) => { if (k) { const g = Math.max(0, (v - r.e[k - 1]) / s.seg * 100); fv += feelOf(g) / 100 * s.seg * (g > 0 ? 1 : 0); fp.push(`${x(k).toFixed(1)},${y(fv).toFixed(1)}`); } });
+  const grid = [0, .5, 1].map(f => `<line x1="${PL}" x2="${W - 10}" y1="${y(top * f)}" y2="${y(top * f)}"/><text x="0" y="${y(top * f) + 4}">${Math.round(top * f)} m</text>`).join('');
+  const sx = x(s.mi - .5), sy = y((r.e[s.mi] + r.e[s.mi - 1]) / 2);
+  svg.innerHTML = `<defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c4a3f" stop-opacity=".55"/><stop offset="1" stop-color="#1c4a3f" stop-opacity=".06"/></linearGradient></defs>
+    <g class="grid">${grid}</g>
+    <g class="gwrap pre"><path class="area" d="M${pts[0]} L${pts.join(' L')} L${x(r.e.length - 1)},${H - PB} L${PL},${H - PB}Z"/><path class="lineP" d="M${pts.join(' L')}"/><path class="feel" d="M${fp.join(' L')}"/></g>
+    <g class="steep"><circle cx="${sx}" cy="${sy}" r="7"/><text x="${Math.min(sx + 14, W - 150)}" y="${sy + 26}">Steepest: ${s.mx.toFixed(0)}%</text></g>
+    <g class="ax"><text x="${PL}" y="${H - 6}">0 km</text><text x="${W - 50}" y="${H - 6}">${r.d} km</text></g>`;
+  const g = $('.gwrap', svg); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.remove('pre')));
+  $('#pFrom').textContent = r.from; $('#pTo').textContent = r.to;
+  $('#sName').textContent = r.n; $('#sNote').textContent = r.note;
+  $('#sDist').innerHTML = `${r.d}<small>km</small>`; $('#sClimb').innerHTML = `${Math.round(s.climb)}<small>m up</small>`;
+  $('#sMax').innerHTML = `${s.mx.toFixed(0)}<small>%</small>`; $('#sFeel').innerHTML = `${feelOf(s.mx).toFixed(1)}<small>%</small>`;
+  const T = [['Sete Um', r.d / 19 * 60 + s.climb / 30, 1], ['Normal bike', r.d / 15 * 60 + s.climb / 9], ['Walking', r.d / 4.6 * 60 + s.climb / 11]];
+  const mx = Math.max(...T.map(t => t[1]));
+  $('#times').innerHTML = T.map(([n, m, me]) => `<div class="tr${me ? ' me' : ''}"><span>${n}</span><span class="bar"><i style="transform:scaleX(${(m / mx).toFixed(3)})"></i></span><span>${Math.max(1, Math.round(m))} min</span></div>`).join('');
+  bat();
+}
+function bat() {
+  const r = R[cur], s = stat(r), used = (r.d * 2 * 7 + s.climb * 1.1) / wh;
+  $('#cell').style.transform = `scaleX(${Math.min(1, used).toFixed(3)})`;
+  $('#cellT').textContent = Math.max(1, Math.round(used * 100)) + '%';
+}
+rt.addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(+b.dataset.i); });
+$('#bat').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; wh = +b.dataset.wh; $$('#bat button').forEach(x => x.classList.toggle('on', x === b)); bat(); });
+draw(0);
+
+/* hill index */
+const I = [
+  ['Calçada de Santana', 'Santana, from Martim Moniz', 21], ['Rua da Bica de Duarte Belo', 'Santa Catarina, beside the funicular', 20], ['Calçada do Lavra', 'Santana, beside the Lavra lift', 19],
+  ['Calçada da Glória', 'Restauradores to Bairro Alto', 18], ['Travessa do Monte', 'Graça, the last bend', 17], ['Calçada do Combro', 'Chiado to Santos', 15],
+  ['Rua dos Lagares', 'Mouraria to Graça', 14], ['Calçada da Estrela', 'São Bento to Estrela', 12], ['Rua do Milagre de Santo António', 'Below the castle', 12], ['Avenida Almirante Reis', 'The long drag north', 6]
+];
+$('#idx').innerHTML = I.map(([n, s, g], i) => `<div class="ir"><span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${n}<small>${s}</small></h4><div class="gb" style="--g:${(g / 22).toFixed(3)};--f:${(feelOf(g) / 22).toFixed(3)}"><i></i><u></u></div><div class="pc">${g}%<small>feels ${feelOf(g).toFixed(1)}%</small></div></div>`).join('');
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }), { threshold: .15 }).observe($('#idx'));
+
+/* group rides */
+const nextSat = k => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7) + 7 * k); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+const G = [
+  { img: 'river', pos: '50% 55%', when: nextSat(0) + ' · 08:30', n: 'River breakfast loop', p: 'Flat along the Tejo to Parque das Nações and back, with a pastel de nata at the halfway bench. Good for a first ride.', km: '14 km', up: '20 m', left: 3 },
+  { img: 'bica', pos: '50% 70%', when: nextSat(0) + ' · 17:30', n: 'Four funiculars', p: 'Bica, Glória, Lavra and the Santa Justa streets, one after another, ending with a drink at Santa Catarina.', km: '9 km', up: '310 m', left: 1 },
+  { img: 'dusk', pos: '50% 40%', when: nextSat(1) + ' · 18:00', n: 'Graça at sunset', p: 'Up through Alfama to the Senhora do Monte viewpoint for the light over the castle, then a slow roll down with the lights on.', km: '11 km', up: '240 m', left: 5 }
+];
+$('#rideList').innerHTML = G.map((g, i) => `<article class="ride" data-i="${i}"><div class="im"><img src="/newsamples/img/sete/${g.img}.webp" alt="" loading="lazy" style="object-position:${g.pos}"></div><div class="bd"><span class="when mono">${g.when}</span><h4>${g.n}</h4><p>${g.p}</p><div class="meta mono"><span>${g.km} &middot; ${g.up} up</span><span class="sl">${g.left} of 8 places left</span></div><div class="seats">${Array.from({ length: 8 }, (_, k) => `<i class="${k < 8 - g.left ? 't' : ''}"></i>`).join('')}</div><button class="btn join">Save me a place <span class="ar">&rarr;</span></button><div class="jf"><input placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="btn go">Join</button></div><div class="ok"></div></div></article>`).join('');
+$('#rideList').addEventListener('click', e => {
+  const card = e.target.closest('.ride'); if (!card) return; const g = G[+card.dataset.i];
+  if (e.target.closest('.join')) { card.classList.add('ask'); $('input', card).focus(); }
+  if (e.target.closest('.go')) {
+    const inp = $('input', card), v = inp.value.trim(); inp.classList.toggle('bad', v.length < 2); if (v.length < 2) return inp.focus();
+    g.left--; card.classList.remove('ask'); card.classList.add('joined');
+    $('.sl', card).textContent = g.left + ' of 8 places left'; $$('.seats i', card).forEach((x, k) => x.classList.toggle('t', k < 8 - g.left));
+    $('.ok', card).innerHTML = `<b>See you there, ${v.replace(/[<>&"]/g, '')}.</b> Meet at the workshop ten minutes early. This is a demo: nothing was sent.`;
+  }
+});
+
+/* footer word */
+const fw = $('#ftWord');
+const measure = () => { fw.style.fontSize = '100px'; fw.style.width = 'max-content'; const gw = fw.parentNode.clientWidth - parseFloat(getComputedStyle(fw.parentNode).paddingLeft) * 2; fw.style.fontSize = Math.floor(100 * gw / fw.offsetWidth * .99) + 'px'; };
+new ResizeObserver(measure).observe(document.body);
+if (document.fonts) document.fonts.ready.then(measure);
+measure();
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(() => fw.classList.add('flat'), 500); else if (e.boundingClientRect.top > 0) fw.classList.remove('flat'); }), { threshold: .6 }).observe(fw);
+})();
+</script>
+</body>
+</html>

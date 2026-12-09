@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Visit the atelier | Meridian, Le Brassus</title>
+<meta name="description" content="Spend an hour at the Meridian atelier in Le Brassus or our salon in Geneva. Wind the watches, meet the watchmaker who would build yours and book a private viewing online.">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0907'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d8c39a' stroke-width='2'/%3E%3Cpath d='M32 13v19l9 7' stroke='%23d8c39a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0907;--ink2:#13100c;--ink3:#1b1712;--champ:#d8c39a;--brass:#b08d57;--ivory:#efe8da;--mute:rgba(239,232,218,.66);--faint:rgba(239,232,218,.52);--line:rgba(216,195,154,.28);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;--gut:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ivory);-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{background:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.it{font-style:italic;color:var(--champ)}
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(10,9,7,.94);padding-top:14px;padding-bottom:14px;border-color:rgba(216,195,154,.12)}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:500;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mute);margin-top:2px}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;padding:6px 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav a:hover{color:var(--ivory)}.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav a[aria-current=page]{color:var(--champ)}
+.hd-r{display:flex;align-items:center;gap:18px}
+.mbtn{display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0 10px 6px}
+.mbtn i{width:22px;height:8px;border-top:1px solid var(--champ);border-bottom:1px solid var(--champ);transition:transform .4s}
+.mbtn[aria-expanded=true] i{transform:scaleX(.6)}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--ink2);padding:104px var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow-y:auto;transform:translate3d(0,-101%,0);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.mnav.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mnav .l{display:flex;align-items:baseline;gap:16px;font-family:var(--serif);font-size:clamp(30px,8.6vw,54px);line-height:1.2;padding:7px 0;border-bottom:1px solid rgba(216,195,154,.12)}
+.mnav .l small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--champ);min-width:26px}
+.mnav .l[aria-current=page]{color:var(--champ)}
+.mnav .mf{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.7}
+.mnav .mf b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--champ);color:var(--ivory);position:relative;overflow:hidden;isolation:isolate;transition:color .45s;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--ink)}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.fill{background:var(--champ);color:var(--ink)}.btn.fill::before{background:var(--ivory)}
+.btn i{width:16px;height:1px;background:currentColor;display:inline-block;position:relative}
+.btn i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);display:flex;align-items:center;gap:14px}
+.kick::before{content:"";width:34px;height:1px;background:var(--champ)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,80px);line-height:1.04;margin:18px 0 22px}
+.lede{color:var(--mute);font-size:17px;max-width:540px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:10px 14px;border:1px solid rgba(216,195,154,.26);color:var(--mute);transition:border-color .3s,color .3s,background .3s;text-align:left}
+.chip:hover{border-color:var(--champ);color:var(--ivory)}
+.chip[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.chip small{display:block;font-size:10px;opacity:.75;letter-spacing:.12em;text-transform:uppercase}
+.fld{display:block}
+.fld span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.fld input,.fld select,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:16px;color:var(--ivory);border-radius:0;outline:0;transition:border-color .3s}
+.fld select{appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--champ) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--champ) 50%) right 0 center/6px 6px no-repeat}
+.fld select option{background:var(--ink2);color:var(--ivory)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--champ)}
+.fld textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:1px solid var(--champ);outline-offset:3px}
+.ft{padding:12vh var(--gut) 26px;border-top:1px solid rgba(216,195,154,.12);background:var(--ink)}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;color:var(--mute);font-size:14px;line-height:1.9}
+.ft .cols b{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:10px}
+.ft .cols p{max-width:340px}
+.ft .cols a:hover{color:var(--ivory)}
+.ft .cols a[aria-current=page]{color:var(--champ)}
+.word{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.02;white-space:nowrap;margin-top:12vh;color:var(--ivory);font-size:16vw;text-align:center}
+.word span{display:inline-block}
+.ft .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.ft .base a:hover{color:var(--champ)}
+.rv{overflow:hidden}
+.rv img{transform:scale(1.1);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.rv.in img{transform:scale(1)}
+@media (max-width:1100px){.nav{display:none}.mbtn{display:inline-flex}}
+@media (max-width:700px){
+  .hd{padding:16px var(--gut)}.hd.solid{padding-top:12px;padding-bottom:12px}
+  .hd-cta{display:none}
+  .brand{font-size:17px}
+  .h2{font-size:clamp(38px,11vw,52px)}
+  .lede{font-size:16px}
+  .ft .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .ft .cols > div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv img{transform:none}}
+.vh0{position:relative;height:100vh;height:calc(var(--vh,1vh)*100);min-height:640px;overflow:hidden;background:#0d0b08}
+.map{position:absolute;inset:0;animation:fly 3s cubic-bezier(.2,.75,.1,1) both;transform-origin:66% 52%}
+@keyframes fly{from{transform:scale(1.5) rotate(-4deg)}to{transform:none}}
+.map svg{width:100%;height:100%;display:block}
+.map .ct path{fill:none;stroke:#d8c39a;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.map .lk{fill:#1d2a33;stroke:rgba(150,180,200,.5);stroke-width:1}
+.map .rd{fill:none;stroke:rgba(239,232,218,.55);stroke-width:1.6;stroke-dasharray:7 6}
+.map .rail2{fill:none;stroke:rgba(216,195,154,.7);stroke-width:1.2}
+.map text{font-family:var(--mono);font-size:13px;letter-spacing:2px;fill:rgba(239,232,218,.72);text-transform:uppercase}
+.map text.pk{fill:rgba(216,195,154,.7);font-size:11px}
+.map text.lt{fill:rgba(160,190,210,.75);font-style:italic;font-family:var(--serif);font-size:20px;letter-spacing:1px;text-transform:none}
+.map circle.v{fill:var(--ivory)}
+.vh0 .sd{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.95),rgba(10,9,7,.75) 32%,rgba(10,9,7,0) 62%),linear-gradient(180deg,rgba(10,9,7,.55),rgba(10,9,7,0) 22%,rgba(10,9,7,0) 78%,var(--ink));pointer-events:none}
+.pin{position:absolute;width:0;height:0;z-index:3}
+.pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--champ);box-shadow:0 0 0 4px rgba(10,9,7,.8)}
+.pin b{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:1px solid var(--champ);animation:ping 2.4s cubic-bezier(.2,.7,.1,1) infinite}
+@keyframes ping{from{transform:scale(.25);opacity:1}to{transform:scale(1.3);opacity:0}}
+.pin span{position:absolute;left:22px;top:-58px;white-space:nowrap;background:rgba(10,9,7,.85);border-left:1px solid var(--champ);padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--champ);line-height:1.6}
+.pin span em{display:block;font-style:normal;color:var(--ivory)}
+.pin{animation:drop 1s cubic-bezier(.3,1.4,.5,1) 1.6s both}
+@keyframes drop{from{transform:translate3d(0,-70px,0) scale(.5)}to{transform:none}}
+.vh0 .cp{position:absolute;left:var(--gut);top:50%;transform:translateY(-44%);max-width:min(560px,46vw);z-index:4}
+.vh0 h1{font-family:var(--serif);font-weight:400;font-size:clamp(70px,9vw,160px);line-height:1;margin:22px 0 24px}
+.vh0 .cp .b{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.vh0 .ins{position:absolute;left:var(--gut);right:var(--gut);bottom:24px;display:flex;justify-content:space-between;gap:20px;color:var(--mute);z-index:4}
+.vh0 .ins b{font-weight:400;color:var(--ivory)}
+.sec{padding:16vh 0}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pl article{position:relative;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:36px}
+.pl article .im{position:absolute;inset:0}
+.pl article .im img{width:100%;height:100%;object-fit:cover}
+.pl article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.1),rgba(10,9,7,.5) 40%,rgba(10,9,7,.95))}
+.pl .tx{position:relative;z-index:2}
+.pl h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,3.6vw,60px);line-height:1.05;margin:12px 0 14px}
+.pl p{color:var(--mute);max-width:440px}
+.pl dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px}
+.pl dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--champ);text-transform:uppercase;padding-top:3px}
+.pl .open{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.pl .open i{width:7px;height:7px;border-radius:50%;background:#7fae7a}
+.pl .open.shut i{background:#a35a48}
+.hr{background:var(--ink2)}
+.hr .tl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8vh;position:relative}
+.hr .tl::before{content:"";position:absolute;left:0;right:0;top:34px;height:1px;background:var(--line)}
+.hr .tl div{padding-right:24px}
+.hr .tl .m{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--champ);line-height:1;display:block;margin-bottom:24px}
+.hr .tl .m::after{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--champ);margin-top:16px;box-shadow:0 0 0 5px var(--ink2)}
+.hr .tl h4{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2}
+.hr .tl p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.bk{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw;align-items:start}
+.bk .side{position:sticky;top:110px}
+.sum2{margin-top:34px;border:1px solid var(--line);padding:26px}
+.sum2 .s{font-family:var(--serif);font-size:30px;line-height:1.2;margin-top:10px}
+.sum2 .s em{color:var(--champ)}
+.bf .q{padding:24px 0;border-top:1px solid var(--line)}
+.bf .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--champ);text-transform:uppercase;margin-bottom:14px}
+.bf .lbl em{font-style:normal;color:var(--faint)}
+.bf .two{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.bf .chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.okc{display:none;border:1px solid var(--champ);padding:32px;background:var(--ink2)}
+.okc.on{display:block}
+.okc h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;margin:10px 0 14px}
+.okc p{color:var(--mute)}
+.okc .b{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.gt{background:var(--ink2)}
+.gt .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}
+.rt li{list-style:none;display:grid;grid-template-columns:90px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(216,195,154,.14)}
+.rt li b{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;color:var(--champ)}
+.rt li span{color:var(--mute)}
+.rt li strong{display:block;font-weight:400;color:var(--ivory)}
+@media (max-width:1000px){.pl,.bk,.gt .wrap{grid-template-columns:1fr}.bk .side{position:relative;top:0}.hr .tl{grid-template-columns:1fr 1fr 1fr;row-gap:40px}.hr .tl::before{display:none}}
+@media (max-width:700px){
+  .vh0{min-height:700px}
+  .vh0 .sd{background:linear-gradient(180deg,rgba(10,9,7,.6),rgba(10,9,7,0) 18%,rgba(10,9,7,0) 40%,rgba(10,9,7,.9) 64%,var(--ink) 92%)}
+  .vh0 .cp{top:auto;bottom:66px;transform:none;max-width:none;right:var(--gut)}
+  .vh0 h1{font-size:clamp(62px,19vw,86px);margin:12px 0 14px}
+  .vh0 .cp .lede{font-size:15px}
+  .vh0 .cp .b{margin-top:20px}
+  .vh0 .ins{font-size:9.5px}
+  .vh0 .ins span:last-child{display:none}
+  .pin span{font-size:9.5px;top:-54px;left:16px}
+  .sec{padding:12vh 0}
+  .pl article{min-height:520px;padding:24px 20px}
+  .hr .tl{grid-template-columns:1fr;row-gap:0}
+  .hr .tl div{display:grid;grid-template-columns:64px 1fr;padding:18px 0;border-top:1px solid rgba(216,195,154,.14)}
+  .hr .tl .m{font-size:24px;margin:0;grid-row:span 2}.hr .tl .m::after{display:none}
+  .bf .two{grid-template-columns:1fr}
+  .okc{padding:24px 20px}
+  .rt li{grid-template-columns:70px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a href="meridian" class="brand">Meridian<small>Le Brassus · Vallée de Joux</small></a>
+  <nav class="nav" aria-label="Main"><a href="meridian-collection">Collection</a><a href="meridian-calibre">Calibre</a><a href="meridian-atelier">Atelier</a><a href="meridian-commission">Commission</a><a href="meridian-service">Service</a><a href="meridian-visit" aria-current="page">Visit</a></nav>
+  <div class="hd-r"><a href="#book" class="btn hd-cta">Book a viewing</a><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><span>Menu</span></button></div>
+</header>
+<div class="mnav" id="mnav" aria-label="Menu">
+  <nav><a class="l" href="meridian"><small>00</small>Home</a><a class="l" href="meridian-collection"><small>01</small>The collection</a><a class="l" href="meridian-calibre"><small>02</small>Calibre M.01</a><a class="l" href="meridian-atelier"><small>03</small>The atelier</a><a class="l" href="meridian-commission"><small>04</small>Pièce unique</a><a class="l" href="meridian-service"><small>05</small>Care &amp; service</a><a class="l" href="meridian-visit" aria-current="page"><small>06</small>Visit us</a></nav>
+  <div class="mf"><div><b>Atelier</b>Chemin des Places 4, 1348 Le Brassus</div><div><b>Salon</b>Rue du Rhône 48, 1204 Genève</div><a class="btn fill" href="#book">Book a viewing <i></i></a></div>
+</div>
+<main>
+<section class="vh0">
+  <div class="map" id="map" aria-hidden="true"><svg id="msv" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><div class="pin" id="pin"><b></b><i></i><span>Meridian atelier<em>Chemin des Places 4</em></span></div></div>
+  <div class="sd"></div>
+  <div class="cp">
+    <span class="kick">Visit · by appointment</span>
+    <h1>Your <span class="it">hour.</span></h1>
+    <p class="lede">One client in the room at a time, never a sales floor. Wind the watches, sit at a bench, and meet the person who would build yours. At the atelier above Le Brassus or at our salon in Geneva.</p>
+    <div class="b"><a class="btn fill" href="#book">Choose an hour <i></i></a><a class="btn" href="#getting">Getting here</a></div>
+  </div>
+  <div class="ins mono"><span>46°34′N 6°13′E · Le Brassus <b id="lt">--:--</b></span><span>Vallée de Joux · 1,024 m · 52 km from Geneva</span></div>
+</section>
+<section class="sec"><div class="wrap">
+  <span class="kick">01 · Two rooms</span><h2 class="h2" style="margin-bottom:7vh">Climb the valley, <span class="it">or meet in town.</span></h2>
+  <div class="pl">
+    <article><div class="im rv"><img src="/newsamples/img/meridian/atelier-1.webp" width="1500" height="1125" alt="The atelier at Le Brassus" loading="lazy" style="object-position:60% 40%"></div><div class="tx"><span class="mono" style="color:var(--champ)">Le Brassus · the atelier</span><h3>Where they are made.</h3><p>The farmhouse itself. You see the benches, the timing machine and whatever is on the bench that week. Wear warm shoes from November.</p><dl><dt>Address</dt><dd>Chemin des Places 4, 1348 Le Brassus</dd><dt>Hours</dt><dd>Tuesday to Saturday, 9:00 to 17:00</dd></dl><span class="open" id="o1"><i></i><span></span></span></div></article>
+    <article><div class="im rv"><img src="/newsamples/img/meridian/float.webp" width="1600" height="1039" alt="A Meridian movement in darkness" loading="lazy" style="object-position:42% 50%"></div><div class="tx"><span class="mono" style="color:var(--champ)">Genève · the salon</span><h3>One room, one table.</h3><p>A quiet first-floor room on the Rue du Rhône with the full collection, a watchmaker on duty and a bench for small adjustments.</p><dl><dt>Address</dt><dd>Rue du Rhône 48, 1204 Genève, 1st floor</dd><dt>Hours</dt><dd>Monday to Saturday, 10:00 to 18:30</dd></dl><span class="open" id="o2"><i></i><span></span></span></div></article>
+  </div>
+</div></section>
+<section class="sec hr"><div class="wrap">
+  <span class="kick">02 · What happens in the hour</span><h2 class="h2">Sixty minutes, <span class="it">unhurried.</span></h2>
+  <div class="tl">
+    <div><span class="m">0′</span><h4>Coffee</h4><p>Your watchmaker meets you at the door. No one else is booked in your hour.</p></div>
+    <div><span class="m">10′</span><h4>Wind them</h4><p>Every reference on the table, wound, worn and taken off again as often as you like.</p></div>
+    <div><span class="m">25′</span><h4>At the bench</h4><p>A loupe of your own and a movement in pieces. At the salon, a single bench.</p></div>
+    <div><span class="m">45′</span><h4>The fitting</h4><p>Wrist measured, strap chosen, case size decided. Nothing is signed today.</p></div>
+    <div><span class="m">60′</span><h4>Home</h4><p>You leave with a written note of everything we discussed and the watchmaker's direct email.</p></div>
+  </div>
+</div></section>
+<section class="sec" id="book"><div class="wrap bk">
+  <div class="side"><span class="kick">03 · Book</span><h2 class="h2">Choose <span class="it">an hour.</span></h2><p class="lede">We confirm by email within the working day. Viewings are free and there is nothing to buy.</p>
+  <div class="sum2"><span class="mono" style="color:var(--faint)">Your viewing</span><p class="s" id="sum">...</p></div></div>
+  <div>
+    <form class="bf" id="bf">
+      <div class="q"><span class="lbl">Where</span><div class="chips" id="where"><button class="chip" type="button" aria-pressed="true" data-v="a">Le Brassus atelier</button><button class="chip" type="button" aria-pressed="false" data-v="g">Geneva salon</button><button class="chip" type="button" aria-pressed="false" data-v="v">By video</button></div></div>
+      <div class="q"><span class="lbl">Day <em id="dl"></em></span><div class="chips" id="days"></div></div>
+      <div class="q"><span class="lbl">Hour</span><div class="chips" id="hours"></div></div>
+      <div class="q"><span class="lbl">Guests</span><div class="chips" id="guests"><button class="chip" type="button" aria-pressed="true" data-v="1">Just me</button><button class="chip" type="button" aria-pressed="false" data-v="2">Two of us</button></div></div>
+      <div class="q two">
+        <label class="fld"><span>I would like to see</span><select id="ref" name="ref"><option value="">The whole collection</option><option value="M.21.04">Ardoise Chronographe</option><option value="M.07.01">Squelette</option><option value="M.01.12">Nuit Date</option><option value="M.01.03">Glacier</option><option value="M.21.09">Tachymètre Noir</option><option value="PU">A pièce unique</option></select></label>
+        <label class="fld"><span>Language</span><select name="lang"><option>English</option><option>Français</option><option>Deutsch</option><option>Italiano</option></select></label>
+        <label class="fld"><span>Name</span><input required name="n" autocomplete="name"></label>
+        <label class="fld"><span>Email</span><input required type="email" name="e" autocomplete="email"></label>
+        <label class="fld" style="grid-column:1/-1"><span>Anything we should know (optional)</span><textarea name="note" rows="2"></textarea></label>
+      </div>
+      <div class="q"><button class="btn fill" type="submit">Request this hour <i></i></button></div>
+    </form>
+    <div class="okc" id="okc" aria-live="polite"></div>
+  </div>
+</div></section>
+<section class="sec gt" id="getting"><div class="wrap">
+  <div><span class="kick">04 · Getting here</span><h2 class="h2">An hour from Geneva, <span class="it">a world away.</span></h2><p class="lede">The valley sits behind the first ridge of the Jura. The road over the Col du Marchairuz is open all year; snow tyres from November to April.</p>
+  <div class="chips" id="rtc" style="margin-top:28px"><button class="chip" type="button" aria-pressed="true" data-r="0">From Geneva by car</button><button class="chip" type="button" aria-pressed="false" data-r="1">By train</button><button class="chip" type="button" aria-pressed="false" data-r="2">From the airport</button></div></div>
+  <ol class="rt" id="rt"></ol>
+</div></section>
+</main>
+<footer class="ft">
+  <div class="cols">
+    <div><b>Meridian SA</b><p>An independent manufacture in the Vallée de Joux. One calibre, five references, fewer than three hundred watches a year.</p></div>
+    <div><b>Watches</b><a href="meridian-collection">Collection</a><br><a href="meridian-calibre">Calibre M.01</a><br><a href="meridian-commission">Pièce unique</a></div>
+    <div><b>House</b><a href="meridian-atelier">Atelier</a><br><a href="meridian-service">Care &amp; service</a><br><a href="meridian-visit" aria-current="page">Visit</a></div>
+    <div><b>Contact</b><a href="mailto:atelier@meridian-watches.ch">atelier@meridian-watches.ch</a><br><a href="tel:+41218450000">+41 21 845 00 00</a></div>
+  </div>
+  <div class="word"><span id="word">Meridian</span></div>
+  <div class="base"><span>© Meridian SA, Le Brassus</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const de = document.documentElement;
+  let lastW = 0;
+  const setVH = () => { if (innerWidth !== lastW) { lastW = innerWidth; de.style.setProperty('--vh', innerHeight / 100 + 'px'); } };
+  setVH();
+  const hd = $('#hd'); let solid = null;
+  const onS = () => { const s = scrollY > 40; if (s !== solid) { solid = s; hd.classList.toggle('solid', s); } };
+  addEventListener('scroll', onS, { passive: true }); onS();
+  const mb = $('#mbtn'), mn = $('#mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.lastChild.textContent = o ? 'Close' : 'Menu'; mn.classList.toggle('open', o); de.classList.toggle('lock', o); hd.classList.toggle('solid', o || scrollY > 40); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') setMenu(false); });
+  const word = $('#word');
+  const fit = () => { const box = word.parentElement; box.style.fontSize = '100px'; box.style.fontSize = Math.min(100 * (box.clientWidth - 4) / word.offsetWidth, 420) + 'px'; };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  addEventListener('resize', () => { setVH(); fit(); });
+  document.fonts && document.fonts.ready.then(fit); fit();
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  // ---- map, drawn from a seeded noise so it stays tiny ----
+  const sv = $('#msv'), ROT = -.56, cr = Math.cos(ROT), sr = Math.sin(ROT);
+  function loop(cx, cy, rx, ry, amp, n, seed) {
+    let s = seed; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const ph = [rnd() * 6.3, rnd() * 6.3, rnd() * 6.3], P = [];
+    for (let i = 0; i < n; i++) { const t = i / n * 6.2832, k = 1 + amp * (Math.sin(2 * t + ph[0]) * .5 + Math.sin(3 * t + ph[1]) * .3 + Math.sin(5 * t + ph[2]) * .2), x = rx * k * Math.cos(t), y = ry * k * Math.sin(t); P.push([cx + x * cr - y * sr, cy + x * sr + y * cr]); }
+    let d = `M${P[0][0].toFixed(0)} ${P[0][1].toFixed(0)}`;
+    for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], e = P[(i + 2) % n]; d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(0)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(0)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(0)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(0)} ${c[0].toFixed(0)} ${c[1].toFixed(0)}`; }
+    return d + 'Z';
+  }
+  const R = [[-260, 420, 420, 160, 7, 6], [-120, 820, 360, 150, 6, 7], [560, 230, 560, 150, 8, 1], [960, 640, 600, 175, 9, 2], [1290, 150, 280, 120, 6, 3], [200, 880, 320, 140, 6, 4], [1460, 800, 280, 170, 6, 5]];
+  let g = '<g class="ct">';
+  R.forEach(([cx, cy, rx, ry, lv, sd]) => { for (let j = 0; j < lv; j++) { const f = 1 - j / lv; g += `<path d="${loop(cx, cy, rx * f + 18, ry * f + 10, .13, 30, sd * 97 + j * 13)}" stroke-opacity="${j % 4 === 0 ? .3 : .15}"/>`; } });
+  g += '</g>';
+  g += `<path class="lk" d="${loop(820, 400, 230, 44, .07, 24, 5)}"/><path class="lk" d="${loop(1085, 226, 44, 20, .1, 16, 9)}"/>`;
+  g += '<path class="rd" d="M520 560C560 640 610 700 650 760S760 880 820 1000"/><path class="rd" d="M520 560C640 500 760 430 1000 290S1200 160 1300 110"/><path class="rail2" d="M380 640C460 600 520 570 600 520S900 330 1080 250S1400 120 1600 60"/>';
+  [['Le Brassus', 528, 592], ['Le Sentier', 600, 492], ["L'Abbaye", 905, 312], ['Le Pont', 1100, 268], ['Les Bioux', 760, 470]].forEach(([n, x, y], i) => { g += `<circle class="v" cx="${x}" cy="${y}" r="${i ? 4 : 0}"/>${i ? `<text x="${x + 12}" y="${y + 5}">${n}</text>` : ''}`; });
+  g += '<text class="lt" x="760" y="398">Lac de Joux</text><text class="pk" x="1000" y="700">Mont Tendre · 1,679 m</text><text class="pk" x="380" y="190">Forêt du Risoud</text><text class="pk" x="700" y="852">Col du Marchairuz ↓ Genève 52 km</text><text class="pk" x="1280" y="140">Dent de Vaulion</text>';
+  for (let x = -700; x < 2000; x += 200) g += `<line x1="${x}" y1="0" x2="${x}" y2="1000" stroke="rgba(216,195,154,.06)"/>`;
+  sv.innerHTML = g;
+  // place the pin on Le Brassus (528,592 in a slice-fitted 1600x1000 viewBox)
+  const pin = $('#pin'), map = $('#map');
+  function place() {
+    const W = map.offsetWidth, H = map.offsetHeight, ph = W <= 700, fx = ph ? .42 : .66, fy = ph ? .3 : .52;
+    const vh = ph ? 760 : Math.max(1600 * H / W, 760), vw = vh * W / H, x0 = 528 - fx * vw, y0 = 592 - fy * vh;
+    sv.setAttribute('viewBox', `${x0.toFixed(0)} ${y0.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`);
+    pin.style.left = fx * 100 + '%'; pin.style.top = fy * 100 + '%'; map.style.transformOrigin = `${fx * 100}% ${fy * 100}%`;
+  }
+  place(); addEventListener('resize', place);
+  // clocks + open now
+  const tf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false });
+  function now() {
+    const p = Object.fromEntries(tf.formatToParts(new Date()).map(x => [x.type, x.value])), m = +p.hour * 60 + +p.minute, wd = p.weekday;
+    $('#lt').textContent = `${p.hour}:${p.minute}`;
+    const a = !['Sun', 'Mon'].includes(wd) && m >= 540 && m < 1020, gv = wd !== 'Sun' && m >= 600 && m < 1110;
+    [['#o1', a], ['#o2', gv]].forEach(([id, o]) => { $(id).classList.toggle('shut', !o); $(id).lastChild.textContent = o ? 'Open now, by appointment' : 'Closed now · book ahead'; });
+  }
+  now(); setInterval(now, 30000);
+  // ---- booking ----
+  const HRS = { a: ['09:30', '11:00', '13:30', '15:00'], g: ['10:30', '12:00', '14:00', '15:30', '17:00'], v: ['08:00', '10:00', '16:00', '18:00', '20:00'] };
+  const LOC = { a: 'Le Brassus atelier', g: 'Geneva salon', v: 'By video' };
+  const dfm = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const st = { w: 'a', d: null, h: null, g: '1' };
+  const ref = $('#ref'), q = new URLSearchParams(location.search).get('ref');
+  if (q && [...ref.options].some(o => o.value === q)) ref.value = q;
+  function days() {
+    const box = $('#days'); box.innerHTML = ''; let d = new Date(), n = 0;
+    while (n < 10) { d = new Date(d.getTime() + 864e5); const wd = d.getDay(); const closed = st.w === 'a' ? (wd === 0 || wd === 1) : st.w === 'g' ? wd === 0 : false; const [w, ...r] = dfm.format(d).split(' '); const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = d.toISOString().slice(0, 10); b.dataset.t = `${w.replace(',', '')} ${r.join(' ')}`; b.innerHTML = `<small>${w.replace(',', '')}</small>${r.join(' ')}`; if (closed) { b.disabled = true; b.title = 'Closed'; } box.appendChild(b); n++; }
+    const first = box.querySelector('.chip:not(:disabled)'); st.d = first; box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === first));
+    $('#dl').textContent = st.w === 'a' ? 'closed Sun and Mon' : st.w === 'g' ? 'closed Sun' : 'every day';
+  }
+  function hours() { $('#hours').innerHTML = HRS[st.w].map((h, i) => `<button class="chip" type="button" aria-pressed="${i === 1}">${h}</button>`).join(''); st.h = HRS[st.w][1]; }
+  function sum() { $('#sum').innerHTML = `${LOC[st.w]}<br>${st.d ? st.d.dataset.t : ''}, <em>${st.h}</em>${st.g === '2' ? '<br>for two' : ''}`; }
+  const one = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b || b.disabled) return; $(id).querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); fn(b); sum(); });
+  one('#where', b => { st.w = b.dataset.v; days(); hours(); });
+  one('#days', b => st.d = b); one('#hours', b => st.h = b.textContent); one('#guests', b => st.g = b.dataset.v);
+  days(); hours(); sum();
+  $('#bf').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target, esc = s => s.replace(/[<>&"]/g, '');
+    const code = 'MV-' + st.d.dataset.v.slice(5).replace('-', '') + st.h.replace(':', '');
+    const [Y, M, D] = st.d.dataset.v.split('-'), [hh, mm] = st.h.split(':'), pad = v => String(v).padStart(2, '0');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Meridian//Viewing//EN', 'BEGIN:VEVENT', `UID:${code}@meridian`, `DTSTART;TZID=Europe/Zurich:${Y}${M}${D}T${hh}${mm}00`, `DTEND;TZID=Europe/Zurich:${Y}${M}${D}T${pad(+hh + 1)}${mm}00`, 'SUMMARY:Meridian viewing', `LOCATION:${st.w === 'a' ? 'Chemin des Places 4, 1348 Le Brassus' : st.w === 'g' ? 'Rue du Rhône 48, 1204 Genève' : 'Video call'}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    $('#okc').innerHTML = `<span class="mono" style="color:var(--champ)">Requested · ${code}</span><h3>See you on ${st.d.dataset.t}, ${esc(f.n.value.split(' ')[0])}.</h3><p>${LOC[st.w]}, ${st.h}${st.g === '2' ? ', for two' : ''}. ${ref.value ? 'We will have the ' + esc(ref.options[ref.selectedIndex].text) + ' ready on the table. ' : ''}Our concierge will confirm to ${esc(f.e.value)} within the working day${st.w === 'a' ? ', with directions and a note on the road over the Marchairuz' : ''}.</p><div class="b"><a class="btn" download="meridian-viewing.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">Add to calendar</a><button class="btn" type="button" id="again">Change the hour</button></div>`;
+    $('#okc').classList.add('on'); f.style.display = 'none';
+    $('#again').onclick = () => { $('#okc').classList.remove('on'); f.style.display = ''; };
+  });
+  // routes
+  const RT = [
+    [['0′', 'Geneva, Rue du Rhône', 'Take the A1 towards Lausanne.'], ['25′', 'Exit Rolle', 'Follow signs for Gimel and the Col du Marchairuz.'], ['45′', 'Col du Marchairuz, 1,447 m', 'The road drops into the valley. Mind the cows in summer.'], ['60′', 'Le Brassus', 'Turn left at the church, up Chemin des Places. Park in the yard.']],
+    [['0′', 'Genève Cornavin', 'Regional train to Lausanne, every 15 minutes.'], ['45′', 'Lausanne, change', 'Train towards Vallorbe as far as Le Day.'], ['1 h 25′', 'Le Day, change', 'Valley line to Le Brassus, the last stop.'], ['1 h 55′', 'Le Brassus station', 'We meet you on the platform. Tell us your train when you book.']],
+    [['0′', 'Geneva Airport', 'For commission clients we send a car, on request.'], ['70′', 'At the atelier', 'Door to door over the Marchairuz, with a stop at the col if the light is good.'], ['Return', 'Same car', 'Back to the airport or your hotel when you are ready.']]
+  ];
+  const rt = () => { const i = +$('#rtc [aria-pressed=true]').dataset.r; $('#rt').innerHTML = RT[i].map(r => `<li><b>${r[0]}</b><span><strong>${r[1]}</strong>${r[2]}</span></li>`).join(''); };
+  one('#rtc', rt); rt();
+})();
+</script>
+</body>
+</html>

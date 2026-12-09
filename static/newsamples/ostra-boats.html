@@ -110,9 +110,10 @@ button{background:none;border:0;cursor:pointer}
 .mapsec{padding:18vh 0 16vh}
 .mtop{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
 .mapgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:4vw;margin-top:8vh;align-items:start}
-.map{position:relative;border-radius:18px;overflow:hidden;background:#0a1d2b;box-shadow:inset 0 0 0 1px var(--line)}
+.map{position:relative;border-radius:18px;overflow:hidden;background:#06121b;box-shadow:inset 0 0 0 1px var(--line)}
 .map svg{display:block;width:100%;height:auto}
-.map .land{fill:#132c3d;stroke:rgba(236,229,216,.28);stroke-width:1.2}
+.map .land{fill:#1d3a4d;stroke:rgba(236,229,216,.45);stroke-width:1.2}
+.map .cnt{fill:none;stroke:rgba(127,196,184,.16);stroke-width:1;stroke-dasharray:2 5}
 .map .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:rgba(236,229,216,.5)}
 .map .sea{font-family:var(--serif);font-style:italic;font-size:22px;fill:rgba(236,229,216,.35)}
 .map .raft{fill:none;stroke:rgba(236,229,216,.35);stroke-width:1}
@@ -127,7 +128,7 @@ button{background:none;border:0;cursor:pointer}
 .map .home text{font-family:var(--serif);font-size:20px;fill:var(--pearl)}
 .map #route{fill:none;stroke:var(--coral);stroke-width:1.6;stroke-dasharray:5 6}
 .map .km{font-family:var(--mono);font-size:12px;fill:var(--coral)}
-.map .scale{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.map .scale{position:absolute;left:18px;top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .sups{list-style:none;border-top:1px solid var(--line)}
 .sups button{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:baseline;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .3s,padding .4s}
 .sups button:hover{color:var(--pearl)}
@@ -227,9 +228,9 @@ html.rm .track,.day.flat .track{overflow-x:auto;scroll-snap-type:x mandatory;tra
           <path class="land" d="M610 0H800V560H252C262 520 272 482 292 456C312 432 340 440 365 449C400 440 432 410 462 384C490 360 506 341 522 331C546 313 556 291 566 276C590 246 610 226 622 206C634 186 642 168 638 148C632 108 616 58 610 0Z"/>
           <path class="land" d="M440 236C452 222 478 220 494 230C506 238 502 256 488 262C470 270 446 266 438 254C434 248 435 241 440 236Z"/>
           <path class="land" d="M128 506C140 496 162 498 170 510C176 520 168 534 154 538C140 541 126 532 124 520C123 514 124 510 128 506Z"/>
-          <g class="raft" id="rafts"></g>
-          <text class="sea" x="250" y="470">Atlantic</text>
-          <text class="sea" x="400" y="300" style="font-size:18px">Ría de Arousa</text>
+          <path class="cnt" d="M0 440C60 436 120 414 170 380C220 346 262 300 300 264C350 220 400 194 450 168C500 140 540 120 598 30"/><path class="cnt" d="M200 560C215 515 235 470 270 440C310 420 350 425 390 420C430 400 460 370 490 345C515 320 535 300 550 270C575 235 595 210 605 180"/><g class="raft" id="rafts"></g>
+          <text class="sea" x="30" y="470">Atlantic</text>
+          <text class="sea" x="0" y="0" style="font-size:20px" transform="translate(236 352) rotate(-38)">Ría de Arousa</text>
           <text class="lab" x="60" y="370">Barbanza</text>
           <text class="lab" x="640" y="52">Rianxo</text>
           <text class="lab" x="420" y="220">Illa de Arousa</text>
