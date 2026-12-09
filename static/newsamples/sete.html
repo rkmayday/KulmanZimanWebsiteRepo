@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sete Bicycles, Lisbon | Electric bikes that iron the hills flat</title>
+<meta name="description" content="Sete builds electric bikes in Marvila, Lisbon, for a city of seven hills, tram rails and polished limestone. Torque-sensing front hub, carbon belt, removable battery. Build yours or book a hill test on the Bica.">
+<meta name="theme-color" content="#0c2420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2420'/%3E%3Cpath d='M12 46h12v-9h12v-9h16' fill='none' stroke='%23f7c331' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/sete/bica.webp">
+<style>
+:root{
+  --ink:#0c2420;--ink2:#11302a;--moss:#1c4a3f;--chalk:#f2efe6;--chalk2:#e4dfd1;--tram:#f7c331;--tram2:#e8a90f;
+  --mute:rgba(242,239,230,.7);--faint:rgba(242,239,230,.42);--line:rgba(242,239,230,.16);
+  --imute:rgba(12,36,32,.68);--iline:rgba(12,36,32,.16);
+  --disp:"Unbounded",system-ui,sans-serif;--sans:"Onest",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.6vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--chalk);-webkit-text-size-adjust:100%}
+body{background:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.y{color:var(--tram)}
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:calc(var(--vh,1vh)*100);overflow:hidden}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:16px 22px;border-radius:4px;background:var(--tram);color:var(--ink);font-weight:500;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#ffd35a}
+.btn .ar{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 1px rgba(242,239,230,.45)}
+.btn.ghost:hover{background:rgba(242,239,230,.1)}
+.btn.dark{background:var(--ink);color:var(--chalk)}
+.btn.dark:hover{background:var(--moss)}
+.btn small{opacity:.62;font-size:10px}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);transition:background .5s,padding .5s,color .4s}
+.hd.solid{background:rgba(12,36,32,.95);padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;font-size:23px;letter-spacing:-.01em;line-height:1}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--mute);font-weight:400;text-transform:uppercase;margin-left:4px;padding-top:3px}
+.nav{display:flex;gap:34px}
+.nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .3s;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tram);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover{color:var(--chalk)}.nav a:hover::after{transform:scaleX(1)}
+.hd-r{display:flex;align-items:center;gap:10px}
+.bagbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.4);transition:background .3s}
+.bagbtn:hover{background:rgba(242,239,230,.1)}
+.bagbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--tram);color:var(--ink);font-weight:500;font-size:10px;padding:0 5px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bagbtn b.pop{transform:scale(1.35)}
+.hd .btn{padding:12px 16px}
+
+/* ---------- HERO ---------- */
+#hero{height:230vh}
+#hero .pin{background:var(--ink)}
+.h-bg{position:absolute;inset:0;will-change:transform}
+.h-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.h-shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(12,36,32,.78) 0%,rgba(12,36,32,.34) 26%,rgba(12,36,32,.38) 52%,rgba(12,36,32,.93) 100%),
+  linear-gradient(90deg,rgba(12,36,32,.72) 0%,rgba(12,36,32,.2) 55%,rgba(12,36,32,.5) 100%)}
+.h-meta{position:absolute;top:96px;left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;color:var(--mute);line-height:1.9}
+.h-meta b{color:var(--chalk);font-weight:500}
+.h-meta .r{text-align:right}
+.dotlive{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tram);margin-right:8px;vertical-align:1px;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+.h-title{position:absolute;left:var(--gut);bottom:calc(21vh + 10px);margin:0;font-weight:inherit}
+.h-word{position:relative;display:block;font-family:var(--disp);font-weight:800;font-size:clamp(64px,min(15.2vw,25vh),250px);line-height:1;letter-spacing:0;color:var(--chalk);white-space:nowrap}
+.h-word .lt{display:inline-block;position:relative;will-change:transform}
+.h-word .lt i{display:inline-block;font-style:normal;animation:ltIn 1.3s cubic-bezier(.16,.8,.2,1) both}
+.h-word .lt::after{content:"";position:absolute;left:-.02em;right:-.02em;top:.86em;height:.055em;background:var(--tram);border-radius:2px}
+.h-word .lt.cm::after{display:none}
+@keyframes ltIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+.h-slope{position:absolute;left:-.1em;top:.885em;width:135%;height:0;border-top:1.5px dashed rgba(242,239,230,.55);transform-origin:0 0;will-change:transform}
+.h-slope span{position:absolute;left:74%;top:-24px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.h-l2{position:relative;display:block;margin-top:.32em;font-family:var(--disp);font-weight:700;font-size:clamp(32px,min(6.4vw,10.5vh),104px);line-height:1.02;letter-spacing:-.01em;white-space:nowrap}
+.h-l2 .o,.h-l2 .f{display:block}
+.h-l2 .o{color:rgba(242,239,230,.24)}
+.h-l2 .f{position:absolute;inset:0;color:var(--tram);opacity:0;will-change:opacity}
+.h-aside{position:absolute;right:var(--gut);bottom:9vh;width:min(360px,30vw);display:flex;flex-direction:column;gap:26px}
+.read{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.read .k{color:var(--mute);display:block;margin-bottom:6px}
+.read .v{font-family:var(--disp);font-weight:600;font-size:40px;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read .v small{font-size:.45em;font-weight:500;margin-left:3px;color:var(--mute)}
+.read .v.y small{color:var(--tram)}
+.bars{grid-column:1/-1;display:flex;gap:4px;height:22px;align-items:flex-end}
+.bars i{flex:1;height:100%;background:rgba(242,239,230,.14);border-radius:1px;transform-origin:bottom;position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;background:var(--tram);opacity:0;transition:opacity .25s}
+.bars i.on::after{opacity:1}
+.h-sub{font-size:16.5px;line-height:1.6;color:var(--mute);max-width:36ch}
+.h-sub b{color:var(--chalk);font-weight:500}
+.h-cta{display:flex;gap:10px;flex-wrap:wrap}
+.h-foot{position:absolute;left:var(--gut);bottom:9vh;color:var(--mute);display:flex;gap:26px;align-items:center}
+.h-foot .sc{display:inline-flex;align-items:center;gap:10px}
+.h-foot .sc i{width:1px;height:28px;background:linear-gradient(var(--tram),transparent);display:block;animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.band{background:var(--tram);color:var(--ink);overflow:hidden;position:relative;z-index:2}
+.band .row{display:flex;width:max-content;animation:mq 46s linear infinite}
+.band span{font-family:var(--disp);font-weight:600;font-size:clamp(18px,2vw,28px);letter-spacing:0;padding:22px 0;white-space:nowrap;display:flex;align-items:center}
+.band span::after{content:"";width:22px;height:12px;margin:0 30px;background:
+  linear-gradient(var(--ink),var(--ink)) 0 100%/7px 4px no-repeat,linear-gradient(var(--ink),var(--ink)) 7px 4px/8px 4px no-repeat,linear-gradient(var(--ink),var(--ink)) 15px 0/7px 4px no-repeat}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- manifesto ---------- */
+.sec{position:relative;padding:clamp(90px,13vw,180px) var(--gut)}
+.kick{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:34px}
+.kick b{color:var(--tram);font-weight:500}
+.kick::before{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
+#manifesto{padding-bottom:clamp(70px,9vw,130px)}
+.mf{font-family:var(--disp);font-weight:500;font-size:clamp(25px,3.55vw,54px);line-height:1.22;letter-spacing:-.005em;max-width:24ch}
+.mf .w{opacity:.17;transition:opacity .35s}
+.mf .w.on{opacity:1}
+.mf .y.w.on{color:var(--tram)}
+.pill{display:inline-block;height:.8em;aspect-ratio:2.1/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;opacity:.17;transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1);transform:scale(.8)}
+.pill.on{opacity:1;transform:none}
+.pill img{width:100%;height:100%;object-fit:cover}
+.mf-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(60px,8vw,110px);border-top:1px solid var(--line);padding-top:26px}
+.mf-foot div{display:flex;flex-direction:column;gap:8px}
+.mf-foot .n{font-family:var(--disp);font-weight:600;font-size:clamp(28px,3vw,44px);line-height:1;white-space:nowrap}
+.mf-foot .n small{font-size:.42em;color:var(--mute);margin-left:4px;font-weight:500}
+.mf-foot p{color:var(--mute);font-size:14.5px;line-height:1.5;max-width:26ch}
+
+/* ---------- anatomy ---------- */
+#anatomy{height:420vh;background:#b9b6ae}
+#anatomy .pin{background:#b9b6ae;color:var(--ink)}
+.an-cam{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.22,.8,.2,1);will-change:transform}
+.an-cam img{position:absolute;max-width:none}
+.an-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--chalk);box-shadow:0 0 0 1px rgba(12,36,32,.4);transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .3s}
+.an-dot::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--tram);opacity:0;transform:scale(.4);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.an-dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--tram);opacity:0}
+.an-dot.on{background:var(--tram);transform:scale(1.15);box-shadow:0 0 0 2px var(--ink)}
+.an-dot.on::before{opacity:1;transform:none}
+.an-dot.on::after{animation:ring 1.8s infinite}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+.an-tag{position:absolute;transform:translate(18px,-50%);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--chalk);padding:7px 10px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .35s, transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.an-tag.on{opacity:1;transform:translate(24px,-50%)}
+.an-tag.lft{transform:translate(calc(-100% - 18px),-50%)}
+.an-tag.lft.on{transform:translate(calc(-100% - 24px),-50%)}
+.an-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(185,182,174,.96) 0%,rgba(185,182,174,.86) 26%,rgba(185,182,174,0) 44%);pointer-events:none}
+.an-head{position:absolute;left:var(--gut);top:104px;width:min(440px,34vw)}
+.an-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,3.3vw,50px);line-height:1.04;letter-spacing:-.01em}
+.an-cards{position:relative;margin-top:30px;height:220px}
+.an-card{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.an-card.on{opacity:1;transform:none;pointer-events:auto}
+.an-card .mono{color:var(--imute);display:flex;gap:14px}
+.an-card .mono b{color:var(--ink);font-weight:500}
+.an-card h3{font-family:var(--disp);font-weight:600;font-size:22px;line-height:1.2;margin:12px 0 10px;letter-spacing:0}
+.an-card p{font-size:15.5px;line-height:1.55;color:rgba(12,36,32,.82);max-width:40ch}
+.an-card .spec{display:flex;gap:22px;margin-top:14px}
+.an-card .spec span{font-family:var(--disp);font-weight:600;font-size:19px;white-space:nowrap}
+.an-card .spec small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--imute);font-weight:400;margin-top:2px}
+.an-rail{position:absolute;left:var(--gut);bottom:calc(7vh + 44px);display:flex;gap:18px}
+.an-rail button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(12,36,32,.55);transition:color .3s}
+.an-rail button i{width:56px;height:2px;background:currentColor;transform-origin:left;opacity:.4;transition:opacity .4s,background .4s}
+.an-rail button.on{color:var(--ink)}
+.an-rail button.on i{opacity:1;background:var(--ink)}
+.an-count{position:absolute;left:var(--gut);bottom:7vh;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--ink);display:flex;gap:12px;align-items:baseline}
+.an-count .mono{color:var(--imute);font-family:var(--mono)}
+
+/* ---------- build + range ---------- */
+#build{background:var(--ink);padding-top:clamp(100px,12vw,170px)}
+.b-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px,5vw,70px)}
+.b-top h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,76px);line-height:1.02;letter-spacing:-.01em;max-width:13ch}
+.b-top p{color:var(--mute);max-width:40ch;font-size:16px}
+.b-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.map{position:sticky;top:90px;aspect-ratio:1/1;border-radius:6px;background:var(--ink2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map .water{fill:#0a1d1a}
+.map .coast{fill:none;stroke:rgba(242,239,230,.28);stroke-width:1.2}
+.map .grid circle{fill:none;stroke:rgba(242,239,230,.08);stroke-dasharray:2 5}
+.map .grid line{stroke:rgba(242,239,230,.06)}
+.map .gl{font-family:var(--mono);font-size:9px;fill:rgba(242,239,230,.35);letter-spacing:.06em}
+.reach{transform-box:view-box;transform-origin:var(--ox) var(--oy);transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.reach .fill{fill:rgba(247,195,49,.08)}
+.reach .edge{fill:none;stroke:var(--tram);stroke-width:2;vector-effect:non-scaling-stroke}
+.place circle{fill:rgba(242,239,230,.35);transition:fill .4s}
+.place text{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;fill:rgba(242,239,230,.45);transition:fill .4s;text-transform:uppercase}
+.place.in circle{fill:var(--tram)}
+.place.in text{fill:var(--chalk)}
+.home circle{fill:var(--tram)}
+.home .pulse{fill:none;stroke:var(--tram);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pul 2.4s infinite}
+@keyframes pul{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
+.map-hud{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;gap:12px;color:var(--mute);pointer-events:none}
+.map-hud b{color:var(--chalk);font-weight:500}
+.map-big{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.map-big .v{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4vw,58px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.map-big .v small{font-size:.38em;margin-left:6px;color:var(--mute);font-weight:500}
+.map-big .k{color:var(--mute);display:block;margin-bottom:8px}
+.map-big .r{text-align:right}
+.map-big .r b{font-family:var(--disp);font-weight:600;font-size:22px;color:var(--tram);display:block}
+
+.cfg{display:flex;flex-direction:column;gap:30px}
+.opt h3{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--mute);margin-bottom:12px;border-top:1px solid var(--line);padding-top:16px}
+.opt h3 b{color:var(--chalk);font-weight:500}
+.seg{display:grid;gap:8px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}.seg.c4{grid-template-columns:repeat(4,1fr)}
+.seg button{border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:box-shadow .3s,background .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.seg button:hover{box-shadow:inset 0 0 0 1px rgba(242,239,230,.5)}
+.seg button strong{font-family:var(--disp);font-weight:600;font-size:17px;line-height:1.15;letter-spacing:0}
+.seg button span{font-size:12.5px;color:var(--mute);line-height:1.35}
+.seg button.on{background:var(--chalk);color:var(--ink);box-shadow:none}
+.seg button.on span{color:var(--imute)}
+.seg button:active{transform:scale(.97)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:box-shadow .3s}
+.sw button i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw button.on{box-shadow:inset 0 0 0 1.5px var(--tram)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;text-align:left;transition:background .3s,box-shadow .3s}
+.chk button em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--mute)}
+.chk button i{width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(242,239,230,.5);flex:none;position:relative}
+.chk button.on{box-shadow:inset 0 0 0 1px var(--tram);background:rgba(247,195,49,.08)}
+.chk button.on i{background:var(--tram);box-shadow:none}
+.chk button.on i::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--chalk);color:var(--ink);border-radius:6px;padding:20px 20px 20px 24px}
+.buy .k{color:var(--imute);display:block;margin-bottom:6px}
+.price{font-family:var(--disp);font-weight:700;font-size:clamp(34px,3.6vw,48px);line-height:1;display:flex;font-variant-numeric:tabular-nums;letter-spacing:0}
+.price .dg{display:inline-block;height:1em;overflow:hidden;position:relative}
+.price .dg>span{display:flex;flex-direction:column;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.price .dg>span>span{height:1em;line-height:1;display:block}
+.buy small.note{display:block;font-size:12.5px;color:var(--imute);margin-top:6px}
+.chip-sum{font-size:13px;color:var(--mute);line-height:1.5}
+
+/* ---------- ownership stack ---------- */
+#own{padding-bottom:6vh}
+.own-top{max-width:900px;margin-bottom:clamp(40px,6vw,80px)}
+.own-top h2{font-family:var(--disp);font-weight:700;font-size:clamp(32px,4.6vw,70px);line-height:1.04;letter-spacing:-.01em}
+.stack{position:relative}
+.card{position:sticky;top:calc(96px + var(--i) * 16px);height:min(66vh,580px);margin-bottom:6vh;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--chalk);color:var(--ink);transform-origin:50% 0;will-change:transform}
+.card:nth-child(2){background:#e9e3d2}.card:nth-child(3){background:var(--tram)}.card:nth-child(4){background:#d9e2d6}
+.card .tx{padding:clamp(26px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.card .num{font-family:var(--disp);font-weight:700;font-size:clamp(60px,7vw,110px);line-height:1;color:rgba(12,36,32,.16);letter-spacing:0}
+.card h3{font-family:var(--disp);font-weight:700;font-size:clamp(24px,2.5vw,38px);line-height:1.08;letter-spacing:-.005em;margin-bottom:14px}
+.card p{font-size:16px;line-height:1.6;color:rgba(12,36,32,.8);max-width:44ch}
+.card .mono{color:rgba(12,36,32,.62)}
+.card .ph{position:relative;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .dim{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;will-change:opacity}
+
+/* ---------- test ride ---------- */
+#ride{background:var(--chalk);color:var(--ink);padding:0}
+.ride{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:100vh}
+.ride-ph{position:relative;overflow:hidden;background:var(--ink)}
+.ride-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,36,32,.7),rgba(12,36,32,0) 45%,rgba(12,36,32,0) 75%,rgba(12,36,32,.6))}
+.ride-ph h2,.ride-ph .cap{z-index:2}
+.ride-ph img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.ride-ph .cap{position:absolute;left:24px;right:24px;bottom:22px;color:var(--chalk);display:flex;justify-content:space-between;gap:12px}
+.ride-ph h2{position:absolute;left:24px;right:24px;top:110px;font-family:var(--disp);font-weight:700;font-size:clamp(34px,4.2vw,64px);line-height:1.03;letter-spacing:-.01em;color:var(--chalk)}
+.ride-f{padding:clamp(40px,6vw,100px) var(--gut) clamp(40px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.ride-f .lead{font-size:17px;line-height:1.6;color:rgba(12,36,32,.78);max-width:46ch;margin-bottom:34px}
+.step{border-top:1px solid var(--iline);padding:20px 0}
+.step h4{display:flex;gap:14px;align-items:baseline;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:rgba(12,36,32,.62);margin-bottom:14px}
+.step h4 b{color:var(--ink);font-weight:500}
+.hills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hills button,.days button,.times button{border-radius:4px;box-shadow:inset 0 0 0 1px rgba(12,36,32,.22);padding:12px;text-align:left;transition:background .3s,color .3s,box-shadow .3s}
+.hills button strong{display:block;font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:0}
+.hills button span{font-size:12px;color:rgba(12,36,32,.62);line-height:1.35;display:block;margin-top:3px}
+.hills button.on,.days button.on,.times button.on{background:var(--ink);color:var(--chalk);box-shadow:none}
+.hills button.on span{color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.days button{text-align:center;padding:10px 4px}
+.days button small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.days button strong{font-family:var(--disp);font-weight:600;font-size:20px;display:block;line-height:1.2}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.times button{padding:9px 14px;font-family:var(--mono);font-size:11px}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fld input{width:100%;padding:15px 14px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1px rgba(12,36,32,.22);background:#fff;font-size:15px;color:var(--ink);outline:none;transition:box-shadow .3s}
+.fld input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.fld input.bad{box-shadow:inset 0 0 0 2px #c2410c}
+.ride-go{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.ride-go p{font-size:13px;color:rgba(12,36,32,.62);max-width:34ch}
+/* ticket */
+.ticket-wrap{display:none}
+.done .ride-steps{display:none}
+.done .ticket-wrap{display:block}
+.ticket{position:relative;background:var(--tram);color:var(--ink);border-radius:6px;padding:26px 28px 24px;max-width:520px;animation:tk 1s cubic-bezier(.2,.9,.2,1) both;overflow:hidden}
+@keyframes tk{from{transform:translateY(40px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--chalk)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .tt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed rgba(12,36,32,.4);padding-bottom:16px;margin-bottom:16px}
+.ticket .tt strong{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:0}
+.ticket dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.ticket dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.ticket dd{font-family:var(--disp);font-weight:600;font-size:17px}
+.ticket .holes{display:flex;gap:10px;margin-top:20px}
+.ticket .holes i{width:14px;height:14px;border-radius:50%;background:var(--chalk);transform:scale(0);animation:punch .35s cubic-bezier(.3,1.6,.5,1) forwards}
+.ticket .holes i:nth-child(1){animation-delay:.7s}.ticket .holes i:nth-child(2){animation-delay:.9s}.ticket .holes i:nth-child(3){animation-delay:1.1s}
+@keyframes punch{to{transform:scale(1)}}
+.ticket-wrap p{margin-top:18px;font-size:14.5px;color:rgba(12,36,32,.72);max-width:48ch}
+.ticket-wrap button{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- specs + faq ---------- */
+#specs{background:var(--ink)}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px)}
+.sp-grid h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,3.6vw,54px);line-height:1.05;letter-spacing:-.01em;margin-bottom:30px}
+.spec-t{border-top:1px solid var(--line)}
+.spec-t div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec-t dt{color:var(--mute);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-family:var(--disp);font-weight:500;font-size:18px;line-height:1.35;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:14px;height:14px;position:relative;margin-top:6px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--tram);transition:transform .4s}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:56ch}
+
+/* ---------- footer ---------- */
+.ft{background:var(--ink);padding:clamp(60px,8vw,110px) var(--gut) 28px;border-top:1px solid var(--line);overflow:hidden}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:clamp(40px,6vw,80px)}
+.ft-top p{color:var(--mute);font-size:15px;max-width:34ch}
+.ft-top h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--faint);margin-bottom:14px}
+.ft-top ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ft-top a:hover{color:var(--tram)}
+.ft-word{font-family:var(--disp);font-weight:800;line-height:1;letter-spacing:0;white-space:nowrap;color:var(--chalk);display:flex;align-items:flex-end;gap:.06em;padding-bottom:.04em}
+.ft-word .st{display:block;width:.69em;height:.68em;margin:0 0 .125em .08em;flex:none;overflow:visible}
+.ft-word .st rect{fill:var(--tram);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.ft-word.flat .st rect:nth-child(2){transform:scaleY(.508)}
+.ft-word.flat .st rect:nth-child(3){transform:scaleY(.34);transition-delay:.12s}
+.base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:12.5px;color:var(--faint)}
+.base a:hover{color:var(--chalk)}
+
+/* ---------- bag drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(5,15,13,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--chalk);color:var(--ink);z-index:81;transform:translateX(102%);transition:transform .6s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column}
+.bag-open .scrim{opacity:1;pointer-events:auto}
+.bag-open .drawer{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--iline)}
+.dr-h strong{font-family:var(--disp);font-weight:700;font-size:22px}
+.dr-h button{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:8px 0}
+.dr-b{flex:1;overflow:auto;padding:8px 24px}
+.dr-empty{padding:40px 0;color:rgba(12,36,32,.62);font-size:15px}
+.it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--iline);align-items:start}
+.it .th{width:76px;height:58px;border-radius:4px;overflow:hidden;background:#b9b6ae}
+.it .th img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.it h6{font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.25}
+.it p{font-size:12.5px;color:rgba(12,36,32,.66);line-height:1.45;margin-top:3px}
+.it .q{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--mono);font-size:11px}
+.it .q button{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(12,36,32,.3);display:grid;place-items:center;font-size:14px;line-height:1}
+.it .pr{font-family:var(--disp);font-weight:600;font-size:15px;text-align:right;white-space:nowrap}
+.it .rm{display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;color:rgba(12,36,32,.6);margin-left:auto}
+.dr-f{padding:20px 24px 26px;border-top:1px solid var(--iline)}
+.dr-f .row{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:8px;color:rgba(12,36,32,.72)}
+.dr-f .row.t{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--ink);margin:12px 0 16px}
+.dr-f .btn{width:100%;justify-content:center}
+.dr-ok{padding:40px 0}
+.dr-tip{margin-top:24px;padding:18px;border-radius:6px;background:#e7e2d3}
+.dr-tip strong{font-family:var(--disp);font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.dr-tip p{font-size:14px;color:rgba(12,36,32,.72);margin-bottom:10px}
+.dr-tip a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.dr-ok strong{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.15;display:block;margin-bottom:12px}
+.dr-ok p{font-size:15px;color:rgba(12,36,32,.72)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:90;background:var(--chalk);color:var(--ink);padding:12px 16px;border-radius:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;transform:translate(-50%,240%);transition:transform .5s cubic-bezier(.2,.9,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav{display:none}
+}
+@media (max-width:860px){
+  .hd{padding-top:14px;padding-bottom:14px}
+  .logo small{display:none}
+  .hd .btn{display:none}
+  #hero{height:210vh}
+  .h-meta{top:76px;font-size:9.5px}
+  .h-meta .hide-m{display:none}
+  .h-title{left:var(--gut);right:var(--gut);top:calc(25vh + 34px);bottom:auto}
+  .h-word{font-size:min(21vw,16vh)}
+  .h-l2{font-size:min(9.4vw,6.4vh);margin-top:.4em}
+  .h-aside{left:var(--gut);right:var(--gut);width:auto;bottom:5vh;gap:20px}
+  .read{grid-template-columns:1fr 1fr;gap:12px}
+  .read .v{font-size:30px}
+  .h-sub{font-size:15px}
+  .h-cta .btn{flex:1;justify-content:center;padding:15px 12px}
+  .h-foot{display:none}
+  .mf-foot{grid-template-columns:1fr 1fr;row-gap:30px}
+  #anatomy{height:400vh}
+  .an-head{left:var(--gut);right:var(--gut);width:auto;top:auto}
+  .an-head h2{font-size:clamp(24px,6.6vw,30px)}
+  .an-cards{height:236px;margin-top:16px}
+  .an-card h3{font-size:19px;margin:8px 0 6px}
+  .an-card p{font-size:14.5px}
+  .an-rail{bottom:auto;left:var(--gut);gap:8px}
+  .an-fade{display:none}
+  .an-rail button span{display:none}
+  .an-rail button i{width:34px;height:3px;transform:none;opacity:.35}
+  .an-rail button.on i{transform:none;opacity:1}
+  .an-count{display:none}
+  .an-tag{font-size:9px;padding:5px 7px}
+  .b-top{flex-direction:column;align-items:flex-start;gap:18px}
+  .b-grid{grid-template-columns:1fr}
+  .map{position:relative;top:0}
+  .place text{font-size:17px}
+  .map .gl{font-size:14px}
+  .map .grid text{display:none}
+  .seg.c4{grid-template-columns:repeat(2,1fr)}
+  .seg.c3 button{padding:12px 10px}
+  .seg button strong{font-size:15px}
+  .chk{grid-template-columns:1fr}
+  .buy{flex-direction:column;align-items:stretch}
+  .buy .btn{justify-content:center}
+  .card{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:min(74vh,600px);top:calc(76px + var(--i) * 12px)}
+  .card .ph{order:-1;height:34vh}
+  .card .tx{gap:10px;padding:22px 20px}
+  .card .num{font-size:44px}
+  .card p{font-size:14.5px}
+  .ride{grid-template-columns:1fr}
+  .ride-ph{height:78vh}
+  .ride-ph h2{top:auto;bottom:70px;font-size:clamp(30px,8.6vw,40px)}
+  .hills{grid-template-columns:1fr 1fr}
+  .days{grid-template-columns:repeat(3,1fr)}
+  .fld{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:1fr}
+  .spec-t div{grid-template-columns:118px 1fr;font-size:14px}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ft-top>div:first-child{grid-column:1/-1}
+  .ticket{padding:22px 20px}
+  .ticket .tt strong{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #hero,#anatomy{height:auto}
+  #hero .pin{position:relative;height:100vh}
+  #anatomy .pin{position:relative}
+  .card{position:relative;top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a class="logo" href="/newsamples/sete" aria-label="Sete Bicycles, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7c331"/><path d="M6.5 23.5h6v-5h6v-5h7" fill="none" stroke="#0c2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    sete<small>Bicycles, Lisboa</small>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#anatomy">The bike</a>
+    <a href="#build">Range and build</a>
+    <a href="#own">Owning one</a>
+    <a href="#ride">Hill test</a>
+  </nav>
+  <div class="hd-r">
+    <button class="bagbtn" id="bagBtn" aria-label="Open bag">Bag <b id="bagN">0</b></button>
+    <a class="btn" href="#build">Build yours <span class="ar">&rarr;</span></a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="hero" class="stage" data-stop-y="0">
+  <div class="pin">
+    <div class="h-bg" id="hBg"><img src="/newsamples/img/sete/bica.webp" alt="The Bica funicular climbing a steep cobbled street in Lisbon, tram rails in the foreground" width="1600" height="1645" fetchpriority="high"></div>
+    <div class="h-shade"></div>
+    <div class="h-meta mono">
+      <div><span class="dotlive"></span><b>Rua da Bica</b>, Lisboa<br><span class="hide-m">38.7106 N &middot; 9.1466 W</span></div>
+      <div class="r">Lisboa <b id="clock">--:--</b><br><span class="hide-m">Seven hills &middot; one battery</span></div>
+    </div>
+    <h1 class="h-title" id="hTitle" aria-label="Hills, ironed flat.">
+      <span class="h-word" id="hWord" aria-hidden="true"><span class="h-slope" id="hSlope"><span>The street, still 20%</span></span><span class="lt"><i>H</i></span><span class="lt"><i>I</i></span><span class="lt"><i>L</i></span><span class="lt"><i>L</i></span><span class="lt"><i>S</i></span><span class="lt cm"><i>,</i></span></span>
+      <span class="h-l2" aria-hidden="true"><span class="o">ironed flat.</span><span class="f" id="hFill">ironed flat.</span></span>
+    </h1>
+    <div class="h-aside">
+      <div class="read">
+        <div><span class="k mono">Gradient you feel</span><span class="v" id="rFeel">20<small>%</small></span></div>
+        <div><span class="k mono">Motor adding</span><span class="v y" id="rMot">0<small>W</small></span></div>
+        <div class="bars" id="rBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="h-sub"><b>Electric bikes built in Marvila, Lisbon,</b> for a city of seven hills, tram rails and polished limestone. The motor reads your push and adds exactly enough.</p>
+      <div class="h-cta">
+        <a class="btn" href="#build">Build yours <small>from &euro;2,890</small></a>
+        <a class="btn ghost" href="#ride">Book a hill test</a>
+      </div>
+    </div>
+    <div class="h-foot mono"><span class="sc"><i></i>Scroll to climb</span><span>Sete Um &middot; 250 W &middot; 25 km/h</span></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="row" id="band"></div></div>
+
+<!-- MANIFESTO -->
+<section class="sec" id="manifesto">
+  <div class="kick mono"><b>01</b> Why a Lisbon bike</div>
+  <p class="mf" id="mf" data-words>Lisbon is built on seven hills <span class="pill"><img src="/newsamples/img/sete/view.webp" alt="" loading="lazy" width="900" height="1350"></span> and paved with limestone that shines like soap when it rains. We spent two winters riding the Bica, the Gl&oacute;ria and the Gra&ccedil;a <span class="pill"><img src="/newsamples/img/sete/dusk.webp" alt="" loading="lazy" width="1000" height="1498"></span> until the bike felt the same uphill as it does along the river. <span class="y">The hill stays. The effort doesn't.</span> <span class="pill"><img src="/newsamples/img/sete/river.webp" alt="" loading="lazy" width="1200" height="800"></span></p>
+  <div class="mf-foot">
+    <div><span class="n">60<small>Nm</small></span><p>Front hub torque, read from your pedal stroke, not a throttle.</p></div>
+    <div><span class="n">47<small>mm</small></span><p>Wide tyres that roll over calçada and cross tram rails without a wobble.</p></div>
+    <div><span class="n">19.6<small>kg</small></span><p>Light enough to carry up the stairs to a third-floor flat in Alfama.</p></div>
+    <div><span class="n">0<small>ml oil</small></span><p>Carbon belt drive. Nothing to grease, nothing on your trousers.</p></div>
+  </div>
+</section>
+
+<!-- ANATOMY -->
+<section id="anatomy" class="stage">
+  <div class="pin">
+    <div class="an-cam" id="anCam">
+      <img id="anImg" src="/newsamples/img/sete/bike.webp" alt="The Sete Um electric bike in matte black, side view against a concrete wall" width="1400" height="934" loading="lazy">
+    </div>
+    <div class="an-fade"></div>
+    <div class="an-head">
+      <div class="kick mono" style="margin-bottom:18px;color:var(--imute)"><b style="color:var(--ink)">02</b> The Sete Um, part by part</div>
+      <h2>Everything a steep city asks of a bike.</h2>
+      <div class="an-cards" id="anCards">
+        <div class="an-card"><div class="mono"><b>01 / 05</b> Motor</div><h3>A quiet front hub that only pushes when you do.</h3><p>The torque sensor reads your pedal four thousand times a second and matches it. Stop pedalling and it stops, so the bike never runs ahead of you on wet stone.</p><div class="spec"><span>250 W<small>Rated</small></span><span>60 Nm<small>Peak torque</small></span><span>25 km/h<small>Assist limit</small></span></div></div>
+        <div class="an-card"><div class="mono"><b>02 / 05</b> Battery</div><h3>Inside the down tube, out with one key.</h3><p>Carry the battery upstairs instead of the bike. It charges from empty in four and a half hours on a normal plug, and comes in three sizes.</p><div class="spec"><span>400 to 720 Wh<small>Capacity</small></span><span>4 h 30<small>Full charge, 540 Wh</small></span></div></div>
+        <div class="an-card"><div class="mono"><b>03 / 05</b> Drive</div><h3>A carbon belt, so nothing needs oil.</h3><p>No chain to rust in the salt air off the Tejo and nothing to mark your trousers. A belt like this typically runs for years before it needs replacing.</p><div class="spec"><span>0 ml<small>Oil, ever</small></span><span>Sealed<small>Belt guard</small></span></div></div>
+        <div class="an-card"><div class="mono"><b>04 / 05</b> Gears</div><h3>Two speeds that change themselves.</h3><p>An automatic hub shifts down as the street tilts and back up on the flat. You never think about gears on the way up to Gra&ccedil;a.</p><div class="spec"><span>2<small>Automatic speeds</small></span><span>Hub<small>Fully sealed</small></span></div></div>
+        <div class="an-card"><div class="mono"><b>05 / 05</b> Light and display</div><h3>Lights built into the frame, numbers in the top tube.</h3><p>The front and rear lights come on at dusk by themselves. A small display shows battery, assist level and speed, and goes dark when you lock up.</p><div class="spec"><span>70 lux<small>Front light</small></span><span>Auto<small>Dusk sensor</small></span></div></div>
+      </div>
+    </div>
+    <div class="an-rail" id="anRail">
+      <button data-i="0"><span>Motor</span><i></i></button><button data-i="1"><span>Battery</span><i></i></button><button data-i="2"><span>Drive</span><i></i></button><button data-i="3"><span>Gears</span><i></i></button><button data-i="4"><span>Lights</span><i></i></button>
+    </div>
+    <div class="an-count"><span id="anN">01</span><span class="mono">of 05 &middot; keep scrolling</span></div>
+  </div>
+</section>
+
+<!-- BUILD + RANGE -->
+<section class="sec" id="build">
+  <div class="kick mono"><b>03</b> Range and build</div>
+  <div class="b-top">
+    <h2>How far will <span class="y">one charge</span> take you?</h2>
+    <p>Pick a battery and an assist mode and the map redraws: everything inside the yellow line is there and back on one charge, measured from our workshop in Marvila.</p>
+  </div>
+  <div class="b-grid">
+    <div class="map" id="map">
+      <svg viewBox="0 0 600 600" id="mapSvg" role="img" aria-label="Map of the Lisbon region with the reach of one charge drawn as a yellow circle around Marvila"></svg>
+      <div class="map-hud mono"><span>Out and back from <b>Marvila</b></span><span id="mapCount"><b>0</b> of 10 places</span></div>
+      <div class="map-big">
+        <div><span class="k mono">Reach, each way</span><span class="v" id="mapKm">47<small>km</small></span></div>
+        <div class="r mono">Farthest in range<b id="mapFar">Cascais</b></div>
+      </div>
+    </div>
+    <div class="cfg" id="cfg">
+      <div class="opt"><h3>Battery <b id="oBat">540 Wh</b></h3>
+        <div class="seg c3" data-k="bat">
+          <button data-v="400"><strong>400 Wh</strong><span>Up to 70 km</span></button>
+          <button data-v="540" class="on"><strong>540 Wh</strong><span>Up to 95 km &middot; +&euro;240</span></button>
+          <button data-v="720"><strong>720 Wh</strong><span>Up to 125 km &middot; +&euro;520</span></button>
+        </div></div>
+      <div class="opt"><h3>Assist mode for the map <b id="oMode">Tour</b></h3>
+        <div class="seg c3" data-k="mode">
+          <button data-v="eco"><strong>Eco</strong><span>Gentle, longest range</span></button>
+          <button data-v="tour" class="on"><strong>Tour</strong><span>The everyday setting</span></button>
+          <button data-v="hill"><strong>Hill</strong><span>Full push, every street</span></button>
+        </div></div>
+      <div class="opt"><h3>Frame size <b id="oSize">M</b></h3>
+        <div class="seg c3" data-k="size">
+          <button data-v="S"><strong>S</strong><span>155 to 170 cm</span></button>
+          <button data-v="M" class="on"><strong>M</strong><span>168 to 183 cm</span></button>
+          <button data-v="L"><strong>L</strong><span>180 to 196 cm</span></button>
+        </div></div>
+      <div class="opt"><h3>Finish <b id="oFin">Breu, matte black</b></h3>
+        <div class="sw" data-k="fin">
+          <button data-v="Breu, matte black" class="on"><i style="background:#1b1d1d"></i>Breu</button>
+          <button data-v="Tejo, bottle green"><i style="background:#1c4a3f"></i>Tejo</button>
+          <button data-v="Bica, tram yellow"><i style="background:#f7c331"></i>Bica</button>
+          <button data-v="Cal, limewash white"><i style="background:#ece8dc"></i>Cal</button>
+        </div></div>
+      <div class="opt"><h3>Add-ons <b id="oAdd">None</b></h3>
+        <div class="chk" data-k="add">
+          <button data-v="rack" data-p="85"><span>Front rack</span><em>+&euro;85</em><i></i></button>
+          <button data-v="pan" data-p="140"><span>Rear rack and pannier</span><em>+&euro;140</em><i></i></button>
+          <button data-v="lock" data-p="70"><span>Frame lock and chain</span><em>+&euro;70</em><i></i></button>
+          <button data-v="kid" data-p="160"><span>Child seat mount</span><em>+&euro;160</em><i></i></button>
+        </div></div>
+      <div class="buy">
+        <div><span class="k mono">Sete Um, as built</span><div class="price" id="price" aria-live="polite"></div><small class="note">Fitted and delivered in Lisbon. Two-year cover included.</small></div>
+        <button class="btn dark" id="addBag">Add to bag <span class="ar">&rarr;</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNERSHIP STACK -->
+<section class="sec" id="own">
+  <div class="own-top">
+    <div class="kick mono"><b>04</b> Owning one</div>
+    <h2>We stay in the picture <span class="y">after the hill.</span></h2>
+  </div>
+  <div class="stack" id="stack">
+    <article class="card" style="--i:0"><div class="tx"><span class="num">01</span><div><h3>A hill test before anything else.</h3><p>Forty minutes on the steepest street you can think of, with one of us riding alongside. If it doesn't feel flat, don't buy it.</p></div><span class="mono">Free &middot; Tuesday to Saturday</span></div><div class="ph"><img src="/newsamples/img/sete/view.webp" alt="View over Lisbon rooftops toward the castle hill" loading="lazy" width="900" height="1350"></div><div class="dim"></div></article>
+    <article class="card" style="--i:1"><div class="tx"><span class="num">02</span><div><h3>Fitted to you in Marvila.</h3><p>Saddle height, bar reach and assist curve set to your body and your commute, in the workshop where the bike was built.</p></div><span class="mono">About one hour &middot; included</span></div><div class="ph"><img src="/newsamples/img/sete/grips.webp" alt="Yellow handlebar grips on a teal bicycle frame" loading="lazy" width="900" height="600"></div><div class="dim"></div></article>
+    <article class="card" style="--i:2"><div class="tx"><span class="num">03</span><div><h3>Serviced where you park it.</h3><p>Our van does the first service at 500 km at your door, anywhere inside the city limits. After that it's &euro;65 a visit, brakes and belt included.</p></div><span class="mono">First service free</span></div><div class="ph"><img src="/newsamples/img/sete/brake.webp" alt="Close-up of a hydraulic disc brake on a bicycle wheel" loading="lazy" width="900" height="506"></div><div class="dim"></div></article>
+    <article class="card" style="--i:3"><div class="tx"><span class="num">04</span><div><h3>Two years of cover, battery included.</h3><p>If the battery drops below 70% of its capacity inside two years, we replace it. Frames are covered for as long as you own the bike.</p></div><span class="mono">No small print about hills</span></div><div class="ph"><img src="/newsamples/img/sete/river.webp" alt="A rider walking her green electric bike along a riverside path" loading="lazy" width="1200" height="800"></div><div class="dim"></div></article>
+  </div>
+</section>
+
+<!-- TEST RIDE -->
+<section id="ride">
+  <div class="ride">
+    <div class="ride-ph"><img id="rideImg" src="/newsamples/img/sete/dusk.webp" alt="A steep Lisbon street with tram rails running down toward the river at dusk" loading="lazy" width="1000" height="1498">
+      <h2>Ride the steepest street first.</h2>
+      <div class="cap mono"><span>Hill tests leave from the workshop</span><span>Rua do A&ccedil;&uacute;car 64</span></div>
+    </div>
+    <div class="ride-f" id="rideF">
+      <div class="kick mono" style="color:rgba(12,36,32,.62)"><b style="color:var(--ink)">05</b> Book a hill test</div>
+      <p class="lead">Choose a hill, a day and a time. We'll bring the bike in your size to the bottom of it and ride up with you.</p>
+      <div class="ride-steps">
+        <div class="step"><h4><b>1</b> Pick a hill</h4>
+          <div class="hills" data-k="hill">
+            <button class="on" data-v="Bica"><strong>Bica</strong><span>Funicular street, rails and cobbles</span></button>
+            <button data-v="Gl&oacute;ria"><strong>Gl&oacute;ria</strong><span>Straight up to Bairro Alto</span></button>
+            <button data-v="Gra&ccedil;a"><strong>Gra&ccedil;a</strong><span>Long climb, tram 28 company</span></button>
+            <button data-v="Castelo"><strong>Castelo</strong><span>Tight turns to the castle walls</span></button>
+          </div></div>
+        <div class="step"><h4><b>2</b> Day and time</h4>
+          <div class="days" id="days"></div>
+          <div class="times" id="times"></div></div>
+        <div class="step"><h4><b>3</b> Who's riding</h4>
+          <div class="fld"><input id="fName" placeholder="Your name" autocomplete="name"><input id="fMail" placeholder="Email or phone" autocomplete="email"></div>
+          <div class="ride-go"><button class="btn dark" id="rideGo">Book the hill test <span class="ar">&rarr;</span></button><p>Free. Helmet provided. Nothing is sent: this is a demo.</p></div>
+        </div>
+      </div>
+      <div class="ticket-wrap" id="ticketWrap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS + FAQ -->
+<section class="sec" id="specs">
+  <div class="sp-grid">
+    <div>
+      <div class="kick mono"><b>06</b> Specification</div>
+      <h2>Sete Um</h2>
+      <dl class="spec-t">
+        <div><dt>Motor</dt><dd>Front hub, 250 W rated, 60 Nm, torque sensor</dd></div>
+        <div><dt>Assist</dt><dd>Up to 25 km/h, four levels plus walk mode</dd></div>
+        <div><dt>Battery</dt><dd>400, 540 or 720 Wh, removable with key</dd></div>
+        <div><dt>Range</dt><dd>Up to 70, 95 or 125 km in Eco</dd></div>
+        <div><dt>Drive</dt><dd>Carbon belt, two-speed automatic rear hub</dd></div>
+        <div><dt>Brakes</dt><dd>Hydraulic disc, 180 mm front, 160 mm rear</dd></div>
+        <div><dt>Tyres</dt><dd>28 x 1.85 in (47 mm), puncture belt</dd></div>
+        <div><dt>Weight</dt><dd>19.6 kg, size M with 400 Wh</dd></div>
+        <div><dt>Max load</dt><dd>130 kg rider and luggage</dd></div>
+      </dl>
+    </div>
+    <div class="faq">
+      <div class="kick mono"><b>07</b> Questions we get on the Bica</div>
+      <details open><summary>Is it legal everywhere a normal bike is?<i></i></summary><p>Yes. With a 250 W motor and assist that cuts out at 25 km/h it's a pedal-assisted bicycle under EU rules: no licence, no plates, and it goes in bike lanes.</p></details>
+      <details><summary>How does it handle tram rails?<i></i></summary><p>The 47 mm tyres are wider than the gap in Lisbon's rails, which helps a lot. Cross them at an angle anyway, like every Lisboeta does, and you'll be fine.</p></details>
+      <details><summary>What about wet calçada?<i></i></summary><p>Assist builds up gently from a stop, so the rear wheel doesn't spin on polished stone. Hill mode also softens the first half second of push.</p></details>
+      <details><summary>Can I take it on the ferry to the south bank?<i></i></summary><p>At 19.6 kg it rolls on like any city bike. Check the operator's rules for bikes at busy hours.</p></details>
+      <details><summary>Do you deliver outside Lisbon?<i></i></summary><p>We deliver and fit anywhere in mainland Portugal for &euro;90. Servicing at your door is for addresses inside the city.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-top">
+    <div><p>Sete Bicycles builds one electric bike, in Marvila, for the hills of Lisbon. A fictional brand made for this demo.</p></div>
+    <div><h5>Workshop</h5><ul><li>Rua do A&ccedil;&uacute;car 64</li><li>1950-010 Lisboa</li><li>Tue to Sat, 10:00 to 19:00</li></ul></div>
+    <div><h5>Ride</h5><ul><li><a href="#ride">Book a hill test</a></li><li><a href="#build">Build yours</a></li><li><a href="#specs">Specification</a></li></ul></div>
+    <div><h5>Talk to us</h5><ul><li><a href="mailto:ola@sete.example">ola@sete.example</a></li><li><a href="#specs">Questions</a></li></ul></div>
+  </div>
+  <div class="ft-word" id="ftWord" aria-hidden="true">sete<svg class="st" viewBox="0 0 102 100" aria-hidden="true"><rect x="0" y="66" width="34" height="34"/><rect x="34" y="33" width="34" height="67"/><rect x="68" y="0" width="34" height="100"/></svg></div>
+  <div class="base"><span>&copy; 2026 Sete Bicycles, Lisboa. Demo content, a fictional brand.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dr-h"><strong>Your bag</strong><button id="bagClose">Close</button></div>
+  <div class="dr-b" id="bagList"></div>
+  <div class="dr-f" id="bagFoot"></div>
+</aside>
+<div class="toast" id="toast">Added to your bag</div>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eo = t => 1 - Math.pow(1 - t, 3);
+const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+const euro = n => '€' + n.toLocaleString('en-GB');
+
+/* vh that ignores the iOS bar */
+let vh = innerHeight, lastW = innerWidth;
+const setVh = () => document.documentElement.style.setProperty('--vh', vh / 100 + 'px');
+setVh();
+
+/* clock */
+const clock = $('#clock');
+const tick = () => { try { clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date()); } catch (e) {} };
+tick(); setInterval(tick, 1000);
+
+/* marquee */
+const items = ['Seven hills, one battery', '25 km/h assist', 'Up to 125 km', '19.6 kg', 'Carbon belt, no oil', 'Built in Marvila, Lisboa', 'Hill tests Tuesday to Saturday'];
+const band = $('#band'); const half = items.map(t => `<span>${t}</span>`).join('');
+band.innerHTML = half + half;
+new IntersectionObserver(es => es.forEach(e => band.style.animationPlayState = e.isIntersecting ? 'running' : 'paused')).observe(band);
+
+/* manifesto words */
+const mf = $('#mf');
+(function split(node) {
+  [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+        else { const s = document.createElement('span'); s.className = 'w' + (node.classList && node.classList.contains('y') ? ' y' : ''); s.textContent = t; frag.appendChild(s); }
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.classList.contains('y')) {
+      split(n); n.replaceWith(...n.childNodes);
+    }
+  });
+})(mf);
+const mfUnits = $$('.w, .pill', mf);
+let mfOn = -1;
+
+/* ---------- stages ---------- */
+const stages = [];
+const S = (el, render) => { const s = { el, top: 0, h: 0, p: -1, cur: 0, render }; stages.push(s); return s; };
+
+/* hero */
+const hero = $('#hero'), hBg = $('#hBg'), hWord = $('#hWord'), hSlope = $('#hSlope'), hFill = $('#hFill');
+const lts = $$('.lt', hWord), rFeel = $('#rFeel'), rMot = $('#rMot'), bars = $$('#rBars i');
+let ltX = [], K = .36, lastFeel = -1, lastMot = -1, lastBars = -1;
+const heroS = S(hero, p => {
+  const t = eio(seg(p, .02, .72));               // flatten
+  const k = K * (1 - t);
+  for (let i = 0; i < lts.length; i++) lts[i].style.transform = `translate3d(0,${(-ltX[i] * k).toFixed(1)}px,0)`;
+  hSlope.style.transform = `rotate(${(-Math.atan(K) * 180 / Math.PI).toFixed(2)}deg)`;
+  hSlope.style.opacity = (1 - seg(p, .55, .8)).toFixed(3);
+  hFill.style.opacity = eo(seg(p, .5, .82)).toFixed(3);
+  const rot = -2.4 * (1 - t), sc = 1.2 - .1 * t;
+  hBg.style.transform = `translate3d(0,${(-p * 3).toFixed(2)}vh,0) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+  const feel = Math.round(20 * (1 - t)), mot = Math.round(250 * t), nb = Math.round(bars.length * t);
+  if (feel !== lastFeel) { rFeel.innerHTML = feel + '<small>%</small>'; lastFeel = feel; }
+  if (mot !== lastMot) { rMot.innerHTML = mot + '<small>W</small>'; lastMot = mot; }
+  if (nb !== lastBars) { bars.forEach((b, i) => b.classList.toggle('on', i < nb)); lastBars = nb; }
+});
+hero.__refreshStop = () => { hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - innerHeight) * .86); };
+
+/* manifesto light-up (not pinned: progress across the viewport) */
+const mfS = S(mf, p => {});
+mfS.free = true;
+
+/* anatomy */
+const an = $('#anatomy'), anCam = $('#anCam'), anImg = $('#anImg');
+const pts = [[.838, .64, 'Front hub motor'], [.64, .52, 'Battery in the down tube'], [.565, .655, 'Carbon belt'], [.405, .625, 'Automatic two-speed hub'], [.735, .255, 'Display and light']];
+const dots = pts.map((pt, i) => { const d = document.createElement('div'); d.className = 'an-dot'; anCam.appendChild(d);
+  const tg = document.createElement('div'); tg.className = 'an-tag' + (pt[0] < .5 ? ' lft' : ''); tg.textContent = pt[2]; anCam.appendChild(tg); return { d, tg, x: 0, y: 0 }; });
+const cards = $$('.an-card'), railB = $$('#anRail button'), anN = $('#anN');
+let anIdx = -1, anBox = { s: 1, ox: 0, oy: 0 };
+function layoutAn() {
+  const W = innerWidth, H = vh, iw = 1400, ih = 934, mob = W < 861;
+  let s, w, h, x, y;
+  if (mob) { w = W * 1.5; s = w / iw; h = ih * s; x = W * .52 - .6175 * w; y = 62; }
+  else { s = Math.max(H / ih, W * .86 / iw); w = iw * s; h = ih * s; x = W - w + w * .04; y = (H - h) / 2; }
+  Object.assign(anImg.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px' });
+  dots.forEach((o, i) => { o.x = x + pts[i][0] * w; o.y = y + pts[i][1] * h;
+    o.d.style.left = o.tg.style.left = o.x + 'px'; o.d.style.top = o.tg.style.top = o.y + 'px';
+    o.tg.classList.toggle('lft', mob ? pts[i][0] > .55 : false); });
+  const head = $('.an-head');
+  if (mob) { head.style.top = (y + h + 10) + 'px'; $('#anRail').style.top = (y + h - 6) + 'px'; }
+  else { head.style.top = ''; $('#anRail').style.top = ''; }
+  anBox.mob = mob; setAn(anIdx < 0 ? 0 : anIdx, true);
+}
+function setAn(i, force) {
+  if (i === anIdx && !force) return; anIdx = i;
+  cards.forEach((c, j) => c.classList.toggle('on', j === i));
+  railB.forEach((c, j) => c.classList.toggle('on', j === i));
+  dots.forEach((o, j) => { o.d.classList.toggle('on', j === i); o.tg.classList.toggle('on', j === i); });
+  anN.textContent = '0' + (i + 1);
+  const o = dots[i], z = anBox.mob ? 1.12 : 1.1;
+  anCam.style.transformOrigin = `${o.x}px ${o.y}px`;
+  anCam.style.transform = reduce ? 'none' : `scale(${z})`;
+}
+const anS = S(an, p => { setAn(Math.min(4, Math.floor(p * 5.2 - .1 < 0 ? 0 : p * 5.2 - .1))); });
+railB.forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; if (reduce) return setAn(i); scrollTo({ top: anS.top + (anS.h - vh) * ((i + .55) / 5.2), behavior: 'smooth' }); }));
+
+/* stacked cards */
+const stackCards = $$('#stack .card');
+const cardData = stackCards.map(c => ({ c, dim: $('.dim', c), top: 0 }));
+const stackS = S($('#stack'), p => {});
+stackS.free = true;
+
+/* ride photo parallax */
+const rideImg = $('#rideImg'); const rideS = S($('#ride'), p => {}); rideS.free = true;
+
+/* ---------- measure + loop ---------- */
+function measure() {
+  if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; setVh(); }
+  // hero letter offsets
+  const x0 = hWord.getBoundingClientRect().left;
+  lts.forEach(l => l.style.transform = 'none');
+  ltX = lts.map(l => { const r = l.getBoundingClientRect(); return r.left + r.width / 2 - x0; });
+  const mob = innerWidth < 861; K = mob ? .3 : .25;
+  for (const s of stages) { s.top = absTop(s.el); s.h = s.el.offsetHeight; }
+  cardData.forEach(d => d.top = absTop(d.c));
+  layoutAn();
+  const fw = $('#ftWord'); fw.style.fontSize = '100px'; fw.style.width = 'max-content';
+  const gw = fw.parentNode.clientWidth - parseFloat(getComputedStyle(fw.parentNode).paddingLeft) * 2;
+  fw.style.fontSize = Math.floor(100 * gw / fw.offsetWidth * .99) + 'px';
+  dirty = true;
+}
+let dirty = true;
+addEventListener('scroll', () => dirty = true, { passive: true });
+function frame() {
+  const y = scrollY;
+  let moving = false;
+  for (const s of stages) {
+    if (s.free) continue;
+    const p = clamp((y - s.top) / Math.max(1, s.h - vh), 0, 1);
+    s.cur = (coarse || reduce) ? p : s.cur + (p - s.cur) * .14;
+    if (Math.abs(p - s.cur) > 1e-4) moving = true; else s.cur = p;
+    if ((dirty || moving) && y + vh > s.top - 50 && y < s.top + s.h + 50) s.render(reduce ? 1 : s.cur);
+  }
+  if (dirty) {
+    // manifesto
+    const mp = clamp((y + vh * .78 - mfS.top) / (mfS.h * .95), 0, 1);
+    const n = Math.round(mp * mfUnits.length);
+    if (n !== mfOn) { mfUnits.forEach((u, i) => u.classList.toggle('on', i < n || reduce)); mfOn = n; }
+    // stack: scale back the card under the next one
+    if (!reduce) for (let i = 0; i < cardData.length - 1; i++) {
+      const nx = cardData[i + 1], k = clamp((y + vh - nx.top) / (vh * .9), 0, 1);
+      cardData[i].c.style.transform = `scale(${(1 - .06 * k).toFixed(4)})`;
+      cardData[i].dim.style.opacity = (k * .4).toFixed(3);
+    }
+    // ride parallax
+    if (!reduce && y + vh > rideS.top && y < rideS.top + rideS.h) {
+      const rp = (y + vh - rideS.top) / (rideS.h + vh);
+      rideImg.style.transform = `translate3d(0,${((rp - .5) * -8).toFixed(2)}%,0)`;
+    }
+    // header
+    hd.classList.toggle('solid', y > vh * .6);
+  }
+  dirty = false;
+  requestAnimationFrame(frame);
+}
+const hd = $('#hd');
+new ResizeObserver(() => measure()).observe(document.body);
+addEventListener('resize', () => measure());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+measure();
+requestAnimationFrame(frame);
+
+const ftW = $('#ftWord');
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(() => ftW.classList.add('flat'), 500); else if (e.boundingClientRect.top > 0) ftW.classList.remove('flat'); }), { threshold: .6 }).observe(ftW);
+
+/* ---------- range map ---------- */
+const svg = $('#mapSvg');
+const O = { lat: 38.745, lon: -9.105 }, KM = 4.7, CX = 352, CY = 296;
+const P = (lat, lon) => [CX + (lon - O.lon) * Math.cos(O.lat * Math.PI / 180) * 111.3 * KM, CY - (lat - O.lat) * 111 * KM];
+const coastN = [[39.42,-9.36],[39.25,-9.34],[39.10,-9.40],[38.963,-9.42],[38.86,-9.45],[38.781,-9.50],[38.73,-9.485],[38.70,-9.44],[38.697,-9.42],[38.69,-9.33],[38.693,-9.24],[38.696,-9.205],[38.705,-9.16],[38.707,-9.135],[38.725,-9.106],[38.745,-9.098],[38.77,-9.09],[38.81,-9.08],[38.87,-9.04],[38.955,-8.99],[39.03,-8.94]];
+const coastS = [[39.03,-8.90],[38.93,-8.92],[38.84,-8.96],[38.74,-8.97],[38.70,-9.00],[38.66,-9.06],[38.66,-9.10],[38.68,-9.15],[38.68,-9.19],[38.665,-9.235],[38.62,-9.215],[38.55,-9.21],[38.48,-9.19],[38.414,-9.215],[38.43,-9.11],[38.44,-9.02],[38.48,-8.93],[38.524,-8.89],[38.50,-8.80],[38.47,-8.70]];
+const places = [['Baixa',38.711,-9.137,'br'],['Belém',38.697,-9.206,'l'],['Costa da Caparica',38.645,-9.235,'br'],['Cascais',38.697,-9.421,'l'],['Sintra',38.800,-9.381,'r'],['Cabo da Roca',38.781,-9.499,'l'],['Mafra',38.937,-9.327,'r'],['Vila Franca',38.955,-8.99,'r'],['Ericeira',38.963,-9.416,'l'],['Setúbal',38.524,-8.888,'r']].map(([n, la, lo, a]) => {
+  const [x, y] = P(la, lo); const d = Math.hypot(x - CX, y - CY) / KM * 1.3; return { n, x, y, d, a };
+});
+const pth = a => a.map((q, i) => (i ? 'L' : 'M') + P(q[0], q[1]).map(v => v.toFixed(1)).join(' ')).join('');
+const water = 'M-50 -50L' + P(39.42, -9.36).map(v => v.toFixed(1)).join(' ') + pth(coastN).replace(/^M/, 'L') + pth(coastS).replace(/^M/, 'L') + 'L' + P(38.47, -8.70)[0].toFixed(1) + ' 650L-50 650Z';
+let g = `<path class="water" d="${water}"/><path class="coast" d="${pth(coastN)}"/><path class="coast" d="${pth(coastS)}"/><g class="grid">`;
+[20, 40, 60].forEach(r => g += `<circle cx="${CX}" cy="${CY}" r="${r * KM / 1.3}"/><text class="gl" x="${CX + 4}" y="${CY - r * KM / 1.3 - 4}">${r} km</text>`);
+g += `<line x1="${CX}" y1="0" x2="${CX}" y2="600"/><line x1="0" y1="${CY}" x2="600" y2="${CY}"/></g>`;
+g += `<text class="gl" x="40" y="250">Atlantic</text><text class="gl" x="${P(38.70, -9.02)[0]}" y="${P(38.70, -9.02)[1]}">Tejo</text>`;
+g += `<g class="reach" id="reach" style="--ox:${CX}px;--oy:${CY}px"><circle class="fill" cx="${CX}" cy="${CY}" r="100"/><circle class="edge" cx="${CX}" cy="${CY}" r="100"/></g>`;
+places.forEach((p, i) => { const left = p.a === 'l', below = p.a === 'br';
+  g += `<g class="place" data-i="${i}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5"/><text x="${(p.x + (left ? -10 : below ? 6 : 10)).toFixed(1)}" y="${(p.y + (below ? 18 : 4)).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}">${p.n}</text></g>`; });
+g += `<g class="home"><circle class="pulse" cx="${CX}" cy="${CY}" r="6"/><circle cx="${CX}" cy="${CY}" r="6"/><text class="gl" x="${CX + 12}" y="${CY - 10}" style="fill:#f7c331">SETE, MARVILA</text></g>`;
+svg.innerHTML = g;
+const reachG = $('#reach'), placeG = $$('.place', svg);
+
+/* ---------- configurator ---------- */
+const st = { bat: 540, mode: 'tour', size: 'M', fin: 'Breu, matte black', add: [] };
+const batRange = { 400: 70, 540: 95, 720: 125 }, batP = { 400: 0, 540: 240, 720: 520 }, modeF = { eco: 1, tour: .78, hill: .56 };
+const modeN = { eco: 'Eco', tour: 'Tour', hill: 'Hill' };
+const addN = { rack: 'Front rack', pan: 'Rear rack and pannier', lock: 'Frame lock', kid: 'Child seat mount' };
+const addP = { rack: 85, pan: 140, lock: 70, kid: 160 };
+const BASE = 2890;
+const priceOf = () => BASE + batP[st.bat] + (st.fin.startsWith('Bica') ? 90 : 0) + st.add.reduce((a, k) => a + addP[k], 0);
+const priceEl = $('#price');
+function setPrice(n) {
+  const s = euro(n);
+  if (priceEl.dataset.len !== String(s.length)) {
+    priceEl.innerHTML = [...s].map(ch => /\d/.test(ch) ? `<span class="dg"><span>${[0,1,2,3,4,5,6,7,8,9].map(d => `<span>${d}</span>`).join('')}</span></span>` : `<span>${ch}</span>`).join('');
+    priceEl.dataset.len = s.length; priceEl.offsetHeight;
+  }
+  const cols = $$('.dg>span', priceEl); let j = 0;
+  [...s].forEach(ch => { if (/\d/.test(ch)) cols[j++].style.transform = `translateY(${-ch}em)`; });
+  priceEl.setAttribute('aria-label', s);
+}
+function updateMap() {
+  const km = Math.round(batRange[st.bat] * modeF[st.mode] / 2);
+  const r = km * KM / 1.3;
+  reachG.style.transform = `scale(${(r / 100).toFixed(4)})`;
+  let n = 0, far = null;
+  placeG.forEach((el, i) => { const inn = places[i].d <= km; el.classList.toggle('in', inn); if (inn) { n++; if (!far || places[i].d > far.d) far = places[i]; } });
+  $('#mapCount').innerHTML = `<b>${n}</b> of ${places.length} places`;
+  $('#mapKm').innerHTML = km + '<small>km</small>';
+  $('#mapFar').textContent = far ? far.n : 'Baixa';
+}
+function renderCfg() {
+  $('#oBat').textContent = st.bat + ' Wh'; $('#oMode').textContent = modeN[st.mode]; $('#oSize').textContent = st.size; $('#oFin').textContent = st.fin;
+  $('#oAdd').textContent = st.add.length ? st.add.length + ' added' : 'None';
+  setPrice(priceOf()); updateMap();
+}
+$$('#cfg [data-k]').forEach(grp => {
+  const k = grp.dataset.k;
+  grp.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (k === 'add') { b.classList.toggle('on'); const v = b.dataset.v; st.add = b.classList.contains('on') ? [...st.add, v] : st.add.filter(x => x !== v); }
+    else { $$('button', grp).forEach(x => x.classList.toggle('on', x === b)); st[k] = k === 'bat' ? +b.dataset.v : b.dataset.v; }
+    renderCfg();
+  });
+});
+renderCfg();
+
+/* ---------- bag ---------- */
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('sete-bag') || '[]') || []; } catch (e) { bag = []; }
+const saveBag = () => { try { localStorage.setItem('sete-bag', JSON.stringify(bag)); } catch (e) {} };
+const bagN = $('#bagN'), body = document.body;
+function renderBag(ok) {
+  const count = bag.reduce((a, b) => a + b.q, 0);
+  bagN.textContent = count;
+  const list = $('#bagList'), foot = $('#bagFoot');
+  if (ok) {
+    list.innerHTML = `<div class="dr-ok"><strong>Reserved. We'll call you within a day to fix a fitting date.</strong><p>Nothing was charged and nothing was sent: this is a demo shop for a fictional brand.</p></div>`;
+    foot.innerHTML = `<button class="btn" id="bagDone">Back to the bikes</button>`;
+    $('#bagDone').onclick = closeBag; return;
+  }
+  if (!bag.length) { list.innerHTML = `<div class="dr-empty">Your bag is empty. Build a Sete Um and it will wait for you here.</div>`; foot.innerHTML = ''; return; }
+  list.innerHTML = bag.map((it, i) => `<div class="it"><div class="th"><img src="/newsamples/img/sete/bike.webp" alt=""></div><div><h6>Sete Um</h6><p>${it.bat} Wh &middot; size ${it.size} &middot; ${it.fin}${it.add.length ? '<br>' + it.add.map(a => addN[a]).join(', ') : ''}</p><div class="q"><button data-a="-" data-i="${i}" aria-label="One less">&minus;</button>${it.q}<button data-a="+" data-i="${i}" aria-label="One more">+</button></div></div><div><div class="pr">${euro(it.p * it.q)}</div><button class="rm" data-a="x" data-i="${i}">Remove</button></div></div>`).join('');
+  list.insertAdjacentHTML('beforeend', `<div class="dr-tip"><strong>Not sure about the size?</strong><p>Ride it up the Bica first. Hill tests are free, forty minutes, Tuesday to Saturday.</p><a href="#ride" id="tipRide">Book a hill test &rarr;</a></div>`);
+  $('#tipRide').onclick = closeBag;
+  const sub = bag.reduce((a, b) => a + b.p * b.q, 0);
+  foot.innerHTML = `<div class="row"><span>Subtotal</span><span>${euro(sub)}</span></div><div class="row"><span>Fitting and Lisbon delivery</span><span>Included</span></div><div class="row t"><span>Total</span><span>${euro(sub)}</span></div><button class="btn" id="checkout">Reserve with a &euro;100 deposit <span class="ar">&rarr;</span></button>`;
+  $('#checkout').onclick = () => { bag = []; saveBag(); renderBag(true); bagN.textContent = 0; };
+}
+$('#bagList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return; const i = +b.dataset.i;
+  if (b.dataset.a === '+') bag[i].q++; else if (b.dataset.a === '-') { bag[i].q--; if (bag[i].q < 1) bag.splice(i, 1); } else bag.splice(i, 1);
+  saveBag(); renderBag();
+});
+const openBag = () => { renderBag(); body.classList.add('bag-open'); };
+const closeBag = () => body.classList.remove('bag-open');
+$('#bagBtn').onclick = openBag; $('#bagClose').onclick = closeBag; $('#scrim').onclick = closeBag;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeBag(); });
+const toast = $('#toast'); let tt;
+$('#addBag').onclick = () => {
+  const it = { bat: st.bat, size: st.size, fin: st.fin.split(',')[0], add: [...st.add].sort(), p: priceOf(), q: 1 };
+  const same = bag.find(b => b.bat === it.bat && b.size === it.size && b.fin === it.fin && b.add.join() === it.add.join());
+  if (same) same.q++; else bag.push(it);
+  saveBag(); renderBag();
+  bagN.classList.remove('pop'); void bagN.offsetWidth; bagN.classList.add('pop'); setTimeout(() => bagN.classList.remove('pop'), 500);
+  setTimeout(openBag, 380);
+};
+renderBag();
+
+/* ---------- hill test booking ---------- */
+const ride = { hill: 'Bica', day: null, time: '10:30' };
+const daysEl = $('#days'), timesEl = $('#times');
+const dn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dlist = []; const d0 = new Date(); d0.setHours(12);
+for (let i = 1; dlist.length < 6 && i < 20; i++) { const d = new Date(d0.getTime() + i * 864e5); if (d.getDay() >= 2) dlist.push(d); }
+daysEl.innerHTML = dlist.map((d, i) => `<button data-i="${i}" class="${i ? '' : 'on'}"><small>${dn[d.getDay()]}</small><strong>${d.getDate()}</strong><small>${mn[d.getMonth()]}</small></button>`).join('');
+ride.day = dlist[0];
+const slots = ['10:30', '12:00', '15:00', '16:30', '18:00'];
+timesEl.innerHTML = slots.map((t, i) => `<button class="${i ? '' : 'on'}" data-t="${t}">${t}</button>`).join('');
+daysEl.onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('button', daysEl).forEach(x => x.classList.toggle('on', x === b)); ride.day = dlist[+b.dataset.i]; };
+timesEl.onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('button', timesEl).forEach(x => x.classList.toggle('on', x === b)); ride.time = b.dataset.t; };
+$('.hills').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('.hills button').forEach(x => x.classList.toggle('on', x === b)); ride.hill = b.dataset.v; };
+$('#rideGo').onclick = () => {
+  const nm = $('#fName'), ml = $('#fMail'); let ok = true;
+  [nm, ml].forEach(f => { const bad = f.value.trim().length < 2; f.classList.toggle('bad', bad); if (bad) ok = false; });
+  if (!ok) { (nm.value.trim().length < 2 ? nm : ml).focus(); return; }
+  const no = String(400 + Math.floor(Math.random() * 500)).padStart(4, '0');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('#ticketWrap').innerHTML = `<div class="ticket"><div class="tt"><strong>Hill test</strong><span class="mono">N&ordm; ${no}</span></div><dl><div><dt>Rider</dt><dd>${esc(nm.value.trim())}</dd></div><div><dt>Hill</dt><dd>${ride.hill}</dd></div><div><dt>Day</dt><dd>${dn[ride.day.getDay()]} ${ride.day.getDate()} ${mn[ride.day.getMonth()]}</dd></div><div><dt>Time</dt><dd>${ride.time}, 40 min</dd></div></dl><div class="holes"><i></i><i></i><i></i></div></div><p>Booked. We'll meet you at the bottom of the ${ride.hill} with a Sete Um in your size. Nothing was sent: this is a demo.</p><button id="rideAgain">Book another</button>`;
+  $('#rideF').classList.add('done');
+  $('#rideAgain').onclick = () => $('#rideF').classList.remove('done');
+};
+})();
+</script>
+</body>
+</html>

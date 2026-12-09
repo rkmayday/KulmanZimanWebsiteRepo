@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ember Roast | Coffee bar and roaster on Ossington</title>
+<meta name="description" content="Ember Roast is a twelve-seat coffee bar on Ossington Avenue, Toronto, with a five-kilo roaster in the back room. Espresso from 7, beans roasted Tuesdays and Fridays, pickup orders ready in ten minutes.">
+<meta name="theme-color" content="#a9c8ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23a9c8ee'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2322170f'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23d9b48a'/%3E%3Cpath d='M32 22c-5 4-5 14 0 20 5-6 5-16 0-20z' fill='%23f6f1e7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/newsamples/img/ember-roast/cup.webp">
+<style>
+:root{
+  --sky:#a9c8ee;--sky2:#93b8e8;--skyd:#6f98d6;--cream:#f6f1e7;--paper:#fbf8f2;--esp:#22170f;--esp2:#3a2a1f;
+  --cherry:#c8233f;--cherry2:#a51a33;--butter:#f3d77a;
+  --mute:rgba(34,23,15,.66);--faint:rgba(34,23,15,.4);--line:rgba(34,23,15,.16);
+  --serif:"Gloock",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+  --gut:clamp(16px,3.4vw,52px);--vh:1vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);color:var(--esp);-webkit-text-size-adjust:100%}
+body{background:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.serif{font-family:var(--serif);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:40;padding:16px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+.hd>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--esp);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#d9b48a;box-shadow:inset 0 0 0 3px #b58a5f}
+.logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;line-height:1}
+.nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(251,248,242,.0);transition:background .4s,box-shadow .4s}
+.nav a{padding:9px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .25s,color .25s}
+.nav a:hover{background:rgba(34,23,15,.08)}
+.hd.solid .nav,.hd.solid .logo{background:rgba(251,248,242,.94);box-shadow:0 6px 24px rgba(34,23,15,.08)}
+.logo{padding:5px 14px 5px 5px;border-radius:999px;transition:background .4s,box-shadow .4s}
+.bagbtn{display:flex;align-items:center;gap:10px;background:var(--esp);color:var(--cream);padding:11px 12px 11px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+.bagbtn:hover{background:var(--cherry)}
+.bagbtn em{font-style:normal;font-family:var(--mono);font-size:11px;min-width:24px;height:24px;border-radius:12px;background:var(--cream);color:var(--esp);display:grid;place-items:center;padding:0 6px}
+.bagbtn.bump{animation:bump .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:calc(var(--vh)*230);background:var(--sky)}
+.pin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip;--D:min(calc(var(--vh)*60),32vw)}
+.pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 30%,rgba(255,255,255,.42),transparent 70%),radial-gradient(50% 50% at 10% 100%,rgba(111,152,214,.35),transparent 70%)}
+.stagec{position:absolute;left:50%;top:47%;width:0;height:0}
+.word{position:absolute;top:0;font-family:var(--serif);font-size:min(11vw,calc(var(--vh)*17));line-height:1;letter-spacing:-.015em;white-space:nowrap;color:var(--esp);transform:translate3d(0,-52%,0)}
+.w1{right:0}.w2{left:0}
+.word span{display:block;will-change:transform}
+.cupwrap{position:absolute;left:0;top:0;width:var(--D);height:var(--D);margin:calc(var(--D)*-.5) 0 0 calc(var(--D)*-.5);will-change:transform}
+.cupshadow{position:absolute;inset:4%;border-radius:50%;box-shadow:28px 38px 60px rgba(25,45,90,.38),8px 10px 18px rgba(25,45,90,.25)}
+.cupwrap img,.cupwrap canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.cupwrap canvas{opacity:0;transition:opacity .5s}
+.cupwrap.gl canvas{opacity:1}
+.ring{position:absolute;left:50%;top:50%;width:calc(var(--D)*1.24);height:calc(var(--D)*1.24);margin:calc(var(--D)*-.62) 0 0 calc(var(--D)*-.62);pointer-events:none}
+.ring svg{width:100%;height:100%;animation:spin 70s linear infinite;overflow:visible}
+.ring text{font-family:var(--mono);font-size:6.1px;letter-spacing:.22em;fill:var(--esp);text-transform:uppercase}
+.paused .ring svg{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.corner{position:absolute;z-index:3;display:grid;gap:5px}
+.c-tl{left:var(--gut);top:96px}.c-tr{right:var(--gut);top:96px;text-align:right}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cherry);margin-right:8px;vertical-align:1px}
+.dot.open{background:#2f8f4e;box-shadow:0 0 0 0 rgba(47,143,78,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,143,78,0)}100%{box-shadow:0 0 0 0 rgba(47,143,78,0)}}
+.hcopy{position:absolute;z-index:3;left:var(--gut);bottom:clamp(24px,5vh,48px);max-width:min(560px,40vw)}
+.hcopy .kick{display:block;margin-bottom:14px}
+.hcopy h1{font-size:clamp(34px,3.6vw,56px);line-height:1.04}
+.hcopy h1 em{font-style:normal;color:var(--cherry)}
+.hcopy h1 .l{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15.5px;transition:background .25s,color .25s,transform .25s}
+.btn.dk{background:var(--esp);color:var(--cream)}
+.btn.dk:hover{background:var(--cherry)}
+.btn.ln{box-shadow:inset 0 0 0 1.5px var(--esp)}
+.btn.ln:hover{background:var(--esp);color:var(--cream)}
+.btn svg{width:14px;height:14px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.pour{position:absolute;z-index:3;right:var(--gut);bottom:clamp(24px,5vh,48px);width:min(300px,24vw);background:rgba(251,248,242,.9);border-radius:18px;padding:16px 18px 14px}
+.pour .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--esp)}
+.pour dl{display:grid;grid-template-columns:1fr auto;row-gap:0}
+.pour dt,.pour dd{padding:8px 0;border-top:1px solid var(--line)}
+.pour dt{font-size:14px;color:var(--mute)}
+.pour dd{font-family:var(--mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:2px;background:rgba(34,23,15,.12);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--cherry);transform-origin:0 50%;transform:scaleX(0)}
+.hint{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:var(--esp);transition:opacity .4s}
+.hint i{width:1px;height:26px;background:var(--esp);transform-origin:50% 0;animation:drop 1.8s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:50% 0}51%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+.done .hint{opacity:0}
+
+/* ---------- room (light-up) ---------- */
+.room{background:var(--cream);padding:clamp(90px,14vh,170px) 0 clamp(80px,12vh,140px)}
+.room .lead{font-family:var(--serif);font-size:clamp(30px,4.3vw,66px);line-height:1.12;letter-spacing:-.01em;max-width:1240px}
+.room .lead .w{opacity:.14;transition:opacity .35s}
+.room .lead .w.on{opacity:1}
+.pill{display:inline-block;height:.78em;aspect-ratio:2/1;border-radius:999px;overflow:hidden;vertical-align:-.06em;margin:0 .06em;background:var(--sky)}
+.pill img{width:100%;height:100%;object-fit:cover}
+.room .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px,8vh,96px);border-top:1px solid var(--line);padding-top:22px}
+.room .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin-top:8px}
+.room .meta span{color:var(--mute)}
+
+/* ---------- board ---------- */
+.board{background:var(--paper);padding:clamp(80px,12vh,140px) 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vh,56px)}
+.sec-h h2{font-size:clamp(44px,6.4vw,104px)}
+.sec-h h2 em{font-style:normal;color:var(--cherry)}
+.sec-h p{max-width:420px;color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.bphoto{position:sticky;top:96px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--butter)}
+.bphoto img{width:100%;height:100%;object-fit:cover}
+.bphoto .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(251,248,242,.94);border-radius:14px;padding:12px 14px;font-size:14px}
+.bphoto .cap b{display:block;font-family:var(--serif);font-weight:400;font-size:20px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(34,23,15,.06)}
+.tabs button{padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--esp);color:var(--cream)}
+.milk{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
+.sw{position:relative;width:118px;height:38px;border-radius:999px;background:rgba(34,23,15,.06);display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;font-weight:600;font-size:14px;color:var(--esp)}
+.sw::before{content:"";position:absolute;left:4px;top:4px;width:55px;height:30px;border-radius:999px;background:var(--butter);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sw[aria-checked=true]::before{transform:translateX(55px)}
+.sw span{position:relative}
+.list{list-style:none;display:none}
+.list.on{display:block}
+.list li{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(23px,2vw,30px);line-height:1.1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.list small{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
+.list li:hover b{transform:translateX(6px)}
+.price{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;display:inline-flex}
+.odo{display:inline-block;height:1.3em;line-height:1.3em;overflow:hidden;vertical-align:top}
+.odo>span{display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.odo>span>span{display:block;height:1.3em}
+.add{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;transition:background .25s,box-shadow .25s,transform .25s}
+.add:hover{background:var(--esp);color:var(--cream);box-shadow:none}
+.add.ok{background:var(--cherry);color:#fff;box-shadow:none;transform:rotate(90deg)}
+.add svg{width:14px;height:14px}
+.note{margin-top:18px;color:var(--mute);font-size:14px}
+
+/* ---------- beans (sticky stack) ---------- */
+.beans{background:var(--cream);padding:clamp(80px,12vh,140px) 0 40px}
+.stack{position:relative}
+.slot{height:calc(var(--vh)*88)}
+.slot:last-child{height:auto}
+.bean{position:sticky;top:calc(88px + var(--i)*16px);border-radius:28px;min-height:min(calc(var(--vh)*72),640px);padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);transform-origin:50% 0;overflow:hidden}
+.bean .shade{position:absolute;inset:0;background:var(--esp);opacity:0;pointer-events:none}
+.b1{background:var(--cherry);color:var(--cream)}
+.b2{background:var(--sky);color:var(--esp)}
+.b3{background:var(--esp);color:var(--cream)}
+.bean .no{display:flex;justify-content:space-between;opacity:.8}
+.bean h3{font-size:clamp(48px,6.6vw,108px);margin:18px 0 12px}
+.bean .orig{font-size:clamp(17px,1.4vw,20px);opacity:.86;max-width:440px}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.notes span{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.2px currentColor;font-size:14.5px;font-weight:500}
+.bside{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.specs{display:grid;grid-template-columns:auto 1fr;column-gap:20px}
+.specs dt,.specs dd{padding:11px 0;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+.specs dt{opacity:.7;font-size:14.5px}
+.specs dd{text-align:right;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding-top:13px}
+.lvl{display:inline-flex;gap:4px;vertical-align:middle}
+.lvl i{width:16px;height:8px;border-radius:4px;box-shadow:inset 0 0 0 1.2px currentColor}
+.lvl i.f{background:currentColor}
+.grind{display:flex;gap:6px;flex-wrap:wrap}
+.grind button{padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.2px currentColor;font-size:14px;font-weight:600;opacity:.75;transition:opacity .2s,background .2s,color .2s}
+.grind button[aria-pressed=true]{opacity:1;background:currentColor}
+.b1 .grind button[aria-pressed=true]{color:var(--cream)}.b1 .grind button[aria-pressed=true] span{color:var(--cherry)}
+.b2 .grind button[aria-pressed=true] span{color:var(--sky)}
+.b3 .grind button[aria-pressed=true] span{color:var(--esp)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.buy .pr{font-family:var(--serif);font-size:clamp(34px,3vw,46px);line-height:1}
+.buy .pr small{font-family:var(--sans);font-size:14px;opacity:.75;margin-left:6px}
+.buy button{padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px;background:var(--cream);color:var(--esp);transition:transform .25s}
+.b2 .buy button{background:var(--esp);color:var(--cream)}
+.buy button:hover{transform:translateY(-2px)}
+.bean .art{position:absolute;right:-6%;top:-14%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;opacity:.16;pointer-events:none}
+.bean .art img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+
+/* ---------- roast days (horizontal reel) ---------- */
+.roast{position:relative;height:calc(var(--vh)*330);background:var(--esp);color:var(--cream)}
+.rpin{position:sticky;top:0;height:calc(var(--vh)*100);overflow:clip;display:flex;flex-direction:column;justify-content:center}
+.rtop{position:absolute;left:var(--gut);right:var(--gut);top:96px;display:flex;justify-content:space-between;gap:20px;color:rgba(246,241,231,.7)}
+.temp{font-family:var(--serif);font-size:clamp(54px,6vw,96px);line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
+.temp small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;display:block;color:rgba(246,241,231,.6);margin-bottom:6px}
+.rtemp{position:absolute;right:var(--gut);bottom:clamp(24px,5vh,48px);text-align:right}
+.track{display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding:0 var(--gut);width:max-content;will-change:transform}
+.rintro{width:min(560px,82vw);flex:none}
+.rintro h2{font-size:clamp(46px,5.8vw,96px)}
+.rintro h2 em{font-style:normal;color:var(--butter)}
+.rintro p{margin-top:20px;color:rgba(246,241,231,.75);max-width:440px}
+.rphoto{flex:none;width:min(440px,70vw);aspect-ratio:3/4.2;border-radius:22px;overflow:hidden;position:relative}
+.rphoto img{width:100%;height:100%;object-fit:cover}
+.phase{flex:none;width:min(300px,70vw);border-top:1.5px solid rgba(246,241,231,.3);padding-top:18px;position:relative}
+.phase::before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--cream)}
+.phase.hot::before{background:var(--cherry);box-shadow:0 0 0 6px rgba(200,35,63,.25)}
+.phase .tm{font-family:var(--serif);font-size:clamp(46px,4.4vw,70px);line-height:1}
+.phase h3{font-family:var(--sans);font-weight:700;font-size:19px;margin:16px 0 6px;letter-spacing:0}
+.phase p{color:rgba(246,241,231,.72);font-size:15.5px}
+.phase .mono{color:var(--butter);display:block;margin-top:10px}
+.rend{flex:none;width:min(460px,80vw);background:var(--cream);color:var(--esp);border-radius:24px;padding:30px}
+.rend h3{font-size:clamp(32px,3vw,46px)}
+.rend p{color:var(--mute);margin:12px 0 22px}
+.rprog{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(24px,5vh,48px);height:2px;background:rgba(246,241,231,.18);max-width:calc(100% - 2*var(--gut) - 260px)}
+.rprog i{display:block;height:100%;background:var(--butter);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- visit ---------- */
+.visit{background:var(--sky);padding:clamp(80px,12vh,140px) 0}
+.vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center}
+.vphoto{border-radius:26px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.vphoto img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.vphoto .tag{position:absolute;left:16px;top:16px;background:var(--cream);border-radius:999px;padding:8px 14px}
+.visit h2{font-size:clamp(46px,6vw,98px)}
+.visit h2 em{font-style:normal;color:var(--cherry)}
+.addr{font-size:clamp(19px,1.6vw,23px);margin:20px 0 30px;max-width:520px}
+.hours{width:100%;border-collapse:collapse;max-width:560px}
+.hours td{padding:13px 0;border-top:1px solid rgba(34,23,15,.22);font-size:16px}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+.hours tr.today td{font-weight:700}
+.hours tr.today td:first-child::after{content:"Today";font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--esp);color:var(--cream);border-radius:999px;padding:3px 8px;margin-left:10px;vertical-align:2px}
+.status{display:inline-flex;align-items:center;margin-top:26px;background:var(--cream);border-radius:999px;padding:10px 16px;font-weight:600}
+.vlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+/* ---------- footer ---------- */
+.ft{background:var(--esp);color:var(--cream);padding:clamp(60px,9vh,100px) 0 28px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.fcols h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,231,.55);margin-bottom:12px}
+.fcols a,.fcols p{display:block;color:rgba(246,241,231,.86);font-size:15.5px;line-height:1.9}
+.fcols a:hover{color:var(--butter)}
+.fbig{display:table;margin-left:auto!important;margin-right:auto!important;font-family:var(--serif);font-size:15vw;line-height:1;letter-spacing:-.02em;white-space:nowrap;margin:clamp(40px,6vh,70px) 0 10px;text-align:center;color:var(--cream)}
+.fbig em{font-style:normal;color:var(--cherry)}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(246,241,231,.45);font-size:13px;border-top:1px solid rgba(246,241,231,.14);padding-top:18px}
+.base a:hover{color:var(--cream)}
+
+/* ---------- bag drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(34,23,15,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(420px,100%);background:var(--paper);transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px}
+.bag-open .scrim{opacity:1;pointer-events:auto}
+.bag-open .drawer{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.drawer h3{font-size:32px}
+.x{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);font-size:20px}
+.items{flex:1;overflow:auto;list-style:none;padding:8px 0}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.items li span:last-child{font-family:var(--mono);font-size:13px}
+.empty{color:var(--mute);padding:20px 0}
+.dfoot{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-weight:700}
+.dfoot label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.dfoot input,.dfoot select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px}
+.dfoot .btn{justify-content:center}
+.conf{display:none;text-align:center;padding:40px 10px}
+.conf b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;margin:8px 0}
+.drawer.sent .conf{display:block}.drawer.sent .items,.drawer.sent .dfoot{display:none}
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  .nav{display:none}
+  .pin{--D:min(80vw,calc(var(--vh)*40))}
+  .stagec{top:44%}
+  .word{font-size:calc(var(--D)*.36)}
+  .hd{padding:12px var(--gut)}
+  .w1{right:auto;left:calc(var(--D)*-.5 - 2vw);top:auto;bottom:0;transform:none}
+  .w2{left:auto;right:calc(var(--D)*-.5 - 2vw);top:0;transform:none}
+  .c-tl{top:76px}.c-tr{display:none}
+  .hcopy{max-width:none;right:var(--gut);bottom:22px}
+  .hcopy .kick{margin-bottom:10px}
+  .hcopy h1{font-size:clamp(30px,8.4vw,40px)}
+  .btns{margin-top:16px}
+  .btn{padding:13px 18px;font-size:15px}
+  .pour{display:none}
+  .hint{display:none}
+  .room .meta{grid-template-columns:1fr 1fr;row-gap:28px}
+  .bgrid{grid-template-columns:1fr}
+  .bphoto{position:relative;top:0;aspect-ratio:16/10}
+  .list li{grid-template-columns:1fr auto auto;gap:12px;padding:16px 0}
+  .bean{grid-template-columns:1fr;top:calc(72px + var(--i)*12px);min-height:0}
+  .slot{height:auto;padding-bottom:20px}
+  .bean .art{width:70%;right:-20%;top:-10%}
+  .vgrid{grid-template-columns:1fr}
+  .vphoto{aspect-ratio:4/3.4}
+  .fcols{grid-template-columns:1fr 1fr}
+  .fcols>div:first-child{grid-column:1/-1}
+  .rtop .mono:last-child{display:none}
+  .rprog{max-width:none;right:calc(var(--gut) + 150px)}
+}
+@media (max-width:900px) and (min-height:0){
+  .stack .slot{height:calc(var(--vh)*80)}
+  .stack .slot:last-child{height:auto}
+}
+@media (max-width:560px){
+  .ctrl{flex-direction:column;align-items:stretch}
+  .tabs{justify-content:space-between}
+  .tabs button{flex:1;padding:10px 6px;font-size:14px}
+  .milk{justify-content:space-between}
+  .bean h3{margin:12px 0 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero{height:calc(var(--vh)*100)}
+  .roast{height:auto}.rpin{position:relative;height:auto;padding:140px 0 90px}
+  .track{width:auto;flex-wrap:wrap;row-gap:40px}
+  .rtemp,.rprog{display:none}
+  .room .lead .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="#top" aria-label="Ember Roast, home"><i></i><b>Ember Roast</b></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#board">The board</a><a href="#beans">Beans</a><a href="#roast">Roast days</a><a href="#visit">Visit</a>
+  </nav>
+  <button class="bagbtn" id="bagbtn" aria-label="Open pickup bag">Pickup <em id="bagn">0</em></button>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Ember Roast">
+  <div class="pin" id="pin">
+    <div class="corner c-tl mono"><span>214 Ossington Ave, Toronto</span><span>Coffee bar &amp; roaster</span></div>
+    <div class="corner c-tr mono"><span><i class="dot" id="hdot"></i><b id="hstat" style="font-weight:400">Open daily from 7</b></span><span>Roasting Tue &amp; Fri, 6:30</span></div>
+    <div class="stagec">
+      <div class="ring" id="ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+            <text><textPath href="#rp">Ember Roast &#183; roasted in the back room &#183; poured at the front counter &#183; Ossington Ave &#183; since the first crack &#183;</textPath></text></svg>
+        </div>
+      <div class="word w1" aria-hidden="true"><span id="w1">Ember</span></div>
+      <div class="word w2" aria-hidden="true"><span id="w2">Roast</span></div>
+      <div class="cupwrap" id="cup">
+        <div class="cupshadow"></div>
+        <img src="/newsamples/img/ember-roast/cup.webp" width="800" height="800" alt="A flat white with rosetta latte art, seen from above in a brown ceramic cup">
+        <canvas id="cupgl" aria-hidden="true"></canvas>
+
+      </div>
+    </div>
+    <div class="hcopy">
+      <span class="kick mono"><i class="dot"></i>Neighbourhood coffee bar &amp; roaster</span>
+      <h1><span class="l">Roasted out back.</span><span class="l"><em>Poured up front.</em></span></h1>
+      <div class="btns">
+        <a class="btn dk" href="#board">Today's board <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        <a class="btn ln" href="#beans">Beans to take home</a>
+      </div>
+    </div>
+    <div class="pour" aria-label="This pour">
+      <div class="t mono"><span>This pour</span><span id="pstate">Stirring</span></div>
+      <dl>
+        <dt>Dose</dt><dd>18.0 g</dd>
+        <dt>Yield</dt><dd id="pyield">0.0 g</dd>
+        <dt>Time</dt><dd id="ptime">0:00</dd>
+        <dt>Milk</dt><dd>62 &#176;C</dd>
+      </dl>
+      <div class="bar"><i id="pbar"></i></div>
+    </div>
+    <div class="hint mono"><i></i>Scroll to pour</div>
+  </div>
+</section>
+
+<section class="room" aria-label="The room">
+  <div class="wrap">
+    <span class="mono" style="display:block;margin-bottom:28px;color:var(--mute)">01 &#183; The room</span>
+    <p class="lead" id="lead">Twelve seats, one long bar <span class="pill"><img src="/newsamples/img/ember-roast/counter.webp" alt="" width="720" height="960" loading="lazy"></span> and a five-kilo roaster <span class="pill"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="720" height="1078" loading="lazy"></span> you can hear from the sidewalk on Tuesdays. Croissants come from the bakery two doors down <span class="pill"><img src="/newsamples/img/ember-roast/croissant.webp" alt="" width="720" height="960" loading="lazy"></span> and they are gone by ten.</p>
+    <div class="meta">
+      <div><span class="mono">Espresso</span><b>From 7:00</b><span>Every weekday morning</span></div>
+      <div><span class="mono">Roaster</span><b>5 kg drum</b><span>Tuesday &amp; Friday</span></div>
+      <div><span class="mono">Pickup</span><b>10 minutes</b><span>Order ahead, skip the line</span></div>
+      <div><span class="mono">Beans</span><b>3 on the shelf</b><span>Never older than 9 days</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board" id="board" aria-label="Today's board">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Today's <em>board</em></h2>
+      <p>Everything on the bar is pulled from beans roasted this week. Tap + to add it to a pickup order; we start it when you're two minutes out.</p>
+    </div>
+    <div class="bgrid">
+      <figure class="bphoto">
+        <img src="/newsamples/img/ember-roast/shot.webp" width="720" height="1080" alt="Espresso running from a bottomless portafilter into a yellow cup" loading="lazy">
+        <figcaption class="cap"><b>Ossington Blend</b>60% Brazil Cerrado, 40% Ethiopia Guji. Pulled at 18 g in, 36 g out, 27 seconds.</figcaption>
+      </figure>
+      <div>
+        <div class="ctrl">
+          <div class="tabs" role="tablist" aria-label="Menu">
+            <button role="tab" aria-selected="true" data-tab="0">Espresso bar</button>
+            <button role="tab" aria-selected="false" data-tab="1">Slow bar</button>
+            <button role="tab" aria-selected="false" data-tab="2">Oven</button>
+          </div>
+          <div class="milk"><span>Milk</span><button class="sw" id="milk" role="switch" aria-checked="false" aria-label="Oat milk instead of whole, 75 cents"><span>Whole</span><span>Oat</span></button></div>
+        </div>
+        <ul class="list on" data-list="0">
+          <li><div><b>Espresso</b><small>Ossington Blend, a double, always</small></div><span class="price" data-p="3.50"></span><button class="add" aria-label="Add Espresso"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Cortado</b><small>Equal parts espresso and warm milk, 4 oz</small></div><span class="price" data-p="4.50" data-m></span><button class="add" aria-label="Add Cortado"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Flat white</b><small>Double ristretto, 6 oz, silky and strong</small></div><span class="price" data-p="5.00" data-m></span><button class="add" aria-label="Add Flat white"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Latte</b><small>12 oz, the rosetta is on the house</small></div><span class="price" data-p="5.50" data-m></span><button class="add" aria-label="Add Latte"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Ember mocha</b><small>70% chocolate ganache we make on Mondays</small></div><span class="price" data-p="6.25" data-m></span><button class="add" aria-label="Add Ember mocha"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Iced long black</b><small>Two shots over cold water and big ice</small></div><span class="price" data-p="4.75"></span><button class="add" aria-label="Add Iced long black"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+        </ul>
+        <ul class="list" data-list="1">
+          <li><div><b>Batch filter</b><small>Brewed every 40 minutes, refills $1</small></div><span class="price" data-p="3.25"></span><button class="add" aria-label="Add Batch filter"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Pour-over</b><small>This week's single origin, by hand, 4 minutes</small></div><span class="price" data-p="5.50"></span><button class="add" aria-label="Add Pour-over"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Cold brew</b><small>Steeped 18 hours, served on one big cube</small></div><span class="price" data-p="5.00"></span><button class="add" aria-label="Add Cold brew"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Chai</b><small>Our own spice mix, black pepper forward</small></div><span class="price" data-p="5.25" data-m></span><button class="add" aria-label="Add Chai"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Hojicha latte</b><small>Roasted green tea, toasty and low caffeine</small></div><span class="price" data-p="5.50" data-m></span><button class="add" aria-label="Add Hojicha latte"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+        </ul>
+        <ul class="list" data-list="2">
+          <li><div><b>Butter croissant</b><small>From two doors down, delivered at 6:45</small></div><span class="price" data-p="4.25"></span><button class="add" aria-label="Add Butter croissant"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Cardamom bun</b><small>Knotted, sticky, a little too big</small></div><span class="price" data-p="4.75"></span><button class="add" aria-label="Add Cardamom bun"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Banana tahini loaf</b><small>A thick slice, toasted with salted butter</small></div><span class="price" data-p="4.50"></span><button class="add" aria-label="Add Banana tahini loaf"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Olive oil cake</b><small>Orange zest and flaky salt</small></div><span class="price" data-p="5.00"></span><button class="add" aria-label="Add Olive oil cake"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+          <li><div><b>Egg &amp; cheddar sando</b><small>Soft scramble, aged cheddar, chili crisp, milk bun</small></div><span class="price" data-p="9.50"></span><button class="add" aria-label="Add Egg and cheddar sando"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></button></li>
+        </ul>
+        <p class="note">Oat milk is 75 cents. Decaf is a Colombian sugarcane process, no charge, just ask.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beans" id="beans" aria-label="Beans to take home">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>On the shelf <em>this week</em></h2>
+      <p>Three coffees at a time, roasted in small batches and stamped with the day they came out of the drum. We grind to order for your brewer.</p>
+    </div>
+    <div class="stack" id="stack">
+      <div class="slot"><article class="bean b1" style="--i:0">
+        <div class="art"><img src="/newsamples/img/ember-roast/roaster.webp" alt="" width="720" height="1078" loading="lazy"></div>
+        <div style="position:relative">
+          <div class="no mono"><span>No. 01 &#183; House</span><span>Roasted Fri</span></div>
+          <h3>Ossington Blend</h3>
+          <p class="orig">Brazil Cerrado and Ethiopia Guji. The one in every flat white we pour. Sweet enough to drink black, heavy enough for milk.</p>
+          <div class="notes"><span>Milk chocolate</span><span>Red apple</span><span>Brown sugar</span></div>
+        </div>
+        <div class="bside" style="position:relative">
+          <dl class="specs"><dt>Roast</dt><dd><span class="lvl"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></dd><dt>Process</dt><dd>Natural &amp; washed</dd><dt>Best for</dt><dd>Espresso, moka pot</dd><dt>Bag</dt><dd>340 g</dd></dl>
+          <div class="grind" role="group" aria-label="Grind"><button aria-pressed="true"><span>Whole bean</span></button><button aria-pressed="false"><span>Espresso</span></button><button aria-pressed="false"><span>Filter</span></button></div>
+          <div class="buy"><span class="pr">$19<small>CAD</small></span><button data-add="Ossington Blend, 340 g" data-price="19">Add to pickup</button></div>
+        </div>
+        <div class="shade"></div>
+      </article></div>
+      <div class="slot"><article class="bean b2" style="--i:1">
+        <div style="position:relative">
+          <div class="no mono"><span>No. 02 &#183; Single origin</span><span>Roasted Tue</span></div>
+          <h3>Huila, Colombia</h3>
+          <p class="orig">Washed caturra from a 14-family growers' group at 1,750 metres. This is what's in the pour-over this week.</p>
+          <div class="notes"><span>Blackcurrant</span><span>Panela</span><span>Orange peel</span></div>
+        </div>
+        <div class="bside" style="position:relative">
+          <dl class="specs"><dt>Roast</dt><dd><span class="lvl"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></dd><dt>Process</dt><dd>Washed</dd><dt>Best for</dt><dd>Pour-over, batch</dd><dt>Bag</dt><dd>300 g</dd></dl>
+          <div class="grind" role="group" aria-label="Grind"><button aria-pressed="true"><span>Whole bean</span></button><button aria-pressed="false"><span>Espresso</span></button><button aria-pressed="false"><span>Filter</span></button></div>
+          <div class="buy"><span class="pr">$22<small>CAD</small></span><button data-add="Huila, Colombia, 300 g" data-price="22">Add to pickup</button></div>
+        </div>
+        <div class="shade"></div>
+      </article></div>
+      <div class="slot"><article class="bean b3" style="--i:2">
+        <div style="position:relative">
+          <div class="no mono"><span>No. 03 &#183; Single origin</span><span>Roasted Tue</span></div>
+          <h3>Sidama, Ethiopia</h3>
+          <p class="orig">Natural process, dried slowly on raised beds. Loud, fruity and unapologetic. Our favourite iced.</p>
+          <div class="notes"><span>Strawberry</span><span>Jasmine</span><span>Cacao nib</span></div>
+        </div>
+        <div class="bside" style="position:relative">
+          <dl class="specs"><dt>Roast</dt><dd><span class="lvl"><i class="f"></i><i></i><i></i><i></i><i></i></span></dd><dt>Process</dt><dd>Natural</dd><dt>Best for</dt><dd>Filter, cold brew</dd><dt>Bag</dt><dd>300 g</dd></dl>
+          <div class="grind" role="group" aria-label="Grind"><button aria-pressed="true"><span>Whole bean</span></button><button aria-pressed="false"><span>Espresso</span></button><button aria-pressed="false"><span>Filter</span></button></div>
+          <div class="buy"><span class="pr">$24<small>CAD</small></span><button data-add="Sidama, Ethiopia, 300 g" data-price="24">Add to pickup</button></div>
+        </div>
+        <div class="shade"></div>
+      </article></div>
+    </div>
+  </div>
+</section>
+
+<section class="roast" id="roast" aria-label="Roast days">
+  <div class="rpin">
+    <div class="rtop mono"><span>02 &#183; Roast days</span><span>Batch 5 kg &#183; 11 minutes &#183; gas drum</span></div>
+    <div class="track" id="track">
+      <div class="rintro">
+        <h2>Tuesday and Friday, the room smells like <em>toast.</em></h2>
+        <p>The roaster sits behind the pastry case. We fire it at 6:30 and run six batches before ten. Doors are open: bring your coffee to the back and watch one come out.</p>
+      </div>
+      <div class="rphoto"><img src="/newsamples/img/ember-roast/roaster.webp" width="720" height="1078" alt="Freshly roasted coffee beans turning in the cooling tray of a drum roaster" loading="lazy"></div>
+      <div class="phase"><div class="tm">0:00</div><h3>Charge</h3><p>Five kilos of green coffee drop into a drum at 200&#176;C. The beans pull the heat down fast.</p><span class="mono">Bean temp 200&#176;C</span></div>
+      <div class="phase"><div class="tm">4:30</div><h3>Drying</h3><p>Grassy, like hay. The beans turn yellow and the moisture leaves.</p><span class="mono">Bean temp 150&#176;C</span></div>
+      <div class="phase"><div class="tm">7:10</div><h3>Browning</h3><p>Sugars caramelise. The room starts to smell like bread crust.</p><span class="mono">Bean temp 180&#176;C</span></div>
+      <div class="phase hot"><div class="tm">8:40</div><h3>First crack</h3><p>A sound like popcorn. From here every second changes the cup, so nobody talks.</p><span class="mono">Bean temp 196&#176;C</span></div>
+      <div class="phase"><div class="tm">10:05</div><h3>Drop</h3><p>Into the cooling tray, stirred by the arms, stamped with today's date. Rested two days, then it's yours.</p><span class="mono">Bean temp 208&#176;C</span></div>
+      <div class="rend"><span class="mono" style="color:var(--cherry)">Open roast mornings</span><h3>Come watch one come out.</h3><p>Tuesdays and Fridays, 6:30 to 10:00. Ask at the bar and we'll pour you a taste straight from the cooling tray.</p><a class="btn dk" href="#visit">Find us on Ossington</a></div>
+    </div>
+    <div class="rtemp"><div class="temp"><small>Bean temp</small><span id="btemp">200</span>&#176;C</div></div>
+    <div class="rprog"><i id="rprog"></i></div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-label="Visit">
+  <div class="wrap vgrid">
+    <div class="vphoto" id="vphoto"><img src="/newsamples/img/ember-roast/awning.webp" width="720" height="1086" alt="Morning sun through a striped awning onto a coffee bar counter" loading="lazy"><span class="tag mono">Ossington &amp; Dundas</span></div>
+    <div>
+      <span class="mono" style="color:var(--esp2)">03 &#183; Visit</span>
+      <h2 style="margin-top:16px">Three doors from <em>home.</em></h2>
+      <p class="addr">214 Ossington Avenue, Toronto. Two minutes from the 505 Dundas streetcar. Bike rack out front, dogs welcome at the window bar.</p>
+      <table class="hours" id="hours">
+        <tr data-d="1"><td>Monday</td><td>7:00 to 17:00</td></tr>
+        <tr data-d="2"><td>Tuesday</td><td>6:30 to 17:00</td></tr>
+        <tr data-d="3"><td>Wednesday</td><td>7:00 to 17:00</td></tr>
+        <tr data-d="4"><td>Thursday</td><td>7:00 to 17:00</td></tr>
+        <tr data-d="5"><td>Friday</td><td>6:30 to 17:00</td></tr>
+        <tr data-d="6"><td>Saturday</td><td>8:00 to 17:00</td></tr>
+        <tr data-d="0"><td>Sunday</td><td>8:00 to 16:00</td></tr>
+      </table>
+      <span class="status"><i class="dot" id="vdot"></i><span id="vstat">Open daily</span></span>
+      <div class="vlinks"><button class="btn dk" id="order2">Order ahead for pickup</button><a class="btn ln" href="mailto:hello@emberroast.ca">hello@emberroast.ca</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Ember Roast</h4><p style="max-width:340px">A coffee bar and roaster on Ossington Avenue. Espresso, slow bar, a few good pastries and beans to take home.</p></div>
+      <div><h4>Visit</h4><p>214 Ossington Ave<br>Toronto, ON</p></div>
+      <div><h4>Hours</h4><p>Weekdays 7 to 5<br>Weekends 8 to 5</p></div>
+      <div><h4>Say hello</h4><a href="mailto:hello@emberroast.ca">hello@emberroast.ca</a><a href="#board">Today's board</a><a href="#beans">Beans</a></div>
+    </div>
+    <div class="fbig" aria-hidden="true">Ember <em>Roast</em></div>
+    <div class="base"><span>&#169; Ember Roast, Toronto</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Pickup bag" aria-hidden="true">
+  <header><h3>Pickup</h3><button class="x" id="bagx" aria-label="Close">&#215;</button></header>
+  <ul class="items" id="items"></ul>
+  <div class="dfoot">
+    <div class="tot"><span>Total</span><span id="tot">$0.00</span></div>
+    <label>Name for the cup<input id="pname" autocomplete="given-name" placeholder="Sam"></label>
+    <label>Pick up<select id="ptime"><option>As soon as it's ready (about 10 min)</option><option>In 20 minutes</option><option>In 30 minutes</option></select></label>
+    <button class="btn dk" id="place">Place pickup order</button>
+  </div>
+  <div class="conf"><span class="mono">Order received</span><b id="cname">See you soon.</b><p style="color:var(--mute)">It'll be on the pickup shelf at the front counter, name on the cup. Pay at the bar.</p></div>
+</aside>
+
+<script src="/assets/smooth.js" defer></script>
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const eo = t => 1 - Math.pow(1 - t, 3);
+  const absTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  let vh = innerHeight, vw = innerWidth, lastW = innerWidth;
+  const root = document.documentElement;
+  root.style.setProperty('--vh', vh / 100 + 'px');
+
+  /* ---------- the cup: a twirl shader on the real photo ---------- */
+  const cupEl = $('#cup'), cv = $('#cupgl');
+  let gl = null, uK, uT, glReady = false, twist = RM ? 0 : 1;
+  function initGL() {
+    try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) { gl = null; }
+    if (!gl) return;
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;uniform sampler2D tx;uniform float k,tm;varying vec2 v;
+    void main(){vec2 c=v-.5;float r=length(c)*2.;float f=clamp(1.-r/.84,0.,1.);
+      float a=k*(8.5*f*f+.5*f*sin(tm*.9+r*7.));float s=sin(a),co=cos(a);
+      vec2 q=vec2(co*c.x-s*c.y,s*c.x+co*c.y);
+      vec3 col=texture2D(tx,vec2(q.x+.5,.5-q.y)).rgb;
+      vec3 mixd=vec3(.74,.57,.4);col=mix(col,mixd,k*.28*smoothstep(0.,.6,f));
+      float m=smoothstep(.968,.952,r);gl_FragColor=vec4(col*m,m);}`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; return; }
+    gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    uK = gl.getUniformLocation(pr, 'k'); uT = gl.getUniformLocation(pr, 'tm');
+    const img = new Image(); img.decoding = 'async';
+    img.onload = () => {
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      glReady = true; sizeGL(); drawCup(performance.now()); cupEl.classList.add('gl'); kick();
+    };
+    img.src = '/newsamples/img/ember-roast/cup.webp';
+  }
+  function sizeGL() {
+    if (!gl) return;
+    const d = Math.min(coarse ? 1.5 : 2, devicePixelRatio || 1);
+    const px = Math.min(1100, Math.round(cupEl.offsetWidth * d));
+    if (cv.width !== px) { cv.width = cv.height = px; }
+    gl.viewport(0, 0, px, px);
+  }
+  function drawCup(now) {
+    if (!glReady) return;
+    gl.uniform1f(uK, twist); gl.uniform1f(uT, now / 1000);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  if (!RM) initGL();
+
+  /* ---------- stages ---------- */
+  const hero = { el: $('#hero'), top: 0, h: 0, p: 0, cur: 0 };
+  const roast = { el: $('#roast'), top: 0, h: 0, p: 0, cur: 0 };
+  const lead = { el: $('#lead'), top: 0, h: 0 };
+  const track = $('#track'); let trackW = 0;
+  const slots = $$('.slot').map(s => ({ el: s, card: s.querySelector('.bean'), shade: s.querySelector('.shade'), top: 0 }));
+  const vph = { el: $('#vphoto'), top: 0, h: 0 };
+  const W1 = $('#w1'), W2 = $('#w2'), ring = $('#ring'), pin = $('#pin');
+  const words = $$('#lead .w');
+  let mobile = innerWidth <= 900, D = 0, o0 = 0, o1 = 0;
+
+  // split the lead paragraph into words (keep the image pills)
+  (function split() {
+    const p = $('#lead'); const out = [];
+    p.childNodes.forEach(n => {
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) out.push(document.createTextNode(t)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; out.push(s); } });
+      else { n.classList.add('w'); out.push(n); }
+    });
+    p.textContent = ''; out.forEach(n => p.appendChild(n));
+  })();
+  const leadWords = $$('#lead .w');
+
+  function measure() {
+    if (innerWidth !== lastW) { vh = innerHeight; lastW = innerWidth; root.style.setProperty('--vh', vh / 100 + 'px'); }
+    if (!vh) vh = innerHeight;
+    vw = innerWidth; mobile = vw <= 900;
+    for (const s of [hero, roast, lead, vph]) { s.top = absTop(s.el); s.h = s.el.offsetHeight; }
+    slots.forEach(s => s.top = absTop(s.el));
+    trackW = track.scrollWidth;
+    D = cupEl.offsetWidth;
+    const gut = parseFloat(getComputedStyle($('.hcopy')).left) || 16;
+    if (!mobile) { const ww = Math.max(W1.offsetWidth, W2.offsetWidth); o1 = Math.max(.3 * D, vw / 2 - gut - ww); o0 = -.06 * D; }
+    else { const fs = W1.offsetHeight, cy = pin.offsetHeight * .44, ht = $('.hcopy').offsetTop; o1 = Math.max(.3 * D, Math.min(cy - 92 - fs, ht - 14 - cy - fs)); o0 = .58 * o1; }
+    const fb = $('.fbig'); fb.style.fontSize = '100px'; const pcs = getComputedStyle(fb.parentElement); fb.style.fontSize = Math.floor(100 * (fb.parentElement.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight)) / fb.offsetWidth * .99) + 'px';
+    sizeGL();
+    hero.el.dataset.stopY = Math.round(hero.top + .86 * (hero.h - vh));
+    dirty = true;
+  }
+  hero.el.__refreshStop = () => { hero.el.dataset.stopY = Math.round(absTop(hero.el) + .86 * (hero.el.offsetHeight - innerHeight)); };
+
+  /* ---------- render ---------- */
+  let lastYield = -1, lastTemp = -1, heroVisible = true, lastLit = -1;
+  function renderHero(t) {
+    const e = ease(seg(t, 0, .82));
+    twist = RM ? 0 : 1 - e;
+    const sc = .74 + .26 * eo(seg(t, 0, .82));
+    cupEl.style.transform = `translate3d(0,0,0) scale(${sc})`;
+    ring.style.transform = `rotate(${t * 140}deg) scale(${sc * (.94 + .06 * e)})`;
+    const o = o0 + (o1 - o0) * e;
+    if (!mobile) {
+      W1.style.transform = `translate3d(${-o}px,0,0)`;
+      W2.style.transform = `translate3d(${o}px,0,0)`;
+    } else {
+      W1.style.transform = `translate3d(0,${-o}px,0)`;
+      W2.style.transform = `translate3d(0,${o}px,0)`;
+    }
+    const y = Math.round(36 * eo(seg(t, .05, .82)) * 10) / 10;
+    if (y !== lastYield) {
+      lastYield = y;
+      $('#pyield').textContent = y.toFixed(1) + ' g';
+      const s = Math.round(27 * seg(t, .05, .82));
+      $('#ptime').textContent = '0:' + String(s).padStart(2, '0');
+      $('#pbar').style.transform = `scaleX(${y / 36})`;
+      $('#pstate').textContent = y >= 36 ? 'Poured' : y > 0 ? 'Pouring' : 'Stirring';
+    }
+    pin.classList.toggle('done', t > .5);
+  }
+  function tempAt(p) { // a believable roast curve: charge 200, turning point ~95, then up to 208 at drop
+    const pts = [[0, 200], [.12, 200], [.22, 96], [.4, 150], [.56, 180], [.72, 196], [.88, 208], [1, 208]];
+    for (let i = 1; i < pts.length; i++) if (p <= pts[i][0]) { const a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * ((p - a[0]) / (b[0] - a[0])); }
+    return 208;
+  }
+  function renderRoast(t) {
+    const max = Math.max(0, trackW - vw);
+    track.style.transform = `translate3d(${-max * t}px,0,0)`;
+    $('#rprog').style.transform = `scaleX(${t})`;
+    const tp = Math.round(tempAt(t));
+    if (tp !== lastTemp) { lastTemp = tp; $('#btemp').textContent = tp; }
+  }
+
+  let dirty = true, raf = 0;
+  const hd = $('#hd');
+  function frame(now) {
+    raf = 0;
+    const y = scrollY;
+    let moving = false;
+    // hero
+    hero.p = clamp((y - hero.top) / Math.max(1, hero.h - vh), 0, 1);
+    hero.cur = (coarse || RM) ? hero.p : hero.cur + (hero.p - hero.cur) * .12;
+    if (Math.abs(hero.p - hero.cur) > 1e-4) moving = true; else hero.cur = hero.p;
+    heroVisible = y < hero.top + hero.h;
+    if (heroVisible && (dirty || moving)) renderHero(hero.cur);
+    if (heroVisible && glReady && (twist > .001 || dirty || moving)) { drawCup(now); if (twist > .001) moving = true; }
+    pin.classList.toggle('paused', !heroVisible);
+    hd.classList.toggle('solid', y > vh * .6);
+    // roast reel
+    if (!RM) {
+      roast.p = clamp((y - roast.top) / Math.max(1, roast.h - vh), 0, 1);
+      roast.cur = coarse ? roast.p : roast.cur + (roast.p - roast.cur) * .14;
+      if (Math.abs(roast.p - roast.cur) > 1e-4) moving = true; else roast.cur = roast.p;
+      if (y + vh > roast.top && y < roast.top + roast.h) renderRoast(roast.cur);
+      // lead light-up
+      const lp = clamp((y + vh * .78 - lead.top) / (lead.h + vh * .2), 0, 1);
+      const n = Math.round(lp * leadWords.length * 1.15);
+      if (n !== lastLit) { lastLit = n; leadWords.forEach((w, i) => w.classList.toggle('on', i < n)); }
+      // bean stack
+      for (let i = 0; i < slots.length - 1; i++) {
+        const nx = slots[i + 1].top;
+        const k = clamp((y + vh - nx) / (vh * .8), 0, 1);
+        slots[i].card.style.transform = `scale(${1 - .05 * k})`;
+        slots[i].shade.style.opacity = (k * .32).toFixed(3);
+      }
+      // visit photo parallax
+      if (y + vh > vph.top && y < vph.top + vph.h) {
+        const q = clamp((y + vh - vph.top) / (vh + vph.h), 0, 1);
+        vph.el.firstElementChild.style.transform = `translate3d(0,${-q * 15}%,0)`;
+      }
+    }
+    dirty = false;
+    if (moving) kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
+  new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+  document.fonts && document.fonts.ready.then(() => { measure(); kick(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  measure(); kick();
+  if (RM) { leadWords.forEach(w => w.classList.add('on')); }
+
+  /* ---------- open now (Toronto time) ---------- */
+  (function hours() {
+    const H = { 0: [8, 16], 1: [7, 17], 2: [6.5, 17], 3: [7, 17], 4: [7, 17], 5: [6.5, 17], 6: [8, 17] };
+    let d = new Date().getDay(), h = new Date().getHours() + new Date().getMinutes() / 60;
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      const g = t => (parts.find(p => p.type === t) || {}).value;
+      d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')); h = +g('hour') + +g('minute') / 60;
+    } catch (e) {}
+    const [o, c] = H[d]; const open = h >= o && h < c;
+    const fmt = x => { const hh = Math.floor(x), mm = Math.round((x - hh) * 60); const ap = hh >= 12 ? 'pm' : 'am'; return ((hh + 11) % 12 + 1) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + ap; };
+    const txt = open ? 'Open now, until ' + fmt(c) : (h < o ? 'Opens today at ' + fmt(o) : 'Closed now, opens ' + fmt(H[(d + 1) % 7][0]) + ' tomorrow');
+    $('#hstat').textContent = txt; $('#vstat').textContent = txt;
+    $('#hdot').classList.toggle('open', open); $('#vdot').classList.toggle('open', open);
+    const row = $(`#hours tr[data-d="${d}"]`); row && row.classList.add('today');
+  })();
+
+  /* ---------- menu: tabs, milk switch, odometer prices ---------- */
+  function odoBuild(el, str) {
+    el.textContent = ''; el.setAttribute('aria-label', str);
+    for (const ch of str) {
+      if (/\d/.test(ch)) {
+        const o = document.createElement('span'); o.className = 'odo'; o.setAttribute('aria-hidden', 'true');
+        const col = document.createElement('span'); for (let i = 0; i < 10; i++) { const d = document.createElement('span'); d.textContent = i; col.appendChild(d); }
+        col.style.transform = `translateY(${-ch * 1.3}em)`; o.appendChild(col); el.appendChild(o);
+      } else { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = ch; el.appendChild(s); }
+    }
+  }
+  function odoSet(el, str) {
+    const cols = [...el.querySelectorAll('.odo>span')]; const digits = str.replace(/\D/g, '');
+    if (cols.length !== digits.length) return odoBuild(el, str);
+    cols.forEach((c, i) => c.style.transform = `translateY(${-digits[i] * 1.3}em)`); el.setAttribute('aria-label', str);
+  }
+  let oat = false;
+  const prices = $$('.price');
+  const pstr = el => '$' + (+el.dataset.p + (oat && el.hasAttribute('data-m') ? .75 : 0)).toFixed(2);
+  prices.forEach(el => odoBuild(el, pstr(el)));
+  $('#milk').addEventListener('click', e => { oat = !oat; e.currentTarget.setAttribute('aria-checked', oat); prices.forEach(el => odoSet(el, pstr(el))); });
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    $$('.list').forEach(l => l.classList.toggle('on', l.dataset.list === b.dataset.tab));
+    measure();
+  }));
+  $$('.grind').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+
+  /* ---------- pickup bag ---------- */
+  const bag = [];
+  const bagn = $('#bagn'), bagbtn = $('#bagbtn'), drawer = $('#drawer');
+  function addItem(name, price) {
+    bag.push({ name, price }); bagn.textContent = bag.length;
+    bagbtn.classList.remove('bump'); void bagbtn.offsetWidth; bagbtn.classList.add('bump');
+    renderBag();
+  }
+  function renderBag() {
+    const ul = $('#items'); ul.textContent = '';
+    if (!bag.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Nothing yet. Add a drink from the board or a bag of beans.'; ul.appendChild(li); }
+    bag.forEach(it => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = it.name; const b = document.createElement('span'); b.textContent = '$' + it.price.toFixed(2); li.append(a, b); ul.appendChild(li); });
+    $('#tot').textContent = '$' + bag.reduce((s, i) => s + i.price, 0).toFixed(2);
+  }
+  renderBag();
+  $$('.list .add').forEach(b => b.addEventListener('click', () => {
+    const li = b.closest('li'), pr = li.querySelector('.price');
+    const p = +pr.dataset.p + (oat && pr.hasAttribute('data-m') ? .75 : 0);
+    addItem(li.querySelector('b').textContent + (oat && pr.hasAttribute('data-m') ? ', oat' : ''), p);
+    b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 900);
+  }));
+  $$('[data-add]').forEach(b => b.addEventListener('click', () => {
+    const g = b.closest('.bean').querySelector('.grind [aria-pressed=true]').textContent.toLowerCase();
+    addItem(b.dataset.add + ', ' + g, +b.dataset.price);
+    const t = b.textContent; b.textContent = 'Added'; setTimeout(() => b.textContent = t, 1100);
+  }));
+  const openBag = v => { document.body.classList.toggle('bag-open', v); drawer.setAttribute('aria-hidden', !v); if (v) drawer.classList.remove('sent'); };
+  bagbtn.addEventListener('click', () => openBag(true));
+  $('#order2').addEventListener('click', () => openBag(true));
+  $('#bagx').addEventListener('click', () => openBag(false));
+  $('#scrim').addEventListener('click', () => openBag(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') openBag(false); });
+  $('#place').addEventListener('click', () => {
+    if (!bag.length) { $('#items').firstElementChild.textContent = 'Add something first: a flat white is a good start.'; return; }
+    const n = $('#pname').value.trim();
+    $('#cname').textContent = n ? 'Thanks, ' + n + '.' : 'See you soon.';
+    drawer.classList.add('sent'); bag.length = 0; bagn.textContent = 0; renderBag();
+  });
+})();
+</script>
+</body>
+</html>
