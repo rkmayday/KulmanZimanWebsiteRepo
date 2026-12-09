@@ -25,14 +25,14 @@
     // stop and then yanked the page back to it (a visible jump). Now every stop works like the home page: a swipe down
     // toward a stop close below is taken over and the page glides to it at a set pace, then stops. Scrolling up is never taken over.
     const homeStop = el => !!el.closest('.kz-stage, #ps');
-    if (!document.querySelector('[data-stop-y], [data-stops], .stage[data-stop], .kz-stage, #ps')) return;
+    if (!document.querySelector('.kz-stage, #ps')) return;
     const homeStops = () => { const out = [];
       for (const el of document.querySelectorAll('[data-stop-y], [data-stops]')) { if (el.__refreshStop) el.__refreshStop();
         if (homeStop(el)) {
           // reach: how close (in screen heights) a swipe has to start for it to be taken over
           if (el.dataset.stopY) out.push({ k: 'intro', y: +el.dataset.stopY, d: 1900, reach: 1.7 });                              // the ZS intro
           if (el.dataset.stops) el.dataset.stops.split(',').forEach((v, i) => out.push({ k: 'ps' + i, y: +v, d: i ? 1500 : 800, reach: i ? 1.7 : 1 }));   // mission, then packages
-        } else if (el.dataset.stopY) out.push({ k: 'demo' + out.length, y: +el.dataset.stopY, d: 0, reach: 1.6 });   // a demo's opening
+        }   // demos on phones: no stop at all, the phone's own scrolling is the smoothest (Ryder, Dec 9: gliding by script felt laggy)
       }
       return out.filter(o => o.y > 0).sort((a, b) => a.y - b.y); };
     let gliding = false, taken = false, sx = 0, sy = 0, decided = false;
