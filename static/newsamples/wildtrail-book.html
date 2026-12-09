@@ -229,12 +229,12 @@ footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(2
     <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 21 11 4l5 8 3-4 10 13" fill="none" stroke="#EEF2F3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="6" r="2.4" fill="#FF5B14"/></svg>
     Wildtrail
   </a>
-  <ul class="nl"><li><a href="wildtrail">Home</a></li><li><a href="wildtrail-expeditions">Expeditions</a></li><li><a href="wildtrail-dates">Dates</a></li><li><a href="wildtrail-grades">Grades</a></li><li><a href="wildtrail-story">Our story</a></li><li><a href="wildtrail-prepare">Before you go</a></li></ul>
+  <ul class="nl"><li><a href="wildtrail">Home</a></li><li><a href="wildtrail-expeditions">Expeditions</a></li></ul>
   <div class="nr"><a class="btn" href="wildtrail-book" aria-current="page">Book <span class="ar">→</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button></div>
 </nav>
 <div class="mnav" id="mnav">
   <div class="topo-bg" aria-hidden="true"></div>
-  <ul><li><a href="wildtrail"><span class="mono">01</span>Home</a></li><li><a href="wildtrail-expeditions"><span class="mono">02</span>Expeditions</a></li><li><a href="wildtrail-dates"><span class="mono">03</span>Dates</a></li><li><a href="wildtrail-grades"><span class="mono">04</span>Grades</a></li><li><a href="wildtrail-story"><span class="mono">05</span>Our story</a></li><li><a href="wildtrail-prepare"><span class="mono">06</span>Before you go</a></li><li><a href="wildtrail-book" aria-current="page"><span class="mono">07</span>Book a place</a></li></ul>
+  <ul><li><a href="wildtrail"><span class="mono">01</span>Home</a></li><li><a href="wildtrail-expeditions"><span class="mono">02</span>Expeditions</a></li><li><a href="wildtrail-book" aria-current="page"><span class="mono">03</span>Book a place</a></li></ul>
   <p class="mono mfoot">Hafnarstræti 9, Reykjavík<br><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a></p>
 </div>
 <main id="top">
@@ -254,8 +254,8 @@ footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(2
   <div class="bk">
     <form id="bform" novalidate>
       <div class="prog" id="prog"></div>
-      <div class="step" data-s="0"><h3>Pick a <span>route.</span></h3><p>All eight, with their lowest price per person. Not sure? The <a href="wildtrail-grades#check" style="color:var(--orange)">fitness check</a> takes two minutes.</p><div class="routes" id="routes"></div></div>
-      <div class="step" data-s="1"><h3>Pick a <span>date.</span></h3><p id="depP">Grey dates are full; you can join their waitlist on the <a href="wildtrail-dates" style="color:var(--orange)">dates page</a>.</p><div class="deps" id="deps"></div></div>
+      <div class="step" data-s="0"><h3>Pick a <span>route.</span></h3><p>All eight, with their lowest price per person.</p><div class="routes" id="routes"></div></div>
+      <div class="step" data-s="1"><h3>Pick a <span>date.</span></h3><p id="depP">Grey dates are full.</p><div class="deps" id="deps"></div></div>
       <div class="step" data-s="2"><h3>Who is <span>coming?</span></h3><p>Shared rooms are twin, with another traveller of the same sex if you come alone.</p>
         <div class="row"><div><b>Travellers</b><span id="maxN">Up to 10</span></div><div class="stepper"><button type="button" id="nMinus" aria-label="One fewer">−</button><output id="nOut">2</output><button type="button" id="nPlus" aria-label="One more">+</button></div></div>
         <div class="row"><div><b>Rooms</b><span>Own room or tent is US$390 per person</span></div><div class="seg2" id="room"><button type="button" class="chip" aria-pressed="true" data-v="0">Share</button><button type="button" class="chip" aria-pressed="false" data-v="1">Own room</button></div></div>
@@ -281,7 +281,7 @@ footer{padding:clamp(70px,9vw,120px) var(--pad) 26px;border-top:1px solid rgba(2
     <div><h5>Base</h5><p>Wildtrail Expeditions<br>Hafnarstræti 9, 101 Reykjavík<br>Iceland</p></div>
     <div><h5>Talk to a guide</h5><p><a href="mailto:trails@wildtrail.example">trails@wildtrail.example</a><br>Mon to Fri, 09:00 to 17:00 GMT</p></div>
     <div><h5>Expeditions</h5><p><a href="wildtrail-expeditions#patagonia">Patagonia</a><br><a href="wildtrail-expeditions#iceland">Iceland</a><br><a href="wildtrail-expeditions#namibia">Namibia</a><br><a href="wildtrail-expeditions#himalaya">Himalaya</a></p></div>
-    <div><h5>Plan</h5><p><a href="wildtrail-dates">2027 dates</a><br><a href="wildtrail-grades">Grades and fitness</a><br><a href="wildtrail-story">Our story</a><br><a href="wildtrail-prepare">Before you go</a><br><a href="wildtrail-book">Book a place</a></p></div>
+    <div><h5>Plan</h5><p><a href="wildtrail-book">Book a place</a></p></div>
   </div>
   <div class="fword"><span id="fword">Wild<span class="o">trail</span></span></div>
   <div class="fbase"><span>Wildtrail is a fictional company made for a design demo.</span><a href="https://zimansites.com">Demo site by Ziman Sites</a></div>
@@ -412,7 +412,7 @@ const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d
       <p>${P.t.t}, leaving ${fmtDate(S.dep, 1)}. In a real booking a confirmation would be on its way to ${mail.replace(/</g, '&lt;')}. Nothing is sent from this demo.</p>
       <ol class="tl2"><li><b>Within 2 working days</b><span>Your guide calls to talk through fitness, kit and flights.</span></li><li><b>By ${fmtDate(addDays(today, 7), 1)}</b><span>Pay the ${usd(P.dep)} deposit to confirm, or let the hold lapse. No cost either way.</span></li>
       <li><b>${fmtDate(addDays(S.dep, -60), 1)}</b><span>Balance of ${usd(P.tot - P.dep)} due.</span></li><li><b>${fmtDate(S.dep, 1)}</b><span>Meet your group. The weather day is already in the plan.</span></li></ol>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="wildtrail-prepare">Before you go <span class="ar">→</span></a><a class="btn ghost" href="wildtrail-grades#train">Training plan</a></div>`;
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="wildtrail-expeditions">See all routes <span class="ar">→</span></a></div>`;
     $('#done').classList.add('show');
     go(4);
   });

@@ -23,13 +23,19 @@
 
   // ---------- the story text and the row of demos follow the scroll ----------
   const story = $('.zh-story'), work = $('.zh-work'), track = $('.zh-track'), wbar = $('.zh-wbar i');
-  let workOver = 0, lastQ = '', lastTx = '';
+  let workOver = 0, lastQ = '', lastTx = '', stops = [0];
+  const restAt = p => { const n = stops.length - 1; if (n < 1) return p * workOver; const f = Math.min(n - 1e-9, p * n), i = Math.floor(f), t = f - i;
+    const e = t < .28 ? 0 : t > .72 ? 1 : (u => u * u * (3 - 2 * u))((t - .28) / .44); return stops[i] + (stops[i + 1] - stops[i]) * e; };
   const wpin = $('.zh-wpin'), RUN = FINE ? 1 : 1.3;   // phones scroll a little further per card
   const measureWork = () => {
     if (!work || !track) return;
     if (!FINE) { work.style.height = ''; return; }   // phones: the row is a native swipe (Ryder, Dec 2: the scripted row lagged)
     const last = track.lastElementChild, pad = parseFloat(getComputedStyle(track).paddingLeft) || 22;
     workOver = Math.max(0, last.offsetLeft + last.offsetWidth + pad - innerWidth);
+    // the row rests with one whole card in view, so no words sit cut off at the screen's edge (Ryder, Dec 9)
+    stops = [0]; [...track.children].forEach(c => { const s = Math.min(workOver, Math.max(0, c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2));
+      if (s - stops[stops.length - 1] > 40) stops.push(s); });
+    if (workOver - stops[stops.length - 1] > 40) stops.push(workOver); else stops[stops.length - 1] = workOver;
     const ph = wpin ? wpin.offsetHeight : innerHeight;   // the pinned screen is 100svh: it stays put while a phone's address bar slides
     work.style.height = Math.round(ph + workOver * RUN + ph * .15) + 'px';
   };
@@ -39,7 +45,7 @@
       story.classList.toggle('b', q > .46); const qs = q.toFixed(3); if (qs !== lastQ) { lastQ = qs; story.style.setProperty('--q', qs); } }
     if (work && track && FINE) {
       const r = work.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, workOver * RUN));
-      const tx = (-p * workOver).toFixed(1); if (tx !== lastTx) { lastTx = tx; track.style.transform = `translate3d(${tx}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
+      const tx = (-restAt(p)).toFixed(1); if (tx !== lastTx) { lastTx = tx; track.style.transform = `translate3d(${tx}px,0,0)`; if (wbar) wbar.style.transform = `scaleX(${p.toFixed(3)})`; }
     }
   };
   if (!FINE && track && wbar) { const bar = () => { const m = track.scrollWidth - track.clientWidth; wbar.style.transform = `scaleX(${m > 0 ? Math.min(1, track.scrollLeft / m).toFixed(3) : 0})`; };

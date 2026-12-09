@@ -598,7 +598,7 @@ def build(preview=False, theme="royal"):
         print("built", out.relative_to(ROOT))
     # the four sample sites: standalone pages with their own branding
     for sp in sorted((SRC / "samples").glob("*.html")):
-        html = gmail_links(sp.read_text().replace("{{HOME}}samples/", "" if preview else "/samples/").replace("{{HOME}}portfolio", "../portfolio.html" if preview else "/portfolio").replace("{{HOME}}", "../index.html" if preview else "/").replace("{{THREE}}", "{{ASSETS}}three.min.js").replace("{{ASSETS}}", "../assets/" if preview else "/assets/"))
+        html = gmail_links(sp.read_text().replace("{{HOME}}samples/", "" if preview else "/samples/").replace("{{HOME}}portfolio", "../portfolio.html" if preview else "/portfolio").replace("{{HOME}}newsamples/", "../newsamples/" if preview else "/newsamples/").replace("{{HOME}}", "../index.html" if preview else "/").replace("{{THREE}}", "{{ASSETS}}three.min.js").replace("{{ASSETS}}", "../assets/" if preview else "/assets/"))
         html = re.sub(r"\{\{P:([\w-]*)\}\}", lambda m: ("../" + (m.group(1) or "index") + ".html") if preview else "/" + m.group(1), html)   # links to the main site's pages
         html = re.sub(r"\{\{S:([\w-]+)\}\}", lambda m: m.group(1) + ".html" if preview else "/samples/" + m.group(1), html)   # links between the pages of a multi-page demo
         html = bust(html)
@@ -723,6 +723,28 @@ def build(preview=False, theme="royal"):
             m = re.search(r'<meta charset=[^>]*>', t[:1024], re.I)
             t = t[:m.end()] + sc + t[m.end():] if m else t.replace("<head>", "<head>" + sc, 1)
         f.write_text(t)
+    if preview:   # demo pages use site-root paths (/newsamples/img/..., /assets/...) and extensionless links: in the Claude preview they are files
+        for d in ("samples", "newsamples"):
+            for f in (out_dir / d).glob("*.html"):
+                def fx(m, here=f.parent):
+                    pre, path, q = m.group(1), m.group(2), m.group(3) or ""
+                    base, _, frag = path.partition("#"); frag = "#" + frag if frag else ""
+                    if base.startswith("/"):
+                        tgt = out_dir / base.lstrip("/"); rel = "../" + base.lstrip("/")
+                    else:
+                        tgt = here / base; rel = base
+                    if base not in ("", "/") and "." not in base.rsplit("/", 1)[-1] and (tgt.parent / (tgt.name + ".html")).exists():
+                        rel += ".html"
+                    elif base == "/":
+                        rel = "../home.html"
+                    return pre + rel + q + frag
+                t = f.read_text()
+                t = re.sub(r'((?:href|src|poster)=["\']|url\(["\']?)(/(?!/)[^"\'()?#\s]*(?:#[^"\'()\s]*)?)(\?[^"\'()#\s]*)?', fx, t)
+                t = re.sub(r'(href=")([a-z0-9][a-z0-9-]*(?:#[^"?]*)?)(\?[^"#]*)?(?=["#])', fx, t)
+                f.write_text(t)
+        for f in list(out_dir.glob("*.html")) + list((out_dir / "samples").glob("*.html")):
+            t = f.read_text(); t2 = re.sub(r'(href="(?:\.\./)?newsamples/[a-z0-9-]+)(?=["#])', r'\1.html', t)
+            if t2 != t: f.write_text(t2)
     if preview:   # in the Claude preview, pages are files next to each other: links inside the client copies follow that
         for f in (out_dir / "work").glob("*.html"):
             t = f.read_text(); t = re.sub(r'href="/work/([a-z0-9-]+)(#[^"]*)?"', r'href="\1.html\2"', t)

@@ -266,11 +266,11 @@ DEMOS = [('joule', 'Joule', 'Products &amp; E-commerce', '7 pages · Premium $99
 PKG = {'premium': 'Premium $994', 'pro': 'Professional $568', 'starter': 'Starter $284'}
 ALL = [
   ('joule', 'Joule', 'Energy drinks', 'premium', 7, 'Real 3D cans on a glowing dock, a full shop with a cart and a build-your-own 12-pack.', 21, '#ff2e8a', 'samples'),
+  ('ember-roast', 'Ember Roast', 'Coffee bar', 'premium', 7, 'A twelve-seat coffee bar in Toronto that roasts in the back room.', 3, '#d9884a', 'samples'),
   ('ostra', 'Ostra', 'Seafood restaurant', 'premium', 7, 'Six courses timed to the tide on the coast of Galicia, one sitting a night.', 3, '#7fb8c9', 'newsamples'),
   ('halden', 'Halden', 'Architecture studio', 'premium', 7, 'Houses and cabins for the Norwegian coast, drawn to the millimetre.', 3, '#d9d4ca', 'newsamples'),
   ('meridian', 'Meridian', 'Luxury watchmaker', 'premium', 7, 'One hand-wound calibre, assembled by a single watchmaker, five references made to order.', 3, '#c9a96b', 'newsamples'),
   ('casa-lumen', 'Casa Lumen', 'Boutique hotel', 'premium', 7, 'Nine rooms cut into a cliff above the sea, a terrace that follows the sun.', 3, '#e2b25c', 'newsamples'),
-  ('wildtrail', 'Wildtrail', 'Expedition travel', 'premium', 7, 'Small-group expeditions to Patagonia, Iceland, Namibia and the Himalaya.', 3, '#9fd46a', 'newsamples'),
   ('solstice', 'Solstice', 'Music festival', 'premium', 7, 'Three nights on a dry lake in Nevada, from sunset to the longest day of the year.', 3, '#ff7a3d', 'newsamples'),
   ('grain', 'GRAIN', 'Streetwear', 'pro', 3, 'A Rotterdam label dropping eleven heavyweight pieces a season.', 3, '#e8e8e8', 'newsamples'),
   ('dew-theory', 'Dew Theory', 'Skincare', 'pro', 3, 'Serums with honest percentages on the label, measured in the lab.', 3, '#f2b8a8', 'newsamples'),
@@ -278,9 +278,9 @@ ALL = [
   ('sentinel', 'Sentinel', 'Cybersecurity', 'pro', 3, 'A 24/7 security team that watches every laptop, server and cloud account.', 3, '#5ee1ff', 'newsamples'),
   ('hush', 'Hush', 'Dental studio', 'pro', 3, 'Quiet rooms, prices said out loud, and visits that run on time.', 3, '#9cc7b5', 'newsamples'),
   ('sete', 'Sete', 'Electric bikes', 'pro', 3, 'E-bikes built in Lisbon for seven hills: build yours or book a hill test.', 3, '#ffd23f', 'newsamples'),
-  ('ember-roast', 'Ember Roast', 'Coffee bar', 'pro', 3, 'A twelve-seat coffee bar in Toronto that roasts in the back room.', 3, '#d9884a', 'samples'),
-  ('ledgerline', 'Ledgerline', 'Fintech', 'starter', 1, 'Your next 90 days of cash, drawn live so a short week shows up early.', 3, '#7cf0b4', 'newsamples'),
+  ('wildtrail', 'Wildtrail', 'Expedition travel', 'pro', 3, 'Small-group expeditions to Patagonia, Iceland, Namibia and the Himalaya.', 3, '#9fd46a', 'newsamples'),
   ('aurel', 'Aurel', 'Headphones', 'starter', 1, 'Over-ear headphones that answer the city with its exact opposite.', 3, '#ececec', 'samples'),
+  ('ledgerline', 'Ledgerline', 'Fintech', 'starter', 1, 'Your next 90 days of cash, drawn live so a short week shows up early.', 3, '#7cf0b4', 'newsamples'),
   ('northgate', 'Northgate', 'Luxury real estate', 'starter', 1, 'A few coastal estates on the North Shore, each shown in person by a partner.', 3, '#d8cbb0', 'newsamples'),
   ('synthra', 'Synthra', 'AI agents', 'starter', 1, 'AI agents that answer the phone and the inbox for a small business.', 3, '#8f7bff', 'samples'),
   ('afterglow', 'Afterglow', 'Car detailing', 'starter', 1, 'Paint correction and ceramic coating in Denver, or at your driveway.', 3, '#ff2e63', 'samples'),
@@ -288,7 +288,7 @@ ALL = [
   ('deduction', 'Facet', 'Coding school', 'starter', 1, 'Evening coding classes in Bristol: the page opens as its own code and builds itself.', 3, '#67e8f9', 'samples'),
 ]
 # the flow-through (tunnel): the top 2 of each package (Ryder, Dec 9). Each package lists Ryder's picks first.
-FLOW = ['joule', 'ostra', 'grain', 'dew-theory', 'ledgerline', 'aurel']
+FLOW = ['joule', 'ember-roast', 'grain', 'dew-theory', 'aurel', 'ledgerline']
 # real clients only (paid and handed over): logo, name, their website, and our copy of the site we built
 # The list is clients/portfolio-clients.json; only clients marked "listed" are shown. The next ones wait, ready, in
 # clients/portfolio-ready/ (see clients/make-portfolio-clients.py: `publish <slug>` lists one when its deal is complete).
