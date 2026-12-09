@@ -49,7 +49,7 @@
   if (more && mn) {
     let ct = 0;
     const fan = on => { if (more.classList.contains('open') === on) return; more.classList.toggle('open', on); clearInterval(ct);
-      if (on && !reduce) { let n = 1; mn.textContent = n; ct = setInterval(() => { mn.textContent = ++n; if (n >= 7) clearInterval(ct); }, 75); } else mn.textContent = 7; };
+      if (on && !reduce) { let n = 1; mn.textContent = n; ct = setInterval(() => { mn.textContent = ++n; if (n >= 21) clearInterval(ct); }, 30); } else mn.textContent = 21; };
     if (FINE) { const card = more.closest('.zh-card'); card.addEventListener('mouseenter', () => fan(true)); card.addEventListener('mouseleave', () => fan(false)); }
     else new IntersectionObserver(es => es.forEach(e => fan(e.intersectionRatio > .6)), { threshold: [0, .6, 1] }).observe(more);
   }
