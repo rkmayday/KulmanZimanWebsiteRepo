@@ -99,6 +99,7 @@ html.loading .zh-hero-in>*{animation:none}
 .zh-meta small{font:500 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--zt)}
 .zh-meta>span{grid-column:1/-1;color:rgba(220,228,255,.62);font-size:.98rem;max-width:52ch}
 .zh-open{grid-column:1/-1;justify-self:start;margin-top:6px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--zt2);border-bottom:1.5px solid rgba(169,188,255,.45);padding-bottom:3px;transition:border-color .3s,color .3s}
+.zh-meta{transition:opacity .3s}.zh-meta.zh-cut{opacity:0;pointer-events:none}
 .zh-open:hover{color:#fff;border-color:#fff}
 .zh-card.more{width:calc(var(--ch) * 1.3)}
 .zh-more{position:relative;height:var(--ch);border-radius:20px;overflow:hidden;padding:26px 28px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;

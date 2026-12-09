@@ -50,7 +50,12 @@
   };
   if (!FINE && track && wbar) { const bar = () => { const m = track.scrollWidth - track.clientWidth; wbar.style.transform = `scaleX(${m > 0 ? Math.min(1, track.scrollLeft / m).toFixed(3) : 0})`; };
     track.addEventListener('scroll', bar, { passive: true }); bar(); }
-  let uq = 0; addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; ui(); }); }, { passive: true });
+  // a card's words only show while the whole card is on screen: no words cut off at the edge (Ryder, Dec 9)
+  const metas = track ? [...track.querySelectorAll('.zh-meta')] : [];
+  const edge = () => { const W = innerWidth; metas.forEach(m => { const r = m.getBoundingClientRect(); m.classList.toggle('zh-cut', r.left < -2 || r.right > W + 2); }); };
+  if (track) track.addEventListener('scroll', () => requestAnimationFrame(edge), { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(edge));
+  let uq = 0; addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; ui(); edge(); }); }, { passive: true });
   const more = $('.zh-more'), mn = $('.zh-n');
   if (more && mn) {
     let ct = 0;
@@ -63,7 +68,7 @@
   addEventListener('load', () => setTimeout(() => $$('.zh-work img').forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); }), 700));
   // the chip above the headline says how to play with the ZS (Ryder, Dec 3: the old hint at the bottom of the hero was cut off)
   const hint = $('.zh-chip span'); if (hint && FINE) hint.textContent = 'Hover over the ZS';
-  const relayout = () => { measureWork(); ui(); };
+  const relayout = () => { measureWork(); ui(); edge(); };
   addEventListener('resize', relayout); addEventListener('load', relayout); addEventListener('zs:remeasure', relayout);
   document.fonts && document.fonts.ready.then(relayout); relayout();
 
