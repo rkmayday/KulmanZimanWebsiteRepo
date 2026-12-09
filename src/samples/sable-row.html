@@ -19,9 +19,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body
 a{color:inherit}
 img{max-width:100%;display:block}
 /* the grain and the light that sits behind the bottle wherever it is */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(30% 40% at var(--gx,50%) var(--gy,50%),rgba(123,26,44,.07),transparent 70%),radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(80,50,30,.10))}
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.07;
+/* (a real element, not body::before: the glow moves with a transform, so it is never repainted while scrolling) */
+.sr-glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(80,50,30,.10))}
+.sr-glow i{position:absolute;left:-100%;top:-100%;width:300%;height:300%;will-change:transform;
+  background:radial-gradient(10% 13.3333% at 50% 50%,rgba(123,26,44,.07),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}
 .k{font:500 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
@@ -177,7 +180,7 @@ footer{--ink:#efe6d6;--mut:rgba(239,230,214,.66);--line:rgba(239,230,214,.2);pos
 @media (prefers-reduced-motion:reduce){.note{transition:none}.hero .hint i{animation:none}}
 </style>
 </head>
-<body id="top">
+<body id="top"><div class="sr-glow" aria-hidden="true"><i></i></div>
 <header class="nav"><div class="demo-strip"><span><b>Demo</b> · <i class="ds-x">This is a one-page website, built </i>by Ziman Sites for <b>$284</b></span><a href="{{HOME}}portfolio">← Back<i class="ds-x"> to Ziman Sites</i></a></div>
   <div class="wrap nav-in">
     <a class="brand" href="#top"><b>SABLE ROW</b><small>HILLSIDE SYRAH</small></a>

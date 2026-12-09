@@ -22,17 +22,28 @@
   // ---------- scroll-driven page variables (they work with or without WebGL) ----------
   const hero = $('.hero'), notes = $('.notes'), statement = $('.statement'), estate = $('.estate');
   const noteEls = $$('.note');
-  const prog = (el, vh) => { const r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - vh)); };
+  // section positions are measured once (load, fonts, resize, page size changes), never inside a scroll frame, and each
+  // variable is only written when it changes, on the section that uses it (not <html>: that restyled the whole page every frame)
+  const box = new Map();
+  const place = () => { for (const el of [hero, notes, statement, estate]) { const r = el.getBoundingClientRect(); box.set(el, { top: r.top + scrollY, h: r.height }); } };
+  const prog = (el, vh) => { const b = box.get(el); if (!b) return 0; return cl((scrollY - b.top) / Math.max(1, b.h - vh)); };
+  const said = new Map(), say = (el, k, v) => { const key = k; const m = said.get(el) || {}; if (m[key] !== v) { m[key] = v; said.set(el, m); el.style.setProperty(k, v); } };
+  let noteN = -1;
   function pageVars() {
     const vh = innerHeight;
-    root.style.setProperty('--hp', prog(hero, vh).toFixed(4));
-    statement.style.setProperty('--sp', prog(statement, vh).toFixed(4));
-    estate.style.setProperty('--ep', prog(estate, vh).toFixed(4));
-    const np = prog(notes, vh); noteEls.forEach(n => n.classList.toggle('on', np >= +n.dataset.at));
+    if (!box.size) place();
+    say(hero, '--hp', prog(hero, vh).toFixed(4));
+    say(statement, '--sp', prog(statement, vh).toFixed(4));
+    say(estate, '--ep', prog(estate, vh).toFixed(4));
+    const np = prog(notes, vh), n = noteEls.filter(e => np >= +e.dataset.at).length;
+    if (n !== noteN) { noteN = n; noteEls.forEach(e => e.classList.toggle('on', np >= +e.dataset.at)); }
   }
+  addEventListener('load', place); addEventListener('resize', place);
+  document.fonts && document.fonts.ready.then(place);
+  window.ResizeObserver && new ResizeObserver(() => place()).observe(document.body);
 
   // ---------- the 3D bottle ----------
-  const canvas = $('#bottle');
+  const canvas = $('#bottle'), glow = $('.sr-glow i');
   const T = window.THREE;
   let renderer;
   try { renderer = T && new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
@@ -152,13 +163,15 @@
     return k;
   }
   let K = [], dockAt = 0;
+  let sb = null;   // the 750 ml slot's place on the page (measured with the keyframes, not every frame)
   function measure() {
-    K = keyframes();
-    const r = slot.getBoundingClientRect(); dockAt = r.top + scrollY + r.height / 2 - innerHeight * .58;   // docked once the slot is a bit below centre
+    K = keyframes(); place();
+    const r = slot.getBoundingClientRect(); sb = { top: r.top + scrollY, left: r.left, w: r.width, h: r.height };
+    dockAt = sb.top + sb.h / 2 - innerHeight * .58;   // docked once the slot is a bit below centre
   }
   function dockPose() {
-    const r = slot.getBoundingClientRect(), W = innerWidth, Hh = innerHeight;
-    return P((r.left + r.width / 2) / W - .5, -((r.top + r.height / 2) / Hh - .5), 0, Math.PI * 4 - .35, 0, r.height / Hh);
+    const W = innerWidth, Hh = innerHeight, t = sb.top - scrollY;
+    return P((sb.left + sb.w / 2) / W - .5, -((t + sb.h / 2) / Hh - .5), 0, Math.PI * 4 - .35, 0, sb.h / Hh);
   }
   function target() {
     const y = scrollY;
@@ -180,7 +193,8 @@
     bottle.position.set(p.x * visW, p.y * VIS_H, 0);
     bottle.rotation.set(p.rx, p.ry, p.rz);
     const s = p.s * VIS_H / H; bottle.scale.setScalar(s);
-    root.style.setProperty('--gx', ((p.x + .5) * 100).toFixed(1) + '%'); root.style.setProperty('--gy', ((.5 - p.y) * 100).toFixed(1) + '%');
+    // the light behind the bottle follows it by moving (a transform), so the full-screen glow is never repainted
+    if (glow) glow.style.transform = `translate3d(${(p.x * innerWidth).toFixed(1)}px,${(-p.y * innerHeight).toFixed(1)}px,0)`;
   }
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -196,6 +210,7 @@
     requestAnimationFrame(frame);
   }
   addEventListener('resize', size); addEventListener('load', () => { measure(); need = true; });
+  if (window.ResizeObserver) new ResizeObserver(() => { measure(); need = true; }).observe(document.body);
   addEventListener('scroll', () => { need = true; }, { passive: true });
   size(); requestAnimationFrame(frame);
 })();

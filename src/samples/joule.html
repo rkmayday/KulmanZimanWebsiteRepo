@@ -23,7 +23,7 @@ h2{font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.04}
 
 /* ===== the backdrop behind the 3D cans: a dark studio, the flavor's own glow, and a bright version for the big line ===== */
 .jl-bg{position:fixed;inset:0;z-index:0;background:#050506;pointer-events:none}
-.jl-bg::before,.jl-bg i{content:"";position:absolute;inset:0}
+.jl-bg::before,.jl-bg i{content:"";position:absolute;inset:0}.jl-bg i{will-change:opacity}
 .jl-bg::before{background:radial-gradient(75% 48% at 50% 104%,rgba(150,150,160,.42),transparent 72%),radial-gradient(46% 34% at 50% 98%,color-mix(in srgb,var(--c1) 30%,transparent),transparent 72%),radial-gradient(60% 50% at 50% 0%,rgba(255,255,255,.05),transparent 70%)}
 .jl-bg .b1{opacity:var(--bgm);background:radial-gradient(95% 80% at 50% 112%,var(--c1),color-mix(in srgb,var(--c1) 45%,var(--c2)) 34%,var(--c2) 62%,#060607 100%)}
 .jl-bg .b2{opacity:var(--lt);background:radial-gradient(70% 70% at 50% 46%,color-mix(in srgb,var(--c1) 45%,#fff),var(--c1) 58%,color-mix(in srgb,var(--c1) 55%,var(--c2)) 100%)}

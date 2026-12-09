@@ -477,5 +477,6 @@ let ghSeen = false; drawFrom(0); legs.classList.remove('on');
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !ghSeen) { ghSeen = true; legs.classList.add('on'); } }), { threshold: .4 }).observe(legs);
 })();
 </script>
+<style>.zs-pause,.zs-pause *{animation-play-state:paused!important}</style><script>/* looping map animations (inside an SVG they are redrawn every frame) only run while the map can be seen */(()=>{if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("zs-pause",!e.isIntersecting)));const s=new Set();document.querySelectorAll("circle.halo").forEach(el=>s.add(el.closest("svg")||el));s.forEach(el=>io.observe(el))})();</script>
 </body>
 </html>

@@ -413,5 +413,6 @@ if (location.hash === '#book' || location.hash === '#line') setTimeout(() => $(l
 if (!RM) { const bg = $('#hbg'); let raf = 0; addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const y = Math.min(scrollY, 900); bg.style.transform = `translate3d(0,${y * .18}px,0)`; }); }, { passive: true }); }
 })();
 </script>
+<style>.zs-pause,.zs-pause *{animation-play-state:paused!important}</style><script>/* looping map animations (inside an SVG they are redrawn every frame) only run while the map can be seen */(()=>{if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("zs-pause",!e.isIntersecting)));const s=new Set();document.querySelectorAll("path.arc").forEach(el=>s.add(el.closest("svg")||el));s.forEach(el=>io.observe(el))})();</script>
 </body>
 </html>

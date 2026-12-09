@@ -18,8 +18,8 @@
 .st-hero h1{font:900 clamp(2.5rem,5.8vw,5.4rem)/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
 .st-hero .lede{max-width:40ch}
 .st-scroll{margin-top:36px;display:inline-flex;align-items:center;gap:12px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.st-scroll i{width:1px;height:46px;background:linear-gradient(var(--acc),transparent);animation:stS 1.8s ease-in-out infinite}
-@keyframes stS{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.st-scroll i{width:1px;height:46px;background:linear-gradient(var(--acc),transparent);transform-origin:top;animation:stS 1.8s ease-in-out infinite}
+@keyframes stS{0%{transform:translateY(0) scaleY(0)}50%{transform:translateY(0) scaleY(1)}100%{transform:translateY(100%) scaleY(0)}}
 .math{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin-top:30px}
 .math .big-num{font-size:clamp(2.2rem,4.2vw,3.8rem)}
 .math div{display:grid;gap:6px}

@@ -64,7 +64,7 @@ em.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:
 .hero-foot .lbl{font-size:11px}
 .scrollcue{display:flex;align-items:center;gap:10px}
 .scrollcue span{width:1.5px;height:28px;background:var(--ink);opacity:.35;transform-origin:top;animation:cue 2.2s cubic-bezier(.6,0,.2,1) infinite}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes cue{0%{transform:translateY(0) scaleY(0)}50%{transform:translateY(0) scaleY(1)}100%{transform:translateY(100%) scaleY(0)}}
 
 /* chips riding the flow */
 .chip{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;background:var(--card);border-radius:14px;box-shadow:0 1px 0 rgba(11,15,20,.06),0 10px 30px -12px rgba(20,30,90,.35);font:500 14px/1.2 var(--ui);white-space:nowrap;will-change:transform}

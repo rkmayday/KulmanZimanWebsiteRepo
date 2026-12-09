@@ -31,9 +31,9 @@ img{display:block;max-width:100%}
 .btn-s:hover{background:#fff;transform:translateY(-2px)}
 .btn-o{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg)}
 .btn-o:hover{box-shadow:inset 0 0 0 1px var(--fg)}
-.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:ping 1.8s infinite}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--sig);position:relative}.btn .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,90,31,.55);animation:ping 1.8s infinite}
 .btn-s .dot{background:#0A0A0A;animation:none}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}80%,100%{box-shadow:0 0 0 10px rgba(255,90,31,0)}}
+@keyframes ping{0%{transform:scale(1);opacity:1}80%,100%{transform:scale(3.5);opacity:0}}@keyframes pingL{0%{transform:scale(1);opacity:1}80%,100%{transform:scale(3.2222);opacity:0}}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:60;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background-color .3s,box-shadow .3s}
@@ -222,7 +222,7 @@ img{display:block;max-width:100%}
 .cta::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 30% 50%,rgba(7,9,11,.45),var(--bg) 78%)}
 .cta-in{position:relative;z-index:2}
 .line-open{display:inline-flex;align-items:center;gap:12px;color:var(--fg);padding:9px 14px;box-shadow:inset 0 0 0 1px rgba(255,90,31,.45)}
-.line-open i{width:9px;height:9px;border-radius:50%;background:var(--sig);animation:ping 1.6s infinite}
+.line-open i{width:9px;height:9px;border-radius:50%;background:var(--sig);position:relative}.line-open i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,90,31,.55);animation:pingL 1.6s infinite}
 .cta h2{margin-top:30px}
 .phone{display:block;margin-top:34px;font:800 clamp(56px,10.5vw,190px)/1 var(--disp);letter-spacing:.01em;color:var(--sig);white-space:nowrap;transition:color .3s}
 .phone:hover{color:#fff}
@@ -320,7 +320,7 @@ footer{padding:30px var(--pad) 26px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){
   .field{height:auto}
   .field .pin{position:relative;height:calc(var(--vh)*100)}
-  .stream-in,.btn .dot,.line-open i,.c-bar .l i{animation:none}
+  .stream-in,.btn .dot,.btn .dot::after,.line-open i,.line-open i::after,.c-bar .l i{animation:none}
 }
 .nav nav a[aria-current]{color:var(--fg)}
 .nav nav a{position:relative}

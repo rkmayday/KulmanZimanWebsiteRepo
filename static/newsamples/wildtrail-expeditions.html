@@ -426,5 +426,6 @@ const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d
   $('#legend').innerHTML = P.map(([n, la, lo, k]) => { const ts = TRIPS.filter(t => t.r === n); return `<a href="#${n.toLowerCase()}"><span class="mono" style="color:var(--orange)">${k} · ${Math.abs(la).toFixed(1)}°${la > 0 ? 'N' : 'S'}</span><b>${n}</b><span>${ts.map(t => t.t).join(' · ')}</span></a>`; }).join('');
 })();
 </script>
+<style>.zs-pause,.zs-pause *{animation-play-state:paused!important}</style><script>/* looping map animations (inside an SVG they are redrawn every frame) only run while the map can be seen */(()=>{if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("zs-pause",!e.isIntersecting)));const s=new Set();document.querySelectorAll("circle.dot").forEach(el=>s.add(el.closest("svg")||el));s.forEach(el=>io.observe(el))})();</script>
 </body>
 </html>

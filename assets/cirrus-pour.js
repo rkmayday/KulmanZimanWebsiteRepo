@@ -124,7 +124,7 @@
   const size = () => { const r = pin.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); aspect = W / H; phone = W < 720;
     R.setSize(W, H, false); cam.aspect = aspect; cam.updateProjectionMatrix(); VW = HV * aspect;
     S = phone ? Math.min(.8, VW / 6.2) : Math.min(1.45, VW / 12.5); };
-  size(); addEventListener('resize', () => { size(); frame(performance.now()); });
+  size(); addEventListener('resize', () => { size(); lastSig = ''; frame(performance.now()); });
 
   // ---------- the scroll timeline ----------
   const P = () => parseFloat(stage.style.getPropertyValue('--p')) || (document.documentElement.classList.contains('no-stage') ? 1 : 0);
@@ -226,9 +226,11 @@
     // the milk in the glass
     const fill = drain >= 0 ? drain : .9 * poured, h = mix(Y0, YT * .93, fill); if (!rp || rp.set) lastFill = fill;
     const showMilk = fill > .004; gWall.visible = gTop.visible = showMilk;
+    let amp = 0;
     if (showMilk) {
-      gWall.geometry.dispose(); gWall.geometry = new T.CylinderGeometry(rIn(h), rIn(Y0), h - Y0, 80, 1, true); gWall.position.y = (h + Y0) / 2;
-      const amp = (.035 * agit + Math.min(.08, Math.abs(slosh) * .6)), lx = (impactX - gx) / gS, rTop = rIn(h);
+      // the wall is only rebuilt when the level actually moved (it was rebuilt, and re-sent to the GPU, every frame)
+      if (gWall.__h !== h) { gWall.__h = h; gWall.geometry.dispose(); gWall.geometry = new T.CylinderGeometry(rIn(h), rIn(Y0), h - Y0, 80, 1, true); gWall.position.y = (h + Y0) / 2; }
+      amp = (.035 * agit + Math.min(.08, Math.abs(slosh) * .6)); const lx = (impactX - gx) / gS, rTop = rIn(h);
       sPos[0] = 0; sPos[1] = h + Math.sin(t / 120) * amp * .5; sPos[2] = 0;
       for (let r = 0; r < RINGS; r++) for (let s = 0; s < SEGS; s++) { const rr = rTop * (r + 1) / RINGS, a = s / SEGS * Math.PI * 2, x = Math.cos(a) * rr, z = Math.sin(a) * rr;
         const d = Math.hypot(x - lx, z), edge = r === RINGS - 1 ? .2 : 1;
@@ -237,13 +239,20 @@
       sGeo.attributes.position.needsUpdate = true; sGeo.computeVertexNormals();
     }
     // the page around it: the word fills, the headline comes in
-    pin.style.setProperty('--wf', (rp ? 1 : fill / .9).toFixed(4));
-    pin.style.setProperty('--wy', phone ? '30%' : '40%'); pin.style.setProperty('--wd', phone ? '21%' : '34%'); pin.style.setProperty('--ws', phone ? '.1' : '.26');
-    pin.style.setProperty('--k', away.toFixed(4));
-    const hh = sm((p - .66) / .12); pin.style.setProperty('--h', hh.toFixed(4)); copy && copy.classList.toggle('live', hh > .6);
-    canvas.style.opacity = Math.min(1, i * 1.4);
+    // (each value is only written when it changed: an unchanged one still restyled the whole opening every frame)
+    setV('--wf', (rp ? 1 : fill / .9).toFixed(4));
+    setV('--wy', phone ? '30%' : '40%'); setV('--wd', phone ? '21%' : '34%'); setV('--ws', phone ? '.1' : '.26');
+    setV('--k', away.toFixed(4));
+    const hh = sm((p - .66) / .12); setV('--h', hh.toFixed(4)); copy && copy.classList.toggle('live', hh > .6);
+    const op = String(Math.min(1, i * 1.4)); if (op !== lastOp) { lastOp = op; canvas.style.opacity = op; }
+    // nothing moved (e.g. the glass sits still under the headline): the last picture is still right, skip the GPU work
+    const sig = [p, i, pp, px, py, ang, gx, gy, gS, glass.rotation.z, h, amp, world.rotation.y, W, H, flav, on ? t : 0, dropState.some(d => d.on) ? t : 0, rp ? t : 0].map(v => typeof v === 'number' ? Math.round(v * 1e5) : v).join();
+    if (sig === lastSig) return;
+    lastSig = sig;
     R.render(scene, cam);
   }
+  let lastSig = '', lastOp = '';
+  const said = {}, setV = (k, v) => { if (said[k] !== v) { said[k] = v; pin.style.setProperty(k, v); } };
   let vis = true, raf = 0;
   const loop = t => { frame(t); raf = vis && !document.hidden && !reduce ? requestAnimationFrame(loop) : 0; };
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(stage);

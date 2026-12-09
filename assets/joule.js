@@ -329,6 +329,7 @@
   const pose = () => ({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 });
   const lp = (a, b, t) => { for (const k in a) a[k] = mix(a[k], b[k], t); return a; };
   const FLYZ = [-8, -3, 2, -5, 3, -10, 0, -6, 4, -2, -7];
+  const bgEl = $('.jl-bg') || root;
   let last = 0, cleared = false, lastCss = '', lastPct = -1, railI = -1, railOn = false;
   function frame(now) {
     requestAnimationFrame(frame);
@@ -346,7 +347,8 @@
     // the page around the cans
     lit.copy(cur).offsetHSL(S.hue, 0, 0);
     const css = `#${lit.getHexString()}|#${curD.getHexString()}|${S.bg.toFixed(3)}|${S.light.toFixed(3)}`;
-    if (css !== lastCss) { lastCss = css; const [a, b, c, d] = css.split('|'); root.style.setProperty('--c1', a); root.style.setProperty('--c2', b); root.style.setProperty('--bgm', c); root.style.setProperty('--lt', d); }
+    // written on the backdrop itself (its only user), not on <html>: a variable on the root restyles the whole page every frame
+    if (css !== lastCss) { lastCss = css; const [a, b, c, d] = css.split('|'), bs = bgEl.style; bs.setProperty('--c1', a); bs.setProperty('--c2', b); bs.setProperty('--bgm', c); bs.setProperty('--lt', d); }
     if (A) {
       const kk = sm((y - (A.s - innerHeight * .6)) / (innerHeight * .6)); ncBig.style.setProperty('--k', kk.toFixed(3));
       const on = y > A.b[0] - innerHeight * .5 && y < A.b[3] + innerHeight * .45; if (on !== railOn) { railOn = on; rail.classList.toggle('on', on); }
