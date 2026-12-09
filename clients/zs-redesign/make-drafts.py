@@ -274,7 +274,7 @@ ALL = [
   ('solstice', 'Solstice', 'Music festival', 'premium', 7, 'Three nights on a dry lake in Nevada, from sunset to the longest day of the year.', 3, '#ff7a3d', 'newsamples'),
   ('grain', 'GRAIN', 'Streetwear', 'pro', 3, 'A Rotterdam label dropping eleven heavyweight pieces a season.', 3, '#e8e8e8', 'newsamples'),
   ('dew-theory', 'Dew Theory', 'Skincare', 'pro', 3, 'Serums with honest percentages on the label, measured in the lab.', 3, '#f2b8a8', 'newsamples'),
-  ('still', 'Still', 'Pilates studio', 'pro', 3, 'Reformer, mat and breath classes for eight people at a time in Lisbon.', 3, '#c8b6a0', 'newsamples'),
+  ('still', 'Still', 'Pilates studio', 'pro', 3, 'Reformer, mat and breath classes for eight people at a time in Lisbon.', 4, '#c8b6a0', 'newsamples'),
   ('sentinel', 'Sentinel', 'Cybersecurity', 'pro', 3, 'A 24/7 security team that watches every laptop, server and cloud account.', 3, '#5ee1ff', 'newsamples'),
   ('hush', 'Hush', 'Dental studio', 'pro', 3, 'Quiet rooms, prices said out loud, and visits that run on time.', 3, '#9cc7b5', 'newsamples'),
   ('sete', 'Sete', 'Electric bikes', 'pro', 3, 'E-bikes built in Lisbon for seven hills: build yours or book a hill test.', 3, '#ffd23f', 'newsamples'),

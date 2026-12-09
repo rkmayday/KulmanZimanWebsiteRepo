@@ -69,14 +69,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:0}
 #hero{height:calc(var(--vh)*230);background:var(--sand)}
 #hero .pin{background:radial-gradient(80% 70% at 50% 45%,#f3ebdf 0%,var(--sand) 60%,#e2d6c4 100%)}
 .halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(217,165,136,.55),rgba(217,165,136,.18) 55%,transparent);pointer-events:none;will-change:transform}
-.arch{position:absolute;border-radius:9999px 9999px 0 0;overflow:hidden;will-change:transform;background:#d8c9b5;box-shadow:0 40px 90px -50px rgba(44,36,29,.6)}
+.arch{position:absolute;border-radius:50%;overflow:hidden;will-change:transform;background:#d8c9b5;box-shadow:0 40px 90px -50px rgba(44,36,29,.6)}
 .arch-in{position:absolute;will-change:transform}
 .arch-in img{position:absolute;max-width:none}
 .arch-in .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,16,.3),rgba(30,22,16,0) 30%,rgba(30,22,16,.15) 55%,rgba(30,22,16,.72));opacity:0}
 .mark{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;pointer-events:none;font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;line-height:1;letter-spacing:0;color:var(--earth)}
 .mark span{display:block;will-change:transform;position:relative;z-index:1}
 .mark .gapx{flex:none}
-.mark .l{text-align:right}
+.mark{justify-content:flex-start;left:var(--pad);right:auto}
+@media (max-width:860px){.mark{display:none}}
 .corner{position:absolute;color:var(--mut)}
 .c-tl{top:88px;left:var(--pad)}.c-tr{top:88px;right:var(--pad);text-align:right}
 .live b{color:var(--earth);font-weight:500}
@@ -322,12 +323,12 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
 </nav>
 
 <main id="top">
-<!-- HERO: a breathing arch window into the studio; scrolling opens it to the full room -->
+<!-- HERO: a breathing circle window into the studio; scrolling opens it to the full room -->
 <section class="stage" id="hero">
   <div class="pin" id="hpin">
     <div class="halo" id="halo" aria-hidden="true"></div>
     <div class="arch" id="arch"><div class="arch-in" id="archin"><picture><source media="(max-width:860px)" srcset="/newsamples/img/still/hero-m.webp" width="1600" height="2263"><img src="/newsamples/img/still/hero.webp" alt="A woman holding a side plank on a reformer in a warm, arched pilates studio" width="2400" height="3395" fetchpriority="high"></picture><div class="shade" id="shade"></div></div></div>
-    <div class="mark" id="mark" aria-hidden="true"><span class="l" id="ml">St</span><span class="gapx" id="slot"></span><span class="r" id="mr">ill</span></div>
+    <div class="mark" id="mark" aria-hidden="true"><span id="ml">Still</span></div>
     <div class="corner c-tl mono live" id="live"><span class="dot"></span>Lisbon <b id="clock">--:--</b> · Next <b id="next">loading</b></div>
     <div class="corner c-tr mono">Rua da Escola Politécnica 58<br>Príncipe Real</div>
     <div class="hcopy" id="hcopy">
@@ -336,7 +337,7 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
       <div class="hbtns"><a class="btn dk" href="#offer">Try 3 classes for €39</a><a class="btn ln" href="#times">Timetable</a></div>
     </div>
     <div class="breath" id="breath" aria-hidden="true">
-      <div class="mono"><span>Breathe with the arch</span><span>4 · 7 · 8</span></div>
+      <div class="mono"><span>Breathe along</span><span>4 · 7 · 8</span></div>
       <div class="bcount"><b id="bnum">4</b><span id="bword">breathe in</span></div>
       <div class="phases" id="phases"><div class="on"><i><b></b></i>In</div><div><i><b></b></i>Hold</div><div><i><b></b></i>Out</div></div>
     </div>
@@ -587,19 +588,17 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-book
 
 /* ---------- HERO: breathing arch ---------- */
 const corners = $$('.corner'), archImg = $('#archin img'), hero = $('#hero'), hpin = $('#hpin'), arch = $('#arch'), archin = $('#archin'), shade = $('#shade'), halo = $('#halo');
-const ml = $('#ml'), mr = $('#mr'), slot = $('#slot'), mark = $('#mark'), hcopy = $('#hcopy'), breathEl = $('#breath'), htwo = $('#htwo'), nav = $('#nav');
+const ml = $('#ml'), mark = $('#mark'), hcopy = $('#hcopy'), breathEl = $('#breath'), htwo = $('#htwo'), nav = $('#nav');
 let G = { W: 0, H: 0, w0: 0, h0: 0, cx: 0, cy: 0, sMax: 1, zr: 1, bottom: 1e9 };
 let heroP = 0, breathK = 1, heroVis = true;
-function inArch(px, py, w, h) { // point relative to arch centre, arch unscaled w x h, top is a half circle
-  if (Math.abs(px) > w / 2 || py > h / 2) return false;
-  const cyTop = -h / 2 + w / 2;
-  if (py >= cyTop) return true;
-  return Math.hypot(px, py - cyTop) <= w / 2;
-}
+function inArch(px, py, w) { return Math.hypot(px, py) <= w / 2; } // point relative to the circle's centre
 function heroGeo() {
   const W = hpin.clientWidth, H = hpin.clientHeight, phone = W < 860;
-  const w0 = phone ? Math.round(Math.min(W * .5, H * .24)) : Math.round(Math.min(W * .235, H * .43)), h0 = Math.round(w0 * (phone ? 1.62 : 1.45));
-  const cx = W / 2, cy = phone ? Math.round(H * .365) : Math.round(H * .5);
+  // desktop: the circle sits right of centre with the whole word on the left; phones: centred
+  const cy = phone ? Math.round(H * .38) : Math.round(H * .47);
+  if (!phone) { breathEl.style.top = ''; breathEl.style.bottom = ''; }
+  const w0 = phone ? Math.round(Math.min(W * .62, H * .3)) : Math.round(Math.min(W * .33, H * .58, 2 * (breathEl.offsetTop - 28 - cy))), h0 = w0;
+  const cx = phone ? W / 2 : Math.round(Math.min(W * .68, W - w0 / 2 - W * .07));
   // smallest scale whose arch covers all four corners
   let lo = 1, hi = 40;
   for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; const ok = [[-cx, -cy], [W - cx, -cy], [-cx, H - cy], [W - cx, H - cy]].every(([x, y]) => inArch(x / m, y / m, w0, h0)); ok ? hi = m : lo = m; }
@@ -612,12 +611,14 @@ function heroGeo() {
   G.zr = clamp(w0 / (dw * .62), .2, 1);
   Object.assign(archImg.style, { width: dw + 'px', height: dh + 'px', left: cx - fx * dw + 'px', top: cy - fy * dh + 'px' });
   const hs = w0 * 2.2; Object.assign(halo.style, { width: hs + 'px', height: hs + 'px', left: cx - hs / 2 + 'px', top: cy - hs / 2 + 'px' });
-  // wordmark around the arch
-  let fs = phone ? Math.min(W * .205, H * .1) : Math.min(W * .2, H * .36);
-  // smaller computer windows: the hero copy never runs into the wordmark (its paragraph steps out first, then the mark shrinks)
-  if (!phone) { hcopy.classList.remove('tight'); if (cy + .46 * fs + 14 > hcopy.offsetTop) { hcopy.classList.add('tight'); fs = Math.max(W * .1, Math.min(fs, (hcopy.offsetTop - 14 - cy) / .46)); } }
-  mark.style.fontSize = fs + 'px'; mark.style.top = cy + 'px'; mark.style.transform = 'translateY(-54%)';
-  slot.style.width = (w0 + (phone ? 12 : W * .05)) + 'px';
+  // the whole word on the left, between the top corners and the hero copy, never reaching the circle
+  if (!phone) {
+    hcopy.classList.remove('tight');
+    const top = 130, room = () => hcopy.offsetTop - 28 - top;
+    let fs = Math.min(W * .25, (cx - w0 / 2 - W * .05 - 46) / 1.45, room() / .9);
+    if (fs < W * .14) { hcopy.classList.add('tight'); fs = Math.min(W * .25, (cx - w0 / 2 - W * .05 - 46) / 1.45, room() / .9); }
+    mark.style.fontSize = fs + 'px'; mark.style.top = (hcopy.offsetTop - 28 - fs * .45) + 'px'; mark.style.transform = 'translateY(-54%)';
+  }
   breathEl.style.top = phone ? (cy + h0 / 2 + 22) + 'px' : ''; if (phone) breathEl.style.bottom = 'auto'; else breathEl.style.bottom = '';
   G.hcOut = H - hcopy.offsetTop + 30; G.brOut = H - breathEl.offsetTop + 30; G.cOut = corners[0].offsetTop + corners[0].offsetHeight + 30;
   G.h2In = H - htwo.offsetTop + 30;
@@ -634,7 +635,7 @@ function heroRender() {
   archin.style.transform = `scale(${(1 / S) * (1 + (breathK - 1) * .35) * (G.zr + (1 - G.zr) * open)})`;
   halo.style.transform = `scale(${1 + (breathK - 1) * 2.4})`; halo.style.opacity = 1 - open;
   const split = eo(seg(p, .0, .45));
-  ml.style.transform = `translate3d(${-split * G.W * .62}px,0,0)`; mr.style.transform = `translate3d(${split * G.W * .62}px,0,0)`;
+  ml.style.transform = `translate3d(${-split * G.W * .7}px,0,0)`;
   const out = eio(seg(p, .02, .3));
   hcopy.style.transform = `translate3d(0,${out * G.hcOut}px,0)`; breathEl.style.transform = `translate3d(0,${out * G.brOut}px,0)`;
   corners[0].style.transform = corners[1].style.transform = `translate3d(0,${-out * G.cOut}px,0)`;
