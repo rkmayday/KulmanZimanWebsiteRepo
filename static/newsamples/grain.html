@@ -52,12 +52,13 @@ button{cursor:pointer}
 .pin{position:sticky;top:0;height:calc(var(--vh) * 100);overflow:hidden;background:#1b1b1a}
 .hero .conc{position:absolute;inset:-4%;background:url(/newsamples/img/grain/concrete.webp) center/cover;will-change:transform}
 .hero .conc::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%, transparent, rgba(12,12,11,.65))}
-.fig{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1100/1467;transform-origin:50% 100%;will-change:transform}
+.fig{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1200/1500;transform-origin:50% 100%;will-change:transform}
 .fig img{position:absolute;inset:0;width:100%;height:100%}
 .word{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .half{position:relative;overflow:hidden;will-change:transform}
 .half span{display:block;font-family:var(--disp);font-weight:900;color:var(--acid);line-height:1;white-space:nowrap;letter-spacing:-.01em}
-.slit{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;gap:clamp(16px,3vw,48px);opacity:0;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);white-space:nowrap}
+.slit{position:absolute;left:var(--pad);right:var(--pad);top:50%;height:20px;margin-top:-10px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,28px);opacity:0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);white-space:nowrap;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.slit::before,.slit::after{content:"";flex:1;height:1px;background:var(--acid);opacity:.9}
 .slit i{font-style:normal;color:var(--acid)}
 .hud{position:absolute;inset:0;pointer-events:none}
 .hud > *{position:absolute;pointer-events:auto}
@@ -230,14 +231,14 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .look .hd{flex-wrap:wrap}
   .look .sub{order:3;width:100%;color:var(--dim);font-size:15px}
   .hud .tl{right:var(--pad);display:flex;justify-content:space-between;line-height:1.7}
-  .fig{height:auto;width:118vw;aspect-ratio:1100/1467}
+  .fig{height:auto;width:118vw;aspect-ratio:1200/1500}
   .hud .bl{left:0;right:0;bottom:0;max-width:none;padding:60px var(--pad) 18px;background:linear-gradient(transparent,rgba(12,12,11,.9) 45%)}
   .hud .bl p{font-size:26px}
   .hud .bl small{display:none}
   .hud .br{display:none}
   .mob{display:flex!important;gap:8px;margin-top:16px}
   .mob .btn{flex:1;padding:14px 10px}
-  .slit{font-size:10px;letter-spacing:.08em;gap:12px}
+  .slit{font-size:10px;letter-spacing:.1em;gap:10px;left:12px;right:12px}
   .slit .x{display:none}
   .tape{height:150px}
   .look{height:auto}
@@ -291,13 +292,13 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
 <section class="hero" id="hero" aria-label="GRAIN Drop 07">
   <div class="pin">
     <div class="conc" id="conc"></div>
-    <div class="fig" id="fig"><img src="/newsamples/img/grain/man.webp" alt="A model in a hooded face covering and a black sleeveless tee, arms crossed" width="1100" height="1467"></div>
+
     <h1 class="word" id="word" aria-label="GRAIN">
       <span class="half top" aria-hidden="true"><span>GRAIN</span></span>
       <span class="half bot" aria-hidden="true"><span>GRAIN</span></span>
-      <span class="slit" id="slit" aria-hidden="true"><span>Drop 07</span><span class="x"><i>/</i></span><span>Concrete Season</span><span class="x"><i>/</i></span><span>Fri 18.12 / 12:00 CET</span></span>
     </h1>
-    <div class="fig" id="fighead" aria-hidden="true"><img src="/newsamples/img/grain/man-head.webp" alt="" width="1100" height="1467"></div>
+    <div class="fig" id="fig"><img src="/newsamples/img/grain/man.webp" alt="A model in a sculpted black denim top and sunglasses, hands in his pockets" width="1200" height="1500"></div>
+    <div class="slit" id="slit" aria-hidden="true"><span>Drop 07</span><span class="x"><i>/</i></span><span>Concrete Season</span><span class="x"><i>/</i></span><span>Fri 18.12 / 12:00 CET</span></div>
     <div class="hud">
       <div class="tl mono"><span>Drop <b>07</b> / Concrete Season</span><span>11 pieces / no restocks</span></div>
       <div class="pcd"><span class="mono">Drops Fri 18.12 / 12:00 CET</span><b id="pcd">00:00:00:00</b></div>
@@ -490,7 +491,7 @@ const say = $('#say');
 const words = [...say.querySelectorAll('.w')];
 
 /* hero layout */
-const hero = $('#hero'), fig = $('#fig'), fighead = $('#fighead'), word = $('#word'), halves = [...word.querySelectorAll('.half')], slit = $('#slit'), conc = $('#conc');
+const hero = $('#hero'), fig = $('#fig'), word = $('#word'), halves = [...word.querySelectorAll('.half')], slit = $('#slit'), conc = $('#conc');
 const W = { fs: 100, top: 0, h: 0 };
 function layoutHero() {
   const phone = vw < 700;
@@ -502,16 +503,18 @@ function layoutHero() {
   halves.forEach(h => h.firstChild.style.fontSize = fs + 'px');
   // figure box
   let fw, fh, fleft, ftop;
-  if (phone) { fw = Math.min(vw * 1.3, vh * .78 * 1100 / 1467); fh = fw * 1467 / 1100; }
-  else { fh = vh; fw = fh * 1100 / 1467; }
+  if (phone) { fw = Math.min(vw * 1.25, vh * .76 * 1200 / 1500); fh = fw * 1500 / 1200; }
+  else { fh = vh * .97; fw = fh * 1200 / 1500; }
   ftop = vh - fh; fleft = (vw - fw) / 2 + (phone ? vw * .04 : 0);
-  [fig, fighead].forEach(f => { f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.left = fleft + 'px'; f.style.top = ftop + 'px'; f.style.bottom = 'auto'; });
+  [fig].forEach(f => { f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.left = fleft + 'px'; f.style.top = ftop + 'px'; f.style.bottom = 'auto'; });
   // the word: cap height is ~.74em of the 1.0 line; place its centre at the chest (0.56 of the figure)
   const lineH = fs; const half = lineH / 2;
   const hh = Math.round(half);
   halves.forEach((h, i) => { h.style.height = (hh + 1 - i) + 'px'; h.firstChild.style.transform = `translateY(${-i * hh}px)`; });
-  const cy = ftop + fh * .5;
+  const cy = ftop + fh * (phone ? .47 : .5);
   word.style.top = Math.round(cy - half) + 'px';
+  slit.style.top = Math.round(cy - half + hh) + 'px';
+  W.gap = phone ? 46 : 70;
   W.fs = fs; W.half = half;
 }
 
@@ -611,13 +614,15 @@ function render(now) {
   if (dirty || moving) {
     if (heroVis) {
       const t = ease(cur);
-      const dx = t * (vw < 700 ? 9 : 7), dy = t * (vw < 700 ? 2.2 : 3.2);
-      halves[0].style.transform = `translate3d(${-dx}vw,${-dy}vh,0)`;
-      halves[1].style.transform = `translate3d(${dx}vw,${dy}vh,0)`;
-      slit.style.opacity = seg(cur, .35, .8).toFixed(3);
+      const dy = t * W.gap / 2;
+      halves[0].style.transform = `translate3d(0,${(-dy).toFixed(2)}px,0)`;
+      halves[1].style.transform = `translate3d(0,${dy.toFixed(2)}px,0)`;
+      const so2 = seg(cur, .45, .9);
+      slit.style.opacity = so2.toFixed(3);
+      slit.style.transform = `scaleX(${(.92 + so2 * .08).toFixed(4)})`;
       const s = 1 + cur * .05;
       const fy = -cur * 2;
-      fig.style.transform = fighead.style.transform = `translate3d(0,${fy}vh,0) scale(${s.toFixed(4)})`;
+      fig.style.transform = `translate3d(0,${fy}vh,0) scale(${s.toFixed(4)})`;
       conc.style.transform = `translate3d(0,${(cur * -3).toFixed(2)}vh,0) scale(${(1.06 - cur * .06).toFixed(4)})`;
     }
     // manifesto

@@ -876,7 +876,7 @@ footer .fbg:after{content:"";position:absolute;inset:0;background:linear-gradien
   addEventListener('scroll', kick, { passive: true });
   let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 60); }).observe(document.body);
   if (document.fonts) document.fonts.ready.then(measure);
-  measure(); renderDay(0);
+  measure(); if (!reduce) renderDay(0);
 
   /* ---- booking ---- */
   const ROOMS = [['Limone', 340, 'Camera'], ['Maiolica', 380, 'Camera'], ['Azzurra', 420, 'Camera'], ['Mare', 460, 'Camera'], ['Tramonto', 690, 'Suite']];

@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 em{font-family:var(--serif);font-style:italic;font-weight:300}
 .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
-h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.005em}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
@@ -34,7 +34,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz"
 .nav.away{transform:translateY(-110%)}
 .nav.light{color:var(--bone)}
 .nav>*{position:relative}
-.logo{font-family:var(--serif);font-size:28px;line-height:1;font-variation-settings:"opsz" 144;letter-spacing:-.02em;display:flex;align-items:baseline;gap:10px}
+.logo{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:-.005em;display:flex;align-items:baseline;gap:10px}
 .logo small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .links{display:flex;gap:30px;font-size:15px}
 .links a{position:relative}
@@ -56,8 +56,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz"
 .arch-in{position:absolute;will-change:transform}
 .arch-in img{position:absolute;max-width:none}
 .arch-in .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,16,.3),rgba(30,22,16,0) 30%,rgba(30,22,16,.15) 55%,rgba(30,22,16,.72));opacity:0}
-.mark{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;pointer-events:none;font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;line-height:1;letter-spacing:-.025em;color:var(--earth)}
-.mark span{display:block;will-change:transform,opacity}
+.mark{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;pointer-events:none;font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;line-height:1;letter-spacing:-.01em;color:var(--earth)}
+.mark span{display:block;will-change:transform,opacity;position:relative;z-index:1}
 .mark .gapx{flex:none}
 .mark .l{text-align:right}
 .corner{position:absolute;color:var(--mut)}
@@ -80,7 +80,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz"
 .breath{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,60px);width:270px;will-change:transform,opacity}
 .breath .mono{color:var(--mut);display:flex;justify-content:space-between}
 .bcount{display:flex;align-items:baseline;gap:12px;margin:8px 0 12px}
-.bcount b{font-family:var(--serif);font-weight:300;font-size:64px;line-height:.9;font-variation-settings:"opsz" 144;min-width:.6em}
+.bcount b{font-family:var(--serif);font-weight:300;font-size:64px;line-height:.9;min-width:.6em}
 .bcount span{font-family:var(--serif);font-style:italic;font-size:26px;font-weight:300}
 .phases{display:grid;grid-template-columns:4fr 7fr 8fr;gap:5px}
 .phases div{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);transition:color .4s}
@@ -99,7 +99,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz"
 #words .pin{display:flex;align-items:center;justify-content:center;padding:0 var(--pad)}
 .words-in{max-width:1160px}
 .words-in .mono{color:var(--mut);display:block;margin-bottom:26px}
-.words-in p{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(32px,4.3vw,68px);line-height:1.12;letter-spacing:-.018em}
+.words-in p{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.3vw,68px);line-height:1.12;letter-spacing:-.005em}
 .words-in p em{color:var(--clay)}
 .w{opacity:.15;transition:opacity .4s}
 .w.on{opacity:1}
@@ -119,8 +119,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz"
 .ctext{padding:clamp(28px,3.6vw,54px);display:flex;flex-direction:column}
 .ctext .mono{opacity:.7;display:flex;justify-content:space-between}
 .ctext h3{font-size:clamp(46px,4.8vw,78px);line-height:1;margin-top:auto}
-.ctext .bn{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(90px,11vw,170px);line-height:1;opacity:.16;margin-top:18px;letter-spacing:-.02em}
-.ctext h3 em{display:block;font-size:.42em;margin-top:12px;opacity:.85;letter-spacing:-.01em}
+.ctext .bn{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(90px,11vw,170px);line-height:1;opacity:.16;margin-top:18px;letter-spacing:-.005em}
+.ctext h3 em{display:block;font-size:.42em;margin-top:12px;opacity:.85;letter-spacing:-.005em}
 .ctext p{margin-top:18px;max-width:440px;opacity:.85;font-size:16px}
 .cfacts{display:grid;grid-template-columns:repeat(4,auto);gap:22px;margin-top:26px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--cfg) 22%,transparent);justify-content:start}
 .cfacts span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
@@ -141,7 +141,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz"
 .filters button.on{background:var(--earth);color:var(--bone);border-color:var(--earth)}
 .table{display:grid;grid-template-columns:110px repeat(7,1fr);border-radius:26px;overflow:hidden;background:var(--bone);border:1px solid var(--line)}
 .table .th{padding:16px 12px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.table .th b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.01em;text-transform:none;color:var(--earth);font-variation-settings:"opsz" 144;line-height:1.1}
+.table .th b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.005em;text-transform:none;color:var(--earth);line-height:1.1}
 .table .th.today{background:#efe4d3}
 .table .th.today b::after{content:" today";font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--clay);text-transform:uppercase;vertical-align:middle}
 .table .band{padding:16px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -213,7 +213,7 @@ footer{background:var(--earth);color:#d9cfc2;padding:60px var(--pad) 26px;overfl
 .fgrid a{display:block;padding:3px 0}
 .fgrid a:hover{color:#fff}
 .fgrid p{max-width:300px;color:#b8ab9d}
-.big{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;color:var(--bone);line-height:1.04;white-space:nowrap;margin:40px 0 10px;letter-spacing:-.03em;font-size:30vw;text-align:center}
+.big{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;color:var(--bone);line-height:1.04;white-space:nowrap;margin:40px 0 10px;letter-spacing:-.01em;font-size:30vw;text-align:center}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8f8275;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
 .legal a{color:#a89a8c}
 
@@ -573,8 +573,8 @@ function inArch(px, py, w, h) { // point relative to arch centre, arch unscaled 
 }
 function heroGeo() {
   const W = hpin.clientWidth, H = hpin.clientHeight, phone = W < 860;
-  const w0 = phone ? Math.round(W * .42) : Math.round(Math.min(W * .235, H * .43)), h0 = Math.round(w0 * 1.45);
-  const cx = W / 2, cy = phone ? Math.round(H * .375) : Math.round(H * .5);
+  const w0 = phone ? Math.round(Math.min(W * .56, H * .27)) : Math.round(Math.min(W * .235, H * .43)), h0 = Math.round(w0 * 1.45);
+  const cx = W / 2, cy = phone ? Math.round(H * .365) : Math.round(H * .5);
   // smallest scale whose arch covers all four corners
   let lo = 1, hi = 40;
   for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; const ok = [[-cx, -cy], [W - cx, -cy], [-cx, H - cy], [W - cx, H - cy]].every(([x, y]) => inArch(x / m, y / m, w0, h0)); ok ? hi = m : lo = m; }
@@ -588,9 +588,9 @@ function heroGeo() {
   Object.assign(archImg.style, { width: dw + 'px', height: dh + 'px', left: cx - fx * dw + 'px', top: cy - fy * dh + 'px' });
   const hs = w0 * 2.2; Object.assign(halo.style, { width: hs + 'px', height: hs + 'px', left: cx - hs / 2 + 'px', top: cy - hs / 2 + 'px' });
   // wordmark around the arch
-  const fs = phone ? Math.min(W * .225, H * .13) : Math.min(W * .2, H * .36);
+  const fs = phone ? Math.min(W * .245, H * .12) : Math.min(W * .2, H * .36);
   mark.style.fontSize = fs + 'px'; mark.style.top = cy + 'px'; mark.style.transform = 'translateY(-54%)';
-  slot.style.width = (w0 + (phone ? 24 : W * .05)) + 'px';
+  slot.style.width = (w0 + (phone ? -Math.round(w0 * .2) : W * .05)) + 'px';
   breathEl.style.top = phone ? (cy + h0 / 2 + 22) + 'px' : ''; if (phone) breathEl.style.bottom = 'auto'; else breathEl.style.bottom = '';
   hero.dataset.stopY = Math.round(absTop(hero) + (hero.offsetHeight - vh) * .86);
 }
