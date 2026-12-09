@@ -56,6 +56,7 @@ Last updated: Dec 5, 2026 (after v522).
    whop apps deploy --app app_JdRDs81kkoj3CZ
    ```
 - **Latest version: v560.**
+- **PAY FIRST (Ryder, Dec 9, every new client from now on):** a client pays before the full site is built. A free home-page preview is fine to win the deal, but the full build only starts once payment is in (Jason went quiet for a week on 3 finished, unpaid sites).
 
 ## The site (mono theme)
 - **Pages:** Home, Pricing (products), About, Portfolio, Affiliates, Help, Legal, Get Started, Ryder Ziman (/ryderziman).
