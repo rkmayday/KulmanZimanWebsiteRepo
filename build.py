@@ -698,13 +698,20 @@ def build(preview=False, theme="royal"):
             '.zs-back.zs-hide{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.zs-back{transition:none}}'
             '.zs-back:hover{background:#000}@media print{.zs-back{display:none}}</style>'
             # it steps out of the way (Dec 9: it covered CTAs in smaller windows): hidden while a button, link, field or text is under it
-            '<script>(function(){var b=document.querySelector(".zs-back");if(!b||!document.elementsFromPoint)return;var q=0;'
-            'function hit(r){var x,y,i,j,e,s,n,k,t,c;for(i=0;i<4;i++)for(j=0;j<3;j++){x=r.left+2+(r.width-4)*i/3;y=r.top+2+(r.height-4)*j/2;'
-            's=document.elementsFromPoint(x,y);for(k=0;k<s.length;k++){e=s[k];if(e===b||b.contains(e))continue;'
-            'if(e.closest("a,button,input,select,textarea,label,[role=button]"))return 1;'
-            'for(n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){t=document.createRange();t.selectNodeContents(n);'
-            'for(c of t.getClientRects())if(c.right>r.left&&c.left<r.right&&c.bottom>r.top&&c.top<r.bottom)return 1}}}return 0}'
-            'function u(){q=0;var r=b.getBoundingClientRect();b.classList.toggle("zs-hide",!!hit(r))}'
+            '<script>(function(){var b=document.querySelector(".zs-back");if(!b||!document.elementsFromPoint)return;var q=0,L=[],T=0,D=document;'
+            # what could be under it: every element holding text, and every control (rebuilt every 2 s, pages change)
+            'function list(){var w=D.createTreeWalker(D.body,4),n,p,S=new Set();while(n=w.nextNode())if(n.data.trim()&&(p=n.parentElement)&&!b.contains(p))S.add(p);'
+            'D.querySelectorAll("a,button,input,select,textarea,[role=button]").forEach(function(e){if(e!==b)S.add(e)});L=Array.from(S);T=Date.now()}'
+            'function vis(e){for(var x=e;x&&x.nodeType===1;x=x.parentElement){var c=getComputedStyle(x);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.1)return 0}return 1}'
+            'function ov(a,r){return a.right>r.left-4&&a.left<r.right+4&&a.bottom>r.top-4&&a.top<r.bottom+4}'
+            # on top there (or not clickable, like a label over a scene)? then it counts
+            'function top(e,a,r){var x=(Math.max(a.left,r.left)+Math.min(a.right,r.right))/2,y=(Math.max(a.top,r.top)+Math.min(a.bottom,r.bottom))/2,s=D.elementsFromPoint(x,y),i,f;'
+            'for(i=0;i<s.length;i++)if(s[i]!==b&&!b.contains(s[i])){f=s[i];break}if(!f||f===e||e.contains(f)||f.contains(e))return 1;return getComputedStyle(e).pointerEvents==="none"}'
+            'function hit(r){var i,e,a,n,g,c;for(i=0;i<L.length;i++){e=L[i];a=e.getBoundingClientRect();if(!a.width||!ov(a,r))continue;'
+            'if(e.matches("a,button,input,select,textarea,[role=button]")){if(vis(e)&&top(e,a,r))return 1;continue}'
+            'for(n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){g=D.createRange();g.selectNodeContents(n);'
+            'for(c of g.getClientRects())if(ov(c,r)&&vis(e)&&top(e,c,r))return 1}}return 0}'
+            'function u(){q=0;if(Date.now()-T>2000)list();b.classList.toggle("zs-hide",!!hit(b.getBoundingClientRect()))}'
             'function s(){if(!q){q=1;requestAnimationFrame(u)}}addEventListener("scroll",s,{passive:true});addEventListener("resize",s);'
             'addEventListener("load",s);setInterval(s,700);s()})();</script>')
     demos = [f for f in (out_dir / "samples").glob("*.html") if not f.stem.startswith("zs-") and f.stem != "joule-legal"]

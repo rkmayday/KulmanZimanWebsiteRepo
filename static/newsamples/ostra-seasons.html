@@ -159,6 +159,8 @@ button{background:none;border:0;cursor:pointer}
 .tr.lunch .d small{color:var(--coral)}
 .note{margin-top:22px;color:var(--faint);font-size:14px}
 @media (max-width:1100px){.calg{grid-template-columns:1fr}.side{position:relative;top:0}.fg{grid-template-columns:1fr 1fr}}
+/* smaller computer windows: the intro text ends above the wheel, the legend stays on one line */
+@media (min-width:761px) and (max-width:1100px),(min-width:761px) and (max-height:760px){.sh .tx{padding-top:104px}.sh h1{font-size:clamp(46px,min(6.4vw,9vh),112px);margin-top:14px}.sh p{font-size:16px;margin-top:14px}.wheel{top:calc(100% - min(41vh,36vw))}.legend ul{gap:12px;padding:9px 13px;font-size:9.5px}.legend .nowl{font-size:9.5px;padding:9px 13px;white-space:nowrap}}
 @media (max-width:760px){
 .sh .tx{padding-top:96px}.sh h1{font-size:clamp(42px,11.6vw,58px)}.sh p{font-size:16px}
 .wheel{width:150vw;margin-left:-75vw;top:calc(80% - 75vw)}.legend ul{display:none}

@@ -413,6 +413,8 @@ h1 em{color:var(--butter);font-weight:300;padding-right:.04em}
   .legal{flex-direction:column;gap:8px}
 }
 @media (min-width: 761px){ .vdots{display:none} }
+/* shorter computer windows: the hero copy stays clear of the header */
+@media (min-width: 761px) and (max-height: 820px){ h1{font-size:clamp(44px, min(7.4vw, 8.2vh), 124px)} .kick{margin-bottom:16px} .h-p{margin-top:16px} .meter{margin:20px 0;padding-top:14px} }
 .vdots i{width:6px;height:6px;border-radius:50%;background:rgba(238,240,248,.45);transition:background-color .3s, transform .3s}
 .vdots i.on{background:var(--butter);transform:scale(1.3)}
 

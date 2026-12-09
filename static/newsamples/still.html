@@ -86,6 +86,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:0}
 .hcopy h1{font-size:clamp(30px,2.7vw,44px);line-height:1.08}
 .hcopy h1 em{color:var(--clay)}
 .hcopy p{margin-top:14px;color:#5b5046;font-size:16px;max-width:380px}
+.hcopy.tight p{display:none}
 .hbtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
 .btn:hover{transform:translateY(-2px)}
@@ -610,7 +611,9 @@ function heroGeo() {
   Object.assign(archImg.style, { width: dw + 'px', height: dh + 'px', left: cx - fx * dw + 'px', top: cy - fy * dh + 'px' });
   const hs = w0 * 2.2; Object.assign(halo.style, { width: hs + 'px', height: hs + 'px', left: cx - hs / 2 + 'px', top: cy - hs / 2 + 'px' });
   // wordmark around the arch
-  const fs = phone ? Math.min(W * .205, H * .1) : Math.min(W * .2, H * .36);
+  let fs = phone ? Math.min(W * .205, H * .1) : Math.min(W * .2, H * .36);
+  // smaller computer windows: the hero copy never runs into the wordmark (its paragraph steps out first, then the mark shrinks)
+  if (!phone) { hcopy.classList.remove('tight'); if (cy + .46 * fs + 14 > hcopy.offsetTop) { hcopy.classList.add('tight'); fs = Math.max(W * .1, Math.min(fs, (hcopy.offsetTop - 14 - cy) / .46)); } }
   mark.style.fontSize = fs + 'px'; mark.style.top = cy + 'px'; mark.style.transform = 'translateY(-54%)';
   slot.style.width = (w0 + (phone ? 12 : W * .05)) + 'px';
   breathEl.style.top = phone ? (cy + h0 / 2 + 22) + 'px' : ''; if (phone) breathEl.style.bottom = 'auto'; else breathEl.style.bottom = '';

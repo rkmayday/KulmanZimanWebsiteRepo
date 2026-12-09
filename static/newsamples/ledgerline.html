@@ -421,6 +421,7 @@ footer{background:var(--ink);color:var(--paper);padding:20px var(--pad) 30px;bor
   .nav nav{display:none}
   .chips .c1{left:74%}.chips .c3{left:70%}
   .dash{width:46vw}
+  .lede{max-width:min(30em, calc(54vw - var(--pad) * 2 - 24px))}
   .fgrid{grid-template-columns:repeat(2,1fr)}
   .fgrid .fc{margin-top:0!important}
   .tiers{grid-template-columns:1fr}
@@ -884,6 +885,8 @@ function layoutHero() {
   $('#eyebrow').style.marginBottom = (mob ? RULE * .3 : 0) + 'px';
   $('#lede').style.marginTop = RULE * (mob ? 1 : 1.5) + 'px';
   $('#ctas').style.marginTop = RULE * (mob ? 1 : 1.5) + 'px';
+  // short computer windows: tighter spacing (still on the rulings) so the buttons stay on screen
+  if (!mob && top + copy.offsetHeight > vh - 16) { $('#eyebrow').style.height = RULE + 'px'; $('#lede').style.marginTop = RULE + 'px'; $('#ctas').style.marginTop = RULE + 'px'; }
   const bl = $('#bl'); const pin = hero.querySelector('.pin');
   // baseline of the last headline line, relative to the pin
   const b = bl.getBoundingClientRect().top - pin.getBoundingClientRect().top;

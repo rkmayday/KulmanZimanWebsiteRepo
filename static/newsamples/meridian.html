@@ -324,6 +324,8 @@ html.lock{overflow:hidden}
 @media (max-width:1000px) and (min-width:701px){
   .h-copy{width:56vw}
 }
+/* smaller computer windows: the balance label points left, so it never sits on the headline */
+@media (min-width:701px) and (max-width:1300px){.beat .lead{left:-24px;transform:rotate(-122deg)}.beat .tag{left:auto;right:86px;border-left:0;border-right:1px solid var(--champ);text-align:right}}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
