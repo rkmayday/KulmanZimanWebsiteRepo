@@ -9,10 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   // ---------- settings (saved on this device): theme, text size, custom cursor, 3D scene, animations, smooth scrolling ----------
   const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const DEF = { theme: 'dark', size: 'm', cursor: false, smooth: true };   // the custom cursor is OFF by default (Ryder, Dec 9: the site lagged when hovering)   // the 3D scene and animations are part of the site: always on
+  const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the custom cursor is ON by default (Ryder, Dec 9 night: 'the site should automatically have the custom cursor on'); it was off for a few hours for the hover lag, now fixed without the colour-invert blend   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
   set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';
-  if (!set.cursorPicked) set.cursor = false;   // an old saved 'cursor on' from before Dec 9 doesn't count, only a choice made in Settings since then   // no white theme any more; a bad saved text size is reset
+  if (!set.cursorPicked2) set.cursor = true;   // a saved 'off' from before this counts only if it was chosen in Settings after the cursor came back on   // no white theme any more; a bad saved text size is reset
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
   // the custom cursor: the live site's blend cursor (a dot that inverts what it is over, a hollow ring over anything clickable)
   if (fineP) {
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('resize', () => placePill(false));
   $$('[data-size]').forEach(b => b.addEventListener('click', () => { const was = set.size; set.size = b.dataset.size; save(); apply(); placePill(true);
     if (was !== set.size) { b.classList.toggle('pop', false); void b.offsetWidth; b.classList.toggle('pop', true); } }));
-  $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; if (k === 'cursor') set.cursorPicked = true; save(); apply(); }));
+  $$('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; set[k] = !set[k]; if (k === 'cursor') set.cursorPicked2 = true; save(); apply(); }));
   const panel = $('.setp');
   const openP = () => { if (!panel) return; document.body.classList.remove('menu-open'); panel.hidden = false; placePill(false); requestAnimationFrame(() => panel.classList.add('open')); setTimeout(() => $('.setp-x').focus(), 60); };
   const closeP = () => { if (!panel) return; panel.classList.remove('open'); setTimeout(() => { panel.hidden = true; }, 450); };
