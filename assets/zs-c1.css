@@ -346,7 +346,7 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
 /* ======================================================================================================================
    05 · FLIGHT PLAN
    ====================================================================================================================== */
-.c1-price-b{padding-top:36px;padding-bottom:72px}
+.c1-price-b{padding-top:36px;padding-bottom:72px;background:radial-gradient(45% 40% at 82% 12%,rgba(29,58,143,.22),rgba(29,58,143,0) 70%)}
 .c1-tuner{display:grid;gap:24px}
 .c1-tun-l{display:grid;gap:14px;align-content:start}
 .c1-pages{display:flex;gap:5px}
@@ -407,7 +407,7 @@ body.c1 .c1-guar .zh-guar span::before{content:"";width:6px;height:6px;backgroun
 /* ======================================================================================================================
    06 · TRANSMISSIONS (the live Whop reviews widget, restyled)
    ====================================================================================================================== */
-.c1-rvw{padding:72px 0;background:var(--c1-bg2)}
+.c1-rvw{padding:72px 0;background:radial-gradient(60% 70% at 88% 45%,rgba(29,58,143,.26),rgba(29,58,143,0) 70%),radial-gradient(40% 60% at 6% 80%,rgba(16,34,100,.24),rgba(16,34,100,0) 70%),var(--c1-bg2)}
 .c1-rv-h{margin-bottom:24px}
 .c1-rv-grid{display:grid;gap:24px}
 body.c1 .c1-rv-grid .rv-score{display:grid;justify-items:start;gap:12px;margin:0}
