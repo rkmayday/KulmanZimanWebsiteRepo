@@ -338,37 +338,40 @@
     const ol = $('.c3-steps'); if (!ol) return;
     const lis = $$('li', ol); if (!lis.length) return;
     html.classList.add('c3m-how');
-    const sp = mk('div', 'c3m-x c3m-spine', '<img class="c3m-sp0"><div class="c3m-zip"><div class="c3m-zipi"><img class="c3m-sp1"></div></div><i class="c3m-head"></i>');
+    // the zipped strand closes one step at a time (a short compositor transition each time a step lights up, so nothing
+    // is written while the page scrolls); the navy bead rides the reading line on its own, as a sticky element the
+    // browser moves during the scroll itself
+    const sp = mk('div', 'c3m-x c3m-spine', '<img class="c3m-sp0"><div class="c3m-zip"><div class="c3m-zipi"><img class="c3m-sp1"></div></div><div class="c3m-rail"><i class="c3m-head"></i></div>');
     sp.setAttribute('aria-hidden', 'true'); ol.prepend(sp);
     const o = { axis: 'v', amp: 14, pitch: 132, rung: 13, tube: 5.2, bead: 3.3, fade: 34, rw: 1.6 };
     const s0 = new Strand($('.c3m-sp0', sp), Object.assign({}, o, { spread: 0 })), s1 = new Strand($('.c3m-sp1', sp), o);
     strands.push(s0, s1);
     const zip = $('.c3m-zip', sp), zipi = $('.c3m-zipi', sp), head = $('.c3m-head', sp);
     const dots = lis.map(() => { const d = mk('i', 'c3m-dot'); sp.appendChild(d); return d; });
-    let wTop = 0, wH = 1, lt = [], onS = lis.map(() => null), lz = -1, live = false;
+    let wTop = 0, wH = 1, lt = [], stops = [], onS = lis.map(() => null), lz = -1, hv = null, live = false;
+    const setZip = z => { lz = z; zip.style.transform = 'translateY(' + (z - wH) + 'px)'; zipi.style.transform = 'translateY(' + (wH - z) + 'px)'; };
     mods.push({
       m() {
         s0.size(); s1.size(); wTop = offTop(sp); wH = sp.offsetHeight || 1;
         lt = lis.map(li => offTop(li) - wTop + 9);
+        stops = lt.concat(wH);   // the zip closes to each step's dot, then to the end of the strand
         dots.forEach((d, i) => { d.style.top = lt[i] + 'px'; });
+        sp.style.setProperty('--c3m-rl', Math.round(VH * .6) + 'px');   // the reading line the bead sticks to
         s0.draw(0, .5, () => 0); s1.draw(0, .5, null); lz = -1;
       },
       f(y, vh) {
         const lv = !(y + vh * 2 < wTop || y > wTop + wH + vh); if (lv !== live) { live = lv; sp.classList.toggle('c3m-live', lv); }   // GPU layers only near the screen
         if (y + vh < wTop - 40 || y > wTop + wH + 40) return;
-        const zl = Math.round(cl(y + vh * .6 - wTop, 0, wH));
-        if (zl !== lz) {
-          lz = zl;
-          zip.style.transform = 'translateY(' + (zl - wH) + 'px)'; zipi.style.transform = 'translateY(' + (wH - zl) + 'px)';
-          head.style.transform = 'translateY(' + zl + 'px)';
-          head.style.opacity = zl <= 0 || zl >= wH ? 0 : 1;
-        }
+        const zl = cl(y + vh * .6 - wTop, 0, wH);
+        let z = 0; for (const s of stops) if (zl > s - 10) z = s;
+        if (z !== lz) setZip(z);
+        const h = zl > 0 && zl < wH; if (h !== hv) { hv = h; head.classList.toggle('c3m-hv', h); }
         lis.forEach((li, i) => {
           const v = zl > lt[i] - 10;
           if (v !== onS[i]) { onS[i] = v; li.classList.toggle('c3m-on', v); dots[i].classList.toggle('c3m-on', v); }
         });
       },
-      r() { lis.forEach((li, i) => { li.classList.remove('c3m-on'); dots[i].classList.remove('c3m-on'); }); onS = lis.map(() => null); }
+      r() { lis.forEach((li, i) => { li.classList.remove('c3m-on'); dots[i].classList.remove('c3m-on'); }); head.classList.remove('c3m-hv'); onS = lis.map(() => null); hv = null; }
     });
   }
 
