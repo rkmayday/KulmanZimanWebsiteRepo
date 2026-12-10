@@ -165,8 +165,8 @@
     dg.append(sz, st); vis.appendChild(dg); box.append(vis, sr); textNode.replaceWith(box); return box;
   };
 
-  // an element's transform = its scroll pose (__pb, the price cards) then the finger tilt (__tl); one write, only on change
-  const setTf = el => { const v = ((el.__pb || '') + ' ' + (el.__tl || '')).trim(); if (v !== el.__tf) { el.__tf = v; el.style.transform = v; } };
+  // the finger tilt's transform, written only when it changes (the price cards' stack pose uses scale/rotate, which compose with it)
+  const setTf = el => { const v = el.__tl || ''; if (v !== el.__tf) { el.__tf = v; el.style.transform = v; } };
   let tiltBind = null;
   // the porcelain sheen plays once; when it ends the class goes, so its light layer is dropped again
   const shine = el => {
@@ -399,7 +399,11 @@
       if (od) whenIn(p, () => od.classList.add('c3m-go'));
     });
     const TOP = 74, STEP = 12;
-    let N = [], H = [], last = pks.map(() => ({ b: null, o: -1 })), landed = pks.map(() => false), gap = 22, live = false;
+    // the stack is driven by classes, not by a value per frame: a card settles flat as it comes up the screen, and shrinks
+    // and dims a step each time another card slides over it, as short CSS transitions on the compositor. The frame only
+    // flips a class when a card crosses a line, so scrolling through the packages costs almost nothing on the main thread.
+    pks.forEach((p, i) => { if (i % 2) p.classList.add('c3m-l'); });
+    let N = [], H = [], last = pks.map(() => ({ u: -1, f: null })), landed = pks.map(() => false), gap = 22, live = false;
     const setLive = v => { if (v !== live) { live = v; box.classList.toggle('c3m-live', v); } };
     mods.push({
       m() {
@@ -419,17 +423,13 @@
         pks.forEach((p, i) => {
           const L = last[i], t = N[i] - y;
           let cover = 0; for (let k = i; k < c.length; k++) cover += c[k] * (k === i ? 1 : .6);
-          const s = Math.round((1 - .055 * cover) * 1e4) / 1e4;
-          const rin = cl((t - vh * .5) / (vh * .5)), r = Math.round(rin * 3 * (i % 2 ? -1 : 1) * 100) / 100;
-          const o = Math.round(cl(cover * .2, 0, .32) * 100) / 100;
-          // one transform (rotate only while it is still settling in), composed with the finger tilt if there is one
-          const b = (r ? 'rotate(' + r + 'deg) ' : '') + (s !== 1 ? 'scale(' + s + ')' : '');
-          if (b !== L.b) { L.b = b; p.__pb = b; setTf(p); }
-          if (o !== L.o) { L.o = o; p.__sh.style.opacity = o; }
+          const u = cover >= 1.25 ? 2 : cover >= .5 ? 1 : 0, f = t < vh * .78;
+          if (u !== L.u) { L.u = u; p.classList.toggle('c3m-u1', u === 1); p.classList.toggle('c3m-u2', u === 2); }
+          if (f !== L.f) { L.f = f; p.classList.toggle('c3m-flat', f); }
           if (!landed[i] && t <= TOP + i * STEP + 2) { landed[i] = true; shine(p); }
         });
       },
-      r() { pks.forEach(p => { p.__pb = ''; setTf(p); p.__sh.style.opacity = ''; }); last.forEach(L => { L.b = null; L.o = -1; }); setLive(false); }
+      r() { pks.forEach(p => p.classList.remove('c3m-u1', 'c3m-u2', 'c3m-flat')); last.forEach(L => { L.u = -1; L.f = null; }); setLive(false); }
     });
 
     // the Care Plan: a ticket, torn along a perforation, with a stamp
@@ -527,20 +527,36 @@
       el.addEventListener('touchmove', drag, { passive: true });
       el.addEventListener('touchend', end, { passive: true }); el.addEventListener('touchcancel', end, { passive: true });
     };
+    // a touch only becomes a press after the finger has rested on the card for a moment: a swipe that merely starts on a
+    // card (to scroll the page) never measures it, never changes a class and never moves it
+    let pend = null, pt = null;
+    const cancel = () => { if (pend) { clearTimeout(pend.tm); pend = null; } };
     const down = e => {
-      const el = e.currentTarget;
-      const r = el.getBoundingClientRect(), t = e.touches[0];
+      const t = e.touches[0]; if (!t || e.touches.length > 1) { cancel(); return; }
+      cancel(); const el = e.currentTarget; pt = { x: t.clientX, y: t.clientY };
+      pend = { el, x0: t.clientX, y0: t.clientY, tm: setTimeout(() => { const p = pend; pend = null; if (p) press(p.el, p.x0, p.y0); }, 110) };
+    };
+    const press = (el, x0, y0) => {
+      const r = el.getBoundingClientRect();
       const s = st.get(el) || { rx: 0, ry: 0, trx: 0, try: 0, glow: holo(el), w: 0, h: 0 };
-      s.rect = r; s.sy = scrollY; s.w = r.width; s.h = r.height; st.set(el, s); cur = el; el.classList.add('c3m-touch');
-      move(s, t); queue();
+      s.rect = r; s.sy = scrollY; s.w = r.width; s.h = r.height; s.x0 = x0; s.y0 = y0; st.set(el, s); cur = el; el.classList.add('c3m-touch');
+      move(s, { clientX: pt.x, clientY: pt.y }); queue();
     };
     const move = (s, t) => {
       const fx = cl((t.clientX - s.rect.left) / s.w), fy = cl((t.clientY - (s.rect.top - (scrollY - s.sy))) / s.h);
       s.try = (fx - .5) * 9; s.trx = (.5 - fy) * 7;
       s.glow.style.transform = 'translate3d(' + (fx * s.w).toFixed(0) + 'px,' + (fy * s.h).toFixed(0) + 'px,0)';
     };
-    const drag = e => { if (!cur || !e.touches[0]) return; move(st.get(cur), e.touches[0]); queue(); };
-    const end = () => { if (!cur) return; const s = st.get(cur); s.trx = s.try = 0; cur.classList.remove('c3m-touch'); cur = null; queue(); };
+    // a press leans the card; as soon as the finger starts scrolling the page, the card lets go and settles back, so a
+    // swipe that happens to start on a card never makes it wobble (or costs a frame) all the way down the page
+    const drag = e => {
+      const t = e.touches[0]; if (!t) return;
+      if (pend) { pt = { x: t.clientX, y: t.clientY }; if (Math.abs(t.clientX - pend.x0) + Math.abs(t.clientY - pend.y0) > 8) cancel(); return; }
+      if (!cur) return; const s = st.get(cur);
+      const dy = Math.abs(t.clientY - s.y0); if (dy > 10 && dy > Math.abs(t.clientX - s.x0)) { end(); return; }
+      move(s, t); queue();
+    };
+    const end = () => { cancel(); if (!cur) return; const s = st.get(cur); s.trx = s.try = 0; cur.classList.remove('c3m-touch'); cur = null; queue(); };
     $$('.c3m-tilt').forEach(tiltBind);
     mods.push({
       f() {

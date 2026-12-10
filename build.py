@@ -634,17 +634,16 @@ def build(preview=False, theme="royal", out=None):
             html = with_order(html, "/")
             (out_dir / f"{live}.html").write_text(html)
             print("live", live, "<-", draft)
-        # zimansites.com/concept1, /concept2, /concept3: three new home page designs for Ryder to compare (Dec 10,
-        # "instead of /update2 for each concept it should be /concept1, /concept2, and /concept3"). noindex until one becomes the home.
-        for n in (1, 2, 3):
-            up = out_dir / "samples" / f"zs-concept{n}.html"
-            if up.exists():
-                html = up.read_text()
-                for l2, d2 in LINKS(LSWAP):
-                    html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + (mm.group(2) if mm.group(2) == '#' else '"'), html)
-                html = html.replace(f'href="/samples/zs-concept{n}"', f'href="/concept{n}"')
-                (out_dir / f"concept{n}.html").write_text(with_order(html, "/"))
-                print(f"live concept{n} <- zs-concept{n}")
+        # zimansites.com/concept: the new home page design (concept 3, the DNA one). Dec 10, Ryder: "from now on, concept3
+        # should be /concept and remove concept 2 completely" (concept 1 was deleted earlier). noindex until it becomes the home.
+        up = out_dir / "samples" / "zs-concept3.html"
+        if up.exists():
+            html = up.read_text()
+            for l2, d2 in LINKS(LSWAP):
+                html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + (mm.group(2) if mm.group(2) == '#' else '"'), html)
+            html = html.replace('href="/samples/zs-concept3"', 'href="/concept"')
+            (out_dir / "concept.html").write_text(with_order(html, "/"))
+            print("live concept <- zs-concept3")
     # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
     # with links between pages, to the demos and to the assets rewritten for the root folder
     if preview:
