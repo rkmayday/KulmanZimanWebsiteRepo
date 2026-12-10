@@ -7,7 +7,7 @@ export const KF = {
     pitch: 4.0, gap: 3.13, a: .24, b: .12, sq: 2.3, roll: .06, bev: .4, crease: .08,
     rungTurn: 16, rungPh: .5, rungR: .048, rungTip: .6, margin: .35,
     // like theirs, the two backbones do not stop level: each runs on a little past the rungs at one end (flat cut ends)
-    ext: [0, .15, .15, 0],
+    ext: [0, .15, .15, 0],   // (the ending's pieces: none, see bitShape)
   },
   fov: 20,          // vertical, degrees (SPEC 6.1: 18-22): the camera sits ~10 helix radii from the rise's axis
   idle: .155,       // rad/s about the helix's own axis, every act but the ending (SPEC 6.2: 8.5-9.2 deg/s)
@@ -22,9 +22,12 @@ export const KF = {
   // Round 2 refit (every 10% of the act, desktop and phone; u from the frames where its top-right end is in view, p .6-.8):
   // their hero is bigger than the first measure said, R ~.5 vh (outer width ~1.2 vh): at the right spin phase this
   // pose reproduces their frames at an overlap of .75-.87 from p .4 to .8, the old R .35 never above .5.
-  // ph: the phase that lays the top-right end's cut face about level, pointing right, at p .7-.8 (a visitor ~6 s in)
+  // Round 3 (v5 r3): tilt 22 and R .46 (a grid over tilt 12-50, R .28-.5, the angle and a depth offset, u and v refitted
+  // per frame: this pair gave the best silhouette overlap on both screens); ph .35: the phase that best matches their
+  // frames a couple of seconds in, on desktop and phone together. ext (shape): .15, so a lone strand end never reads as
+  // a loose rod. z (optional): how far in front of the axis plane the hero sits (vh; 0 = on it).
   hero: {
-    turns: 2.6, R: 0.46, ang: 46, tilt: 22, spin: 3.75, ph: .35, act: [1.11, 1.22], exitM: .5,
+    turns: 2.6, R: 0.46, ang: 46, tilt: 22, spin: 3.75, ph: .35, act: [1.05, 1.22], exitM: .8,
     u: [[0, 3.2], [0.2, 2.55], [0.4, 1.85], [0.6, 1.2], [0.732, 0.78], [0.854, 0.36], [0.976, 0], [1.098, -0.65], [1.22, -1.2], [1.4, -2.2]],
     v: [[0, -0.345], [0.2, -0.42], [0.4, -0.53], [0.6, -0.62], [0.8, -0.68], [1, -0.7], [1.2, -0.72], [1.4, -0.75]],
   },
@@ -39,12 +42,14 @@ export const KF = {
   // Garri's spokes (SPEC 7): inner ends at (.35,.35) (.50,.20) (.62,.30) (.38,.55) (.50,.65) (.62,.50) of the screen
   // (vw, vh at 1440 x 900), close around a small clear middle, their outer ends running off the edges; 2.2 turns each,
   // backbones as thick as the big helix's. A phone sees the middle of the same ring (one scene, cropped: SPEC 2).
+  // Round 3: thinner pieces (bitR .085, 2.8 turns), no strand run-ons (ext 0), re-fitted piece by piece to their frame on
+  // both screens, with at least .03 vh between any two pieces.
   bitTurns: 2.8, bitR: .085, lift: .06,
   bitShape: { a: .24, b: .13, taper: .9, taperMin: .97, margin: 1.1, ext: [0, 0, 0, 0] },
   // (fitted to their frame piece by piece: centroid, extent and main direction of each)
   field: [
     [-.165, -.193, 150, .667, -.1, 0], [.07, -.29, 116, 4, 2.1, 0], [.177, -.19, 29, -1.333, 3.517, 0],
-    [-.2, .015, 209, 8, 4.833, 0], [-.01, .105, 268, 10, 2.117, 0], [.17, .01, -32, .667, 2.95, 0],
+    [-.2, .015, 209, 8, 4.833, 0], [-.01, .105, 268, 10, 2.117, 0], [.17, .02, -32, .667, 2.95, 0],
   ],
   // the pieces above and below the middle never run behind the headline block (button and email line included)
   fieldPad: .01,

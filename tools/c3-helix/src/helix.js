@@ -45,18 +45,21 @@ export const CFG = {
   // own light level so the tones land on Garri's phone frames
   lowExposure: 1.0, lowEnvI: .75, lowAoBake: 1, lowAoDirect: .85, lowKeyK: .6,
   // ... and per act (the phone crops into the big hero's shadow side, and sees the rise without screen-space AO)
-  lowHeroK: 1.35, lowRiseK: .66, lowFieldK: .85,
+  lowHeroK: 1.46, lowRiseK: .66, lowFieldK: .85,
   // ... and the hero's own baked contact shading on phones (deeper greys where rungs meet the strands and strands cross)
   lowHeroAoIn: .55, lowHeroAoFoot: .7,
   // high tier: the same per act, as a gain on the light (its background goes through the tone mapper, so it keeps one exposure)
-  highHeroK: 1.38, highRiseK: .85,
+  highHeroK: 1.32, highRiseK: .85,
   // ... and the balance of the key light against the studio photo, and the rim, per act (both tiers): the hero wants
   // the key's broad gradient across its big strands, the rise a softer, fuller light with a brighter grazing rim
-  heroKeyK: 1.43, heroEnvK: .83, riseKeyK: .6, riseEnvK: 1, rimHero: -.3, rimRise: -1.6,
+  heroKeyK: 1.43, heroEnvK: .83, riseKeyK: .6, riseEnvK: 1, rimHero: .25, rimRise: -1.6,
+  // ... and the hero's own satin (Garri's big strands carry long soft light bands, with darker flanks): a little more
+  // specular at a lower roughness, the studio photo turned so its soft boxes run along the strands, and darker silhouettes
+  heroSpec: .7, heroRough: .34, heroEnvRY: -.6,
   // the high tier's pixel ratio: Garri draws at 1 and lets the browser scale it up, so its edges are soft (SPEC 5)
   highDpr: 1.25,
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
-  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 5.5, aoIRise: 1.5, aoRHero: 1.3, aoHalf: false, aoQ: 'High',
+  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 4.2, aoIRise: 1.5, aoRHero: 1.3, aoHalf: false, aoQ: 'High',
   // low tier: a cheap near blur (Garri's phone softens the strand nearest the camera too): each pixel's blur weight
   // comes from its own depth (written with the colour), and one last pass mixes in a soft copy taken from the mipmaps
   // (lowNear: how much, lowNearLod: how soft; 0 turns it off)
@@ -307,6 +310,9 @@ export function start(X) {
     if (low) { scene.environmentIntensity = CFG.lowEnvI * ek; key.intensity = CFG.key * kk * CFG.lowKeyK; }
     else { scene.environmentIntensity *= ek; key.intensity *= kk; }
     U.rim.value.x = act === 'hero' ? CFG.rimHero : act === 'rise' ? CFG.rimRise : CFG.rimK;
+    const h = act === 'hero';
+    mat.specularIntensity = h ? CFG.heroSpec : CFG.spec; mat.roughness = h ? CFG.heroRough : CFG.rough;
+    scene.environmentRotation.y = h ? CFG.heroEnvRY : CFG.envRY;
   };
   // per act light level on the low tier (the tone mapper's exposure, or with the near blur the material's own)
   const expose = k => { if (NB) U.expo.value = k; else renderer.toneMappingExposure = k; };
@@ -366,7 +372,7 @@ export function start(X) {
     const v = FORCE && FORCE.hv != null ? FORCE.hv : curve(P.v, s);
     // narrow screens: a last extra slide at the very end, so a phone's narrower crop is empty by p .9 like theirs
     const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : curve(P.u, s) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
-    H1.position.set(vx * v, vy * v, 0);
+    H1.position.set(vx * v, vy * v, P.z || 0);   // z: how far in front of the axis plane it sits (vh, towards the camera)
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
     H1.scale.setScalar(P.R);
     const inner = H1.userData.inner;
@@ -424,14 +430,14 @@ export function start(X) {
   // the AO radius is a share of the on-screen helix size, so the hero, the rise and the small pieces all shade alike;
   // the focus sits on the helix axis and the blur grows towards the camera
   function lensFor(heroOn, riseOn) {
-    const rad = heroOn ? KF.hero.R : riseOn ? RZ.R : KF.bitR;
+    const rad = heroOn ? KF.hero.R : riseOn ? RZ.R : KF.bitR, fz = CZ - (heroOn ? KF.hero.z || 0 : 0);   // focus on the helix axis
     if (NB) {   // the low tier's near blur: the same focus, the blur weight from the view depth (the pieces stay sharp)
-      U.nearF.value = CZ - CFG.focusShift * rad; U.nearR.value = CFG.focusRange * rad;
+      U.nearF.value = fz - CFG.focusShift * rad; U.nearR.value = CFG.focusRange * rad;
       U.nearK.value = CFG.dof && (heroOn || riseOn) ? CFG.lowNear : 0;
     }
     if (!composer) return;
     ao.configuration.aoRadius = (heroOn ? CFG.aoRHero : CFG.aoR) * rad;
-    dof.cocMaterial.focusDistance = CZ - CFG.focusShift * rad;
+    dof.cocMaterial.focusDistance = fz - CFG.focusShift * rad;
     dof.cocMaterial.focusRange = CFG.focusRange * rad;
     dof.bokehScale = CFG.dof ? CFG.bokeh * DPR * (heroOn || riseOn ? 1 : CFG.fieldBokeh) : 0;   // the ending's pieces are nearly all in focus
   }
