@@ -220,7 +220,7 @@
 
     const mk = g => { const outer = new T.Group(), inner = new T.Mesh(g, mat); outer.add(inner); outer.userData.inner = inner; scene.add(outer); return outer; };
     const H1 = mk(gHero), H2 = mk(gRise);
-    const FIELD = touch ? 6 : 10;
+    const FIELD = touch ? 8 : 10;   // phones and tablets: 8 short pieces (about 43k triangles), computers 10
     const bits = new T.InstancedMesh(gBit, mat, FIELD); bits.frustumCulled = false; scene.add(bits);
     const FOV = 30, CZ = 16;
     const cam = new T.PerspectiveCamera(FOV, 1, .5, 80); cam.position.set(0, 0, CZ);
@@ -332,6 +332,7 @@
       ] : [
         [.06, .17, 40, -2, 1.03, .24], [.94, .22, 44, 0, 1.04, -.2], [.02, .52, 34, -8, .98, -.12],
         [.98, .56, 36, -6, .98, .16], [.13, .83, 42, -1, 1.03, .1], [.87, .84, 38, -3, 1.02, -.24],
+        [.3, .07, 28, -12, .97, .3], [.7, .95, 30, -11, .97, -.26],
       ];
       const k = W ? clamp(vw / 1440, .72, 1.3) : clamp(vw / 390, .85, 1.25);
       F = spots.slice(0, FIELD).map((s, i) => ({
