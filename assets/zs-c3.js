@@ -373,7 +373,8 @@
       S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
       const heroOn = S.h < .9995 && y < M.hero.top + M.hero.h + 2;
       const qI = clamp((S.i - .16) / .68, 0, 1), riseOn = qI > 0 && qI < 1;   // it moves a little faster than the words
-      const endOn = y + M.vis > M.end.top - M.vis * .35 && y < M.end.top + M.end.h + M.vis * .05;
+      // every piece sits below the section's top edge, so nothing can show before that edge is on screen
+      const endOn = y + M.vis > M.end.top && y < M.end.top + M.end.h + M.vis * .05;
       const on = heroOn || riseOn || endOn;
       if (on) t += dt;
       H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;

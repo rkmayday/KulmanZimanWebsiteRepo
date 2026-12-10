@@ -39,6 +39,7 @@ body.c3 :focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
 .c3-h2 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1.1; }
 .c3-say { font-size: clamp(21px, 1.95vw, 28px); line-height: 1.3; max-width: 30ch; margin-inline: auto; }
 .c3-main p { text-wrap: pretty; }
+.c3-main .c3-say { text-wrap: balance; }   /* the centred statements: even lines, never a lonely last word */
 
 /* ---------- buttons ---------- */
 .c3-btn {
@@ -118,13 +119,15 @@ html.c3-calm .c3-pin { position: relative; }
 .c3-inter { min-height: 120vh; display: grid; place-items: center; padding: 10vh var(--c3-gut); text-align: center; }
 .c3-say-one { font-size: clamp(24px, 2.3vw, 34px); max-width: 24ch; }
 
-/* ---------- 5. how it works ---------- */
+/* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
 .c3-how { padding: clamp(60px, 10vh, 120px) var(--c3-gut) clamp(120px, 18vh, 200px); }
-.c3-steps { list-style: none; margin: clamp(56px, 9vh, 96px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px clamp(20px, 2.4vw, 36px); width: min(1240px, 100%); }
-.c3-steps li { display: grid; align-content: start; gap: 14px; padding-top: 22px; border-top: 1px solid var(--c3-line2); }
+.c3-steps { list-style: none; margin: clamp(56px, 9vh, 96px) auto 0; padding: 0; display: grid; justify-items: center; width: min(720px, 100%); text-align: center; }
+.c3-steps li { display: grid; justify-items: center; gap: 12px; }
+.c3-steps li + li { margin-top: clamp(30px, 5vh, 48px); }
+.c3-steps li + li::before { content: ""; width: 1px; height: clamp(44px, 7vh, 72px); margin-bottom: clamp(18px, 3vh, 30px); background: var(--c3-line2); }
 .c3-n { margin: 0; }
-.c3-steps h3 { margin: 0; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.2; }
-.c3-steps p:last-child { margin: 0; max-width: 34ch; color: var(--c3-ink2); font-size: 16.5px; line-height: 1.5; }
+.c3-steps h3 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
+.c3-steps p:last-child { margin: 0; max-width: 38ch; color: var(--c3-ink2); font-size: 17px; line-height: 1.5; text-wrap: balance; }
 .c3-steps a { color: var(--c3-ink); text-underline-offset: 4px; text-decoration-color: rgba(10, 20, 51, .35); white-space: nowrap; display: inline-block; padding-block: 10px; margin-block: -10px; }
 @media (hover: hover) { .c3-steps a:hover { color: #1d3a8f; text-decoration-color: currentColor; } }
 
@@ -296,14 +299,18 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   body.c3 .nav .brand { padding-block: 14.5px; margin-block: -14.5px; }
   body.c3 .zf-brand { padding-block: 14.5px; margin: -14.5px 0 1.5px; }
   body.c3 footer.zf ul { gap: 0; }
-  body.c3 footer.zf a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  body.c3 footer.zf a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 0; }
+}
+/* phones: the footer stays compact (two columns), the Order links get the full width so no name breaks inside its brackets */
+@media (max-width: 800px) {
+  body.c3 .zf-grid { gap: 30px 20px; }
+  body.c3 .zf-grid > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 1100px) {
   .c3-pks { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
   .c3-care { grid-template-columns: minmax(0, 1fr) auto; max-width: 520px; }
   .c3-care-go { grid-column: 1 / -1; justify-content: center; }
   .c3-guar { max-width: 520px; }
-  .c3-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 }
 @media (max-width: 767px) {
   body.c3 { font-size: 16px; }
@@ -327,9 +334,9 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-more { margin-top: 30px; }
   .c3-inter { min-height: 110svh; }
   .c3-say-one { font-size: 24px; max-width: 20ch; }
-  .c3-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 44px; }
-  .c3-steps h3 { font-size: 25px; }
-  .c3-steps p:last-child { font-size: 16px; }
+  .c3-steps { margin-top: 44px; }
+  .c3-steps h3 { font-size: 24px; }
+  .c3-steps p:last-child { font-size: 16px; max-width: 30ch; }
   body.c3 .zh-pk { padding: 26px 22px 22px; }
   body.c3 .zh-pk .amt { font-size: 52px; }
   .c3-care { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px; }
