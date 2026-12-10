@@ -50,6 +50,8 @@ body.c2 .c2m[hidden]{display:block}
   color:var(--c2-lb2);text-decoration:none;transition:transform .18s var(--e-out)}
 .c2m-chip .c2-mono{color:var(--c2-lb2)}
 .c2m-dot{width:7px;height:7px;border-radius:50%;background:var(--c2-logo);box-shadow:0 0 0 4px rgba(79,114,230,.22)}
+/* iPhone SE (320): the chip stays on one line, the arrow never wraps on its own */
+@media (max-width:360px){.c2m-chip{gap:8px;padding-right:2px}body.c2 .c2m-chip .c2-mono{letter-spacing:.06em!important;white-space:nowrap}}
 .c2m-under{margin-top:4px}
 .c2m-lede{margin:0;font-size:17px;line-height:1.5;color:var(--c2-fg-2);text-wrap:pretty}
 @media (max-height:600px){.c2m-lede{font-size:16px}.c2m-kick{margin-bottom:10px}}

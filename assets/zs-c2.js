@@ -199,8 +199,18 @@
       if (this.lab) this.lab.style.left = r2(OX + kx(453) - w) + 'px';
     },
     render(u, now) {
-      // the halves slide out (CSS transition) as soon as the iris starts, so they are always fully on or fully off the screen
-      const e = io3(seg(u, 0, 0.8)), s = lerp(360 / 1380, 1, e), P = u > 0.12 ? this.P : 0;
+      // the halves slide out (CSS transition) as soon as the iris starts, so they are always fully on or fully off the screen;
+      // the circle opens over 0.6 screens (not 0.8) so it is already growing fast as they leave, never a small ring alone.
+      // On a fast flick it may not outrun their 0.75 s slide: its edge stays behind their inner edges (io3 of the slide time
+      // is always at or under the CSS curve), and it catches up with the scroll as they go.
+      const on = u > 0.12, P = on ? this.P : 0;
+      if (on !== this.pOn) { this.pOn = on; this.t0 = this.snap ? -1e9 : now; }   // a jump (load, resize) waits for nothing
+      let e = io3(seg(u, 0, 0.6)), capped = false;
+      if (on && !this.snap) {
+        const sc = (kx(214) + P * io3(clamp((now - this.t0) / 750))) / kx(690), ec = (sc - 360 / 1380) / (1 - 360 / 1380);
+        if (e > ec) { e = Math.max(0, ec); capped = true; }
+      }
+      const s = lerp(360 / 1380, 1, e);
       tf(this.circ, `scale(${s.toFixed(5)})`); tf(this.inn, `scale(${(1 / s).toFixed(5)})`);
       // once the iris is fully open the round mask covers the whole screen: switch it off so the changes below never redraw it
       cls(this.circ, 'c2-open-iris', e >= 1);
@@ -249,7 +259,7 @@
       tf(this.edge, `translate3d(0,${r2((1 - ep) * kx(650) - kx(120))}px,0)`); op(this.edge, eo);
       const shown = idx === 0 ? 0 : W[idx] >= 0.5 ? idx : idx - 1;
       if (shown !== this.idx) { if (this.ir) this.ir.forEach((x, i) => x.classList.toggle('on', i === shown)); this.idx = shown; }
-      return more;
+      return more || capped;
     }
   });
 
