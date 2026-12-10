@@ -172,7 +172,7 @@ body.c3 .zh-guar span::before { content: ""; width: 10px; height: 5px; border: s
 body.c3 .rv-score { display: grid; justify-items: center; gap: 12px; margin-top: 34px; }
 body.c3 .rv-score b { font: 400 clamp(64px, 8vw, 104px)/.9 var(--c3-sans); color: var(--c3-ink); }
 body.c3 .rstars svg { width: 18px; height: 18px; fill: #0a1433; }
-body.c3 .rv-score a { display: inline-block; padding: 12px 0 4px; color: var(--c3-ink2); font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--c3-line2); }
+body.c3 .rv-score a { display: inline-block; padding: 14px 0 6px; color: var(--c3-ink2); font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--c3-line2); }
 @media (hover: hover) { body.c3 .rv-score a:hover { color: var(--c3-ink); border-color: var(--c3-ink); } }
 body.c3 .rv-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 40px; }
 body.c3 .rcard { margin: 0; flex: 0 1 600px; display: grid; gap: 18px; padding: 32px 34px; text-align: left; border-radius: 22px; background: #fff; border: 0; box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; opacity: 1; transform: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
@@ -290,6 +290,14 @@ body.c3 .zf-brand { display: inline-block; line-height: 0; }
 body.c3 .zf-base { border-top-color: var(--c3-line); }
 
 /* ========== tablets and phones ========== */
+/* every tap target at least 44px on touch screens */
+@media (hover: none), (pointer: coarse) {
+  body.c3 .gear { width: 44px; height: 44px; }
+  body.c3 .nav .brand { padding-block: 14.5px; margin-block: -14.5px; }
+  body.c3 .zf-brand { padding-block: 14.5px; margin: -14.5px 0 1.5px; }
+  body.c3 footer.zf ul { gap: 0; }
+  body.c3 footer.zf a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+}
 @media (max-width: 1100px) {
   .c3-pks { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
   .c3-care { grid-template-columns: minmax(0, 1fr) auto; max-width: 520px; }
