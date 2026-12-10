@@ -1,0 +1,1 @@
+{"name":"zs-helix-b","private":true,"version":"0.0.0","dependencies":{"esbuild":"^0.28.2","n8ao":"^2.1.0","postprocessing":"^6.39.6","three":"^0.187.0"}}
