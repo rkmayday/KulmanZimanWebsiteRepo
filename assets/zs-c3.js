@@ -10,6 +10,7 @@
   const D = document, html = D.documentElement;
   const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DEV = /[?&]c3dev/.test(location.search), FT = [];   // ?c3dev: tuning hooks and frame timings (never used by visitors)
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const touch = !fine;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -176,6 +177,7 @@
     const scene = new T.Scene();
     scene.environment = studio(T, renderer);
     const hemi = new T.HemisphereLight(0xffffff, CFG.hemiG, CFG.hemi); scene.add(hemi);
+    scene.fog = new T.Fog(0xe4e5e9, 900, 1000);   // on only for the ending (far pieces melt into the page grey)
     const mat = new T.MeshPhysicalMaterial({ color: CFG.color, roughness: CFG.rough, metalness: 0, clearcoat: CFG.cc, clearcoatRoughness: CFG.ccRough, envMapIntensity: CFG.env });
     const U = { rungTint: { value: new T.Color(CFG.rungTint) }, rungRough: { value: CFG.rungRough }, rungCc: { value: CFG.rungCc } };
     mat.onBeforeCompile = sh => {   // the baked soft shadow ("ao") darkens the light that bounces in, like an ambient occlusion map;
@@ -199,12 +201,12 @@
     const G = touch ? { segTurn: 72, segR: 24, capSeg: 7, rungSeg: 12, rungLenSeg: 6 } : { segTurn: 100, segR: 32, capSeg: 9, rungSeg: 16, rungLenSeg: 6 };
     const base = { pitch: CFG.pitch, a: CFG.a, b: CFG.b, cap: (CFG.a + CFG.b) * .5, rungTurn: 10, rungR: CFG.rungR, aoIn: .58, aoFoot: .22, aoRung: .62 };
     const gHero = helixGeometry(T, Object.assign({}, base, G, { turns: 5 }));
-    const gRise = helixGeometry(T, Object.assign({}, base, G, { turns: 2.5 }));
+    const gRise = helixGeometry(T, Object.assign({}, base, G, { turns: 1.6 }));
     const gBit = helixGeometry(T, Object.assign({}, base, G, { turns: 1.25, segTurn: touch ? 44 : 56, segR: touch ? 16 : 20, capSeg: 6, rungSeg: 10, rungLenSeg: 4 }));
 
     const mk = g => { const outer = new T.Group(), inner = new T.Mesh(g, mat); outer.add(inner); outer.userData.inner = inner; scene.add(outer); return outer; };
     const H1 = mk(gHero), H2 = mk(gRise);
-    const FIELD = touch ? 8 : 12;
+    const FIELD = touch ? 6 : 10;
     const bits = new T.InstancedMesh(gBit, mat, FIELD); bits.frustumCulled = false; scene.add(bits);
     const FOV = 30, CZ = 16;
     const cam = new T.PerspectiveCamera(FOV, 1, .5, 80); cam.position.set(0, 0, CZ);
@@ -286,7 +288,7 @@
     let RB = null, RISE = [0, 0];
     const riseBase = () => {
       const W = wide();
-      return { r: W ? Math.min(vh * .27, vw * .2) : vw * .4, x: vw * (W ? .5 : .52), rz: W ? .2 : .14, rx: W ? .3 : .26 };
+      return { r: W ? Math.min(vh * .135, vw * .085) : vw * .25, x: vw * .5, rz: W ? .1 : .08, rx: W ? .2 : .18 };
     };
     function poseRise(q) {
       const ppu = vh / worldH(0);
@@ -305,20 +307,21 @@
     let F = [];
     function layoutField() {
       const W = vw >= 768;
-      // [x share of the width, y share of the section, radius in px (at 1440 wide, or 390 on a phone), depth, parallax]
+      // short pieces standing almost upright around the last button, like Garri's: [x share of the width, y share of the
+      // section, on-screen radius in px (at 1440 wide, or 390 on a phone), depth (far ones melt into the grey), parallax, lean]
       const spots = W ? [
-        [.09, .16, 92, -1, 1.1], [.3, .05, 62, -3, .9], [.66, .08, 76, -2, 1.05], [.9, .2, 100, 0, 1.15],
-        [.05, .5, 70, -2, .95], [.95, .52, 84, -1, 1.1], [.14, .84, 96, 0, 1.12], [.38, .97, 60, -3, .9],
-        [.66, .93, 88, -1, 1.06], [.9, .82, 70, -2, .96], [.8, .36, 52, -4, .88], [.22, .32, 50, -4, .9],
+        [.07, .22, 62, -2, 1.03, .24], [.2, .55, 44, -8, .98, -.18], [.09, .8, 66, 0, 1.04, .1], [.31, .2, 38, -12, .97, -.3],
+        [.7, .19, 42, -10, .97, .3], [.92, .26, 70, 0, 1.04, -.2], [.8, .56, 48, -7, .98, .22], [.94, .8, 60, -2, 1.03, -.12],
+        [.35, .82, 36, -13, .97, .16], [.64, .82, 40, -9, .98, -.24],
       ] : [
-        [.1, .12, 62, -1, 1.08], [.78, .06, 52, -2, .94], [.98, .27, 70, 0, 1.12], [.02, .33, 56, -2, .96],
-        [.12, .76, 66, -1, 1.1], [.88, .8, 62, -1, 1.04], [.5, .95, 52, -2, .92], [.62, .22, 40, -4, .9],
+        [.06, .17, 40, -2, 1.03, .24], [.94, .22, 44, 0, 1.04, -.2], [.02, .52, 34, -8, .98, -.12],
+        [.98, .56, 36, -6, .98, .16], [.13, .83, 42, -1, 1.03, .1], [.87, .84, 38, -3, 1.02, -.24],
       ];
       const k = W ? clamp(vw / 1440, .72, 1.3) : clamp(vw / 390, .85, 1.25);
       F = spots.slice(0, FIELD).map((s, i) => ({
-        fx: s[0], fy: s[1], r: s[2] * k, z: s[3], par: s[4],
-        rx: (seed(i + 1) - .5) * 2.6, ry: seed(i + 7) * 6.28, rz: (seed(i + 13) - .5) * 3.2,
-        sp: (seed(i + 21) > .5 ? 1 : -1) * mix(.16, .34, seed(i + 29)), bob: mix(6, 14, seed(i + 37)), ph: seed(i + 43) * 6.28,
+        fx: s[0], fy: s[1], r: s[2] * k, z: s[3], par: s[4], rz: s[5],
+        rx: (seed(i + 1) - .5) * .5, ry: seed(i + 7) * 6.28,
+        sp: (seed(i + 21) > .5 ? 1 : -1) * mix(.22, .4, seed(i + 29)), bob: mix(5, 10, seed(i + 37)), ph: seed(i + 43) * 6.28,
       }));
     }
     const m4 = new T.Matrix4(), q4 = new T.Quaternion(), e4 = new T.Euler(), v4 = new T.Vector3(), s4 = new T.Vector3();
@@ -328,7 +331,7 @@
         const z = f.z, ppu = vh / worldH(z);
         const sx = f.fx * vw, sy = sTop * f.par + f.fy * M.end.h + Math.sin(t * .5 + f.ph) * f.bob;
         v4.set((sx - vw / 2) / ppu, (vh / 2 - sy) / ppu, z);
-        e4.set(f.rx + Math.sin(t * .23 + f.ph) * .12, f.ry + t * f.sp + sTop * .0006 * f.sp * 2, f.rz, 'ZXY');
+        e4.set(f.rx + Math.sin(t * .23 + f.ph) * .06, f.ry + t * f.sp + sTop * .0012 * f.sp, f.rz + Math.sin(t * .17 + f.ph) * .04, 'ZXY');
         q4.setFromEuler(e4); s4.setScalar(f.r / ppu);
         bits.setMatrixAt(i, m4.compose(v4, q4, s4));
       });
@@ -337,11 +340,13 @@
 
     // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
     const S = { h: 0, i: 0 };
-    let raf = 0, last = 0, dirty = true, drawn = false, t = 0;
+    let raf = 0, last = 0, dirty = true, drawn = false, t = 0, frozen = false;
     const kick = () => { if (!raf && !D.hidden) raf = requestAnimationFrame(frame); };
     const RATE = touch ? 9 : 11;
     function frame(now) {
       raf = 0;
+      if (frozen) return;
+      const f0 = DEV ? performance.now() : 0;
       const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
       const y = scrollY;
       const tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, 1);
@@ -350,19 +355,21 @@
       S.h += (tH - S.h) * k; if (Math.abs(tH - S.h) < 2e-4) S.h = tH;
       S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
       const heroOn = S.h < .9995 && y < M.hero.top + M.hero.h + 2;
-      const riseOn = S.i > .0005 && S.i < .9995;
+      const qI = clamp((S.i - .16) / .68, 0, 1), riseOn = qI > 0 && qI < 1;   // it moves a little faster than the words
       const endOn = y + M.vis > M.end.top - M.vis * .35 && y < M.end.top + M.end.h + M.vis * .05;
       const on = heroOn || riseOn || endOn;
       if (on) t += dt;
       H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
       if (on) {
         if (heroOn) poseHero(S.h, t);
-        if (riseOn) poseRise(S.i);
+        if (riseOn) poseRise(qI);
         if (endOn) poseField(y, t);
+        scene.fog.near = endOn ? CZ + 2 : 900; scene.fog.far = endOn ? CZ + 26 : 1000;
         renderer.render(scene, cam); drawn = true;
       } else if (drawn) { renderer.clear(); drawn = false; }
       dirty = false;
       ready3d();   // the loader waits for this (after the very first frame)
+      if (DEV) FT.push(performance.now() - f0);
       const moving = S.h !== tH || S.i !== tI;
       if (heroOn || endOn || moving) kick();
     }
@@ -379,13 +386,24 @@
     H1.visible = H2.visible = bits.visible = true; poseHero(0, 0); poseRise(.5); poseField(M.end.top, 0);
     renderer.compile(scene, cam);
     window.__c3 = { M, S, info: () => renderer.info.render };
-    if (/[?&]c3dev/.test(location.search)) Object.assign(window.__c3, { CFG, renderer, scene, cam, mat,
+    if (DEV) Object.assign(window.__c3, { CFG, renderer, scene, cam, mat, FT,
       rebake() {
         scene.environment.dispose(); scene.environment = studio(T, renderer);
         renderer.toneMappingExposure = CFG.exposure; hemi.intensity = CFG.hemi; hemi.groundColor.set(CFG.hemiG);
         mat.color.set(CFG.color); mat.roughness = CFG.rough; mat.clearcoat = CFG.cc; mat.clearcoatRoughness = CFG.ccRough; mat.envMapIntensity = CFG.env;
         U.rungTint.value.set(CFG.rungTint); U.rungRough.value = CFG.rungRough; U.rungCc.value = CFG.rungCc;
         dirty = true; kick();
+      },
+      // the still pictures shown instead of the canvas (reduced motion, no WebGL) are rendered from this same scene
+      freeze(kind) {
+        frozen = true;
+        renderer.setPixelRatio(window.devicePixelRatio || 1); renderer.setSize(vw, vh, false);
+        H1.visible = kind === 'hero'; H2.visible = kind === 'rise'; bits.visible = kind === 'field';
+        scene.fog.near = kind === 'field' ? CZ + 2 : 900; scene.fog.far = kind === 'field' ? CZ + 26 : 1000;
+        if (kind === 'hero') poseHero(0, 0);
+        if (kind === 'rise') place(H2, vw / 2, vh / 2, vh / 7.6, .1, .2, 2.2);
+        if (kind === 'field') { const keep = M.end; M.end = { top: 0, h: vh }; layoutField(); poseField(0, 0); M.end = keep; }
+        renderer.render(scene, cam);
       } });
     kick();
   }

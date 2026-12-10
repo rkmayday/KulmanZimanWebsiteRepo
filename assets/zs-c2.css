@@ -299,7 +299,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
    ====================================================================== */
 .c2-lhead .c2-lsub{margin-top:14px;color:var(--c2-fg-2);font-size:1.0625rem}
 .c2-line .c2-pin{padding-inline:20px}
-.c2-rows{margin-top:28px;display:grid;gap:28px}
+.c2-rows{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .c2-rlab{margin:0 0 12px}
 .c2-snap{list-style:none;margin:0;padding:2px 20px 6px;margin-inline:-20px;display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .c2-snap::-webkit-scrollbar{display:none}

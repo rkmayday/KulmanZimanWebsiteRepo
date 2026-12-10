@@ -72,6 +72,9 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
 .c3-hero { height: 200vh; }
 .c3-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* without the live helix (reduced motion, no WebGL) there is nothing to play: the hero is one plain screen */
+html.c3-calm .c3-hero { height: auto; }
+html.c3-calm .c3-pin { position: relative; }
 .c3-h1 {
   position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: min(92vw, 1000px); margin: 0; text-align: center;
   font-size: clamp(30px, 3.6vw, 56px); line-height: 1.12;
@@ -84,10 +87,12 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
 .c3-facts span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .c3-facts span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
 .c3-nw { white-space: nowrap; }
+/* a soft ring of page grey behind the words that sit over the helix, so they always read cleanly */
+.c3-h1, .c3-intro p, .c3-facts, .c3-say-one, .c3-end-h, .c3-hero .c3-link { text-shadow: 0 0 20px rgba(228, 229, 233, .95), 0 0 8px rgba(228, 229, 233, .8); }
 
 /* ---------- 2. statement ---------- */
 .c3-state { padding: clamp(120px, 22vh, 240px) var(--c3-gut) clamp(110px, 18vh, 200px); text-align: center; display: grid; gap: clamp(56px, 10vh, 110px); }
-.c3-state .c3-say { max-width: 29ch; }
+.c3-state .c3-say { max-width: 27ch; font-size: clamp(24px, 2.5vw, 38px); line-height: 1.24; }
 
 /* ---------- section heads ---------- */
 .c3-head { text-align: center; display: grid; justify-items: center; gap: 16px; padding-inline: var(--c3-gut); }
@@ -110,16 +115,16 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
 .c3-more { text-align: center; margin: clamp(110px, 16vh, 170px) 0 0; }
 
 /* ---------- 4. interlude: the helix rises through one line ---------- */
-.c3-inter { min-height: 150vh; display: grid; place-items: center; padding: 10vh var(--c3-gut); text-align: center; }
+.c3-inter { min-height: 120vh; display: grid; place-items: center; padding: 10vh var(--c3-gut); text-align: center; }
 .c3-say-one { font-size: clamp(24px, 2.3vw, 34px); max-width: 24ch; }
 
 /* ---------- 5. how it works ---------- */
 .c3-how { padding: clamp(60px, 10vh, 120px) var(--c3-gut) clamp(120px, 18vh, 200px); }
-.c3-steps { list-style: none; margin: clamp(70px, 12vh, 130px) auto 0; padding: 0; display: grid; gap: clamp(72px, 13vh, 140px); text-align: center; max-width: 640px; }
-.c3-steps li { display: grid; justify-items: center; gap: 14px; }
+.c3-steps { list-style: none; margin: clamp(56px, 9vh, 96px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px clamp(20px, 2.4vw, 36px); width: min(1240px, 100%); }
+.c3-steps li { display: grid; align-content: start; gap: 14px; padding-top: 22px; border-top: 1px solid var(--c3-line2); }
 .c3-n { margin: 0; }
-.c3-steps h3 { margin: 0; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.2; }
-.c3-steps p:last-child { margin: 0; max-width: 40ch; color: var(--c3-ink2); font-size: 17px; line-height: 1.5; }
+.c3-steps h3 { margin: 0; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.2; }
+.c3-steps p:last-child { margin: 0; max-width: 34ch; color: var(--c3-ink2); font-size: 16.5px; line-height: 1.5; }
 .c3-steps a { color: var(--c3-ink); text-underline-offset: 4px; text-decoration-color: rgba(10, 20, 51, .35); white-space: nowrap; display: inline-block; padding-block: 10px; margin-block: -10px; }
 @media (hover: hover) { .c3-steps a:hover { color: #1d3a8f; text-decoration-color: currentColor; } }
 
@@ -277,7 +282,7 @@ body.c3 .stp-add .pr { font-weight: 400; }
 @media (hover: hover) { body.c3 .stp-add:hover { background: #fff; box-shadow: 0 0 0 1.5px #0a1433; } }
 
 /* footer */
-body.c3 footer.zf { background: transparent; border-top: 1px solid var(--c3-line); color: var(--c3-ink2); }
+body.c3 footer.zf { position: relative; z-index: 2; background: #e4e5e9; border-top: 1px solid var(--c3-line); color: var(--c3-ink2); }
 body.c3 footer.zf h3 { color: var(--c3-ink); font-family: var(--c3-mono); letter-spacing: .1em !important; }
 body.c3 footer.zf a { color: var(--c3-ink2); }
 @media (hover: hover) { body.c3 footer.zf a:hover { color: var(--c3-ink); } }
@@ -290,6 +295,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-care { grid-template-columns: minmax(0, 1fr) auto; max-width: 520px; }
   .c3-care-go { grid-column: 1 / -1; justify-content: center; }
   .c3-guar { max-width: 520px; }
+  .c3-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 }
 @media (max-width: 767px) {
   body.c3 { font-size: 16px; }
@@ -311,9 +317,9 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-cap > span { text-align: left; font-size: 11px; }
   .c3-cap b { font-size: 18px; }
   .c3-more { margin-top: 30px; }
-  .c3-inter { min-height: 130svh; }
+  .c3-inter { min-height: 110svh; }
   .c3-say-one { font-size: 24px; max-width: 20ch; }
-  .c3-steps { gap: 80px; }
+  .c3-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 44px; }
   .c3-steps h3 { font-size: 25px; }
   .c3-steps p:last-child { font-size: 16px; }
   body.c3 .zh-pk { padding: 26px 22px 22px; }
