@@ -36,20 +36,21 @@ export const CFG = {
   // material: satin porcelain, a touch cool
   color: 0xf4f5f8, rough: .3, spec: .5, cc: .35, ccRough: .3, rungTint: .93, rungRough: .5,
   // light: the studio photo, turned so the soft boxes sit up and to the left
-  envI: 1.3, envRX: 0, envRY: 2.2, envRZ: 0, exposure: 1.0, tone: 'agx',
+  envI: .55, envRX: 0, envRY: 2.2, envRZ: 0, exposure: 1.0, tone: 'agx',
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
   aoR: .55, aoFall: 1, aoI: 2.4, aoHalf: false, aoQ: 'High',
   // depth of field: blur grows from the focus (the helix centre) towards the camera
   // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
-  dof: 1, bokeh: 4.5, focusRange: 1.2, focusShift: 0, fieldBokeh: .35,
+  dof: 1, bokeh: 3, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
   // the ending's pieces melt this much into the page grey (lighter and softer than the big helix, like theirs)
-  fieldFog: .3,
+  fieldFog: .1,
   // the baked self-shadow (inner faces, rung feet)
   aoIn: .78, aoFoot: .18, aoRung: .7,
   shape: {},
-  // a soft key light from the upper left (the studio photo does the rest)
-  key: 3.5, kx: -4, ky: 6, kz: 4,
-  rimK: .6, rimP: 1.2,
+  // a soft key light from the front, a little up and to the right (the studio photo does the rest)
+  key: 1.6, kx: 2, ky: 4, kz: 5,
+  // the silhouettes turn lighter (Garri: faces turned to the camera ~180, grazing faces ~210)
+  rimK: -1.4, rimP: 2.5,
 };
 
 function inverseTone(rgbTarget, mode, exposure) {
@@ -140,7 +141,7 @@ export function start(X) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;\nvRung = rung;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float rungTint;\nuniform float rungRough;\nuniform vec3 rim;\nvarying float vAo;\nvarying float vRung;')
       .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix( 1.0, rungTint, vRung );')
-      .replace('#include <opaque_fragment>', '// the silhouettes turn a little darker, like a photographed porcelain piece\noutgoingLight *= 1.0 - rim.x * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), rim.y );\n#include <opaque_fragment>')
+      .replace('#include <opaque_fragment>', '// the silhouettes turn lighter or darker (rim), like a photographed porcelain piece\noutgoingLight *= 1.0 - rim.x * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), rim.y );\n#include <opaque_fragment>')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, rungRough, vRung );')
       .replace('#include <aomap_fragment>', [
         'float ambientOcclusion = vAo;',
@@ -260,7 +261,7 @@ export function start(X) {
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
   // the centre, the same size all the way, a turn and a bit per act on top of the idle turn
   function poseRise(q, t) {
-    const P = KF.rise, L = gRise.userData.len * P.R, cy = .5 + L / 2 - (1 + L) * q;   // from the top, in vh
+    const P = KF.rise, L = gRise.userData.len * P.R, cy = 1 + L / 2 - (1 + L) * q;   // from the top, in vh
     H2.position.set(0, .5 - cy, 0); H2.rotation.set(0, 0, 0); H2.scale.setScalar(P.R);
     H2.userData.inner.rotation.y = P.ph + t * idle + TAU * P.spinAct * q; H2.userData.inner.position.y = 0;
   }

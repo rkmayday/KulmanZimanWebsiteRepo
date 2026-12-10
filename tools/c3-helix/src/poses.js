@@ -4,8 +4,8 @@
    x from the screen centre to the right, y from the screen centre DOWN (like CSS); angles in degrees. */
 export const KF = {
   shape: {
-    pitch: 4.0, gap: 3.13, a: .24, b: .16, sq: 3.2, roll: .06, bev: .8, crease: .045,
-    rungTurn: 16, rungPh: .5, rungR: .056, rungTip: .6, margin: .35, ext: [0, 0, 0, 0],
+    pitch: 4.0, gap: 3.13, a: .24, b: .145, sq: 2.5, roll: .06, bev: .8, crease: .08,
+    rungTurn: 16, rungPh: .5, rungR: .048, rungTip: .6, margin: .35, ext: [0, 0, 0, 0],
   },
   fov: 20,          // vertical, degrees (SPEC 6.1: 18-22): the camera sits ~10 helix radii from the rise's axis
   idle: .155,       // rad/s about the helix's own axis, every act but the ending (SPEC 6.2: 8.5-9.2 deg/s)
@@ -19,7 +19,7 @@ export const KF = {
   // direction out (deg, 0 = right, 90 = up), lean (deg, + = the outer end towards the camera), turn (rad), depth (vh)]
   bitTurns: 2.2, bitR: .1,
   field: [
-    [-.215, -.205, 154, 6, .4, 0], [.0, -.31, 90, -48, 2.1, 0], [.2, -.2, 26, 4, 3.6, 0],
+    [-.215, -.205, 154, 6, .4, 0], [.0, -.31, 90, -18, 2.1, 0], [.2, -.2, 26, 4, 3.6, 0],
     [-.2, .035, 203, 10, 5.0, 0], [.0, .15, 270, 2, 1.2, 0], [.2, .02, -33, 8, 2.7, 0],
   ],
 };

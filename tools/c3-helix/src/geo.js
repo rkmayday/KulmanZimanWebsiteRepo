@@ -110,11 +110,11 @@ export function helixGeometry(opt) {
       for (let j = 0; j < o.segR; j++) side > 0 ? I.push(ci, r0 + j + 1, r0 + j) : I.push(ci, r0 + j, r0 + j + 1);
     }
   }
-  // rungs: straight six-sided bars from backbone to backbone at the same height (one flat lengthwise edge on each side
+  // rungs: straight eight-sided bars from backbone to backbone at the same height (one flat lengthwise edge on each side
   // between a lighter upper and a darker lower face, like theirs), each end chamfered into a short blunt pencil tip that
   // stops inside the backbone (rungTip x a short of its centre line), so no tip ever reaches the backbone's outer surface
   const first = Math.ceil(o.margin - o.rungPh), last = Math.floor(tLen / step - o.rungPh - o.margin);
-  const NS = 6, nB = o.rungLenSeg, rT = o.rungR * .35, tipL = 2 * o.rungR;
+  const NS = 8, nB = o.rungLenSeg, rT = o.rungR * .35, tipL = 2 * o.rungR;
   const fN = [], fV = [];
   for (let f = 0; f <= NS; f++) fV.push(f * TAU / NS);
   for (let f = 0; f < NS; f++) fN.push((f + .5) * TAU / NS);
