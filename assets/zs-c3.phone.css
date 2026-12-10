@@ -25,7 +25,7 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   .c3m-con img, .c3m-fstrand img { display: block; width: 100%; height: 100%; }
   .c3m-con { position: relative; overflow: hidden; }
   .c3m-con > i { display: block; width: 100%; height: 100%; }
-  /* revealed from the top down (clip + fade, set by the script) so a half-drawn strand never reads as another icon */
+  /* revealed from the top down (soft mask + fade, set by the script) so a half-drawn strand never reads as another icon */
   .c3-head > .c3m-con { margin-bottom: 2px; }
   .c3-state > .c3m-con-top { position: absolute; left: 50%; top: 3vh; height: min(92px, 13vh); margin-left: -22px; }
 
@@ -47,7 +47,10 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m.c3m-deck .c3-grid::after { content: ""; flex: 0 0 calc(100% - min(74vw, 330px) - 14px); }
   /* the <a> stays still (it is the snap target); its inner wrapper (.c3m-cw) is what fans out and fades */
   html.c3m.c3m-deck .c3-card { position: relative; display: block; -webkit-tap-highlight-color: transparent; }
-  html.c3m.c3m-deck .c3m-cw { position: relative; display: grid; gap: 12px; transform-origin: 100% 50%; }
+  html.c3m.c3m-deck .c3m-cw { position: relative; display: grid; gap: 12px; transform-origin: 100% 50%;
+    translate: 0 calc(80px + var(--i, 0) * 14px); transition: translate 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 75ms), rotate 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 75ms); }
+  html.c3m.c3m-deck .c3-card:first-child .c3m-cw { rotate: -5deg; }
+  html.c3m.c3m-deck .c3-grid.c3m-dealt .c3m-cw { translate: none; rotate: none; }   /* dealt: each card rises into the fan in turn */
   html.c3m.c3m-deck .c3-grid.c3m-live .c3m-cw { will-change: transform; }   /* layers only while the deck is near the screen */
   html.c3m.c3m-deck .c3-card picture { box-shadow: 0 0 0 1px var(--c3-line), 0 2px 4px rgba(10, 20, 51, .08), 0 30px 50px -28px rgba(10, 20, 51, .5); }
   .c3m-shade { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1170 / 1992; border-radius: 18px; background: #0a1433; opacity: 0; pointer-events: none; }

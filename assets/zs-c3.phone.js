@@ -209,8 +209,8 @@
     const strands = [];   // every canvas strand, for sizing
 
     // ---- connectors: a short porcelain strand that opens a section, zipping itself together as it scrolls up ----
-    // drawn once; as it rises into view it is uncovered from the top down while it fades in (a clip on a 44px box, no
-    // redraw while scrolling), so a half-shown strand is always the top of the same helix, never a different shape
+    // drawn once; as it rises into view it is uncovered from the top down behind a soft edge while it fades in (a mask on
+    // a 44px box, no redraw while scrolling), so a half-shown strand reads as the same helix growing, never another shape
     const conn = (parent, before, cls) => {
       const w = mk('div', 'c3m-x c3m-con' + (cls ? ' ' + cls : '')); w.setAttribute('aria-hidden', 'true');
       const inner = mk('i'), cv = mk('img'); inner.appendChild(cv); w.appendChild(inner); parent.insertBefore(w, before || null);
@@ -224,11 +224,13 @@
           const z = RM ? 1 : Math.round(ease(cl((vh * .96 - t) / (vh * .45))) * 25) / 25;
           if (z !== lz) {
             lz = z;
-            w.style.clipPath = z === 1 ? '' : 'inset(0 0 ' + ((1 - z) * 100).toFixed(0) + '% 0)';
-            w.style.opacity = z === 1 ? '' : Math.min(.99, cl(z * 1.6)).toFixed(2);
+            // a soft lower edge (a gradient mask) that runs down the strand, with the strand fading in as it goes
+            const e = (z * 135).toFixed(0), m = z === 1 ? '' : 'linear-gradient(#000 ' + (e - 35) + '%, transparent ' + e + '%)';
+            w.style.webkitMaskImage = m; w.style.maskImage = m;
+            w.style.opacity = z === 1 ? '' : Math.min(.99, cl(z * 1.3)).toFixed(2);
           }
         },
-        r() { w.style.clipPath = w.style.opacity = ''; lz = -1; }
+        r() { w.style.webkitMaskImage = w.style.maskImage = w.style.opacity = ''; lz = -1; }
       });
     };
     const state = $('.c3-state'); if (state) conn(state, state.firstChild, 'c3m-con-top');
@@ -284,10 +286,10 @@
       '<button type="button" class="c3m-arw" data-d="1" aria-label="Next demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
     grid.after(bar);
     const cnt = $('.c3m-count b', bar), pv = $('[data-d="-1"]', bar), nx = $('[data-d="1"]', bar);
-    let E2 = 0;
-    const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14, key: () => E2.toFixed(2) });
+    const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14, key: () => sl | 0 });
+    cws.forEach((w, i) => w.style.setProperty('--i', i));
     strands.push(st);
-    let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, entered = 0, live = false;
+    let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, dealt = false, live = false;
     const setLive = v => { if (v !== live) { live = v; grid.classList.toggle('c3m-live', v); } };
     const last = cards.map(() => ({ t: '', o: -1, c: -1, s: -1 }));
     const RIM = 21;
@@ -309,19 +311,18 @@
         const t = top - y;
         setLive(!(t > vh * 2 || t + h < -vh));   // GPU layers for the cards only while the deck is about a screen away
         if (t > vh + 60 || t + h < -60) return;
-        const e = ease(cl((vh - t - 30) / (vh * .5)));
-        if (e >= 1) entered = 1;
-        const E = entered ? 1 : e; E2 = E;
+        // the deal: once the deck is well up the screen the cards rise into the fan one after another (a CSS transition
+        // on translate/rotate, so it runs on the compositor); after that only a sideways swipe moves anything here
+        if (!dealt && t < vh * .8) { dealt = true; grid.classList.add('c3m-dealt'); }
         for (let i = 0; i < n; i++) {
           const d = (i * step - sl) / step, L = last[i];
           let tx = 0, ty = 0, r = 0, s = 1, o = 1, sh = 0, co = 1;
           if (d >= 0) {
             const k = Math.min(d, 3.6);
-            tx = k * RIM * E - d * step + (1 - E) * 0;
-            s = 1 - .05 * k * E; r = k * 1.3 * E;
+            tx = k * RIM - d * step;
+            s = 1 - .05 * k; r = k * 1.3;
             o = cl((4.3 - d) / .7); sh = Math.min(.36, k * .13);
             co = cl(1 - d * 3);
-            ty = (1 - E) * (70 + k * 10); if (d < 1) r += (1 - E) * -5;
           } else {
             s = 1 + d * .1; o = cl(1 + d * 1.25); r = d * 2.5; co = cl(1 + d * 2.5);
           }
@@ -336,7 +337,7 @@
         const k = Math.round(sl / step); if (k !== idx) { idx = k; cnt.textContent = String(k + 1).padStart(2, '0'); pv.disabled = k <= 0; nx.disabled = k >= n - 1; }
         const p = cl(sl / ((n - 1) * step));
         const L = st.L();
-        st.draw(0, sl * .018, U => cl(((p * .92 + .08) * E * (L + 30) - U) / 30));
+        st.draw(0, sl * .018, U => cl(((p * .92 + .08) * (L + 30) - U) / 30));
       },
       r() { cws.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); setLive(false); }
     });
