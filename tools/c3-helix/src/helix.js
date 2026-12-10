@@ -569,8 +569,9 @@ export function start(X) {
       renderer.setPixelRatio(window.devicePixelRatio || 1); setSize(vw, vh);
       if (bg) scene.background = bg;
       H1.visible = kind === 'hero'; H2.visible = kind === 'rise'; bits.visible = kind === 'field';
-      if (kind === 'hero') poseHero(0, 0, 0);
-      if (kind === 'rise') poseRise(.5, 0);
+      // (at the spin phase the poses were fitted at, a few seconds in: Garri's opening at rest)
+      if (kind === 'hero') poseHero(0, 3.5, 0);
+      if (kind === 'rise') poseRise(.5, 3.5);
       if (kind === 'field') { layoutField(); bits.position.y = 0; }
       lensFor(kind === 'hero', kind === 'rise');
       if (ao) ao.configuration.intensity = kind === 'hero' ? CFG.aoIHero : kind === 'rise' ? CFG.aoIRise : CFG.aoI;
