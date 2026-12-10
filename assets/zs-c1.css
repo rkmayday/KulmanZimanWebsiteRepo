@@ -644,7 +644,7 @@ body.c1 .ld-bar i{background:var(--c1-sig)}
   .c1-band{min-height:0}
   .c1-band-tx{padding-top:clamp(48px,7vw,96px)}
   .c1-end{min-height:max(720px,100vh)}
-  .c1-end-img{position:absolute;inset:0;aspect-ratio:auto}
+  .c1-end-img{position:absolute;inset:0;aspect-ratio:auto;align-self:stretch}
   .c1-end h2{font-size:clamp(72px,7.8vw,112px)}
   .c1-inspect{display:block}
   .c1-craft-b{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,7fr);gap:24px;padding-top:96px;padding-bottom:120px}
@@ -688,7 +688,7 @@ html.c1-desk .c1-strip{margin-bottom:8px}
 html.c1-desk .c1-band{display:block;height:clamp(520px,72vh,760px);overflow:hidden}
 html.c1-desk .c1-pre .c1-band{height:clamp(460px,60vh,640px)}
 html.c1-desk .c1-price .c1-band{height:clamp(420px,56vh,600px)}
-html.c1-desk .c1-band-img{position:absolute;inset:0;aspect-ratio:auto}
+html.c1-desk .c1-band-img{position:absolute;inset:0;aspect-ratio:auto;align-self:stretch}
 html.c1-desk .c1-band-img img{height:116%;will-change:transform}
 html.c1-desk .c1-band-img::after{background:linear-gradient(90deg,rgba(5,7,11,.92) 0,rgba(5,7,11,.7) 38%,rgba(5,7,11,0) 64%),linear-gradient(rgba(5,7,11,0) calc(100% - 120px),var(--c1-bg))}
 html.c1-desk .c1-pre .c1-band-img::after{background:linear-gradient(90deg,rgba(8,11,17,.93) 0,rgba(8,11,17,.74) 40%,rgba(8,11,17,0) 66%),linear-gradient(rgba(8,11,17,0) calc(100% - 120px),var(--c1-bg2))}
@@ -700,7 +700,7 @@ html.c1-desk .c1-price .c1-band h2{font-size:72px}
 /* 04 launch: one pinned screen over the highway */
 html.c1-desk .c1-launch{height:310vh;padding-top:0}
 html.c1-desk .c1-lstage{position:sticky;top:0;display:block;height:100vh;overflow:hidden;contain:paint}
-html.c1-desk .c1-lbg{position:absolute;inset:0;aspect-ratio:auto}
+html.c1-desk .c1-lbg{position:absolute;inset:0;aspect-ratio:auto;align-self:stretch}
 html.c1-desk .c1-lbg-in{left:0;right:auto;width:106%}
 html.c1-desk .c1-lbg::after{background:linear-gradient(180deg,rgba(5,7,11,.88) 0%,rgba(5,7,11,.55) 34%,rgba(5,7,11,0) 58%),linear-gradient(0deg,rgba(5,7,11,.62) 0%,rgba(5,7,11,.4) 30%,rgba(5,7,11,0) 46%)}
 html.c1-desk .c1-lgrid{position:relative;height:100%;padding-top:calc(var(--navh) + 16px);padding-bottom:0;display:grid;
