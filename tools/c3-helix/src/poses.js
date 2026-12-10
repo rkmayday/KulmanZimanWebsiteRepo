@@ -53,16 +53,17 @@ export const KF = {
   // Q1 (v6 r1): Garri's pieces are a little bigger than round 3's (half-pitch ~160 px at 1440, diameter ~215 px), so
   // bitR .11 and 2.3 turns, rungs right up to their flat-cut ends (margin .35, as on the hero); every piece refitted
   // (position, direction, lean, turn) by coordinate descent on silhouette overlap and coverage, desktop and phone together
-  bitTurns: 2.3, bitR: 0.11, lift: .06,
+  bitTurns: 2.3, bitR: 0.1069, lift: .06,
   bitShape: { a: .24, b: .13, taper: .9, taperMin: .97, margin: .35, ext: [0, 0, 0, 0] },
-  // (fitted to their frame piece by piece: centroid, extent and main direction of each)
+  // (fitted to their frame piece by piece, with two hard limits: nothing behind our headline, button or email line
+  // (their DOM hides their field, ours must stay readable), and at least ~.04 vh between any two pieces on screen)
   field: [
-    [-0.1887, -0.193, 150, -11.253, 0.92, 0],
-    [0.045, -0.26, 112.57, -21.864, 1.806, 0],
-    [0.156, -0.19, 29, -6.933, 4.537, 0],
-    [-0.17, -0.015, 209, 3.736, 4.233, 0],
-    [-0.01, 0.105, 268, 4.4, 1.1852, 0],
-    [0.179, 0.02, -28.57, -2.077, 3.97, 0],
+    [-0.1977, -0.202, 150, -16.853, 1.1, 0],
+    [0.015, -0.269, 97.67, -39.384, 1.806, 0],
+    [0.186, -0.199, 39, -2.853, 5.137, 0],
+    [-0.179, 0.015, 209, -1.864, 4.233, 0],
+    [0.0047, 0.105, 268, -1.2, 1.1852, 0],
+    [0.188, 0.02, -28.57, -10.077, 4.57, 0],
   ],
   // the pieces above and below the middle never run behind the headline block (button and email line included)
   fieldPad: .01,

@@ -221,7 +221,7 @@ export function start(X) {
   let gHero, gRise, gBit;
   const mkGeo = () => {
     const base = shape();
-    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }, KF.hero.ext ? { ext: KF.hero.ext } : null, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
+    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }, KF.hero.shape || null, KF.hero.ext ? { ext: KF.hero.ext } : null, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
     gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }, KF.rise.ext ? { ext: KF.rise.ext } : null));
     gBit = helixGeometry(Object.assign({}, base, KF.bitShape, { turns: KF.bitTurns, segTurn: low ? 56 : 96, segR: low ? 14 : 16, capSeg: low ? 4 : 6, rungLenSeg: low ? 2 : 3 }));
   };
