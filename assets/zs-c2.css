@@ -375,7 +375,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
 .c2-proc-bg{position:relative;margin-top:36px;overflow:hidden}
 .c2-proc-bg picture{display:block}
 .c2-proc-bg img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.c2-proc-sh,.c2-proc-dk{display:none}
+.c2-proc-sh{display:none}
 .c2-proc-in{position:relative;z-index:2;margin-top:36px}
 .c2-tlw{position:relative;margin-top:44px}
 .c2-track{display:none}
@@ -738,14 +738,18 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-xcopy .c2-acts{margin-top:calc(22 * var(--k))}
   html.c2-js .c2-xstill{display:none}
   html.c2-js .c2-scene{display:block;position:absolute;z-index:0;isolation:isolate;left:calc(var(--ox) + 456 * var(--k));top:calc(var(--oy) + 72 * var(--k));width:calc(728 * var(--k));height:calc(828 * var(--k));
-    perspective:calc(2400 * var(--k));perspective-origin:50% 45%;pointer-events:none}
-  html.c2-js .c2-rig{position:absolute;left:0;top:calc(186 * var(--k));width:100%;height:calc(455 * var(--k));transform-style:preserve-3d;
+    pointer-events:none}
+  /* the rig holds the lens (the same eye point as before: 45% down the scene); each layer carries the whole pose itself, so the
+     four layers are plain 3D layers drawn in page order (no preserve-3d sorting, which costs a render pass per layer per frame) */
+  html.c2-js .c2-rig{position:absolute;left:0;top:calc(186 * var(--k));width:100%;height:calc(455 * var(--k));
+    perspective:calc(2400 * var(--k));perspective-origin:50% calc(186.6 * var(--k))}
+  html.c2-js .c2-ly{position:absolute;inset:0;border-radius:calc(12 * var(--k));overflow:hidden;
     transform:translate3d(0,calc(110 * var(--k)),0) rotateX(56deg) rotateZ(-30deg) scale(.76)}
-  html.c2-js .c2-ly{position:absolute;inset:0;border-radius:calc(12 * var(--k));overflow:hidden}
+  html.c2-js .c2-go .c2-ly{will-change:transform}
   html.c2-js .c2-ly img{display:block;width:100%;height:100%;object-fit:cover}
-  html.c2-js .c2-ly[data-i="1"]{transform:translate3d(0,0,calc(118 * var(--k)))}
-  html.c2-js .c2-ly[data-i="2"]{transform:translate3d(0,0,calc(236 * var(--k)))}
-  html.c2-js .c2-ly[data-i="3"]{transform:translate3d(0,0,calc(354 * var(--k)))}
+  html.c2-js .c2-ly[data-i="1"]{transform:translate3d(0,calc(110 * var(--k)),0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0,0,calc(118 * var(--k)))}
+  html.c2-js .c2-ly[data-i="2"]{transform:translate3d(0,calc(110 * var(--k)),0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0,0,calc(236 * var(--k)))}
+  html.c2-js .c2-ly[data-i="3"]{transform:translate3d(0,calc(110 * var(--k)),0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0,0,calc(354 * var(--k)))}
   html.c2-js .c2-plate{position:absolute;inset:0;border-radius:inherit;background:rgba(150,175,255,.04);box-shadow:inset 0 0 0 1px rgba(169,188,255,.42);pointer-events:none}
   html.c2-js .c2-ly[data-i="0"] .c2-plate{background:none}
   html.c2-js .c2-pt{position:absolute;right:0;top:0;width:0;height:0}
@@ -822,11 +826,12 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-proc-hd{grid-row:1;grid-column:1;padding-top:calc(var(--navh) + 16vh)}
   html.c2-js .c2-proc-bg{grid-row:1 / span 2;grid-column:1;position:sticky;top:0;height:calc(var(--vh,1vh) * 100);margin:0;align-self:start}
   html.c2-js .c2-proc-bg picture,html.c2-js .c2-proc-bg img{width:100%;height:100%}
-  html.c2-js .c2-proc-bg img{aspect-ratio:auto;object-fit:cover;transform:scale(1.08)}
+  html.c2-js .c2-proc-bg img{aspect-ratio:auto;object-fit:cover}
   html.c2-js .c2-proc-sh{display:block;position:absolute;inset:0;background:linear-gradient(to bottom,rgba(3,5,12,.78) 0%,rgba(3,5,12,.1) 36%,rgba(3,5,12,0) 45%,rgba(3,5,12,.84) 75%,#03050c 100%)}
-  /* a navy curtain that rises with the steps, so they never sit on the bright light trails (moved by transform only) */
-  html.c2-js .c2-proc-dk{display:block;position:absolute;left:0;right:0;top:0;height:calc(var(--vh,1vh) * 160);pointer-events:none;
-    background:linear-gradient(to bottom,rgba(3,5,12,0) 0%,rgba(3,5,12,.82) 22%,#03050c 40%);transform:translate3d(0,calc(var(--vh,1vh) * 100),0)}
+  /* a navy curtain that rises with the steps, so they never sit on the bright light trails: it is part of the scrolling page
+     (a grid item behind the steps, its clear edge 36% of a screen above the lede), so nothing moves it and it costs no layer */
+  html.c2-js .c2-proc::after{content:"";grid-row:2;grid-column:1;position:relative;z-index:1;margin-top:calc(var(--vh,1vh) * -8);pointer-events:none;
+    background:linear-gradient(to bottom,rgba(3,5,12,0) 0,rgba(3,5,12,.82) calc(var(--vh,1vh) * 35.2),#03050c calc(var(--vh,1vh) * 64))}
   html.c2-js .c2-proc-in{grid-row:2;grid-column:1;margin-top:28vh;padding-bottom:6vh}
   html.c2-js .c2-price-s{padding-top:24px}
   html.c2-js .c2-band-p .c2-bimg::after{background:linear-gradient(180deg,var(--c2-ink) 0%,rgba(3,5,12,0) 12%,rgba(3,5,12,0) 78%,var(--c2-ink) 100%)}

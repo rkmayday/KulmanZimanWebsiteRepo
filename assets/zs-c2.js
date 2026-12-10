@@ -132,9 +132,11 @@
       this.pin = $('.c2-pin', el); this.rig = $('.c2-rig', el); this.ly = $$('.c2-ly', el); this.pl = $$('.c2-plate', el);
       this.pt = $$('.c2-pt', el); this.lead = $$('.c2-lead', el); this.leg = $$('.c2-legend li', el); this.rf = $('.c2-rigf', el);
     },
+    // each layer carries the whole pose itself (no preserve-3d on the rig): four flat 3D layers drawn in page order are far
+    // cheaper than a 3D-sorted scene, which costs one extra render pass per layer on every frame
     pose(e) {
-      tf(this.rig, `translate3d(0,${r2(kx(110) * e)}px,0) rotateX(${(56 * e).toFixed(3)}deg) rotateZ(${(-30 * e).toFixed(3)}deg) scale(${(1 - 0.24 * e).toFixed(4)})`);
-      this.ly.forEach((l, i) => tf(l, `translate3d(0,0,${r2(kx(118) * i * e)}px)`));
+      const base = `translate3d(0,${r2(kx(110) * e)}px,0) rotateX(${(56 * e).toFixed(3)}deg) rotateZ(${(-30 * e).toFixed(3)}deg) scale(${(1 - 0.24 * e).toFixed(4)})`;
+      this.ly.forEach((l, i) => tf(l, `${base} translate3d(0,0,${r2(kx(118) * i * e)}px)`));
     },
     measure() {
       if (!fx || !this.rig) return;
@@ -162,7 +164,10 @@
       for (const ld of this.lead) tf(ld, `scaleX(${lr.toFixed(4)})`);
       const e = 1 - io3(seg(u, 0.15, 1.1));
       this.pose(e);
-      for (const p of this.pl) op(p, e);
+      // the plates' edges fade out in four steps over the last part of the assembly: each step repaints the layers once,
+      // where a per-frame fade repainted all four every frame (and a CSS fade would split each layer in two)
+      const pv = Math.ceil(Math.min(1, e / 0.3) * 4) / 4;
+      for (const p of this.pl) op(p, pv);
       op(this.rf, seg(u, 1.1, 1.2));
       if (this.ysA) { const g = io3(seg(u, 0.8, 1.15)); this.leg.forEach((li, i) => tf(li, `translate3d(0,${r2(lerp(this.ysA[i], this.ysB[i], g))}px,0)`)); }
     }
@@ -208,13 +213,19 @@
       const n = this.fw.length, W = [1];
       const dt = this.snap || !this.t ? 1e9 : Math.min(34, now - this.t), mx = dt / CHG;
       this.t = now; this.snap = false;
+      // They also play strictly one after another: going forward a change waits until the one before it has finished, going
+      // back it waits until the one after it is undone, so a fast jump plays 1, 2, 3 in turn instead of blurring them together
       let more = false;
-      for (let k = 1; k < n; k++) {
-        const g = seg(u, WIPE[k - 1][0], WIPE[k - 1][1]), q = this.q[k - 1];
-        const v = this.q[k - 1] = Math.abs(g - q) <= mx ? g : q + Math.sign(g - q) * mx;
-        if (v !== g) more = true;
-        W.push(sine(v));
+      const tg = []; for (let k = 1; k < n; k++) tg.push(seg(u, WIPE[k - 1][0], WIPE[k - 1][1]));
+      for (let k = n - 1; k >= 1; k--) {
+        const q = this.q[k - 1], g = tg[k - 1];
+        if (g < q && (k === n - 1 || this.q[k] <= 0)) this.q[k - 1] = q - g <= mx ? g : q - mx;
       }
+      for (let k = 1; k < n; k++) {
+        const q = this.q[k - 1], g = tg[k - 1];
+        if (g > q && (k === 1 || this.q[k - 2] >= 1)) this.q[k - 1] = g - q <= mx ? g : q + mx;
+      }
+      for (let k = 1; k < n; k++) { const v = this.q[k - 1]; if (v !== tg[k - 1]) more = true; W.push(sine(v)); }
       let idx = 0, eo = 0, ep = 0;
       for (let k = 0; k < n; k++) {
         const p = W[k], f = this.fw[k], last = k === n - 1;
@@ -276,23 +287,19 @@
     }
   });
 
-  // P6 How it works: the photo settles while the steps scroll over it; a beam joins the three rounds
+  // P6 How it works: the photo holds still (one static picture, painted once) while the steps scroll over it; a beam joins the three rounds
   scene('.c2-proc', {
     lo: -1.2, hi: 3,
-    init() { this.img = $('.c2-proc-bg img', this.el); this.row = $('.c2-steps', this.el); this.lede = $('.c2-proc-in .c2-lede', this.el); this.beam = $('.c2-beam', this.el); this.mk = $$('.c2-mk', this.el); this.dk = $('.c2-proc-dk', this.el); },
+    init() { this.row = $('.c2-steps', this.el); this.beam = $('.c2-beam', this.el); this.mk = $$('.c2-mk', this.el); },
     measure() {
       this.hi = this.h / VH + 0.2;
       const off = el => (el ? el.getBoundingClientRect().top + scrollY - this.top : 0);
-      this.rowOff = off(this.row); this.ledeOff = off(this.lede); this.drawn = NaN;
+      this.rowOff = off(this.row); this.drawn = NaN;
     },
     render(u) {
-      tf(this.img, `scale(${(1.08 - 0.08 * seg(u, -1, 1.2)).toFixed(4)})`);
       const b = clamp((0.85 * VH - this.rowOff + u * VH) / (0.45 * VH));
       tf(this.beam, `scaleX(${b.toFixed(4)})`);
       this.mk.forEach((m, i) => cls(m, 'on', b >= [0.001, 0.5, 0.999][i]));
-      // the curtain's clear edge stays 36% of a screen above the lede (the lede's top on screen is ledeOff - u * VH), so the lede
-      // always sits on at least 80% navy and the steps below it on solid navy
-      tf(this.dk, `translate3d(0,${r2(clamp(this.ledeOff - u * VH - 0.36 * VH, -0.6 * VH, VH))}px,0)`);
     }
   });
 

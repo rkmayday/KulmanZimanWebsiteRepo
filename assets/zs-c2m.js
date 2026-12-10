@@ -14,6 +14,8 @@
   const $ = (s, c = M) => c.querySelector(s), $$ = (s, c = M) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
   const tf = (el, s) => { if (el && el.__t !== s) { el.__t = s; el.style.transform = s; } };
+  // a progress bar is only rewritten once it has moved by more than 0.002 (or reached an end), so a scroll frame usually writes nothing
+  const bar1 = (el, v, fn) => { if (!el) return; const l = el.__v; if (l === undefined || Math.abs(v - l) > 0.002 || ((v === 0 || v === 1) && v !== l)) { el.__v = v; tf(el, `${fn}(${v.toFixed(4)})`); } };
   const cls = (el, c, on) => { if (el && el.__c !== on) { el.__c = on; el.classList.toggle(c, on); } };
   const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} };
   let on = false, started = false;
@@ -77,13 +79,13 @@
         st.push(clamp(1 - (nx - stick) / (VH * 0.55)));
       }
     }
-    tf(bar, `scaleX(${clamp(y / Math.max(1, docH - VH)).toFixed(4)})`);
+    bar1(bar, clamp(y / Math.max(1, docH - VH)), 'scaleX');
     if (wpar && y < openB) tf(wpar, `translate3d(0,${(y * 0.14).toFixed(1)}px,0)`);
     if (build) {
       const p = clamp((y - bTop) / bRun), inR = y + VH > bTop && y < bTop + bRun + VH;
       if (inR || bIn) {
         bIn = inR;
-        tf(sbar, `scaleY(${p.toFixed(4)})`);
+        bar1(sbar, p, 'scaleY');
         const s = Math.min(4, Math.floor(p * 5.0001));
         if (s !== bStep) {
           bStep = s; build.dataset.step = s;

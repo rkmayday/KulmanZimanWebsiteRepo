@@ -119,7 +119,9 @@ body.c2 .c2m[hidden]{display:block}
 .c2m-strip[data-s="1"] img{top:calc(var(--ph) * -.15)}
 .c2m-strip[data-s="2"] img{top:calc(var(--ph) * -.64)}
 /* step 3: motion */
-.c2m-rip{position:absolute;left:50%;top:32%;width:0;height:0;z-index:2;pointer-events:none}
+/* the ripples sit on the phone, outside the screen's rounded clip (a moving layer inside that clip costs a render pass every
+   frame); they never grow wider than the screen, so nothing needs clipping */
+.c2m-rip{position:absolute;left:50%;top:calc(6px + var(--ph) * .32);width:0;height:0;z-index:2;pointer-events:none}
 .c2m-rip i{position:absolute;left:calc(var(--pw) * -.45);top:calc(var(--pw) * -.45);width:calc(var(--pw) * .9);height:calc(var(--pw) * .9);border-radius:50%;
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 0 14px rgba(169,188,255,.5);opacity:0;transform:scale(.2)}
 /* step 4: live */
@@ -145,11 +147,12 @@ body.c2 .c2m[hidden]{display:block}
 .c2m-hold{margin:16px 0 0;text-align:center;color:var(--c2-fg-3)}
 /* the states (data-step on .c2m-build, set by zs-c2m.js; without JS the finished page shows) */
 .c2m-build[data-step] .c2m-grid i{transform:scaleY(1)}
-.c2m-build[data-step="0"] .c2m-caret{animation:c2m-blink 1.05s steps(1) infinite}
+/* the caret and the ripples play a few times, then rest: an endless animation makes the page restyle on every scroll frame */
+.c2m-build[data-step="0"] .c2m-caret{animation:c2m-blink 1.05s steps(1) 4 both}
 .c2m-build:is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"]) .c2m-wire i{opacity:1;transform:none}
 .c2m-build:is([data-step="2"],[data-step="3"],[data-step="4"]) .c2m-grid{opacity:0}
 html:not(.c2-js) .c2m-strip,.c2m-build:is([data-step="2"],[data-step="3"],[data-step="4"]) .c2m-strip{opacity:1;transform:none}
-.c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i{animation:c2m-rip 2.6s var(--e-out) infinite}
+.c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i{animation:c2m-rip 2.6s var(--e-out) 3}
 .c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i + i{animation-delay:1.3s}
 .c2m-build[data-step="4"] .c2m-live{opacity:1;transform:none}
 .c2m-build[data-step="4"] .c2m-phone::after{opacity:1}
@@ -163,8 +166,8 @@ html:not(.c2-js) .c2m-strip,.c2m-build:is([data-step="2"],[data-step="3"],[data-
 .c2m-build.c2m-apart .c2m-strip[data-s="1"]{transform:translate3d(5%,0,0) rotate(2deg) scale(.9);opacity:.95}
 .c2m-build.c2m-apart .c2m-strip[data-s="2"]{transform:translate3d(-4%,10%,0) rotate(-2deg) scale(.9);opacity:.95}
 .c2m-build.c2m-apart .c2m-live{opacity:0}
-@keyframes c2m-blink{0%{opacity:1}50%{opacity:0}}
-@keyframes c2m-rip{0%{opacity:0;transform:scale(.2)}15%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+@keyframes c2m-blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes c2m-rip{0%{opacity:0;transform:scale(.2)}15%{opacity:.9}100%{opacity:0;transform:scale(1.05)}}
 
 /* ---------- 02 packages: a page stepper, a wallet of three passes, each printing its build ticket ---------- */
 .c2m-pk{padding-top:64px}
@@ -196,7 +199,9 @@ html:not(.c2-js) .c2m-pass{position:relative}
 .c2m-rec{margin-left:auto;padding:5px 9px;border-radius:99px;background:var(--c2-blue);color:#fff!important;font-style:normal;font-size:10.5px!important;white-space:nowrap}
 .c2m-phl .c2-mono{white-space:nowrap}
 @media (max-width:379px){.c2m-rec{display:none}}
-.c2m-pp{font:800 26px/1 var(--c2-disp);font-stretch:125%;font-variant-numeric:tabular-nums;color:#fff}
+@media (max-width:360px){.c2m-ph{column-gap:14px;padding:0 18px}.c2m-phl b{font-size:19px}.c2m-pp{font-size:22px}}
+.c2m-pp{align-self:flex-end;margin-bottom:17.5px;font:800 26px/1 var(--c2-disp);font-stretch:125%;font-variant-numeric:tabular-nums;color:#fff}
+@media (max-width:360px){.c2m-pp{margin-bottom:18.7px}}
 .c2m-pd{padding:0 20px 20px}
 .c2m-pl{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--c2-fg-2)}
 .c2m-rcw{overflow:hidden;margin:0 -6px;padding:0 6px 8px}
@@ -213,9 +218,14 @@ html:not(.c2-js) .c2m-pass{position:relative}
 .c2m-ck{width:14px;height:14px;fill:none;stroke:#2a4fc4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
 .c2m-tot{margin-top:6px;padding-top:10px;border-top:1px dashed rgba(10,20,51,.35)}
 .c2m-tot dt,.c2m-tot dd{font-weight:600;font-size:13px}
-.c2m-ex{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin:10px 0 12px}
+/* the links keep a 44px tap height; their text starts on the label's left edge whenever a row wraps */
+.c2m-ex{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin:10px 0 12px 0}
 .c2m-ex .c2-mono{margin-right:6px;color:var(--c2-fg-3)}
 .c2m-ex a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--c2-fg);font-size:15px;text-underline-offset:4px}
+@media (max-width:374px){
+  .c2m-ex{margin-left:-8px}
+  .c2m-ex .c2-mono{flex:0 0 100%;margin:0 0 -6px;padding-left:8px}
+}
 .c2m-pd .btn{width:100%}
 .c2m-tip{margin:12px 0 0;text-align:center;color:var(--c2-fg-3)}
 .c2m-inc{margin-top:22px;border-radius:18px;background:var(--c2-ink-2);box-shadow:inset 0 0 0 1px var(--c2-line)}
@@ -236,10 +246,12 @@ html:not(.c2-js) .c2m-pass{position:relative}
 .c2m-care b span{font:600 15px/1.25 var(--d);color:var(--c2-lb);white-space:nowrap}
 .c2m-carel{font-size:14px;line-height:1.5;color:var(--c2-fg-2)}
 .c2m-carego{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:600;font-size:15px}
-.c2m-guar .zh-guar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
-.c2m-guar .zh-guar span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;font-size:13px;color:var(--c2-fg-2);
+body.c2 .c2m-guar .zh-guar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+body.c2 .c2m-guar .zh-guar span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;font-size:13px;color:var(--c2-fg-2);
   background:rgba(42,79,196,.14);box-shadow:inset 0 0 0 1px var(--c2-line)}
-.c2m-guar .zh-guar span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c2-logo)}
+/* a plain dot in the flow of the pill: it must undo the desktop tick it inherits (absolute, two borders, rotated), so these
+   rules carry body.c2 to outrank the desktop ones (body.c2 .zh-guar ...) */
+body.c2 .c2m-guar .zh-guar span::before{content:"";position:static;flex:none;width:6px;height:6px;border:0;border-radius:50%;background:var(--c2-logo);transform:none}
 
 /* ---------- 03 the lineup: a scroll index, the row at mid-screen lights up and its demo shows in the slot ---------- */
 .c2m-ix{padding-top:88px}
@@ -250,10 +262,9 @@ html:not(.c2-js) .c2m-pass{position:relative}
 .c2m-ixa{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-areas:"n b" ". i";align-items:baseline;column-gap:6px;min-height:60px;padding:10px 0;
   border-bottom:1px solid var(--c2-line);color:var(--c2-fg-2);text-decoration:none}
 .c2m-ixn{grid-area:n;color:var(--c2-fg-3)}
-.c2m-ixa b{grid-area:b;display:block;font:700 clamp(19px,5.6vw,24px)/1.15 var(--c2-disp);font-stretch:125%;color:var(--c2-fg-3);
-  transform-origin:0 50%;transition:transform .45s var(--e-sp)}
+.c2m-ixa b{grid-area:b;display:block;font:700 clamp(19px,5.6vw,24px)/1.15 var(--c2-disp);font-stretch:125%;color:var(--c2-fg-3)}
 .c2m-ixi{grid-area:i;font-size:13px;color:var(--c2-fg-3)}
-.c2m-ixa.on b{color:#fff;transform:translate3d(6px,0,0)}
+.c2m-ixa.on b{color:#fff}
 .c2m-ixa.on .c2m-ixn{color:var(--c2-lb)}
 .c2m-slotc{position:relative}
 .c2m-slot{position:sticky;top:calc(50svh + var(--nav) / 2 - clamp(92px,28vw,128px) * .851);width:100%;aspect-ratio:360/613;border-radius:14px;overflow:hidden;
@@ -352,8 +363,6 @@ html:not(.c2-js) .c2m-fin .c2m-l{transform:none}
   .c2m-pass{transition:opacity .3s}
   .c2m-rc{transform:none!important;transition:none}
   .c2m-odc{transition:none}
-  .c2m-ixa b{transition:none}
-  .c2m-ixa.on b{transform:none}
   .c2m-cin{transform:none!important}
   .c2m-dock{transition:opacity .3s;opacity:0;transform:none;visibility:hidden}
   .c2m-dock.on{opacity:1;visibility:visible}
