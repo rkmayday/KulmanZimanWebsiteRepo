@@ -272,7 +272,7 @@ body.c3 .stp-card .go { font-weight: 500; color: var(--c3-ink); }
 body.c3 .stp-card.best { background: #0a1433; color: #fff; box-shadow: 0 22px 44px -24px rgba(10, 20, 51, .75); }
 body.c3 .stp-card.best small, body.c3 .stp-card.best .ln { color: rgba(255, 255, 255, .74); }
 body.c3 .stp-card.best .go { color: #fff; }
-body.c3 .stp-card em { top: -11px; right: 18px; padding: 6px 11px; border-radius: 999px; background: #2a4fc4; color: #fff; box-shadow: none; font: 500 10.5px/1 var(--c3-mono); letter-spacing: .1em !important; }
+body.c3 .stp-card em { top: -11px; right: 18px; padding: 6px 11px; border-radius: 999px; background: #2a4fc4; color: #fff; box-shadow: none; font: 500 11px/1 var(--c3-mono); letter-spacing: .1em !important; }
 @media (hover: hover) {
   body.c3 .stp-card:hover { background: #fff; box-shadow: 0 0 0 1.5px #0a1433, 0 24px 44px -26px rgba(10, 20, 51, .5); }
   body.c3 .stp-card.best:hover { background: #12235a; box-shadow: 0 26px 50px -24px rgba(10, 20, 51, .8); }
@@ -283,6 +283,32 @@ body.c3 .stp-add b { font-weight: 500; }
 body.c3 .stp-add .ln, body.c3 .stp-add .pr i { color: var(--c3-ink2); }
 body.c3 .stp-add .pr { font-weight: 400; }
 @media (hover: hover) { body.c3 .stp-add:hover { background: #fff; box-shadow: 0 0 0 1.5px #0a1433; } }
+
+/* the order form before checkout (build.py adds it to the page, zs-order.js runs it): light, like the popup */
+body.c3 #order-modal { background: rgba(10, 20, 51, .32); color: var(--c3-ink); }
+body.c3 #order-modal .pm-box { background: #f3f4f7; box-shadow: 0 0 0 1px var(--c3-line), 0 60px 120px -40px rgba(10, 20, 51, .55); }
+body.c3 #order-modal .pm-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #0a1433; font: 300 26px/1 var(--c3-sans); background: transparent; box-shadow: inset 0 0 0 1.5px rgba(10, 20, 51, .22); }
+body.c3 #order-modal .eyebrow { font: 500 12px/1 var(--c3-mono); letter-spacing: .1em !important; color: var(--c3-lab); }
+body.c3 #order-modal h2 { font: 400 clamp(28px, 3.4vw, 38px)/1.12 var(--c3-sans); color: var(--c3-ink); }
+body.c3 #order-modal .pm-lede, body.c3 #order-modal small, body.c3 #order-modal .brief-done { color: var(--c3-ink2); }
+body.c3 #order-modal .pm-lede b, body.c3 #order-modal .om-skip b { color: var(--c3-ink); font-weight: 500; }
+body.c3 #order-modal .om-skip { color: var(--c3-ink2); background: #fff; box-shadow: 0 0 0 1px var(--c3-line); }
+body.c3 #order-modal .om-skip em { color: #1d3a8f; font-weight: 500; }
+body.c3 #order-modal label { font: 500 14px/1.3 var(--c3-sans); color: var(--c3-ink); }
+body.c3 #order-modal label:focus-within { color: #1d3a8f; }
+body.c3 #order-modal input, body.c3 #order-modal textarea { color: var(--c3-ink); font: 400 16px var(--c3-sans); background: #fff; box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .16); }
+body.c3 #order-modal input::placeholder, body.c3 #order-modal textarea::placeholder { color: rgba(18, 35, 90, .45); }
+body.c3 #order-modal input:focus, body.c3 #order-modal textarea:focus { box-shadow: inset 0 0 0 1.5px #2a4fc4, 0 0 0 4px rgba(42, 79, 196, .16); }
+body.c3 #order-modal button[type=submit] { height: 52px; color: #fff; font: 500 15px var(--c3-sans); background: #0a1433; }
+body.c3 #order-modal .brief-done { display: grid; gap: 6px; padding: 18px 2px 4px; }
+body.c3 #order-modal .brief-done b { font: 500 21px/1.2 var(--c3-sans); color: var(--c3-ink); }
+body.c3 #order-modal .brief-done .btn { justify-self: start; margin-top: 8px; height: 46px; padding: 0 22px; border-radius: 999px; color: var(--c3-ink); font: 500 15px var(--c3-sans); background: transparent; box-shadow: inset 0 0 0 1.5px #0a1433; }
+@media (hover: hover) {
+  body.c3 #order-modal .pm-x:hover { background: rgba(10, 20, 51, .08); }
+  body.c3 #order-modal .om-skip:hover { background: #fff; box-shadow: 0 0 0 1.5px #0a1433; }
+  body.c3 #order-modal input:hover, body.c3 #order-modal textarea:hover { box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .34); }
+  body.c3 #order-modal button[type=submit]:hover { background: #12235a; box-shadow: 0 14px 30px -14px rgba(10, 20, 51, .7); }
+}
 
 /* footer */
 body.c3 footer.zf { position: relative; z-index: 2; background: #e4e5e9; border-top: 1px solid var(--c3-line); color: var(--c3-ink2); }

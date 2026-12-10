@@ -302,7 +302,8 @@
     let RB = null, RISE = [0, 0];
     const riseBase = () => {
       const W = wide();
-      return { r: W ? Math.min(vh * .135, vw * .085) : vw * .25, x: vw * .5, rz: W ? .1 : .08, rx: W ? .2 : .18 };
+      // big and close like Garri's (about 40% of a computer screen's width; on a phone a little wider than the screen)
+      return { r: W ? Math.min(vh * .24, vw * .15) : vw * .4, x: vw * .5, rz: W ? .1 : .08, rx: W ? .2 : .18 };
     };
     function poseRise(q) {
       const ppu = vh / worldH(0);
