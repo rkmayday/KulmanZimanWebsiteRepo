@@ -294,7 +294,7 @@
 
   // ---------------------------------------------------------------------------------------------- calm: the sticky Get started bar
   const sbar = $('.c1-bar'); let past = false; const near = new Map();
-  const barUpd = () => sbar && sbar.classList.toggle('show', !desk && past && ![...near.values()].some(Boolean));
+  const barUpd = () => sbar && sbar.classList.toggle('c1-up', !desk && past && ![...near.values()].some(Boolean));
   if (sbar && 'IntersectionObserver' in window) {
     const acts = $('.c1-hero-acts');
     if (acts) new IntersectionObserver(es => { const e = es[es.length - 1]; past = !e.isIntersecting && e.boundingClientRect.bottom < 0; barUpd(); }).observe(acts);
