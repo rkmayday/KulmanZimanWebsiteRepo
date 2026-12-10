@@ -388,12 +388,13 @@ export function start(X) {
     const P = KF.rise;
     RZ.R = touch && vw >= 768 ? Math.min(P.R, Math.min(vw * .4, vh * .2) / vh) : P.R;
     RZ.th = P.lean * DEG;
+    const asp = vw / vh, A = KF.hero.act;
+    HN = clamp((1.2 - asp) / .6, 0, 1);
     const h = gRise.userData.len * RZ.R / 2, hs = h * Math.sin(RZ.th), hc = h * Math.cos(RZ.th);
     const kt = CZ / (CZ - hs), kb = CZ / (CZ + hs);   // perspective at the top end (nearer) and the bottom end
     RZ.y0 = (-.5 - P.in0) / kt - hc;                  // top end just below the screen at q 0
-    RZ.v = (.5 + P.out1) / kb + hc - RZ.y0;           // bottom end just above it at q 1
-    const asp = vw / vh, A = KF.hero.act;
-    HN = clamp((1.2 - asp) / .6, 0, 1);
+    // bottom end just above it at q 1 (a phone's crop: Garri's phone rise leaves a little later, out1M)
+    RZ.v = (.5 + mix(P.out1, P.out1M != null ? P.out1M : P.out1, HN)) / kb + hc - RZ.y0;
     LACT = clamp(mix(A[0], A[1], (asp - .587) / (1.6 - .587)), A[0], A[1]);
   }
   function poseRise(q, t) {
