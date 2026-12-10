@@ -14,7 +14,7 @@
 <script>/* concept 1: desktop mode (the scroll scenes) only on a wide window with a mouse and no reduced motion; everyone else gets the calm version */
 (function(){var h=document.documentElement,q=function(s){return matchMedia(s).matches};h.classList.add(!q('(prefers-reduced-motion: reduce)')&&q('(min-width:1100px) and (hover:hover) and (pointer:fine)')?'c1-desk':'c1-calm')})();</script>
 <link rel="preload" as="image" href="{{ASSETS}}c1/f46-plate-2400.webp" media="(min-width:1100px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)">
-<link rel="preload" as="image" href="{{ASSETS}}c1/m/f46-1170.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="{{ASSETS}}c1/m/f46-1170.webp" imagesrcset="{{ASSETS}}c1/m/f46-780.webp 780w, {{ASSETS}}c1/m/f46-1170.webp 1170w" imagesizes="(min-width:600px) 560px, 100vw" media="(max-width:899px)">
 <!-- Photos (Unsplash License, no credit required): corridor Paul Hanaoka, keyboard Christian Lue, cables Scott Rodgerson,
      highway Oscar McGlone, office block K. K. Yam Amot, tower Oskar Kadaksoo. Every other picture is one of our own demo sites. -->
 </head>
@@ -52,18 +52,18 @@
         <a class="c1-tile" href="{{HOME}}samples/afterglow" style="grid-area:6/5;--fd:33.5s;--fo:-14.6s" aria-label="Afterglow demo site: Starter, car detailing"><img data-src="{{ASSETS}}c1/wall/afterglow-400.webp" data-srcset="{{ASSETS}}c1/wall/afterglow-400.webp 400w, {{ASSETS}}c1/wall/afterglow-640.webp 640w" sizes="(min-width:1700px) 270px, 200px" alt="" width="400" height="750"><span class="c1-tl"><span><b>STR-05</b> Afterglow</span><i aria-hidden="true">↗</i></span></a>
         <a class="c1-tile" href="{{HOME}}samples/ironpath" style="grid-area:6/6;--fd:36s;--fo:-18.3s" aria-label="Ironpath demo site: Starter, strength gym"><img data-src="{{ASSETS}}c1/wall/ironpath-400.webp" data-srcset="{{ASSETS}}c1/wall/ironpath-400.webp 400w, {{ASSETS}}c1/wall/ironpath-640.webp 640w" sizes="(min-width:1700px) 270px, 200px" alt="" width="400" height="750"><span class="c1-tl"><span><b>STR-06</b> Ironpath</span><i aria-hidden="true">↗</i></span></a>
         <a class="c1-tile" href="{{HOME}}samples/deduction" style="grid-area:6/7;--fd:26s;--fo:-22.0s" aria-label="Facet demo site: Starter, coding school"><img data-src="{{ASSETS}}c1/wall/deduction-400.webp" data-srcset="{{ASSETS}}c1/wall/deduction-400.webp 400w, {{ASSETS}}c1/wall/deduction-640.webp 640w" sizes="(min-width:1700px) 270px, 200px" alt="" width="400" height="750"><span class="c1-tl"><span><b>STR-07</b> Facet</span><i aria-hidden="true">↗</i></span></a>
-        <a class="c1-tile c1-yours" href="{{P:get-started}}" data-start style="grid-area:5/7"><span class="c1-tl"><span><i class="c1-dot" aria-hidden="true"></i><b>22</b> Your site</span></span><span class="c1-yours-t">Your site, next on the wall.</span><span class="c1-yours-go">Start your site →</span></a>
+        <a class="c1-tile c1-yours" href="{{S:zs-pricing}}" data-start style="grid-area:5/7"><span class="c1-tl"><span><i class="c1-dot" aria-hidden="true"></i><b>22</b> Your site</span></span><span class="c1-yours-t">Your site, next on the wall.</span><span class="c1-yours-go">Start your site →</span></a>
         <div class="c1-md c1-panel c1-ticks">
           <div class="c1-md-row"><p class="c1-lab">Main display · <b>Ziman Sites</b></p><p class="c1-lab">Custom websites, built to order</p></div>
           <h1 class="c1-h1"><span>Built by hand.</span> <span>Launched <em>on time.</em></span></h1>
           <p class="c1-lede">Custom, hand-built, animated websites for businesses. No templates. From $284, paid once.</p>
-          <div class="c1-acts"><a class="c1-btn" href="{{P:get-started}}" data-start>Start your site</a><a class="c1-btn ghost" href="#work">See the work</a></div>
+          <div class="c1-acts"><a class="c1-btn" href="{{S:zs-pricing}}" data-start>Start your site</a><a class="c1-btn ghost" href="#work">See the work</a></div>
           <ul class="c1-status"><li class="c1-lab">On time or a full refund</li><li class="c1-lab">Three rounds of refinement</li><li class="c1-lab">Paid once</li></ul>
         </div>
       </div>
       <p class="c1-lab c1-legend"><span><b>PRM</b> Premium $994</span><span><b>PRO</b> Professional $568</span><span><b>STR</b> Starter $284</span></p>
     </div>
-    <div class="c1-plate" aria-hidden="true"><img data-src="{{ASSETS}}c1/f46-plate-2400.webp" data-srcset="{{ASSETS}}c1/f46-plate-1600.webp 1600w, {{ASSETS}}c1/f46-plate-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1823"></div>
+    <div class="c1-plate" aria-hidden="true"><img data-src="{{ASSETS}}c1/f46-plate-2400.webp" alt="" width="2400" height="1823"></div>
     <div class="c1-hud" aria-hidden="true">
       <i class="c1-br c1-br-tl"></i><i class="c1-br c1-br-tr"></i><i class="c1-br c1-br-bl"></i><i class="c1-br c1-br-br"></i>
       <p class="c1-lab c1-hud-tl">ZS · Mission control · Local <b data-c1="clock">00:00:00</b></p>
@@ -82,7 +82,7 @@
       <p class="c1-lab c1-hudrow"><span>ZS · Mission control</span><span>Local <b data-c1="clock-hm">00:00</b></span></p>
       <h1 class="c1-h1 c1-h1m"><span>Built by hand.</span> <span>Launched <em>on time.</em></span></h1>
       <p class="c1-lede">Custom, hand-built, animated websites for businesses. No templates. From $284, paid once.</p>
-      <div class="c1-acts c1-hero-acts"><a class="c1-btn" href="{{P:get-started}}" data-start>Start your site</a><a class="c1-btn ghost" href="#work">See the work</a></div>
+      <div class="c1-acts c1-hero-acts"><a class="c1-btn" href="{{S:zs-pricing}}" data-start>Start your site</a><a class="c1-btn ghost" href="#work">See the work</a></div>
     </div>
     <div class="c1-corr">
       <picture><source media="(min-width:900px)" data-srcset="{{ASSETS}}c1/f46-sq-1000.webp 1000w, {{ASSETS}}c1/f46-sq-1600.webp 1600w" sizes="(min-width:1100px) 620px, 50vw"><img class="c1-corr-img" data-src="{{ASSETS}}c1/m/f46-1170.webp" data-srcset="{{ASSETS}}c1/m/f46-780.webp 780w, {{ASSETS}}c1/m/f46-1170.webp 1170w" sizes="(min-width:600px) 560px, 100vw" alt="" width="1170" height="1560"></picture>
@@ -188,7 +188,7 @@
 <!-- 02 · Built by hand -->
 <section id="craft" class="c1-craft">
   <div class="c1-band c1-band-a">
-    <div class="c1-band-img" aria-hidden="true"><picture><source media="(max-width:899px)" data-srcset="{{ASSETS}}c1/m/f25-780.webp 780w, {{ASSETS}}c1/m/f25-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f25-1600.webp" data-srcset="{{ASSETS}}c1/f25-1600.webp 1600w, {{ASSETS}}c1/f25-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" style="object-position:60% 70%"></picture></div>
+    <div class="c1-band-img" aria-hidden="true"><picture><source media="(max-width:599px)" data-srcset="{{ASSETS}}c1/m/f25-780.webp 780w, {{ASSETS}}c1/m/f25-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f25-1600.webp" data-srcset="{{ASSETS}}c1/f25-1600.webp 1600w, {{ASSETS}}c1/f25-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" style="object-position:60% 70%"></picture></div>
     <div class="c1-wrap c1-band-tx">
       <div class="c1-band-hd"><div class="c1-strip"><span class="c1-lab">02 · Built by hand</span><i class="c1-hair" aria-hidden="true"></i><span class="c1-lab">No templates</span></div>
       <h2>Every site starts from a blank page.</h2></div>
@@ -215,7 +215,7 @@
 <!-- 03 · Preflight: what every package includes -->
 <section id="included" class="c1-pre">
   <div class="c1-band c1-band-b">
-    <div class="c1-band-img" aria-hidden="true"><picture><source media="(max-width:899px)" data-srcset="{{ASSETS}}c1/m/f47-780.webp 780w, {{ASSETS}}c1/m/f47-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f47-1600.webp" data-srcset="{{ASSETS}}c1/f47-1600.webp 1600w, {{ASSETS}}c1/f47-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" style="object-position:50% 40%"></picture></div>
+    <div class="c1-band-img" aria-hidden="true"><picture><source media="(max-width:599px)" data-srcset="{{ASSETS}}c1/m/f47-780.webp 780w, {{ASSETS}}c1/m/f47-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f47-1600.webp" data-srcset="{{ASSETS}}c1/f47-1600.webp 1600w, {{ASSETS}}c1/f47-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" style="object-position:50% 40%"></picture></div>
     <div class="c1-wrap c1-band-tx">
       <div class="c1-band-hd"><div class="c1-strip"><span class="c1-lab">03 · Preflight</span><i class="c1-hair" aria-hidden="true"></i><span class="c1-lab">7 / 7 systems go</span></div>
       <h2>Seven systems. Every package.</h2></div>
@@ -241,7 +241,7 @@
 <!-- 04 · Launch sequence: the real process, and your real deadline if you order today -->
 <section id="launch" class="c1-launch">
   <div class="c1-stage c1-lstage">
-    <div class="c1-lbg" aria-hidden="true"><div class="c1-lbg-in"><picture><source media="(max-width:899px)" data-srcset="{{ASSETS}}c1/m/f13-780.webp 780w, {{ASSETS}}c1/m/f13-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f13-1600.webp" data-srcset="{{ASSETS}}c1/f13-1600.webp 1600w, {{ASSETS}}c1/f13-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" style="object-position:50% 65%"></picture></div></div>
+    <div class="c1-lbg" aria-hidden="true"><div class="c1-lbg-in"><picture><source media="(max-width:599px)" data-srcset="{{ASSETS}}c1/m/f13-780.webp 780w, {{ASSETS}}c1/m/f13-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f13-1600.webp" data-srcset="{{ASSETS}}c1/f13-1600.webp 1600w, {{ASSETS}}c1/f13-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" style="object-position:50% 65%"></picture></div></div>
     <div class="c1-wrap c1-lgrid">
       <div class="c1-lhead"><div class="c1-strip"><span class="c1-lab">04 · Launch sequence</span><i class="c1-hair" aria-hidden="true"></i><span class="c1-lab">Order date + 1 month</span></div>
       <h2>Three rounds to get your site exactly right.</h2></div>
@@ -267,7 +267,7 @@
 <!-- 05 · Flight plan: pick a size, pay once -->
 <section id="pricing" class="c1-price">
   <div class="c1-band c1-band-c">
-    <div class="c1-band-img" aria-hidden="true"><picture><source media="(max-width:899px)" data-srcset="{{ASSETS}}c1/m/f11-780.webp 780w, {{ASSETS}}c1/m/f11-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f11-1600.webp" data-srcset="{{ASSETS}}c1/f11-1600.webp 1600w, {{ASSETS}}c1/f11-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" style="object-position:70% 40%"></picture></div>
+    <div class="c1-band-img" aria-hidden="true"><picture><source media="(max-width:599px)" data-srcset="{{ASSETS}}c1/m/f11-780.webp 780w, {{ASSETS}}c1/m/f11-1170.webp 1170w" sizes="100vw"><img class="" data-src="{{ASSETS}}c1/f11-1600.webp" data-srcset="{{ASSETS}}c1/f11-1600.webp 1600w, {{ASSETS}}c1/f11-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" style="object-position:70% 40%"></picture></div>
     <div class="c1-wrap c1-band-tx">
       <div class="c1-band-hd"><div class="c1-strip"><span class="c1-lab">05 · Flight plan</span><i class="c1-hair" aria-hidden="true"></i><span class="c1-lab">Paid once · no monthly build fee</span></div>
       <h2>Pick a size. Pay once.</h2></div>
@@ -283,7 +283,7 @@
       </div>
       <div class="c1-ro c1-panel c1-ticks">
         <div class="c1-ro-hd"><b class="c1-ro-name" data-c1="pk-name">Premium</b><em class="c1-chip c1-fill" data-c1="pk-rec">Recommended</em><span class="c1-lab" data-c1="pk-pages">4–7 pages</span></div>
-        <p class="c1-ro-pr" aria-hidden="true"><span class="c1-cur">$</span><span class="c1-odo" data-c1="odo"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><small class="c1-lab">once</small></p>
+        <p class="c1-ro-pr" aria-hidden="true"><span class="c1-cur">$</span><span class="c1-odo" data-c1="odo"><span><i style="transform:translateY(-900%)">0</i><i style="transform:translateY(-900%)">1</i><i style="transform:translateY(-900%)">2</i><i style="transform:translateY(-900%)">3</i><i style="transform:translateY(-900%)">4</i><i style="transform:translateY(-900%)">5</i><i style="transform:translateY(-900%)">6</i><i style="transform:translateY(-900%)">7</i><i style="transform:translateY(-900%)">8</i><i style="transform:translateY(-900%)">9</i></span><span><i style="transform:translateY(-900%)">0</i><i style="transform:translateY(-900%)">1</i><i style="transform:translateY(-900%)">2</i><i style="transform:translateY(-900%)">3</i><i style="transform:translateY(-900%)">4</i><i style="transform:translateY(-900%)">5</i><i style="transform:translateY(-900%)">6</i><i style="transform:translateY(-900%)">7</i><i style="transform:translateY(-900%)">8</i><i style="transform:translateY(-900%)">9</i></span><span><i style="transform:translateY(-400%)">0</i><i style="transform:translateY(-400%)">1</i><i style="transform:translateY(-400%)">2</i><i style="transform:translateY(-400%)">3</i><i style="transform:translateY(-400%)">4</i><i style="transform:translateY(-400%)">5</i><i style="transform:translateY(-400%)">6</i><i style="transform:translateY(-400%)">7</i><i style="transform:translateY(-400%)">8</i><i style="transform:translateY(-400%)">9</i></span></span><small class="c1-lab">once</small></p>
         <p class="c1-sr" aria-live="polite" data-c1="pk-live">Premium, 994 dollars, paid once</p>
         <a class="c1-btn" data-c1="pk-btn" href="https://whop.com/checkout/plan_kayas42uF3j2w/">Choose Premium · $994</a>
       </div>
@@ -313,18 +313,18 @@
 
 <!-- 07 · Ready for launch -->
 <section id="start" class="c1-end">
-  <div class="c1-end-img" aria-hidden="true"><picture><source media="(max-width:899px)" data-srcset="{{ASSETS}}c1/m/f02-780.webp 780w, {{ASSETS}}c1/m/f02-1170.webp 1170w" sizes="100vw"><img class="c1-end-ph" data-src="{{ASSETS}}c1/f02-1600.webp" data-srcset="{{ASSETS}}c1/f02-1600.webp 1600w, {{ASSETS}}c1/f02-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1601" style="object-position:45% 70%"></picture></div>
+  <div class="c1-end-img" aria-hidden="true"><picture><source media="(max-width:599px)" data-srcset="{{ASSETS}}c1/m/f02-780.webp 780w, {{ASSETS}}c1/m/f02-1170.webp 1170w" sizes="100vw"><img class="c1-end-ph" data-src="{{ASSETS}}c1/f02-1600.webp" data-srcset="{{ASSETS}}c1/f02-1600.webp 1600w, {{ASSETS}}c1/f02-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1601" style="object-position:45% 70%"></picture></div>
   <div class="c1-wrap c1-end-tx">
     <div class="c1-end-hd"><div class="c1-strip"><span class="c1-lab">07 · Ready for launch</span><i class="c1-hair" aria-hidden="true"></i><span class="c1-lab">Local <b data-c1="clock-hm">00:00</b></span></div>
     <h2>Let's build yours.</h2></div>
     <p class="c1-lede">Tell us about your business. We'll take it from there.</p>
-    <div class="c1-acts"><a class="c1-btn" href="{{P:get-started}}" data-start>Get started</a><a class="c1-btn ghost" href="{{S:zs-pricing}}">See pricing</a></div>
+    <div class="c1-acts"><a class="c1-btn" href="{{S:zs-pricing}}" data-start>Get started</a><a class="c1-btn ghost" href="{{S:zs-pricing}}">See pricing</a></div>
     <p class="c1-mail">Or email <a href="mailto:ryder@zimansites.com">ryder@zimansites.com</a></p>
   </div>
 </section>
 </main>
 [[FOOTER]]
-<div class="c1-bar c1-calm-only"><p>From $284, paid once</p><a class="c1-btn" href="{{P:get-started}}" data-start>Get started</a></div>
+<div class="c1-bar c1-calm-only"><p>From $284, paid once</p><a class="c1-btn" href="{{S:zs-pricing}}" data-start>Get started</a></div>
 <script src="{{ASSETS}}smooth.js" defer></script>
 <script src="{{ASSETS}}zs-draft-page.js" defer></script>
 <script src="{{ASSETS}}zs-c1.js" defer></script>
