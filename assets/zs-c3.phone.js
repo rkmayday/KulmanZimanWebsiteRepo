@@ -241,8 +241,9 @@
           for (let i = 0; i < n; i++) {
             // the ink's alpha, not opacity: a text colour is plain paint, while opacity makes every word its own
             // compositing effect that has to be re-layered on each frame
-            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 12) / 12;
-            if (o !== last[i]) { last[i] = o; ws[i].style.color = o >= 1 ? '' : 'rgba(10, 20, 51, ' + o.toFixed(3) + ')'; }
+            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 6) / 6;   // 6 steps of ink: half the restyles of 12
+            // full ink is written out (not cleared), or the faint phone rule on .c3m-wd would win again
+            if (o !== last[i]) { last[i] = o; ws[i].style.color = o >= 1 ? 'var(--c3-ink)' : 'rgba(10, 20, 51, ' + o.toFixed(3) + ')'; }
           }
         },
         r() { ws.forEach(w => { w.style.color = ''; }); last.fill(-1); }
@@ -376,11 +377,14 @@
     const box = $('.c3-pks'); if (!box) return;
     const pks = $$('.zh-pk', box); if (!pks.length) return;
     html.classList.add('c3m-stack');
+    const settle = p => { if (p.__shq) { p.__shq = false; shine(p); } };   // a landed card's sheen, once its rotate settle is over
     pks.forEach((p, i) => {
       p.style.setProperty('--k', i);
       const sh = mk('span', 'c3m-x c3m-pshade'); sh.setAttribute('aria-hidden', 'true'); p.appendChild(sh); p.__sh = sh;
       const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); p.appendChild(gl);
       p.classList.add('c3m-tilt');
+      const done = e => { if (e.target === p && e.propertyName === 'rotate') settle(p); };
+      p.addEventListener('transitionend', done); p.addEventListener('transitioncancel', done);
       const amt = $('.amt', p);
       const tn = amt && [...amt.childNodes].find(c => c.nodeType === 3 && /\d/.test(c.textContent));
       const od = tn && odometer(amt, tn, .15);
@@ -413,8 +417,14 @@
           let cover = 0; for (let k = i; k < c.length; k++) cover += c[k] * (k === i ? 1 : .6);
           const u = cover >= 1.25 ? 2 : cover >= .5 ? 1 : 0, f = t < vh * .78;
           if (u !== L.u) { L.u = u; p.classList.toggle('c3m-u1', u === 1); p.classList.toggle('c3m-u2', u === 2); }
-          if (f !== L.f) { L.f = f; p.classList.toggle('c3m-flat', f); }
-          if (!landed[i] && t <= TOP + i * STEP + 2) { landed[i] = true; shine(p); }
+          if (f !== L.f) { L.f = f; if (p.classList.contains('c3m-flat') !== f) { p.classList.toggle('c3m-flat', f); p.__rotT = performance.now(); } }
+          // the sheen waits for the card's .6s rotate settle to end (transitionend, or a timer as a backstop), so the
+          // two never tick on the same frames
+          if (!landed[i] && t <= TOP + i * STEP + 2) {
+            landed[i] = true;
+            const left = 620 - (performance.now() - (p.__rotT || -1e9));
+            if (left > 0) { p.__shq = true; setTimeout(() => settle(p), left + 60); } else shine(p);
+          }
         });
       },
       r() { pks.forEach(p => p.classList.remove('c3m-u1', 'c3m-u2', 'c3m-flat')); last.forEach(L => { L.u = -1; L.f = null; }); setLive(false); }
