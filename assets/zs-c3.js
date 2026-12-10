@@ -62,7 +62,7 @@
   function helixGeometry(T, o) {
     const R = 1, c = o.pitch / (2 * Math.PI), L = Math.hypot(R, c);
     const tLen = o.turns * 2 * Math.PI, y0 = -c * tLen / 2;
-    const P = [], N = [], A = [], I = [];
+    const P = [], N = [], A = [], K = [], I = [];
     const nRung = Math.max(1, Math.round(o.turns * o.rungTurn)), step = tLen / nRung;
     const grid = (rows, cols, base) => {   // index a (rows+1) x (cols+1) grid of vertices, outward faces counter-clockwise
       for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
@@ -93,7 +93,7 @@
           const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
           N.push(nx, ny, nz);
           const out = nx * Ux + nz * Uz;                                    // 1 = facing out, -1 = facing the other strand
-          A.push(mix(o.aoIn, 1, sstep(-.95, .55, out)) * (1 - o.aoFoot * foot * sstep(.1, -.7, out)));
+          A.push(mix(o.aoIn, 1, sstep(-.95, .55, out)) * (1 - o.aoFoot * foot * sstep(.1, -.7, out))); K.push(0);
         }
       }
       grid(rings.length - 1, o.segR, base);
@@ -109,7 +109,7 @@
           const ly = o.rungR * st, lz = o.rungR * ct;
           P.push(cp * x - sp * lz, cy + ly, sp * x + cp * lz);
           N.push(-sp * ct, st, cp * ct);
-          A.push(mix(o.aoRung, 1, near));
+          A.push(mix(o.aoRung, 1, near)); K.push(1);
         }
       }
       grid(nL, o.rungSeg, base);
@@ -118,6 +118,7 @@
     g.setAttribute('position', new T.Float32BufferAttribute(P, 3));
     g.setAttribute('normal', new T.Float32BufferAttribute(N, 3));
     g.setAttribute('ao', new T.Float32BufferAttribute(A, 1));
+    g.setAttribute('rung', new T.Float32BufferAttribute(K, 1));
     g.setIndex(P.length / 3 > 65535 ? new T.Uint32BufferAttribute(I, 1) : new T.Uint16BufferAttribute(I, 1));
     g.computeBoundingSphere();
     g.userData.len = c * tLen;   // the helix's length along its axis
@@ -130,12 +131,13 @@
     const s = new T.Scene();
     const roomG = new T.SphereGeometry(40, 48, 24), pos = roomG.attributes.position, col = [];
     for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i) / 40, v = y < 0 ? mix(.5, .2, Math.pow(-y, .8)) : mix(.5, .92, Math.pow(y, .9));
-      col.push(v * .965, v * .975, v);
+      const y = pos.getY(i) / 40, v = y < 0 ? mix(CFG.wall, CFG.floor, Math.pow(-y, .7)) : mix(CFG.wall, CFG.ceil, Math.pow(y, 1.1));
+      col.push(v * .955, v * .97, v);
     }
     roomG.setAttribute('color', new T.Float32BufferAttribute(col, 3));
     s.add(new T.Mesh(roomG, new T.MeshBasicMaterial({ side: T.BackSide, vertexColors: true })));
     const panel = (w, h, x, y, z, k, hex) => {
+      if (!k) return;
       const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(hex || 0xffffff).multiplyScalar(k), side: T.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
     };
@@ -143,6 +145,7 @@
     panel(26, 26, 0, 30, 0, CFG.top);               // overhead
     panel(6, 22, 24, 4, -14, CFG.rim);              // rim: a tall strip, right and behind
     panel(10, 18, 22, 2, 16, CFG.fill);             // fill: right, in front
+    panel(44, CFG.stripH, CFG.stripX, CFG.stripY, CFG.stripZ, CFG.strip);   // a long thin strip: the satin band along each strand
     panel(16, 6, -18, -14, 10, CFG.navy, 0x2a4fc4); // a faint navy bounce from below left
     const pm = new T.PMREMGenerator(renderer);
     const rt = pm.fromScene(s, CFG.envBlur, .1, 200);
@@ -153,7 +156,9 @@
 
   const CFG = {
     exposure: 1.06, key: 3.4, top: 1.7, rim: 3.2, fill: 1.15, navy: .55, envBlur: .03,
-    color: 0xf2f3f6, rough: .34, cc: .9, ccRough: .14, env: 1, hemi: .5,
+    floor: .2, wall: .5, ceil: .92, strip: 0, stripH: 1.6, stripX: -6, stripY: 20, stripZ: 10,
+    color: 0xf2f3f6, rough: .34, cc: .9, ccRough: .14, env: 1, hemi: .5, hemiG: 0x9aa3ba,
+    rungTint: 0xffffff, rungRough: .34, rungCc: 1,
     pitch: 3.9, a: .115, b: .18, rungR: .046,
   };
 
@@ -170,12 +175,17 @@
 
     const scene = new T.Scene();
     scene.environment = studio(T, renderer);
-    scene.add(new T.HemisphereLight(0xffffff, 0x9aa3ba, CFG.hemi));
+    const hemi = new T.HemisphereLight(0xffffff, CFG.hemiG, CFG.hemi); scene.add(hemi);
     const mat = new T.MeshPhysicalMaterial({ color: CFG.color, roughness: CFG.rough, metalness: 0, clearcoat: CFG.cc, clearcoatRoughness: CFG.ccRough, envMapIntensity: CFG.env });
-    mat.onBeforeCompile = sh => {   // the baked soft shadow ("ao") darkens the light that bounces in, like an ambient occlusion map
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;\nvarying float vAo;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;')
+    const U = { rungTint: { value: new T.Color(CFG.rungTint) }, rungRough: { value: CFG.rungRough }, rungCc: { value: CFG.rungCc } };
+    mat.onBeforeCompile = sh => {   // the baked soft shadow ("ao") darkens the light that bounces in, like an ambient occlusion map;
+      Object.assign(sh.uniforms, U); // the rungs are a touch greyer and softer than the backbones
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;\nattribute float rung;\nvarying float vAo;\nvarying float vRung;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;\nvRung = rung;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 rungTint;\nuniform float rungRough;\nuniform float rungCc;\nvarying float vAo;\nvarying float vRung;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix( vec3( 1.0 ), rungTint, vRung );')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, rungRough, vRung );')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef CLEARCOAT\nmaterial.clearcoat *= mix( 1.0, rungCc, vRung );\n#endif')
         .replace('#include <aomap_fragment>', [
           'float ambientOcclusion = vAo;',
           'reflectedLight.indirectDiffuse *= ambientOcclusion;',
@@ -368,7 +378,15 @@
     // compile every shader now (the instanced pieces use their own), so the first scroll into an act never stutters
     H1.visible = H2.visible = bits.visible = true; poseHero(0, 0); poseRise(.5); poseField(M.end.top, 0);
     renderer.compile(scene, cam);
-    window.__c3 = { renderer, scene, cam, CFG, mat, M, S, info: () => renderer.info.render };
+    window.__c3 = { M, S, info: () => renderer.info.render };
+    if (/[?&]c3dev/.test(location.search)) Object.assign(window.__c3, { CFG, renderer, scene, cam, mat,
+      rebake() {
+        scene.environment.dispose(); scene.environment = studio(T, renderer);
+        renderer.toneMappingExposure = CFG.exposure; hemi.intensity = CFG.hemi; hemi.groundColor.set(CFG.hemiG);
+        mat.color.set(CFG.color); mat.roughness = CFG.rough; mat.clearcoat = CFG.cc; mat.clearcoatRoughness = CFG.ccRough; mat.envMapIntensity = CFG.env;
+        U.rungTint.value.set(CFG.rungTint); U.rungRough.value = CFG.rungRough; U.rungCc.value = CFG.rungCc;
+        dirty = true; kick();
+      } });
     kick();
   }
 
