@@ -184,7 +184,8 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
 .c1-card-tx{display:grid;gap:6px;padding:18px 16px 4px}
 .c1-card-tx h3{font-size:30px;line-height:1.1}
 .c1-card-tx p:last-child{font-size:1rem;line-height:1.5;color:var(--c1-ink2)}
-.c1-card .c1-btn{margin:14px 16px 16px;width:auto;min-height:48px}
+.c1-card .c1-btn{margin:auto 16px 16px;width:auto;min-height:48px}
+.c1-card-tx{margin-bottom:14px}
 
 /* desktop: one pinned monitor; the feed slides in like a downlink */
 .c1-fbody{display:grid;grid-template-columns:var(--c1-mw) minmax(0,1fr);gap:48px;align-items:start;margin-top:18px;
