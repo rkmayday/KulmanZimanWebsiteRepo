@@ -41,7 +41,8 @@
    What the rest of the page relies on:
    - markup: .c3-gl[data-three][data-env] > canvas (fixed, full screen, behind the words; data-three = the bundle URL,
      data-env = the studio HDR); the acts follow .c3-hero > .c3-pin (sticky, act 1), .c3-inter (act 2, the rise) and
-     .c3-end (act 3, the ending field);
+     .c3-end (act 3, the ending field); on touch screens the field is drawn once into .c3-end > .c3-endf canvas (inside
+     the section, scrolled natively by the browser, sticky once the section reaches the top), never into the fixed canvas;
    - after the first frame is drawn: dispatchEvent(new CustomEvent('zs:progress', { detail: 1 })) (the loader waits for it);
      under the loader only that first frame is drawn, the rest starts on 'zs:shown';
    - no WebGL 2: add "zs-no3d" and "c3-calm" to <html>; reduced motion: add "c3-calm" (both also fire zs:progress). The CSS

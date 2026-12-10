@@ -46,8 +46,19 @@
   html.c3m.c3m-how .c3-steps li + li { margin-top: 13vh; }
   html.c3m.c3m-how .c3-steps li + li::before { display: none; }
   html.c3m.c3m-how .c3-steps h3, html.c3m.c3m-how .c3-steps p:last-child { text-wrap: pretty; }
-  .c3m-spine { position: absolute; left: 0; top: -14px; bottom: -40px; width: 50px; pointer-events: none; }
-  .c3m-spine canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; max-height: 100%; }
+  .c3m-spine { position: absolute; left: 0; top: -14px; bottom: -30px; width: 50px; pointer-events: none; }
+  .c3m-spine canvas { position: absolute; left: 0; top: 0; display: block; width: 50px; height: 100%; }
+  .c3m-sp0 { opacity: .5; }
+  .c3m-zip, .c3m-zipi { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .c3m-zip { overflow: hidden; will-change: transform; }
+  .c3m-zipi { will-change: transform; }
+  .c3m-head { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0a1433;
+    box-shadow: 0 0 0 4px rgba(42, 79, 196, .16), 0 0 0 9px rgba(42, 79, 196, .07); will-change: transform; transition: opacity .3s; }
+  .c3m-dot { position: absolute; left: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #f4f5f8;
+    box-shadow: inset 0 0 0 1.5px rgba(10, 20, 51, .35), 0 0 0 4px rgba(221, 221, 222, .92); transition: background .35s, box-shadow .35s, scale .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .c3m-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #fff; scale: 0; transition: scale .4s .1s; }
+  .c3m-dot.c3m-on { background: radial-gradient(circle at 35% 30%, #5d6fa8, #0a1433 70%); box-shadow: inset 0 0 0 1.5px #0a1433, 0 0 0 4px rgba(221, 221, 222, .92), 0 6px 14px -4px rgba(10, 20, 51, .5); scale: 1.15; }
+  .c3m-dot.c3m-on::after { scale: 1; }
   html.c3m.c3m-how .c3-steps li > :not(.c3m-spine) { opacity: .2; translate: 18px 0; transition: opacity .6s, translate .8s cubic-bezier(.2, .8, .2, 1); }
   html.c3m.c3m-how .c3-steps li > h3 { transition-delay: .06s; }
   html.c3m.c3m-how .c3-steps li > p:last-child { transition-delay: .14s; }
@@ -64,6 +75,9 @@
 
   /* rolling numbers */
   .c3m-od { display: inline-flex; }
+  html.c3m-x-on body.c3 .zh-pk .amt .c3m-od, html.c3m-x-on body.c3 .zh-pk .amt .c3m-od span, html.c3m-x-on body.c3 .rv-score b .c3m-od span {
+    font: inherit; color: inherit; margin: 0; padding: 0; align-self: auto; line-height: inherit; }
+  html.c3m-x-on body.c3 .zh-pk .amt .c3m-od .c3m-sr { position: absolute; }
   .c3m-odv { display: inline-flex; align-items: flex-start; }
   .c3m-dg { position: relative; display: inline-block; height: var(--lh, 1em); overflow: hidden; }
   .c3m-sz { visibility: hidden; display: block; line-height: var(--lh, 1em); }
@@ -92,8 +106,8 @@
     translate: 0 40px; rotate: -2.5deg; opacity: 0; transition: translate 1s cubic-bezier(.2, .8, .2, 1), rotate 1s cubic-bezier(.2, .8, .2, 1), opacity .7s; }
   html.c3m .c3-care.c3m-in { translate: none; rotate: none; opacity: 1; }
   .c3m-perf { display: block; height: 0; margin: 2px 0; border-top: 1.5px dashed rgba(10, 20, 51, .24); }
-  html.c3m .c3-care-p { justify-content: space-between; align-items: center; }
-  .c3m-stamp { display: block; flex: none; width: 66px; height: 66px; margin: -6px -4px -6px 0; color: #1d3a8f; opacity: 0; scale: 1.9; rotate: -30deg;
+  html.c3m .c3-care-p { align-items: center; }
+  .c3m-stamp { display: block; flex: none; width: 66px; height: 66px; margin: -6px -4px -6px auto; color: #1d3a8f; opacity: 0; scale: 1.9; rotate: -30deg;
     transition: opacity .25s .7s, scale .5s cubic-bezier(.3, 1.4, .5, 1) .7s, rotate .5s cubic-bezier(.3, 1.4, .5, 1) .7s; }
   .c3m-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .c3m-stamp text { fill: currentColor; font-family: var(--c3-mono); font-weight: 500; }
@@ -134,7 +148,8 @@
   html.c3m body.c3 .c3-rv.c3m-in .c3m-qw { opacity: 1; }
 
   /* ---------- Footer: the strand, links that rise, a porcelain ZS rising at the very bottom ---------- */
-  .c3m-fstrand { display: block; height: 54px; margin: -18px calc(-1 * var(--c3-gut)) 26px; touch-action: pan-y; }
+  .c3m-fstrand { display: block; position: relative; height: 54px; margin: -18px calc(-1 * var(--c3-gut)) 26px; overflow: hidden; touch-action: pan-y; }
+  .c3m-fstrand canvas { width: calc(100% + 120px); will-change: transform; }
   html.c3m body.c3 footer.zf { overflow: hidden; }
   html.c3m body.c3 footer.zf .zf-grid > div > *, html.c3m body.c3 footer.zf li, html.c3m body.c3 footer.zf .zf-base > * { opacity: 0; translate: 0 18px; transition: opacity .7s, translate .9s cubic-bezier(.2, .8, .2, 1); }
   html.c3m body.c3 footer.zf.c3m-in .zf-grid > div > *, html.c3m body.c3 footer.zf.c3m-in li, html.c3m body.c3 footer.zf.c3m-in .zf-base > * { opacity: 1; translate: none; }

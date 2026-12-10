@@ -246,7 +246,8 @@ export function start(X) {
   // stays put (CSS sticky) while the section leaves. EP: how far above the section it shows (faded in by the CSS, like
   // the computer's mask)
   const ecv = touch && end ? end.querySelector('.c3-endf canvas') : null, ectx = ecv && ecv.getContext('2d');
-  const TE = !!ectx, EP = 80;
+  let TE = !!ectx;
+  const EP = 80;
   let fieldKey = '';
   if (TE) D.documentElement.classList.add('c3-endlive');
 
@@ -482,7 +483,11 @@ export function start(X) {
     draw(1 / 60);
     if (ecv.width !== cv.width || ecv.height !== cv.height) { ecv.width = cv.width; ecv.height = cv.height; } else ectx.clearRect(0, 0, ecv.width, ecv.height);
     ecv.style.height = H + 'px';
-    ectx.drawImage(cv, 0, 0);
+    // (the copy must have worked: the picture is opaque everywhere. If a browser hands back nothing, the field goes back
+    // to the fixed canvas, as on a computer)
+    let ok = false;
+    try { ectx.drawImage(cv, 0, 0); ok = ectx.getImageData(0, ecv.height - 1, 1, 1).data[3] > 0; } catch (e) { ok = false; }
+    if (!ok) { TE = false; D.documentElement.classList.remove('c3-endlive'); }
     cam.clearViewOffset(); cam.fov = FOV; cam.aspect = vw / vh; cam.updateProjectionMatrix();
     setSize(vw, vh);
     renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
