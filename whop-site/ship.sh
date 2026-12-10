@@ -23,7 +23,7 @@ for r, ds, fs in os.walk(S):
             refs += open(os.path.join(r, f), errors='ignore').read()
 gone = []; size = 0
 cands = [os.path.join('assets/u2/demos', f) for f in os.listdir(os.path.join(S, 'assets/u2/demos'))] if os.path.isdir(os.path.join(S, 'assets/u2/demos')) else []
-cands += ['assets/og-update.jpg', 'assets/og-kz.jpg', 'assets/c1/f46-plate-1600.webp']
+cands += ['assets/og-update.jpg', 'assets/og-kz.jpg']
 for p in cands:
     full = os.path.join(S, p)
     if os.path.exists(full) and os.path.basename(p) not in refs:
