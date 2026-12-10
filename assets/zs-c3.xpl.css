@@ -1,0 +1,85 @@
+/* Ziman Sites, concept 3: "Built in layers." (Ryder, Dec 10: "Incorporate the way you show the grain demo on concept 2 into
+   concept 3"). Right after the demo grid, the GRAIN demo's hero is pulled apart into its four real layers (the same pictures
+   as concept 2, assets/c2/grain-l0..l3-1600.webp), with navy leader lines to a legend, and as you scroll the layers fly
+   together into a finished demo card like the ones above. Concept 3's light world: grey page, porcelain plates, navy lines.
+   Its motion is assets/zs-c3.xpl.js. Separate files so the helix team's and the phone team's files stay theirs.
+   - Phones (under 768px): not shown at all (the phone layout is the phone team's).
+   - Tablets, small windows, touch screens, reduced motion: one still (the scene pulled apart) beside the legend.
+   - Computers (1101px+, fine pointer, motion allowed): the pinned scene, in a 1440 x 900 design box (--k, --ox, --oy). */
+
+.c3x { display: none; }
+@media (min-width: 768px) {
+  .c3x { display: block; position: relative; margin: clamp(120px, 18vh, 190px) 0 0; }
+  .c3x-pin { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: clamp(28px, 4vw, 56px); align-items: center;
+    width: min(var(--c3-colw), 100%); margin-inline: auto; padding-inline: var(--c3-gut); }
+  .c3x-copy { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .c3x-copy > * { grid-column: 1; }
+  .c3x-copy .c3x-body, .c3x-copy .c3x-go { grid-column: 2; }
+  .c3x-copy .c3x-body { grid-row: 1 / span 2; align-self: end; }
+  .c3x-copy .c3x-go { grid-row: 3; }
+  .c3x-scene, .c3x-lead { display: none; }
+  .c3x-still { grid-column: 1; margin-top: 44px; }
+  .c3x-still img { display: block; width: 100%; max-width: 600px; height: auto; margin-inline: auto; }
+  .c3x-legend { grid-column: 2; margin: 44px 0 0; }
+  .c3x + .c3-more { margin-top: clamp(64px, 10vh, 110px); }
+}
+
+/* ---------- the words (shared by both layouts) ---------- */
+.c3x-lab { margin: 0; font: 500 12px/1.35 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3-lab); display: flex; align-items: center; gap: 10px; }
+.c3x-lab::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
+.c3x-h { margin: 14px 0 0; font-weight: 400; font-size: clamp(36px, 3.4vw, 50px); line-height: 1.06; color: var(--c3-ink); text-wrap: balance; }
+.c3x-body { margin: 0; max-width: 40ch; color: var(--c3-ink2); font-size: 17px; line-height: 1.5; }
+.c3x-go { justify-self: start; margin-top: 8px; gap: 8px; }
+.c3x-go svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.c3x-legend { list-style: none; padding: 0; }
+.c3x-legend li { position: relative; display: grid; gap: 4px; padding: 15px 0 15px 19px; border-top: 1px solid var(--c3-line2); }
+.c3x-legend li:last-child { border-bottom: 1px solid var(--c3-line2); }
+.c3x-legend li::before { content: ""; position: absolute; left: 0; top: 21px; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
+.c3x-legend b { font: 500 12px/19px var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3-ink); }
+.c3x-legend span { font-size: 15px; line-height: 1.35; color: var(--c3-ink2); }
+
+/* ---------- computers: the pinned scene (zs-c3.xpl.js drives it; this is its first frame, pulled apart) ---------- */
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.c3x-js .c3x { height: calc(var(--vh, 1vh) * 220); margin-top: clamp(40px, 7vh, 80px); }
+  html.c3x-js .c3x-pin { position: sticky; top: 0; display: block; width: auto; height: calc(var(--vh, 1vh) * 100); margin: 0; padding: 0; }
+  html.c3x-js .c3x-copy { position: absolute; z-index: 2; left: calc(var(--ox) + 84 * var(--k)); top: calc(var(--oy) + 214 * var(--k)); width: calc(330 * var(--k)); display: block; }
+  html.c3x-js .c3x-h { margin-top: calc(18 * var(--k)); font-size: calc(54 * var(--k)); }
+  html.c3x-js .c3x-body { margin-top: calc(24 * var(--k)); font-size: max(15px, calc(17 * var(--k))); }
+  html.c3x-js .c3x-go { margin-top: calc(14 * var(--k)); }
+  html.c3x-js .c3x-still { display: none; }
+  html.c3x-js .c3x-scene { display: block; position: absolute; z-index: 0; left: calc(var(--ox) + 452 * var(--k)); top: calc(var(--oy) + 72 * var(--k));
+    width: calc(728 * var(--k)); height: calc(828 * var(--k)); pointer-events: none; }
+  /* the rig holds the lens; each layer carries the whole pose itself, so the four layers are plain 3D layers drawn in page
+     order (no preserve-3d sorting, which costs a render pass per layer per frame) */
+  html.c3x-js .c3x-rig { position: absolute; left: 0; top: calc(186 * var(--k)); width: 100%; height: calc(455 * var(--k));
+    perspective: calc(2400 * var(--k)); perspective-origin: 50% calc(186.6 * var(--k)); }
+  html.c3x-js .c3x-ly { position: absolute; inset: 0; border-radius: calc(14 * var(--k)); overflow: hidden;
+    transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76); }
+  html.c3x-js .c3x-ly[data-i="1"] { transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0, 0, calc(118 * var(--k))); }
+  html.c3x-js .c3x-ly[data-i="2"] { transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0, 0, calc(236 * var(--k))); }
+  html.c3x-js .c3x-ly[data-i="3"] { transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0, 0, calc(354 * var(--k))); }
+  html.c3x-js .c3x.c3x-mv .c3x-ly { will-change: transform; }
+  html.c3x-js .c3x-ly img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* the concrete casts a soft navy shadow on the page, like the demo cards above */
+  html.c3x-js .c3x-ly[data-i="0"] { overflow: visible; }
+  html.c3x-js .c3x-ly[data-i="0"] img { border-radius: inherit; box-shadow: 0 0 0 1px var(--c3-line), 0 34px 60px -34px rgba(10, 20, 51, .55); }
+  /* the interface is white type on clear glass: a faint navy edge keeps it readable over the grey page (once in place it sits on the concrete) */
+  html.c3x-js .c3x-ly[data-i="3"] img { filter: drop-shadow(0 0 1px rgba(10, 20, 51, .55)); }
+  /* porcelain plates: a breath of white and a navy hairline */
+  html.c3x-js .c3x-plate { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  html.c3x-js .c3x-ly[data-i="0"] .c3x-plate { background: none; }
+  html.c3x-js .c3x-pt { position: absolute; right: 0; top: 0; width: 0; height: 0; }
+  html.c3x-js .c3x-frame { position: absolute; inset: 0; border-radius: calc(14 * var(--k)); box-shadow: 0 0 0 1px var(--c3-line2); opacity: 0; pointer-events: none; }
+  /* the finished card's caption, like the demo cards above */
+  html.c3x-js .c3x-cap { position: absolute; left: 0; right: 0; top: calc(641 * var(--k) + 18px); display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    margin: 0; padding-inline: 2px; opacity: 0; transform: translate3d(0, 10px, 0); }
+  html.c3x-js .c3x-cap b { font: 500 19px/1.2 var(--c3-sans); color: var(--c3-ink); }
+  html.c3x-js .c3x-cap span { font: 500 12px/1.35 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3-lab); }
+  html.c3x-js .c3x-lead { display: block; position: absolute; z-index: 1; left: 0; top: 0; width: 100px; height: 1px; background: rgba(10, 20, 51, .34); transform-origin: 100% 50%; }
+  html.c3x-js .c3x-legend { position: absolute; z-index: 2; left: calc(var(--ox) + 1214 * var(--k)); top: 0; width: max(170px, calc(184 * var(--k))); margin: 0; }
+  html.c3x-js .c3x-legend li { position: absolute; left: 0; top: 0; width: 100%; padding: 0; border: 0; gap: 3px; }
+  html.c3x-js .c3x-legend li::before { left: -19px; top: 7px; }
+  html.c3x-js .c3x-legend span { font-size: 14.5px; white-space: nowrap; }
+  html.c3x-js .c3x + .c3-more { margin-top: clamp(24px, 4vh, 48px); }
+}

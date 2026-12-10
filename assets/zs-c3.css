@@ -80,6 +80,8 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
 .c3-endf::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(#ddddde, rgba(221, 221, 222, 0)); }
 html.c3-endlive .c3-endf { display: block; }
 html.c3-calm .c3-endf, html.zs-no3d .c3-endf { display: none; }
+/* the field's top band is opaque grey: keep the section UNDER the reviews before it, as before, so it never cuts the review card's shadow */
+html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
 .c3-hero { height: 200vh; }
