@@ -7,13 +7,16 @@
    rungs meet the strands and strands pass each other, a depth of field that keeps the middle of the helix sharp and
    softens what is nearest the camera, SMAA on the edges, AgX tone mapping, and a background that comes out exactly as
    the page grey (read from the page itself) so the canvas has no edge anywhere.
-   Two tiers: "high" (mouse and a wide window: the full post chain) and "low" (touch or a narrow window: one direct pass
-   with 4x MSAA, the soft shadows baked into the geometry, no depth of field). Both draw at up to 1.5 pixels per CSS pixel.
+   Two tiers: "high" (mouse and a wide window: the full post chain) and "low" (touch or a narrow window: the scene in one
+   4x multisampled pass with the soft shadows baked into the geometry, then one cheap pass that softens what is nearest
+   the camera from the mipmaps and tone maps; one direct pass where float buffers are missing). The high tier draws at up to 1.25 pixels per
+   CSS pixel (Garri's edges are as soft), the low tier at up to 1.5.
    Rebuild: tools/c3-helix/build.sh (it writes assets/c3/helix/helix.js; always rebuild after editing these sources). */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, BufferGeometry, BufferAttribute,
   MeshPhysicalMaterial, Color, Vector3, Matrix4, Quaternion, Euler, PMREMGenerator, HalfFloatType,
   LinearSRGBColorSpace, SRGBColorSpace, DirectionalLight, NoToneMapping, AgXToneMapping, NeutralToneMapping, EquirectangularReflectionMapping,
+  WebGLRenderTarget, OrthographicCamera, PlaneGeometry, ShaderMaterial, LinearMipmapLinearFilter, LinearFilter,
 } from 'three';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -35,18 +38,29 @@ export const CFG = {
   // shape (helix radius 1): thick round backbones, thin rungs, a long pitch, many rungs (Garri's proportions)
   pitch: 4.9, a: .2, b: .215, sq: 2.3, capSq: 3, rungTurn: 17, rungR: .05, rungSq: 2,
   // material: satin porcelain, a touch cool
-  color: 0xf4f5f8, rough: .3, spec: .5, cc: .35, ccRough: .3, rungTint: 1, rungRough: .5,
+  color: 0xf4f5f8, rough: .45, spec: .5, cc: 0, ccRough: .3, rungTint: 1, rungRough: .5,
   // light: the studio photo, turned so the soft boxes sit up and to the left
   envI: .54, envRX: 0, envRY: 1, envRZ: 0, exposure: 1.0, tone: 'agx',
   // low tier (phones, tablets): no N8AO, so the baked self-shadow (lowAoBake: how much of it) does that job, with its
   // own light level so the tones land on Garri's phone frames
-  lowExposure: 1.0, lowEnvI: .54, lowAoBake: 1,
+  lowExposure: 1.0, lowEnvI: .75, lowAoBake: 1, lowAoDirect: .85, lowKeyK: .6,
   // ... and per act (the phone crops into the big hero's shadow side, and sees the rise without screen-space AO)
-  lowHeroK: 1.25, lowRiseK: .76,
+  lowHeroK: 1.35, lowRiseK: .66, lowFieldK: .85,
+  // ... and the hero's own baked contact shading on phones (deeper greys where rungs meet the strands and strands cross)
+  lowHeroAoIn: .7, lowHeroAoFoot: .5,
   // high tier: the same per act, as a gain on the light (its background goes through the tone mapper, so it keeps one exposure)
-  highHeroK: 1.1, highRiseK: .85,
+  highHeroK: 1.38, highRiseK: .85,
+  // ... and the balance of the key light against the studio photo, and the rim, per act (both tiers): the hero wants
+  // the key's broad gradient across its big strands, the rise a softer, fuller light with a brighter grazing rim
+  heroKeyK: 1.43, heroEnvK: .83, riseKeyK: .6, riseEnvK: 1, rimHero: -.3, rimRise: -1.6,
+  // the high tier's pixel ratio: Garri draws at 1 and lets the browser scale it up, so its edges are soft (SPEC 5)
+  highDpr: 1.25,
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
-  aoR: .55, aoFall: 1, aoI: 2.4, aoHalf: false, aoQ: 'High',
+  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 4.5, aoIRise: 1.5, aoRHero: 1, aoHalf: false, aoQ: 'High',
+  // low tier: a cheap near blur (Garri's phone softens the strand nearest the camera too): each pixel's blur weight
+  // comes from its own depth (written with the colour), and one last pass mixes in a soft copy taken from the mipmaps
+  // (lowNear: how much, lowNearLod: how soft; 0 turns it off)
+  lowNear: 1, lowNearLod: 2.2,
   // depth of field: blur grows from the focus (the helix centre) towards the camera
   // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
   dof: 1, bokeh: 4.5, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
@@ -54,9 +68,9 @@ export const CFG = {
   aoIn: .92, aoFoot: .18, aoRung: .85,
   shape: {},
   // a soft key light from the front, a little up and to the right (the studio photo does the rest)
-  key: 1.4, kx: 2, ky: 4, kz: 5,
+  key: 1.4, kx: 3, ky: 2, kz: 5,
   // the silhouettes turn lighter (Garri: faces turned to the camera ~180, grazing faces ~210)
-  rimK: -.5, rimP: 2,
+  rimK: -.8, rimP: 2,
 };
 
 function inverseTone(rgbTarget, mode, exposure) {
@@ -114,19 +128,27 @@ export function start(X) {
   const { D, cv, box, hero, pin, inter, end, M, touch, still, ready3d, offTop } = X;
   const dev = !!X.dev, hold = dev && /[?&]c3hold/.test(location.search);   // c3hold: draw only when asked (tests)
   // two tiers. "high" (mouse and a wide window): the full post chain (N8AO ambient occlusion at full resolution, depth of
-  // field, SMAA, AgX). "low" (touch or a narrow window, i.e. phones and tablets): ONE direct pass with the GPU's own 4x
-  // multisampling and AgX in the material, the soft shadows baked into the geometry, no depth of field (light enough for
-  // an iPhone 12 at 1.5 pixels per CSS pixel, and no sharp-edge notches where a blur would meet an in-focus rung)
+  // field, SMAA, AgX). "low" (touch or a narrow window, i.e. phones and tablets): the scene in ONE 4x multisampled pass,
+  // the soft shadows baked into the geometry, then one full-screen pass for a near blur taken from the mipmaps (no depth
+  // buffer reads, so no sharp-edge notches where a blur meets an in-focus rung) and AgX (light enough for an iPhone 12
+  // at 1.5 pixels per CSS pixel)
   const low = touch || innerWidth < 768;
   if (X.cfg) Object.assign(CFG, X.cfg);
-  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
+  // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
+  // tone maps and writes the canvas. It needs float colour buffers (every WebGL 2 phone of the last years has them);
+  // without, the low tier draws straight to the canvas as before
+  const NB = low && CFG.lowNear > 0 && (() => {
+    try { const c = D.createElement('canvas').getContext('webgl2'), ok = !!(c && c.getExtension('EXT_color_buffer_float'));
+      const l = c && c.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return ok; } catch (e) { return false; }
+  })();
 
-  const renderer = new WebGLRenderer({ canvas: cv, antialias: low, alpha: true, depth: low, stencil: false, powerPreference: 'high-performance' });
+  const renderer = new WebGLRenderer({ canvas: cv, antialias: low && !NB, alpha: true, depth: low, stencil: false, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
-  // high: the tone mapping happens at the end of the post chain; low: in the material
+  // high: the tone mapping happens at the end of the post chain; low: in the material (NB: in its last pass)
   renderer.toneMapping = low ? (CFG.tone === 'neutral' ? NeutralToneMapping : AgXToneMapping) : NoToneMapping;
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.toneMappingExposure = low ? CFG.lowExposure : CFG.exposure;
+  renderer.toneMappingExposure = low && !NB ? CFG.lowExposure : CFG.exposure;
   renderer.setPixelRatio(DPR);
 
   const scene = new Scene();
@@ -137,13 +159,14 @@ export function start(X) {
   // low: the clear colour is never tone mapped, so it is the page grey itself
   const bgLin = new Color(), bgOut = new Color().setRGB(BG[0] / 255, BG[1] / 255, BG[2] / 255, SRGBColorSpace);
   const U = { rungTint: { value: CFG.rungTint }, rungRough: { value: CFG.rungRough }, rim: { value: new Vector3(CFG.rimK, CFG.rimP, 0) },
-    lift: { value: KF.lift }, liftColor: { value: new Vector3() } };
+    lift: { value: KF.lift }, liftColor: { value: new Vector3() },
+    aoDirect: { value: 0 }, expo: { value: 1 }, nearF: { value: 1 }, nearR: { value: 1 }, nearK: { value: 0 } };
   const setBg = () => {
-    const v = inverseTone(BG, CFG.tone, low ? CFG.lowExposure : CFG.exposure);
+    const v = inverseTone(BG, CFG.tone, low && !NB ? CFG.lowExposure : CFG.exposure);
     bgLin.setRGB(v[0], v[1], v[2], LinearSRGBColorSpace); U.liftColor.value.set(bgLin.r, bgLin.g, bgLin.b);
   };
   setBg();
-  scene.background = low ? bgOut : bgLin;
+  scene.background = low && !NB ? bgOut : bgLin;
   scene.environmentIntensity = low ? CFG.lowEnvI : CFG.envI;
   scene.environmentRotation.set(CFG.envRX, CFG.envRY, CFG.envRZ);
 
@@ -156,14 +179,20 @@ export function start(X) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;\nattribute float rung;\nvarying float vAo;\nvarying float vRung;\nvarying float vInst;')
       // USE_INSTANCING is only defined for the vertex stage, so the ending's pieces tell the fragment stage through vInst
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;\nvRung = rung;\n#ifdef USE_INSTANCING\nvInst = 1.0;\n#else\nvInst = 0.0;\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float rungTint;\nuniform float rungRough;\nuniform vec3 rim;\nuniform float lift;\nuniform vec3 liftColor;\nvarying float vAo;\nvarying float vRung;\nvarying float vInst;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float rungTint;\nuniform float rungRough;\nuniform vec3 rim;\nuniform float lift;\nuniform vec3 liftColor;\nuniform float expo;\nuniform float nearF;\nuniform float nearR;\nuniform float nearK;\nuniform float aoDirect;\nvarying float vAo;\nvarying float vRung;\nvarying float vInst;')
       .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix( 1.0, rungTint, vRung );')
       .replace('#include <opaque_fragment>', [
         '// the silhouettes turn lighter or darker (rim), like a photographed porcelain piece',
         'outgoingLight *= 1.0 - rim.x * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), rim.y );',
         '// the ending\'s pieces (the only instanced mesh): a touch of the page grey, lighter and softer than the big helix',
         'outgoingLight = mix( outgoingLight, liftColor, lift * vInst );',
-        '#include <opaque_fragment>'].join('\n'))
+        '// low tier near blur: the exposure is applied here (the last pass tone maps at 1, so the page grey stays exact), and',
+        '// the blur weight goes into alpha (1: sharp, the background included; lower: nearer the camera than the focus)',
+        'outgoingLight *= expo;',
+        '// low tier: the baked contact shading also darkens the direct light a little (no screen-space AO there)',
+        'outgoingLight *= mix( 1.0, vAo, aoDirect );',
+        '#include <opaque_fragment>',
+        'gl_FragColor.a = 1.0 - nearK * clamp( ( nearF - vViewPosition.z ) / nearR, 0.0, 1.0 );'].join('\n'))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, rungRough, vRung );')
       .replace('#include <aomap_fragment>', [
         'float ambientOcclusion = mix( 1.0, vAo, aoBake );',
@@ -179,6 +208,7 @@ export function start(X) {
     sh.uniforms.aoBake = U.aoBake;
   };
   U.aoBake = { value: low ? CFG.lowAoBake : 1 };
+  U.aoDirect.value = low ? CFG.lowAoDirect : 0;
   mat.customProgramCacheKey = () => 'zs-helix';
 
   // geometry: Garri's tessellation (about 112 steps per turn and 20 around: smooth shading, but big silhouettes keep
@@ -188,9 +218,9 @@ export function start(X) {
   let gHero, gRise, gBit;
   const mkGeo = () => {
     const base = shape();
-    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }));
+    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
     gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }, KF.rise.ext ? { ext: KF.rise.ext } : null));
-    gBit = helixGeometry(Object.assign({}, base, KF.bitShape, { turns: KF.bitTurns, segTurn: low ? 72 : 96, segR: 16, capSeg: 6, rungLenSeg: 3 }));
+    gBit = helixGeometry(Object.assign({}, base, KF.bitShape, { turns: KF.bitTurns, segTurn: low ? 56 : 96, segR: low ? 14 : 16, capSeg: low ? 4 : 6, rungLenSeg: low ? 2 : 3 }));
   };
   mkGeo();
 
@@ -232,8 +262,54 @@ export function start(X) {
     outPass.dithering = true;
     composer.addPass(outPass);
   }
-  const draw = dt => { if (composer) composer.render(dt); else renderer.render(scene, cam); };
-  const setSize = (w, h) => { if (composer) composer.setSize(w, h, false); else renderer.setSize(w, h, false); };
+  // the low tier's near blur: the scene in a multisampled half-float target with mipmaps, then one full-screen pass
+  // (eight taps from a soft mip level, mixed in by the blurred blur weight, so a near edge spreads over what lies behind)
+  let nbRT = null, nbScene = null, nbCam = null, nbMat = null;
+  if (NB) {
+    nbRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: false,
+      generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter });
+    nbMat = new ShaderMaterial({
+      uniforms: { tMap: { value: nbRT.texture }, px: { value: [1, 1] }, lod: { value: CFG.lowNearLod } },
+      vertexShader: 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
+      fragmentShader: [
+        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 px;\nuniform float lod;\nvarying vec2 vUv;',
+        'void main() {',
+        '  vec4 s = texture2D( tMap, vUv );',
+        '  vec2 d = px * exp2( lod );',
+        '  vec4 b = textureLod( tMap, vUv + d * vec2( 1.2, 0.4 ), lod ) + textureLod( tMap, vUv + d * vec2( -1.2, -0.4 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( -0.4, 1.2 ), lod ) + textureLod( tMap, vUv + d * vec2( 0.4, -1.2 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( 0.85, 0.85 ), lod ) + textureLod( tMap, vUv + d * vec2( -0.85, -0.85 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( -0.85, 0.85 ), lod ) + textureLod( tMap, vUv + d * vec2( 0.85, -0.85 ), lod );',
+        '  b *= 0.125;',
+        '  float w = clamp( max( 1.0 - s.a, ( 1.0 - b.a ) * 1.6 ), 0.0, 1.0 );',
+        '  gl_FragColor = vec4( mix( s.rgb, b.rgb, w * w * ( 3.0 - 2.0 * w ) ), 1.0 );',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '  #include <dithering_fragment>',
+        '}'].join('\n'),
+      depthTest: false, depthWrite: false, dithering: true });
+    nbScene = new Scene(); nbCam = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const q = new Mesh(new PlaneGeometry(2, 2), nbMat); q.frustumCulled = false; nbScene.add(q);
+  }
+  const draw = dt => {
+    if (composer) composer.render(dt);
+    else if (NB) { renderer.setRenderTarget(nbRT); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(nbScene, nbCam); }
+    else renderer.render(scene, cam);
+  };
+  const setSize = (w, h) => {
+    if (composer) composer.setSize(w, h, false); else renderer.setSize(w, h, false);
+    if (NB) { const r = renderer.getPixelRatio(), W = Math.max(1, Math.round(w * r)), H = Math.max(1, Math.round(h * r));
+      nbRT.setSize(W, H); nbMat.uniforms.px.value = [1 / W, 1 / H]; }
+  };
+  // per act key / studio balance and rim (on top of the light level)
+  const actLight = act => {
+    const ek = act === 'hero' ? CFG.heroEnvK : act === 'rise' ? CFG.riseEnvK : 1, kk = act === 'hero' ? CFG.heroKeyK : act === 'rise' ? CFG.riseKeyK : 1;
+    if (low) { scene.environmentIntensity = CFG.lowEnvI * ek; key.intensity = CFG.key * kk * CFG.lowKeyK; }
+    else { scene.environmentIntensity *= ek; key.intensity *= kk; }
+    U.rim.value.x = act === 'hero' ? CFG.rimHero : act === 'rise' ? CFG.rimRise : CFG.rimK;
+  };
+  // per act light level on the low tier (the tone mapper's exposure, or with the near blur the material's own)
+  const expose = k => { if (NB) U.expo.value = k; else renderer.toneMappingExposure = k; };
 
   // ---------- light: the studio photo (or, if it cannot load, a small studio made here) ----------
   const pm = new PMREMGenerator(renderer);
@@ -268,6 +344,9 @@ export function start(X) {
     M.hero = { top: offTop(hero), h: hero.offsetHeight, pin: pin ? pin.offsetHeight : innerHeight };
     if (inter) M.inter = { top: offTop(inter), h: inter.offsetHeight };
     if (end) M.end = { top: offTop(end), h: end.offsetHeight };
+    // the ending's text block, in vh from the screen centre once its section has reached the top (the field keeps clear of it)
+    const tb = end && end.querySelector('.c3-end-in');
+    if (tb) { const r = tb.getBoundingClientRect(), r0 = end.getBoundingClientRect(); ET.t = (r.top - r0.top) / vh - .5; ET.b = (r.bottom - r0.top) / vh - .5; }
     hero.dataset.stopY = Math.round(M.hero.top + M.hero.h - innerHeight);
     measurePoses();
     layoutField();
@@ -285,7 +364,8 @@ export function start(X) {
   function poseHero(s, t, g) {
     const P = KF.hero, a = P.ang * DEG, tl = P.tilt * DEG, vx = Math.sin(a), vy = -Math.cos(a);   // v: across, to the lower right
     const v = FORCE && FORCE.hv != null ? FORCE.hv : curve(P.v, s);
-    const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : curve(P.u, s)) + g * GLIDE_U;
+    // narrow screens: a last extra slide at the very end, so a phone's narrower crop is empty by p .9 like theirs
+    const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : curve(P.u, s) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
     H1.position.set(vx * v, vy * v, 0);
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
     H1.scale.setScalar(P.R);
@@ -297,6 +377,7 @@ export function start(X) {
   // the centre, its top leaning a little towards the camera, the same size all the way, a turn and a bit per act on top
   // of the idle turn. Tablets (touch, 768 px and wider): a smaller helix, so it never fills the whole screen
   const RZ = { R: KF.rise.R, th: 0, y0: 0, v: 1 };
+  let HN = 0;   // how narrow the screen is (0: a computer, 1: a phone)
   function measurePoses() {
     const P = KF.rise;
     RZ.R = touch && vw >= 768 ? Math.min(P.R, Math.min(vw * .4, vh * .2) / vh) : P.R;
@@ -306,6 +387,7 @@ export function start(X) {
     RZ.y0 = (-.5 - P.in0) / kt - hc;                  // top end just below the screen at q 0
     RZ.v = (.5 + P.out1) / kb + hc - RZ.y0;           // bottom end just above it at q 1
     const asp = vw / vh, A = KF.hero.act;
+    HN = clamp((1.2 - asp) / .6, 0, 1);
     LACT = clamp(mix(A[0], A[1], (asp - .587) / (1.6 - .587)), A[0], A[1]);
   }
   function poseRise(q, t) {
@@ -315,14 +397,25 @@ export function start(X) {
   }
   // Act 3, the ending: six still pieces fixed on the screen around the last call to action, their inner ends around an
   // empty middle and their outer ends running off the edges (a phone sees the middle of the same ring)
+  let FX = 0;
+  const ET = { t: 1, b: -1 };   // (until measured: no limit)
   function layoutField() {
     const R = KF.bitR, half = gBit.userData.len * R / 2;
-    (vw / vh < .7 && KF.fieldM ? KF.fieldM : KF.field).forEach((f, i) => {
+    FX = 0;
+    KF.field.forEach((f, i) => {
       const ang = f[2] * DEG, lean = f[3] * DEG;
       d4.set(Math.cos(ang) * Math.cos(lean), Math.sin(ang) * Math.cos(lean), Math.sin(lean));
-      v4.set(f[0], -f[1], f[5]).addScaledVector(d4, half);
+      // a piece right above or below the middle stays clear of the text block (on a phone it runs the full width)
+      let y = f[1];
+      // (how far the piece reaches past its inner end, across the screen: the backbones around the axis)
+      const reach = R * (1.24 * Math.abs(Math.cos(ang)) + .3 * Math.abs(Math.sin(ang)));
+      if (Math.abs(f[0]) < .1 && f[1] > 0) y = Math.max(y, ET.b + KF.fieldPad + reach);
+      if (Math.abs(f[0]) < .1 && f[1] < 0) y = Math.min(y, ET.t - KF.fieldPad - reach);
+      v4.set(f[0], -y, f[5]).addScaledVector(d4, half);
       q4.setFromUnitVectors(UP, d4).multiply(q5.setFromAxisAngle(UP, f[4]));
       bits.setMatrixAt(i, new Matrix4().compose(v4, q4, s4.setScalar(R)));
+      // how far this piece reaches above the top of the screen (vh): its outer end, plus the backbones around it
+      FX = Math.max(FX, v4.y + Math.abs(d4.y) * half + R * 1.6 - .5);
     });
     bits.count = FIELD;
     bits.instanceMatrix.needsUpdate = true;
@@ -331,9 +424,13 @@ export function start(X) {
   // the AO radius is a share of the on-screen helix size, so the hero, the rise and the small pieces all shade alike;
   // the focus sits on the helix axis and the blur grows towards the camera
   function lensFor(heroOn, riseOn) {
-    if (!composer) return;
     const rad = heroOn ? KF.hero.R : riseOn ? RZ.R : KF.bitR;
-    ao.configuration.aoRadius = CFG.aoR * rad;
+    if (NB) {   // the low tier's near blur: the same focus, the blur weight from the view depth (the pieces stay sharp)
+      U.nearF.value = CZ - CFG.focusShift * rad; U.nearR.value = CFG.focusRange * rad;
+      U.nearK.value = CFG.dof && (heroOn || riseOn) ? CFG.lowNear : 0;
+    }
+    if (!composer) return;
+    ao.configuration.aoRadius = (heroOn ? CFG.aoRHero : CFG.aoR) * rad;
     dof.cocMaterial.focusDistance = CZ - CFG.focusShift * rad;
     dof.cocMaterial.focusRange = CFG.focusRange * rad;
     dof.bokehScale = CFG.dof ? CFG.bokeh * DPR * (heroOn || riseOn ? 1 : CFG.fieldBokeh) : 0;   // the ending's pieces are nearly all in focus
@@ -359,7 +456,6 @@ export function start(X) {
   if (window.MutationObserver) { const mo = new MutationObserver(coverCheck); [D.body].concat(covers).forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] })); }
   coverCheck();
   const RATE = touch ? 9 : 11;
-  let lastClip = -1;
   const FT = dev ? [] : null, FP = dev ? [] : null;   // tests: the time of every frame callback, and of its JS before draw (ms)
   function frame(now) {
     raf = 0;
@@ -373,17 +469,16 @@ export function start(X) {
     const k = 1 - Math.exp(-dt * RATE);
     S.h += (tH - S.h) * k; if (Math.abs(tH - S.h) < 2e-4) S.h = tH;
     S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
-    let pH = S.h, qI = clamp((S.i - .16) / .68, 0, 1), endOn = y + M.vis > M.end.top;   // the rise moves a little faster than the words
+    // the ending's pieces ride in with their own section (offset by its top, until it reaches the top of the screen), so
+    // they start a little before it, by as much as they reach above the screen's top
+    let pH = S.h, qI = clamp((S.i - .16) / .68, 0, 1), endOn = y + M.vis > M.end.top - FX * vh;   // the rise moves a little faster than the words
     if (FORCE) {
       pH = FORCE.s != null ? FORCE.s / LACT : FORCE.h != null ? FORCE.h : 9;
       qI = FORCE.q != null ? FORCE.q : -1; endOn = !!FORCE.f;
     }
     const heroOn = pH < 1, riseOn = qI > 0 && qI < 1;
-    const fieldOnly = endOn && !heroOn && !riseOn;
-    // the ending: still pieces, fixed on the screen, uncovered by the top edge of their own section as it scrolls up
-    // (the canvas is clipped to that section, so nothing is ever drawn over the reviews above it)
-    const clip = fieldOnly && !FORCE ? Math.max(0, Math.round(M.end.top - y)) : 0;
-    if (clip !== lastClip) { lastClip = clip; box.style.clipPath = clip ? 'inset(' + clip + 'px 0 0 0)' : ''; }
+    // the ending: still pieces that scroll in whole with their section, then stay put once it reaches the top
+    if (endOn) bits.position.y = FORCE ? 0 : -Math.max(0, M.end.top - y) / vh;
     const on = heroOn || riseOn || endOn;
     if (on) t += dt;
     H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
@@ -392,10 +487,12 @@ export function start(X) {
       if (heroOn) poseHero(pH * LACT, t, g);
       if (riseOn) poseRise(qI, t);
       lensFor(heroOn, riseOn);
+      if (ao) ao.configuration.intensity = heroOn ? CFG.aoIHero : riseOn ? CFG.aoIRise : CFG.aoI;
       // low tier: the tone mapping is in the material, so each act can have its own exposure (the clear colour, the page
       // grey, is never tone mapped and stays exact)
-      if (low) renderer.toneMappingExposure = CFG.lowExposure * (heroOn ? CFG.lowHeroK : riseOn ? CFG.lowRiseK : 1);
+      if (low) expose(CFG.lowExposure * (heroOn ? CFG.lowHeroK : riseOn ? CFG.lowRiseK : CFG.lowFieldK));
       else { const kl = heroOn ? CFG.highHeroK : riseOn ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
+      actLight(heroOn ? 'hero' : riseOn ? 'rise' : 'field');
       if (FP && FP.length < 5000) FP.push(performance.now() - t0);   // tests: our own work, before the GPU calls
       draw(dt);
       drawn = true; frames++;
@@ -424,15 +521,15 @@ export function start(X) {
   const api = window.__c3 = { M, S, KF, info: () => renderer.info.render, get frames() { return frames; },
     stats: () => ({ tier: low ? 'low' : 'high', dpr: renderer.getPixelRatio(), size: [renderer.domElement.width, renderer.domElement.height], jsMs: +jsMs.toFixed(3),
       tris: { hero: gHero.index.count / 3, rise: gRise.index.count / 3, piece: gBit.index.count / 3, field: gBit.index.count / 3 * FIELD },
-      passes: composer ? composer.passes.map(p => p.name) : ['direct (MSAA)'], aoHalf: ao ? ao.configuration.halfRes : null,
+      passes: composer ? composer.passes.map(p => p.name) : NB ? ['scene (MSAA half float)', 'near blur + tone'] : ['direct (MSAA)'], aoHalf: ao ? ao.configuration.halfRes : null,
       ao: ao ? ao.configuration.aoSamples + '/' + ao.configuration.denoiseSamples : 'baked',
       calls: renderer.info.render.calls, programs: renderer.info.programs.length, lact: LACT, rise: Object.assign({}, RZ), covered }) };
   if (dev) Object.assign(api, { CFG, renderer, scene, cam, mat, composer, ao, dof, smaa, tone, outPass, U, FT, FP,
     force(o) { FORCE = o; dirty = true; kick(); },
     rebake() {
-      renderer.toneMappingExposure = low ? CFG.lowExposure : CFG.exposure; setBg();
+      renderer.toneMappingExposure = low && !NB ? CFG.lowExposure : CFG.exposure; setBg(); if (nbMat) nbMat.uniforms.lod.value = CFG.lowNearLod;
       scene.environmentIntensity = low ? CFG.lowEnvI : CFG.envI; scene.environmentRotation.set(CFG.envRX, CFG.envRY, CFG.envRZ);
-      aimKey(); U.aoBake.value = low ? CFG.lowAoBake : 1; U.lift.value = KF.lift;
+      aimKey(); U.aoBake.value = low ? CFG.lowAoBake : 1; U.aoDirect.value = low ? CFG.lowAoDirect : 0; U.lift.value = KF.lift;
       if (composer) { dofPass.enabled = CFG.dof > 0; ao.enabled = CFG.aoI > 0; ao.configuration.distanceFalloff = CFG.aoFall; ao.configuration.intensity = CFG.aoI;
         tone.mode = CFG.tone === 'neutral' ? ToneMappingMode.NEUTRAL : ToneMappingMode.AGX; }
       mat.color.set(CFG.color); mat.roughness = CFG.rough; mat.specularIntensity = CFG.spec; mat.clearcoat = CFG.cc; mat.clearcoatRoughness = CFG.ccRough;
@@ -460,12 +557,14 @@ export function start(X) {
       H1.visible = kind === 'hero'; H2.visible = kind === 'rise'; bits.visible = kind === 'field';
       if (kind === 'hero') poseHero(0, 0, 0);
       if (kind === 'rise') poseRise(.5, 0);
-      if (kind === 'field') layoutField();
+      if (kind === 'field') { layoutField(); bits.position.y = 0; }
       lensFor(kind === 'hero', kind === 'rise');
-      if (low) renderer.toneMappingExposure = CFG.lowExposure * (kind === 'hero' ? CFG.lowHeroK : kind === 'rise' ? CFG.lowRiseK : 1);
+      if (ao) ao.configuration.intensity = kind === 'hero' ? CFG.aoIHero : kind === 'rise' ? CFG.aoIRise : CFG.aoI;
+      if (low) expose(CFG.lowExposure * (kind === 'hero' ? CFG.lowHeroK : kind === 'rise' ? CFG.lowRiseK : CFG.lowFieldK));
       else { const kl = kind === 'hero' ? CFG.highHeroK : kind === 'rise' ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
+      actLight(kind);
       draw(1 / 60);
-      if (bg) scene.background = low ? bgOut : bgLin;
+      if (bg) scene.background = low && !NB ? bgOut : bgLin;
     } });
   kick();
   return api;

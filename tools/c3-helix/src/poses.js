@@ -19,35 +19,35 @@ export const KF = {
   // v(s): the axis' offset across it (vh, towards the lower right). Both fitted to their frames (silhouette overlap,
   // coverage and centroid at every 10% of the act, averaged over the spin, desktop and phone together), with no pixel
   // left at p .9 on either: an ease-in, slow at first, then faster until its end has left past the left edge.
+  // Round 2 refit (every 10% of the act, desktop and phone; u from the frames where its top-right end is in view, p .6-.8):
+  // their hero is bigger than the first measure said, R ~.5 vh (outer width ~1.2 vh): at the right spin phase this
+  // pose reproduces their frames at an overlap of .75-.87 from p .4 to .8, the old R .35 never above .5.
+  // ph: the phase that lays the top-right end's cut face about level, pointing right, at p .7-.8 (a visitor ~6 s in)
   hero: {
-    turns: 2.6, R: 0.35, ang: 47.5, tilt: 18, spin: 3.75, ph: .4, act: [1.12, 1.22],
-    u: [[0, 1.709], [0.2, 1.581], [0.4, 1.370], [0.6, 1.036], [0.8, 0.538], [0.9, 0.215], [1.0, -0.164], [1.1, -0.604], [1.22, -1.221], [1.4, -2.343]],
-    v: [[0, -0.216], [0.2, -0.282], [0.4, -0.354], [0.6, -0.432], [0.8, -0.515], [0.9, -0.559], [1.0, -0.604], [1.1, -0.651], [1.22, -0.708], [1.4, -0.799]],
+    turns: 2.6, R: 0.5, ang: 45.6, tilt: 11.8, spin: 3.75, ph: 2.5, act: [1.11, 1.22], exitM: .5,
+    u: [[0, 3.2], [0.2, 2.55], [0.4, 1.85], [0.6, 1.2], [0.732, 0.78], [0.854, 0.36], [0.976, 0], [1.098, -0.65], [1.22, -1.2], [1.4, -2.2]],
+    v: [[0, -0.345], [0.2, -0.42], [0.4, -0.53], [0.6, -0.62], [0.8, -0.68], [1, -0.7], [1.2, -0.72], [1.4, -0.75]],
   },
   // Act 2: straight up through the screen at a constant speed, axis vertical at the centre, one turn and a bit per act.
   // Its top leans a little towards the camera (lean, deg), so its top end runs up faster than its bottom end (theirs:
   // 1.99 against 1.75 px per px of scroll). in0: how far below the screen its top sits at p 0, out1: how far above the
   // screen its bottom sits at p 1 (vh).
   // ext: its two backbones stop further apart than the hero's (Garri: one strand's end runs on well past the other's)
-  rise: { turns: 1.8, R: .287, spinAct: 1.05, ph: 0, lean: 8.9, in0: .128, out1: .046, ext: [0, .85, .85, 0] },
-  // Act 3: six still pieces around the last call to action, fixed on the screen. [inner end x, y (vh from the centre),
-  // direction out (deg, 0 = right, 90 = up), lean (deg, + = the outer end towards the camera), turn (rad), depth (vh)].
-  // Garri's spokes (SPEC 7), pushed out just enough to keep a clear ellipse around our headline, button and email line
-  // (headline 0.53 x 0.12 vh above the centre, button and email below it) when the section sits centred on the screen;
-  // a phone sees the middle of the same ring (top and bottom pieces whole, the side pieces' inner ends at both edges).
-  // Thinner backbones that taper to their cut ends, a touch lighter than the big helix (lift: a share of the page grey).
-  bitTurns: 1.6, bitR: .1, lift: .1,
-  bitShape: { a: .19, b: .12, taper: .9, taperMin: .5, margin: 1.1 },
+  rise: { turns: 1.9, R: .287, spinAct: 1.05, ph: 0, lean: 8.9, in0: .09, out1: .046, ext: [0, .85, .85, 0] },
+  // Act 3, the ending: six still pieces around the last call to action. [inner end x, y (vh from the centre), direction
+  // out (deg, 0 = right, 90 = up), lean (deg, + = the outer end towards the camera), turn (rad), depth (vh)].
+  // Garri's spokes (SPEC 7): inner ends at (.35,.35) (.50,.20) (.62,.30) (.38,.55) (.50,.65) (.62,.50) of the screen
+  // (vw, vh at 1440 x 900), close around a small clear middle, their outer ends running off the edges; 2.2 turns each,
+  // backbones as thick as the big helix's. A phone sees the middle of the same ring (one scene, cropped: SPEC 2).
+  bitTurns: 2.2, bitR: .112, lift: .06,
+  bitShape: { a: .24, b: .13, taper: .9, taperMin: .97, margin: 1.1 },
+  // (fitted to their frame piece by piece: centroid, extent and main direction of each)
   field: [
-    [-.24, -.29, 160, 8, .4, 0], [.0, -.36, 94, 10, 2.1, 0], [.24, -.28, 22, 6, 3.6, 0],
-    [-.21, .13, 200, 10, 5.0, 0], [.02, .31, 268, 8, 1.2, 0], [.21, .12, -20, 8, 2.7, 0],
+    [-.165, -.2, 150, 8, .4, 0], [.067, -.27, 112, 10, 2.1, 0], [.17, -.20, 24, 6, 3.6, 0],
+    [-.19, .015, 209, 10, 5.0, 0], [.0, .105, 277, 8, 1.2, 0], [.19, .01, -32, 8, 2.7, 0],
   ],
-  // phones (portrait, narrower than 0.7 of their height): our headline runs the full width there, so the same six pieces
-  // sit above it, beside the button and below the email line, filling the narrow screen like Garri's phone ring
-  fieldM: [
-    [-.25, -.22, 112, 12, .4, 0], [.0, -.31, 84, 8, 2.1, -.05], [.25, -.21, 70, 10, 3.6, 0],
-    [-.25, .1, 262, 10, 5.0, 0], [.0, .34, 274, 8, 1.2, -.05], [.25, .08, 278, 12, 2.7, 0],
-  ],
+  // the pieces above and below the middle never run behind the headline block (button and email line included)
+  fieldPad: .01,
 };
 
 // a smooth curve through a table of [x, y] points (cubic Hermite, Catmull-Rom tangents; straight lines beyond the ends)
