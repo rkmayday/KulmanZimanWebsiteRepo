@@ -102,7 +102,17 @@
   /* ---------- the loop ---------- */
   const LO = -1, HI = 1.2;
   let raf = 0;
-  const setTarget = () => { tgt = clamp((scrollY - top) / VH, LO, HI); };
+  // from the moment the scene comes on screen until it has been built (u -1 to 1.2), it is drawn on the page grey and the menu
+  // bar's glass is plain grey instead of a live blur. The look is the same (the helix draws nothing here, and the scene is on
+  // plain grey), but the compositor no longer blends the full-screen helix canvas or
+  // re-blurs the bar on every frame, which halves its work while the four 3D layers move. Two class changes per pass.
+  // (The bar's glass is a touch more opaque meanwhile, so the last demo cards passing under it stay as faint as when blurred.)
+  let near = false;
+  const setTarget = () => {
+    const u = (scrollY - top) / VH; tgt = clamp(u, LO, HI);
+    const on = fx && u > LO && u <= HI;
+    if (on !== near) { near = on; root.classList.toggle('c3x-near', on); }
+  };
   const draw = () => { if (drawn !== cur) { drawn = cur; render(cur); } };
   const tick = () => {
     raf = 0; if (!live) return;
@@ -122,8 +132,8 @@
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     for (const en of es) { live = en.isIntersecting; if (live && fx) { setTarget(); cur = tgt; drawn = NaN; draw(); } }
   }, { rootMargin: '25% 0px' }) : null;
-  const near = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-    for (const en of es) if (en.isIntersecting && fx) { ready(); near.disconnect(); }
+  const soon = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    for (const en of es) if (en.isIntersecting && fx) { ready(); soon.disconnect(); }
   }, { rootMargin: '100% 0px' }) : null;
 
   const clearAll = () => {
@@ -138,13 +148,13 @@
     if (fx) {
       addEventListener('scroll', onScroll, { passive: true });
       if (io) io.observe(el); else live = true;
-      if (near) near.observe(el);
+      if (soon) soon.observe(el);
       measure(); setTarget(); cur = tgt; drawn = NaN; draw();
     } else {
       removeEventListener('scroll', onScroll);
-      if (io) io.disconnect(); if (near) near.disconnect();
+      if (io) io.disconnect(); if (soon) soon.disconnect();
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      live = false; vars();
+      live = false; vars(); if (near) { near = false; root.classList.remove('c3x-near'); }
     }
   };
 

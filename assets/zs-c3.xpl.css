@@ -15,12 +15,13 @@
   .c3x-copy { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 56px); align-items: start; }
   .c3x-copy > * { grid-column: 1; }
   .c3x-copy .c3x-body, .c3x-copy .c3x-go { grid-column: 2; }
-  .c3x-copy .c3x-body { grid-row: 1 / span 2; align-self: end; }
+  .c3x-copy .c3x-body { grid-row: 2; align-self: start; margin-top: 18px; }
   .c3x-copy .c3x-go { grid-row: 3; }
   .c3x-scene, .c3x-lead { display: none; }
   .c3x-still { grid-column: 1; margin-top: 44px; }
   .c3x-still img { display: block; width: 100%; max-width: 600px; height: auto; margin-inline: auto; }
-  .c3x-legend { grid-column: 2; margin: 44px 0 0; }
+  /* the still shows the interface on top, so the list reads the same way: 04 at the top, 01 at the bottom */
+  .c3x-legend { grid-column: 2; margin: 44px 0 0; display: flex; flex-direction: column-reverse; }
   .c3x + .c3-more { margin-top: clamp(64px, 10vh, 110px); }
 }
 
@@ -33,7 +34,7 @@
 .c3x-go svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .c3x-legend { list-style: none; padding: 0; }
 .c3x-legend li { position: relative; display: grid; gap: 4px; padding: 15px 0 15px 19px; border-top: 1px solid var(--c3-line2); }
-.c3x-legend li:last-child { border-bottom: 1px solid var(--c3-line2); }
+.c3x-legend li:first-child { border-bottom: 1px solid var(--c3-line2); }
 .c3x-legend li::before { content: ""; position: absolute; left: 0; top: 21px; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
 .c3x-legend b { font: 500 12px/19px var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3-ink); }
 .c3x-legend span { font-size: 15px; line-height: 1.35; color: var(--c3-ink2); }
@@ -60,9 +61,8 @@
   html.c3x-js .c3x-ly[data-i="3"] { transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0, 0, calc(354 * var(--k))); }
   html.c3x-js .c3x.c3x-mv .c3x-ly { will-change: transform; }
   html.c3x-js .c3x-ly img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* the concrete casts a soft navy shadow on the page, like the demo cards above */
-  html.c3x-js .c3x-ly[data-i="0"] { overflow: visible; }
-  html.c3x-js .c3x-ly[data-i="0"] img { border-radius: inherit; box-shadow: 0 0 0 1px var(--c3-line), 0 34px 60px -34px rgba(10, 20, 51, .55); }
+  /* no soft shadow inside a moving 3D layer (it grows the layer the compositor redraws every frame); the finished card gets
+     the demo cards' own shadow from its frame instead, as it lands */
   /* the interface is white type on clear glass: a faint navy edge keeps it readable over the grey page (once in place it sits on the concrete) */
   html.c3x-js .c3x-ly[data-i="3"] img { filter: drop-shadow(0 0 1px rgba(10, 20, 51, .55)); }
   /* porcelain plates: a breath of white and a navy hairline */
@@ -70,7 +70,7 @@
     background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
   html.c3x-js .c3x-ly[data-i="0"] .c3x-plate { background: none; }
   html.c3x-js .c3x-pt { position: absolute; right: 0; top: 0; width: 0; height: 0; }
-  html.c3x-js .c3x-frame { position: absolute; inset: 0; border-radius: calc(14 * var(--k)); box-shadow: 0 0 0 1px var(--c3-line2); opacity: 0; pointer-events: none; }
+  html.c3x-js .c3x-frame { position: absolute; inset: 0; border-radius: calc(14 * var(--k)); box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); opacity: 0; pointer-events: none; }
   /* the finished card's caption, like the demo cards above */
   html.c3x-js .c3x-cap { position: absolute; left: 0; right: 0; top: calc(641 * var(--k) + 18px); display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
     margin: 0; padding-inline: 2px; opacity: 0; transform: translate3d(0, 10px, 0); }
@@ -82,4 +82,7 @@
   html.c3x-js .c3x-legend li::before { left: -19px; top: 7px; }
   html.c3x-js .c3x-legend span { font-size: 14.5px; white-space: nowrap; }
   html.c3x-js .c3x + .c3-more { margin-top: clamp(24px, 4vh, 48px); }
+  /* while the scene is on screen and moving: drawn on the page grey, and the menu bar's glass is plain grey (zs-c3.xpl.js explains) */
+  html.c3x-near .c3x-pin { background: #ddddde; }
+  html.c3x-near body.c3 .nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(221, 221, 222, .94); }
 }

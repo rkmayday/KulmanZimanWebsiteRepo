@@ -35,7 +35,7 @@
   let BEAD, NODE;
   function Strand(cv, o) {
     // small canvases drawn on the CPU: cheaper per redraw than a GPU canvas round trip for something this size
-    const g = cv.getContext('2d', { willReadFrequently: true }) || cv.getContext('2d');
+    const g = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, last = '';
     this.size = () => {
       const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
@@ -147,20 +147,17 @@
     };
     requestAnimationFrame(tick);
   };
-  // a number that rolls into place, digit by digit (transforms only). The real number stays for screen readers.
+  // a number that rolls into place, every digit counting up from 0 (one moving strip per number, transforms only).
+  // The real number stays for screen readers.
   const odometer = (host, textNode, delay) => {
     const val = textNode.textContent.trim(); if (!val) return null;
     const box = mk('span', 'c3m-od'), sr = mk('span', 'c3m-sr'); sr.textContent = val;
-    const vis = mk('span', 'c3m-odv'); vis.setAttribute('aria-hidden', 'true');
-    [...val].forEach((ch, i) => {
-      if (!/\d/.test(ch)) { vis.appendChild(D.createTextNode(ch)); return; }
-      const dg = mk('span', 'c3m-dg'), sz = mk('span', 'c3m-sz'), st = mk('span', 'c3m-st');
-      sz.textContent = ch;
-      let s = ''; for (let k = 0; k < 20; k++) s += '<i>' + (k % 10) + '</i>';
-      st.innerHTML = s; st.style.setProperty('--n', 10 + +ch); st.style.setProperty('--d', (delay + i * .12) + 's');
-      dg.append(sz, st); vis.appendChild(dg);
-    });
-    box.append(vis, sr); textNode.replaceWith(box); return box;
+    const vis = mk('span', 'c3m-odv'), dg = mk('span', 'c3m-dg'), sz = mk('span', 'c3m-sz'), st = mk('span', 'c3m-st');
+    vis.setAttribute('aria-hidden', 'true'); sz.textContent = val;
+    const N = 10; let s = '';
+    for (let k = 0; k <= N; k++) s += '<i>' + val.replace(/\d/g, d => Math.round(k * d / N)) + '</i>';
+    st.innerHTML = s; st.style.setProperty('--to', (-100 * N / (N + 1)).toFixed(4) + '%'); st.style.setProperty('--d', delay + 's');
+    dg.append(sz, st); vis.appendChild(dg); box.append(vis, sr); textNode.replaceWith(box); return box;
   };
 
   /* ---------------- the loop ---------------- */
@@ -198,21 +195,21 @@
     const strands = [];   // every canvas strand, for sizing
 
     // ---- connectors: a short porcelain strand that opens a section, zipping itself together as it scrolls up ----
+    // drawn once; as it rises into view it is drawn in from the top (two transforms, no redraw while scrolling)
     const conn = (parent, before, cls) => {
       const w = mk('div', 'c3m-x c3m-con' + (cls ? ' ' + cls : '')); w.setAttribute('aria-hidden', 'true');
-      const cv = mk('canvas'); w.appendChild(cv); parent.insertBefore(w, before || null);
+      const inner = mk('i'), cv = mk('canvas'); inner.appendChild(cv); w.appendChild(inner); parent.insertBefore(w, before || null);
       const st = new Strand(cv, { axis: 'v', amp: 11, pitch: 78, rung: 10, tube: 4.4, bead: 2.9, fade: 16 });
       strands.push(st);
-      let top = 0, h = 0, zp = -1;
+      let top = 0, h = 1, lz = -1;
       mods.push({
-        m() { st.size(); top = offTop(w); h = w.offsetHeight; },
+        m() { st.size(); st.draw(0, .6, null); top = offTop(w); h = w.offsetHeight || 1; lz = -1; },
         f(y, vh) {
           const t = top - y; if (t > vh + 40 || t + h < -40) return;
-          const L = st.L();
-          zp = RM ? 1 : cl((vh * .96 - t) / (vh * .5));   // zips from top to bottom as it rises from the bottom to half way
-          const zf = RM ? null : (U => cl((zp * (L + 40) - U) / 40));
-          st.draw(0, RM ? .6 : .6 + (1 - zp) * 5.5, zf);   // it turns as it zips, and is still once zipped
-        }
+          const z = RM ? 1 : Math.round(ease(cl((vh * .96 - t) / (vh * .45))) * h) / h;
+          if (z !== lz) { lz = z; w.style.transform = z === 1 ? '' : 'translateY(' + ((z - 1) * h).toFixed(1) + 'px)'; inner.style.transform = z === 1 ? '' : 'translateY(' + ((1 - z) * h).toFixed(1) + 'px)'; }   // 2D: no extra layer to keep
+        },
+        r() { w.style.transform = inner.style.transform = ''; }
       });
     };
     const state = $('.c3-state'); if (state) conn(state, state.firstChild, 'c3m-con-top');
@@ -234,7 +231,7 @@
           const t = top - y; if (t > vh + 20 || t + h < -20) return;
           const k = cl((vh * .88 - t) / (vh * .5 + h * .4));
           for (let i = 0; i < n; i++) {
-            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 12) / 12;
+            const o = Math.min(.99, Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 12) / 12);   // never exactly 1: crossing it would re-layout the word
             if (o !== last[i]) { last[i] = o; ws[i].style.opacity = o; }
           }
         },
@@ -333,8 +330,7 @@
     strands.push(s0, s1);
     const zip = $('.c3m-zip', sp), zipi = $('.c3m-zipi', sp), head = $('.c3m-head', sp);
     const dots = lis.map(() => { const d = mk('i', 'c3m-dot'); sp.appendChild(d); return d; });
-    const nums = lis.map(li => $('.c3-n', li));
-    let wTop = 0, wH = 1, lt = [], seen = lis.map(() => false), onS = lis.map(() => null), lz = -1;
+    let wTop = 0, wH = 1, lt = [], onS = lis.map(() => null), lz = -1;
     mods.push({
       m() {
         s0.size(); s1.size(); wTop = offTop(sp); wH = sp.offsetHeight || 1;
@@ -353,7 +349,7 @@
         }
         lis.forEach((li, i) => {
           const v = zl > lt[i] - 10;
-          if (v !== onS[i]) { onS[i] = v; li.classList.toggle('c3m-on', v); dots[i].classList.toggle('c3m-on', v); if (v && !seen[i]) { seen[i] = true; if (nums[i]) decode(nums[i]); } }
+          if (v !== onS[i]) { onS[i] = v; li.classList.toggle('c3m-on', v); dots[i].classList.toggle('c3m-on', v); }
         });
       },
       r() { lis.forEach((li, i) => { li.classList.remove('c3m-on'); dots[i].classList.remove('c3m-on'); }); onS = lis.map(() => null); }
