@@ -47,7 +47,7 @@ export const CFG = {
   // ... and per act (the phone crops into the big hero's shadow side, and sees the rise without screen-space AO)
   lowHeroK: 1.35, lowRiseK: .66, lowFieldK: .85,
   // ... and the hero's own baked contact shading on phones (deeper greys where rungs meet the strands and strands cross)
-  lowHeroAoIn: .7, lowHeroAoFoot: .5,
+  lowHeroAoIn: .55, lowHeroAoFoot: .7,
   // high tier: the same per act, as a gain on the light (its background goes through the tone mapper, so it keeps one exposure)
   highHeroK: 1.38, highRiseK: .85,
   // ... and the balance of the key light against the studio photo, and the rim, per act (both tiers): the hero wants
@@ -56,7 +56,7 @@ export const CFG = {
   // the high tier's pixel ratio: Garri draws at 1 and lets the browser scale it up, so its edges are soft (SPEC 5)
   highDpr: 1.25,
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
-  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 4.5, aoIRise: 1.5, aoRHero: 1, aoHalf: false, aoQ: 'High',
+  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 5.5, aoIRise: 1.5, aoRHero: 1.3, aoHalf: false, aoQ: 'High',
   // low tier: a cheap near blur (Garri's phone softens the strand nearest the camera too): each pixel's blur weight
   // comes from its own depth (written with the colour), and one last pass mixes in a soft copy taken from the mipmaps
   // (lowNear: how much, lowNearLod: how soft; 0 turns it off)
@@ -444,7 +444,7 @@ export function start(X) {
   // lift. On a computer the helix then glides into its place (1.2 s, ease-out); never on touch screens
   let veiled = D.documentElement.classList.contains('loading');
   const GLIDE = !touch && veiled;
-  let glide0 = -1;
+  let glide0 = -1, maskAt = null;
   addEventListener('zs:shown', () => { veiled = false; if (GLIDE && glide0 < 0) glide0 = performance.now(); last = 0; dirty = true; kick(); });
   // menus and panels drawn over the page (the phone drawer, the plan and settings panels): nothing is drawn under them
   const covers = [].slice.call(D.querySelectorAll('.stp, .setp'));
@@ -479,6 +479,12 @@ export function start(X) {
     const heroOn = pH < 1, riseOn = qI > 0 && qI < 1;
     // the ending: still pieces that scroll in whole with their section, then stay put once it reaches the top
     if (endOn) bits.position.y = FORCE ? 0 : -Math.max(0, M.end.top - y) / vh;
+    // ... and never show above their own section: a soft 160 px fade that starts 80 px above the section's top (a CSS
+    // mask on the canvas, from the same numbers as the pieces' own offset: no layout reads)
+    const mk = endOn && !FORCE && M.end.top - y > -80 ? Math.round(M.end.top - y) : null;
+    if (mk !== maskAt) { maskAt = mk;
+      const v = mk == null ? '' : 'linear-gradient(to bottom,transparent ' + (mk - 80) + 'px,#000 ' + (mk + 80) + 'px)';
+      cv.style.maskImage = v; cv.style.webkitMaskImage = v; }
     const on = heroOn || riseOn || endOn;
     if (on) t += dt;
     H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
