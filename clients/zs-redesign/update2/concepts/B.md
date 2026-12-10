@@ -166,7 +166,7 @@ Text only ever moves as a whole block, carried by the camera move it belongs to.
 | | Desktop (1101+, fine pointer, motion allowed) | Phones and tablets |
 |---|---|---|
 | Scrolling | Scroll-scrubbed and pinned. The engine lerps 0.14 per frame toward the scroll target, on top of smooth.js's own glide. | Native scrolling only, no pins |
-| Motion | | One-time CSS intros (shutters and lines, 900ms) and small one-shot image rises (16px, 600ms, IntersectionObserver) |
+| Motion | | One-time CSS intros (shutters and lines, 900ms) and small one-shot image rises (16px, 600ms, transform only, never a fade; IntersectionObserver) |
 | Allowed properties | Transform, plus opacity only on non-text decoration (the glow, glass plates) | Transform only (opacity only on non-text) |
 
 **Easings:**
@@ -198,15 +198,17 @@ Real photos (F-numbers from `research/photos.md`) are used only as cinematic int
 - shadows a touch cooler
 - colour calmed by 10%
 - a soft vignette, corners about 18% darker
-- the frame's single warm accent kept: F02's red light line, F13's red trails
+- each frame's warm accent kept: F12's red trails, F09's amber horizon, F15's warm windows
 
-**Recipe** (tested; it produced the four desktop crops below). Run it with `python3 -I` because the photos are downloaded files. Keep the script outside the photo folder.
+**Recipe** (tested on Dec 10; it produced every crop in this file, desktop and phone, with the sizes listed). Run it with `python3 -I` because the photos are downloaded files. Keep the script outside the photo folder.
 
 ```python
-# grade.py SRC OUT WIDTH [x0 y0 x1 y1] [--flip]
+# grade.py SRC OUT WIDTH [x0 y0 x1 y1] [--flip] [--soft] [--q=82]
 import sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-a = sys.argv[1:]; flip = '--flip' in a; a = [x for x in a if x != '--flip']
+a = sys.argv[1:]; flip = '--flip' in a; soft = '--soft' in a
+q = next((int(x[4:]) for x in a if x.startswith('--q=')), 82)
+a = [x for x in a if not x.startswith('--')]
 src, out, width = a[0], a[1], int(a[2])
 im = Image.open(src).convert('RGB')
 if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
@@ -219,21 +221,25 @@ w, h = im.size
 m = Image.new('L', (w // 8, h // 8), 0); ImageDraw.Draw(m).ellipse((-w // 16, -h // 16, w // 8 + w // 16, h // 8 + h // 16), fill=255)
 m = m.filter(ImageFilter.GaussianBlur(w // 40)).resize((w, h), Image.BILINEAR)
 im = Image.composite(im, ImageEnhance.Brightness(im).enhance(0.82), m)
-im.resize((width, round(h * width / w)), Image.LANCZOS).save(out, 'WEBP', quality=82, method=6)
+im = im.resize((width, round(h * width / w)), Image.LANCZOS)
+if soft: im = im.filter(ImageFilter.GaussianBlur(0.5))
+im.save(out, 'WEBP', quality=q, method=6)
 ```
 
 **Sources.** The 2400px local copies are in `/tmp/claude-0/s/041127703743/scratchpad/u2-photos-raw/final/`. If that folder is wiped, download again using the links in photos.md, into a new empty folder.
 
 The crops below are in the 2400px copies' pixels. Measured sizes after grading:
 
-| Out file | Source | Crop (x0 y0 x1 y1) | Out size | KB |
-|---|---|---|---|---|
-| `c2/f02-band-2400.webp` | F02 (2400x1601) | 0 300 2400 1234 | 2400x934 | 58 |
-| `c2/f13-2400.webp` | F13 | 0 50 2400 1550 | 2400x1500 | 222 (export at q78, about 180) |
-| `c2/f48-band-2400.webp` | F48, `--flip` | 0 456 2400 1256 | 2400x800 | about 50 |
-| `c2/f11-band-2400.webp` | F11 | 80 360 2400 973 | 2320x613, export 2320 | about 110 |
+| Out file | Source | Crop (x0 y0 x1 y1) | Options | Out size | KB |
+|---|---|---|---|---|---|
+| `c2/f12-2400.webp` | F12, night road with light trails (Jack White) | 0 50 2400 1550 | `--soft --q=80` | 2400x1500 | 248 |
+| `c2/f09-band-2400.webp` | F09, Los Angeles at blue hour (Benni Talent) | 0 330 2400 1264 | | 2400x934 | 148 |
+| `c2/f48-band-2400.webp` | F48, fibre-optic tip (Compare Fibre) | 0 456 2400 1256 | `--flip` | 2400x800 | 57 |
+| `c2/f15-band-2320.webp` | F15, lit office towers (Tsuyoshi Kozu) | 80 150 2400 763 | | 2320x613 | 126 |
 
-On F11 the crop starts at x 80 to drop a sliver of sign lettering at the far left edge.
+- `--soft` is a 0.5px blur after the resize. It takes the road grain out of F12, which otherwise weighs 350 KB; at 1440 it cannot be seen.
+- F15's crop stays above the "Oakwood" sign on the left-hand building, so no lettering shows.
+- **Why these four.** Concept A (Mission Control) already uses F02, F11, F13, F25, F46 and F47. B uses none of them, so the designs look different side by side.
 
 ### 2.6 Instrument layer and components
 
@@ -268,6 +274,20 @@ This is the "futuristic IT/tech" layer, done with typography and hairlines only.
 
 **Icons in circles.** Gear, burger, close buttons and process markers use `display:grid; place-items:center`, with even-pixel icon sizes, so every icon sits exactly centred.
 
+### 2.7 Where each effect comes from (the Scrolltide rule)
+
+We have no Scrolltide licence, so every effect below is rebuilt in our own vanilla JS/CSS. We copy no Scrolltide (or library) code, prompts or assets. Names are from `research/scrolltide-components.md`, `research/scrolltide-templates.md` and `research/ai-libraries.md`.
+
+| Our effect | Closest pattern we studied | What we change |
+|---|---|---|
+| P1 opening: the split headline whose two lines ride the edges of an opening band | Scrolltide **Zoom Reveal** (Card, Oct 14: words ride the edges of a media chip that grows to full screen); Animata **Aperture Reveal** | Vertical instead of horizontal. A still 2x demo screenshot, not a video (no videos, Ryder Nov 29). Ends as a framed product shot, with a `data-stop` at the band. |
+| P2 Joule's pages standing up | Aceternity **Container Scroll Animation** (a screen that flattens as you scroll) | A grid of seven real pages instead of one screen. Transform only. |
+| P3 GRAIN pulled apart into its layers | Scrolltide templates with a word split around a cut-out subject (Macaw, Marea, MIRÉ: photo, word, cut-out); MotionSites **Burger Layers** (an exploded stack) | Our own demo's real layers, captured from the built page. Engineering-style leaders and a legend. It assembles as you scroll. |
+| P4 Aurel iris | Zoom Reveal again (words pushed out by the growing media) | A circle that matches the circle in Aurel's own design, then hard cuts down the page |
+| P5 lineup gather | The "screen tunnel into a wall of our demos" idea in `scrolltide-templates.md` (from The Rotunda and Aperture) | Flat, with no 3D tunnel. One big screen shrinks into its slot while the wall converges around it. |
+| P6 process beam | Aceternity **Tracing Beam**; Scrolltide **Step Path** | One cobalt line drawn with `scaleX`; the markers change colour |
+| P7 page dial | Scrolltide **Tuner** (Input, Nov 10) | Instant number swaps, no rolling digits. It drives the real plan links. |
+
 ---
 
 ## 3. Desktop storyboard (1440x900)
@@ -290,6 +310,8 @@ This is the "futuristic IT/tech" layer, done with typography and hairlines only.
 <link href="(the Google Fonts link from 2.2)" rel="stylesheet">
 <link rel="preload" as="image" media="(min-width: 768px)" href="{{ASSETS}}u2/demos/joule-d0-2400.webp" imagesrcset="{{ASSETS}}u2/demos/joule-d0-1600.webp 1600w, {{ASSETS}}u2/demos/joule-d0-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="(max-width: 767px)" href="{{ASSETS}}c2/m/joule-band-1080.webp" fetchpriority="high">
+<!-- Photos (Unsplash License, no credit required): night road Jack White (F12), Los Angeles at blue hour Benni Talent (F09),
+     fibre optic Compare Fibre (F48), office towers Tsuyoshi Kozu (F15). Every other picture is one of our own demo sites. -->
 <link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
 <link rel="stylesheet" href="{{ASSETS}}zs-c2.css">
 </head>
@@ -465,7 +487,7 @@ The shutter bars are `#050607`, the exact page colour, so the aperture reads as 
   - multiply both by `(1 - eC)` during B → C
 - **Text positions.** The CSS gives line 1, line 2, the under-block, the HUD and the caption their **state B** positions (`top:` in `--k` units). It also sets their **state A transforms** in CSS with `--k` (for example `.c2-l1{transform:translateY(calc(174 * var(--k)))}`), so the first paint is state A without waiting for JS. JS then writes the transforms.
 - **First paint.** The loader covers the very first visit. Later visits have no loader and still paint state A.
-- Under 2x displays, keep `.c2-mv` on the image only while moving (the `c2-go` rule). The rest frame at B is then re-rasterised at scale 1.00 and is sharp.
+- Keep `will-change` on the image only while it moves (the `c2-go` rule), so the resting frame at B is re-rasterised at scale 1.00 and stays sharp.
 
 **Hover and focus at the stop.**
 - Buttons have normal hovers.
@@ -721,11 +743,11 @@ Each tile is `<a>` to its demo. The image `alt` is empty, because the name and i
 
 **Purpose.** The three rounds, the 72-hour rule, the one-month promise and the full refund. These are the facts that close the sale.
 
-**Photo:** F13 (highway long exposure, red and white trails curving away), `c2/f13-2400.webp`. The top 45% is black sky, which holds the headline.
+**Photo:** F12, a low view down a night road: red and white-teal light trails converging on a vanishing point under street lamps, `c2/f12-2400.webp`. The road ahead is the timeline. The top third is dark sky, with the lamps near the top centre; a top overlay calms them behind the headline.
 
 **Structure:**
 - The section is `min-height:200vh`.
-- `.c2-proc-bg{position:sticky; top:0; height:100vh}` holds the photo (object-fit cover, centred). It has an overlay `linear-gradient(to bottom, rgba(5,6,7,0) 40%, rgba(5,6,7,.82) 75%, #050607 100%)`.
+- `.c2-proc-bg{position:sticky; top:0; height:100vh}` holds the photo (object-fit cover, centred). It has one overlay, `linear-gradient(to bottom, rgba(5,6,7,.72) 0%, rgba(5,6,7,0) 36%, rgba(5,6,7,0) 45%, rgba(5,6,7,.82) 75%, #050607 100%)`: dark behind the headline, clear across the horizon, dark again behind the timeline.
 - `.c2-proc-in` (`margin-top:-100vh`) scrolls over it normally.
 
 **Copy (in order):**
@@ -758,7 +780,7 @@ Each tile is `<a>` to its demo. The image `alt` is empty, because the name and i
 **Purpose.** Pick a size and pay once, with Premium recommended, the Care Plan and the guarantee all visible.
 
 **1. Band.**
-- A full-bleed figure, 1440x560, F02 (cobalt tower edge with the red light line), `c2/f02-band-2400.webp`, `object-position:50% 40%`.
+- A full-bleed figure, 1440x560, F09 (Los Angeles at blue hour: a big navy sky over a carpet of city lights, the horizon at about two thirds of the band), `c2/f09-band-2400.webp`, `object-position:50% 50%`.
 - **Overlay at x 64, y 72** inside the band, on the empty navy sky:
   - label `06 · Pricing`
   - **H2** 88px: "Pick a size." / "Pay once."
@@ -862,12 +884,12 @@ Each tile is `<a>` to its demo. The image `alt` is empty, because the name and i
 
 **Purpose.** It ends the way it began. The same split headline and the same aperture, now over a tower of lit office windows: every window a business, yours next.
 
-**Photo:** F11, `c2/f11-band-2400.webp` (band crop of the lit block in black).
+**Photo:** F15, `c2/f15-band-2320.webp` (band crop of lit office towers in black).
 
 **DOM** (the same idea as the opening):
 
 ```html
-<h2 class="c2-fin-h"><span class="c2-l1">Let's build</span> <span class="c2-film">(F11 img, alt="")</span> <span class="c2-l2">yours.</span></h2>
+<h2 class="c2-fin-h"><span class="c2-l1">Let's build</span> <span class="c2-film">(F15 img, alt="")</span> <span class="c2-l2">yours.</span></h2>
 ```
 
 Then:
@@ -923,10 +945,10 @@ overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; paddi
 | P3 Professional | Label, H2 "Built in / layers.", body, price, buttons. **Exploded still:** `c2/grain-xpl-1170.webp`, a real render of the desktop scene at full explode (7.2), 350px wide, with a 16px one-shot rise. **Legend** as a numbered list under it (4 rows with hairlines). **Pages snap row:** `u2/demos/grain-m0-780.webp`, `c2/m/grain-shop-m0-600.webp`, `c2/m/grain-lookbook-m0-600.webp`. `Also Professional` links. | No 3D scene, no leaders, no assembly. |
 | P4 Starter | Label, H2 "One page." / "Total focus." (stacked). **Circle:** `c2/m/aurel-ring-900.webp` (a square crop around the ring from the plate, so no headline letters are cut; see 7.1), 260px, `border-radius:50%`, 1px `--c2-line-2`, centred, one-shot scale .94 to 1. Body, price `$284`, buttons. **Two shots side by side:** `u2/demos/aurel-m0-780.webp` (chip `01 · Top of the page`) and `u2/demos/aurel-m1-780.webp` (chip `02 · Further down`), each 169 wide. `Also Starter` links. | No iris, no hard cuts, no readout. |
 | P5 Lineup | Label, H2 "The lineup.", sub. **3 snap rows** (Premium, Professional, Starter), each with its mono row label and 7 cards 160x272 from `c2/m/<slug>-m0-400.webp`, name (Mona 600 15px) and industry (mono 12px) under each. `See all 21 demos` full width. | No gather, no big Sentinel screen. |
-| P6 How it works | **Photo** full-bleed 390x488, `c2/m/f13-1080x1350.webp` (portrait crop on the vanishing point; the top 40% is black), with the label and H2 "Three rounds." / "One month." over its black top. Lede below. **Vertical timeline:** a 1px rail on the left, 3 markers (24px circles, 8px dot, already "on" in cobalt), text to the right. Fine print and links. | No sticky photo, no dolly, no beam draw (it is shown complete). |
-| P7 Pricing | **Photo** 390x488, `c2/m/f02-1080x1350.webp` (portrait crop on the red line and roof edge), with label and H2 "Pick a size." / "Pay once." over the sky. Sub. **Dial** full width (thumb 32px, 44px hit), ticks, the output card below it, its button full width. `[[TIERS]]` stacked (Starter, Professional, Premium; Premium ringed with `Recommended`). Includes list. Care Plan card stacked. `[[GUAR]]` as 3 lines. Notes. | Examples thumbnails row (the lineup above already shows them). No dolly. |
-| P8 Reviews | **Band** 390x234, `c2/m/f48-1170x700.webp`. Score row, quote 30px / 1.2, caption. | No dolly. |
-| P9 Finale | "Let's build" (42px), **band** 350x220 `c2/m/f11-1080x680.webp` (radius 14), "yours.", lede, buttons full width. The same CSS shutter intro as P1, started once when it enters (IntersectionObserver adds `.c2-in`). | No scrubbed aperture. |
+| P6 How it works | Label and H2 "Three rounds." / "One month." on the page black, **above** the photo (the street lamps sit where text would go). **Photo** full-bleed 390x488, `c2/m/f12-1080x1350.webp` (portrait crop on the vanishing point). Lede below. **Vertical timeline:** a 1px rail on the left, 3 markers (24px circles, 8px dot, already "on" in cobalt), text to the right. Fine print and links. | No sticky photo, no dolly, no beam draw (it is shown complete). |
+| P7 Pricing | **Photo** 390x488, `c2/m/f09-1080x1350.webp` (portrait crop: navy sky over the city lights), with label and H2 "Pick a size." / "Pay once." over the sky. Sub. **Dial** full width (thumb 32px, 44px hit), ticks, the output card below it, its button full width. `[[TIERS]]` stacked (Starter, Professional, Premium; Premium ringed with `Recommended`). Includes list. Care Plan card stacked. `[[GUAR]]` as 3 lines. Notes. | Examples thumbnails row (the lineup above already shows them). No dolly. |
+| P8 Reviews | **Band** 390x234, `c2/m/f48-1170x702.webp`. Score row, quote 30px / 1.2, caption. | No dolly. |
+| P9 Finale | "Let's build" (42px), **band** 350x220 `c2/m/f15-1080x680.webp` (radius 14), "yours.", lede, buttons full width. The same CSS shutter intro as P1, started once when it enters (IntersectionObserver adds `.c2-in`). | No scrubbed aperture. |
 | Footer | Stacked groups, 44px link rows (see 6). | |
 
 **Phone performance:**
@@ -947,8 +969,8 @@ Tablets get the **phone structure at tablet sizes**: native scroll, no pins, no 
 | Professional | The exploded still (`c2/grain-xpl-1170.webp`, alpha) at 60% width with the legend list beside it at 40%. The pages are 3 desktop tiles in a row. |
 | Starter | The H2 split horizontally around a static 300px circle (`c2/m/aurel-ring-900.webp`), like desktop state A. Then the three frames f1-f3 as 3 desktop tiles with their readouts as chips. |
 | Lineup | 3 snap rows of desktop tiles, 260px wide. |
-| How it works | Photo band 16:9 (`c2/f13-2400.webp`, `object-position` centre). Timeline in 3 columns at 900px and up, vertical below that. |
-| Pricing | Band (`c2/f02-band-2400.webp`). Dial and output side by side. `[[TIERS]]` in 3 columns at 900px and up, stacked below. Examples row at 900px and up. |
+| How it works | Label and H2 above a photo band 16:9 (`c2/f12-2400.webp`, `object-position` centre). Timeline in 3 columns at 900px and up, vertical below that. |
+| Pricing | Band (`c2/f09-band-2400.webp`) with the label and H2 over its sky. Dial and output side by side. `[[TIERS]]` in 3 columns at 900px and up, stacked below. Examples row at 900px and up. |
 | Reviews / Finale | As phone, at desktop type sizes scaled by 0.8. |
 
 ---
@@ -1055,9 +1077,9 @@ Sharpness rule: the source is at least 1.5x the largest CSS size it shows at. Th
 | Aurel frames | `c2/aurel-plate-1600.webp`, `c2/aurel-f1-1600.webp` (captured as a pair, 7.2), `u2/demos/aurel-d1-1600.webp`, `u2/demos/aurel-d4-1600.webp` | 1040 | 1.54x | 4 × 75 |
 | Lineup big | `u2/demos/sentinel-d1-1600.webp` | 1040 | 1.54x | 70 |
 | Lineup tiles and pricing thumbs | `u2/demos/<slug>-d1-960.webp` × 21 (shared with the Premium and GRAIN tiles) | 177 / 120 | 5x | about 21 × 24 |
-| Photos | `c2/f02-band-2400.webp`, `c2/f13-2400.webp`, `c2/f48-band-2400.webp`, `c2/f11-band-2400.webp` | 1440 | 1.67x | 58 + 180 + 50 + 110 |
+| Photos | `c2/f09-band-2400.webp`, `c2/f12-2400.webp`, `c2/f48-band-2400.webp`, `c2/f15-band-2320.webp` | 1440 | 1.6x to 1.67x | 148 + 248 + 57 + 126 |
 
-Desktop total is about 1.85 MB of pictures, all but 84 KB loaded as you scroll. The first view is about 450 KB transferred in all: HTML, CSS, JS, fonts and the hero. For comparison, the live home today transfers about 1149 KB on desktop, 603 KB of it three.js; this page loads no three.js.
+Desktop total is about 2.1 MB of pictures, all but 84 KB loaded as you scroll. The first view is about 450 KB transferred in all: HTML, CSS, JS, fonts and the hero. For comparison, the live home today transfers about 1149 KB on desktop, 603 KB of it three.js; this page loads no three.js.
 
 **Phone:**
 
@@ -1070,7 +1092,7 @@ Desktop total is about 1.85 MB of pictures, all but 84 KB loaded as you scroll. 
 | Aurel circle | `c2/m/aurel-ring-900.webp`: a square crop of the 2880x1800 plate capture (headline hidden), x 809 to 1809, y 256 to 1256 (centred on the ring at 1309, 756), out 900. Side 1000 keeps the `62 dB Turnstile` chip and the `Scroll to switch on quiet` cue outside the circle | 260 | 60 |
 | Aurel shots | `u2/demos/aurel-m0-780.webp`, `u2/demos/aurel-m1-780.webp` | 169 | 2 × 40 |
 | Lineup | `c2/m/<slug>-m0-400.webp` × 21 | 160 | 21 × 14 |
-| Photos | `c2/m/f13-1080x1350.webp`, `c2/m/f02-1080x1350.webp`, `c2/m/f48-1170x700.webp`, `c2/m/f11-1080x680.webp` | 390 / 350 | about 330 |
+| Photos | `c2/m/f12-1080x1350.webp`, `c2/m/f09-1080x1350.webp`, `c2/m/f48-1170x702.webp`, `c2/m/f15-1080x680.webp` | 390 / 350 | 136 + 85 + 41 + 63 |
 
 Phone total is about 1.3 MB, and only about 70 KB of it is in the first view. Snap rows lazy-load only the cards near the screen.
 
@@ -1135,12 +1157,12 @@ For alpha layers, add `alpha_quality=90`.
 
 | Photo | Crop (x0 y0 x1 y1) |
 |---|---|
-| F13 | 460 250 1540 1600 (out 1080x1350) |
-| F02 | 900 150 1980 1500 (out 1080x1350) |
+| F12 `--soft --q=80` | 660 250 1740 1600 (out 1080x1350) |
+| F09 | 660 250 1740 1600 (out 1080x1350) |
 | F48 `--flip` | 500 320 1900 1160 (out 1170x702) |
-| F11 | 640 180 1720 860 (out 1080x680) |
+| F15 | 1200 200 2280 880 (out 1080x680) |
 
-Check each on a contact sheet before committing.
+All eight photo crops (four desktop, four phone) were graded and checked on a contact sheet on Dec 10. The local results are in `/tmp/claude-0/s/041127703743/scratchpad/conceptB-work/final-photos/` (scratch space: if it is gone, re-run the recipe).
 
 ### 7.3 Engine rules (the checklist the builder must keep)
 
@@ -1207,7 +1229,7 @@ Check each on a contact sheet before committing.
 
 **4. Overflow:** `scrollWidth <= innerWidth` at every size; no clipped headline glyphs (each H1/H2 box fits inside the viewport at rest).
 
-**5. Pictures:** for every visible `<img>`, `naturalWidth >= 1.5 × rendered CSS width` (2x for the opening).
+**5. Pictures:** for every visible `<img>`, `naturalWidth >= 1.5 × rendered CSS width`. The opening uses the 2400 source: the house rule's 2x, capped at 2400.
 
 **6. Phone performance:** 4x CPU throttle (CDP `Emulation.setCPUThrottlingRate`), scroll the whole page. Pass if there are no long tasks over 50 ms during the scroll and the frame times hold 60fps.
 
