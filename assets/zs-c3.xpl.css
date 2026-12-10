@@ -41,11 +41,13 @@
 
 /* ---------- computers: the pinned scene (zs-c3.xpl.js drives it; this is its first frame, pulled apart) ---------- */
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.c3x-js .c3x { height: calc(var(--vh, 1vh) * 220); margin-top: clamp(40px, 7vh, 80px); }
+  /* the top margin clears the right-hand demo cards' downward stagger (zs-c3.css .c3-card:nth-child(2n)), so the last card's
+     caption is never under the pin's grey */
+  html.c3x-js .c3x { height: calc(var(--vh, 1vh) * 220); margin-top: calc(clamp(40px, 9vh, 110px) + clamp(40px, 7vh, 80px)); }
   html.c3x-js .c3x-pin { position: sticky; top: 0; display: block; width: auto; height: calc(var(--vh, 1vh) * 100); margin: 0; padding: 0; }
   html.c3x-js .c3x-copy { position: absolute; z-index: 2; left: calc(var(--ox) + 84 * var(--k)); top: calc(var(--oy) + 214 * var(--k)); width: calc(330 * var(--k)); display: block; }
   html.c3x-js .c3x-h { margin-top: calc(18 * var(--k)); font-size: calc(46 * var(--k)); }
-  html.c3x-js .c3x-body { margin-top: calc(24 * var(--k)); font-size: max(15px, calc(17 * var(--k))); }
+  html.c3x-js .c3x-body { margin-top: calc(24 * var(--k)); font-size: max(15px, calc(17 * var(--k))); text-wrap: pretty; }
   html.c3x-js .c3x-go { margin-top: calc(14 * var(--k)); }
   html.c3x-js .c3x-still { display: none; }
   html.c3x-js .c3x-scene { display: block; position: absolute; z-index: 0; left: calc(var(--ox) + 452 * var(--k)); top: calc(var(--oy) + 72 * var(--k));
