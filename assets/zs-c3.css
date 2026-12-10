@@ -381,6 +381,10 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-end { min-height: 110svh; padding: 16vh var(--c3-gut); }
   .c3-end-h { font-size: 34px; }
 }
+/* phones held upright: the four facts sit in two tidy lines, two short ones on the left, two long ones on the right */
+@media (min-width: 340px) and (max-width: 767px) and (orientation: portrait) {
+  .c3-facts { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; gap: 8px 22px; }
+}
 @media (min-width: 768px) and (max-width: 1100px) {
   .c3-hero { height: 185vh; }
   .c3-h1 { font-size: clamp(34px, 4.6vw, 48px); }
