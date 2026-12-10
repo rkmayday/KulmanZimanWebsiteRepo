@@ -38,9 +38,9 @@ def package_modal():
     """The "choose your package" pop-up. Any link to /get-started opens it (site.js); the page stays as a no-JS fallback."""
     rows = []
     for key, name, price, scope, best, link in PACKAGES:
-        popular = key == "professional"
+        popular = key == "premium"   # Ryder, Dec 10: "Recommended" on Premium
         rows.append(f"""      <a class="pm-opt{' best' if popular else ''}" href="{link or '/#start'}">
-        <span class="pm-name">{name}{'<em>Most popular</em>' if popular else ''}</span>
+        <span class="pm-name">{name}{'<em>Recommended</em>' if popular else ''}</span>
         <span class="pm-price"><sup>$</sup>{price}</span>
         <span class="pm-scope">{scope}</span>
         <span class="pm-go" aria-hidden="true">Choose →</span>
@@ -100,12 +100,12 @@ def order_modal():
 def packages_html():
     cards = []
     for key, name, price, scope, best, link in PACKAGES:
-        popular = key == "professional"
+        popular = key == "premium"   # Ryder, Dec 10: "Recommended" on Premium
         href = link or "/#start"
         label = f"Choose {name} · ${price}" if link else f"Start with {name}"
         ticks = "".join(f"<li>{t}</li>" for t in [scope] + PACKAGE_COMMON)
         cards.append(f"""      <article class="pkg reveal{' best' if popular else ''}" id="pkg-{key}">
-        {'<span class="pkg-badge">Most popular</span>' if popular else ''}
+        {'<span class="pkg-badge">Recommended</span>' if popular else ''}
         <span class="eyebrow">{name}</span>
         <div class="pkg-price"><sup>$</sup>{price}</div>
         <p class="pkg-scope"><b>{scope}</b><br>{best}</p>
@@ -125,7 +125,7 @@ def package_folders_html():
     an iridescent lining shows inside and little website pages rise out (one per page in the package)."""
     cards = []
     for key, name, price, scope, best, link in PACKAGES:
-        popular = key == "professional"
+        popular = key == "premium"   # Ryder, Dec 10: "Recommended" on Premium
         href = link or "/#start"
         label = f"Choose {name} · ${price}" if link else f"Start with {name}"
         ticks = "".join(f"<li>{t}</li>" for t in [scope] + PACKAGE_COMMON)
@@ -137,7 +137,7 @@ def package_folders_html():
           <div class="f-lining" aria-hidden="true"></div>
           <div class="f-sheets" aria-hidden="true" style="--k:{min(1, 1 / max(1, (n - 1) / 2)):.3f}">{sheets}</div>
           <div class="f-front">
-            {'<span class="pkg-badge">Most popular</span>' if popular else ''}
+            {'<span class="pkg-badge">Recommended</span>' if popular else ''}
             <span class="eyebrow">{name}</span>
             <div class="pkg-price"><sup>$</sup>{price}</div>
             <p class="f-scope">{scope}</p>
