@@ -1,6 +1,6 @@
 # Scrolltide components, sections, UI and shaders, re-studied for the new home (/update2)
 
-Research pass: Dec 10, 2026 (00:00-01:00 UTC). Companion files: `clients/newsamples/SCROLLTIDE-PLAYBOOK.md` (Dec 9
+Research pass: Dec 10, 2026 (catalogue fetched fresh at 00:02 UTC). Companion files: `clients/newsamples/SCROLLTIDE-PLAYBOOK.md` (Dec 9
 morning, the first full study) and `scrolltide-templates.md` in this folder (the template re-study). The house rules
 for /update2 win over anything here: only real facts, no fading / lighting-up / blurred-in / per-letter text, no
 outlined letters, no negative letter-spacing, nothing follows the mouse, no cursor changes, no generated 2D
@@ -11,7 +11,8 @@ the idea in our own vanilla JS/CSS. Never copy their prompts, code or assets.
 How this pass was done:
 - Fetched www.scrolltide.co fresh (Dec 10, 00:02 UTC): `/components`, `/sections`, `/ui`, `/shaders`, `/templates`
   and the home page, and parsed the catalogue data out of the page payload (name, category, description, date, flags).
-  Their own header says "184 templates, 140 components, 177 shaders, 31 sections, 23 UI". The four listing pages are
+  Their own pages say "184 templates in the library, 8 of them free" and count 140 components, 177 shaders,
+  31 sections and 23 UI screens. The four listing pages are
   byte-identical to a capture taken Dec 9, 23:34, so nothing was added or removed in these four lists since the
   playbook. (No new catalogue types either: templates, components, sections, ui, shaders are still the only five.)
 - Preview media for all 140 components, 31 sections, 23 UI and 177 shaders (plus the 2 new templates) sit in a new,
@@ -37,12 +38,15 @@ How this pass was done:
 parlour landing page; Diurne, a restaurant hero with a lazy-Susan of dishes) are food brands and are covered in the
 template file (CHURN also uses outlined display letters, which we never do).
 
-**Newest items by date (all were already in the playbook by name):** components dated Dec 5 (Slide to Confirm, Time
+**Newest items by date (all already counted in the playbook, though it named none of the UI and only 13 of the 177
+shaders):** components dated Dec 5 (Slide to Confirm, Time
 Stack, Tilted Wall, Photo Globe, Tile Flip, Dock Gallery, Toast Stack, Deal Deck, Holo Card, Crate Carousel, Split-Flap
-Gallery, Wallet Stack); UI dated Dec 7, the only items flagged "new" on the site (Sunroom, Cantor, Marais, Quayline,
-Apsida, Ternwind, Narrows, Tempra, Palpal); sections dated Dec 2 (Cetus, Hark, Afloat); shaders dated Dec 2 (the Orbs
-colourways). Access flags: every item is "prompt" only in the public data (no code or prompt text exposed); 1
-component and 9 UI also offer source code to paying members. Irrelevant to us: we rebuild, we never copy.
+Gallery, Wallet Stack); UI: six dashboards dated Dec 7 (Sunroom, Cantor, Marais, Quayline, Apsida, Ternwind) and three
+phone apps dated Dec 4 (Narrows, Tempra, Palpal), the only nine items flagged "new" on the site; sections dated Dec 2
+(Cetus, Hark, Afloat); shaders dated Dec 2 (five Orbs colourways: Ruby, Neon, Lilac, Glacier, Citrine; the other 172
+date from Nov 24 and Sep 17). Access flags in the public data: all 371 items offer a prompt to paying members (components, UI and
+shaders are "pro", 30 of the 31 sections "paid", 1 free); only Service Cards and the nine new UI also offer source code.
+No prompt or code text is in the public pages. Irrelevant to us: we rebuild, we never copy.
 
 **Category counts now:**
 - Components: Card 58, 3D 27, Button 20, Input 10, Background 10, Navigation 6, Text 5, Loader 4.
@@ -58,12 +62,12 @@ All 18 are the Sep 14 stills. One line each, then what it means for us.
 |---|---|---|
 | Hill Country (CTA) | Photo of rolling green hills, 2-line headline "Ready to Run Green Infrastructure as One [leaf glyph] Network?", one button, a horizontal nav bar, a huge wordmark cropped by the bottom edge | The inline glyph in a headline = our inline demo chip (top 20, #1). Never crop the wordmark |
 | Meadow Capture (CTA) | Photo of a mountain meadow under heavy cloud, centred 2-line line, glass email pill, 3 link columns along the bottom | Good pattern for a photo CTA band. No glass blur on phones |
-| Portfolio Close (Footer) | Dark finance footer, "Grow What You've Built" with an italic serif accent, newsletter panel with a lime button, link columns, enormous "Quenroth(R)" over a blurred grass strip, cropped | Layout fine; the wordmark must be whole |
+| Portfolio Close (Footer) | Dark finance footer, "Grow What You've Built" with an italic serif accent, newsletter panel with a lime button, link columns, enormous "Quenroth®" over a blurred grass strip, cropped | Layout fine; the wordmark must be whole |
 | Dune Card (Footer) | White footer card floating over an illustrated orange dune field with a truck | Illustration: no |
 | River Valley (Footer) | Cream bar over an illustrated river valley, serif ghost wordmark, copyright pill | Illustration + ghost text: no |
 | Fog Forest (Footer) | Illustrated fire tower over misty conifers, 3 link columns | Illustration: no |
 | Loom Footer (Footer) | Terracotta, cream card (wordmark, newsletter, 4 columns), illustrated monument skyline | Illustration: no |
-| Wordmark Bleed (Footer) | Black studio footer, 4 tight columns, giant green wordmark running off the bottom | Our live phone home already borrowed this (v519, "ZIMAN bleeding off the bottom"). For /update2 keep the wordmark whole (see #11) |
+| Wordmark Bleed (Footer) | Black studio footer, 4 tight columns, giant green wordmark running off the bottom | Our live phone home already borrowed this (v519: a giant navy ZIMAN bleeding off the bottom). For /update2 keep the wordmark whole (see #11) |
 | Snow Summit (Footer) | Navy footer whose top edge is an illustrated snowy range, 4-column grid, oval badge | Illustration: no |
 | Service Bento (Features) | "How I Can Help": one rounded dark panel holding an asymmetric 5-card bento, each card with a chrome 3D object (pen, laptop, cubes, palette, map pin) | Bento layout yes; swap the 3D objects for real screenshots or data readouts |
 | Render Grid (Features) | "Every part of this earns its place" + italic serif clause; 3 + 2 dark cards each headed by a moody 3D render | Grid yes, renders no |
@@ -78,16 +82,16 @@ All 18 are the Sep 14 stills. One line each, then what it means for us.
 The 13 moving footers the playbook did cover (Cetus, Hark, Afloat, Umbra, Nocturna, Salar, Manis, Marble Desert,
 Sienna Bridge, Drop a Line, Cosmos Dusk, Bean Bag Nap, Lighthouse Toile) were re-watched: they are all "one full-bleed
 scene + link columns in the sky + one live detail". The scenes are AI paintings, clay figures, engravings or animals
-(not for us). What carries over: the live counter pill (Hark "Listening to 2,253 conversations", Manis "threats turned
-away today"), Salar's live latency chips, Umbra's agent log and dot-matrix wordmark, Drop a Line's inspect mode (#7, #11).
+(not for us). What carries over: the live counter pill (Hark's live listening counter, Manis's live
+"threats turned away" counter), Salar's live latency chips, Umbra's agent log and dot-matrix wordmark, Drop a Line's inspect mode (#7, #11).
 
 ### A2. UI (all 23; the playbook named none of them)
-**The 9 newest (Dec 7, flagged "new" on the site): six 3D consoles and three phone apps.**
+**The 9 newest, the only items flagged "new" on the site: six 3D consoles (Dec 7) and three phone apps (Dec 4).**
 
 | UI | What it is | For us |
 |---|---|---|
 | Cantor (Dashboard) | AI-lab console for a model in training, shown on a graphite monitor over purple haze. Top bar: run pill "Lark-34B", step progress bar, ETA, "Checkpoint now" / Pause. Panels with mono caps labels: RUN STATE (48,000-particle core you scrub), LOSS (curve with an annotated spike "rolled back to ckpt 144k"), EVALS (5 sparklines with deltas), EVENTS (log with status icons and a "Drain node" action), GPU HALL (isometric bars), DATA MIXTURE (stacked area), CLUSTER VITALS (47.2% ring, power, energy) | **Yes for the UI language** (#5). The particle core and isometric hall are generated objects: no |
-| Apsida (Dashboard) | Light clay mission-ops console for 24 satellites: clock pill "MET 412d 06:17:09 . Next AOS Svalbard 01:25" (a live countdown), Live / Replay switch, satellites as numbered ring buttons with battery arcs, telemetry tiles in mono digits + units, a polar sky plot, next-contacts list, a ground-contacts timeline with a red NOW playhead, a DOWNLINK picture that scans in line by line with a dotted progress bar and "verified", an anomaly card with a sparkline and Snooze / Acknowledge | **Yes**: countdown pill, timeline playhead, line-by-line downlink of a real screenshot (#5). The clay 3D globe: no |
+| Apsida (Dashboard) | Light clay mission-ops console for 24 satellites: clock pill "MET 412d 06:17:09 · Next AOS · Svalbard 01:25" (a live countdown), Live / Replay switch, satellites as numbered ring buttons with battery arcs, telemetry tiles in mono digits + units, a polar sky plot, next-contacts list, a ground-contacts timeline with a red NOW playhead, a DOWNLINK picture that scans in line by line with a dotted progress bar and "verified", an anomaly card with a sparkline and Snooze / Acknowledge | **Yes**: countdown pill, timeline playhead, line-by-line downlink of a real screenshot (#5). The clay 3D globe: no |
 | Quayline (Dashboard) | Container-terminal control window in dark glass floating in a dim loft (a real-looking interior with window light); 3D yard, bay plan, gate lanes, moves per hour, a shift clock you scrub from day to sodium night | **Yes for "glass console over a real photo"** (#5). 3D yard: no |
 | Ternwind (Dashboard) | Offshore wind ops over a 3D sea at dusk with a glass HUD: output gauge, component health, wind rose, crew schedule | HUD panels yes, 3D sea no |
 | Marais (Dashboard) | Salt-works console on a rose-gold tablet over a 3D aerial map of salt pans | Device frame + map idea only |
@@ -196,8 +200,8 @@ about a day, **L** = two to three days, plus page weight.
   Layers: stacked full-bleed `<img>` (DPR-2 hero captures, 2400 px, darkened by a bottom gradient for contrast) that
   crossfade over 8% of each segment (images may fade); the name in solid white display type hard-swaps at the segment
   midpoint (no fade, no slide); the slot = a 64 px rounded column centred on the word holding N thumbnails, moved with
-  `translateY(-i * thumbH)` (lerped), the active one ringed. Under the name: mono row (kind . package . pages, e.g.
-  "STREETWEAR . PROFESSIONAL . 3 PAGES" for GRAIN, matching the labels already on the home), an "Open demo" pill and
+  `translateY(-i * thumbH)` (lerped), the active one ringed. Under the name: mono row (kind · package · pages, e.g.
+  "STREETWEAR · PROFESSIONAL · 3 PAGES" for GRAIN, matching the labels already on the home), an "Open demo" pill and
   "02 / 07". Clicking a thumbnail scrolls to its segment.
 - **Phone:** no pin: a vertical list of full-width cards (4:5 crop of each demo's PHONE layout, name over a bottom
   gradient, the mono row, the button). The current phone home already has a simple version of this list (v519): this
@@ -248,8 +252,8 @@ about a day, **L** = two to three days, plus page weight.
   progress bar and a countdown. Quayline floats the dark glass window over a real-looking dim interior photo.
 - **Why:** this is the purest "IT company" visual language in the whole library: precision and engineering. And it can
   be 100% true if every number comes from our own build.
-- **Rebuild:** a section "Inside a build" around one demo (Joule): a console window with a top bar (pill "JOULE .
-  PREMIUM . 7 PAGES", status chip "Live", a real local clock via `Intl.DateTimeFormat` updated once a second, "Open
+- **Rebuild:** a section "Inside a build" around one demo (Joule): a console window with a top bar (pill "JOULE ·
+  PREMIUM · 7 PAGES", status chip "Live", a real local clock via `Intl.DateTimeFormat` updated once a second, "Open
   demo" button) and a CSS grid of panels (1px hairlines, 12-14 px radius, `rgba(14,16,22,.84)`): PAGES, PAGE WEIGHT
   (real KB per page), IMAGES (count + total), FONTS, ROUNDS (3-segment bar), BUILD LOG (5-6 real lines from our build),
   and DOWNLINK: the real hero screenshot revealed by a cover layer that steps `scaleY(1 to 0)` in 24 steps
@@ -264,7 +268,8 @@ about a day, **L** = two to three days, plus page weight.
 - **Source:** Zenith (Navigation, Nov 14) and Morph Navbar (Navigation, Nov 6).
 - **What it does:** a dark top nav where ONE glass panel changes size and position between menus and lines up under
   each trigger. Inside: a list (title + one line each) and a large preview picture that swaps per hovered item. Morph
-  Navbar springs open from the pill-shaped nav itself, with a picture reel and a "01 / 04" counter.
+  Navbar springs open from the pill-shaped nav itself into three panels (a picture reel, an accordion of cards, a
+  gliding highlight).
 - **Why:** the single morphing surface is the signature of high-end product sites, and the previews turn the menu into
   a showcase of our demos.
 - **Rebuild:** keep the NAV cut from the live home; add menus "Work" (demo list + preview screenshot), "Pricing" (the 3
@@ -280,12 +285,12 @@ about a day, **L** = two to three days, plus page weight.
 - **Source:** Blueprint (Card, Nov 20): a drawing sheet with a Trace / Blueprint switch that turns white tracing paper
   into a navy blueprint, beside mono panels (rooms with areas, a % ring, a cost). Drop a Line (Footer, Nov 3): under the
   pointer its giant words show a designer's inspect mode, dashed boxes with coordinate tags and a glyph tag
-  "D . U+0044 . 110, 82".
+  "D · U+0044 · 110, 82".
 - **Why:** it shows the craft in one gesture: our sites are hand-built, and blueprint mode reveals the real grid, sizes
   and fonts like a developer tool. Zero borrowed imagery.
 - **Rebuild:** a "Design | Blueprint" switch (#17) over a real demo hero (screenshot) or over a live section of our own
   page. Blueprint = a navy tint layer (opacity) + an SVG overlay of 1px white boxes around the real elements (nav, H1,
-  buttons, images), with mono tags like "H1 . 96 PX . BRICOLAGE GROTESQUE", "GAP 24", "1440 x 900", "J . U+004A". The
+  buttons, images), with mono tags like "H1 · 96 PX · BRICOLAGE GROTESQUE", "GAP 24", "1440 x 900", "J · U+004A". The
   rectangles are measured from the real DOM (Playwright at 1440x900 for a demo, or `getBoundingClientRect` once for our
   own section). Box edges draw in with `scaleX`/`scaleY`; tags are simply on when the mode is on. It plays once when the
   section arrives (Design, Blueprint for 2 s, Design), then waits for the visitor. Hovering a box (on the element
@@ -296,14 +301,14 @@ about a day, **L** = two to three days, plus page weight.
 ### 8. LED dot-matrix promise cards
 - **Source:** Signal (Card, Nov 10).
 - **What it does:** three dark cards, each topped by a live LED dot-matrix panel (an orange comet you can pull off its
-  orbit, green ripples, a purple spectrogram) under a crosshair; a mono header ". CH.01 . ORBIT 01 / 03", a short title
-  ("Always in reach."), one line, and a mono footer ("RANGE 40 KM . DRIFT 0.2%").
+  orbit, green ripples, a purple spectrogram) under a crosshair; a mono header "● CH.01 · ORBIT 01 / 03", a short title
+  ("Always in reach."), one line, and a mono footer ("RANGE 40 KM · DRIFT 0.2%").
 - **Why:** LED matrices are hardware language: futuristic but warm. Three equal cards make a clean "why us" row.
 - **Rebuild:** cards for real promises: "Hand-built. No templates.", "Three rounds of refinement.", "Money-back
   guarantee." (a 4th "Paid once." if the row needs it). Panel = canvas 2D, 28 x 18 rounded-square dots (6 px, 3 px gap),
   unlit at 8% alpha. Patterns are abstract data, not pictures: (1) a code caret blinking after a static `{ }` drawn in
   dots, (2) a 3-segment bar filling round 1, 2, 3 and resetting, (3) a check mark drawn dot by dot (the Cairn move) that
-  holds. 24-30 fps, off-screen pause. Mono header "CH.01 . BUILD . 01 / 03", footer "PAID ONCE . NO MONTHLY BUILD FEE".
+  holds. 24-30 fps, off-screen pause. Mono header "CH.01 · BUILD · 01 / 03", footer "PAID ONCE · NO MONTHLY BUILD FEE".
   No crosshair-follow, no pull interaction.
 - **Phone:** cards stacked (or a 1.1-card snap row), canvas at DPR 1 and 20 fps; reduced motion = last frame.
 - **Cost:** S-M. JS about 2 KB, no images.
@@ -318,13 +323,13 @@ about a day, **L** = two to three days, plus page weight.
 - **Rebuild:** the REAL cards: Starter (1 page, $284 once: a single interactive page / introduces your business / gets
   people in touch), Professional (2-3 pages, $568 once: a home page / your services / a contact or booking page, lit),
   Premium (4-7 pages, $994 once: a full business site / services, about, gallery / pricing and more); under them
-  "Money-back guarantee . Three rounds of refinement . Paid once, no monthly build fee". Buttons open the existing
+  "Money-back guarantee · Three rounds of refinement · Paid once, no monthly build fee". Buttons open the existing
   Get-started popup (POPUP from the live home). Light = a static radial gradient under the middle card. Build ticket (a
-  paper-white mono panel beside the cards): "ZIMAN SITES . BUILD TICKET", pages, custom design, motion, mobile polish,
+  paper-white mono panel beside the cards): "ZIMAN SITES · BUILD TICKET", pages, custom design, motion, mobile polish,
   refinement rounds 3, money-back guarantee, monthly build fee $0, TOTAL with odometer digits (playbook effect 12),
   and "+ Care Plan $48/month (optional)". Choosing a card "reprints": the ticket drops into its slot and comes back
   (translateY) with the new lines already in place. No printer illustration, handwriting, barcode, ghost "Pricing" or
-  yearly toggle, and the cards never tilt toward the pointer (make-home.py already strips that class).
+  yearly toggle, and the cards never tilt toward the pointer (make-home.py already renames their "tier" class so they cannot).
 - **Phone:** cards stacked full width, 48 px buttons, the ticket under the chosen card. No glass blur.
 - **Cost:** S-M. JS about 1.5 KB.
 
@@ -344,9 +349,9 @@ about a day, **L** = two to three days, plus page weight.
 
 ### 11. Closing CTA with a frosted contact card and a whole dot-matrix wordmark
 - **Source:** Umbra (Footer, Nov 24: "Hand the night shift to Umbra." with one orange word, two buttons, a mono agent
-  log "Night shift . 3 agents running . 12:10", link columns, a giant dot-matrix wordmark across the foot), Drop a Line
+  log "Night shift · 3 agents running · 12:10", link columns, a giant dot-matrix wordmark across the foot), Drop a Line
   (Footer, Nov 3: light left half + a dark rounded right panel of drifting mesh light holding a frosted card "WRITE TO
-  THE WORKSHOP . Replying today", an email with a Copy button and a newsletter field) and Salar (Footer, Nov 24: live
+  THE WORKSHOP · Replying today", an email with a Copy button and a newsletter field) and Salar (Footer, Nov 24: live
   per-region latency chips and "last write synced 2s ago").
 - **Why:** it ends the page on an instrument panel; the LED wordmark reads like a lit sign on hardware.
 - **Rebuild:** the live home's real copy "Let's build yours." + "Tell us about your business. We'll take it from
@@ -364,7 +369,7 @@ about a day, **L** = two to three days, plus page weight.
 - **Source:** Live Patch (Card, Nov 20).
 - **What it does:** a dark modular-synth board; modules (Oscillator / Envelope / Filter / Output) each with a graph, a
   huge readout with a unit ("349 Hz", "301 ms", "559 Hz", "-inf dB"), a mono sub-line, a knob and jacks; you pull a
-  cable from one jack to another and the patched module blooms in its colour from the bottom; a top bar "PATCH 07 .
+  cable from one jack to another and the patched module blooms in its colour from the bottom; a top bar "PATCH 07 ·
   Copper Static", "120 BPM", "Clear patch".
 - **Why:** maximum "engineered" feeling, and it carries our real process with real readouts.
 - **Rebuild (desktop):** modules = "01 Send a brief", "02 See it, shape it", "03 Go live" (+ optional "Care Plan").
@@ -380,7 +385,7 @@ about a day, **L** = two to three days, plus page weight.
 ### 13. Dot-matrix progress for the loader and the form
 - **Source:** Cairn (Loader, Nov 14).
 - **What it does:** a frosted card over a misty valley photo: a dotted ring fills with a glowing head dot while a
-  dot-matrix number ticks 10, 29, 43, 58, 73, 88; a stats row (2.7 GB saved . 51 MB/s . 0:46 left); at the end a check
+  dot-matrix number ticks 10, 29, 43, 58, 73, 88; a stats row (2.7 GB saved · 51 MB/s · 0:46 left); at the end a check
   is drawn across the dot grid and the title becomes "Ready offline".
 - **Why:** waiting becomes an instrument moment; dot-matrix digits are pure tech hardware. It also shows how to put UI
   on a real photo.
@@ -413,8 +418,8 @@ about a day, **L** = two to three days, plus page weight.
   from a steep angle to a slight lean; round arrow buttons. Kiln: tall picture cards; the chosen one widens to show its
   line and button while the others narrow to slivers, and the text never re-wraps.
 - **Why:** big type + one moving real picture = editorial and confident.
-- **Rebuild:** rows "01 Starter . 1 page . $284", "02 Professional . 2-3 pages . $568", "03 Premium . 4-7 pages . $994",
-  "04 Care Plan . $48/month". Opening shows the real bullets at once and swings in that tier's demo screenshot (the
+- **Rebuild:** rows "01 Starter · 1 page · $284", "02 Professional · 2-3 pages · $568", "03 Premium · 4-7 pages · $994",
+  "04 Care Plan · $48/month". Opening shows the real bullets at once and swings in that tier's demo screenshot (the
   live home already labels a Starter, a Professional and a Premium demo) from `rotate(-14deg) translateX(40px)` to
   `rotate(-3deg)`. Other rows stay at full strength (Hover List greys them out: we highlight the active row with a
   panel instead). Kiln's widening for a demo strip: absolutely placed cards, the active one revealed by a
@@ -429,7 +434,7 @@ about a day, **L** = two to three days, plus page weight.
 - **Why:** depth + a date rail = a version-history interface, a perfect picture of our real promise "three rounds of
   refinement".
 - **Rebuild:** 4 cards = Round 1, Round 2, Round 3, Live, each a REAL capture of one demo at that stage (from git
-  history / the saved builds; label honestly, e.g. "GRAIN . ROUND 2"; skip this item if real captures can't be made).
+  history / the saved builds; label honestly, e.g. "GRAIN · ROUND 2"; skip this item if real captures can't be made).
   Perspective 1200px; cards at `translateZ(-i * 520px)`; scroll moves the wrapper in z; cards fade as they pass the
   camera (images only: keep every label on the rail, not on the cards, so no text ever fades). Rail = mono ticks
   ROUND 1 / 2 / 3 / LIVE with a marker moving by `translateY`.
@@ -452,7 +457,7 @@ about a day, **L** = two to three days, plus page weight.
 ### 18. One button language: dot flood, ring, halo, sync groove
 - **Source:** Fullstop (Button, Nov 13), Glow Ring Button (Button, Aug 31), Send Halo (Button, Aug 31), Relay (Button,
   Nov 14).
-- **What they do:** Fullstop: pill buttons ending in a dot ("Start a project ."); on hover the dot runs back and floods
+- **What they do:** Fullstop: pill buttons whose label ends in a full stop; on hover the dot runs back through the words and floods
   the pill, label inverted. Glow Ring: an icon disc whose iridescent ring travels round it. Send Halo: a round arrow
   button whose halo brightens as the field fills. Relay: "Sync notes": the label rolls away into a groove that fills
   ("66 of 148"), then a check and "Synced".
@@ -512,14 +517,14 @@ about a day, **L** = two to three days, plus page weight.
 ### Seen and rejected (and why)
 - **Generated objects or 3D models:** Skein (a glowing fibre-optic cable bundle), Particle Globe, Photo Globe, Block
   Field, Scroll Key, Pip, Cookie Frog, Turtle Password, Brim, Cedro, Clutch, Bonbon, Noise Blobs, Element Cards, Liquid
-  Carousel (chrome lens), Service Bento / Render Grid / Service Cards / Expanded Cards (3D renders), the 3D cores of the
+  Carousel (a tilted liquid-glass lens), Service Bento / Render Grid / Service Cards (3D renders), the 3D cores of the
   UI consoles, Sunroom, Tempra, Palpal.
 - **Pointer-following:** Holo Card, Dock Gallery, Eye Button, Image Trail, Mesh Flow, Mosaic Trail, Ember Carve, Grid
   Warp, Elastic Frame, Particle Text, Dither Lens and Lantern as built, Liquid Glass Button's chasing highlights,
   Helio's pointer fills, Volta's jelly swell, Tile Flip's dome, Image Tunnel's turn.
 - **Text that blurs, fades or animates per letter/word:** Focus Reveal, Merci, Petal Dissolve, Intro Loader's
   word-by-word tagline, Team Roster's rolling letters, Stack Slider's letter swap, Showcase Card's blur-in, Morph
-  Navbar's cross-blur, Volta's blurred digits, Split-Flap's alphabet clatter (we flip whole rows).
+  Navbar's cross-blur, Split-Flap's alphabet clatter (we flip whole rows).
 - **Ghost or cropped wordmarks:** Studio Enquiry, Signal Form, Tier Cards, River Valley (ghost); Hill Country,
   Portfolio Close, Wordmark Bleed, Umbra (cropped).
 - **AI or painted imagery as the subject:** every moving footer scene (Cetus, Hark, Afloat, Nocturna, Manis, Marble
@@ -529,14 +534,14 @@ about a day, **L** = two to three days, plus page weight.
   dashboard. Toast Stack as a review feed is out too: we have one real review.
 
 ### How they could fit on /update2 (a suggestion, not a spec)
-- **Desktop:** nav (#6) . hero: demo chip (#1) over the wall of work (#3), optional data lanes (#19) . demo index (#2)
-  or orbit (#4) . promise cards (#8) . build console (#5) with blueprint mode (#7, #17) . process as the patch bay (#12)
-  or as 3 plain numbered steps . pricing: cards + ticket (#9) with the page dial (#10) and the packages list (#15) on
-  Pricing . the one real review in a Signal-style card . closing CTA + LED wordmark (#11) with #13 for the send state.
+- **Desktop:** nav (#6) · hero: demo chip (#1) over the wall of work (#3), optional data lanes (#19) · demo index (#2)
+  or orbit (#4) · promise cards (#8) · build console (#5) with blueprint mode (#7, #17) · process as the patch bay (#12)
+  or as 3 plain numbered steps · pricing: cards + ticket (#9) with the page dial (#10) and the packages list (#15) on
+  Pricing · the one real review in a Signal-style card · closing CTA + LED wordmark (#11) with #13 for the send state.
   Extras if the page wants more "crazy": departures board (#14), time stack (#16), warp (#20). At most one live shader
   per screen and two per page.
-- **Phone:** drawer . headline + chip + one recording card . 3-column calm wall (or static) . demo card list . stacked
-  promise cards . console panels in 2 columns . 3 module cards . stacked prices + native snap dial . review . CTA with
+- **Phone:** drawer · headline + chip + one recording card · 3-column calm wall (or static) · demo card list · stacked
+  promise cards · console panels in 2 columns · 3 module cards · stacked prices + native snap dial · review · CTA with
   the fitted wordmark. Nothing pinned, transform/opacity only, 44 px+ targets.
 
 ---
@@ -591,7 +596,7 @@ treatment of a real photo (playbook effects 18 and 33), never as a coloured marb
   object. **Light: Caustics** (all 5): busy water light that fights photos and text.
 - **Aurora: Borealis** (all 5): includes a dark landscape silhouette, a generated scene.
 - **Lines: Ribbons** (Heat, Chrome, Mint, Ocean, Sunset Ribbons): glossy 3D tubes.
-- **Halftone: Moire** (Acid, Blueprint, Paper, Rose Moire, Moire Rings): radial starbursts and rings, optical-illusion
+- **Halftone: Moiré** (Acid, Blueprint, Paper, Rose Moiré, Moiré Rings): radial starbursts and rings, optical-illusion
   loud. Coloured halftone marbles (Ember, Riso, Sage, Sun, Tide, Cyan, Forest) are too busy as grounds.
 - **Dither:** Dither Moon (a sphere), Blush Ripple and Dither Ripple (concentric target rings), Bayer Drift (loud
   orange/blue flow).
@@ -644,7 +649,7 @@ treatment of a real photo (playbook effects 18 and 33), never as a coloured marb
 - Finance (4): Dark Wallet, Banking Home, Wallet Overview, Finance Desk
 - Health (3): Narrows, Tempra, Health Tracker
 - Commerce (2): Palpal, Commerce Analytics
-- Property (1): Property Portfolio . Projects (1): Project Roadmap . People (1): People Directory . Media (1): Gallery
+- Property (1): Property Portfolio · Projects (1): Project Roadmap · People (1): People Directory · Media (1): Gallery
   Storefront
 
 **Shaders (177)**
@@ -657,8 +662,8 @@ treatment of a real photo (playbook effects 18 and 33), never as a coloured marb
   Rose Leak, Ocean Orbs, Violet Bloom
 - 3D (15): Iris Orb, Tunnel Warp, Ooze, Aqua Orb, Ember Tunnel, Acid Ooze, Chrome Orb, Ice Tunnel, Candy Ooze, Ember
   Orb, Matrix Tunnel, Chrome Ooze, Pearl Orb, Mono Tunnel, Magma Ooze
-- Halftone (15): Dot Screen, Moire Rings, Ember Halftone, Acid Moire, Night Halftone, Blueprint Moire, Riso Halftone,
-  Paper Moire, Sage Halftone, Rose Moire, Halftone Tide, Halftone Sun, Halftone Mono, Halftone Forest, Halftone Cyan
+- Halftone (15): Dot Screen, Moiré Rings, Ember Halftone, Acid Moiré, Night Halftone, Blueprint Moiré, Riso Halftone,
+  Paper Moiré, Sage Halftone, Rose Moiré, Halftone Tide, Halftone Sun, Halftone Mono, Halftone Forest, Halftone Cyan
 - Lines (15): Contour, Silk Lines, Heat Ribbons, Blueprint Contour, Arctic Silk, Chrome Ribbons, Moss Contour, Ember
   Silk, Mint Ribbons, Neon Contour, Gold Silk, Ocean Ribbons, Paper Contour, Mono Silk, Sunset Ribbons
 - Light (10): Total Eclipse, Caustics, Blood Moon, Silver Caustics, Jade Eclipse, Rose Caustics, Prism Eclipse, Sun
