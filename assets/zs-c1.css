@@ -601,13 +601,16 @@ body.c1 .ld-bar i{background:linear-gradient(90deg,var(--c1-sig),var(--c1-acc))}
   .c1-card-tx h3{font-size:26px}
   .c1-mc{width:170px}
   .c1-band-img{aspect-ratio:2/1}
-  .c1-band-img::after{background:linear-gradient(90deg,rgba(3,5,12,.9) 0,rgba(3,5,12,.66) 42%,rgba(3,5,12,0) 72%),linear-gradient(rgba(3,5,12,0) 70%,var(--c1-bg))}
-  .c1-pre .c1-band-img::after{background:linear-gradient(90deg,rgba(5,10,30,.92) 0,rgba(5,10,30,.7) 44%,rgba(5,10,30,0) 74%),linear-gradient(rgba(5,10,30,0) 70%,var(--c1-bg2))}
+  .c1-band-img::after{background:linear-gradient(90deg,rgba(3,5,12,.95) 0,rgba(3,5,12,.88) 40%,rgba(3,5,12,.55) 62%,rgba(3,5,12,0) 84%),linear-gradient(rgba(3,5,12,0) 70%,var(--c1-bg))}
+  .c1-pre .c1-band-img::after{background:linear-gradient(90deg,rgba(5,10,30,.95) 0,rgba(5,10,30,.88) 40%,rgba(5,10,30,.55) 62%,rgba(5,10,30,0) 84%),linear-gradient(rgba(5,10,30,0) 70%,var(--c1-bg2))}
   .c1-band-tx{padding-top:clamp(28px,6vw,64px)}
   .c1-band-hd{min-height:0}
   .c1-band-hd,.c1-band-tx > .c1-body{max-width:min(560px,62%)}
   .c1-band-tx > .c1-body{margin-top:14px}
   .c1-band{min-height:50vw}
+  /* tablets and touch laptops: slide the photo right so its bright middle sits beside the words, not under them */
+  html.c1-calm .c1-band-img img{left:22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+  html.c1-calm .c1-price .c1-band-img img{left:34%}
   .c1-lbg{aspect-ratio:2/1}
   .c1-lhead{min-height:calc(50vw - 22px)}
   .c1-lhead h2{max-width:560px}
@@ -704,6 +707,7 @@ html.c1-desk .c1-pre .c1-band{height:clamp(460px,60vh,640px)}
 html.c1-desk .c1-price .c1-band{height:clamp(420px,56vh,600px)}
 html.c1-desk .c1-band-img{position:absolute;inset:0;aspect-ratio:auto;align-self:stretch}
 html.c1-desk .c1-band-img img{height:116%;will-change:transform}
+html.c1-desk .c1-price .c1-band-img img{left:30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
 html.c1-desk .c1-band-img::after{background:linear-gradient(90deg,rgba(3,5,12,.95) 0,rgba(3,5,12,.86) 36%,rgba(3,5,12,.45) 56%,rgba(3,5,12,0) 74%),linear-gradient(rgba(3,5,12,0) calc(100% - 120px),var(--c1-bg))}
 html.c1-desk .c1-pre .c1-band-img::after{background:linear-gradient(90deg,rgba(5,10,30,.95) 0,rgba(5,10,30,.86) 36%,rgba(5,10,30,.45) 56%,rgba(5,10,30,0) 74%),linear-gradient(rgba(5,10,30,0) calc(100% - 120px),var(--c1-bg2))}
 html.c1-desk .c1-band-tx{padding-top:96px}
