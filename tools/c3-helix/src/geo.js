@@ -1,6 +1,6 @@
 /* The double helix, as one merged BufferGeometry (one draw call). Helix radius 1 at the backbones' centre lines, axis +y,
    centred on the origin. Two backbones with a flattened, soft-cornered (superellipse) cross-section that can be rolled
-   about the strand, flat ends with a rounded bevel, and six-sided rungs with chamfered tips that sink into the backbones. Normals come from the exact surface (no faceting); "ao" is a soft self-shadow baked
+   about the strand, flat ends with a rounded bevel, and six-sided rungs with chamfered tips that sink into the backbones. Normals come from the exact surface (smooth shading; the silhouettes keep Garri's slight polygon steps); "ao" is a soft self-shadow baked
    per vertex (inner faces, rung feet); "rung" marks the rungs (1) for the material. */
 import { BufferGeometry, BufferAttribute } from 'three';
 
@@ -26,6 +26,8 @@ export const SHAPE = {
   rungTip: .6,     // where the rungs' tips stop: this share of a short of each backbone's centre line
   crease: 0,       // a soft lengthwise crease along the backbone's outer face
   margin: .35,     // no rung closer than this many rung steps to a backbone's end
+  taper: 0,        // the backbones narrow over this length (radians along the helix) towards each end (0: no taper)
+  taperMin: 1,     // ... down to this share of their size at the very end
   aoIn: .8, aoFoot: .2, aoRung: .72,
 };
 
@@ -42,7 +44,7 @@ export function helixGeometry(opt) {
     }
   };
   const cr = Math.cos(o.roll), sr = Math.sin(o.roll);
-  const rb = o.bev * Math.min(o.a, o.b);
+  const rb = o.bev * Math.min(o.a, o.b) * (o.taper > 0 ? o.taperMin : 1);
   // each backbone may reach a little further than the rungs' span at either end (ext: [start A, end A, start B, end B])
   const ext = o.ext || [0, 0, 0, 0];
   // a point on backbone k: t along it, th around it, d = inset (bevel), e = offset along the end tangent
@@ -50,9 +52,10 @@ export function helixGeometry(opt) {
     const ph = t + k * o.gap, s = Math.sin(ph), co = Math.cos(ph);
     const Ux = co, Uz = s, Tx = -R * s / L, Ty = c / L, Tz = R * co / L, Bx = -c * s / L, By = -R / L, Bz = c * co / L;
     const ct = Math.cos(th), st = Math.sin(th);
+    const tp = o.taper > 0 ? mix(o.taperMin, 1, sstep(0, o.taper, Math.min(t + ext[2 * k], tLen + ext[2 * k + 1] - t))) : 1;
     // a soft lengthwise crease along the outer face (their band catches a long thin highlight there)
     const cr0 = 1 + (o.crease || 0) * (ct > 0 ? ct * ct : 0) * Math.exp(-(st / .3) * (st / .3));
-    const u0 = (o.a - d) * sp(ct, 2 / o.sq) * cr0, v0 = (o.b - d) * sp(st, 2 / o.sq);
+    const u0 = (o.a * tp - d) * sp(ct, 2 / o.sq) * cr0, v0 = (o.b * tp - d) * sp(st, 2 / o.sq);
     const u = u0 * cr - v0 * sr, v = u0 * sr + v0 * cr;
     out[0] = R * co + Ux * u + Bx * v + Tx * e;
     out[1] = y0 + c * t + By * v + Ty * e;
