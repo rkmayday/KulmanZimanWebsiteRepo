@@ -49,7 +49,7 @@ export const CFG = {
   // ... and the hero's own baked contact shading on phones (deeper greys where rungs meet the strands and strands cross)
   lowHeroAoIn: .55, lowHeroAoFoot: .7,
   // high tier: the same per act, as a gain on the light (its background goes through the tone mapper, so it keeps one exposure)
-  highHeroK: 1.32, highRiseK: .85,
+  highHeroK: 1.25, highRiseK: .85,
   // ... and the balance of the key light against the studio photo, and the rim, per act (both tiers): the hero wants
   // the key's broad gradient across its big strands, the rise a softer, fuller light with a brighter grazing rim
   heroKeyK: 1.43, heroEnvK: .83, riseKeyK: .6, riseEnvK: 1, rimHero: .25, rimRise: -1.6,
@@ -59,7 +59,7 @@ export const CFG = {
   // the high tier's pixel ratio: Garri draws at 1 and lets the browser scale it up, so its edges are soft (SPEC 5)
   highDpr: 1.25,
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
-  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 4.2, aoIRise: 1.5, aoRHero: 1.3, aoHalf: false, aoQ: 'High',
+  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 3.4, aoIRise: 1.5, aoRHero: 1.0, aoHalf: false, aoQ: 'High',
   // low tier: a cheap near blur (Garri's phone softens the strand nearest the camera too): each pixel's blur weight
   // comes from its own depth (written with the colour), and one last pass mixes in a soft copy taken from the mipmaps
   // (lowNear: how much, lowNearLod: how soft; 0 turns it off)
