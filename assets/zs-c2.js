@@ -43,21 +43,30 @@
 
   /* ---------- the engine (FX only) ---------- */
   let VW = root.clientWidth, VH = innerHeight, K = 1, OX = 0, OY = 0;
+  // the heavy pinned stages (boxed: true) never draw wider than 1920 css px: on bigger screens they use their own, smaller design
+  // box, centred in the navy (KS holds both boxes; use() switches the globals to the one a scene draws in)
+  const KCAP = 1920 / 1440, KS = [[1, 0, 0], [1, 0, 0]];
+  const use = s => { const b = KS[s && s.boxed ? 1 : 0]; K = b[0]; OX = b[1]; OY = b[2]; };
   const scenes = [];
   const scene = (sel, o) => { const el = $(sel); if (!el) return null; const s = Object.assign({ el, top: 0, h: 0, lo: -1, hi: 2, cur: 0, tgt: 0, drawn: NaN, live: false, going: false, to: 0 }, o); scenes.push(s); return s; };
   const kx = v => v * K;
 
   // how far (in % of its own height) the Dew Theory frame is moved in the band at the stop. In the shot, the word "dew" written in
-  // the fog spans image y 8% to 52% and the demo's two small labels sit at 10% to 12%. On 16:10 the word is centred on the band
-  // (labels inside it); on wider screens the frame is taller than the band can show, so the band's top edge goes just under
-  // the labels (never through them) and its bottom just under the word.
+  // the fog spans image y 7.7% (top of the d) to 52.5% (the bottom of all three letters); the e and w start at 20%, and the
+  // demo's two small labels sit at 9.5% to 12.5%. The band shows 380 of the frame's hk design units: 42% of the shot on 16:10,
+  // 32% to 38% on wider screens, so the whole word only fits on tall screens. Otherwise the band's bottom edge goes just under
+  // the word, so the e and w (and the d's bowl) are always whole and only the top of the d's tall stroke is trimmed; the top
+  // edge never runs through the labels.
   let JY = -20;
   const jy = () => {
-    const hk = 0.625 * VW / K; let t = 0.3 - 190 / hk;
-    if (t > 0.098) t = Math.max(0.128, 0.53 - 380 / hk);
+    const hk = 0.625 * VW / K, b = 380 / hk;
+    let t = b >= 0.47 ? 0.3 - b / 2 : 0.53 - b;
+    if (t > 0.093 && t < 0.127) t = t < 0.11 ? 0.093 : 0.127;
     JY = (190 - hk / 2 + t * hk) / hk * 100;
   };
-  // P1 opening: the aperture. eB opens the band (to the stop), eC grows it into a framed screen.
+  // P1 opening: the aperture. eB opens the band (to the stop, so one scroll plays it), eC grows it into a framed screen.
+  // the stop sits half a screen down, but never more than 440 px (one ordinary trackpad swipe or about five wheel notches)
+  let STOP = 0.5;
   const open = scene('.c2-open', {
     lo: 0, hi: 1.6,
     init() {
@@ -73,12 +82,12 @@
     measure() {
       const el = this.el;
       if (fx) {
-        el.dataset.stopY = Math.round(this.top + 0.8 * VH); el.dataset.stopUp = '1';
-        el.__refreshStop = () => { el.dataset.stopY = Math.round(this.top + 0.8 * VH); };
+        el.dataset.stopY = Math.round(this.top + STOP * VH); el.dataset.stopUp = '1';
+        el.__refreshStop = () => { el.dataset.stopY = Math.round(this.top + STOP * VH); };
       } else { delete el.dataset.stopY; delete el.dataset.stopUp; delete el.__refreshStop; }
     },
     render(u) {
-      const eB = out3(seg(u, 0, 0.8)), eC = io3(seg(u, 0.8, 1.6));
+      const eB = out3(seg(u, 0, STOP)), eC = io3(seg(u, STOP + 0.1, 1.6));
       const topD = lerp(430, 256, eB) - 148 * eC, botD = lerp(434, 636, eB) + 222 * eC;
       const topY = OY + kx(topD), botY = OY + kx(botD);
       const lX = (OX + kx(120)) * eC, rX = lerp(VW, OX + kx(1320), eC);
@@ -117,7 +126,7 @@
 
   // P3 Professional: GRAIN's four real layers, pulled apart, assemble into the finished hero
   scene('.c2-xpl', {
-    lo: -1, hi: 1.2,
+    lo: -1, hi: 1.2, boxed: true,
     init() {
       const el = this.el;
       this.pin = $('.c2-pin', el); this.rig = $('.c2-rig', el); this.ly = $$('.c2-ly', el); this.pl = $$('.c2-plate', el);
@@ -159,13 +168,15 @@
     }
   });
 
-  // P4 Starter: an iris that matches the ring in Aurel's own design, then each later screen of Aurel wipes up over the one before,
-  // tied to the scroll (frames and pictures are layers; only their transforms change)
+  // P4 Starter: an iris that matches the ring in Aurel's own design, then Aurel's later screens arrive one by one: the first two
+  // (the same view with Quiet switched on) dissolve in place, the last (a different screen) wipes up over the one before.
+  // Each change is spread over 0.4 screens of scroll and can never play faster than CHG ms however hard the page is flicked
+  // (frames and pictures are layers; only their opacity and transforms change)
   const DB = '<span class="c2-unit">dB</span>';
-  const WIPE = [[0.84, 1.01], [1.07, 1.24], [1.3, 1.47]];
+  const WIPE = [[0.8, 1.2], [1.45, 1.85], [2.1, 2.5]], CHG = 600;
   const READ = ['Aurel · Starter demo', 'Aurel · 01 / 03 · Quiet off, 86 ' + DB, 'Aurel · 02 / 03 · Quiet on, 21 ' + DB, 'Aurel · 03 / 03 · Built to disappear'];
   scene('.c2-iris', {
-    lo: -1, hi: 1.6, P: 600, idx: -1,
+    lo: -1, hi: 2.7, P: 600, idx: -1, q: [0, 0, 0], t: 0, boxed: true,
     init() {
       const el = this.el;
       this.circ = $('.c2-circ', el); this.inn = $('.c2-circ-in', el); this.h1 = $('.c2-ih1', el); this.h2 = $('.c2-ih2', el);
@@ -182,42 +193,58 @@
       const w = this.h1 ? this.h1.offsetWidth : 0;
       if (this.lab) this.lab.style.left = r2(OX + kx(453) - w) + 'px';
     },
-    render(u) {
+    render(u, now) {
       // the halves slide out (CSS transition) as soon as the iris starts, so they are always fully on or fully off the screen
       const e = io3(seg(u, 0, 0.8)), s = lerp(360 / 1380, 1, e), P = u > 0.12 ? this.P : 0;
       tf(this.circ, `scale(${s.toFixed(5)})`); tf(this.inn, `scale(${(1 / s).toFixed(5)})`);
+      // once the iris is fully open the round mask covers the whole screen: switch it off so the changes below never redraw it
+      cls(this.circ, 'c2-open-iris', e >= 1);
       tf(this.h1, `translate3d(${r2(-P)}px,-50%,0)`); tf(this.h2, `translate3d(${r2(P)}px,-50%,0)`); tf(this.lab, `translate3d(${r2(-P)}px,0,0)`);
       const f = seg(u, 0.7, 0.9).toFixed(4);
       tf(this.sl[0], `scaleX(${f})`); tf(this.sl[1], `scaleX(${f})`); tf(this.sl[2], `scaleY(${f})`); tf(this.sl[3], `scaleY(${f})`);
-      // wipes: screen k comes up over screen k-1 across WIPE[k-1] (in screens of scroll): its frame slides up while its picture
-      // holds still, and the screen underneath drifts up 6% as it is covered
+      // the changes: each one's progress follows the scroll across WIPE[k] (in screens of scroll) but may move at most
+      // dt / CHG per frame (dt capped at two 60 Hz frames, so a slow frame never makes it jump), so a fast flick still plays it
+      // in full, and it keeps playing after the scroll stops
       const n = this.fw.length, W = [1];
-      for (let k = 1; k < n; k++) W.push(sine(seg(u, WIPE[k - 1][0], WIPE[k - 1][1])));
+      const dt = this.snap || !this.t ? 1e9 : Math.min(34, now - this.t), mx = dt / CHG;
+      this.t = now; this.snap = false;
+      let more = false;
+      for (let k = 1; k < n; k++) {
+        const g = seg(u, WIPE[k - 1][0], WIPE[k - 1][1]), q = this.q[k - 1];
+        const v = this.q[k - 1] = Math.abs(g - q) <= mx ? g : q + Math.sign(g - q) * mx;
+        if (v !== g) more = true;
+        W.push(sine(v));
+      }
       let idx = 0, eo = 0, ep = 0;
       for (let k = 0; k < n; k++) {
-        const p = W[k], nx = k + 1 < n ? W[k + 1] : 0, f = this.fw[k];
+        const p = W[k], f = this.fw[k], last = k === n - 1;
+        let cov = false; for (let j = k + 1; j < n; j++) if (W[j] >= 1) cov = true;
         if (k && p > 0) idx = k;
-        if (k && p > 0 && p < 1) { eo = Math.sin(Math.PI * p); ep = p; }
-        // where each screen sits: still to come, it waits below the screen (clipped away, so it costs nothing to draw), except in
-        // the 0.15 screens of scroll before its wipe, when it waits in place at opacity 0 so its picture is decoded and rastered
-        // before the wipe needs it; once fully covered by the next screen it moves out of the way the same way
-        let y, o = 1;
-        if (k && p <= 0) { if (u > WIPE[k - 1][0] - 0.15) { y = 0; o = 0; } else y = 100; }
-        else if (nx >= 1) y = -100;
-        else y = (1 - p) * 100;
+        if (last && p > 0 && p < 1) { eo = Math.sin(Math.PI * p); ep = p; }
+        // where each screen sits: still to come, it waits below the screen (clipped away, so it costs nothing to draw), except
+        // from 0.15 screens of scroll before its change, when it waits in place at opacity 0 so its picture is decoded and
+        // rastered before it is needed; once fully covered by a later screen it moves out of the way the same way.
+        // Screens 1 and 2 dissolve in place (opacity only); screen 3 slides up while its picture holds still. Nothing drifts,
+        // so the two layers never show the same interface twice.
+        let y = 0, o = 1;
+        if (k && p <= 0) { if (u > WIPE[k - 1][0] - 0.15) o = 0; else y = 100; }
+        else if (cov) y = -100;
+        else if (k && !last) o = p;
+        else if (last) y = (1 - p) * 100;
         tf(f.w, `translate3d(0,${y.toFixed(3)}%,0)`);
         op(f.w, o);
-        tf(f.im, `translate3d(0,${((y > 0 ? -y : 0) - 6 * (nx >= 1 ? 0 : nx)).toFixed(3)}%,0)`);
+        tf(f.im, `translate3d(0,${(y > 0 ? -y : 0).toFixed(3)}%,0)`);
       }
       tf(this.edge, `translate3d(0,${r2((1 - ep) * kx(650) - kx(120))}px,0)`); op(this.edge, eo);
       const shown = idx === 0 ? 0 : W[idx] >= 0.5 ? idx : idx - 1;
       if (shown !== this.idx) { if (this.ir) this.ir.forEach((x, i) => x.classList.toggle('on', i === shown)); this.idx = shown; }
+      return more;
     }
   });
 
   // P5 Lineup: one big Sentinel screen shrinks into its slot while the wall of 21 gathers round it
   scene('.c2-gather', {
-    lo: -1, hi: 1.1,
+    lo: -1, hi: 1.1, boxed: true,
     init() {
       const el = this.el;
       this.pin = $('.c2-pin', el); this.big = $('.c2-big', el); this.items = $$('.c2-gm', el); this.sli = $('.c2-lt[data-s]', el);
@@ -295,8 +322,9 @@
 
   let raf = 0, sy = scrollY;
   const setTargets = () => { sy = scrollY; for (const s of scenes) s.tgt = clamp((sy - s.top) / VH, s.lo, s.hi); };
-  const draw = s => { if (s.drawn !== s.cur) { s.drawn = s.cur; s.render(s.cur); } };
-  const tick = () => {
+  // a scene's render may return true while it is still playing something on its own clock (the Aurel changes)
+  const draw = (s, now) => { if (s.drawn !== s.cur || s.anim) { s.drawn = s.cur; use(s); s.anim = !!s.render(s.cur, now || performance.now()); use(null); } };
+  const tick = now => {
     raf = 0; let busy = false;
     for (const s of scenes) {
       if (!s.live) continue;
@@ -308,7 +336,8 @@
         s.cur = s.tgt;
         if (s.going) { s.going = false; const el = s.el; s.to = setTimeout(() => el.classList.remove('c2-go'), 250); }
       }
-      draw(s);
+      draw(s, now);
+      if (s.anim) busy = true;
     }
     if (busy) kick();
   };
@@ -318,18 +347,25 @@
     for (const en of es) {
       const s = scenes.find(x => x.el === en.target); if (!s) continue;
       s.live = en.isIntersecting;
-      if (s.live && fx) { s.cur = s.tgt; draw(s); kick(); }
+      if (s.live && fx) { s.cur = s.tgt; s.snap = true; draw(s); kick(); }
     }
   }, { rootMargin: '25% 0px' }) : null;
   const near = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     for (const en of es) if (en.isIntersecting && fx) { ready(en.target); near.unobserve(en.target); }
   }, { rootMargin: '100% 0px' }) : null;
 
+  const box = k => [k, (VW - 1440 * k) / 2, (VH - 900 * k) / 2];
+  const setBox = (st, b) => { st.setProperty('--k', b[0].toFixed(5) + 'px'); st.setProperty('--ox', r2(b[1]) + 'px'); st.setProperty('--oy', r2(b[2]) + 'px'); };
   const vars = () => {
     VW = root.clientWidth; VH = innerHeight;
-    K = Math.min(VW / 1440, VH / 900); OX = (VW - 1440 * K) / 2; OY = (VH - 900 * K) / 2; jy();
-    const st = body.style;
-    st.setProperty('--k', K.toFixed(5) + 'px'); st.setProperty('--ox', r2(OX) + 'px'); st.setProperty('--oy', r2(OY) + 'px');
+    const k = Math.min(VW / 1440, VH / 900);
+    KS[0] = box(k); KS[1] = box(Math.min(k, KCAP)); use(null); jy(); STOP = Math.min(0.5, 440 / VH);
+    setBox(body.style, KS[0]);
+    for (const s of scenes) if (s.boxed) {
+      const st = s.el.style;
+      if (fx) { setBox(st, KS[1]); st.setProperty('--c2-ed', r2(KS[1][1] + 64 * KS[1][0]) + 'px'); }
+      else for (const v of ['--k', '--ox', '--oy', '--c2-ed']) st.removeProperty(v);
+    }
   };
   const clearAll = () => {
     for (const s of scenes) {
@@ -342,9 +378,10 @@
     vars();
     if (!fx) { if (open) open.measure(); return; }
     for (const s of scenes) { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; }
-    for (const s of scenes) if (s.measure) s.measure();
+    for (const s of scenes) if (s.measure) { use(s); s.measure(); use(null); }
     setTargets();
-    for (const s of scenes) { s.cur = s.tgt; s.drawn = NaN; draw(s); }
+    for (const s of scenes) { s.cur = s.tgt; s.drawn = NaN; s.snap = true; draw(s); }
+    kick();
   };
   /* ---------- the chapter readout in the nav (desktop 1280+): it swaps instantly when a chapter's top passes 40% of the screen ---------- */
   const WIDE = matchMedia('(min-width:1280px)');

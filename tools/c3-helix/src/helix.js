@@ -41,11 +41,15 @@ export const CFG = {
   // low tier (phones, tablets): no N8AO, so the baked self-shadow (lowAoBake: how much of it) does that job, with its
   // own light level so the tones land on Garri's phone frames
   lowExposure: 1.0, lowEnvI: .54, lowAoBake: 1,
+  // ... and per act (the phone crops into the big hero's shadow side, and sees the rise without screen-space AO)
+  lowHeroK: 1.25, lowRiseK: .76,
+  // high tier: the same per act, as a gain on the light (its background goes through the tone mapper, so it keeps one exposure)
+  highHeroK: 1.1, highRiseK: .85,
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
   aoR: .55, aoFall: 1, aoI: 2.4, aoHalf: false, aoQ: 'High',
   // depth of field: blur grows from the focus (the helix centre) towards the camera
   // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
-  dof: 1, bokeh: 3, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
+  dof: 1, bokeh: 4.5, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
   // the baked self-shadow (inner faces, rung feet)
   aoIn: .92, aoFoot: .18, aoRung: .85,
   shape: {},
@@ -149,17 +153,16 @@ export function start(X) {
   const mat = new MeshPhysicalMaterial({ color: CFG.color, roughness: CFG.rough, metalness: 0, specularIntensity: CFG.spec, clearcoat: CFG.cc, clearcoatRoughness: CFG.ccRough, dithering: low });
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;\nattribute float rung;\nvarying float vAo;\nvarying float vRung;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;\nvRung = rung;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float rungTint;\nuniform float rungRough;\nuniform vec3 rim;\nuniform float lift;\nuniform vec3 liftColor;\nvarying float vAo;\nvarying float vRung;')
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;\nattribute float rung;\nvarying float vAo;\nvarying float vRung;\nvarying float vInst;')
+      // USE_INSTANCING is only defined for the vertex stage, so the ending's pieces tell the fragment stage through vInst
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;\nvRung = rung;\n#ifdef USE_INSTANCING\nvInst = 1.0;\n#else\nvInst = 0.0;\n#endif');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float rungTint;\nuniform float rungRough;\nuniform vec3 rim;\nuniform float lift;\nuniform vec3 liftColor;\nvarying float vAo;\nvarying float vRung;\nvarying float vInst;')
       .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix( 1.0, rungTint, vRung );')
       .replace('#include <opaque_fragment>', [
         '// the silhouettes turn lighter or darker (rim), like a photographed porcelain piece',
         'outgoingLight *= 1.0 - rim.x * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), rim.y );',
-        '#ifdef USE_INSTANCING',
         '// the ending\'s pieces (the only instanced mesh): a touch of the page grey, lighter and softer than the big helix',
-        'outgoingLight = mix( outgoingLight, liftColor, lift );',
-        '#endif',
+        'outgoingLight = mix( outgoingLight, liftColor, lift * vInst );',
         '#include <opaque_fragment>'].join('\n'))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, rungRough, vRung );')
       .replace('#include <aomap_fragment>', [
@@ -186,7 +189,7 @@ export function start(X) {
   const mkGeo = () => {
     const base = shape();
     gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }));
-    gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }));
+    gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }, KF.rise.ext ? { ext: KF.rise.ext } : null));
     gBit = helixGeometry(Object.assign({}, base, KF.bitShape, { turns: KF.bitTurns, segTurn: low ? 72 : 96, segR: 16, capSeg: 6, rungLenSeg: 3 }));
   };
   mkGeo();
@@ -314,7 +317,7 @@ export function start(X) {
   // empty middle and their outer ends running off the edges (a phone sees the middle of the same ring)
   function layoutField() {
     const R = KF.bitR, half = gBit.userData.len * R / 2;
-    KF.field.forEach((f, i) => {
+    (vw / vh < .7 && KF.fieldM ? KF.fieldM : KF.field).forEach((f, i) => {
       const ang = f[2] * DEG, lean = f[3] * DEG;
       d4.set(Math.cos(ang) * Math.cos(lean), Math.sin(ang) * Math.cos(lean), Math.sin(lean));
       v4.set(f[0], -f[1], f[5]).addScaledVector(d4, half);
@@ -357,7 +360,7 @@ export function start(X) {
   coverCheck();
   const RATE = touch ? 9 : 11;
   let lastClip = -1;
-  const FT = dev ? [] : null;   // tests: the time of every frame callback (ms)
+  const FT = dev ? [] : null, FP = dev ? [] : null;   // tests: the time of every frame callback, and of its JS before draw (ms)
   function frame(now) {
     raf = 0;
     if (frozen || covered || !envReady || (veiled && drawn)) return;
@@ -389,6 +392,11 @@ export function start(X) {
       if (heroOn) poseHero(pH * LACT, t, g);
       if (riseOn) poseRise(qI, t);
       lensFor(heroOn, riseOn);
+      // low tier: the tone mapping is in the material, so each act can have its own exposure (the clear colour, the page
+      // grey, is never tone mapped and stays exact)
+      if (low) renderer.toneMappingExposure = CFG.lowExposure * (heroOn ? CFG.lowHeroK : riseOn ? CFG.lowRiseK : 1);
+      else { const kl = heroOn ? CFG.highHeroK : riseOn ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
+      if (FP && FP.length < 5000) FP.push(performance.now() - t0);   // tests: our own work, before the GPU calls
       draw(dt);
       drawn = true; frames++;
     } else if (drawn) { renderer.setRenderTarget(null); renderer.clear(); drawn = false; frames++; }
@@ -419,7 +427,7 @@ export function start(X) {
       passes: composer ? composer.passes.map(p => p.name) : ['direct (MSAA)'], aoHalf: ao ? ao.configuration.halfRes : null,
       ao: ao ? ao.configuration.aoSamples + '/' + ao.configuration.denoiseSamples : 'baked',
       calls: renderer.info.render.calls, programs: renderer.info.programs.length, lact: LACT, rise: Object.assign({}, RZ), covered }) };
-  if (dev) Object.assign(api, { CFG, renderer, scene, cam, mat, composer, ao, dof, smaa, tone, outPass, U, FT,
+  if (dev) Object.assign(api, { CFG, renderer, scene, cam, mat, composer, ao, dof, smaa, tone, outPass, U, FT, FP,
     force(o) { FORCE = o; dirty = true; kick(); },
     rebake() {
       renderer.toneMappingExposure = low ? CFG.lowExposure : CFG.exposure; setBg();
@@ -454,6 +462,8 @@ export function start(X) {
       if (kind === 'rise') poseRise(.5, 0);
       if (kind === 'field') layoutField();
       lensFor(kind === 'hero', kind === 'rise');
+      if (low) renderer.toneMappingExposure = CFG.lowExposure * (kind === 'hero' ? CFG.lowHeroK : kind === 'rise' ? CFG.lowRiseK : 1);
+      else { const kl = kind === 'hero' ? CFG.highHeroK : kind === 'rise' ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
       draw(1 / 60);
       if (bg) scene.background = low ? bgOut : bgLin;
     } });

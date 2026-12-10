@@ -161,7 +161,8 @@ export function helixGeometry(opt) {
   g.setAttribute('rung', new BufferAttribute(new Float32Array(K), 1));
   g.setIndex(new BufferAttribute(P.length / 3 > 65535 ? new Uint32Array(I) : new Uint16Array(I), 1));
   g.computeBoundingSphere();
-  g.userData.len = c * tLen + 2 * rb;
+  // the whole length, the backbones' extra reach included (kept symmetric, so the piece stays centred on the origin)
+  g.userData.len = c * (tLen + Math.max(ext[0], ext[2]) + Math.max(ext[1], ext[3])) + 2 * rb;
   g.userData.shape = o;
   return g;
 }

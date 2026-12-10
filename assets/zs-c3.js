@@ -49,7 +49,8 @@
      plain screen;
    - smooth.js: the hero carries data-stop-y and hero.__refreshStop() re-measures it (the end of the hero act), so one
      scroll on a computer plays the opening and glides to a stop there (0 = no stop, in calm mode).
-   Phones: same acts, lighter geometry, AO at half resolution, native scroll, one rAF loop, no layout reads in the frame.
+   Phones: same acts, lighter geometry, one direct pass (MSAA, baked AO, no depth of field), native scroll, one rAF loop,
+   no layout reads in the frame, nothing drawn while the menu or a panel covers the page.
    ===================================================================================================================== */
 (() => {
   'use strict';

@@ -123,8 +123,9 @@ body.c2 .c2m[hidden]{display:block}
 .c2m-rip i{position:absolute;left:calc(var(--pw) * -.45);top:calc(var(--pw) * -.45);width:calc(var(--pw) * .9);height:calc(var(--pw) * .9);border-radius:50%;
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 0 14px rgba(169,188,255,.5);opacity:0;transform:scale(.2)}
 /* step 4: live */
-.c2m-live{position:absolute;left:50%;top:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;margin-left:-34px;border-radius:99px;
-  background:#03050c;color:#fff!important;font-size:11px!important;transform:translate3d(0,-48px,0);transition:transform .6s var(--e-sp)}
+/* below the demo's own header (its Bag and Menu buttons), over the hero picture */
+.c2m-live{position:absolute;left:50%;top:calc(var(--ph) * .165);z-index:3;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;margin-left:-34px;border-radius:99px;
+  background:#03050c;color:#fff!important;font-size:11px!important;opacity:0;transform:translate3d(0,10px,0) scale(.9);transition:transform .6s var(--e-sp),opacity .3s ease}
 .c2m-live i{width:6px;height:6px;border-radius:50%;background:#4f72e6;box-shadow:0 0 0 3px rgba(79,114,230,.35)}
 /* the step list beside the phone */
 .c2m-sw{position:relative;padding-left:16px}
@@ -150,15 +151,18 @@ body.c2 .c2m[hidden]{display:block}
 html:not(.c2-js) .c2m-strip,.c2m-build:is([data-step="2"],[data-step="3"],[data-step="4"]) .c2m-strip{opacity:1;transform:none}
 .c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i{animation:c2m-rip 2.6s var(--e-out) infinite}
 .c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i + i{animation-delay:1.3s}
-.c2m-build[data-step="4"] .c2m-live{transform:none}
+.c2m-build[data-step="4"] .c2m-live{opacity:1;transform:none}
 .c2m-build[data-step="4"] .c2m-phone::after{opacity:1}
 /* press and hold: the strips pull apart so you can see the layers */
 .c2m-build.c2m-apart .c2m-phone{transform:scale(.97)}
 .c2m-build.c2m-apart .c2m-wire i{opacity:1;transform:none}
 .c2m-build.c2m-apart .c2m-strip{transition:transform .45s var(--e-sp),opacity .3s;transition-delay:0s}
-.c2m-build.c2m-apart .c2m-strip[data-s="0"]{transform:translate3d(-9%,-6%,0) rotate(-3deg);opacity:.9}
-.c2m-build.c2m-apart .c2m-strip[data-s="1"]{transform:translate3d(7%,0,0) rotate(2deg);opacity:.9}
-.c2m-build.c2m-apart .c2m-strip[data-s="2"]{transform:translate3d(-5%,9%,0) rotate(-2deg);opacity:.9}
+.c2m-build.c2m-apart .c2m-scr{overflow:visible}
+.c2m-build.c2m-apart .c2m-strip{border-radius:6px;box-shadow:0 10px 28px rgba(3,5,12,.6),0 0 0 1px rgba(169,188,255,.35)}
+.c2m-build.c2m-apart .c2m-strip[data-s="0"]{transform:translate3d(-6%,-14%,0) rotate(-3deg) scale(.9);opacity:.95}
+.c2m-build.c2m-apart .c2m-strip[data-s="1"]{transform:translate3d(5%,0,0) rotate(2deg) scale(.9);opacity:.95}
+.c2m-build.c2m-apart .c2m-strip[data-s="2"]{transform:translate3d(-4%,10%,0) rotate(-2deg) scale(.9);opacity:.95}
+.c2m-build.c2m-apart .c2m-live{opacity:0}
 @keyframes c2m-blink{0%{opacity:1}50%{opacity:0}}
 @keyframes c2m-rip{0%{opacity:0;transform:scale(.2)}15%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
 
@@ -285,7 +289,7 @@ html:not(.c2-js) .c2m-pass{position:relative}
 /* ---------- 05 review ---------- */
 .c2m-rev{padding-top:96px}
 body.c2 .c2m-rvw .rv-score{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-body.c2 .c2m-rvw .rv-score b{font:800 56px/1 var(--c2-disp);font-stretch:125%;color:#fff}
+body.c2 .c2m-rvw .rv-score b{font:600 56px/1 var(--d);color:#fff}
 body.c2 .c2m-rvw .rstars{display:inline-flex;gap:3px}
 body.c2 .c2m-rvw .rstars svg{width:20px;height:20px;fill:#a9bcff}
 body.c2 .c2m-rvw .rv-score a{display:inline-flex;align-items:center;min-height:44px;color:var(--c2-fg-2);font-size:14px;text-underline-offset:4px}

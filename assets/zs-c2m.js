@@ -170,27 +170,46 @@
     };
   })();
 
-  /* ---------- the lineup: the row at mid-screen lights up, its demo shows in the slot ---------- */
+  /* ---------- the lineup: the row at mid-screen lights up, its demo shows in the slot ----------
+     When the index comes within a screen, all 21 thumbnails go in the slot at once (stacked, each decoded ahead), so
+     scrolling the list only ever changes which one is opaque: no src swap, no decode while the finger moves. The slot follows
+     a row only once it has held the middle for 90 ms, so a fast fling does not flicker through every picture. */
   const lineup = () => {
-    const rows = $$('.c2m-ixa'), imgs = $$('.c2m-si'), cap = $('.c2m-sn');
-    if (!rows.length || imgs.length < 2 || !('IntersectionObserver' in window)) return;
-    let cur = null, flip = 0, tok = 0;
-    const warm = new Set();
-    const pre = a => { if (a && !warm.has(a.dataset.th)) { warm.add(a.dataset.th); const i = new Image(); i.decoding = 'async'; i.src = a.dataset.th; } };
-    const set = a => {
+    const rows = $$('.c2m-ixa'), slot = $('.c2m-slot'), cap = $('.c2m-sn');
+    if (!rows.length || !slot || !('IntersectionObserver' in window)) return;
+    let cur = null, shownA = null, tm = 0, pics = null;
+    const build = () => {
+      if (pics) return;
+      for (const im of $$('.c2m-si', slot)) slot.removeChild(im);
+      const frag = d.createDocumentFragment();
+      pics = rows.map(a => {
+        const im = d.createElement('img'); im.className = 'c2m-si'; im.alt = ''; im.decoding = 'async'; im.width = 360; im.height = 613; im.src = a.dataset.th;
+        if (im.decode) im.decode().catch(() => {});
+        frag.appendChild(im); return im;
+      });
+      slot.insertBefore(frag, slot.firstChild);
+    };
+    const show = a => {
+      if (a === shownA) return;
+      build();
+      const k = rows.indexOf(a), was = shownA ? rows.indexOf(shownA) : -1;
+      shownA = a;
+      if (was >= 0) pics[was].classList.toggle('on', false);
+      pics[k].classList.toggle('on', true);
+      if (cap) { const t = a.querySelector('b').textContent; if (cap.firstChild) cap.firstChild.data = t; else cap.textContent = t; }
+    };
+    const set = (a, now) => {
       if (a === cur) return;
-      if (cur) cur.classList.remove('on');
-      cur = a; a.classList.add('on');
-      const t = ++tok, next = imgs[flip ^= 1], prev = imgs[flip ^ 1];
-      const show = () => { if (t !== tok) return; next.classList.add('on'); prev.classList.remove('on'); if (cap) cap.textContent = a.querySelector('b').textContent; };
-      if (next.getAttribute('src') !== a.dataset.th) { next.src = a.dataset.th; (next.decode ? next.decode() : Promise.resolve()).then(show, show); } else show();
-      const k = rows.indexOf(a); for (const j of [1, -1, 2, 3]) pre(rows[k + j]);
+      if (cur) cur.classList.toggle('on', false);
+      cur = a; a.classList.toggle('on', true);
+      clearTimeout(tm);
+      if (now) show(a); else tm = setTimeout(() => show(cur), 90);
     };
     const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) set(e.target); }, { rootMargin: '-46% 0px -46% 0px' });
     rows.forEach(r => io.observe(r));
-    // the slot is never empty: the first demo is in it before the list reaches the middle
+    // a screen before the index arrives every thumbnail is fetched and decoded and the first demo is in the slot, so it is never empty
     const ix = $('.c2m-ix');
-    if (ix) { const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!cur) set(rows[0]); io2.disconnect(); } }, { rootMargin: '0px 0px 30% 0px' }); io2.observe(ix); }
+    if (ix) { const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { build(); if (!cur) set(rows[0], true); io2.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' }); io2.observe(ix); }
   };
 
   /* ---------- review: mirror the live reviews (the shared script fills the first list on the page) ---------- */

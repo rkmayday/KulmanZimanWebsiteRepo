@@ -759,7 +759,7 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-pro .c2-after{margin-top:96px}
 
   /* P4: Aurel iris, in the design box */
-  html.c2-js .c2-iris{height:calc(var(--vh,1vh) * 260)}
+  html.c2-js .c2-iris{height:calc(var(--vh,1vh) * 370)}
   html.c2-js .c2-sta .c2-iris .c2-pin{position:sticky;top:0;height:calc(var(--vh,1vh) * 100);overflow:hidden;max-width:none;padding:0}
   html.c2-js .c2-ihead{position:static}
   html.c2-js .c2-ring{display:none}
@@ -774,8 +774,10 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-scr{display:block;position:absolute;z-index:1;left:calc(var(--ox) + 200 * var(--k));top:calc(var(--oy) + 161 * var(--k));width:calc(1040 * var(--k));height:calc(650 * var(--k));border-radius:calc(16 * var(--k));overflow:hidden}
   html.c2-js .c2-circ{position:absolute;left:calc(-217 * var(--k));top:calc(-417 * var(--k));width:calc(1380 * var(--k));height:calc(1380 * var(--k));border-radius:50%;overflow:hidden;transform:scale(.2609)}
   html.c2-js .c2-circ-in{position:absolute;left:calc(217 * var(--k));top:calc(417 * var(--k));width:calc(1040 * var(--k));height:calc(650 * var(--k));transform-origin:calc(473 * var(--k)) calc(273 * var(--k));transform:scale(3.8333)}
-  /* Aurel's four screens: each later one wipes up over the one before as you scroll (its frame slides up while the picture
-     inside holds still). Every frame and picture is its own compositor layer for the whole chapter, so a wipe only moves
+  /* fully open, the circle covers the whole screen, so its round clip is switched off (never redrawn during the changes) */
+  html.c2-js .c2-circ.c2-open-iris{border-radius:0;overflow:visible}
+  /* Aurel's four screens: screens 1 and 2 dissolve in over the one before, screen 3 wipes up over it (its frame slides up while
+     the picture inside holds still). Every frame and picture is its own compositor layer for the whole chapter, so a wipe only moves
      layers: no paint, no re-raster, no layer churn when scrolling starts or stops */
   html.c2-js .c2-iris .c2-circ,html.c2-js .c2-iris .c2-circ-in{will-change:transform}
   html.c2-js .c2-fw{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity}
