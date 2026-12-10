@@ -7,8 +7,8 @@ const here = __dirname, demos = path.resolve(here, '../../assets/u2/demos');
 const shot = n => `file://${demos}/${n}-1600.webp`;
 
 const people = {
-  ryder: ['zimansites.com/ryderziman', 'Ryder Ziman', 'Founder'],
-  charlie: ['zimansites.com/charlielambrou', 'Charlie Lambrou', 'Client Relations'],
+  ryder: ['zimansites.com/ryderziman', 'Ryder Ziman', 'Founder &nbsp;•&nbsp; CEO'],
+  charlie: ['zimansites.com/charlielambrou', 'Charlie Lambrou', 'Head of Client Relations'],
   company: ['zimansites.com', null, null],
 };
 
