@@ -23,11 +23,14 @@
 
   /* ---------- pictures ---------- */
   let shown = false;
-  const wanted = img => { const f = img.dataset.fx; return !f || (f === '1') === fx; };
+  const wanted = img => { const f = img.dataset.fx, m = img.dataset.mq; return (!f || (f === '1') === fx) && (!m || matchMedia(m).matches); };
+  // after zs:shown (the shared loader has already made every image eager by then), so these load lazily as they come near;
+  // ready() still fetches a pinned scene's pictures early on desktop
   const hydrate = () => {
     if (!shown) return;
     for (const img of $$('img[data-src]')) {
       if (!wanted(img)) continue;
+      img.loading = 'lazy';
       const pic = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement : null;
       if (pic) for (const s of pic.querySelectorAll('source[data-srcset]')) { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); }
       if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
@@ -43,6 +46,10 @@
   const scene = (sel, o) => { const el = $(sel); if (!el) return null; const s = Object.assign({ el, top: 0, h: 0, lo: -1, hi: 2, cur: 0, tgt: 0, drawn: NaN, live: false, going: false, to: 0 }, o); scenes.push(s); return s; };
   const kx = v => v * K;
 
+  // how far (in % of its own height) the Joule frame is lifted in the band at the stop: the can row and the pedestal (image
+  // y 35% to 76%) are centred in the band when they fit; on wider screens (16:9) the can tops stay 6 units under the band's top
+  let JY = 5.5;
+  const jy = () => { const hk = 0.625 * VW / K; JY = 0.403 * hk <= 368 ? 5.5 : -(262 + 0.147 * hk - 446) / hk * 100; };
   // P1 opening: the aperture. eB opens the band (to the stop), eC grows it into a framed screen.
   const open = scene('.c2-open', {
     lo: 0, hi: 1.6,
@@ -77,7 +84,7 @@
       tf(this.cn[2], `translate3d(${r2(lX)}px,${r2(botY - c)}px,0) scale(${eC.toFixed(4)})`);
       tf(this.cn[3], `translate3d(${r2(rX - c)}px,${r2(botY - c)}px,0) scale(${eC.toFixed(4)})`);
       const s = eC > 0 ? lerp(1, kx(1200) / VW, eC) : 1.12 - 0.12 * eB;
-      tf(this.img, `translate3d(0,${r2(kx(37) * eC)}px,0) scale(${s.toFixed(5)})`);
+      tf(this.img, `translate3d(0,${r2(kx(37) * eC)}px,0) translate3d(0,${(-JY * (1 - eC)).toFixed(3)}%,0) scale(${s.toFixed(5)})`);
       const o1 = kx(lerp(430, 256, eB) - 256) - kx(300) * eC, o2 = kx(lerp(434, 636, eB) - 636) + kx(300) * eC;
       tf(this.l1, `translate3d(0,${r2(o1)}px,0)`); tf(this.l2, `translate3d(0,${r2(o2)}px,0)`); tf(this.under, `translate3d(0,${r2(o2)}px,0)`);
       tf(this.cap, `translate3d(${r2(-kx(76) * eC)}px,${r2(kx(topD - 256))}px,0)`);
@@ -121,7 +128,13 @@
       // labels never overlap: keep them at least 48px apart, top to bottom
       const order = pts.map((p, i) => i).sort((a, b) => pts[a].y - pts[b].y); let last = -1e9;
       const ys = []; for (const i of order) { ys[i] = Math.max(pts[i].y, last + 64); last = ys[i]; }
-      this.leg.forEach((li, i) => { li.style.transform = `translate3d(0,${r2(ys[i] - 9)}px,0)`; });
+      this.ysA = ys.map(y => y - 9);
+      // assembled: the same order, spread evenly from the screen's top to its bottom
+      this.pose(0);
+      const rr = this.rig.getBoundingClientRect(), top = rr.top - pr.top, hs = this.leg.map(li => li.offsetHeight);
+      const bot = rr.bottom - pr.top - Math.max(...hs), n = order.length;
+      this.ysB = []; order.forEach((i, k) => { this.ysB[i] = top + (bot - top) * k / Math.max(1, n - 1); });
+      this.pose(1);
       this.lead.forEach((ld, i) => {
         const x0 = pts[i].x + 6, x1 = legX - 16;
         ld.style.left = r2(x0) + 'px'; ld.style.top = r2(ys[i]) + 'px'; ld.style.width = r2(Math.max(0, x1 - x0)) + 'px';
@@ -135,11 +148,13 @@
       this.pose(e);
       for (const p of this.pl) op(p, e);
       op(this.rf, seg(u, 1.1, 1.2));
+      if (this.ysA) { const g = io3(seg(u, 0.8, 1.15)); this.leg.forEach((li, i) => tf(li, `translate3d(0,${r2(lerp(this.ysA[i], this.ysB[i], g))}px,0)`)); }
     }
   });
 
   // P4 Starter: an iris that matches the ring in Aurel's own design, then hard cuts down the page
-  const READ = ['Aurel · Starter demo', 'Aurel · 01 / 03 · Quiet off, 86 dB', 'Aurel · 02 / 03 · Quiet on, 21 dB', 'Aurel · 03 / 03 · Built to disappear'];
+  const DB = '<span class="c2-unit">dB</span>';
+  const READ = ['Aurel · Starter demo', 'Aurel · 01 / 03 · Quiet off, 86 ' + DB, 'Aurel · 02 / 03 · Quiet on, 21 ' + DB, 'Aurel · 03 / 03 · Built to disappear'];
   scene('.c2-iris', {
     lo: -1, hi: 1.6, P: 600, idx: -1,
     init() {
@@ -155,7 +170,8 @@
       if (this.lab) this.lab.style.left = r2(OX + kx(453) - w) + 'px';
     },
     render(u) {
-      const e = io3(seg(u, 0, 0.8)), s = lerp(360 / 1380, 1, e), P = this.P * e;
+      // the halves slide out (CSS transition) as soon as the iris starts, so they are always fully on or fully off the screen
+      const e = io3(seg(u, 0, 0.8)), s = lerp(360 / 1380, 1, e), P = u > 0.12 ? this.P : 0;
       tf(this.circ, `scale(${s.toFixed(5)})`); tf(this.inn, `scale(${(1 / s).toFixed(5)})`);
       tf(this.h1, `translate3d(${r2(-P)}px,-50%,0)`); tf(this.h2, `translate3d(${r2(P)}px,-50%,0)`); tf(this.lab, `translate3d(${r2(-P)}px,0,0)`);
       const f = seg(u, 0.7, 0.9).toFixed(4);
@@ -163,7 +179,7 @@
       const idx = u < 0.8 ? 0 : u < 1.05 ? 1 : u < 1.3 ? 2 : 3;
       if (idx !== this.idx) {
         this.fr.forEach((im, i) => im.classList.toggle('on', i === idx));
-        if (this.read) this.read.textContent = READ[idx];
+        if (this.read) this.read.innerHTML = READ[idx];
         this.idx = idx;
       }
     }
@@ -192,6 +208,8 @@
       const e = io3(seg(u, 0, 1)), w = this.wB * Math.pow(this.wS / this.wB, e), r = w / this.wS;
       const cx = lerp(this.bc.x, this.sc.x, e), cy = lerp(this.bc.y, this.sc.y, e);
       tf(this.big, `translate3d(${r2(cx - this.bc.x)}px,${r2(cy - this.bc.y)}px,0) scale(${(w / this.wB).toFixed(5)})`);
+      const rad = r2(lerp(12 * K, 12 * this.wB / w, e) || 12) + 'px';
+      if (this.big.__r !== rad) { this.big.__r = rad; this.big.style.borderRadius = rad; }
       cls(this.big, 'off', e > 0.995);
       cls(this.sli, 'c2-capon', e > 0.97);
       this.items.forEach((it, i) => {
@@ -204,15 +222,20 @@
   // P6 How it works: the photo settles while the steps scroll over it; a beam joins the three rounds
   scene('.c2-proc', {
     lo: -1.2, hi: 3,
-    init() { this.img = $('.c2-proc-bg img', this.el); this.row = $('.c2-steps', this.el); this.beam = $('.c2-beam', this.el); this.mk = $$('.c2-mk', this.el); this.dk = $('.c2-proc-dk', this.el); },
-    measure() { this.hi = this.h / VH + 0.2; this.rowOff = this.row ? this.row.getBoundingClientRect().top + scrollY - this.top : 0; this.drawn = NaN; },
+    init() { this.img = $('.c2-proc-bg img', this.el); this.row = $('.c2-steps', this.el); this.lede = $('.c2-proc-in .c2-lede', this.el); this.beam = $('.c2-beam', this.el); this.mk = $$('.c2-mk', this.el); this.dk = $('.c2-proc-dk', this.el); },
+    measure() {
+      this.hi = this.h / VH + 0.2;
+      const off = el => (el ? el.getBoundingClientRect().top + scrollY - this.top : 0);
+      this.rowOff = off(this.row); this.ledeOff = off(this.lede); this.drawn = NaN;
+    },
     render(u) {
       tf(this.img, `scale(${(1.08 - 0.08 * seg(u, -1, 1.2)).toFixed(4)})`);
       const b = clamp((0.85 * VH - this.rowOff + u * VH) / (0.45 * VH));
       tf(this.beam, `scaleX(${b.toFixed(4)})`);
       this.mk.forEach((m, i) => cls(m, 'on', b >= [0.001, 0.5, 0.999][i]));
-      // the curtain's clear edge stays 42% of a screen above the steps (the row's top on screen is rowOff - u * VH)
-      tf(this.dk, `translate3d(0,${r2(clamp(this.rowOff - u * VH - 0.42 * VH, -0.6 * VH, VH))}px,0)`);
+      // the curtain's clear edge stays 36% of a screen above the lede (the lede's top on screen is ledeOff - u * VH), so the lede
+      // always sits on at least 80% navy and the steps below it on solid navy
+      tf(this.dk, `translate3d(0,${r2(clamp(this.ledeOff - u * VH - 0.36 * VH, -0.6 * VH, VH))}px,0)`);
     }
   });
 
@@ -274,7 +297,7 @@
 
   const vars = () => {
     VW = root.clientWidth; VH = innerHeight;
-    K = Math.min(VW / 1440, VH / 900); OX = (VW - 1440 * K) / 2; OY = (VH - 900 * K) / 2;
+    K = Math.min(VW / 1440, VH / 900); OX = (VW - 1440 * K) / 2; OY = (VH - 900 * K) / 2; jy();
     const st = body.style;
     st.setProperty('--k', K.toFixed(5) + 'px'); st.setProperty('--ox', r2(OX) + 'px'); st.setProperty('--oy', r2(OY) + 'px');
   };
@@ -323,7 +346,7 @@
   })();
 
   let mq = 0;
-  const remeasure = () => { if (!mq) mq = requestAnimationFrame(() => { mq = 0; measure(); if (chap) chap.measure(); }); };
+  const remeasure = () => { if (!mq) mq = requestAnimationFrame(() => { mq = 0; hydrate(); measure(); if (chap) chap.measure(); }); };
 
   const start = () => {
     if (fx) {
