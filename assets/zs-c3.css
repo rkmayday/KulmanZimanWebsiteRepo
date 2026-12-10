@@ -31,7 +31,7 @@ body.c3 ::selection { background: rgba(42, 79, 196, .22); color: #0a1433; }
 body.c3 :focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
 
 /* ---------- type ---------- */
-.c3-main em { font-family: var(--c3-serif); font-style: italic; font-weight: 400; font-size: 1.08em; line-height: 0; }
+.c3-main em { font-family: var(--c3-serif); font-style: italic; font-weight: 400; font-size: 1.08em; line-height: 0; white-space: nowrap; }   /* an accent phrase never breaks in two */
 .c3-lab, .c3-n, .c3-facts, .c3-cap > span, .c3-care small, body.c3 .zh-pk small, body.c3 .zh-guar {
   font-family: var(--c3-mono); font-weight: 500; font-size: 12px; line-height: 1.35; letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3-lab);
 }

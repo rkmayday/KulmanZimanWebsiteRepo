@@ -241,7 +241,7 @@
         renderer.setSize(vw, vh, false);
         cam.aspect = vw / vh; cam.updateProjectionMatrix();
       }
-      M.vis = innerHeight;
+      M.vis = touch ? vh : innerHeight;   // phones: the canvas height (fixed), so the address bar never shifts an act
       M.hero = { top: offTop(hero), h: hero.offsetHeight, pin: pin ? pin.offsetHeight : innerHeight };
       if (inter) M.inter = { top: offTop(inter), h: inter.offsetHeight };
       if (end) M.end = { top: offTop(end), h: end.offsetHeight };
@@ -396,7 +396,8 @@
     }
     addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
     D.addEventListener('visibilitychange', () => { if (!D.hidden) { last = 0; kick(); } });
-    addEventListener('resize', measure);
+    // phones and tablets: the address bar showing or hiding only changes the height; nothing on the page moves with it
+    addEventListener('resize', () => { if (!touch || innerWidth !== lastW) measure(); });
     addEventListener('zs:remeasure', measure);
     if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(D.body);
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(measure);
