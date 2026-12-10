@@ -82,7 +82,7 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
 .c1-wall{position:absolute;inset:0;transform-origin:50% 50%}
 .c1-grid{position:absolute;left:24px;right:24px;top:calc(var(--navh) + 32px);bottom:36px;display:grid;gap:8px;
   grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));--th:calc((100vh - var(--navh) - 108px) / 6)}
-.c1-tile{position:relative;display:block;overflow:hidden;background:var(--c1-panel);border-radius:2px;text-decoration:none;color:var(--c1-ink)}
+.c1-tile{position:relative;display:block;overflow:hidden;background:var(--c1-panel);border-radius:2px;text-decoration:none;color:var(--c1-ink);container-type:inline-size}
 .c1-tile::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--c1-line2);transition:box-shadow .16s}
 .c1-tile img{position:absolute;top:0;left:50%;width:max(100%,calc(var(--th) * 1.6));max-width:none;height:auto;margin-left:calc(max(100%,var(--th) * 1.6) / -2);
   animation:c1-feed var(--fd,28s) cubic-bezier(.65,0,.35,1) infinite;animation-delay:var(--fo,0s);animation-play-state:paused}
@@ -92,11 +92,13 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
   background:rgba(3,5,12,.94);font:500 11px/1 var(--c1-mo);text-transform:uppercase;color:var(--c1-ink2);white-space:nowrap;transition:color .16s}
 .c1-tl > span{overflow:hidden;text-overflow:ellipsis}
 .c1-tl b{font-weight:600;color:var(--c1-ink)}
-.c1-tl > i{font-style:normal;visibility:hidden;color:var(--c1-acc)}
+.c1-tl > i{font-style:normal;display:none;color:var(--c1-acc)}
+/* a narrow tile (short or small laptop screens) shows the demo name without its code, so no label is ever cut short */
+@container (max-width:156px){.c1-tl b{display:none}}
 @media (hover:hover){
   .c1-tile:hover::after{box-shadow:inset 0 0 0 1px var(--c1-sig2)}
   .c1-tile:hover .c1-tl,.c1-tile:hover .c1-tl b{color:var(--c1-acc)}
-  .c1-tile:hover .c1-tl > i{visibility:visible}
+  .c1-tile:hover .c1-tl > i{display:inline}
 }
 .c1-tile:focus-visible{outline-offset:-2px}
 .c1-yours{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:26px 12px 12px;background:var(--c1-bg)}
@@ -708,7 +710,7 @@ html.c1-desk .c1-pre .c1-band{height:clamp(460px,60vh,640px)}
 html.c1-desk .c1-price .c1-band{height:clamp(420px,56vh,600px)}
 html.c1-desk .c1-band-img{position:absolute;inset:0;aspect-ratio:auto;align-self:stretch}
 html.c1-desk .c1-band-img img{height:116%;will-change:transform}
-html.c1-desk .c1-price .c1-band-img img{left:30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+html.c1-desk .c1-price .c1-band-img img{left:max(30%,calc(736px - 28%));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
 html.c1-desk .c1-band-img::after{background:linear-gradient(90deg,rgba(3,5,12,.95) 0,rgba(3,5,12,.86) 36%,rgba(3,5,12,.45) 56%,rgba(3,5,12,0) 74%),linear-gradient(rgba(3,5,12,0) calc(100% - 120px),var(--c1-bg))}
 html.c1-desk .c1-pre .c1-band-img::after{background:linear-gradient(90deg,rgba(5,10,30,.95) 0,rgba(5,10,30,.86) 36%,rgba(5,10,30,.45) 56%,rgba(5,10,30,0) 74%),linear-gradient(rgba(5,10,30,0) calc(100% - 120px),var(--c1-bg2))}
 html.c1-desk .c1-band-tx{padding-top:96px}
@@ -723,9 +725,9 @@ html.c1-desk .c1-lbg{position:absolute;inset:0;aspect-ratio:auto;align-self:stre
 html.c1-desk .c1-lbg-in{left:0;right:auto;width:106%}
 html.c1-desk .c1-lbg::after{background:linear-gradient(180deg,rgba(3,5,12,.88) 0%,rgba(3,5,12,.55) 34%,rgba(3,5,12,0) 58%),linear-gradient(0deg,rgba(3,5,12,.8) 0%,rgba(3,5,12,.45) 22%,rgba(3,5,12,0) 42%)}
 html.c1-desk .c1-lgrid{position:relative;height:100%;padding-top:calc(var(--navh) + 16px);padding-bottom:0;display:grid;
-  grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto 1fr;column-gap:48px}
+  grid-template-columns:minmax(0,1fr) clamp(340px,30vw,440px);grid-template-rows:auto auto 1fr;column-gap:48px}
 html.c1-desk .c1-lhead{grid-column:1;grid-row:1;min-height:0}
-html.c1-desk .c1-lhead h2{max-width:760px}
+html.c1-desk .c1-lhead h2{max-width:760px;font-size:clamp(48px,4.6vw,60px)}
 html.c1-desk .c1-dl{grid-column:2;grid-row:1/3;align-self:start;margin:42px 0 0;padding:22px 24px;border-radius:2px;background:rgba(10,20,51,.9)}
 html.c1-desk .c1-dl-v{grid-template-columns:minmax(0,1fr);gap:14px}
 html.c1-desk .c1-dl-v b{font-size:36px}
@@ -738,7 +740,7 @@ html.c1-desk .c1-st h3{font:600 36px/1.1 var(--c1-sa)}
 html.c1-desk .c1-st-tx{font-size:1.125rem}
 html.c1-desk .c1-lrail{display:block;grid-column:1/-1;grid-row:3;align-self:end;position:relative;height:100px;margin:24px 0 clamp(20px,3.4vh,36px)}
 html.c1-desk .c1-lrail::before{content:"";position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-18px;bottom:calc(-1 * clamp(20px,3.4vh,36px));background:rgba(3,5,12,.84);box-shadow:inset 0 1px 0 var(--c1-line)}
-html.c1-desk .c1-lhead .c1-strip{width:calc(100% + 488px)}
+html.c1-desk .c1-lhead .c1-strip{width:calc(100% + clamp(340px,30vw,440px) + 48px)}
 /* the rail (desktop, and static on calm tablets) */
 .c1-lline{position:absolute;left:0;right:0;top:50px;height:1px;background:var(--c1-line2)}
 .c1-lfill{position:absolute;left:0;right:0;top:49.5px;height:2px;background:linear-gradient(90deg,var(--c1-sig),var(--c1-acc));transform:scaleX(1);transform-origin:0 50%}
