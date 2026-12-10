@@ -43,7 +43,7 @@ export const CFG = {
   // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
   dof: 1, bokeh: 3, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
   // the ending's pieces melt this much into the page grey (lighter and softer than the big helix, like theirs)
-  fieldFog: .1,
+  fieldFog: .2,
   // the baked self-shadow (inner faces, rung feet)
   aoIn: .78, aoFoot: .18, aoRung: .7,
   shape: {},
