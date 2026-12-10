@@ -487,20 +487,23 @@
     const mark = mk('div', 'c3m-x c3m-bleed'); mark.setAttribute('aria-hidden', 'true'); f.appendChild(mark);
     whenIn(f);
     let top = 0, spin = 0, vel = 0, drag = null, lastO = -1, lastX = '', mtop = 0, mh = 150, live = false;
-    w.addEventListener('touchstart', e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, t: performance.now(), h: null }; vel = 0; }, { passive: true });
-    w.addEventListener('touchmove', e => {
+    const ts = e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, t: performance.now(), h: null }; vel = 0; };
+    const tm = e => {
       if (!drag) return; const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
       if (drag.h === null) { if (Math.abs(dx) + Math.abs(dy) < 6) return; drag.h = Math.abs(dx) > Math.abs(dy); }
       if (!drag.h) return;
       const now = performance.now(), dt = Math.max(8, now - drag.t);
       spin += dx; vel = dx / dt * 16; drag.x = t.clientX; drag.y = t.clientY; drag.t = now; queue();
-    }, { passive: true });
+    };
     const up = () => { drag = null; queue(); };
-    w.addEventListener('touchend', up, { passive: true }); w.addEventListener('touchcancel', up, { passive: true });
+    // the finger listeners exist only while the footer is near (see the tilt note: any touch listener costs every touch)
+    let lon = false;
+    const lis = v => { if (v === lon) return; lon = v; const f = v ? 'addEventListener' : 'removeEventListener', o = { passive: true };
+      w[f]('touchstart', ts, o); w[f]('touchmove', tm, o); w[f]('touchend', up, o); w[f]('touchcancel', up, o); if (!v) drag = null; };
     mods.push({
       m() { st.size(); st.draw(0, .4, null); top = offTop(f); mtop = offTop(mark); mh = mark.offsetHeight || 150; lastX = ''; },
       f(y, vh) {
-        const lv = top - y < vh * 2; if (lv !== live) { live = lv; f.classList.toggle('c3m-live', lv); }   // GPU layers only near the screen
+        const lv = top - y < vh * 2; if (lv !== live) { live = lv; f.classList.toggle('c3m-live', lv); lis(lv); }   // GPU layers and finger listeners only near the screen
         if (top - y > vh + 40) return;
         let more = false;
         if (!drag && Math.abs(vel) > .05) { spin += vel; vel *= .94; more = true; }
@@ -510,7 +513,7 @@
         if (p !== lastO) { lastO = p; mark.style.transform = 'translateY(' + ((1 - p) * 55).toFixed(1) + '%)'; mark.classList.toggle('c3m-up', p > .85); }
         return more;
       },
-      r() { mark.style.transform = ''; cv.style.transform = ''; }
+      r() { mark.style.transform = ''; cv.style.transform = ''; lis(false); }
     });
   }
 
@@ -519,15 +522,16 @@
     let cur = null;
     const st = new Map();   // el -> { rx, ry, trx, try, hx, hy, rect, sy }
     const holo = el => { let h = $(':scope > .c3m-holo', el); if (!h) { h = mk('span', 'c3m-x c3m-holo', '<i></i>'); h.setAttribute('aria-hidden', 'true'); el.appendChild(h); } return h.firstChild; };
-    // listeners sit on each card (never on the whole document), so a touch anywhere else on the page stays on the
-    // compositor and is never sent to the page's main thread
-    const bound = new WeakSet();
-    tiltBind = el => {
-      if (bound.has(el)) return; bound.add(el);
-      el.addEventListener('touchstart', down, { passive: true });
-      el.addEventListener('touchmove', drag, { passive: true });
-      el.addEventListener('touchend', end, { passive: true }); el.addEventListener('touchcancel', end, { passive: true });
+    // listeners sit on each card (never on the whole document), and only while that card is within about a screen of
+    // view: any touch listener on the page makes the browser send every touch to the main thread to be hit-tested, so
+    // with none attached elsewhere a swipe through the rest of the page stays entirely on the compositor
+    const cards = [];   // { el, top, h, on }
+    const onOff = (c, v) => {
+      if (v === c.on) return; c.on = v; const f = v ? 'addEventListener' : 'removeEventListener', o = { passive: true };
+      c.el[f]('touchstart', down, o); c.el[f]('touchmove', drag, o); c.el[f]('touchend', end, o); c.el[f]('touchcancel', end, o);
+      if (!v && (cur === c.el || (pend && pend.el === c.el))) end();
     };
+    tiltBind = el => { if (cards.some(c => c.el === el)) return; cards.push({ el, top: 0, h: 0, on: false }); remeasure(); };
     // a touch only becomes a press after the finger has rested on the card for a moment: a swipe that merely starts on a
     // card (to scroll the page) never measures it, never changes a class and never moves it
     let pend = null, pt = null;
@@ -560,7 +564,9 @@
     const end = () => { cancel(); if (!cur) return; const s = st.get(cur); s.trx = s.try = 0; cur.classList.remove('c3m-touch'); cur = null; queue(); };
     $$('.c3m-tilt').forEach(tiltBind);
     mods.push({
-      f() {
+      m() { for (let i = cards.length - 1; i >= 0; i--) { const c = cards[i]; if (!c.el.isConnected) { onOff(c, false); cards.splice(i, 1); continue; } c.top = offTop(c.el); c.h = c.el.offsetHeight; } },
+      f(y, vh) {
+        for (const c of cards) onOff(c, c.top < y + vh * 2 && c.top + c.h > y - vh);
         let more = false;
         st.forEach((s, el) => {
           const k = .2; s.rx += (s.trx - s.rx) * k; s.ry += (s.try - s.ry) * k;
@@ -570,7 +576,8 @@
           if (!more && !s.rx && !s.ry && el !== cur) st.delete(el);
         });
         return more;
-      }
+      },
+      r() { cards.forEach(c => onOff(c, false)); st.forEach((s, el) => { el.__tl = ''; setTf(el); }); st.clear(); }
     });
   }
 
