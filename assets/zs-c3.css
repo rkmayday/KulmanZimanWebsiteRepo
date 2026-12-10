@@ -2,9 +2,9 @@
    parts of garrizmudze.com, "SUPER clean", in "light grey, navy accents". One flat cool grey page, navy words, one glossy
    white double helix drawn live behind the words (assets/zs-c3.js). Everything here is scoped to body.c3 / .c3-*. */
 
-html.c3-root { background: #e4e5e9; color-scheme: light; }
+html.c3-root { background: #ddddde; color-scheme: light; }
 body.c3 {
-  --c3-bg: #e4e5e9;
+  --c3-bg: #ddddde;
   --c3-ink: #0a1433;
   --c3-ink2: rgba(18, 35, 90, .76);
   --c3-lab: rgba(18, 35, 90, .7);
@@ -20,8 +20,8 @@ body.c3 {
   --c3-colw: 1240px;                              /* one content column: the demo grid, packages, reviews and footer share its left edge */
   --c3-shadow: 0 1px 2px rgba(10, 20, 51, .06), 0 24px 48px -28px rgba(10, 20, 51, .28);
   /* the shared parts read these */
-  --bg: #e4e5e9; --fg: #0a1433; --mut: rgba(18, 35, 90, .76); --line: rgba(10, 20, 51, .12); --glass: rgba(255, 255, 255, .72);
-  background: #e4e5e9; color: #0a1433;
+  --bg: #ddddde; --fg: #0a1433; --mut: rgba(18, 35, 90, .76); --line: rgba(10, 20, 51, .12); --glass: rgba(255, 255, 255, .72);
+  background: #ddddde; color: #0a1433;
   font: 400 17px/1.5 var(--c3-sans);
   font-synthesis: none;                          /* only Inter Tight 400/500 is loaded: never a smeared fake bold */
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
@@ -90,7 +90,7 @@ html.c3-calm .c3-pin { position: relative; }
 .c3-facts span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
 .c3-nw { white-space: nowrap; }
 /* a faint ring of page grey behind the words that sit over the helix (kept light: a heavy halo smudges the porcelain) */
-.c3-h1, .c3-intro p, .c3-facts, .c3-say-one, .c3-end-h, .c3-hero .c3-link { text-shadow: 0 0 10px rgba(228, 229, 233, .6); }
+.c3-h1, .c3-intro p, .c3-facts, .c3-say-one, .c3-end-h, .c3-hero .c3-link { text-shadow: 0 0 10px rgba(221, 221, 222, .6); }
 
 /* ---------- 2. statement ---------- */
 .c3-state { padding: clamp(120px, 22vh, 240px) var(--c3-gut) clamp(110px, 18vh, 200px); text-align: center; display: grid; gap: clamp(56px, 10vh, 110px); }
@@ -106,7 +106,7 @@ html.c3-calm .c3-pin { position: relative; }
 .c3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 56px); row-gap: clamp(48px, 7vh, 80px); width: min(var(--c3-colw), 100%); margin: clamp(48px, 8vh, 90px) auto 0; padding-inline: var(--c3-gut); }
 .c3-card { display: grid; gap: 16px; color: var(--c3-ink); text-decoration: none; }
 .c3-card:nth-child(2n) { transform: translateY(clamp(40px, 9vh, 110px)); }
-.c3-card picture { display: block; border-radius: 16px; overflow: hidden; background: #d9dbe1; box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; aspect-ratio: 1440 / 900; }
+.c3-card picture { display: block; border-radius: 16px; overflow: hidden; background: #d3d3d5; box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; aspect-ratio: 1440 / 900; }
 .c3-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .c3-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-inline: 2px; }
 .c3-cap b { font: 500 19px/1.2 var(--c3-sans); }
@@ -197,7 +197,7 @@ body.c3 .rcard figcaption span { color: var(--c3-ink2); font-size: 14.5px; }
 
 /* ========== the shared parts, restyled for the light page (behaviour untouched) ========== */
 /* loader */
-body.c3 .ld { background: #e4e5e9; }
+body.c3 .ld { background: #ddddde; }
 body.c3 .ld-f { fill: #0a1433; filter: none; }
 body.c3 .ld-o { display: none; }                 /* no outlined letters on the light page: the filled mark carries the progress */
 body.c3 .ld-row { color: var(--c3-ink2); font-family: var(--c3-mono); letter-spacing: .1em !important; }
@@ -211,13 +211,13 @@ body.c3 .nav .wrap { width: 100%; padding-inline: max(var(--c3-gut), env(safe-ar
 body.c3 .nav { transition: background-color .3s; }
 /* once past the opening the bar turns soft glass so the words below never run under the menu; no hairline, so a helix
    passing the top is never sliced by a line */
-body.c3 .nav.stuck { background: rgba(228, 229, 233, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
-@media (hover: none), (pointer: coarse) { body.c3 .nav.stuck { background: #e4e5e9; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+body.c3 .nav.stuck { background: rgba(221, 221, 222, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
+@media (hover: none), (pointer: coarse) { body.c3 .nav.stuck { background: #ddddde; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 /* during the opening (the hero is pinned, nothing scrolls under the menu) the bar stays fully clear over the helix, like Garri's.
    zs-c3.js sets html.c3-inhero while scrollY is above the hero's stop */
 html.c3-inhero body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 /* the phone menu is open: the bar above it is solid, so no helix shows behind the gear and close buttons */
-html.c3-root body.c3.menu-open .nav.nav { background: #e9eaee; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+html.c3-root body.c3.menu-open .nav.nav { background: #e5e5e6; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
 body.c3 .nav .brand, body.c3 .zf-brand { background: #0a1433; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat; transition: opacity .25s; }
 body.c3 .nav .brand img, body.c3 .zf-brand img { visibility: hidden; filter: none; }
 body.c3 .nav .brand { display: block; line-height: 0; }
@@ -236,7 +236,7 @@ body.c3 .gear, body.c3 .burger, body.c3 .setp-x, body.c3 .stp-x {
 }
 
 /* drawer (phones) */
-body.c3 .drawer { background: #e9eaee; box-shadow: 0 1px 0 var(--c3-line), 0 40px 60px -30px rgba(10, 20, 51, .3); }
+body.c3 .drawer { background: #e5e5e6; box-shadow: 0 1px 0 var(--c3-line), 0 40px 60px -30px rgba(10, 20, 51, .3); }
 body.c3 .drawer a, body.c3 .drawer-set { color: var(--c3-ink); font: 500 1.3rem/1.2 var(--c3-sans); border-bottom-color: var(--c3-line); }
 body.c3 .drawer a::after, body.c3 .drawer-set::after { color: var(--c3-lab); }
 body.c3 .drawer a[aria-current=page], body.c3 .drawer a[aria-current=page]::after { color: var(--c3-ink); }
@@ -320,7 +320,7 @@ body.c3 #order-modal .brief-done .btn { justify-self: start; margin-top: 8px; he
 }
 
 /* footer */
-body.c3 footer.zf { position: relative; z-index: 2; background: #e4e5e9; border-top: 1px solid var(--c3-line); color: var(--c3-ink2); }
+body.c3 footer.zf { position: relative; z-index: 2; background: #ddddde; border-top: 1px solid var(--c3-line); color: var(--c3-ink2); }
 body.c3 footer.zf h3 { color: var(--c3-ink); font-family: var(--c3-mono); letter-spacing: .1em !important; }
 body.c3 footer.zf a { color: var(--c3-ink2); }
 @media (hover: hover) { body.c3 footer.zf a:hover { color: var(--c3-ink); } }
