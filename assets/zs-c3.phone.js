@@ -1,7 +1,7 @@
 /* Ziman Sites, concept 3 "DNA": the PHONE layer (Dec 10, Ryder: "unless there is dna on the background on mobile view it
    looks extremely basic"). On phones the live helix only shows in the hero, the "unique" interlude and the ending, so
    every other section gets its own motion and things to touch, in the same porcelain white + navy world:
-   - a thin porcelain strand (2D canvas drawn once into an image, never WebGL) opens each section and zips itself together as you scroll;
+   - a thin porcelain strand (2D canvas drawn once into an image, never WebGL) opens each section, growing in as it arrives;
    - the two statements light up word by word; headings rise out of a mask; small labels decode;
    - Our work is a dealt deck: the next demos fan out behind the front one, swipe through, a strand shows how far;
    - How it works runs down one sticky strand that zips together, one rung at a time, lighting each step;
@@ -209,29 +209,16 @@
     const strands = [];   // every canvas strand, for sizing
 
     // ---- connectors: a short porcelain strand that opens a section, zipping itself together as it scrolls up ----
-    // drawn once; as it rises into view it is uncovered from the top down behind a soft edge while it fades in (a mask on
-    // a 44px box, no redraw while scrolling), so a half-shown strand reads as the same helix growing, never another shape
+    // drawn once (into an image); when it comes into view it grows down from its top and fades in, one short CSS
+    // transition on the compositor: no work at all while the page scrolls, and a part-grown strand is always the same
+    // helix, never another shape
     const conn = (parent, before, cls) => {
       const w = mk('div', 'c3m-x c3m-con' + (cls ? ' ' + cls : '')); w.setAttribute('aria-hidden', 'true');
       const inner = mk('i'), cv = mk('img'); inner.appendChild(cv); w.appendChild(inner); parent.insertBefore(w, before || null);
       const st = new Strand(cv, { axis: 'v', amp: 11, pitch: 78, rung: 10, tube: 4.4, bead: 2.9, fade: 16 });
       strands.push(st);
-      let top = 0, h = 1, lz = -1;
-      mods.push({
-        m() { st.size(); st.draw(0, .6, null); top = offTop(w); h = w.offsetHeight || 1; lz = -1; },
-        f(y, vh) {
-          const t = top - y; if (t > vh + 40 || t + h < -40) return;
-          const z = RM ? 1 : Math.round(ease(cl((vh * .96 - t) / (vh * .45))) * 25) / 25;
-          if (z !== lz) {
-            lz = z;
-            // a soft lower edge (a gradient mask) that runs down the strand, with the strand fading in as it goes
-            const e = (z * 135).toFixed(0), m = z === 1 ? '' : 'linear-gradient(#000 ' + (e - 35) + '%, transparent ' + e + '%)';
-            w.style.webkitMaskImage = m; w.style.maskImage = m;
-            w.style.opacity = z === 1 ? '' : Math.min(.99, cl(z * 1.3)).toFixed(2);
-          }
-        },
-        r() { w.style.webkitMaskImage = w.style.maskImage = w.style.opacity = ''; lz = -1; }
-      });
+      mods.push({ m() { st.size(); st.draw(0, .6, null); } });
+      whenIn(w);
     };
     const state = $('.c3-state'); if (state) conn(state, state.firstChild, 'c3m-con-top');
     ['.c3-work', '.c3-price', '.c3-rvw'].forEach(s => { const hd = $(s + ' > .c3-head'); if (hd) conn(hd, hd.firstChild); });

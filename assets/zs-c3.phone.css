@@ -25,7 +25,10 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   .c3m-con img, .c3m-fstrand img { display: block; width: 100%; height: 100%; }
   .c3m-con { position: relative; overflow: hidden; }
   .c3m-con > i { display: block; width: 100%; height: 100%; }
-  /* revealed from the top down (soft mask + fade, set by the script) so a half-drawn strand never reads as another icon */
+  /* it grows down from its top and fades in once, when it comes into view (a compositor transition, nothing per frame);
+     part-way it is always the same helix, a little shorter, never another shape */
+  html.c3m .c3m-con { opacity: 0; transform: scaleY(.3); transform-origin: 50% 0; transition: opacity .5s, transform 1s cubic-bezier(.2, .8, .2, 1); }
+  html.c3m .c3m-con.c3m-in { opacity: 1; transform: none; }
   .c3-head > .c3m-con { margin-bottom: 2px; }
   .c3-state > .c3m-con-top { position: absolute; left: 50%; top: 3vh; height: min(92px, 13vh); margin-left: -22px; }
 
