@@ -130,7 +130,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-h1 .c2-l2{align-self:flex-end}
   .c2-open .c2-film{margin:22px -40px;border-radius:0;aspect-ratio:10/3}
   .c2-open .c2-film::after{border-radius:0;box-shadow:inset 0 1px 0 var(--c2-line-2),inset 0 -1px 0 var(--c2-line-2)}
-  .c2-open .c2-fimg{object-position:50% 51.5%}
+  .c2-open .c2-fimg{object-position:50% 11.5%}
   .c2-fchip{left:40px}
   .c2-open .c2-under{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-top:22px}
   .c2-open .c2-lede{max-width:24em}
@@ -146,7 +146,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-h1 .c2-l2{right:calc(var(--ox) + 64 * var(--k));top:calc(var(--oy) + 648 * var(--k))}
   .c2-open .c2-film{position:absolute;left:0;top:calc(var(--oy) + 446 * var(--k));width:100%;height:auto;aspect-ratio:16/10;margin:0;border-radius:0;overflow:visible;background:none;transform:translateY(-50%)}
   .c2-open .c2-film::after,.c2-open .c2-film .c2-sh,.c2-fchip{display:none}
-  .c2-open .c2-fimg{transform:translate3d(0,-5.5%,0)}
+  .c2-open .c2-fimg{transform:translate3d(0,20%,0)}
   .c2-open .c2-under{position:absolute;left:calc(var(--ox) + 64 * var(--k));top:calc(var(--oy) + 652 * var(--k));width:max(340px,calc(400 * var(--k)));margin:0}
   .c2-open .c2-lede{font-size:max(15px,calc(18 * var(--k)))}
   .c2-open .c2-acts{margin-top:calc(35 * var(--k))}
@@ -709,7 +709,7 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-open .c2-l2,html.c2-js .c2-open .c2-under{transform:translate3d(0,calc(-202 * var(--k)),0)}
   html.c2-js .c2-open .c2-bar-t{transform:translate3d(0,calc(var(--oy) + 430 * var(--k) - 100%),0)}
   html.c2-js .c2-open .c2-bar-b{transform:translate3d(0,calc(var(--oy) + 434 * var(--k)),0)}
-  html.c2-js .c2-open .c2-fimg{transform:translate3d(0,-5.5%,0) scale(1.12)}
+  html.c2-js .c2-open .c2-fimg{transform:translate3d(0,20%,0) scale(1.12)}
   html.c2-js .c2-open .c2-glow{opacity:1}
   html.c2-js .c2-open.c2-lit .c2-glow > i{animation:c2-pulse 2.4s ease-in-out infinite}
   html.c2-js .c2-open .c2-fv[data-v=tl],html.c2-js .c2-open .c2-fv[data-v=tr]{transform:scaleY(.3711)}
@@ -770,8 +770,18 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-scr{display:block;position:absolute;z-index:1;left:calc(var(--ox) + 200 * var(--k));top:calc(var(--oy) + 161 * var(--k));width:calc(1040 * var(--k));height:calc(650 * var(--k));border-radius:calc(16 * var(--k));overflow:hidden}
   html.c2-js .c2-circ{position:absolute;left:calc(-217 * var(--k));top:calc(-417 * var(--k));width:calc(1380 * var(--k));height:calc(1380 * var(--k));border-radius:50%;overflow:hidden;transform:scale(.2609)}
   html.c2-js .c2-circ-in{position:absolute;left:calc(217 * var(--k));top:calc(417 * var(--k));width:calc(1040 * var(--k));height:calc(650 * var(--k));transform-origin:calc(473 * var(--k)) calc(273 * var(--k));transform:scale(3.8333)}
-  html.c2-js .c2-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
-  html.c2-js .c2-fr.on{visibility:visible}
+  /* Aurel's four screens: each later one wipes up over the one before as you scroll (its frame slides up while the picture
+     inside holds still). Every frame and picture is its own compositor layer for the whole chapter, so a wipe only moves
+     layers: no paint, no re-raster, no layer churn when scrolling starts or stops */
+  html.c2-js .c2-iris .c2-circ,html.c2-js .c2-iris .c2-circ-in{will-change:transform}
+  html.c2-js .c2-fw{position:absolute;inset:0;overflow:hidden;will-change:transform}
+  html.c2-js .c2-fw:not([data-f="0"]){transform:translate3d(0,100%,0)}
+  html.c2-js .c2-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+  html.c2-js .c2-fw:not([data-f="0"]) .c2-fr{transform:translate3d(0,-100%,0)}
+  /* the wipe's leading edge: a hairline with a soft shade above it, shown only while a wipe is under way */
+  html.c2-js .c2-edge{position:absolute;z-index:2;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;will-change:transform,opacity}
+  html.c2-js .c2-edge::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(169,188,255,.7)}
+  html.c2-js .c2-edge::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(120 * var(--k));background:linear-gradient(to bottom,rgba(3,5,12,0),rgba(3,5,12,.42))}
   html.c2-js .c2-sl{position:absolute;z-index:3;background:var(--c2-line-2);pointer-events:none}
   html.c2-js .c2-sl[data-s=t],html.c2-js .c2-sl[data-s=b]{left:calc(16 * var(--k));width:calc(1008 * var(--k));height:1px;transform:scaleX(0)}
   html.c2-js .c2-sl[data-s=l],html.c2-js .c2-sl[data-s=r]{top:calc(16 * var(--k));height:calc(618 * var(--k));width:1px;transform:scaleY(0)}

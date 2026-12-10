@@ -34,9 +34,9 @@ export const CFG = {
   // shape (helix radius 1): thick round backbones, thin rungs, a long pitch, many rungs (Garri's proportions)
   pitch: 4.9, a: .2, b: .215, sq: 2.3, capSq: 3, rungTurn: 17, rungR: .05, rungSq: 2,
   // material: satin porcelain, a touch cool
-  color: 0xf4f5f8, rough: .3, spec: .5, cc: .35, ccRough: .3, rungTint: .93, rungRough: .5,
+  color: 0xf4f5f8, rough: .3, spec: .5, cc: .35, ccRough: .3, rungTint: 1, rungRough: .5,
   // light: the studio photo, turned so the soft boxes sit up and to the left
-  envI: .55, envRX: 0, envRY: 2.2, envRZ: 0, exposure: 1.0, tone: 'agx',
+  envI: .54, envRX: 0, envRY: 1, envRZ: 0, exposure: 1.0, tone: 'agx',
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
   aoR: .55, aoFall: 1, aoI: 2.4, aoHalf: false, aoQ: 'High',
   // depth of field: blur grows from the focus (the helix centre) towards the camera
@@ -45,12 +45,12 @@ export const CFG = {
   // the ending's pieces melt this much into the page grey (lighter and softer than the big helix, like theirs)
   fieldFog: .2,
   // the baked self-shadow (inner faces, rung feet)
-  aoIn: .78, aoFoot: .18, aoRung: .7,
+  aoIn: .92, aoFoot: .18, aoRung: .85,
   shape: {},
   // a soft key light from the front, a little up and to the right (the studio photo does the rest)
-  key: 1.6, kx: 2, ky: 4, kz: 5,
+  key: 1.4, kx: 2, ky: 4, kz: 5,
   // the silhouettes turn lighter (Garri: faces turned to the camera ~180, grazing faces ~210)
-  rimK: -1.4, rimP: 2.5,
+  rimK: -.5, rimP: 2,
 };
 
 function inverseTone(rgbTarget, mode, exposure) {

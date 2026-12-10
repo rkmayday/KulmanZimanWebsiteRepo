@@ -76,9 +76,8 @@
   };
 
   function boot() {
-    if (!cv || !hero) { still(false); return; }
-    if (RM) { still(false); return; }
-    if (!webgl()) { still(true); return; }
+    const gl = webgl();   // tested first, so "zs-no3d" is set whenever WebGL 2 is missing, whatever path is taken
+    if (!cv || !hero || RM || !gl) { still(!gl); return; }
     const go = () => {
       try {
         window.ZSHelix.start({ D, cv, box, hero, pin, inter, end, M, touch, still, ready3d, offTop, env: box.dataset.env,

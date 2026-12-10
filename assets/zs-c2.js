@@ -46,10 +46,16 @@
   const scene = (sel, o) => { const el = $(sel); if (!el) return null; const s = Object.assign({ el, top: 0, h: 0, lo: -1, hi: 2, cur: 0, tgt: 0, drawn: NaN, live: false, going: false, to: 0 }, o); scenes.push(s); return s; };
   const kx = v => v * K;
 
-  // how far (in % of its own height) the Joule frame is lifted in the band at the stop: the can row and the pedestal (image
-  // y 35% to 76%) are centred in the band when they fit; on wider screens (16:9) the can tops stay 6 units under the band's top
-  let JY = 5.5;
-  const jy = () => { const hk = 0.625 * VW / K; JY = 0.403 * hk <= 368 ? 5.5 : -(262 + 0.147 * hk - 446) / hk * 100; };
+  // how far (in % of its own height) the Dew Theory frame is moved in the band at the stop. In the shot, the word "dew" written in
+  // the fog spans image y 8% to 52% and the demo's two small labels sit at 10% to 12%. On 16:10 the word is centred on the band
+  // (labels inside it); on wider screens the frame is taller than the band can show, so the band's top edge goes just under
+  // the labels (never through them) and its bottom just under the word.
+  let JY = -20;
+  const jy = () => {
+    const hk = 0.625 * VW / K; let t = 0.3 - 190 / hk;
+    if (t > 0.098) t = Math.max(0.128, 0.53 - 380 / hk);
+    JY = (190 - hk / 2 + t * hk) / hk * 100;
+  };
   // P1 opening: the aperture. eB opens the band (to the stop), eC grows it into a framed screen.
   const open = scene('.c2-open', {
     lo: 0, hi: 1.6,
