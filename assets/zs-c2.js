@@ -16,6 +16,7 @@
   const out3 = t => 1 - (1 - t) * (1 - t) * (1 - t);
   const io3 = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const lerp = (a, b, t) => a + (b - a) * t;
+  const sine = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
   const r2 = v => Math.round(v * 100) / 100;
   const tf = (el, s) => { if (el && el.__t !== s) { el.__t = s; el.style.transform = s; } };
   const op = (el, v) => { const s = v.toFixed(3); if (el && el.__o !== s) { el.__o = s; el.style.opacity = s; } };
@@ -158,15 +159,21 @@
     }
   });
 
-  // P4 Starter: an iris that matches the ring in Aurel's own design, then hard cuts down the page
+  // P4 Starter: an iris that matches the ring in Aurel's own design, then each later screen of Aurel wipes up over the one before,
+  // tied to the scroll (frames and pictures are layers; only their transforms change)
   const DB = '<span class="c2-unit">dB</span>';
+  const WIPE = [[0.84, 1.01], [1.07, 1.24], [1.3, 1.47]];
   const READ = ['Aurel · Starter demo', 'Aurel · 01 / 03 · Quiet off, 86 ' + DB, 'Aurel · 02 / 03 · Quiet on, 21 ' + DB, 'Aurel · 03 / 03 · Built to disappear'];
   scene('.c2-iris', {
     lo: -1, hi: 1.6, P: 600, idx: -1,
     init() {
       const el = this.el;
       this.circ = $('.c2-circ', el); this.inn = $('.c2-circ-in', el); this.h1 = $('.c2-ih1', el); this.h2 = $('.c2-ih2', el);
-      this.lab = $('.c2-ilab', el); this.fr = $$('.c2-fr', el); this.read = $('.c2-iread', el);
+      this.lab = $('.c2-ilab', el); this.fw = $$('.c2-fw', el).map(w => ({ w, im: $('.c2-fr', w) })); this.read = $('.c2-iread', el);
+      this.edge = $('.c2-edge', el);
+      // the readout holds all four labels from the start and only shows one: swapping a class never inserts nodes, which on
+      // this page would restyle the whole document (the shared CSS has html:has() rules)
+      if (this.read) { this.read.innerHTML = READ.map((t, i) => `<span class="c2-ir${i ? '' : ' on'}">${t}</span>`).join(''); this.ir = $$('.c2-ir', this.read); }
       this.sl = ['t', 'b', 'l', 'r'].map(k => $(`.c2-sl[data-s=${k}]`, el));
     },
     measure() {
@@ -182,12 +189,29 @@
       tf(this.h1, `translate3d(${r2(-P)}px,-50%,0)`); tf(this.h2, `translate3d(${r2(P)}px,-50%,0)`); tf(this.lab, `translate3d(${r2(-P)}px,0,0)`);
       const f = seg(u, 0.7, 0.9).toFixed(4);
       tf(this.sl[0], `scaleX(${f})`); tf(this.sl[1], `scaleX(${f})`); tf(this.sl[2], `scaleY(${f})`); tf(this.sl[3], `scaleY(${f})`);
-      const idx = u < 0.8 ? 0 : u < 1.05 ? 1 : u < 1.3 ? 2 : 3;
-      if (idx !== this.idx) {
-        this.fr.forEach((im, i) => im.classList.toggle('on', i === idx));
-        if (this.read) this.read.innerHTML = READ[idx];
-        this.idx = idx;
+      // wipes: screen k comes up over screen k-1 across WIPE[k-1] (in screens of scroll): its frame slides up while its picture
+      // holds still, and the screen underneath drifts up 6% as it is covered
+      const n = this.fw.length, W = [1];
+      for (let k = 1; k < n; k++) W.push(sine(seg(u, WIPE[k - 1][0], WIPE[k - 1][1])));
+      let idx = 0, eo = 0, ep = 0;
+      for (let k = 0; k < n; k++) {
+        const p = W[k], nx = k + 1 < n ? W[k + 1] : 0, f = this.fw[k];
+        if (k && p > 0) idx = k;
+        if (k && p > 0 && p < 1) { eo = Math.sin(Math.PI * p); ep = p; }
+        // where each screen sits: still to come, it waits below the screen (clipped away, so it costs nothing to draw), except in
+        // the 0.15 screens of scroll before its wipe, when it waits in place at opacity 0 so its picture is decoded and rastered
+        // before the wipe needs it; once fully covered by the next screen it moves out of the way the same way
+        let y, o = 1;
+        if (k && p <= 0) { if (u > WIPE[k - 1][0] - 0.15) { y = 0; o = 0; } else y = 100; }
+        else if (nx >= 1) y = -100;
+        else y = (1 - p) * 100;
+        tf(f.w, `translate3d(0,${y.toFixed(3)}%,0)`);
+        op(f.w, o);
+        tf(f.im, `translate3d(0,${((y > 0 ? -y : 0) - 6 * (nx >= 1 ? 0 : nx)).toFixed(3)}%,0)`);
       }
+      tf(this.edge, `translate3d(0,${r2((1 - ep) * kx(650) - kx(120))}px,0)`); op(this.edge, eo);
+      const shown = idx === 0 ? 0 : W[idx] >= 0.5 ? idx : idx - 1;
+      if (shown !== this.idx) { if (this.ir) this.ir.forEach((x, i) => x.classList.toggle('on', i === shown)); this.idx = shown; }
     }
   });
 
@@ -334,7 +358,8 @@
       rq = 0; if (!WIDE.matches || !tops.length) return;
       const y = scrollY + innerHeight * 0.4; let i = 0;
       for (let k = 0; k < tops.length; k++) if (tops[k] <= y) i = k;
-      if (i !== idx) { idx = i; el.textContent = secs[i].dataset.ch; }
+      // the text node's data is changed in place (no node inserted, so no whole-page restyle)
+      if (i !== idx) { idx = i; if (el.firstChild) el.firstChild.data = secs[i].dataset.ch; else el.textContent = secs[i].dataset.ch; }
     };
     const measure = () => {
       if (!WIDE.matches) { cls(el, 'on', false); return; }

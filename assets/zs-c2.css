@@ -14,7 +14,7 @@ body.c2{
   --k:min(calc(100vw / 1440),calc(100vh / 900));--ox:calc((100vw - 1440 * var(--k)) / 2);--oy:calc((100vh - 900 * var(--k)) / 2);
   --c2-card:linear-gradient(180deg,rgba(18,35,90,.55),rgba(10,20,51,.62));
   background:var(--c2-ink);color:var(--c2-fg);font:400 1.0625rem/1.6 var(--d)}
-html:has(body.c2){background:#03050c}
+html{background:#03050c}   /* this file is only loaded by /concept2 (a :has() rule here would restyle the whole page on every DOM change) */
 
 /* house rules: no negative letter-spacing anywhere; mono labels get their tracking back */
 body.c2 *,body.c2 *::before,body.c2 *::after{letter-spacing:0!important}
@@ -766,7 +766,7 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-ih1,html.c2-js .c2-ih2,html.c2-js .c2-ihead .c2-ilab{transition:transform .75s cubic-bezier(.6,0,.2,1)}
   html.c2-js .c2-ih1{right:calc(100% - var(--ox) - 453 * var(--k));text-align:right}
   html.c2-js .c2-ih2{left:calc(var(--ox) + 893 * var(--k))}
-  html.c2-js .c2-iread{display:block;position:absolute;z-index:4;right:calc(var(--ox) + 200 * var(--k));top:calc(var(--oy) + 125 * var(--k));margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+  html.c2-js .c2-iread{display:grid;justify-items:end;position:absolute;z-index:4;right:calc(var(--ox) + 200 * var(--k));top:calc(var(--oy) + 125 * var(--k));margin:0;font-size:13px;font-variant-numeric:tabular-nums}
   html.c2-js .c2-scr{display:block;position:absolute;z-index:1;left:calc(var(--ox) + 200 * var(--k));top:calc(var(--oy) + 161 * var(--k));width:calc(1040 * var(--k));height:calc(650 * var(--k));border-radius:calc(16 * var(--k));overflow:hidden}
   html.c2-js .c2-circ{position:absolute;left:calc(-217 * var(--k));top:calc(-417 * var(--k));width:calc(1380 * var(--k));height:calc(1380 * var(--k));border-radius:50%;overflow:hidden;transform:scale(.2609)}
   html.c2-js .c2-circ-in{position:absolute;left:calc(217 * var(--k));top:calc(417 * var(--k));width:calc(1040 * var(--k));height:calc(650 * var(--k));transform-origin:calc(473 * var(--k)) calc(273 * var(--k));transform:scale(3.8333)}
@@ -774,14 +774,15 @@ html.c2-js .c2-rise.c2-up{transform:none}
      inside holds still). Every frame and picture is its own compositor layer for the whole chapter, so a wipe only moves
      layers: no paint, no re-raster, no layer churn when scrolling starts or stops */
   html.c2-js .c2-iris .c2-circ,html.c2-js .c2-iris .c2-circ-in{will-change:transform}
-  html.c2-js .c2-fw{position:absolute;inset:0;overflow:hidden;will-change:transform}
+  html.c2-js .c2-fw{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity}
   html.c2-js .c2-fw:not([data-f="0"]){transform:translate3d(0,100%,0)}
-  html.c2-js .c2-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
   html.c2-js .c2-fw:not([data-f="0"]) .c2-fr{transform:translate3d(0,-100%,0)}
+  html.c2-js .c2-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+  html.c2-js .c2-ir{grid-area:1 / 1;white-space:nowrap;visibility:hidden}
+  html.c2-js .c2-ir.on{visibility:visible}
   /* the wipe's leading edge: a hairline with a soft shade above it, shown only while a wipe is under way */
-  html.c2-js .c2-edge{position:absolute;z-index:2;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;will-change:transform,opacity}
-  html.c2-js .c2-edge::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(169,188,255,.7)}
-  html.c2-js .c2-edge::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(120 * var(--k));background:linear-gradient(to bottom,rgba(3,5,12,0),rgba(3,5,12,.42))}
+  html.c2-js .c2-edge{position:absolute;z-index:2;left:0;top:0;width:100%;height:calc(120 * var(--k) + 1px);pointer-events:none;opacity:0;will-change:transform,opacity;
+    background:linear-gradient(to bottom,rgba(3,5,12,0),rgba(3,5,12,.42) calc(100% - 1px),rgba(169,188,255,.7) calc(100% - 1px))}
   html.c2-js .c2-sl{position:absolute;z-index:3;background:var(--c2-line-2);pointer-events:none}
   html.c2-js .c2-sl[data-s=t],html.c2-js .c2-sl[data-s=b]{left:calc(16 * var(--k));width:calc(1008 * var(--k));height:1px;transform:scaleX(0)}
   html.c2-js .c2-sl[data-s=l],html.c2-js .c2-sl[data-s=r]{top:calc(16 * var(--k));height:calc(618 * var(--k));width:1px;transform:scaleY(0)}
