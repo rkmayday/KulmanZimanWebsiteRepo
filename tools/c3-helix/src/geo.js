@@ -1,7 +1,6 @@
 /* The double helix, as one merged BufferGeometry (one draw call). Helix radius 1 at the backbones' centre lines, axis +y,
    centred on the origin. Two backbones with a flattened, soft-cornered (superellipse) cross-section that can be rolled
-   about the strand, flat ends with a rounded bevel, and round rungs from one backbone's centre line to the other's (their
-   ends sink into the backbones). Normals come from the exact surface (no faceting); "ao" is a soft self-shadow baked
+   about the strand, flat ends with a rounded bevel, and six-sided rungs with chamfered tips that sink into the backbones. Normals come from the exact surface (no faceting); "ao" is a soft self-shadow baked
    per vertex (inner faces, rung feet); "rung" marks the rungs (1) for the material. */
 import { BufferGeometry, BufferAttribute } from 'three';
 
@@ -24,7 +23,8 @@ export const SHAPE = {
   rungTurn: 12,    // rungs per turn
   rungPh: .5,      // where the first rung sits within one rung step (0..1)
   rungR: .05,      // rung radius
-  rungIn: 1,       // how deep the rungs reach into the backbones (1: to the centre line)
+  rungTip: .6,     // where the rungs' tips stop: this share of a short of each backbone's centre line
+  crease: 0,       // a soft lengthwise crease along the backbone's outer face
   margin: .35,     // no rung closer than this many rung steps to a backbone's end
   aoIn: .8, aoFoot: .2, aoRung: .72,
 };
@@ -49,7 +49,10 @@ export function helixGeometry(opt) {
   const pt = (k, t, th, d, e, out) => {
     const ph = t + k * o.gap, s = Math.sin(ph), co = Math.cos(ph);
     const Ux = co, Uz = s, Tx = -R * s / L, Ty = c / L, Tz = R * co / L, Bx = -c * s / L, By = -R / L, Bz = c * co / L;
-    const u0 = (o.a - d) * sp(Math.cos(th), 2 / o.sq), v0 = (o.b - d) * sp(Math.sin(th), 2 / o.sq);
+    const ct = Math.cos(th), st = Math.sin(th);
+    // a soft lengthwise crease along the outer face (their band catches a long thin highlight there)
+    const cr0 = 1 + (o.crease || 0) * (ct > 0 ? ct * ct : 0) * Math.exp(-(st / .3) * (st / .3));
+    const u0 = (o.a - d) * sp(ct, 2 / o.sq) * cr0, v0 = (o.b - d) * sp(st, 2 / o.sq);
     const u = u0 * cr - v0 * sr, v = u0 * sr + v0 * cr;
     out[0] = R * co + Ux * u + Bx * v + Tx * e;
     out[1] = y0 + c * t + By * v + Ty * e;
@@ -107,29 +110,46 @@ export function helixGeometry(opt) {
       for (let j = 0; j < o.segR; j++) side > 0 ? I.push(ci, r0 + j + 1, r0 + j) : I.push(ci, r0 + j, r0 + j + 1);
     }
   }
-  // rungs: straight round bars from backbone to backbone at the same height
-  const nL = o.rungLenSeg, first = Math.ceil(o.margin - o.rungPh), last = Math.floor(tLen / step - o.rungPh - o.margin);
+  // rungs: straight six-sided bars from backbone to backbone at the same height (one flat lengthwise edge on each side
+  // between a lighter upper and a darker lower face, like theirs), each end chamfered into a short blunt pencil tip that
+  // stops inside the backbone (rungTip x a short of its centre line), so no tip ever reaches the backbone's outer surface
+  const first = Math.ceil(o.margin - o.rungPh), last = Math.floor(tLen / step - o.rungPh - o.margin);
+  const NS = 6, nB = o.rungLenSeg, rT = o.rungR * .35, tipL = 2 * o.rungR;
+  const fN = [], fV = [];
+  for (let f = 0; f <= NS; f++) fV.push(f * TAU / NS);
+  for (let f = 0; f < NS; f++) fN.push((f + .5) * TAU / NS);
+  const aT = Math.atan2(o.rungR - rT, tipL), caT = Math.cos(aT), saT = Math.sin(aT);
   for (let r = first; r <= last; r++) {
     const t = (r + o.rungPh) * step, cy = y0 + c * t;
     const ax0 = R * Math.cos(t), az0 = R * Math.sin(t), ax1 = R * Math.cos(t + o.gap), az1 = R * Math.sin(t + o.gap);
     let dx = ax1 - ax0, dz = az1 - az0; const len = Math.hypot(dx, dz); dx /= len; dz /= len;
-    const cut = (1 - o.rungIn) * Math.min(o.a, o.b);
-    const sx = ax0 + dx * cut, sz = az0 + dz * cut, ex = ax1 - dx * cut, ez = az1 - dz * cut;
+    const cut = o.rungTip * o.a, sLen = len - 2 * cut;
+    const sx = ax0 + dx * cut, sz = az0 + dz * cut;
     const px = -dz, pz = dx;   // across the rung, horizontal
-    const base = P.length / 3;
-    for (let i = 0; i <= nL; i++) {
-      const u = i / nL, w = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);   // denser towards the ends
-      const x = mix(sx, ex, w), z = mix(sz, ez, w);
-      const dc = Math.min(Math.hypot(x - ax0, z - az0), Math.hypot(x - ax1, z - az1));   // distance to the nearer backbone
-      const near = sstep(.08, .55, dc - Math.max(o.a, o.b) * .6);
-      for (let j = 0; j <= o.rungSeg; j++) {
-        const th = j / o.rungSeg * TAU, ct = Math.cos(th), st = Math.sin(th);
-        P.push(x + px * o.rungR * ct, cy + o.rungR * st, z + pz * o.rungR * ct);
-        N.push(px * ct, st, pz * ct);
-        A.push(mix(o.aoRung, 1, near)); K.push(1);
+    // three pieces along the rung: tip, body, tip (each with its own normals, so the chamfer keeps a crisp edge)
+    const parts = [[0, tipL, rT, o.rungR, -1], [tipL, sLen - tipL, o.rungR, o.rungR, 0], [sLen - tipL, sLen, o.rungR, rT, 1]];
+    for (const [s0, s1, r0, r1, side] of parts) {
+      const rows = side ? 1 : nB;
+      for (let f = 0; f < NS; f++) {
+        const base = P.length / 3, nth = fN[f], ncx = Math.cos(nth), ncy = Math.sin(nth);
+        // the facet's normal (tilted along the rung over a tip)
+        const k = side ? caT : 1, e = side ? side * saT : 0;
+        const nx = (px * ncx) * k + dx * e, ny = ncy * k, nz = (pz * ncx) * k + dz * e;
+        for (let i = 0; i <= rows; i++) {
+          const u = i / rows, s = mix(s0, s1, u), rr = mix(r0, r1, u);
+          const x = sx + dx * s, z = sz + dz * s;
+          const dc = Math.min(s + cut, sLen - s + cut);   // distance to the nearer backbone's centre line
+          const near = sstep(.08, .55, dc - o.a * .6);
+          for (const th of [fV[f], fV[f + 1]]) {
+            const ct = Math.cos(th), st = Math.sin(th);
+            P.push(x + px * rr * ct, cy + rr * st, z + pz * rr * ct);
+            N.push(nx, ny, nz);
+            A.push(mix(o.aoRung, 1, near)); K.push(1);
+          }
+        }
+        for (let i = 0; i < rows; i++) { const p = base + i * 2, q = p + 2; I.push(p, q, p + 1, q, q + 1, p + 1); }
       }
     }
-    grid(nL, o.rungSeg, base);
   }
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3));

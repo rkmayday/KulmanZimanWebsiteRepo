@@ -40,7 +40,10 @@ export const CFG = {
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
   aoR: .55, aoFall: 1, aoI: 2.4, aoHalf: false, aoQ: 'High',
   // depth of field: blur grows from the focus (the helix centre) towards the camera
-  dof: 1, bokeh: 6, focusRange: 1.2, focusShift: 0,
+  // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
+  dof: 1, bokeh: 4.5, focusRange: 1.2, focusShift: 0, fieldBokeh: .35,
+  // the ending's pieces melt this much into the page grey (lighter and softer than the big helix, like theirs)
+  fieldFog: .3,
   // the baked self-shadow (inner faces, rung feet)
   aoIn: .78, aoFoot: .18, aoRung: .7,
   shape: {},
@@ -153,14 +156,14 @@ export function start(X) {
   mat.customProgramCacheKey = () => 'zs-helix';
 
   // geometry: lighter on phones and tablets (fewer segments, still smooth at their size)
-  const G = low ? { segTurn: 64, segR: 28, capSeg: 8, rungSeg: 12, rungLenSeg: 8 } : { segTurn: 100, segR: 40, capSeg: 10, rungSeg: 16, rungLenSeg: 10 };
+  const G = low ? { segTurn: 64, segR: 28, capSeg: 8, rungLenSeg: 5 } : { segTurn: 100, segR: 40, capSeg: 10, rungLenSeg: 6 };
   const shape = () => Object.assign({}, KF.shape, CFG.shape, { aoIn: CFG.aoIn, aoFoot: CFG.aoFoot, aoRung: CFG.aoRung });
   let gHero, gRise, gBit;
   const mkGeo = () => {
     const base = shape();
-    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.heroTurns, ext: KF.heroExt || KF.shape.ext }));
-    gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.riseTurns, ext: KF.riseExt || KF.shape.ext }));
-    gBit = helixGeometry(Object.assign({}, base, G, { turns: KF.bitTurns, ext: [0, 0, 0, 0], segTurn: low ? 44 : 64, segR: low ? 20 : 28, capSeg: 7, rungSeg: 10, rungLenSeg: 6 }));
+    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }));
+    gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }));
+    gBit = helixGeometry(Object.assign({}, base, G, { turns: KF.bitTurns, segTurn: low ? 44 : 64, segR: low ? 20 : 28, capSeg: 7, rungLenSeg: 4 }));
   };
   mkGeo();
 
@@ -168,10 +171,11 @@ export function start(X) {
   const H1 = mk(gHero), H2 = mk(gRise);
   const FIELD = 6;
   const bits = new InstancedMesh(gBit, mat, FIELD); bits.frustumCulled = false; scene.add(bits);
-  const FOV = KF[low ? 'm' : 'd'].fov, CZ = 16;
-  const cam = new PerspectiveCamera(FOV, 1, .2, 60); cam.position.set(0, 0, CZ);
+  // one long lens for every screen (Garri's): world units are vh at the depth of the helix axis (z = 0), so a phone
+  // sees the computer's scene scaled to its height and cropped to its width
+  const FOV = KF.fov, CZ = .5 / Math.tan(FOV * Math.PI / 360);
+  const cam = new PerspectiveCamera(FOV, 1, .02, 40); cam.position.set(0, 0, CZ);
   aimKey();
-  const worldH = z => 2 * (CZ - z) * Math.tan(FOV * Math.PI / 360);
 
   // ---------- the post chain ----------
   const composer = new EffectComposer(renderer, { frameBufferType: HalfFloatType, multisampling: 0, stencilBuffer: false });
@@ -184,7 +188,8 @@ export function start(X) {
   ao.configuration.distanceFalloff = CFG.aoFall;
   ao.configuration.intensity = CFG.aoI;
   composer.addPass(ao);
-  const dof = new DepthOfFieldEffect(cam, { focusDistance: CZ, focusRange: CFG.focusRange, bokehScale: CFG.bokeh, resolutionScale: .5 });
+  // full resolution (a half-resolution blur leaves stair-steps along sharp edges where it is upscaled)
+  const dof = new DepthOfFieldEffect(cam, { focusDistance: CZ, focusRange: CFG.focusRange, bokehScale: CFG.bokeh, resolutionScale: 1 });
   // our circle of confusion: blur only grows towards the camera (the page grey and anything behind the focus stay sharp,
   // so no dark rims can appear around the helix)
   dof.cocMaterial.fragmentShader = dof.cocMaterial.fragmentShader.replace(
@@ -237,106 +242,58 @@ export function start(X) {
     dirty = true; kick();
   }
 
-  // ---------- poses: given in screen pixels, turned into world units at the helix's depth ----------
-  const place = (g, x, y, r, rz, rx, spin, z = 0) => {
-    const ppu = vh / worldH(z);
-    g.position.set((x - vw / 2) / ppu, (vh / 2 - y) / ppu, z);
-    g.scale.setScalar(r / ppu);
-    g.rotation.set(rx, 0, rz, 'ZXY');
-    g.userData.inner.rotation.y = spin; g.userData.inner.position.y = 0;
-  };
-  // Garri's poses, measured from their frames (see poses.js): the helix's middle on screen (cx, cy), its radius on screen
-  // (r), its roll in the screen plane (rz), its tilt towards the camera (rx), its turn about its own axis (ry) and its
-  // shift along that axis (ax), in a frame of KF.W x KF.H. A helix of radius 1 sits at the depth where 1 unit shows as r
-  // pixels (so the perspective is theirs too); the frame's height maps onto our window's height.
-  const K = KF[low ? 'm' : 'd'];
-  if (dev && /[?&]c3noidle/.test(location.search)) K.idle = 0;
-  const TH = Math.tan(FOV * Math.PI / 360);
-  let depthOf = { H1: 8, H2: 8 };
-  function placeK(g, q, spin) {
-    const s = vh / K.H, r = q[2] * s, cx = vw / 2 + (q[0] - K.W / 2) * s, cy = q[1] * s;
-    const Dd = (vh / 2) / (r * TH);
-    g.position.set((cx - vw / 2) / r, (vh / 2 - cy) / r, CZ - Dd);
-    g.scale.setScalar(1);
-    g.rotation.set(q[4], 0, q[3], 'ZXY');
-    g.userData.inner.rotation.y = q[5] + spin; g.userData.inner.position.y = q[6];
-    return Dd;
+  // ---------- poses: Garri's, measured (poses.js), in vh at the axis depth; x right, y down from the screen centre ----------
+  const DEG = Math.PI / 180, idle = (dev && /[?&]c3noidle/.test(location.search)) ? 0 : KF.idle;
+  const UP = new Vector3(0, 1, 0), m4 = new Matrix4(), q4 = new Quaternion(), q5 = new Quaternion(), v4 = new Vector3(), s4 = new Vector3(), d4 = new Vector3();
+  // Act 1, hero (s = scroll in vh): one big helix on a fixed diagonal, its lower left leaning towards the camera; it turns
+  // on its own and, with the scroll, slides down-left along its axis and drifts up-left until it has left the screen
+  function poseHero(s, t) {
+    const P = KF.hero, a = P.ang * DEG, tl = P.tilt * DEG, vx = Math.sin(a), vy = -Math.cos(a);   // v: across, to the lower right
+    const v = P.v0 - P.dv * s, uTop = P.u0 - P.du * s;
+    H1.position.set(P.x + vx * v, -(P.y) + vy * v, 0);
+    H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
+    H1.scale.setScalar(P.R);
+    const inner = H1.userData.inner;
+    inner.rotation.y = P.ph + t * idle + P.spin * s;
+    inner.position.y = uTop / (P.R * Math.cos(tl)) - gHero.userData.len / 2;
   }
-  // a track: keyframes at their scroll positions; smooth (Catmull-Rom) in between, straight lines past the ends
-  const QQ = [0, 0, 0, 0, 0, 0, 0];
-  function track(T, y) {
-    const ys = T.y, P = T.p, n = ys.length;
-    if (y <= ys[0] || y >= ys[n - 1]) {
-      const i = y <= ys[0] ? 0 : n - 2, u = (y - ys[i]) / (ys[i + 1] - ys[i]);
-      for (let k = 0; k < 7; k++) QQ[k] = mix(P[i][k], P[i + 1][k], u);
-      return QQ;
-    }
-    let i = 0; while (i < n - 2 && y > ys[i + 1]) i++;
-    const u = (y - ys[i]) / (ys[i + 1] - ys[i]), u2 = u * u, u3 = u2 * u;
-    const i0 = Math.max(0, i - 1), i3 = Math.min(n - 1, i + 2);
-    for (let k = 0; k < 7; k++) {
-      const p0 = P[i0][k], p1 = P[i][k], p2 = P[i + 1][k], p3 = P[i3][k];
-      // tangents scaled to the real key spacing (the keys are not evenly spaced)
-      const m1 = (p2 - p0) / (ys[i + 1] - ys[i0]) * (ys[i + 1] - ys[i]), m2 = (p3 - p1) / (ys[i3] - ys[i]) * (ys[i + 1] - ys[i]);
-      QQ[k] = (2 * u3 - 3 * u2 + 1) * p1 + (u3 - 2 * u2 + u) * m1 + (-2 * u3 + 3 * u2) * p2 + (u3 - u2) * m2;
-    }
-    return QQ;
-  }
-
-  // Act 1, hero: their opening, key for key: the helix turns on its own and, with the scroll, screws along its axis and
-  // slides out to the left while the words stay put
-  function poseHero(p, t) {
-    depthOf.H1 = placeK(H1, track(K.hero, p), t * K.idle);
-  }
-  // Act 2, interlude: the short piece rises through the quote, turning, like theirs
+  // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
+  // the centre, the same size all the way, a turn and a bit per act on top of the idle turn
   function poseRise(q, t) {
-    depthOf.H2 = placeK(H2, track(K.rise, q), t * K.idle);
+    const P = KF.rise, L = gRise.userData.len * P.R, cy = .5 + L / 2 - (1 + L) * q;   // from the top, in vh
+    H2.position.set(0, .5 - cy, 0); H2.rotation.set(0, 0, 0); H2.scale.setScalar(P.R);
+    H2.userData.inner.rotation.y = P.ph + t * idle + TAU * P.spinAct * q; H2.userData.inner.position.y = 0;
   }
   function measurePoses() {}
-  // Act 4, the ending: like theirs, longer pieces lie around the last call to action in a loose ring (three above, three
-  // below on a wide screen; down both sides and below the button on a phone), each turning slowly on its own axis. They
-  // are laid out on the last screen of the page and scroll in with it.
-  const seed = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  // Act 3, the ending: six still pieces fixed on the screen around the last call to action, their inner ends around an
+  // empty middle and their outer ends running off the edges (a phone sees the middle of the same ring)
   let F = [], maxY = 1;
-  // [x, y (css px in a 1440x900 or 390x664 window), radius px, axis angle on screen (deg, 0 = to the right, 90 = up), tilt]
-  const SPOTS = {
-    d: [[265, 125, 84, -25, .15], [730, 50, 92, -78, -.1], [1180, 145, 84, 30, .12], [260, 700, 88, 38, -.12], [720, 820, 96, 90, .1], [1180, 705, 86, -38, .15]],
-    m: [[195, 30, 56, 80, .1], [26, 190, 46, 62, -.1], [364, 190, 46, -62, .12], [26, 385, 46, -50, .1], [364, 385, 46, 52, -.12], [195, 600, 58, 90, .08]],
-  };
   function layoutField() {
-    const W = !low, sp = SPOTS[W ? 'd' : 'm'], RW = W ? 1440 : 390, RH = W ? 900 : 664;
-    const k = W ? vh / RH : Math.min(vw / RW, vh / RH);
     maxY = Math.max(1, D.documentElement.scrollHeight - innerHeight);
-    F = sp.slice(0, FIELD).map((s, i) => ({
-      fx: s[0] / RW, fy: s[1] / RH, r: s[2] * k, rz: (s[3] - 90) * Math.PI / 180, rx: s[4], z: 0,
-      ry: seed(i + 7) * 6.28, sp: (i % 2 ? 1 : -1) * mix(.12, .2, seed(i + 29)),
-    }));
-  }
-  const m4 = new Matrix4(), q4 = new Quaternion(), q5 = new Quaternion(), e4 = new Euler(), v4 = new Vector3(), s4 = new Vector3();
-  function poseField(y, t) {
-    const off = Math.min(maxY, M.end.top + M.end.h / 2 - vh / 2) - y;   // laid out on the screen centred on the last section, scrolling with it
-    F.forEach((f, i) => {
-      const ppu = vh / worldH(f.z);
-      const sx = f.fx * vw, sy = f.fy * vh + off;
-      v4.set((sx - vw / 2) / ppu, (vh / 2 - sy) / ppu, f.z);
-      e4.set(f.rx, 0, f.rz, 'ZXY'); q4.setFromEuler(e4);
-      e4.set(0, f.ry + t * f.sp, 0); q4.multiply(q5.setFromEuler(e4));
-      bits.setMatrixAt(i, m4.compose(v4, q4, s4.setScalar(f.r / ppu)));
+    const R = KF.bitR, half = gBit.userData.len * R / 2;
+    F = KF.field.map(f => {
+      const ang = f[2] * DEG, lean = f[3] * DEG;
+      d4.set(Math.cos(ang) * Math.cos(lean), Math.sin(ang) * Math.cos(lean), Math.sin(lean));
+      v4.set(f[0], -f[1], f[5]).addScaledVector(d4, half);
+      q4.setFromUnitVectors(UP, d4).multiply(q5.setFromAxisAngle(UP, f[4]));
+      return { m: new Matrix4().compose(v4, q4, s4.setScalar(R)), z: v4.z };
     });
+    F.forEach((f, i) => bits.setMatrixAt(i, f.m));
+    bits.count = F.length;
     bits.instanceMatrix.needsUpdate = true;
   }
+  function poseField() {}
   // ---------- focus and AO follow whatever is on screen ----------
   // the AO radius is a share of the on-screen helix size, so the hero, the rise and the small pieces all shade alike;
   // the focus sits a little in front of the helix centre and the blur grows towards the camera
   function lensFor(heroOn, riseOn, endOn) {
     let rad, focus;
-    if (heroOn) { rad = 1; focus = depthOf.H1 - CFG.focusShift; }
-    else if (riseOn) { rad = 1; focus = depthOf.H2 - CFG.focusShift; }
-    else { rad = 0; let zs = 0; F.forEach(f => { rad += f.r / (vh / worldH(f.z)); zs += f.z; }); rad /= F.length || 1; focus = CZ - zs / (F.length || 1); }
+    if (heroOn) rad = KF.hero.R; else if (riseOn) rad = KF.rise.R; else rad = KF.bitR;
+    focus = CZ - CFG.focusShift * rad;   // every act keeps its helix axis at z = 0
     ao.configuration.aoRadius = CFG.aoR * rad;
     dof.cocMaterial.focusDistance = focus;
     dof.cocMaterial.focusRange = CFG.focusRange * rad;
-    dof.bokehScale = CFG.dof ? CFG.bokeh * (low ? 1.5 : 1) * DPR * (heroOn || riseOn ? 1 : .35) : 0;   // the ending's pieces are nearly all in focus
+    dof.bokehScale = CFG.dof ? CFG.bokeh * DPR * (heroOn || riseOn ? 1 : CFG.fieldBokeh) : 0;   // the ending's pieces are nearly all in focus
   }
 
   // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
@@ -346,29 +303,36 @@ export function start(X) {
   // under the loading screen only the first frame is drawn (it tells the loader we are ready); the rest waits for it to lift
   let veiled = D.documentElement.classList.contains('loading');
   addEventListener('zs:shown', () => { veiled = false; last = 0; dirty = true; kick(); });
-  const RATE = touch ? 9 : 11;
+  const RATE = touch ? 9 : 11, HERO_END = 1.3;   // by 1.3 vh of scroll the hero helix has left every screen
+  let lastOp = 1;
+  // the ending's pieces are a little lighter than the big helix (theirs: median 191 against 182): a touch of the page grey
+  const fogFor = on => { scene.fog.near = on ? 0 : 900; scene.fog.far = on ? CZ / CFG.fieldFog : 1000; };
   function frame(now) {
     raf = 0;
     if (frozen || !envReady || (veiled && drawn)) return;
     const t0 = performance.now();
     const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
     const y = scrollY;
-    const tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, 1);
+    const tH = clamp((y - M.hero.top) / vh, 0, 2);   // the hero runs on scroll in vh (Garri's rates), not on the pin's length
     const tI = clamp((y + M.vis - M.inter.top) / (M.inter.h + M.vis), 0, 1);
     const k = 1 - Math.exp(-dt * RATE);
     S.h += (tH - S.h) * k; if (Math.abs(tH - S.h) < 2e-4) S.h = tH;
     S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
-    const heroOn = S.h < .9995 && y < M.hero.top + M.hero.h + 2;
+    const heroOn = S.h < HERO_END;
     const qI = clamp((S.i - .16) / .68, 0, 1), riseOn = qI > 0 && qI < 1;   // it moves a little faster than the words
-    const endOn = y + M.vis > M.end.top - M.vis * .35 && y < M.end.top + M.end.h + M.vis * .05;
+    // the ending: fixed on the screen from the moment its section reaches the bottom of the screen, faded in over the
+    // first 5% of the act (like theirs: still, no scroll motion, no idle turn)
+    const fIn = (y + M.vis - M.end.top) / Math.max(1, .05 * (maxY - M.end.top + M.vis));
+    const endOn = fIn > 0;
+    const op = endOn && !heroOn && !riseOn ? Math.min(1, fIn) : 1;
+    if (op !== lastOp) { lastOp = op; box.style.opacity = op < 1 ? op.toFixed(3) : ''; }
     const on = heroOn || riseOn || endOn;
     if (on) t += dt;
     H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
     if (on) {
       if (heroOn) poseHero(S.h, t);
       if (riseOn) poseRise(qI, t);
-      if (endOn) poseField(y, t);
-      scene.fog.near = endOn ? CZ + 2 : 900; scene.fog.far = endOn ? CZ + 26 : 1000;
+      fogFor(endOn && !heroOn && !riseOn);
       lensFor(heroOn, riseOn, endOn);
       jsMs = performance.now() - t0;
       composer.render(dt);
@@ -377,7 +341,7 @@ export function start(X) {
     dirty = false;
     ready3d();   // the loader waits for this (after the very first frame)
     const moving = S.h !== tH || S.i !== tI;
-    if (!hold && (heroOn || endOn || moving)) kick();
+    if (!hold && (heroOn || riseOn || moving)) kick();   // the ending is still: it only redraws on scroll
   }
   addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
   D.addEventListener('visibilitychange', () => { if (!D.hidden) { last = 0; kick(); } });
@@ -390,10 +354,10 @@ export function start(X) {
 
   measure();
   // compile every shader now (the instanced pieces use their own), so the first scroll into an act never stutters
-  H1.visible = H2.visible = bits.visible = true; poseHero(0, 0); poseRise(.5, 0); poseField(M.end.top, 0);
+  H1.visible = H2.visible = bits.visible = true; poseHero(0, 0); poseRise(.5, 0);
   renderer.compile(scene, cam);
 
-  const api = window.__c3 = { M, S, K, info: () => renderer.info.render, get frames() { return frames; },
+  const api = window.__c3 = { M, S, KF, info: () => renderer.info.render, get frames() { return frames; },
     stats: () => ({ tier: low ? 'low' : 'high', dpr: DPR, size: [renderer.domElement.width, renderer.domElement.height], jsMs: +jsMs.toFixed(3),
       tris: { hero: gHero.index.count / 3, rise: gRise.index.count / 3, piece: gBit.index.count / 3, field: gBit.index.count / 3 * FIELD },
       passes: composer.passes.map(p => p.name), aoHalf: ao.configuration.halfRes, ao: ao.configuration.aoSamples + '/' + ao.configuration.denoiseSamples,
@@ -426,10 +390,10 @@ export function start(X) {
       frozen = true;
       renderer.setPixelRatio(window.devicePixelRatio || 1); composer.setSize(vw, vh, false);
       H1.visible = kind === 'hero'; H2.visible = kind === 'rise'; bits.visible = kind === 'field';
-      scene.fog.near = kind === 'field' ? CZ + 2 : 900; scene.fog.far = kind === 'field' ? CZ + 26 : 1000;
+      fogFor(kind === 'field');
       if (kind === 'hero') poseHero(0, 0);
       if (kind === 'rise') poseRise(.5, 0);
-      if (kind === 'field') { layoutField(); poseField(Math.min(maxY, M.end.top + M.end.h / 2 - vh / 2), 0); }
+      if (kind === 'field') layoutField();
       lensFor(kind === 'hero', kind === 'rise', kind === 'field');
       composer.render(1 / 60);
     } });

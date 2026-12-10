@@ -119,6 +119,13 @@ html.c3-calm .c3-pin { position: relative; }
 /* ---------- 4. interlude: the helix rises through one line ---------- */
 .c3-inter { min-height: 100vh; display: grid; place-items: center; padding: 4vh var(--c3-gut) 10vh; text-align: center; }
 .c3-say-one { font-size: clamp(23px, 2.05vw, 32px); max-width: 24ch; }
+/* computers: the interlude reaches 20vh up under the end of the demo list (no background, clicks pass through), so the
+   rise begins while "See all 21 demos" is still on screen, never after a blank screen of grey. Its line keeps its place
+   on the page (the extra height is all top padding). Dec 10, 06:10, noted in FEEDBACK.md for the helix team. */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.c3-calm):not(.zs-no3d) .c3-inter { margin-top: -20vh; padding-top: 24vh; min-height: 120vh; pointer-events: none; }
+  html:not(.c3-calm):not(.zs-no3d) .c3-inter > * { pointer-events: auto; }
+}
 
 /* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
 .c3-how { padding: clamp(60px, 10vh, 120px) var(--c3-gut) clamp(120px, 18vh, 200px); }
@@ -190,7 +197,7 @@ body.c3 .rcard figcaption span { color: var(--c3-ink2); font-size: 14.5px; }
 /* ---------- 8. the ending: short helix pieces float around the last button ---------- */
 .c3-end { min-height: 100vh; display: grid; place-items: center; padding: 12vh var(--c3-gut); text-align: center; }
 .c3-end-in { display: grid; justify-items: center; gap: 30px; }
-.c3-end-h { font-size: clamp(32px, 4vw, 60px); line-height: 1.1; }
+.c3-end-h { font-size: clamp(32px, 3.4vw, 52px); line-height: 1.1; }   /* never bigger than the opening headline */
 .c3-mail { margin: -6px 0 0; color: var(--c3-ink2); font-size: 16px; }
 .c3-mail a { display: inline-block; padding: 12px 2px; color: var(--c3-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(10, 20, 51, .35); }
 @media (hover: hover) { .c3-mail a:hover { color: #1d3a8f; text-decoration-color: currentColor; } }
@@ -211,11 +218,23 @@ body.c3 .nav .wrap { width: 100%; padding-inline: max(var(--c3-gut), env(safe-ar
 body.c3 .nav { transition: background-color .3s; }
 /* once past the opening the bar turns soft glass so the words below never run under the menu; no hairline, so a helix
    passing the top is never sliced by a line */
-body.c3 .nav.stuck { background: rgba(221, 221, 222, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
-@media (hover: none), (pointer: coarse) { body.c3 .nav.stuck { background: #ddddde; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* The glass is a layer under the bar's contents whose lower edge fades out (mask), so a helix crossing the top of the
+   window is softened, never cut by a hard line. Touch screens: plain grey fading out, no blur over the moving helix. */
+body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+body.c3 .nav::before {
+  content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: rgba(221, 221, 222, .78); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(#000 0, #000 58%, transparent 100%); mask-image: linear-gradient(#000 0, #000 58%, transparent 100%);
+}
+body.c3 .nav.stuck::before { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  body.c3 .nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none;
+    background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%); }
+}
 /* during the opening (the hero is pinned, nothing scrolls under the menu) the bar stays fully clear over the helix, like Garri's.
    zs-c3.js sets html.c3-inhero while scrollY is above the hero's stop */
 html.c3-inhero body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.c3-inhero body.c3 .nav.stuck::before, body.c3.menu-open .nav::before { opacity: 0; transition: none; }
 /* the phone menu is open: the bar above it is solid, so no helix shows behind the gear and close buttons */
 html.c3-root body.c3.menu-open .nav.nav { background: #e5e5e6; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
 body.c3 .nav .brand, body.c3 .zf-brand { background: #0a1433; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat; transition: opacity .25s; }
@@ -346,6 +365,10 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 @media (max-width: 800px) {
   body.c3 .zf-grid { gap: 30px 20px; }
   body.c3 .zf-grid > :nth-child(2), body.c3 .zf-grid > :last-child { grid-column: 1 / -1; }
+  /* Founder (one link) sits beside the wordmark, so the phone footer is one block shorter */
+  body.c3 .zf-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  body.c3 .zf-grid > :first-child { grid-column: 1; grid-row: 1; }
+  body.c3 .zf-grid > :nth-child(3) { grid-column: 2; grid-row: 1; }
   body.c3 .zf-grid > :nth-child(2) ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
 }
 /* three price cards side by side down to 900px (a landscape tablet still fits them), then one column */
@@ -392,7 +415,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-care-p b { font-size: 36px; }
   body.c3 .rcard { padding: 26px 24px; }
   .c3-end { min-height: 100svh; padding: 12vh var(--c3-gut); }
-  .c3-end-h { font-size: 34px; }
+  .c3-end-h { font-size: clamp(26px, 7.4vw, 33px); }   /* a touch under the opening headline */
 }
 /* phones held upright: the four facts sit in two tidy lines, two short ones on the left, two long ones on the right */
 @media (min-width: 340px) and (max-width: 767px) and (orientation: portrait) {
@@ -407,6 +430,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 @media (min-width: 1600px) {
   body.c3 { --c3-colw: 1400px; }
   .c3-h1 { font-size: clamp(56px, 3.9vw, 72px); }
+  .c3-end-h { font-size: clamp(52px, 3.4vw, 64px); }
 }
 /* a phone held sideways (short and wide): a smaller headline, and the facts sit in a column beside the intro */
 @media (orientation: landscape) and (max-height: 500px) {
