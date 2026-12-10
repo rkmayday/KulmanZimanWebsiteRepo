@@ -45,25 +45,26 @@ export const CFG = {
   // own light level so the tones land on Garri's phone frames
   lowExposure: 1.0, lowEnvI: .75, lowAoBake: 1, lowAoDirect: .85, lowKeyK: .6,
   // ... and per act (the phone crops into the big hero's shadow side, and sees the rise without screen-space AO)
-  lowHeroK: 1.46, lowRiseK: .66, lowFieldK: .85,
-  // ... and the hero's own baked contact shading on phones (deeper greys where rungs meet the strands and strands cross)
-  lowHeroAoIn: .55, lowHeroAoFoot: .7,
+  lowHeroK: 1.2, lowRiseK: .66, lowFieldK: .85,
+  // ... and the hero's own baked contact shading on phones (soft, even greys where rungs meet the strands and strands
+  // cross; Q2: smaller and lighter, Garri's darkest hero greys sit at ~130, never below)
+  lowHeroAoIn: .5, lowHeroAoFoot: .4,
   // high tier: the same per act, as a gain on the light (its background goes through the tone mapper, so it keeps one exposure)
-  highHeroK: 1.25, highRiseK: .85,
+  highHeroK: 1.0, highRiseK: .85,
   // ... and the balance of the key light against the studio photo, and the rim, per act (both tiers): the hero wants
   // the key's broad gradient across its big strands, the rise a softer, fuller light with a brighter grazing rim
-  heroKeyK: 1.43, heroEnvK: .83, riseKeyK: .6, riseEnvK: 1, rimHero: .25, rimRise: -1.6,
+  heroKeyK: 1.6, heroEnvK: .8, riseKeyK: .6, riseEnvK: 1, rimHero: 0, rimRise: -1.6,
   // ... and the hero's own satin (Garri's big strands carry long soft light bands, with darker flanks): a little more
   // specular at a lower roughness, the studio photo turned so its soft boxes run along the strands, and darker silhouettes
-  heroSpec: .7, heroRough: .34, heroEnvRY: -.6,
+  heroSpec: .85, heroRough: .34, heroEnvRY: -.6,
   // the high tier's pixel ratio: Garri draws at 1 and lets the browser scale it up, so its edges are soft (SPEC 5)
   highDpr: 1.25,
   // ambient occlusion (N8AO), as a share of the on-screen helix radius
-  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 3.4, aoIRise: 1.5, aoRHero: 1.0, aoHalf: false, aoQ: 'High',
+  aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 1.4, aoIRise: 1.5, aoRHero: 1.0, aoHalf: false, aoQ: 'High',
   // low tier: a cheap near blur (Garri's phone softens the strand nearest the camera too): each pixel's blur weight
   // comes from its own depth (written with the colour), and one last pass mixes in a soft copy taken from the mipmaps
   // (lowNear: how much, lowNearLod: how soft; 0 turns it off)
-  lowNear: 1, lowNearLod: 2.2,
+  lowNear: 1, lowNearLod: 1.9,
   // depth of field: blur grows from the focus (the helix centre) towards the camera
   // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
   dof: 1, bokeh: 4.5, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
@@ -266,7 +267,7 @@ export function start(X) {
     composer.addPass(outPass);
   }
   // the low tier's near blur: the scene in a multisampled half-float target with mipmaps, then one full-screen pass
-  // (eight taps from a soft mip level, mixed in by the blurred blur weight, so a near edge spreads over what lies behind)
+  // (13 taps from a soft mip level, mixed in by the blurred blur weight, so a near edge spreads over what lies behind)
   let nbRT = null, nbScene = null, nbCam = null, nbMat = null;
   if (NB) {
     nbRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: false,
@@ -278,12 +279,17 @@ export function start(X) {
         '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 px;\nuniform float lod;\nvarying vec2 vUv;',
         'void main() {',
         '  vec4 s = texture2D( tMap, vUv );',
+        '  // a small Gaussian-like disc from a finer mip level (13 bilinear taps: the centre, a ring of 6 and an outer ring of',
+        '  // 6 turned by 30 degrees), so the soft copy and its weight stay smooth where they are upscaled (no stair-steps)',
         '  vec2 d = px * exp2( lod );',
-        '  vec4 b = textureLod( tMap, vUv + d * vec2( 1.2, 0.4 ), lod ) + textureLod( tMap, vUv + d * vec2( -1.2, -0.4 ), lod )',
-        '    + textureLod( tMap, vUv + d * vec2( -0.4, 1.2 ), lod ) + textureLod( tMap, vUv + d * vec2( 0.4, -1.2 ), lod )',
-        '    + textureLod( tMap, vUv + d * vec2( 0.85, 0.85 ), lod ) + textureLod( tMap, vUv + d * vec2( -0.85, -0.85 ), lod )',
-        '    + textureLod( tMap, vUv + d * vec2( -0.85, 0.85 ), lod ) + textureLod( tMap, vUv + d * vec2( 0.85, -0.85 ), lod );',
-        '  b *= 0.125;',
+        '  vec4 b = textureLod( tMap, vUv, lod ) * 0.16;',
+        '  vec4 r1 = textureLod( tMap, vUv + d * vec2( 1.0, 0.0 ), lod ) + textureLod( tMap, vUv + d * vec2( -1.0, 0.0 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( 0.5, 0.866 ), lod ) + textureLod( tMap, vUv + d * vec2( -0.5, -0.866 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( -0.5, 0.866 ), lod ) + textureLod( tMap, vUv + d * vec2( 0.5, -0.866 ), lod );',
+        '  vec4 r2 = textureLod( tMap, vUv + d * vec2( 0.0, 1.9 ), lod ) + textureLod( tMap, vUv + d * vec2( 0.0, -1.9 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( 1.645, 0.95 ), lod ) + textureLod( tMap, vUv + d * vec2( -1.645, -0.95 ), lod )',
+        '    + textureLod( tMap, vUv + d * vec2( -1.645, 0.95 ), lod ) + textureLod( tMap, vUv + d * vec2( 1.645, -0.95 ), lod );',
+        '  b += r1 * 0.09 + r2 * 0.05;',
         '  float w = clamp( max( 1.0 - s.a, ( 1.0 - b.a ) * 1.6 ), 0.0, 1.0 );',
         '  gl_FragColor = vec4( mix( s.rgb, b.rgb, w * w * ( 3.0 - 2.0 * w ) ), 1.0 );',
         '  #include <tonemapping_fragment>',
@@ -369,9 +375,10 @@ export function start(X) {
   const GLIDE_U = .3, GLIDE_SPIN = 1.1;
   function poseHero(s, t, g) {
     const P = KF.hero, a = P.ang * DEG, tl = P.tilt * DEG, vx = Math.sin(a), vy = -Math.cos(a);   // v: across, to the lower right
-    const v = FORCE && FORCE.hv != null ? FORCE.hv : curve(P.v, s);
+    // (phones have their own path, uM / vM: their crop and their shorter act see a different part of Garri's; tablets blend)
+    const v = FORCE && FORCE.hv != null ? FORCE.hv : P.vM ? mix(curve(P.v, s), curve(P.vM, s), HN) : curve(P.v, s);
     // narrow screens: a last extra slide at the very end, so a phone's narrower crop is empty by p .9 like theirs
-    const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : curve(P.u, s) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
+    const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : (P.uM ? mix(curve(P.u, s), curve(P.uM, s), HN) : curve(P.u, s)) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
     H1.position.set(vx * v, vy * v, P.z || 0);   // z: how far in front of the axis plane it sits (vh, towards the camera)
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
     H1.scale.setScalar(P.R);
@@ -469,7 +476,8 @@ export function start(X) {
     raf = 0;
     if (frozen || covered || !envReady || (veiled && drawn)) return;
     const t0 = performance.now();
-    const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
+    // (a slow frame still advances the clock by up to 0.1 s, so the idle spin keeps to real time on a slow device)
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 1 / 60; last = now;
     const y = scrollY;
     // the hero runs on its own act's progress (0 .. 1 = the stop point), mapped onto Garri's scroll (poses.js)
     const tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, 2);
@@ -537,7 +545,7 @@ export function start(X) {
       tris: { hero: gHero.index.count / 3, rise: gRise.index.count / 3, piece: gBit.index.count / 3, field: gBit.index.count / 3 * FIELD },
       passes: composer ? composer.passes.map(p => p.name) : NB ? ['scene (MSAA half float)', 'near blur + tone'] : ['direct (MSAA)'], aoHalf: ao ? ao.configuration.halfRes : null,
       ao: ao ? ao.configuration.aoSamples + '/' + ao.configuration.denoiseSamples : 'baked',
-      calls: renderer.info.render.calls, programs: renderer.info.programs.length, lact: LACT, rise: Object.assign({}, RZ), covered }) };
+      calls: renderer.info.render.calls, programs: renderer.info.programs.length, lact: LACT, t: +t.toFixed(3), rise: Object.assign({}, RZ), covered }) };
   if (dev) Object.assign(api, { CFG, renderer, scene, cam, mat, composer, ao, dof, smaa, tone, outPass, U, FT, FP,
     force(o) { FORCE = o; dirty = true; kick(); },
     rebake() {
