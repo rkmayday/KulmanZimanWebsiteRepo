@@ -185,7 +185,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
 .c2-stand{position:relative;margin-top:40px}
 .c2-also,.c2-also2{margin-top:18px}
 .c2-also ul,.c2-also2 ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px}
-.c2-also a,.c2-also2 a,.c2-alsoline a{display:inline-flex;align-items:center;min-height:44px;color:var(--c2-fg);text-decoration:none;font-weight:500;text-underline-offset:4px}
+.c2-also a,.c2-also2 a,.c2-alsoline a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--c2-fg);text-decoration:none;font-weight:500;text-underline-offset:4px}
 @media (hover:hover){.c2-also a:hover,.c2-also2 a:hover,.c2-alsoline a:hover{text-decoration:underline;color:var(--c2-lb2)}}
 .c2-alsoline{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:18px}
 .c2-alsoline .c2-mono{margin-right:6px}
@@ -359,7 +359,8 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
 body.c2 .c2-pill{justify-self:start;margin-top:14px;padding:6px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--c2-line-2);color:var(--c2-lb2)}
 .c2-fine{margin-top:28px;font-size:.9375rem;line-height:1.55;color:var(--c2-fg-2)}
 .c2-fine + .c2-fine{margin-top:14px}
-.c2-fine .c2-tl-link{min-height:0;margin-left:4px}
+/* the links at the end of the fine print keep a 44px hit area without opening up the line */
+.c2-fine .c2-tl-link{min-height:44px;margin:-13px 0 -13px 4px;vertical-align:baseline}
 @media (max-width:767px){.c2-proc-bg{margin-inline:0}}
 @media (min-width:768px){
   .c2-proc-bg img{aspect-ratio:16/9}
@@ -444,7 +445,7 @@ body.c2 .zh-guar{display:grid;gap:10px;margin:0;font:500 15px/1.4 var(--d);color
 body.c2 .zh-guar span{position:relative;display:block;padding-left:26px}
 body.c2 .zh-guar span::before{content:"";position:absolute;left:3px;top:.38em;width:10px;height:5px;border-left:2px solid var(--c2-lb);border-bottom:2px solid var(--c2-lb);transform:rotate(-45deg)}
 .c2-notes{display:grid;gap:12px;margin-top:32px;color:var(--c2-fg-2);font-size:.9375rem;line-height:1.55}
-.c2-notes a{color:var(--c2-fg);text-underline-offset:4px}
+.c2-notes a{color:var(--c2-fg);text-underline-offset:4px;padding-block:12px}
 @media (hover:hover){.c2-notes a:hover{color:var(--c2-lb2)}}
 @media (max-width:767px){
   .c2-band-p .c2-bin{padding-top:32px}
@@ -577,6 +578,9 @@ body.c2 .nav .wrap{width:100%;max-width:1440px;padding-inline:20px}
 @media (min-width:1101px){body.c2 .nav .wrap{padding-inline:48px}}
 @media (min-width:1280px){body.c2 .nav .wrap{padding-inline:64px}}
 body.c2 .gear,body.c2 .burger{display:grid;place-items:center}
+/* tap targets: 44px or more (the shared gear is 42, the logo link is as tall as its 15px image) */
+body.c2 .gear{width:44px;height:44px}
+body.c2 .nav .brand{display:inline-flex;align-items:center;min-height:44px}
 body.c2 .gear svg{width:18px;height:18px}
 /* drawer (phones): a full navy panel that slides down; no fade on the text */
 body.c2 .drawer{inset:var(--navh) 0 0 0;max-height:none;padding:8px 20px 28px;background:#03050c;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;transform:translate3d(0,-110%,0);visibility:hidden;
@@ -633,7 +637,8 @@ body.c2 footer.zf h3{font:500 12px/1.4 var(--m);text-transform:uppercase;color:v
 body.c2 footer.zf a{color:var(--c2-fg-2)}
 @media (hover:hover){body.c2 footer.zf a:hover{color:var(--c2-fg)}}
 body.c2 .zf-base{font:500 12px/1.5 var(--m);text-transform:uppercase;color:var(--c2-fg-3);border-top-color:var(--c2-line)}
-@media (max-width:640px){body.c2 footer.zf ul a{display:inline-flex;align-items:center;min-height:44px;padding:0}body.c2 footer.zf ul{gap:0}body.c2 footer.zf{padding-top:72px}}
+body.c2 footer.zf .zf-brand{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px}
+@media (max-width:640px){body.c2 .zf-grid > :first-child p a{display:inline-flex;align-items:center;min-height:44px;padding:0}body.c2 footer.zf ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0}body.c2 footer.zf ul{gap:0}body.c2 footer.zf{padding-top:72px}}
 /* phones: the order links are long, so that column takes the full width */
 @media (max-width:800px){body.c2 .zf-grid > :last-child{grid-column:1 / -1}}
 @media (min-width:801px) and (max-width:1100px){body.c2 .zf-grid{grid-template-columns:1fr 1fr 1.4fr}body.c2 .zf-grid > :first-child{grid-column:1 / -1}}
