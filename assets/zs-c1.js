@@ -19,7 +19,10 @@
     if (c[prop] === val) return; c[prop] = val;
     if (prop[0] === '-') el.style.setProperty(prop, val); else el.style[prop] = val;
   };
-  const txt = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
+  // text writes change the existing text node in place: replacing the node (textContent) counts as adding and removing
+  // children, which makes the site's html:has(dialog[open]) cursor rules restyle the whole page on every frame
+  const txt = (el, v) => { if (!el || el.textContent === v) return; const n = el.firstChild;
+    if (n && n.nodeType === 3 && !n.nextSibling) n.data = v; else el.textContent = v; };
   const on = (t, ev, fn, o) => t && t.addEventListener(ev, fn, o || { passive: true });
   const mqOn = (m, fn) => (m.addEventListener ? m.addEventListener('change', fn) : m.addListener(fn));
 
