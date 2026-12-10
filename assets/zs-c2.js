@@ -292,8 +292,37 @@
     setTargets();
     for (const s of scenes) { s.cur = s.tgt; s.drawn = NaN; draw(s); }
   };
+  /* ---------- the chapter readout in the nav (desktop 1280+): it swaps instantly when a chapter's top passes 40% of the screen ---------- */
+  const WIDE = matchMedia('(min-width:1280px)');
+  const chap = (() => {
+    const brand = $('.nav .brand'), links = $('.nav nav ul'), secs = $$('[data-ch]');
+    if (!brand || !secs.length) return null;
+    const el = d.createElement('span'); el.className = 'c2-mono c2-read'; el.setAttribute('aria-hidden', 'true');
+    brand.after(el);
+    let tops = [], idx = -1, rq = 0;
+    const update = () => {
+      rq = 0; if (!WIDE.matches || !tops.length) return;
+      const y = scrollY + innerHeight * 0.4; let i = 0;
+      for (let k = 0; k < tops.length; k++) if (tops[k] <= y) i = k;
+      if (i !== idx) { idx = i; el.textContent = secs[i].dataset.ch; }
+    };
+    const measure = () => {
+      if (!WIDE.matches) { cls(el, 'on', false); return; }
+      tops = secs.map(s => s.getBoundingClientRect().top + scrollY);
+      // sit just right of the wordmark; hide it if the longest label would come near the links
+      el.style.left = r2(brand.offsetLeft + brand.offsetWidth + 22) + 'px';
+      const was = el.textContent; el.textContent = '05 How it works';
+      const r = el.getBoundingClientRect(), u = links && links.getBoundingClientRect();
+      el.textContent = was;
+      cls(el, 'on', !u || !u.width || r.right + 24 <= u.left);
+      idx = -1; update();
+    };
+    addEventListener('scroll', () => { if (!rq && WIDE.matches) rq = requestAnimationFrame(update); }, { passive: true });
+    return { measure };
+  })();
+
   let mq = 0;
-  const remeasure = () => { if (!mq) mq = requestAnimationFrame(() => { mq = 0; measure(); }); };
+  const remeasure = () => { if (!mq) mq = requestAnimationFrame(() => { mq = 0; measure(); if (chap) chap.measure(); }); };
 
   const start = () => {
     if (fx) {
@@ -357,7 +386,7 @@
   /* ---------- wiring ---------- */
   const onShown = () => {
     if (shown) return; shown = true;
-    hydrate(); measure(); start(); calm();
+    hydrate(); measure(); start(); calm(); if (chap) chap.measure();
     if (fx) { setTargets(); kick(); }
   };
   addEventListener('zs:shown', onShown);

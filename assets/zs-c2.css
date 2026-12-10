@@ -581,6 +581,14 @@ body.c2 .gear,body.c2 .burger{display:grid;place-items:center}
 /* tap targets: 44px or more (the shared gear is 42, the logo link is as tall as its 15px image) */
 body.c2 .gear{width:44px;height:44px}
 body.c2 .nav .brand{display:inline-flex;align-items:center;min-height:44px}
+/* the chapter readout (desktop 1280+, placed by zs-c2.js next to the wordmark; it swaps instantly, never fades) */
+.c2-read{display:none}
+@media (min-width:1280px){
+  body.c2 .nav .wrap{position:relative}
+  body.c2 .c2-read{display:block;position:absolute;top:50%;left:0;margin-top:-6px;font:500 12px/12px var(--m);text-transform:uppercase;color:var(--c2-lb);white-space:nowrap;pointer-events:none;visibility:hidden}
+  body.c2 .c2-read.on{visibility:visible}
+  body.c2 .c2-read::before{content:"";display:inline-block;width:1px;height:14px;margin:-2px 16px 0 0;vertical-align:top;background:rgba(150,175,255,.3)}
+}
 body.c2 .gear svg{width:18px;height:18px}
 /* drawer (phones): a full navy panel that slides down; no fade on the text */
 body.c2 .drawer{inset:var(--navh) 0 0 0;max-height:none;padding:8px 20px 28px;background:#03050c;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;transform:translate3d(0,-110%,0);visibility:hidden;

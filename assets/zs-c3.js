@@ -1,22 +1,10 @@
-/* Ziman Sites, concept 3 "DNA" (zimansites.com/concept3): the page's own motion.
-   One fixed WebGL canvas behind the words draws our own glossy white double helix: three.js r128 (self-hosted), every
-   shape built here from code (no models, no textures, no photos), lit by a small studio we also build here.
-   Scroll drives it in three acts: the hero (it turns and slides up and out while the words stay put), the interlude (it
-   rises through one line) and the ending (short pieces float around the last button). Between the acts nothing is drawn.
-   Phones get the same acts with lighter geometry (DPR <= 1.5, native scroll, no layout reads in the frame).
-   Reduced motion, or a browser without WebGL: no canvas, a still picture of the same helix instead. */
+/* Ziman Sites, concept 3 "DNA" (zimansites.com/concept3): the page's own script, in two independent parts.
+   1. the demo pictures (below): filled in once the loader has lifted.
+   2. THE HELIX (further down): one self-contained block that draws the glossy white double helix behind the words.
+   Everything is scoped to this page (classes c3-*); the shared parts (loader, menu, popup, cursor) are zs-draft-page.js. */
 (() => {
   'use strict';
-  const D = document, html = D.documentElement;
-  const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DEV = /[?&]c3dev/.test(location.search), FT = [];   // ?c3dev: tuning hooks and frame timings (never used by visitors)
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const touch = !fine;
-  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-  const mix = (a, b, t) => a + (b - a) * t;
-  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const offTop = e => { let t = 0; while (e) { t += e.offsetTop; e = e.offsetParent; } return t; };
+  const D = document, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
 
   // ---------- the demo pictures: filled in once the loader has lifted (the loader waits for every <img> in the page) ----------
   let imgsDone = false;
@@ -29,8 +17,34 @@
   };
   addEventListener('zs:shown', fillImgs);
   addEventListener('load', () => setTimeout(fillImgs, 4000));   // a safety net if the loader's event never comes
+})();
 
-  // ---------- the helix ----------
+/* =====================================================================================================================
+   THE HELIX: one self-contained block (boot, loading three.js, geometry, studio light, material, poses, the three acts,
+   the frame loop). It can be swapped as a whole. What the rest of the page relies on:
+   - markup: .c3-gl[data-three] > canvas (fixed, full screen, behind the words; data-three = the three.js r128 URL);
+     the acts follow .c3-hero > .c3-pin (sticky, act 1), .c3-inter (act 2, the rise) and .c3-end (act 3, the ending field);
+   - after the first frame is drawn: dispatchEvent(new CustomEvent('zs:progress', { detail: 1 })) (the loader waits for it);
+   - no WebGL: add "zs-no3d" and "c3-calm" to <html>; reduced motion: add "c3-calm" (both also fire zs:progress). The CSS
+     then hides the canvas, shows the stills (assets/c3/helix-*.webp, rendered from this scene) and makes the hero one
+     plain screen;
+   - smooth.js: the hero carries data-stop-y and hero.__refreshStop() re-measures it (the end of the hero act), so one
+     scroll on a computer plays the opening and glides to a stop there (0 = no stop, in calm mode).
+   Phones: same acts, lighter geometry, DPR <= 1.5, native scroll, one rAF loop, no layout reads in the frame.
+   ===================================================================================================================== */
+(() => {
+  'use strict';
+  const D = document, html = D.documentElement;
+  const $ = (s, r = D) => r.querySelector(s);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DEV = /[?&]c3dev/.test(location.search), FT = [];   // ?c3dev: tuning hooks and frame timings (never used by visitors)
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const touch = !fine;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const offTop = e => { let t = 0; while (e) { t += e.offsetTop; e = e.offsetParent; } return t; };
+
   const box = $('.c3-gl'), cv = box && $('canvas', box);
   const hero = $('.c3-hero'), pin = hero && $('.c3-pin', hero), inter = $('.c3-inter'), end = $('.c3-end');
   let fired = false;
@@ -341,11 +355,14 @@
     // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
     const S = { h: 0, i: 0 };
     let raf = 0, last = 0, dirty = true, drawn = false, t = 0, frozen = false;
+    // under the loading screen only the first frame is drawn (it tells the loader we are ready); the rest waits for it to lift
+    let veiled = html.classList.contains('loading');
+    addEventListener('zs:shown', () => { veiled = false; last = 0; kick(); });
     const kick = () => { if (!raf && !D.hidden) raf = requestAnimationFrame(frame); };
     const RATE = touch ? 9 : 11;
     function frame(now) {
       raf = 0;
-      if (frozen) return;
+      if (frozen || (veiled && drawn)) return;
       const f0 = DEV ? performance.now() : 0;
       const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
       const y = scrollY;
