@@ -551,13 +551,13 @@ INDEXED_DEMOS = ['joule', 'joule-shop', 'joule-lab', 'joule-story', 'joule-club'
 SWAP = {'index': 'zs-draft', 'products': 'zs-pricing', 'about': 'zs-about', 'portfolio': 'zs-portfolio', 'affiliates': 'zs-affiliates', 'help': 'zs-help', 'legal': 'zs-legal', 'ryderziman': 'zs-ryder', 'website-designs': 'zs-designs'}
 
 
-def build(preview=False, theme="royal"):
+def build(preview=False, theme="royal", out=None):
     th = THEMES[theme]
     if "base" in th:   # a variant of another theme: its settings, plus these extra replacements applied after the base's
         b = THEMES[th["base"]]
         th = {**b, **{k: v for k, v in th.items() if k != "replace"}, "replace": {**b["replace"], **th["replace"]}}
         th["prune"] = [n for n in th.get("prune", []) if n not in th.get("keep", [])]
-    out_dir = ROOT / (th["preview"] if preview else th["out"])
+    out_dir = ROOT / (out or (th["preview"] if preview else th["out"]))   # --out DIR: build into another folder (lets several builds run side by side)
     if out_dir.exists():
         shutil.rmtree(out_dir)
     shutil.copytree(ROOT / "assets", out_dir / "assets")
@@ -634,15 +634,17 @@ def build(preview=False, theme="royal"):
             html = with_order(html, "/")
             (out_dir / f"{live}.html").write_text(html)
             print("live", live, "<-", draft)
-        # zimansites.com/update2: the new home page under review (Dec 9). noindex until Ryder makes it the home.
-        up = out_dir / "samples" / "zs-update2.html"
-        if up.exists():
-            html = up.read_text()
-            for l2, d2 in LINKS(LSWAP):
-                html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + (mm.group(2) if mm.group(2) == '#' else '"'), html)
-            html = html.replace('href="/samples/zs-update2"', 'href="/update2"')
-            (out_dir / "update2.html").write_text(with_order(html, "/"))
-            print("live update2 <- zs-update2")
+        # zimansites.com/concept1, /concept2, /concept3: three new home page designs for Ryder to compare (Dec 10,
+        # "instead of /update2 for each concept it should be /concept1, /concept2, and /concept3"). noindex until one becomes the home.
+        for n in (1, 2, 3):
+            up = out_dir / "samples" / f"zs-concept{n}.html"
+            if up.exists():
+                html = up.read_text()
+                for l2, d2 in LINKS(LSWAP):
+                    html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + (mm.group(2) if mm.group(2) == '#' else '"'), html)
+                html = html.replace(f'href="/samples/zs-concept{n}"', f'href="/concept{n}"')
+                (out_dir / f"concept{n}.html").write_text(with_order(html, "/"))
+                print(f"live concept{n} <- zs-concept{n}")
     # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
     # with links between pages, to the demos and to the assets rewritten for the root folder
     if preview:
@@ -817,4 +819,4 @@ def build(preview=False, theme="royal"):
 if __name__ == "__main__":
     args = sys.argv[1:]
     theme = args[args.index("--theme") + 1] if "--theme" in args else "royal"
-    build(preview="--preview" in args, theme=theme)
+    build(preview="--preview" in args, theme=theme, out=args[args.index("--out") + 1] if "--out" in args else None)
