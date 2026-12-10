@@ -215,7 +215,6 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-also a{min-height:30px;font-size:14px}
 }
 @media (min-width:1101px){
-  .c2-head .c2-hl{grid-column:1 / span 6}
   .c2-stand{margin-top:72px;transform-origin:50% 0}
   .c2-also ul{margin-top:auto}
   .c2-also a{min-height:32px;font-size:15px}
@@ -564,6 +563,10 @@ body.c2 .nav ul a[aria-current=page]{color:var(--c2-fg)}
 body.c2 .nav ul a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:2px;width:16px;height:1px;margin-left:-8px;background:var(--c2-logo)}
 @media (hover:hover){body.c2 .nav ul a:hover{color:var(--c2-fg)}}
 body.c2 .nav .btn{height:42px;padding:0 18px;font-size:14px}
+body.c2 .nav .wrap{width:100%;max-width:1440px;padding-inline:20px}
+@media (min-width:768px){body.c2 .nav .wrap{padding-inline:40px}}
+@media (min-width:1101px){body.c2 .nav .wrap{padding-inline:48px}}
+@media (min-width:1280px){body.c2 .nav .wrap{padding-inline:64px}}
 body.c2 .gear,body.c2 .burger{display:grid;place-items:center}
 body.c2 .gear svg{width:18px;height:18px}
 /* drawer (phones): a full navy panel that slides down; no fade on the text */
@@ -668,7 +671,7 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-scene{display:block;position:absolute;z-index:0;isolation:isolate;left:calc(var(--ox) + 452 * var(--k));top:calc(var(--oy) + 72 * var(--k));width:calc(760 * var(--k));height:calc(828 * var(--k));
     perspective:calc(2400 * var(--k));perspective-origin:50% 45%;pointer-events:none}
   html.c2-js .c2-rig{position:absolute;left:0;top:calc(176 * var(--k));width:100%;height:calc(475 * var(--k));transform-style:preserve-3d;
-    transform:rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0,calc(70 * var(--k)),0)}
+    transform:translate3d(0,calc(110 * var(--k)),0) rotateX(56deg) rotateZ(-30deg) scale(.76)}
   html.c2-js .c2-ly{position:absolute;inset:0;border-radius:calc(12 * var(--k));overflow:hidden}
   html.c2-js .c2-ly img{display:block;width:100%;height:100%;object-fit:cover}
   html.c2-js .c2-ly[data-i="1"]{transform:translate3d(0,0,calc(118 * var(--k)))}
@@ -679,7 +682,7 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-pt{position:absolute;right:0;top:0;width:0;height:0}
   html.c2-js .c2-rigf{position:absolute;inset:-1px;border-radius:calc(13 * var(--k));box-shadow:inset 0 0 0 1px var(--c2-line-2);opacity:0;pointer-events:none}
   html.c2-js .c2-lead{display:block;position:absolute;z-index:1;left:0;top:0;width:100px;height:1px;background:rgba(169,188,255,.42);transform-origin:100% 50%}
-  html.c2-js .c2-legend{position:absolute;z-index:2;left:calc(var(--ox) + 1212 * var(--k));top:0;width:max(170px,calc(190 * var(--k)));margin:0}
+  html.c2-js .c2-legend{position:absolute;z-index:2;left:calc(var(--ox) + 1232 * var(--k));top:0;width:max(168px,calc(180 * var(--k)));margin:0}
   html.c2-js .c2-legend li{position:absolute;left:0;top:0;width:100%;display:grid;gap:3px;padding:0;border:0}
   html.c2-js .c2-legend li::before{content:"";position:absolute;left:-19px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--c2-logo);box-shadow:0 0 10px rgba(79,114,230,.95)}
   html.c2-js .c2-legend b{line-height:19px}
@@ -758,4 +761,18 @@ html.c2-js .c2-rise.c2-up{transform:none}
 @media (prefers-reduced-motion:reduce){
   body.c2 *,body.c2 *::before,body.c2 *::after{animation:none!important}
   html.c2-js .c2-rise{transform:none;transition:none}
+}
+
+/* the order form (zs-order.js): opens with a slide only, its close button's x is drawn, not a font glyph */
+body.c2 #order-modal{opacity:1;transition:none}
+body.c2 #order-modal .eyebrow{font:500 12px/1.2 var(--m);color:var(--c2-lb)}
+body.c2 #order-modal .pm-x{width:44px;height:44px;display:grid;place-items:center;font-size:0;line-height:0;color:transparent}
+body.c2 #order-modal .pm-x::before,body.c2 #order-modal .pm-x::after{content:"";grid-area:1 / 1;width:16px;height:2px;border-radius:1px;background:#fff;transform:rotate(45deg)}
+body.c2 #order-modal .pm-x::after{transform:rotate(-45deg)}
+/* "See the demos" lands on the whole lineup (on desktop with motion, at the end of the gather) */
+.c2-gather{position:relative}
+.c2-anc{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
+@media (min-width:1101px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html.c2-js .c2-anc{top:calc(var(--vh,1vh) * 110 + var(--navh))}
+  html.c2-js .c2-go .c2-gm{will-change:transform}
 }

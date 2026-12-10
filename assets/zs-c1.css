@@ -177,7 +177,8 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
 .c1-fh{display:grid;gap:12px}
 .c1-cards{display:grid;gap:24px;margin-top:28px}
 .c1-card{display:flex;flex-direction:column;background:var(--c1-panel);box-shadow:inset 0 0 0 1px var(--c1-line);border-radius:12px;overflow:hidden}
-.c1-card-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;height:36px;padding:0 14px;border-bottom:1px solid var(--c1-line)}
+.c1-card-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;height:36px;padding:0 14px;border-bottom:1px solid var(--c1-line);white-space:nowrap}
+@media (min-width:600px) and (max-width:1099px){.c1-card-bar > span:last-child{display:none}}
 .c1-card-img{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--c1-panel2)}
 .c1-card-img img{width:100%;height:100%;object-fit:cover}
 .c1-card-tx{display:grid;gap:6px;padding:18px 16px 4px}
@@ -303,7 +304,8 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
 .c1-bl small{display:block;margin-top:2px;font-size:.875rem;line-height:1.45;color:var(--c1-ink2)}
 .c1-board .c1-chip{grid-column:4;grid-row:1/3;height:24px}
 .c1-board .c1-sq{grid-row:1/3}.c1-board .c1-bn{grid-row:1/3}
-.c1-poll{position:absolute;left:0;right:0;top:0;height:2px;background:var(--c1-sig2);visibility:hidden;pointer-events:none}
+.c1-poll{position:absolute;left:0;right:0;top:0;margin-top:-14px;height:28px;background:linear-gradient(180deg,rgba(79,114,230,0),rgba(79,114,230,.16) 50%,rgba(79,114,230,0));visibility:hidden;pointer-events:none}
+.c1-poll::before{content:"";position:absolute;left:0;top:13px;width:22px;height:2px;background:var(--c1-sig2);box-shadow:0 0 10px rgba(79,114,230,.9)}
 .c1-boardw.armed .c1-sq{background:transparent}
 .c1-boardw.armed.on .c1-sq{background:var(--c1-sig2);transition:background-color .12s}
 .c1-toolsw{display:grid;gap:12px;align-content:start}
@@ -350,6 +352,7 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
 .c1-tuner{display:grid;gap:24px}
 .c1-tun-l{display:grid;gap:14px;align-content:start}
 .c1-pages{display:flex;gap:5px}
+@media (max-width:374px){.c1-pages{gap:3px}}
 .c1-pages button{flex:1 1 0;min-width:0;height:48px;max-width:64px;border:0;border-radius:10px;cursor:pointer;font:600 22px/1 var(--c1-sa);font-variant-numeric:tabular-nums;
   color:var(--c1-ink);background:var(--c1-panel);box-shadow:inset 0 0 0 1px var(--c1-line2);transition:background-color .16s,box-shadow .16s,color .16s}
 .c1-pages button[aria-checked=true]{background:var(--c1-sig);color:#fff;box-shadow:inset 0 0 0 1px var(--c1-sig2)}
@@ -567,7 +570,10 @@ body.c1 footer.zf h3{font:500 12px/1.4 var(--c1-mo);color:var(--c1-ink)}
 body.c1 footer.zf a{color:var(--c1-ink2);font-size:15px}
 @media (hover:hover){body.c1 footer.zf a:hover{color:var(--c1-ink);text-decoration-color:var(--c1-sig2)}}
 body.c1 .zf-base{font:500 12px/1.4 var(--c1-mo);text-transform:uppercase;letter-spacing:.08em;border-top-color:var(--c1-line)}
-@media (max-width:860px){body.c1 footer.zf li a,body.c1 footer.zf p a{min-height:44px;display:inline-flex;align-items:center;padding-block:0}body.c1 footer.zf ul{gap:0}}
+@media (max-width:860px){body.c1 footer.zf li a,body.c1 footer.zf p a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding-block:0}body.c1 footer.zf ul{gap:0}}
+/* touch screens of any width: every nav and footer link is at least 44 px to tap; the logos too */
+body.c1 .nav .brand,body.c1 footer.zf .zf-brand{display:inline-flex;align-items:center;min-height:44px}
+@media (pointer:coarse){body.c1 .nav ul a{display:inline-flex;align-items:center;min-height:44px}body.c1 footer.zf li a,body.c1 footer.zf p a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding-block:0}body.c1 footer.zf ul{gap:0}}
 @media (max-width:800px){body.c1 .zf-grid > :last-child{grid-column:1/-1}}
 /* loader: our navy ground, a blue fill; the panel lifts away (the words never fade) */
 body.c1 .ld{background:var(--c1-bg)}
