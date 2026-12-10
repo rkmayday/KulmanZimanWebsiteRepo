@@ -72,7 +72,9 @@ html:not(.c1-desk) .c1-desk-only{display:none!important}
 .c1-link{display:inline-flex;align-items:center;min-height:44px;font:600 1rem/1.3 var(--c1-in);color:var(--c1-ink);text-decoration:none;
   background:linear-gradient(var(--c1-sig2),var(--c1-sig2)) 0 calc(50% + .8em)/0 1px no-repeat;transition:background-size .16s,color .16s}
 @media (hover:hover){.c1-link:hover{background-size:calc(100% - 1.3em) 1px}}
-body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border-radius:2px}
+body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px}
+/* the focus ring never reshapes a filled element (the site-wide focus rule rounds corners to 8px) */
+body.c1 :is(.c1-sel button,.c1-ins-shot,.c1-link):focus-visible{border-radius:0}
 
 /* ======================================================================================================================
    00 · OPENING, desktop: the corridor (F46, doorway cut out) in front of the wall of 21 demos and the main display

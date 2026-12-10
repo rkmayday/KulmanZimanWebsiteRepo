@@ -155,10 +155,10 @@
   }
 
   const CFG = {
-    exposure: 1.06, key: 3.4, top: 1.7, rim: 3.2, fill: 1.15, navy: .55, envBlur: .03,
-    floor: .2, wall: .5, ceil: .92, strip: 0, stripH: 1.6, stripX: -6, stripY: 20, stripZ: 10,
-    color: 0xf2f3f6, rough: .34, cc: .9, ccRough: .14, env: 1, hemi: .5, hemiG: 0x9aa3ba,
-    rungTint: 0xffffff, rungRough: .34, rungCc: 1,
+    exposure: 1.06, key: 2.6, top: 1.7, rim: 3.2, fill: .6, navy: .55, envBlur: .03,
+    floor: .05, wall: .3, ceil: .92, strip: 24, stripH: 1.2, stripX: -8, stripY: 18, stripZ: 12,
+    color: 0xe8e8e8, rough: .34, cc: .9, ccRough: .08, env: 1, hemi: .2, hemiG: 0x606060,
+    rungTint: 0xcccccc, rungRough: .5, rungCc: .5,
     pitch: 3.9, a: .115, b: .18, rungR: .046,
   };
 

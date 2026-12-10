@@ -16,7 +16,7 @@ body.c3 {
   --c3-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
   --c3-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --c3-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --c3-gut: clamp(20px, 4vw, 56px);
+  --c3-gut: clamp(20px, 3vw, 48px);
   --c3-shadow: 0 1px 2px rgba(10, 20, 51, .06), 0 24px 48px -28px rgba(10, 20, 51, .28);
   /* the shared parts read these */
   --bg: #e4e5e9; --fg: #0a1433; --mut: rgba(18, 35, 90, .76); --line: rgba(10, 20, 51, .12); --glass: rgba(255, 255, 255, .72);
@@ -198,6 +198,7 @@ body.c3 .ld-bar i { background: #0a1433; }
 
 /* menu bar */
 body.c3 .nav { color: var(--c3-ink); }
+body.c3 .nav .wrap { width: 100%; padding-inline: max(var(--c3-gut), env(safe-area-inset-left)) max(var(--c3-gut), env(safe-area-inset-right)); }
 body.c3 .nav.stuck { background: rgba(228, 229, 233, .8); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--c3-line); }
 @media (hover: none), (pointer: coarse) { body.c3 .nav.stuck { background: #e4e5e9; } }
 body.c3 .nav .brand, body.c3 .zf-brand { background: #0a1433; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat; transition: opacity .25s; }
