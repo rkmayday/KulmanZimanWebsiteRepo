@@ -34,7 +34,8 @@
   };
   let BEAD, NODE;
   function Strand(cv, o) {
-    const g = cv.getContext('2d');
+    // small canvases drawn on the CPU: cheaper per redraw than a GPU canvas round trip for something this size
+    const g = cv.getContext('2d', { willReadFrequently: true }) || cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, last = '';
     this.size = () => {
       const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
@@ -210,7 +211,7 @@
           const L = st.L();
           zp = RM ? 1 : cl((vh * .96 - t) / (vh * .5));   // zips from top to bottom as it rises from the bottom to half way
           const zf = RM ? null : (U => cl((zp * (L + 40) - U) / 40));
-          st.draw(0, RM ? .6 : y * .011, zf);
+          st.draw(0, RM ? .6 : .6 + (1 - zp) * 5.5, zf);   // it turns as it zips, and is still once zipped
         }
       });
     };
@@ -233,7 +234,7 @@
           const t = top - y; if (t > vh + 20 || t + h < -20) return;
           const k = cl((vh * .88 - t) / (vh * .5 + h * .4));
           for (let i = 0; i < n; i++) {
-            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 50) / 50;
+            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 12) / 12;
             if (o !== last[i]) { last[i] = o; ws[i].style.opacity = o; }
           }
         },
