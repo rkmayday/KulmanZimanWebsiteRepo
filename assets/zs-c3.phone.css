@@ -38,8 +38,8 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m .c3-head .c3-sub, html.c3m .c3-more { opacity: 0; translate: 0 14px; transition: opacity .8s .25s, translate .9s cubic-bezier(.2, .8, .2, 1) .25s; }
   html.c3m .c3-head .c3-sub.c3m-in, html.c3m .c3-more.c3m-in { opacity: 1; translate: none; }
 
-  /* ---------- statements: each word starts faint and is lit by the scroll (opacity set by the script) ---------- */
-  html.c3m .c3-state .c3m-wd { opacity: .14; }
+  /* ---------- statements: each word starts faint and is lit by the scroll (its ink's alpha, set by the script) ---------- */
+  html.c3m .c3-state .c3m-wd { color: rgba(10, 20, 51, .14); }
 
   /* ---------- Our work: the dealt deck ---------- */
   /* the grid only ever scrolls sideways (the dealt cards' entry offset must never make it scroll up and down) */

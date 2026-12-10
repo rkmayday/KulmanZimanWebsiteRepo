@@ -250,11 +250,13 @@
           const t = top - y; if (t > vh + 20 || t + h < -20) return;
           const k = cl((vh * .88 - t) / (vh * .5 + h * .4));
           for (let i = 0; i < n; i++) {
-            const o = Math.min(.99, Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 12) / 12);   // never exactly 1: crossing it would re-layout the word
-            if (o !== last[i]) { last[i] = o; ws[i].style.opacity = o; }
+            // the ink's alpha, not opacity: a text colour is plain paint, while opacity makes every word its own
+            // compositing effect that has to be re-layered on each frame
+            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 12) / 12;
+            if (o !== last[i]) { last[i] = o; ws[i].style.color = o >= 1 ? '' : 'rgba(10, 20, 51, ' + o.toFixed(3) + ')'; }
           }
         },
-        r() { ws.forEach(w => { w.style.opacity = ''; }); last.fill(-1); }
+        r() { ws.forEach(w => { w.style.color = ''; }); last.fill(-1); }
       });
     });
 
