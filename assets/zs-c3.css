@@ -237,8 +237,11 @@ html.c3-inhero body.c3 .nav.stuck { background: transparent; -webkit-backdrop-fi
 html.c3-inhero body.c3 .nav.stuck::before, body.c3.menu-open .nav::before { opacity: 0; transition: none; }
 /* the phone menu is open: the bar above it is solid, so no helix shows behind the gear and close buttons */
 html.c3-root body.c3.menu-open .nav.nav { background: #e5e5e6; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
-body.c3 .nav .brand, body.c3 .zf-brand { background: #0a1433; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat; transition: opacity .25s; }
+body.c3 .nav .brand, body.c3 .zf-brand { background: #0a1433; -webkit-mask: url(kz-logo.svg) left center / contain no-repeat; mask: url(kz-logo.svg) left center / contain no-repeat; transition: opacity .25s; }
 body.c3 .nav .brand img, body.c3 .zf-brand img { visibility: hidden; filter: none; }
+/* the ZS logo instead of the Ziman Sites wordmark (Ryder, Dec 10: the logo is nowhere on the site) */
+body.c3 .nav .brand img { height: 24px; width: 43px; }
+body.c3 .zf-brand img { height: 30px; width: 54px; }
 body.c3 .nav .brand { display: block; line-height: 0; }
 body.c3 .nav .brand:hover, body.c3 .zf-brand:hover { filter: none; opacity: .72; }
 body.c3 .nav ul a { color: var(--c3-ink2); font: 500 14.5px/1 var(--c3-sans); padding: 10px 13px; }
