@@ -99,11 +99,12 @@ body.c1 :focus-visible{outline:2px solid var(--c1-ink);outline-offset:3px;border
   .c1-tile:hover .c1-tl > i{visibility:visible}
 }
 .c1-tile:focus-visible{outline-offset:-2px}
-.c1-yours{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 12px 28px;background:var(--c1-bg)}
+.c1-yours{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:26px 12px 12px;background:var(--c1-bg)}
 .c1-yours::after{box-shadow:none;outline:1px dashed rgba(79,114,230,.6);outline-offset:-1px}
 .c1-yours .c1-tl{top:0;bottom:auto;background:transparent;padding-top:4px}
-.c1-yours-t{font:600 clamp(13px,1.25vw,18px)/1.15 var(--c1-sa);color:var(--c1-ink);margin-top:14px}
+.c1-yours-t{font:600 clamp(13px,min(1.25vw,1.9vh),18px)/1.15 var(--c1-sa);color:var(--c1-ink)}
 .c1-yours-go{font:500 11px/1 var(--c1-mo);text-transform:uppercase;color:var(--c1-acc)}
+@media (max-height:700px){.c1-yours-go{display:none}}
 @media (hover:hover){.c1-yours:hover::after{outline-style:solid;outline-color:var(--c1-sig2)}}
 
 /* the main display */

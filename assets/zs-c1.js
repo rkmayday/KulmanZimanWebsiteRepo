@@ -117,7 +117,7 @@
   if (O.stage) {
     // one scroll plays the opening, then the page stops with the wall filling the screen (smooth.js reads these)
     O.stage.__refreshStop = () => {
-      if (desk) { O.stage.dataset.stopY = String(O.top + O.R); O.stage.dataset.stopUp = '1'; }
+      if (desk) { O.stage.dataset.stopY = String(Math.round(O.top + O.R)); O.stage.dataset.stopUp = '1'; }
       else { delete O.stage.dataset.stopY; delete O.stage.dataset.stopUp; }
     };
     // keyboard users never tab around a half-size wall
@@ -198,7 +198,7 @@
   };
   if (L.sec) L.sec.__refreshStop = () => {
     // the page stops when the sequence starts and again at Launch, and glides through it no faster than 1400 px a second
-    if (desk) { L.sec.dataset.stops = L.top + ',' + (L.top + L.R); L.sec.dataset.glide = '1400'; }
+    if (desk) { L.sec.dataset.stops = Math.round(L.top) + ',' + Math.round(L.top + L.R); L.sec.dataset.glide = '1400'; }
     else { delete L.sec.dataset.stops; delete L.sec.dataset.glide; }
   };
   const frameLaunch = (y, vw, vh) => {

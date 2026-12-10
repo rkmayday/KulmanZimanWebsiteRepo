@@ -1,0 +1,343 @@
+/* Ziman Sites, concept 3 "DNA" (zimansites.com/concept3): the page's own motion.
+   One fixed WebGL canvas behind the words draws our own glossy white double helix: three.js r128 (self-hosted), every
+   shape built here from code (no models, no textures, no photos), lit by a small studio we also build here.
+   Scroll drives it in three acts: the hero (it turns and slides up and out while the words stay put), the interlude (it
+   rises through one line) and the ending (short pieces float around the last button). Between the acts nothing is drawn.
+   Phones get the same acts with lighter geometry (DPR <= 1.5, native scroll, no layout reads in the frame).
+   Reduced motion, or a browser without WebGL: no canvas, a still picture of the same helix instead. */
+(() => {
+  'use strict';
+  const D = document, html = D.documentElement;
+  const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const touch = !fine;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const offTop = e => { let t = 0; while (e) { t += e.offsetTop; e = e.offsetParent; } return t; };
+
+  // ---------- the demo pictures: filled in once the loader has lifted (the loader waits for every <img> in the page) ----------
+  let imgsDone = false;
+  const fillImgs = () => {
+    if (imgsDone) return; imgsDone = true;
+    $$('.c3-card').forEach(card => {
+      const img = $('img', card); if (img) { img.loading = 'lazy'; }
+      $$('[data-srcset]', card).forEach(el => { el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset'); });
+    });
+  };
+  addEventListener('zs:shown', fillImgs);
+  addEventListener('load', () => setTimeout(fillImgs, 4000));   // a safety net if the loader's event never comes
+
+  // ---------- the helix ----------
+  const box = $('.c3-gl'), cv = box && $('canvas', box);
+  const hero = $('.c3-hero'), pin = hero && $('.c3-pin', hero), inter = $('.c3-inter'), end = $('.c3-end');
+  let fired = false;
+  const ready3d = () => { if (fired) return; fired = true; dispatchEvent(new CustomEvent('zs:progress', { detail: 1 })); };
+  const still = nogl => { if (nogl) html.classList.add('zs-no3d'); html.classList.add('c3-calm'); ready3d(); };
+
+  // the desktop opening: one scroll plays the hero's act, then the page glides to a stop right where it ends (smooth.js)
+  const M = { hero: { top: 0, h: 1, pin: 1 }, inter: { top: 1e9, h: 1 }, end: { top: 1e9, h: 1 }, vis: innerHeight };
+  if (hero) hero.__refreshStop = () => { hero.dataset.stopY = Math.round(offTop(hero) + hero.offsetHeight - innerHeight); };
+
+  const webgl = () => {
+    try { const c = D.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl');
+      if (!g) return false; const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch (e) { return false; }
+  };
+
+  function boot() {
+    if (!cv || !hero) { still(false); return; }
+    if (RM) { still(false); return; }
+    if (!webgl()) { still(true); return; }
+    const go = () => { try { start(window.THREE); } catch (e) { box.style.display = 'none'; still(true); } };
+    if (window.THREE) { go(); return; }
+    const s = D.createElement('script'); s.src = box.dataset.three; s.async = true;
+    s.onload = go; s.onerror = () => still(true);
+    D.head.appendChild(s);
+  }
+
+  // A double helix along +y, centred on the origin, helix radius 1. Two backbones (an elliptical cross-section that is
+  // wider along the helix than it is thick, like Garri's) with rounded ends, and round rungs between them. One merged
+  // geometry = one draw call. Normals are exact (no faceting); "ao" is a soft self-shadow baked per vertex.
+  function helixGeometry(T, o) {
+    const R = 1, c = o.pitch / (2 * Math.PI), L = Math.hypot(R, c);
+    const tLen = o.turns * 2 * Math.PI, y0 = -c * tLen / 2;
+    const P = [], N = [], A = [], I = [];
+    const nRung = Math.max(1, Math.round(o.turns * o.rungTurn)), step = tLen / nRung;
+    const grid = (rows, cols, base) => {   // index a (rows+1) x (cols+1) grid of vertices, outward faces counter-clockwise
+      for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+        const a = base + i * (cols + 1) + j, b = a + cols + 1;
+        I.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    };
+    for (let k = 0; k < 2; k++) {
+      const rings = [], nT = Math.ceil(o.turns * o.segTurn);
+      for (let j = o.capSeg; j > 0; j--) rings.push([0, j / o.capSeg * Math.PI / 2, -1]);
+      for (let i = 0; i <= nT; i++) rings.push([i / nT * tLen, 0, 0]);
+      for (let j = 1; j <= o.capSeg; j++) rings.push([tLen, j / o.capSeg * Math.PI / 2, 1]);
+      const base = P.length / 3;
+      for (const [t, pc, side] of rings) {
+        const ph = t + k * Math.PI, sp = Math.sin(ph), cp = Math.cos(ph);
+        const Ux = cp, Uz = sp;                                            // out from the axis
+        const Tx = -R * sp / L, Ty = c / L, Tz = R * cp / L;               // along the strand
+        const Bx = -c * sp / L, By = -R / L, Bz = c * cp / L;              // across the strand, along the helix
+        const cc = Math.cos(pc), sc = Math.sin(pc);
+        const ox = R * cp + Tx * o.cap * side * sc, oy = y0 + c * t + Ty * o.cap * side * sc, oz = R * sp + Tz * o.cap * side * sc;
+        const q = (t / step) - .5, foot = Math.exp(-Math.pow((q - Math.round(q)) / .2, 2));   // near a rung's foot
+        for (let j = 0; j <= o.segR; j++) {
+          const th = j / o.segR * Math.PI * 2, ct = Math.cos(th), st = Math.sin(th);
+          const lu = o.a * ct * cc, lb = o.b * st * cc;
+          P.push(ox + Ux * lu + Bx * lb, oy + By * lb, oz + Uz * lu + Bz * lb);
+          const nu = ct * cc / o.a, nb = st * cc / o.b, nt = side * sc / o.cap;
+          let nx = Ux * nu + Bx * nb + Tx * nt, ny = By * nb + Ty * nt, nz = Uz * nu + Bz * nb + Tz * nt;
+          const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+          N.push(nx, ny, nz);
+          const out = nx * Ux + nz * Uz;                                    // 1 = facing out, -1 = facing the other strand
+          A.push(mix(o.aoIn, 1, sstep(-.95, .55, out)) * (1 - o.aoFoot * foot * sstep(.1, -.7, out)));
+        }
+      }
+      grid(rings.length - 1, o.segR, base);
+    }
+    // rungs: from one backbone's centre line to the other's, through the axis (their ends sit inside the backbones)
+    const nL = o.rungLenSeg;
+    for (let r = 0; r < nRung; r++) {
+      const t = (r + .5) * step, cp = Math.cos(t), sp = Math.sin(t), cy = y0 + c * t, base = P.length / 3;
+      for (let i = 0; i <= nL; i++) {
+        const x = mix(-R, R, i / nL), near = sstep(.05, .5, R - Math.abs(x));
+        for (let j = 0; j <= o.rungSeg; j++) {
+          const th = j / o.rungSeg * Math.PI * 2, ct = Math.cos(th), st = Math.sin(th);
+          const ly = o.rungR * st, lz = o.rungR * ct;
+          P.push(cp * x - sp * lz, cy + ly, sp * x + cp * lz);
+          N.push(-sp * ct, st, cp * ct);
+          A.push(mix(o.aoRung, 1, near));
+        }
+      }
+      grid(nL, o.rungSeg, base);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(P, 3));
+    g.setAttribute('normal', new T.Float32BufferAttribute(N, 3));
+    g.setAttribute('ao', new T.Float32BufferAttribute(A, 1));
+    g.setIndex(P.length / 3 > 65535 ? new T.Uint32BufferAttribute(I, 1) : new T.Uint16BufferAttribute(I, 1));
+    g.computeBoundingSphere();
+    g.userData.len = c * tLen;   // the helix's length along its axis
+    return g;
+  }
+
+  // our own little photo studio, baked into an environment map: a soft grey room, big white soft boxes, and one faint
+  // navy panel so the shading carries a hint of the brand colour
+  function studio(T, renderer) {
+    const s = new T.Scene();
+    const roomG = new T.SphereGeometry(40, 48, 24), pos = roomG.attributes.position, col = [];
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i) / 40, v = y < 0 ? mix(.5, .2, Math.pow(-y, .8)) : mix(.5, .92, Math.pow(y, .9));
+      col.push(v * .965, v * .975, v);
+    }
+    roomG.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    s.add(new T.Mesh(roomG, new T.MeshBasicMaterial({ side: T.BackSide, vertexColors: true })));
+    const panel = (w, h, x, y, z, k, hex) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(hex || 0xffffff).multiplyScalar(k), side: T.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+    };
+    panel(16, 10, -14, 15, 16, CFG.key);            // key: big, upper left, in front
+    panel(26, 26, 0, 30, 0, CFG.top);               // overhead
+    panel(6, 22, 24, 4, -14, CFG.rim);              // rim: a tall strip, right and behind
+    panel(10, 18, 22, 2, 16, CFG.fill);             // fill: right, in front
+    panel(16, 6, -18, -14, 10, CFG.navy, 0x2a4fc4); // a faint navy bounce from below left
+    const pm = new T.PMREMGenerator(renderer);
+    const rt = pm.fromScene(s, CFG.envBlur, .1, 200);
+    pm.dispose();
+    s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    return rt.texture;
+  }
+
+  const CFG = {
+    exposure: 1.06, key: 3.4, top: 1.7, rim: 3.2, fill: 1.15, navy: .55, envBlur: .03,
+    color: 0xf2f3f6, rough: .34, cc: .9, ccRough: .14, env: 1, hemi: .5,
+    pitch: 3.9, a: .135, b: .215, rungR: .05,
+  };
+
+  function start(T) {
+    if (!T) throw new Error('no three');
+    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, stencil: false, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = CFG.exposure;
+    renderer.physicallyCorrectLights = true;
+    const DPR = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
+    renderer.setPixelRatio(DPR);
+
+    const scene = new T.Scene();
+    scene.environment = studio(T, renderer);
+    scene.add(new T.HemisphereLight(0xffffff, 0x9aa3ba, CFG.hemi));
+    const mat = new T.MeshPhysicalMaterial({ color: CFG.color, roughness: CFG.rough, metalness: 0, clearcoat: CFG.cc, clearcoatRoughness: CFG.ccRough, envMapIntensity: CFG.env });
+    mat.onBeforeCompile = sh => {   // the baked soft shadow ("ao") darkens the light that bounces in, like an ambient occlusion map
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;\nvarying float vAo;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;')
+        .replace('#include <aomap_fragment>', [
+          'float ambientOcclusion = vAo;',
+          'reflectedLight.indirectDiffuse *= ambientOcclusion;',
+          '#if defined( USE_ENVMAP ) && defined( STANDARD )',
+          '  float dotNVo = saturate( dot( geometry.normal, geometry.viewDir ) );',
+          '  reflectedLight.indirectSpecular *= computeSpecularOcclusion( dotNVo, ambientOcclusion, material.specularRoughness );',
+          '#endif'].join('\n'));
+    };
+
+    // geometry: lighter on phones and tablets (fewer segments, still smooth at their size)
+    const G = touch ? { segTurn: 72, segR: 24, capSeg: 7, rungSeg: 12, rungLenSeg: 6 } : { segTurn: 100, segR: 32, capSeg: 9, rungSeg: 16, rungLenSeg: 6 };
+    const base = { pitch: CFG.pitch, a: CFG.a, b: CFG.b, cap: (CFG.a + CFG.b) * .5, rungTurn: 10, rungR: CFG.rungR, aoIn: .58, aoFoot: .22, aoRung: .62 };
+    const gHero = helixGeometry(T, Object.assign({}, base, G, { turns: 5 }));
+    const gRise = helixGeometry(T, Object.assign({}, base, G, { turns: 2.5 }));
+    const gBit = helixGeometry(T, Object.assign({}, base, G, { turns: 1.25, segTurn: touch ? 44 : 56, segR: touch ? 16 : 20, capSeg: 6, rungSeg: 10, rungLenSeg: 4 }));
+
+    const mk = g => { const outer = new T.Group(), inner = new T.Mesh(g, mat); outer.add(inner); outer.userData.inner = inner; scene.add(outer); return outer; };
+    const H1 = mk(gHero), H2 = mk(gRise);
+    const FIELD = touch ? 8 : 12;
+    const bits = new T.InstancedMesh(gBit, mat, FIELD); bits.frustumCulled = false; scene.add(bits);
+    const FOV = 30, CZ = 16;
+    const cam = new T.PerspectiveCamera(FOV, 1, .5, 80); cam.position.set(0, 0, CZ);
+    const worldH = z => 2 * (CZ - z) * Math.tan(FOV * Math.PI / 360);
+
+    // ---------- sizes ----------
+    let vw = innerWidth, vh = innerHeight, lastW = -1;
+    const lvh = () => {
+      const e = D.createElement('div'); e.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+      if (!(window.CSS && CSS.supports('height', '100lvh'))) e.style.height = '100vh';
+      D.body.appendChild(e); const h = e.offsetHeight; e.remove(); return h;
+    };
+    function measure() {
+      const w = innerWidth;
+      // phones: the address bar changes the height all the time while scrolling; only a new width (a turn) resizes
+      if (!touch || w !== lastW) {
+        vw = w; vh = touch ? Math.max(lvh(), innerHeight) : innerHeight; lastW = w;
+        renderer.setSize(vw, vh, false);
+        cam.aspect = vw / vh; cam.updateProjectionMatrix();
+      }
+      M.vis = innerHeight;
+      M.hero = { top: offTop(hero), h: hero.offsetHeight, pin: pin ? pin.offsetHeight : innerHeight };
+      if (inter) M.inter = { top: offTop(inter), h: inter.offsetHeight };
+      if (end) M.end = { top: offTop(end), h: end.offsetHeight };
+      hero.dataset.stopY = Math.round(M.hero.top + M.hero.h - innerHeight);
+      layoutField();
+      dirty = true; kick();
+    }
+
+    // ---------- poses: given in screen pixels, turned into world units at the helix's depth ----------
+    const place = (g, x, y, r, rz, rx, spin, z = 0) => {
+      const ppu = vh / worldH(z);
+      g.position.set((x - vw / 2) / ppu, (vh / 2 - y) / ppu, z);
+      g.scale.setScalar(r / ppu);
+      g.rotation.set(rx, 0, rz, 'ZXY');
+      g.userData.inner.rotation.y = spin;
+    };
+    const wide = () => vw / M.hero.pin > 1.05;
+
+    // Act 1, hero: big and diagonal behind the headline (lower left to upper right, like Garri's), then one screen of
+    // scroll turns it on its own axis and slides it straight up and out; the words stay where they are (sticky).
+    function poseHero(p, t) {
+      const W = wide(), sh = M.hero.pin;
+      const r = W ? Math.min(sh * .37, vw * .26) : Math.min(vw * .56, sh * .3);
+      const rz = W ? -0.99 : -0.46, rx = W ? -0.16 : -0.22;
+      const x0 = vw * (W ? .5 : .5), y0 = sh * (W ? .5 : .44);
+      // how far up it has to go to leave the screen completely (its lowest point is at the left edge)
+      const beta = Math.PI / 2 - Math.abs(rz), need = y0 + x0 * Math.tan(beta) + 1.45 * r / Math.cos(beta) + 40;
+      const e = .45 * p + .55 * p * p * (3 - 2 * p);
+      place(H1, x0 + e * vw * .04, y0 - e * need, r, rz - e * .08, rx, .55 + e * 2.9 + t * .07);
+    }
+    // Act 2, interlude: upright and slightly tilted, it rises from below the screen, turning, behind one line of words
+    function poseRise(q) {
+      const W = wide(), r = W ? Math.min(vh * .27, vw * .2) : vw * .4;
+      const len = gRise.userData.len * r, half = len * .5 + r * 1.6;
+      const y = mix(M.vis + half, -half, q);
+      place(H2, vw * (W ? .5 : .52), y, r, W ? .2 : .14, W ? .3 : .26, 1.2 + q * 6.2);
+    }
+    // Act 4, the ending: short pieces float and turn slowly around the last button, a little parallax with the scroll
+    const seed = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    let F = [];
+    function layoutField() {
+      const W = vw >= 768;
+      // [x share of the width, y share of the section, radius in px (at 1440 wide, or 390 on a phone), depth, parallax]
+      const spots = W ? [
+        [.09, .16, 92, -1, 1.1], [.3, .05, 62, -3, .9], [.66, .08, 76, -2, 1.05], [.9, .2, 100, 0, 1.15],
+        [.05, .5, 70, -2, .95], [.95, .52, 84, -1, 1.1], [.14, .84, 96, 0, 1.12], [.38, .97, 60, -3, .9],
+        [.66, .93, 88, -1, 1.06], [.9, .82, 70, -2, .96], [.8, .36, 52, -4, .88], [.22, .32, 50, -4, .9],
+      ] : [
+        [.1, .12, 62, -1, 1.08], [.78, .06, 52, -2, .94], [.98, .27, 70, 0, 1.12], [.02, .33, 56, -2, .96],
+        [.12, .76, 66, -1, 1.1], [.88, .8, 62, -1, 1.04], [.5, .95, 52, -2, .92], [.62, .22, 40, -4, .9],
+      ];
+      const k = W ? clamp(vw / 1440, .72, 1.3) : clamp(vw / 390, .85, 1.25);
+      F = spots.slice(0, FIELD).map((s, i) => ({
+        fx: s[0], fy: s[1], r: s[2] * k, z: s[3], par: s[4],
+        rx: (seed(i + 1) - .5) * 2.6, ry: seed(i + 7) * 6.28, rz: (seed(i + 13) - .5) * 3.2,
+        sp: (seed(i + 21) > .5 ? 1 : -1) * mix(.16, .34, seed(i + 29)), bob: mix(6, 14, seed(i + 37)), ph: seed(i + 43) * 6.28,
+      }));
+    }
+    const m4 = new T.Matrix4(), q4 = new T.Quaternion(), e4 = new T.Euler(), v4 = new T.Vector3(), s4 = new T.Vector3();
+    function poseField(y, t) {
+      const sTop = M.end.top - y;   // the section's top, on screen
+      F.forEach((f, i) => {
+        const z = f.z, ppu = vh / worldH(z);
+        const sx = f.fx * vw, sy = sTop * f.par + f.fy * M.end.h + Math.sin(t * .5 + f.ph) * f.bob;
+        v4.set((sx - vw / 2) / ppu, (vh / 2 - sy) / ppu, z);
+        e4.set(f.rx + Math.sin(t * .23 + f.ph) * .12, f.ry + t * f.sp + sTop * .0006 * f.sp * 2, f.rz, 'ZXY');
+        q4.setFromEuler(e4); s4.setScalar(f.r / ppu);
+        bits.setMatrixAt(i, m4.compose(v4, q4, s4));
+      });
+      bits.instanceMatrix.needsUpdate = true;
+    }
+
+    // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
+    const S = { h: 0, i: 0 };
+    let raf = 0, last = 0, dirty = true, drawn = false, t = 0;
+    const kick = () => { if (!raf && !D.hidden) raf = requestAnimationFrame(frame); };
+    const RATE = touch ? 9 : 11;
+    function frame(now) {
+      raf = 0;
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
+      const y = scrollY;
+      const tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, 1);
+      const tI = clamp((y + M.vis - M.inter.top) / (M.inter.h + M.vis), 0, 1);
+      const k = 1 - Math.exp(-dt * RATE);
+      S.h += (tH - S.h) * k; if (Math.abs(tH - S.h) < 2e-4) S.h = tH;
+      S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
+      const heroOn = S.h < .9995 && y < M.hero.top + M.hero.h + 2;
+      const riseOn = S.i > .0005 && S.i < .9995;
+      const endOn = y + M.vis > M.end.top - M.vis * .35 && y < M.end.top + M.end.h + M.vis * .05;
+      const on = heroOn || riseOn || endOn;
+      if (on) t += dt;
+      H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
+      if (on) {
+        if (heroOn) poseHero(S.h, t);
+        if (riseOn) poseRise(S.i);
+        if (endOn) poseField(y, t);
+        renderer.render(scene, cam); drawn = true;
+      } else if (drawn) { renderer.clear(); drawn = false; }
+      dirty = false;
+      ready3d();   // the loader waits for this (after the very first frame)
+      const moving = S.h !== tH || S.i !== tI;
+      if (heroOn || endOn || moving) kick();
+    }
+    addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
+    D.addEventListener('visibilitychange', () => { if (!D.hidden) { last = 0; kick(); } });
+    addEventListener('resize', measure);
+    addEventListener('zs:remeasure', measure);
+    if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(D.body);
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(measure);
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); box.style.display = 'none'; still(true); }, false);
+
+    measure();
+    // compile every shader now (the instanced pieces use their own), so the first scroll into an act never stutters
+    H1.visible = H2.visible = bits.visible = true; poseHero(0, 0); poseRise(.5); poseField(M.end.top, 0);
+    renderer.compile(scene, cam);
+    window.__c3 = { renderer, scene, cam, CFG, mat, M, S, info: () => renderer.info.render };
+    kick();
+  }
+
+  // start after the shared page script has set up the loader (its listener for 'zs:progress' comes first)
+  let booted = false;
+  const boot1 = () => { if (!booted) { booted = true; boot(); } };
+  if (D.readyState === 'complete') boot1(); else D.addEventListener('DOMContentLoaded', boot1, { once: true });
+  addEventListener('load', boot1, { once: true });
+})();
