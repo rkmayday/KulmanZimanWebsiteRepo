@@ -227,7 +227,7 @@
 
     // ---- statements: words light up as you scroll past ----
     $$('.c3-state .c3-say').forEach(p => {
-      const ws = splitWords(p, 'c3m-wd'); let top = 0, h = 0; const n = ws.length, last = new Float32Array(n).fill(-1);
+      const ws = splitWords(p, 'c3m-wd'); let top = 0, h = 0; const n = ws.length, last = new Array(n).fill(-1);
       mods.push({
         m() { top = offTop(p); h = p.offsetHeight; },
         f(y, vh) {
@@ -264,7 +264,8 @@
       '<button type="button" class="c3m-arw" data-d="1" aria-label="Next demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
     grid.after(bar);
     const cnt = $('.c3m-count b', bar), pv = $('[data-d="-1"]', bar), nx = $('[data-d="1"]', bar);
-    const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14 });
+    let E2 = 0;
+    const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14, key: () => E2.toFixed(2) });
     strands.push(st);
     let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, entered = 0;
     const last = cards.map(() => ({ t: '', o: -1, c: -1, s: -1 }));
@@ -287,7 +288,7 @@
         const t = top - y; if (t > vh + 60 || t + h < -60) return;
         const e = ease(cl((vh - t - 30) / (vh * .5)));
         if (e >= 1) entered = 1;
-        const E = entered ? 1 : e;
+        const E = entered ? 1 : e; E2 = E;
         for (let i = 0; i < n; i++) {
           const d = (i * step - sl) / step, L = last[i];
           let tx = 0, ty = 0, r = 0, s = 1, o = 1, sh = 0, co = 1;
@@ -436,7 +437,6 @@
     const prep = () => $$('.rcard', rv).forEach(c => {
       c.classList.add('c3m-tilt');
       if (!$('.c3m-glare', c)) { const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); c.appendChild(gl); }
-      const q = $('blockquote', c); if (q && !q.__split) { q.__split = 1; splitWords(q, 'c3m-qw').forEach((w, i) => w.style.setProperty('--i', i)); }
     });
     prep();
     whenIn(rv, () => {
