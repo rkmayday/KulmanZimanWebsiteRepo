@@ -88,10 +88,12 @@
     // the leader lines draw back into the legend as the layers start to move
     const lr = 1 - out3(seg(u, 0, 0.25));
     for (const ld of lead) tf(ld, `scaleX(${lr.toFixed(4)})`);
-    const e = 1 - io3(seg(u, 0.15, 1.1));
+    // the last sliver of the ease is snapped to flat, so the finished card carries no 3D transform and no plates
+    let e = 1 - io3(seg(u, 0.15, 1.1)); if (e < 0.002) e = 0;
     pose(e);
-    // the plates fade out in four steps over the last part of the assembly: each step repaints the layers once
-    const pv = Math.ceil(Math.min(1, e / 0.3) * 4) / 4;
+    // the plates fade out in four steps over the last part of the assembly: each step repaints the layers once. The last
+    // step ends while the layers are still settling (e 0.02), so a card that looks finished never carries a faint navy glass.
+    const pv = Math.ceil(clamp((e - 0.02) / 0.28) * 4) / 4;
     for (const p of pl) op(p, pv);
     op(frame, seg(u, 1.08, 1.2));
     const c = seg(u, 1.02, 1.2);
@@ -130,7 +132,12 @@
   const kick = () => { if (!raf && fx && live && !d.hidden) raf = requestAnimationFrame(tick); };
   const onScroll = () => { setTarget(); kick(); };
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-    for (const en of es) { live = en.isIntersecting; if (live && fx) { setTarget(); cur = tgt; drawn = NaN; draw(); } }
+    for (const en of es) {
+      live = en.isIntersecting;
+      // left while still moving (a fast flick past it): tick() no longer runs, so let the layers go here
+      if (!live && going) { going = false; clearTimeout(to); el.classList.remove('c3x-mv'); }
+      if (live && fx) { setTarget(); cur = tgt; drawn = NaN; draw(); kick(); }
+    }
   }, { rootMargin: '25% 0px' }) : null;
   const soon = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     for (const en of es) if (en.isIntersecting && fx) { ready(); soon.disconnect(); }

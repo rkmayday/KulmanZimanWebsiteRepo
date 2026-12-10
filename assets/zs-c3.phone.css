@@ -2,6 +2,7 @@
    inside a phone-width media query and, for anything that moves, under html.c3m (set by the script only on a phone with
    motion allowed), so a computer never sees any of it and the page stays complete if the script never runs. */
 @media (min-width: 768px) { .c3m-x { display: none !important; } }
+.c3m-cw { display: contents; }   /* the deck's inner card wrapper: invisible to layout unless the phone deck is on */
 /* rolling numbers (built only by the phone script; still correct if the phone is then turned sideways past 767px) */
 .c3m-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .c3m-od { display: inline-flex; }
@@ -21,9 +22,10 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
 
   /* ---------- the strands (canvas) ---------- */
   .c3m-con { display: block; width: 44px; height: 76px; margin: 0 auto; pointer-events: none; }
-  .c3m-con canvas, .c3m-fstrand canvas { display: block; width: 100%; height: 100%; }
+  .c3m-con img, .c3m-fstrand img { display: block; width: 100%; height: 100%; }
   .c3m-con { position: relative; overflow: hidden; }
   .c3m-con > i { display: block; width: 100%; height: 100%; }
+  /* revealed from the top down (clip + fade, set by the script) so a half-drawn strand never reads as another icon */
   .c3-head > .c3m-con { margin-bottom: 2px; }
   .c3-state > .c3m-con-top { position: absolute; left: 50%; top: 3vh; height: min(92px, 13vh); margin-left: -22px; }
 
@@ -40,11 +42,15 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m .c3-state .c3m-wd { opacity: .14; }
 
   /* ---------- Our work: the dealt deck ---------- */
-  html.c3m.c3m-deck .c3-grid { position: relative; margin-top: 30px; padding-top: 16px; padding-bottom: 26px; }
+  /* the grid only ever scrolls sideways (the dealt cards' entry offset must never make it scroll up and down) */
+  html.c3m.c3m-deck .c3-grid { position: relative; margin-top: 30px; padding-top: 16px; padding-bottom: 26px; overflow-y: hidden; overscroll-behavior-y: auto; }
   html.c3m.c3m-deck .c3-grid::after { content: ""; flex: 0 0 calc(100% - min(74vw, 330px) - 14px); }
-  html.c3m.c3m-deck .c3-card { position: relative; transform-origin: 100% 50%; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  /* the <a> stays still (it is the snap target); its inner wrapper (.c3m-cw) is what fans out and fades */
+  html.c3m.c3m-deck .c3-card { position: relative; display: block; -webkit-tap-highlight-color: transparent; }
+  html.c3m.c3m-deck .c3m-cw { position: relative; display: grid; gap: 12px; transform-origin: 100% 50%; }
+  html.c3m.c3m-deck .c3-grid.c3m-live .c3m-cw { will-change: transform; }   /* layers only while the deck is near the screen */
   html.c3m.c3m-deck .c3-card picture { box-shadow: 0 0 0 1px var(--c3-line), 0 2px 4px rgba(10, 20, 51, .08), 0 30px 50px -28px rgba(10, 20, 51, .5); }
-  .c3m-shade { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1170 / 1992; border-radius: 18px; background: #0a1433; opacity: 0; pointer-events: none; will-change: opacity; }
+  .c3m-shade { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1170 / 1992; border-radius: 18px; background: #0a1433; opacity: 0; pointer-events: none; }
   .c3m-deckbar { display: flex; align-items: center; gap: 10px; padding: 0 20px; margin-top: 4px; }
   .c3m-count { flex: none; min-width: 64px; font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; color: var(--c3-lab); font-variant-numeric: tabular-nums; }
   .c3m-count b { font-weight: 500; color: #0a1433; }
@@ -62,10 +68,11 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m.c3m-how .c3-steps li + li::before { display: none; }
   html.c3m.c3m-how .c3-steps h3, html.c3m.c3m-how .c3-steps p:last-child { text-wrap: pretty; }
   .c3m-spine { position: absolute; left: 0; top: -14px; bottom: -30px; width: 50px; pointer-events: none; }
-  .c3m-spine canvas { position: absolute; left: 0; top: 0; display: block; width: 50px; height: 100%; }
+  .c3m-spine img { position: absolute; left: 0; top: 0; display: block; width: 50px; height: 100%; }
   .c3m-sp0 { opacity: .5; }
   .c3m-zip, .c3m-zipi { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   .c3m-zip { overflow: hidden; }
+  .c3m-spine.c3m-live .c3m-zip, .c3m-spine.c3m-live .c3m-zipi, .c3m-spine.c3m-live .c3m-head { will-change: transform; }   /* layers only near the screen */
   .c3m-head { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0a1433;
     box-shadow: 0 0 0 4px rgba(42, 79, 196, .16), 0 0 0 9px rgba(42, 79, 196, .07); transition: opacity .3s; }
   .c3m-dot { position: absolute; left: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #f4f5f8;
@@ -79,10 +86,11 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
 
   /* ---------- Pricing: the cards stack as you scroll ---------- */
   html.c3m.c3m-stack .c3-pks { gap: 22px; align-items: start; }
-  html.c3m.c3m-stack body.c3 .zh-pk { position: sticky; top: calc(74px + var(--k, 0) * 12px); transform-origin: 50% 0; transition: none; will-change: transform, scale, rotate; }
+  html.c3m.c3m-stack body.c3 .zh-pk { position: sticky; top: calc(74px + var(--k, 0) * 12px); transform-origin: 50% 0; transition: none; }
+  html.c3m.c3m-stack body.c3 .c3-pks.c3m-live .zh-pk { will-change: transform; }   /* layers only while the stack is near the screen */
   html.c3m.c3m-stack.c3m-meas body.c3 .zh-pk { position: relative; top: 0; }
   html.c3m.c3m-stack body.c3 .zh-pk.best { box-shadow: 0 0 0 2px #0a1433, 0 34px 60px -28px rgba(10, 20, 51, .6); }
-  .c3m-pshade { position: absolute; inset: 0; border-radius: inherit; background: #0a1433; opacity: 0; pointer-events: none; z-index: 3; will-change: opacity; }
+  .c3m-pshade { position: absolute; inset: 0; border-radius: inherit; background: #0a1433; opacity: 0; pointer-events: none; z-index: 3; }
   html.c3m body.c3 .zh-pk .amt { font-variant-numeric: tabular-nums; }
 
   /* porcelain sheen: one pass of light across the card when it lands */
@@ -146,7 +154,8 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
 
   /* ---------- Footer: the strand, links that rise, a porcelain ZS rising at the very bottom ---------- */
   .c3m-fstrand { display: block; position: relative; height: 54px; margin: -18px calc(-1 * var(--c3-gut)) 26px; overflow: hidden; touch-action: pan-y; }
-  .c3m-fstrand canvas { width: calc(100% + 120px); }
+  .c3m-fstrand img { max-width: none; width: calc(100% + 120px); }
+  footer.zf.c3m-live .c3m-fstrand img, footer.zf.c3m-live .c3m-bleed { will-change: transform; }
   html.c3m body.c3 footer.zf { overflow: hidden; }
   /* the footer rises as four blocks (columns, then the base line): few moving parts, so it stays light */
   html.c3m body.c3 footer.zf .zf-grid > div, html.c3m body.c3 footer.zf .zf-base { opacity: 0; translate: 0 22px; transition: opacity .6s, translate .75s cubic-bezier(.2, .8, .2, 1); }

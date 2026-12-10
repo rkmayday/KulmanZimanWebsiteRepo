@@ -60,7 +60,8 @@
   html.c3x-js .c3x-ly[data-i="2"] { transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0, 0, calc(236 * var(--k))); }
   html.c3x-js .c3x-ly[data-i="3"] { transform: translate3d(0, calc(110 * var(--k)), 0) rotateX(56deg) rotateZ(-30deg) scale(.76) translate3d(0, 0, calc(354 * var(--k))); }
   html.c3x-js .c3x.c3x-mv .c3x-ly { will-change: transform; }
-  html.c3x-js .c3x-ly img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* the picture sits above its plate (the plate is glass behind it, never a wash over it) */
+  html.c3x-js .c3x-ly img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
   /* no soft shadow inside a moving 3D layer (it grows the layer the compositor redraws every frame); the finished card gets
      the demo cards' own shadow from its frame instead, as it lands */
   /* the interface is white type on clear glass: a faint navy edge keeps it readable over the grey page (once in place it sits on the concrete) */
@@ -69,6 +70,15 @@
   html.c3x-js .c3x-plate { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
   html.c3x-js .c3x-ly[data-i="0"] .c3x-plate { background: none; }
+  /* the cut-out's headline and the interface are white type: their plates are navy glass, so they read when pulled apart
+     (the plates fade out before the card lands, so the finished card is unchanged) */
+  /* darkest where the white type is (the cut-out's headline at the bottom; the interface's menu and bag at the top, its
+     countdown at the bottom), clearer in the middle, where the model and the wordmark show through */
+  html.c3x-js .c3x-ly[data-i="2"] .c3x-plate, html.c3x-js .c3x-ly[data-i="3"] .c3x-plate {
+    background: linear-gradient(180deg, rgba(10, 20, 51, .36), rgba(10, 20, 51, .44) 50%, rgba(10, 20, 51, .66));
+    box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .45), inset 0 1px 0 rgba(255, 255, 255, .18); }
+  html.c3x-js .c3x-ly[data-i="3"] .c3x-plate {
+    background: linear-gradient(180deg, rgba(10, 20, 51, .72), rgba(10, 20, 51, .42) 28%, rgba(10, 20, 51, .34) 62%, rgba(10, 20, 51, .64)); }
   html.c3x-js .c3x-pt { position: absolute; right: 0; top: 0; width: 0; height: 0; }
   html.c3x-js .c3x-frame { position: absolute; inset: 0; border-radius: calc(14 * var(--k)); box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); opacity: 0; pointer-events: none; }
   /* the finished card's caption, like the demo cards above */

@@ -1,7 +1,7 @@
 /* Ziman Sites, concept 3 "DNA": the PHONE layer (Dec 10, Ryder: "unless there is dna on the background on mobile view it
    looks extremely basic"). On phones the live helix only shows in the hero, the "unique" interlude and the ending, so
    every other section gets its own motion and things to touch, in the same porcelain white + navy world:
-   - a thin porcelain strand (2D canvas, never WebGL) opens each section and zips itself together as you scroll;
+   - a thin porcelain strand (2D canvas drawn once into an image, never WebGL) opens each section and zips itself together as you scroll;
    - the two statements light up word by word; headings rise out of a mask; small labels decode;
    - Our work is a dealt deck: the next demos fan out behind the front one, swipe through, a strand shows how far;
    - How it works runs down one sticky strand that zips together, one rung at a time, lighting each step;
@@ -33,15 +33,19 @@
     g.fillStyle = r; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - .5, 0, TAU); g.fill(); return c;
   };
   let BEAD, NODE;
-  function Strand(cv, o) {
-    // small canvases drawn on the CPU: cheaper per redraw than a GPU canvas round trip for something this size
-    const g = cv.getContext('2d');
-    let W = 0, H = 0, dpr = 1, last = '';
+  function Strand(el, o) {
+    // el is a <canvas> (a strand redrawn as you swipe) or an <img> (a strand drawn once per size): an <img> is painted
+    // with the page, while every live canvas becomes its own GPU layer and makes whatever is painted over it one too
+    const IMG = el.tagName === 'IMG', cv = IMG ? D.createElement('canvas') : el;
+    const g = cv.getContext('2d', IMG ? { willReadFrequently: true } : undefined) || cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, last = '', url = '';
+    if (IMG) { el.alt = ''; el.decoding = 'async'; el.draggable = false; }
     this.size = () => {
-      const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+      const w = el.clientWidth, h = el.clientHeight, d = Math.min(2, devicePixelRatio || 1);
       if (w === W && h === H && d === dpr) return; W = w; H = h; dpr = d;
       cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr)); last = '';
     };
+    const pub = () => { if (IMG && cv.toBlob) cv.toBlob(b => { if (!b) return; const old = url; url = URL.createObjectURL(b); el.src = url; if (old) setTimeout(() => URL.revokeObjectURL(old), 2000); }); };
     this.L = () => o.axis === 'h' ? W : H;
     // u0: where this canvas starts along the strand (px); ph: extra twist (radians); zip(u) 0..1; marks [{u, on}]
     this.draw = (u0, ph, zip, marks) => {
@@ -99,6 +103,7 @@
         gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(cl(f / L, 0, .5), '#000'); gr.addColorStop(1 - cl(f / L, 0, .5), '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
         g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
       }
+      pub();
     };
   }
 
@@ -160,6 +165,15 @@
     dg.append(sz, st); vis.appendChild(dg); box.append(vis, sr); textNode.replaceWith(box); return box;
   };
 
+  // an element's transform = its scroll pose (__pb, the price cards) then the finger tilt (__tl); one write, only on change
+  const setTf = el => { const v = ((el.__pb || '') + ' ' + (el.__tl || '')).trim(); if (v !== el.__tf) { el.__tf = v; el.style.transform = v; } };
+  let tiltBind = null;
+  // the porcelain sheen plays once; when it ends the class goes, so its light layer is dropped again
+  const shine = el => {
+    if (!el.__shn) { el.__shn = 1; el.addEventListener('animationend', e => { if (e.animationName === 'c3m-sheen' && e.target.classList.contains('c3m-glare')) el.classList.remove('c3m-shine'); }); }
+    el.classList.add('c3m-shine');
+  };
+
   /* ---------------- the loop ---------------- */
   let Y = scrollY, VH = innerHeight, raf = 0, on = false;
   const PROF = /[?&]c3mprof/.test(location.search) ? (window.__c3mProf = Object.assign([], { skip: ((location.search.match(/c3mprof=([\d,]+)/) || [])[1] || '').split(',').filter(Boolean).map(Number) })) : null;   // ?c3mprof: time spent per part (testing only)
@@ -195,10 +209,11 @@
     const strands = [];   // every canvas strand, for sizing
 
     // ---- connectors: a short porcelain strand that opens a section, zipping itself together as it scrolls up ----
-    // drawn once; as it rises into view it is drawn in from the top (two transforms, no redraw while scrolling)
+    // drawn once; as it rises into view it is uncovered from the top down while it fades in (a clip on a 44px box, no
+    // redraw while scrolling), so a half-shown strand is always the top of the same helix, never a different shape
     const conn = (parent, before, cls) => {
       const w = mk('div', 'c3m-x c3m-con' + (cls ? ' ' + cls : '')); w.setAttribute('aria-hidden', 'true');
-      const inner = mk('i'), cv = mk('canvas'); inner.appendChild(cv); w.appendChild(inner); parent.insertBefore(w, before || null);
+      const inner = mk('i'), cv = mk('img'); inner.appendChild(cv); w.appendChild(inner); parent.insertBefore(w, before || null);
       const st = new Strand(cv, { axis: 'v', amp: 11, pitch: 78, rung: 10, tube: 4.4, bead: 2.9, fade: 16 });
       strands.push(st);
       let top = 0, h = 1, lz = -1;
@@ -206,10 +221,14 @@
         m() { st.size(); st.draw(0, .6, null); top = offTop(w); h = w.offsetHeight || 1; lz = -1; },
         f(y, vh) {
           const t = top - y; if (t > vh + 40 || t + h < -40) return;
-          const z = RM ? 1 : Math.round(ease(cl((vh * .96 - t) / (vh * .45))) * h) / h;
-          if (z !== lz) { lz = z; w.style.transform = z === 1 ? '' : 'translateY(' + ((z - 1) * h).toFixed(1) + 'px)'; inner.style.transform = z === 1 ? '' : 'translateY(' + ((1 - z) * h).toFixed(1) + 'px)'; }   // 2D: no extra layer to keep
+          const z = RM ? 1 : Math.round(ease(cl((vh * .96 - t) / (vh * .45))) * 25) / 25;
+          if (z !== lz) {
+            lz = z;
+            w.style.clipPath = z === 1 ? '' : 'inset(0 0 ' + ((1 - z) * 100).toFixed(0) + '% 0)';
+            w.style.opacity = z === 1 ? '' : Math.min(.99, cl(z * 1.6)).toFixed(2);
+          }
         },
-        r() { w.style.transform = inner.style.transform = ''; }
+        r() { w.style.clipPath = w.style.opacity = ''; lz = -1; }
       });
     };
     const state = $('.c3-state'); if (state) conn(state, state.firstChild, 'c3m-con-top');
@@ -254,7 +273,9 @@
     const cards = $$('.c3-card', grid), n = cards.length; if (n < 2) return;
     html.classList.add('c3m-deck');
     const caps = cards.map(c => $('.c3-cap', c));
-    const shades = cards.map((c, i) => { const s = mk('span', 'c3m-x c3m-shade'); s.setAttribute('aria-hidden', 'true'); c.appendChild(s); c.style.zIndex = 40 - i; return s; });
+    // the <a> itself never moves (it is what scroll-snap aims at); everything inside it moves as one inner wrapper
+    const cws = cards.map(c => { const w = mk('span', 'c3m-cw'); w.append(...c.childNodes); c.appendChild(w); return w; });
+    const shades = cards.map((c, i) => { const s = mk('span', 'c3m-x c3m-shade'); s.setAttribute('aria-hidden', 'true'); cws[i].appendChild(s); c.style.zIndex = 40 - i; return s; });
     const bar = mk('div', 'c3m-x c3m-deckbar',
       '<span class="c3m-count" aria-live="polite"><b>01</b> / ' + String(n).padStart(2, '0') + '</span><canvas aria-hidden="true"></canvas>' +
       '<button type="button" class="c3m-arw" data-d="-1" aria-label="Previous demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
@@ -264,7 +285,8 @@
     let E2 = 0;
     const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14, key: () => E2.toFixed(2) });
     strands.push(st);
-    let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, entered = 0;
+    let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, entered = 0, live = false;
+    const setLive = v => { if (v !== live) { live = v; grid.classList.toggle('c3m-live', v); } };
     const last = cards.map(() => ({ t: '', o: -1, c: -1, s: -1 }));
     const RIM = 21;
     grid.addEventListener('scroll', () => { sl = grid.scrollLeft; queue(); }, { passive: true });
@@ -280,9 +302,11 @@
       if (d > .5) { e.preventDefault(); grid.scrollTo({ left: i * step, behavior: 'smooth' }); }
     });
     mods.push({
-      m() { pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); sl = grid.scrollLeft; st.size(); },
+      m() { if (grid.scrollTop) grid.scrollTop = 0; pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); sl = grid.scrollLeft; st.size(); },
       f(y, vh) {
-        const t = top - y; if (t > vh + 60 || t + h < -60) return;
+        const t = top - y;
+        setLive(!(t > vh * 2 || t + h < -vh));   // GPU layers for the cards only while the deck is about a screen away
+        if (t > vh + 60 || t + h < -60) return;
         const e = ease(cl((vh - t - 30) / (vh * .5)));
         if (e >= 1) entered = 1;
         const E = entered ? 1 : e; E2 = E;
@@ -301,9 +325,9 @@
           }
           o = Math.round(o * 100) / 100;
           if (o === 0 && L.o === 0) continue;   // out of the stack and already hidden: nothing to move
-          const tf = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
-          if (tf !== L.t) { L.t = tf; cards[i].style.transform = tf; }
-          if (o !== L.o) { L.o = o; cards[i].style.opacity = o; }
+          const tf = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
+          if (tf !== L.t) { L.t = tf; cws[i].style.transform = tf; }
+          if (o !== L.o) { L.o = o; cws[i].style.opacity = o; }
           sh = Math.round(sh * 100) / 100; if (sh !== L.s) { L.s = sh; shades[i].style.opacity = sh; }
           co = Math.round(co * 100) / 100; if (co !== L.c) { L.c = co; if (caps[i]) caps[i].style.opacity = co; }
         }
@@ -312,7 +336,7 @@
         const L = st.L();
         st.draw(0, sl * .018, U => cl(((p * .92 + .08) * E * (L + 30) - U) / 30));
       },
-      r() { cards.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); }
+      r() { cws.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); setLive(false); }
     });
   }
 
@@ -323,14 +347,14 @@
     const ol = $('.c3-steps'); if (!ol) return;
     const lis = $$('li', ol); if (!lis.length) return;
     html.classList.add('c3m-how');
-    const sp = mk('div', 'c3m-x c3m-spine', '<canvas class="c3m-sp0"></canvas><div class="c3m-zip"><div class="c3m-zipi"><canvas class="c3m-sp1"></canvas></div></div><i class="c3m-head"></i>');
+    const sp = mk('div', 'c3m-x c3m-spine', '<img class="c3m-sp0"><div class="c3m-zip"><div class="c3m-zipi"><img class="c3m-sp1"></div></div><i class="c3m-head"></i>');
     sp.setAttribute('aria-hidden', 'true'); ol.prepend(sp);
     const o = { axis: 'v', amp: 14, pitch: 132, rung: 13, tube: 5.2, bead: 3.3, fade: 34, rw: 1.6 };
     const s0 = new Strand($('.c3m-sp0', sp), Object.assign({}, o, { spread: 0 })), s1 = new Strand($('.c3m-sp1', sp), o);
     strands.push(s0, s1);
     const zip = $('.c3m-zip', sp), zipi = $('.c3m-zipi', sp), head = $('.c3m-head', sp);
     const dots = lis.map(() => { const d = mk('i', 'c3m-dot'); sp.appendChild(d); return d; });
-    let wTop = 0, wH = 1, lt = [], onS = lis.map(() => null), lz = -1;
+    let wTop = 0, wH = 1, lt = [], onS = lis.map(() => null), lz = -1, live = false;
     mods.push({
       m() {
         s0.size(); s1.size(); wTop = offTop(sp); wH = sp.offsetHeight || 1;
@@ -339,12 +363,13 @@
         s0.draw(0, .5, () => 0); s1.draw(0, .5, null); lz = -1;
       },
       f(y, vh) {
+        const lv = !(y + vh * 2 < wTop || y > wTop + wH + vh); if (lv !== live) { live = lv; sp.classList.toggle('c3m-live', lv); }   // GPU layers only near the screen
         if (y + vh < wTop - 40 || y > wTop + wH + 40) return;
         const zl = Math.round(cl(y + vh * .6 - wTop, 0, wH));
         if (zl !== lz) {
           lz = zl;
-          zip.style.transform = 'translate3d(0,' + (zl - wH) + 'px,0)'; zipi.style.transform = 'translate3d(0,' + (wH - zl) + 'px,0)';
-          head.style.transform = 'translate3d(0,' + zl + 'px,0)';
+          zip.style.transform = 'translateY(' + (zl - wH) + 'px)'; zipi.style.transform = 'translateY(' + (wH - zl) + 'px)';
+          head.style.transform = 'translateY(' + zl + 'px)';
           head.style.opacity = zl <= 0 || zl >= wH ? 0 : 1;
         }
         lis.forEach((li, i) => {
@@ -372,7 +397,8 @@
       if (od) whenIn(p, () => od.classList.add('c3m-go'));
     });
     const TOP = 74, STEP = 12;
-    let N = [], H = [], last = pks.map(() => ({ s: -1, r: -1, o: -1 })), landed = pks.map(() => false), gap = 22;
+    let N = [], H = [], last = pks.map(() => ({ b: null, o: -1 })), landed = pks.map(() => false), gap = 22, live = false;
+    const setLive = v => { if (v !== live) { live = v; box.classList.toggle('c3m-live', v); } };
     mods.push({
       m() {
         html.classList.add('c3m-meas');
@@ -381,6 +407,7 @@
         html.classList.remove('c3m-meas');
       },
       f(y, vh) {
+        setLive(!(y + vh * 2 < N[0] || y > N[N.length - 1] + H[H.length - 1] + vh * 2));
         if (y + vh < N[0] - 40 || y > N[N.length - 1] + H[H.length - 1] + vh) return;
         const c = pks.map((p, i) => {
           if (i === pks.length - 1) return 0;
@@ -393,13 +420,14 @@
           const s = Math.round((1 - .055 * cover) * 1e4) / 1e4;
           const rin = cl((t - vh * .5) / (vh * .5)), r = Math.round(rin * 3 * (i % 2 ? -1 : 1) * 100) / 100;
           const o = Math.round(cl(cover * .2, 0, .32) * 100) / 100;
-          if (s !== L.s) { L.s = s; p.style.scale = s; }
-          if (r !== L.r) { L.r = r; p.style.rotate = r + 'deg'; }
+          // one transform (rotate only while it is still settling in), composed with the finger tilt if there is one
+          const b = (r ? 'rotate(' + r + 'deg) ' : '') + (s !== 1 ? 'scale(' + s + ')' : '');
+          if (b !== L.b) { L.b = b; p.__pb = b; setTf(p); }
           if (o !== L.o) { L.o = o; p.__sh.style.opacity = o; }
-          if (!landed[i] && t <= TOP + i * STEP + 2) { landed[i] = true; p.classList.add('c3m-shine'); }
+          if (!landed[i] && t <= TOP + i * STEP + 2) { landed[i] = true; shine(p); }
         });
       },
-      r() { pks.forEach(p => { p.style.scale = ''; p.style.rotate = ''; p.__sh.style.opacity = ''; }); last.forEach(L => { L.s = L.r = L.o = -1; }); }
+      r() { pks.forEach(p => { p.__pb = ''; setTf(p); p.__sh.style.opacity = ''; }); last.forEach(L => { L.b = null; L.o = -1; }); setLive(false); }
     });
 
     // the Care Plan: a ticket, torn along a perforation, with a stamp
@@ -418,7 +446,7 @@
         care.classList.add('c3m-tilt');
         const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); care.appendChild(gl);
         mods.push({ m() { care.style.setProperty('--py', (perf.offsetTop + .75) + 'px'); } });
-        whenIn(care, () => setTimeout(() => care.classList.add('c3m-shine'), 500));
+        whenIn(care, () => setTimeout(() => shine(care), 500));
       }
     }
     whenIn($('.c3-guar'));
@@ -431,14 +459,14 @@
     const tn = b && [...b.childNodes].find(c => c.nodeType === 3 && /\d/.test(c.textContent));
     const od = tn && odometer(b, tn, .05);
     const prep = () => $$('.rcard', rv).forEach(c => {
-      c.classList.add('c3m-tilt');
+      c.classList.add('c3m-tilt'); if (tiltBind) tiltBind(c);
       if (!$('.c3m-glare', c)) { const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); c.appendChild(gl); }
     });
     prep();
     whenIn(rv, () => {
       prep();   // the live Whop widget may have redrawn the card since
       if (od && od.isConnected) od.classList.add('c3m-go');
-      setTimeout(() => $$('.rcard', rv).forEach(c => c.classList.add('c3m-shine')), 900);
+      setTimeout(() => $$('.rcard', rv).forEach(shine), 900);
     });
   }
 
@@ -446,7 +474,7 @@
   function footer(still, strands) {
     const f = $('footer.zf'), wrap = f && $('.wrap', f); if (!wrap) return;
     const w = mk('div', 'c3m-x c3m-fstrand'); w.setAttribute('aria-hidden', 'true');
-    const cv = mk('canvas'); w.appendChild(cv); wrap.prepend(w);
+    const cv = mk('img'); w.appendChild(cv); wrap.prepend(w);
     // drawn once, a little wider than the screen; scrolling (and a finger) slides it sideways by exactly one turn at most,
     // so it seems to flow endlessly without ever being redrawn
     const PITCH = 120;
@@ -455,7 +483,7 @@
     if (still) { mods.push({ m() { st.size(); st.draw(0, .4, null); } }); return; }
     const mark = mk('div', 'c3m-x c3m-bleed'); mark.setAttribute('aria-hidden', 'true'); f.appendChild(mark);
     whenIn(f);
-    let top = 0, spin = 0, vel = 0, drag = null, lastO = -1, lastX = '', mtop = 0, mh = 150;
+    let top = 0, spin = 0, vel = 0, drag = null, lastO = -1, lastX = '', mtop = 0, mh = 150, live = false;
     w.addEventListener('touchstart', e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, t: performance.now(), h: null }; vel = 0; }, { passive: true });
     w.addEventListener('touchmove', e => {
       if (!drag) return; const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
@@ -469,13 +497,14 @@
     mods.push({
       m() { st.size(); st.draw(0, .4, null); top = offTop(f); mtop = offTop(mark); mh = mark.offsetHeight || 150; lastX = ''; },
       f(y, vh) {
+        const lv = top - y < vh * 2; if (lv !== live) { live = lv; f.classList.toggle('c3m-live', lv); }   // GPU layers only near the screen
         if (top - y > vh + 40) return;
         let more = false;
         if (!drag && Math.abs(vel) > .05) { spin += vel; vel *= .94; more = true; }
-        const off = ((y * .35 + spin) % PITCH + PITCH) % PITCH, tx = 'translate3d(' + (off - PITCH).toFixed(1) + 'px,0,0)';
+        const off = ((y * .35 + spin) % PITCH + PITCH) % PITCH, tx = 'translateX(' + (off - PITCH).toFixed(1) + 'px)';
         if (tx !== lastX) { lastX = tx; cv.style.transform = tx; }
         const p = Math.round(cl((y + vh - mtop) / (mh * .7)) * 100) / 100;
-        if (p !== lastO) { lastO = p; mark.style.transform = 'translate3d(0,' + ((1 - p) * 55).toFixed(1) + '%,0)'; mark.classList.toggle('c3m-up', p > .85); }
+        if (p !== lastO) { lastO = p; mark.style.transform = 'translateY(' + ((1 - p) * 55).toFixed(1) + '%)'; mark.classList.toggle('c3m-up', p > .85); }
         return more;
       },
       r() { mark.style.transform = ''; cv.style.transform = ''; }
@@ -487,28 +516,38 @@
     let cur = null;
     const st = new Map();   // el -> { rx, ry, trx, try, hx, hy, rect, sy }
     const holo = el => { let h = $(':scope > .c3m-holo', el); if (!h) { h = mk('span', 'c3m-x c3m-holo', '<i></i>'); h.setAttribute('aria-hidden', 'true'); el.appendChild(h); } return h.firstChild; };
-    D.addEventListener('touchstart', e => {
-      const el = e.target.closest && e.target.closest('.c3m-tilt'); if (!el) return;
+    // listeners sit on each card (never on the whole document), so a touch anywhere else on the page stays on the
+    // compositor and is never sent to the page's main thread
+    const bound = new WeakSet();
+    tiltBind = el => {
+      if (bound.has(el)) return; bound.add(el);
+      el.addEventListener('touchstart', down, { passive: true });
+      el.addEventListener('touchmove', drag, { passive: true });
+      el.addEventListener('touchend', end, { passive: true }); el.addEventListener('touchcancel', end, { passive: true });
+    };
+    const down = e => {
+      const el = e.currentTarget;
       const r = el.getBoundingClientRect(), t = e.touches[0];
       const s = st.get(el) || { rx: 0, ry: 0, trx: 0, try: 0, glow: holo(el), w: 0, h: 0 };
       s.rect = r; s.sy = scrollY; s.w = r.width; s.h = r.height; st.set(el, s); cur = el; el.classList.add('c3m-touch');
       move(s, t); queue();
-    }, { passive: true });
+    };
     const move = (s, t) => {
       const fx = cl((t.clientX - s.rect.left) / s.w), fy = cl((t.clientY - (s.rect.top - (scrollY - s.sy))) / s.h);
       s.try = (fx - .5) * 9; s.trx = (.5 - fy) * 7;
       s.glow.style.transform = 'translate3d(' + (fx * s.w).toFixed(0) + 'px,' + (fy * s.h).toFixed(0) + 'px,0)';
     };
-    D.addEventListener('touchmove', e => { if (!cur) return; move(st.get(cur), e.touches[0]); queue(); }, { passive: true });
+    const drag = e => { if (!cur || !e.touches[0]) return; move(st.get(cur), e.touches[0]); queue(); };
     const end = () => { if (!cur) return; const s = st.get(cur); s.trx = s.try = 0; cur.classList.remove('c3m-touch'); cur = null; queue(); };
-    D.addEventListener('touchend', end, { passive: true }); D.addEventListener('touchcancel', end, { passive: true });
+    $$('.c3m-tilt').forEach(tiltBind);
     mods.push({
       f() {
         let more = false;
         st.forEach((s, el) => {
           const k = .2; s.rx += (s.trx - s.rx) * k; s.ry += (s.try - s.ry) * k;
           if (Math.abs(s.rx - s.trx) < .01 && Math.abs(s.ry - s.try) < .01) { s.rx = s.trx; s.ry = s.try; } else more = true;
-          el.style.transform = (s.rx || s.ry) ? 'perspective(900px) rotateX(' + s.rx.toFixed(2) + 'deg) rotateY(' + s.ry.toFixed(2) + 'deg)' : '';
+          el.__tl = (s.rx || s.ry) ? 'perspective(900px) rotateX(' + s.rx.toFixed(2) + 'deg) rotateY(' + s.ry.toFixed(2) + 'deg)' : '';
+          setTf(el);
           if (!more && !s.rx && !s.ry && el !== cur) st.delete(el);
         });
         return more;
