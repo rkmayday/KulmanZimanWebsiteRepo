@@ -221,7 +221,7 @@ export function start(X) {
   let gHero, gRise, gBit;
   const mkGeo = () => {
     const base = shape();
-    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
+    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }, KF.hero.ext ? { ext: KF.hero.ext } : null, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
     gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }, KF.rise.ext ? { ext: KF.rise.ext } : null));
     gBit = helixGeometry(Object.assign({}, base, KF.bitShape, { turns: KF.bitTurns, segTurn: low ? 56 : 96, segR: low ? 14 : 16, capSeg: low ? 4 : 6, rungLenSeg: low ? 2 : 3 }));
   };
@@ -376,7 +376,8 @@ export function start(X) {
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
     H1.scale.setScalar(P.R);
     const inner = H1.userData.inner;
-    inner.rotation.y = P.ph + t * idle + P.spin * s + g * GLIDE_SPIN;
+    // spinX: a last extra turn as it leaves (Garri's top-right end turns to lie level, pointing right, before it goes)
+    inner.rotation.y = P.ph + t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN;
     inner.position.y = uTop / (P.R * Math.cos(tl)) - gHero.userData.len / 2;
   }
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at

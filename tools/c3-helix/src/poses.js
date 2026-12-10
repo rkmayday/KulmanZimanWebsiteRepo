@@ -4,7 +4,7 @@
    x from the screen centre to the right, y from the screen centre DOWN (like CSS); angles in degrees. */
 export const KF = {
   shape: {
-    pitch: 4.0, gap: 3.13, a: .24, b: .12, sq: 2.3, roll: .06, bev: .4, crease: .08,
+    pitch: 4.0, gap: 3.13, a: .24, b: .17, sq: 2.3, roll: .06, bev: .4, crease: .08,
     rungTurn: 16, rungPh: .5, rungR: .048, rungTip: .6, margin: .35,
     // like theirs, the two backbones do not stop level: each runs on a little past the rungs at one end (flat cut ends)
     ext: [0, .15, .15, 0],   // (the ending's pieces: none, see bitShape)
@@ -26,17 +26,23 @@ export const KF = {
   // per frame: this pair gave the best silhouette overlap on both screens); ph .35: the phase that best matches their
   // frames a couple of seconds in, on desktop and phone together. ext (shape): .15, so a lone strand end never reads as
   // a loose rod. z (optional): how far in front of the axis plane the hero sits (vh; 0 = on it).
+  // Q1 (v6 r1): refitted from a side view (the old R .46 was ~1.35x Garri's size: their strands were thinner on screen and
+  // their opening showed a slim diagonal with two crossings, ours one big loop). Coordinate descent on silhouette overlap
+  // (hard and blurred), centroid and coverage at every 10% of the act, desktop and phone together, two spin phases each,
+  // from a side-view start (R .35, slide 1.8 vh per vh along the axis, drift .33 vh per vh across it, SPEC 6.3).
   hero: {
-    turns: 2.6, R: 0.46, ang: 46, tilt: 22, spin: 3.75, ph: .35, act: [1.05, 1.22], exitM: .8,
-    u: [[0, 3.2], [0.2, 2.55], [0.4, 1.85], [0.6, 1.2], [0.732, 0.78], [0.854, 0.36], [0.976, 0], [1.098, -0.65], [1.22, -1.2], [1.4, -2.2]],
-    v: [[0, -0.345], [0.2, -0.42], [0.4, -0.53], [0.6, -0.62], [0.8, -0.68], [1, -0.7], [1.2, -0.72], [1.4, -0.75]],
+    turns: 2.6, R: 0.35, ang: 46, tilt: 24, spin: -0.3, ph: 2.58, z: 0.24, act: [1.05, 1.22], exitM: .8,
+    u: [[0, 1.825], [0.2, 1.225], [0.4, 0.985], [0.6, 0.745], [0.8, 0.265], [1, -0.095], [1.2, -0.6902], [1.4, -0.815]],
+    v: [[0, -0.24], [0.2, -0.306], [0.4, -0.3936], [0.6, -0.438], [0.8, -0.504], [1, -0.5844], [1.2, -0.7536], [1.4, -0.702]],
   },
   // Act 2: straight up through the screen at a constant speed, axis vertical at the centre, one turn and a bit per act.
   // Its top leans a little towards the camera (lean, deg), so its top end runs up faster than its bottom end (theirs:
   // 1.99 against 1.75 px per px of scroll). in0: how far below the screen its top sits at p 0, out1: how far above the
   // screen its bottom sits at p 1 (vh).
   // ext: its two backbones stop further apart than the hero's (Garri: one strand's end runs on well past the other's)
-  rise: { turns: 1.9, R: .287, spinAct: 1.15, ph: 3.5, lean: 8.9, in0: .06, out1: .046, ext: [0, .85, .85, 0] },
+  // Q1: ext back to .15 (the .85 run-on entered and left as a lone stick); out1M: the phone's own exit (Garri's phone rise
+  // leaves a little later than the desktop crop alone gives)
+  rise: { turns: 1.9, R: .287, spinAct: 1.15, ph: 3.5, lean: 8.9, in0: .06, out1: .046, out1M: -.05, ext: [0, .15, .15, 0] },
   // Act 3, the ending: six still pieces around the last call to action. [inner end x, y (vh from the centre), direction
   // out (deg, 0 = right, 90 = up), lean (deg, + = the outer end towards the camera), turn (rad), depth (vh)].
   // Garri's spokes (SPEC 7): inner ends at (.35,.35) (.50,.20) (.62,.30) (.38,.55) (.50,.65) (.62,.50) of the screen
@@ -44,12 +50,19 @@ export const KF = {
   // backbones as thick as the big helix's. A phone sees the middle of the same ring (one scene, cropped: SPEC 2).
   // Round 3: thinner pieces (bitR .085, 2.8 turns), no strand run-ons (ext 0), re-fitted piece by piece to their frame on
   // both screens, with at least .03 vh between any two pieces.
-  bitTurns: 2.8, bitR: .085, lift: .06,
-  bitShape: { a: .24, b: .13, taper: .9, taperMin: .97, margin: 1.1, ext: [0, 0, 0, 0] },
+  // Q1 (v6 r1): Garri's pieces are a little bigger than round 3's (half-pitch ~160 px at 1440, diameter ~215 px), so
+  // bitR .11 and 2.3 turns, rungs right up to their flat-cut ends (margin .35, as on the hero); every piece refitted
+  // (position, direction, lean, turn) by coordinate descent on silhouette overlap and coverage, desktop and phone together
+  bitTurns: 2.3, bitR: 0.11, lift: .06,
+  bitShape: { a: .24, b: .13, taper: .9, taperMin: .97, margin: .35, ext: [0, 0, 0, 0] },
   // (fitted to their frame piece by piece: centroid, extent and main direction of each)
   field: [
-    [-.165, -.193, 150, .667, -.1, 0], [.07, -.29, 116, 4, 2.1, 0], [.177, -.19, 29, -1.333, 3.517, 0],
-    [-.2, .015, 209, 8, 4.833, 0], [-.01, .105, 268, 10, 2.117, 0], [.17, .02, -32, .667, 2.95, 0],
+    [-0.1887, -0.193, 150, -11.253, 0.92, 0],
+    [0.045, -0.26, 112.57, -21.864, 1.806, 0],
+    [0.156, -0.19, 29, -6.933, 4.537, 0],
+    [-0.17, -0.015, 209, 3.736, 4.233, 0],
+    [-0.01, 0.105, 268, 4.4, 1.1852, 0],
+    [0.179, 0.02, -28.57, -2.077, 3.97, 0],
   ],
   // the pieces above and below the middle never run behind the headline block (button and email line included)
   fieldPad: .01,
