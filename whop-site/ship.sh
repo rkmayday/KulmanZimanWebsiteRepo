@@ -1,29 +1,39 @@
 #!/bin/bash
-# Makes the deploy zips for version N from a finished build:  bash whop-site/ship.sh N <dist dir> [paths in the site to hold back...]
-# Whop caps each upload at 50 MB, so the site is split in two Whop sites (see deploy.sh):
-#   ziman-sites-vN.zip        deploy.sh + main/  (zimansites.com)
-#   ziman-sites-vN-part2.zip  media/             (the big photo folders listed in MEDIA_PATHS in server/index.js)
-# Both unzip into the same ziman-sites-vN folder. Nothing is compressed or changed: files are only moved.
+# Makes the deploy zip for version N from a finished build:  bash whop-site/ship.sh N <dist dir> [paths in the site to hold back...]
+# Whop caps each upload at 50 MB (50 x 1024 x 1024 bytes). Images are NEVER compressed to fit (Ryder, Dec 10): this only leaves out
+# files no page uses, then builds exactly what Whop will upload and prints its size.
 set -e
 N="$1"; DIST="$(cd "$2" && pwd)"; shift 2
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$HERE")"
-OUT="$REPO/ship-tmp/ziman-sites-v$N"; rm -rf "$REPO/ship-tmp"; mkdir -p "$OUT/main" "$OUT/media"
-cp "$HERE/deploy.sh" "$OUT/"
-cp -R "$HERE"/{server,vite.config.js,README.md,wrangler.jsonc,package-lock.json,package.json} "$OUT/main/"
-cp -R "$HERE"/media/{server,vite.config.js,wrangler.jsonc,package-lock.json,package.json} "$OUT/media/"
-cp -R "$DIST" "$OUT/main/site"
-S="$OUT/main/site"
+OUT="$REPO/ship-tmp/ziman-sites-v$N"; rm -rf "$REPO/ship-tmp"; mkdir -p "$OUT"
+cp -R "$HERE"/{server,vite.config.js,README.md,wrangler.jsonc,package-lock.json,package.json,deploy.sh} "$OUT/"
+cp -R "$DIST" "$OUT/site"
+S="$OUT/site"
 rm -f "$S/_redirects" "$S/vercel.json"
 rm -f "$S"/newsamples/{aurel,afterglow,synthra,ironpath,deduction}.html "$S"/newsamples/ember-roast*.html   # unlinked duplicates of /samples/ demos
 for p in "$@"; do rm -rf "$S"/$p; done                                                                     # held back (not ready)
-for p in $(grep -o "MEDIA_PATHS = \[.*\]" "$HERE/server/index.js" | grep -o "'/[^']*'" | tr -d "'"); do
-  [ -e "$S$p" ] || continue
-  mkdir -p "$OUT/media/site$(dirname "$p")"; mv "$S${p%/}" "$OUT/media/site${p%/}"
-done
-cd "$REPO/ship-tmp"
-rm -f "$REPO"/ziman-sites-v*.zip
-zip -qr9 "$REPO/ziman-sites-v$N.zip" "ziman-sites-v$N/deploy.sh" "ziman-sites-v$N/main"
-zip -qr9 "$REPO/ziman-sites-v$N-part2.zip" "ziman-sites-v$N/media"
-for z in "$REPO/ziman-sites-v$N.zip" "$REPO/ziman-sites-v$N-part2.zip"; do
-  mb=$(( $(wc -c < "$z") / 1048576 )); echo "$(basename "$z"): $mb MB"; [ $mb -lt 45 ] || echo "  WARNING: over 45 MB, move another folder into MEDIA_PATHS (server/index.js)"
-done
+# leave out unused files: images in assets/u2/demos no page names, and old share images (every name is written out in full there,
+# none is built from pieces, so "not named anywhere" really means unused)
+python3 - "$S" "$HERE/server/index.js" <<'PY'
+import os, sys
+S = sys.argv[1]; refs = open(sys.argv[2]).read()
+for r, ds, fs in os.walk(S):
+    for f in fs:
+        if f.rsplit('.', 1)[-1] in ('html', 'js', 'css', 'json', 'xml', 'txt', 'svg', 'webmanifest'):
+            refs += open(os.path.join(r, f), errors='ignore').read()
+gone = []; size = 0
+cands = [os.path.join('assets/u2/demos', f) for f in os.listdir(os.path.join(S, 'assets/u2/demos'))] if os.path.isdir(os.path.join(S, 'assets/u2/demos')) else []
+cands += ['assets/og-update.jpg', 'assets/og-kz.jpg', 'assets/c1/f46-plate-1600.webp']
+for p in cands:
+    full = os.path.join(S, p)
+    if os.path.exists(full) and os.path.basename(p) not in refs:
+        size += os.path.getsize(full); os.remove(full); gone.append(p)
+print(f'left out {len(gone)} unused files ({size/1048576:.2f} MB)')
+PY
+# build exactly what Whop uploads and check its size
+(cd "$OUT" && npm install --silent >/dev/null 2>&1 && npx vite build >/dev/null 2>&1)
+B=$(wc -c < "$OUT/dist/whop-build.zip"); echo "Whop upload size: $(python3 -c "print(round($B/1048576,2))") MB (limit 50)"
+[ "$B" -lt 52428800 ] || echo "  WARNING: OVER WHOP'S LIMIT"
+rm -rf "$OUT/node_modules" "$OUT/dist"
+cd "$REPO/ship-tmp" && rm -f "$REPO"/ziman-sites-v*.zip && zip -qr9 "$REPO/ziman-sites-v$N.zip" "ziman-sites-v$N"
+echo "ziman-sites-v$N.zip: $(( $(wc -c < "$REPO/ziman-sites-v$N.zip") / 1048576 )) MB"

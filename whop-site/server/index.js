@@ -14,19 +14,6 @@ const GONE = new Set(['/bgcoverage/ryder-ziman', '/jlpress/ryder-ziman-5', '/get
 
 const FORWARD_OLD_DOMAIN = true;
 
-// Whop caps each upload at 50 MB, so the biggest photo folders live on a second Whop site (the media site) and this worker
-// fetches them from there: visitors see the same addresses and the same files. deploy.sh fills in the media site's address.
-const MEDIA_ORIGIN = 'https://zimansites-media.whop.site'; // set by deploy.sh
-const MEDIA_PATHS = ['/newsamples/img/', '/preview/madeconstruction-img/'];
-async function media(request, url) {
-  const headers = new Headers();
-  for (const h of ['accept', 'range', 'if-none-match', 'if-modified-since']) { const v = request.headers.get(h); if (v) headers.set(h, v); }
-  const res = await fetch(MEDIA_ORIGIN + url.pathname + url.search, { method: request.method === 'HEAD' ? 'HEAD' : 'GET', headers, cf: { cacheEverything: true, cacheTtl: 86400 } });
-  const r = new Response(res.body, res);
-  r.headers.delete('x-robots-tag');
-  return r;
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -37,7 +24,6 @@ export default {
     if (url.hostname === 'www.zimansites.com') return Response.redirect('https://zimansites.com' + path + url.search, 301);
     // photo 4 was taken down (Nov 28): its old page and image answer 410 Gone so Google drops them
     if (GONE.has(path)) return new Response('Gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' } });
-    if (MEDIA_PATHS.some(p => path.startsWith(p))) return media(request, url);
     if (REDIRECTS[path]) return Response.redirect(new URL(REDIRECTS[path] + url.search, url), 301);
     if (path.length > 1 && path.endsWith('/')) return Response.redirect(new URL(path.slice(0, -1) + url.search, url), 301);
     // Google Search Console ownership check (HTML-file method): answer /google<id>.html with the content Google expects
