@@ -121,6 +121,10 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-open .c2-under{margin-top:12px}
   .c2-open .c2-acts{margin-top:14px;gap:10px}
 }
+/* desktop without the scroll scene (touch or reduced motion): on screens wider than 1.67:1 the band's top edge sits just under the
+   demo's small labels, as in zs-c2.js jy() */
+@media (min-width:1101px) and (min-aspect-ratio:1671/1000){body.c2 .c2-open .c2-fimg{transform:translate3d(0,16%,0)}}
+@media (min-width:1101px) and (min-aspect-ratio:2/1){body.c2 .c2-open .c2-fimg{transform:translate3d(0,12%,0)}}
 /* tablets: the desktop stop composition, in flow */
 @media (min-width:768px) and (max-width:1100px){
   .c2-open{padding:calc(var(--navh) + 36px) 0 16px}
@@ -128,9 +132,9 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-hud-r{display:block;position:absolute;right:40px;top:0}
   body.c2 .c2-h1{font-size:clamp(56px,7.4vw,76px);line-height:1.04}
   .c2-h1 .c2-l2{align-self:flex-end}
-  .c2-open .c2-film{margin:22px -40px;border-radius:0;aspect-ratio:10/3}
+  .c2-open .c2-film{margin:22px -40px;border-radius:0;aspect-ratio:7/2}
   .c2-open .c2-film::after{border-radius:0;box-shadow:inset 0 1px 0 var(--c2-line-2),inset 0 -1px 0 var(--c2-line-2)}
-  .c2-open .c2-fimg{object-position:50% 11.5%}
+  .c2-open .c2-fimg{object-position:50% 14.7%}   /* the band shows image y 8% to 54%: the fog word and the demo labels, never its nav or headline */
   .c2-fchip{left:40px}
   .c2-open .c2-under{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-top:22px}
   .c2-open .c2-lede{max-width:24em}
@@ -146,7 +150,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-h1 .c2-l2{right:calc(var(--ox) + 64 * var(--k));top:calc(var(--oy) + 648 * var(--k))}
   .c2-open .c2-film{position:absolute;left:0;top:calc(var(--oy) + 446 * var(--k));width:100%;height:auto;aspect-ratio:16/10;margin:0;border-radius:0;overflow:visible;background:none;transform:translateY(-50%)}
   .c2-open .c2-film::after,.c2-open .c2-film .c2-sh,.c2-fchip{display:none}
-  .c2-open .c2-fimg{transform:translate3d(0,20%,0)}
+  .c2-open .c2-fimg{transform:translate3d(0,20%,0)}   /* Dew Theory's fog word centred on the band; wider screens: zs-c2.js jy() (same numbers below) */
   .c2-open .c2-under{position:absolute;left:calc(var(--ox) + 64 * var(--k));top:calc(var(--oy) + 652 * var(--k));width:max(340px,calc(400 * var(--k)));margin:0}
   .c2-open .c2-lede{font-size:max(15px,calc(18 * var(--k)))}
   .c2-open .c2-acts{margin-top:calc(35 * var(--k))}

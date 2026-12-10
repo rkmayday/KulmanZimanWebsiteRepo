@@ -36,10 +36,11 @@ body.c2 .c2m[hidden]{display:block}
 .c2m-h1{display:flex;flex-direction:column;margin:0;font:800 clamp(30px,10.6vw,46px)/1.04 var(--c2-disp);font-stretch:125%;color:var(--c2-fg)}
 .c2m-l{display:block;position:relative;z-index:2}
 .c2m-l > span{display:block}
-.c2m-win{position:relative;display:block;height:var(--wh);margin:var(--gap) 0;border-radius:18px;overflow:hidden;background:#060b1d;
-  box-shadow:inset 0 0 0 1px var(--c2-line),0 40px 80px -40px rgba(79,114,230,.55);isolation:isolate}
+.c2m-win{position:relative;display:block;height:var(--wh);margin:var(--gap) 0;border-radius:18px;overflow:hidden;background:#060b1d;isolation:isolate}
+.c2m-win::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--c2-line);pointer-events:none}
 .c2m-wpar{position:absolute;inset:-6% 0;display:block;will-change:transform}
-.c2m-wimg{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform-origin:50% 40%}
+.c2m-wpar picture{display:block;height:100%}
+.c2m-wimg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform-origin:50% 40%}
 .c2m-sh{position:absolute;left:0;right:0;height:50.5%;background:var(--c2-ink);z-index:2}
 .c2m-sh-t{top:0}.c2m-sh-b{bottom:0}
 .c2m-crack{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:3;border-radius:2px;
@@ -58,7 +59,10 @@ body.c2 .c2m[hidden]{display:block}
   .c2m-open .c2m-l1{transform:translate3d(0,calc(var(--wh) / 2 + var(--gap)),0)}
   .c2m-open .c2m-l2{transform:translate3d(0,calc(var(--wh) / -2 - var(--gap)),0)}
   .c2m-open .c2m-wimg{transform:scale(1.16)}
+  .c2m-open .c2m-win{background:var(--c2-ink)}
   .c2m-open .c2m-chip{transform:translate3d(0,-14px,0);visibility:hidden}
+  .c2m-open .c2m-win::after{opacity:0}
+  html:not(.loading) .c2m-open .c2m-win::after{animation:c2m-fade .5s ease 1.2s both}
   html:not(.loading) .c2m-open .c2m-crack{animation:c2m-crack 1.5s var(--e-out) .1s both}
   html:not(.loading) .c2m-open .c2m-sh-t{animation:c2m-shu 1.05s var(--e-io) .62s both}
   html:not(.loading) .c2m-open .c2m-sh-b{animation:c2m-shd 1.05s var(--e-io) .62s both}
@@ -129,9 +133,9 @@ body.c2 .c2m[hidden]{display:block}
 .c2m-steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,2.2svh,18px);counter-reset:s}
 .c2m-steps li{counter-increment:s;position:relative}
 .c2m-steps li{transition:transform .45s var(--e-sp)}
-.c2m-steps b{display:flex;align-items:baseline;gap:8px;font:700 16px/1.25 var(--c2-disp);font-stretch:125%;color:#6f7ca6;transition:color .3s}
-.c2m-steps b::before{content:"0" counter(s);font:500 11px/1 var(--m);letter-spacing:.08em!important;color:#6f7ca6;transition:color .3s}
-.c2m-steps span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:#6f7ca6;transition:color .3s}
+.c2m-steps b{display:flex;align-items:baseline;gap:8px;font:700 16px/1.25 var(--c2-disp);font-stretch:125%;color:#6f7ca6}
+.c2m-steps b::before{content:"0" counter(s);font:500 11px/1 var(--m);letter-spacing:.08em!important;color:#6f7ca6}
+.c2m-steps span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:#6f7ca6}
 .c2m-steps li.on{transform:translate3d(4px,0,0)}
 .c2m-steps li.on b{color:#fff}
 .c2m-steps li.on b::before{color:var(--c2-lb)}
@@ -146,7 +150,6 @@ body.c2 .c2m[hidden]{display:block}
 html:not(.c2-js) .c2m-strip,.c2m-build:is([data-step="2"],[data-step="3"],[data-step="4"]) .c2m-strip{opacity:1;transform:none}
 .c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i{animation:c2m-rip 2.6s var(--e-out) infinite}
 .c2m-build:is([data-step="3"],[data-step="4"]) .c2m-rip i + i{animation-delay:1.3s}
-.c2m-build:is([data-step="3"],[data-step="4"]) .c2m-strip[data-s="1"] img{animation:c2m-float 3.2s ease-in-out infinite}
 .c2m-build[data-step="4"] .c2m-live{transform:none}
 .c2m-build[data-step="4"] .c2m-phone::after{opacity:1}
 /* press and hold: the strips pull apart so you can see the layers */
@@ -158,7 +161,6 @@ html:not(.c2-js) .c2m-strip,.c2m-build:is([data-step="2"],[data-step="3"],[data-
 .c2m-build.c2m-apart .c2m-strip[data-s="2"]{transform:translate3d(-5%,9%,0) rotate(-2deg);opacity:.9}
 @keyframes c2m-blink{0%{opacity:1}50%{opacity:0}}
 @keyframes c2m-rip{0%{opacity:0;transform:scale(.2)}15%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
-@keyframes c2m-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4px,0)}}
 
 /* ---------- 02 packages: a page stepper, a wallet of three passes, each printing its build ticket ---------- */
 .c2m-pk{padding-top:64px}
@@ -243,16 +245,16 @@ html:not(.c2-js) .c2m-pass{position:relative}
 .c2m-ixl{list-style:none;margin:0;padding:0}
 .c2m-ixa{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-areas:"n b" ". i";align-items:baseline;column-gap:6px;min-height:60px;padding:10px 0;
   border-bottom:1px solid var(--c2-line);color:var(--c2-fg-2);text-decoration:none}
-.c2m-ixn{grid-area:n;color:var(--c2-fg-3);transition:color .25s}
+.c2m-ixn{grid-area:n;color:var(--c2-fg-3)}
 .c2m-ixa b{grid-area:b;display:block;font:700 clamp(19px,5.6vw,24px)/1.15 var(--c2-disp);font-stretch:125%;color:var(--c2-fg-3);
-  transform-origin:0 50%;transition:color .25s,transform .45s var(--e-sp)}
+  transform-origin:0 50%;transition:transform .45s var(--e-sp)}
 .c2m-ixi{grid-area:i;font-size:13px;color:var(--c2-fg-3)}
 .c2m-ixa.on b{color:#fff;transform:translate3d(6px,0,0)}
 .c2m-ixa.on .c2m-ixn{color:var(--c2-lb)}
 .c2m-slotc{position:relative}
 .c2m-slot{position:sticky;top:calc(50svh + var(--nav) / 2 - clamp(92px,28vw,128px) * .851);width:100%;aspect-ratio:360/613;border-radius:14px;overflow:hidden;
   background:var(--c2-ink-2);box-shadow:inset 0 0 0 1px var(--c2-line-2),0 24px 50px -20px rgba(42,79,196,.7)}
-.c2m-si{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.c2m-si{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;will-change:opacity}
 .c2m-si.on{opacity:1}
 .c2m-si:not([src]){visibility:hidden}
 .c2m-sn{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 6px;border-radius:8px;background:rgba(3,5,12,.82);color:var(--c2-lb2)!important;
@@ -346,7 +348,7 @@ html:not(.c2-js) .c2m-fin .c2m-l{transform:none}
   .c2m-pass{transition:opacity .3s}
   .c2m-rc{transform:none!important;transition:none}
   .c2m-odc{transition:none}
-  .c2m-ixa b{transition:color .25s}
+  .c2m-ixa b{transition:none}
   .c2m-ixa.on b{transform:none}
   .c2m-cin{transform:none!important}
   .c2m-dock{transition:opacity .3s;opacity:0;transform:none;visibility:hidden}
