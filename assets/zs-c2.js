@@ -94,10 +94,11 @@
     }
   });
 
-  // P2 Premium: Joule's pages stand up as the grid arrives
+  // P2 Premium: Joule's pages stand up as the grid arrives (flat, so razor sharp, by the time the first row is in:
+  // any 3D transform makes Chrome raster the tiles at low resolution, so the tilt ends early)
   scene('.c2-stand', {
     lo: -1.2, hi: 0,
-    render(u) { const e = out3(clamp((1 + u) / 0.7)); tf(this.el, e >= 1 ? 'none' : `perspective(1600px) rotateX(${(14 * (1 - e)).toFixed(3)}deg) scale(${(0.94 + 0.06 * e).toFixed(4)})`); }
+    render(u) { const e = out3(clamp((1 + u) / 0.4)); tf(this.el, e >= 1 ? 'none' : `perspective(1600px) rotateX(${(14 * (1 - e)).toFixed(3)}deg) scale(${(0.94 + 0.06 * e).toFixed(4)})`); }
   });
 
   // P3 Professional: GRAIN's four real layers, pulled apart, assemble into the finished hero

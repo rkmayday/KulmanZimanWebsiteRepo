@@ -573,7 +573,7 @@ body.c2 .c2-fin-h{display:flex;flex-direction:column;margin:0;font-family:var(--
    ====================================================================== */
 /* nav: transparent over the opening; when stuck, a solid navy bar (no backdrop blur over the moving scenes) */
 body.c2 .nav{transition:background .3s,box-shadow .3s}
-body.c2 .nav.stuck{background:rgba(3,5,12,.97);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--c2-line)}
+body.c2 .nav.stuck{background:#03050c;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--c2-line)}
 body.c2 .nav ul a{font:500 14px/1 var(--d);color:var(--c2-fg-2);position:relative}
 body.c2 .nav ul a[aria-current=page]{color:var(--c2-fg)}
 body.c2 .nav ul a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:2px;width:16px;height:1px;margin-left:-8px;background:var(--c2-logo)}
