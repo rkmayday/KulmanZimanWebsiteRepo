@@ -386,11 +386,11 @@ def head_tags(meta):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{meta['description']}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}/og-zs.jpg">
+<meta property="og:image" content="{SITE}/og-zs2.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Ziman Sites: custom websites, built to order.">
-<meta name="twitter:image" content="{SITE}/og-zs.jpg">
+<meta name="twitter:image" content="{SITE}/og-zs2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{ICON}">
 <style>{FONTFACE}</style>
@@ -568,7 +568,7 @@ def build(preview=False, theme="royal", out=None):
         t = out_dir / "assets" / name
         shutil.rmtree(t) if t.is_dir() else t.unlink(missing_ok=True)
     if not preview:
-        shutil.copy(ROOT / "assets" / "og-zs.jpg", out_dir / "og-zs.jpg")              # link-preview image
+        shutil.copy(ROOT / "assets" / "og-zs2.jpg", out_dir / "og-zs2.jpg")              # link-preview image
     pages = sorted((SRC / "pages").glob("*.html"))
     for page in pages:
         text = page.read_text()
