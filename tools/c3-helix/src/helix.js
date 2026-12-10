@@ -238,6 +238,17 @@ export function start(X) {
   const FOV = KF.fov, CZ = .5 / Math.tan(FOV * Math.PI / 360);
   const cam = new PerspectiveCamera(FOV, 1, .02, 40); cam.position.set(0, 0, CZ);
   aimKey();
+  // phones and tablets: the ending's pieces are NOT drawn in the fixed canvas. On a touch screen the page scrolls on the
+  // compositor (momentum) while scroll events and rAF come late and in bursts, so anything drawn in a fixed canvas at a
+  // scroll-derived offset trails and snaps against the words: it shakes. The field is still, so this same renderer draws
+  // it once (and again only when the screen's width, the text block or the light changes) and copies it into a canvas
+  // inside the ending's own section (.c3-endf), which the browser scrolls natively: it rides in with the section, then
+  // stays put (CSS sticky) while the section leaves. EP: how far above the section it shows (faded in by the CSS, like
+  // the computer's mask)
+  const ecv = touch && end ? end.querySelector('.c3-endf canvas') : null, ectx = ecv && ecv.getContext('2d');
+  const TE = !!ectx, EP = 80;
+  let fieldKey = '';
+  if (TE) D.documentElement.classList.add('c3-endlive');
 
   // ---------- the post chain (high tier only) ----------
   let composer = null, ao = null, dof = null, dofPass = null, smaa = null, tone = null, outPass = null;
@@ -329,7 +340,7 @@ export function start(X) {
   let envReady = false;
   const useEnv = tex => {
     if (scene.environment) scene.environment.dispose();
-    scene.environment = tex; envReady = true; dirty = true; kick();
+    scene.environment = tex; envReady = true; dirty = true; fieldKey = ''; kick();
   };
   const fallbackEnv = () => { if (!envReady) useEnv(pm.fromScene(new RoomEnvironment(), .04).texture); };
   new HDRLoader().setDataType(HalfFloatType).load(X.env, tex => {
@@ -452,6 +463,32 @@ export function start(X) {
     dof.bokehScale = CFG.dof ? CFG.bokeh * DPR * (heroOn || riseOn ? 1 : CFG.fieldBokeh) : 0;   // the ending's pieces are nearly all in focus
   }
 
+  // the ending's field into the section's own canvas (touch only, see TE): the canvas grows by EP at the top for one
+  // frame (the camera keeps its scale and centre: the same lens over a taller frame, cropped by a view offset), the field
+  // is drawn as it would be with the section at the top of the screen, copied, and everything is put back in the same task
+  function renderField() {
+    const fk = [vw, vh, ET.t.toFixed(4), ET.b.toFixed(4)].join();
+    if (fk === fieldKey) return false;
+    fieldKey = fk;
+    const H = vh + EP, F = vh + 2 * EP;
+    setSize(vw, H);
+    cam.fov = 2 * Math.atan(Math.tan(FOV * Math.PI / 360) * F / vh) * 360 / TAU; cam.aspect = vw / F;
+    cam.setViewOffset(vw, F, 0, 0, vw, H); cam.updateProjectionMatrix();
+    H1.visible = H2.visible = false; bits.visible = true; bits.position.y = 0;
+    lensFor(false, false);
+    if (ao) ao.configuration.intensity = CFG.aoI;
+    if (low) expose(CFG.lowExposure * CFG.lowFieldK); else { scene.environmentIntensity = CFG.envI; key.intensity = CFG.key; }
+    actLight('field');
+    draw(1 / 60);
+    if (ecv.width !== cv.width || ecv.height !== cv.height) { ecv.width = cv.width; ecv.height = cv.height; } else ectx.clearRect(0, 0, ecv.width, ecv.height);
+    ecv.style.height = H + 'px';
+    ectx.drawImage(cv, 0, 0);
+    cam.clearViewOffset(); cam.fov = FOV; cam.aspect = vw / vh; cam.updateProjectionMatrix();
+    setSize(vw, vh);
+    renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
+    return true;
+  }
+
   // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
   const S = { h: 0, i: 0 };
   let raf = 0, last = 0, dirty = true, drawn = false, t = 0, frozen = false, frames = 0, jsMs = 0;
@@ -477,6 +514,7 @@ export function start(X) {
     raf = 0;
     if (frozen || covered || !envReady || (veiled && drawn)) return;
     const t0 = performance.now();
+    if (TE && !FORCE && renderField()) drawn = false;   // (the fixed canvas was cleared; an act on screen is drawn below)
     // (a slow frame still advances the clock by up to 0.1 s, so the idle spin keeps to real time on a slow device)
     const dt = last ? Math.min(.1, (now - last) / 1000) : 1 / 60; last = now;
     const y = scrollY;
@@ -488,7 +526,8 @@ export function start(X) {
     S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
     // the ending's pieces ride in with their own section (offset by its top, until it reaches the top of the screen), so
     // they start a little before it, by as much as they reach above the screen's top
-    let pH = S.h, qI = clamp((S.i - .16) / .68, 0, 1), endOn = y + M.vis > M.end.top - FX * vh;   // the rise moves a little faster than the words
+    // (touch: never here, the section's own canvas has the field, see TE)
+    let pH = S.h, qI = clamp((S.i - .16) / .68, 0, 1), endOn = !TE && y + M.vis > M.end.top - FX * vh;   // the rise moves a little faster than the words
     if (FORCE) {
       pH = FORCE.s != null ? FORCE.s / LACT : FORCE.h != null ? FORCE.h : 9;
       qI = FORCE.q != null ? FORCE.q : -1; endOn = !!FORCE.f;

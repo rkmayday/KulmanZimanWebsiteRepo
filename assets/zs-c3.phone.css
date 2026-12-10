@@ -1,0 +1,160 @@
+/* Ziman Sites, concept 3 "DNA": the PHONE layer (assets/zs-c3.phone.js builds the parts and drives them). Everything is
+   inside a phone-width media query and, for anything that moves, under html.c3m (set by the script only on a phone with
+   motion allowed), so a computer never sees any of it and the page stays complete if the script never runs. */
+@media (min-width: 768px) { .c3m-x { display: none !important; } }
+
+@media (max-width: 767px) {
+  .c3m-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- the strands (canvas) ---------- */
+  .c3m-con { display: block; width: 44px; height: 76px; margin: 0 auto; pointer-events: none; }
+  .c3m-con canvas, .c3m-fstrand canvas { display: block; width: 100%; height: 100%; }
+  .c3-head > .c3m-con { margin-bottom: 2px; }
+  .c3-state > .c3m-con-top { position: absolute; left: 50%; top: 3vh; height: min(92px, 13vh); margin-left: -22px; }
+
+  /* ---------- headings rise out of a mask, labels decode, sub-lines fade up ---------- */
+  html.c3m .c3m-m { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .12em .18em; margin: -.1em -.12em -.18em; }
+  html.c3m .c3m-mi { display: inline-block; transform: translate3d(0, 112%, 0); transition: transform .95s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 80ms + 60ms); }
+  html.c3m .c3m-in .c3m-mi { transform: none; }
+  html.c3m .c3-head .c3-lab { opacity: 0; transition: opacity .25s; }
+  html.c3m .c3-head .c3-lab.c3m-in { opacity: 1; }
+  html.c3m .c3-head .c3-sub, html.c3m .c3-more { opacity: 0; translate: 0 14px; transition: opacity .8s .25s, translate .9s cubic-bezier(.2, .8, .2, 1) .25s; }
+  html.c3m .c3-head .c3-sub.c3m-in, html.c3m .c3-more.c3m-in { opacity: 1; translate: none; }
+
+  /* ---------- statements: each word starts faint and is lit by the scroll (opacity set by the script) ---------- */
+  html.c3m .c3-state .c3m-wd { opacity: .14; }
+
+  /* ---------- Our work: the dealt deck ---------- */
+  html.c3m.c3m-deck .c3-grid { position: relative; margin-top: 30px; padding-top: 16px; padding-bottom: 26px; }
+  html.c3m.c3m-deck .c3-grid::after { content: ""; flex: 0 0 calc(100% - min(74vw, 330px) - 14px); }
+  html.c3m.c3m-deck .c3-card { position: relative; transform-origin: 100% 50%; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  html.c3m.c3m-deck .c3-card picture { box-shadow: 0 0 0 1px var(--c3-line), 0 2px 4px rgba(10, 20, 51, .08), 0 30px 50px -28px rgba(10, 20, 51, .5); }
+  .c3m-shade { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1170 / 1992; border-radius: 18px; background: #0a1433; opacity: 0; pointer-events: none; }
+  .c3m-deckbar { display: flex; align-items: center; gap: 10px; padding: 0 20px; margin-top: 4px; }
+  .c3m-count { flex: none; min-width: 64px; font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; color: var(--c3-lab); font-variant-numeric: tabular-nums; }
+  .c3m-count b { font-weight: 500; color: #0a1433; }
+  .c3m-deckbar canvas { flex: 1 1 auto; min-width: 0; height: 40px; display: block; }
+  .c3m-arw { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #0a1433; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .16), 0 8px 18px -12px rgba(10, 20, 51, .5); cursor: pointer; transition: opacity .25s, background .2s, scale .2s; -webkit-tap-highlight-color: transparent; }
+  .c3m-arw svg { display: block; width: 16px; height: 16px; }
+  .c3m-arw:active { scale: .92; background: #fff; }
+  .c3m-arw:disabled { opacity: .35; cursor: default; }
+  html.c3m.c3m-deck .c3-more { margin-top: 22px; }
+
+  /* ---------- How it works: a sticky strand down the left, the steps light up as it zips past ---------- */
+  html.c3m.c3m-how .c3-steps { position: relative; justify-items: stretch; text-align: left; padding-left: 62px; margin-top: 40px; }
+  html.c3m.c3m-how .c3-steps li { justify-items: start; }
+  html.c3m.c3m-how .c3-steps li + li { margin-top: 13vh; }
+  html.c3m.c3m-how .c3-steps li + li::before { display: none; }
+  html.c3m.c3m-how .c3-steps h3, html.c3m.c3m-how .c3-steps p:last-child { text-wrap: pretty; }
+  .c3m-spine { position: absolute; left: 0; top: -14px; bottom: -40px; width: 50px; pointer-events: none; }
+  .c3m-spine canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; max-height: 100%; }
+  html.c3m.c3m-how .c3-steps li > :not(.c3m-spine) { opacity: .2; translate: 18px 0; transition: opacity .6s, translate .8s cubic-bezier(.2, .8, .2, 1); }
+  html.c3m.c3m-how .c3-steps li > h3 { transition-delay: .06s; }
+  html.c3m.c3m-how .c3-steps li > p:last-child { transition-delay: .14s; }
+  html.c3m.c3m-how .c3-steps li.c3m-on > * { opacity: 1; translate: none; }
+  html.c3m.c3m-how .c3-steps .c3-n { color: #0a1433; }
+
+  /* ---------- Pricing: the cards stack as you scroll ---------- */
+  html.c3m.c3m-stack .c3-pks { gap: 22px; align-items: start; }
+  html.c3m.c3m-stack body.c3 .zh-pk { position: sticky; top: calc(74px + var(--k, 0) * 12px); transform-origin: 50% 0; transition: none; }
+  html.c3m.c3m-stack.c3m-meas body.c3 .zh-pk { position: relative; top: 0; }
+  html.c3m.c3m-stack body.c3 .zh-pk.best { box-shadow: 0 0 0 2px #0a1433, 0 34px 60px -28px rgba(10, 20, 51, .6); }
+  .c3m-pshade { position: absolute; inset: 0; border-radius: inherit; background: #0a1433; opacity: 0; pointer-events: none; z-index: 3; }
+  html.c3m body.c3 .zh-pk .amt { font-variant-numeric: tabular-nums; }
+
+  /* rolling numbers */
+  .c3m-od { display: inline-flex; }
+  .c3m-odv { display: inline-flex; align-items: flex-start; }
+  .c3m-dg { position: relative; display: inline-block; height: var(--lh, 1em); overflow: hidden; }
+  .c3m-sz { visibility: hidden; display: block; line-height: var(--lh, 1em); }
+  .c3m-st { position: absolute; left: 0; right: 0; top: 0; display: block; text-align: center; transform: translate3d(0, 0, 0); }
+  .c3m-st i { display: block; font-style: normal; height: var(--lh, 1em); line-height: var(--lh, 1em); }
+  .c3m-go .c3m-st { transform: translate3d(0, calc(var(--n) * -1 * var(--lh, 1em)), 0); transition: transform 1.5s cubic-bezier(.2, .75, .12, 1) var(--d, 0s); }
+
+  /* porcelain sheen: one pass of light across the card when it lands */
+  .c3m-glare { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 4; }
+  .c3m-glare::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 46%; transform: translate3d(-130%, 0, 0) skewX(-16deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(176, 190, 228, .26) 32%, rgba(255, 255, 255, .92) 50%, rgba(176, 190, 228, .22) 68%, rgba(255, 255, 255, 0)); }
+  html.c3m .c3m-shine > .c3m-glare::before { animation: c3m-sheen 1.3s cubic-bezier(.35, .1, .25, 1) both; }
+  @keyframes c3m-sheen { to { transform: translate3d(360%, 0, 0) skewX(-16deg); } }
+
+  /* touch: the card leans toward the finger and a soft light follows it */
+  html.c3m .c3m-tilt { -webkit-tap-highlight-color: transparent; }
+  .c3m-holo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .45s; }
+  .c3m-holo i { position: absolute; left: -130px; top: -130px; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .7), rgba(150, 168, 222, .22) 45%, rgba(150, 168, 222, 0)); }
+  .c3m-touch > .c3m-holo { opacity: 1; transition-duration: .15s; }
+
+  /* the Care Plan: a ticket with a perforation and a stamp */
+  html.c3m .c3-care { position: relative; background: #f6f7f9; box-shadow: none;
+    -webkit-mask: radial-gradient(circle at 0 var(--py, 50%), transparent 11px, #000 11.6px) left / 51% 100% no-repeat, radial-gradient(circle at 100% var(--py, 50%), transparent 11px, #000 11.6px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle at 0 var(--py, 50%), transparent 11px, #000 11.6px) left / 51% 100% no-repeat, radial-gradient(circle at 100% var(--py, 50%), transparent 11px, #000 11.6px) right / 51% 100% no-repeat;
+    translate: 0 40px; rotate: -2.5deg; opacity: 0; transition: translate 1s cubic-bezier(.2, .8, .2, 1), rotate 1s cubic-bezier(.2, .8, .2, 1), opacity .7s; }
+  html.c3m .c3-care.c3m-in { translate: none; rotate: none; opacity: 1; }
+  .c3m-perf { display: block; height: 0; margin: 2px 0; border-top: 1.5px dashed rgba(10, 20, 51, .24); }
+  html.c3m .c3-care-p { justify-content: space-between; align-items: center; }
+  .c3m-stamp { display: block; flex: none; width: 66px; height: 66px; margin: -6px -4px -6px 0; color: #1d3a8f; opacity: 0; scale: 1.9; rotate: -30deg;
+    transition: opacity .25s .7s, scale .5s cubic-bezier(.3, 1.4, .5, 1) .7s, rotate .5s cubic-bezier(.3, 1.4, .5, 1) .7s; }
+  .c3m-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .c3m-stamp text { fill: currentColor; font-family: var(--c3-mono); font-weight: 500; }
+  .c3-care.c3m-in .c3m-stamp, html:not(.c3m) .c3m-stamp { opacity: .9; scale: 1; rotate: -12deg; }
+
+  /* guarantees: three pills that check in one by one */
+  html.c3m body.c3 .c3-guar .zh-guar { flex-direction: column; align-items: center; gap: 10px; }
+  html.c3m body.c3 .c3-guar .zh-guar span { padding: 11px 18px 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px var(--c3-line);
+    opacity: 0; translate: -26px 0; transition: opacity .6s, translate .8s cubic-bezier(.2, .8, .2, 1); }
+  html.c3m body.c3 .c3-guar .zh-guar span::before { scale: 0; transition: scale .45s cubic-bezier(.3, 1.6, .5, 1); }
+  html.c3m body.c3 .c3-guar.c3m-in .zh-guar span { opacity: 1; translate: none; }
+  html.c3m body.c3 .c3-guar.c3m-in .zh-guar span::before { scale: 1; }
+  html.c3m body.c3 .c3-guar .zh-guar span:nth-child(2), html.c3m body.c3 .c3-guar .zh-guar span:nth-child(2)::before { transition-delay: .16s; }
+  html.c3m body.c3 .c3-guar .zh-guar span:nth-child(3), html.c3m body.c3 .c3-guar .zh-guar span:nth-child(3)::before { transition-delay: .32s; }
+  html.c3m body.c3 .c3-guar .zh-guar span::before { transition-delay: .35s; }
+  html.c3m body.c3 .c3-guar .zh-guar span:nth-child(2)::before { transition-delay: .5s; }
+  html.c3m body.c3 .c3-guar .zh-guar span:nth-child(3)::before { transition-delay: .65s; }
+
+  /* ---------- Reviews ---------- */
+  html.c3m body.c3 .rv-score b { --lh: .9em; }
+  html.c3m body.c3 .c3-rv .rstars svg { scale: 0; rotate: -60deg; transition: scale .55s cubic-bezier(.3, 1.6, .5, 1), rotate .55s cubic-bezier(.3, 1.4, .5, 1); }
+  html.c3m body.c3 .c3-rv.c3m-in .rstars svg { scale: 1; rotate: none; }
+  html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(1) { transition-delay: .55s; }
+  html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(2) { transition-delay: .65s; }
+  html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(3) { transition-delay: .75s; }
+  html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(4) { transition-delay: .85s; }
+  html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(5) { transition-delay: .95s; }
+  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(1) { transition-delay: 1.05s; }
+  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(2) { transition-delay: 1.11s; }
+  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(3) { transition-delay: 1.17s; }
+  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(4) { transition-delay: 1.23s; }
+  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(5) { transition-delay: 1.29s; }
+  html.c3m body.c3 .c3-rv .rv-score a { opacity: 0; transition: opacity .6s .9s; }
+  html.c3m body.c3 .c3-rv.c3m-in .rv-score a { opacity: 1; }
+  html.c3m body.c3 .c3-rv .rcard { position: relative; opacity: 0; translate: 70px 34px; rotate: 5deg; transition: opacity .7s .55s, translate 1.1s cubic-bezier(.2, .8, .2, 1) .55s, rotate 1.1s cubic-bezier(.2, .8, .2, 1) .55s; }
+  html.c3m body.c3 .c3-rv.c3m-in .rcard { opacity: 1; translate: none; rotate: none; }
+  html.c3m body.c3 .c3-rv .c3m-qw { opacity: .12; transition: opacity .5s calc(1s + var(--i, 0) * 60ms); }
+  html.c3m body.c3 .c3-rv.c3m-in .c3m-qw { opacity: 1; }
+
+  /* ---------- Footer: the strand, links that rise, a porcelain ZS rising at the very bottom ---------- */
+  .c3m-fstrand { display: block; height: 54px; margin: -18px calc(-1 * var(--c3-gut)) 26px; touch-action: pan-y; }
+  html.c3m body.c3 footer.zf { overflow: hidden; }
+  html.c3m body.c3 footer.zf .zf-grid > div > *, html.c3m body.c3 footer.zf li, html.c3m body.c3 footer.zf .zf-base > * { opacity: 0; translate: 0 18px; transition: opacity .7s, translate .9s cubic-bezier(.2, .8, .2, 1); }
+  html.c3m body.c3 footer.zf.c3m-in .zf-grid > div > *, html.c3m body.c3 footer.zf.c3m-in li, html.c3m body.c3 footer.zf.c3m-in .zf-base > * { opacity: 1; translate: none; }
+  html.c3m body.c3 footer.zf.c3m-in .zf-grid > div:nth-child(2) > * { transition-delay: .08s; }
+  html.c3m body.c3 footer.zf.c3m-in .zf-grid > div:nth-child(3) > * { transition-delay: .04s; }
+  html.c3m body.c3 footer.zf.c3m-in .zf-grid > div:nth-child(4) > * { transition-delay: .12s; }
+  html.c3m body.c3 footer.zf.c3m-in li:nth-child(2) { transition-delay: .1s; }
+  html.c3m body.c3 footer.zf.c3m-in li:nth-child(3) { transition-delay: .15s; }
+  html.c3m body.c3 footer.zf.c3m-in li:nth-child(4) { transition-delay: .2s; }
+  html.c3m body.c3 footer.zf.c3m-in li:nth-child(5) { transition-delay: .25s; }
+  html.c3m body.c3 footer.zf.c3m-in li:nth-child(6) { transition-delay: .3s; }
+  html.c3m body.c3 footer.zf.c3m-in li:nth-child(7) { transition-delay: .35s; }
+  html.c3m body.c3 footer.zf.c3m-in .zf-base > * { transition-delay: .3s; }
+  .c3m-bleed { position: relative; display: block; width: 74vw; height: 41vw; margin: 34px auto -15vw; overflow: hidden; pointer-events: none;
+    background: linear-gradient(170deg, #ffffff 0%, #f3f4f7 38%, #c3c8d4 100%);
+    -webkit-mask: url(kz-logo.svg) center / contain no-repeat; mask: url(kz-logo.svg) center / contain no-repeat; will-change: transform; }
+  .c3m-bleed::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(130, 148, 205, .45) 40%, rgba(255, 255, 255, 1) 52%, rgba(255, 255, 255, 0)); }
+  .c3m-bleed.c3m-up::before { animation: c3m-sheen 1.6s cubic-bezier(.35, .1, .25, 1) .1s both; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .c3m-glare, .c3m-holo { display: none; }
+}

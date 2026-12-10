@@ -70,6 +70,16 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
   .c3-still-hero { background-image: url(c3/helix-hero-phone.webp); }
   .c3-still-end { background-image: url(c3/helix-field-phone.webp); }
 }
+/* phones and tablets: the ending's field is a canvas INSIDE its section (the helix draws it once, assets/c3/helix), so the
+   browser scrolls it natively and it can never trail the words. It rides in with the section, then stays put (a sticky
+   pin of no height, so it holds until the section has gone) while the footer covers it. It starts 80px above the section
+   and fades in over 160px, like the computer's mask. No script moves it. */
+.c3-endf { display: none; position: absolute; left: 0; right: 0; top: -80px; bottom: 0; z-index: -1; pointer-events: none; overflow: hidden; overflow: clip; }
+.c3-endf > i { display: block; position: sticky; top: -80px; height: 0; }
+.c3-endf canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100vh + 80px); height: calc(100lvh + 80px); }
+.c3-endf::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(#ddddde, rgba(221, 221, 222, 0)); }
+html.c3-endlive .c3-endf { display: block; }
+html.c3-calm .c3-endf, html.zs-no3d .c3-endf { display: none; }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
 .c3-hero { height: 200vh; }

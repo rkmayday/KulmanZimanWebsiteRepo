@@ -1,0 +1,522 @@
+/* Ziman Sites, concept 3 "DNA": the PHONE layer (Dec 10, Ryder: "unless there is dna on the background on mobile view it
+   looks extremely basic"). On phones the live helix only shows in the hero, the "unique" interlude and the ending, so
+   every other section gets its own motion and things to touch, in the same porcelain white + navy world:
+   - a thin porcelain strand (2D canvas, never WebGL) opens each section and zips itself together as you scroll;
+   - the two statements light up word by word; headings rise out of a mask; small labels decode;
+   - Our work is a dealt deck: the next demos fan out behind the front one, swipe through, a strand shows how far;
+   - How it works runs down one sticky strand that zips together, one rung at a time, lighting each step;
+   - the packages stack as you scroll (each one slides over the last), prices roll in, a porcelain sheen crosses each;
+   - the Care Plan is a ticket with a stamp; the guarantees check in one by one;
+   - reviews: the 5.0 rolls in, the stars pop, the (real) review card deals in;
+   - footer: a strand you can spin with a finger, the links rise, a porcelain ZS rises at the very bottom.
+   Phones only (max-width 767px): nothing here runs or shows on a computer. Reduced motion: only still strands, no motion.
+   Performance: one rAF loop fed by passive scroll events; layout is measured only on load and resize (ResizeObserver),
+   never in the frame; the frame writes transforms and opacity only. Separate file so the helix team's zs-c3.js stays theirs. */
+(() => {
+  'use strict';
+  const D = document, html = D.documentElement, body = D.body;
+  if (!body || !body.classList.contains('c3') || !window.matchMedia) return;
+  const PH = matchMedia('(max-width: 767px)');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+  const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const offTop = e => { let t = 0; while (e) { t += e.offsetTop; e = e.offsetParent; } return t; };
+  const mk = (tag, cls, htmlStr) => { const e = D.createElement(tag); if (cls) e.className = cls; if (htmlStr) e.innerHTML = htmlStr; return e; };
+  const TAU = Math.PI * 2;
+
+  /* ---------------- the porcelain strand: a small 2D double helix (sprite beads, two-tone tubes, navy rungs) ---------------- */
+  const sprite = (c0, c1, c2, c3) => {
+    const c = D.createElement('canvas'), s = 64; c.width = c.height = s;
+    const g = c.getContext('2d'), r = g.createRadialGradient(s * .36, s * .3, s * .03, s * .5, s * .5, s * .5);
+    r.addColorStop(0, c0); r.addColorStop(.38, c1); r.addColorStop(.8, c2); r.addColorStop(1, c3);
+    g.fillStyle = r; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - .5, 0, TAU); g.fill(); return c;
+  };
+  let BEAD, NODE;
+  function Strand(cv, o) {
+    const g = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, last = '';
+    this.size = () => {
+      const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+      if (w === W && h === H && d === dpr) return; W = w; H = h; dpr = d;
+      cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr)); last = '';
+    };
+    this.L = () => o.axis === 'h' ? W : H;
+    // u0: where this canvas starts along the strand (px); ph: extra twist (radians); zip(u) 0..1; marks [{u, on}]
+    this.draw = (u0, ph, zip, marks) => {
+      if (!W || !H) return;
+      const key = (u0 | 0) + ':' + ph.toFixed(3) + ':' + (o.key ? o.key() : '');
+      if (key === last) return; last = key;
+      const V = o.axis !== 'h', L = V ? H : W, C = (V ? W : H) / 2, A = o.amp, P = o.pitch, step = 4;
+      const X = (u, v) => V ? C + v : u, Y = (u, v) => V ? u : C + v;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      const pb = new Path2D(), pf = new Path2D();    // back and front tube segments
+      const beadsB = [], beadsF = [];
+      for (let s = 0; s < 2; s++) {
+        const sg = s ? -1 : 1;
+        let pu = -1, pv = 0, pz = 0;
+        for (let u = -step; u <= L + step; u += step) {
+          const U = u0 + u, a = ph + U / P * TAU, z = zip ? zip(U) : 1, amp = A * (1 + .7 * (1 - z));
+          const v = sg * amp * Math.sin(a), zz = sg * Math.cos(a);
+          if (pu > -1e8 && u > -step) { const p = (zz + pz) < 0 ? pb : pf; p.moveTo(X(pu, pv), Y(pu, pv)); p.lineTo(X(u, v), Y(u, v)); }
+          pu = u; pv = v; pz = zz;
+        }
+      }
+      // rungs: fixed to the strand (so they travel with the page), drawn half from each side as the zip closes
+      const R = o.rung, rr = new Path2D();
+      for (let U = Math.ceil(u0 / R) * R; U <= u0 + L; U += R) {
+        const u = U - u0, a = ph + U / P * TAU, z = zip ? zip(U) : 1, amp = A * (1 + .7 * (1 - z));
+        const v = amp * Math.sin(a), zz = Math.cos(a);
+        (zz < 0 ? beadsB : beadsF).push(X(u, v), Y(u, v), zz);
+        (-zz < 0 ? beadsB : beadsF).push(X(u, -v), Y(u, -v), -zz);
+        if (z > .02 && Math.abs(v) > 1.2) {
+          const k = z * .5;   // each half reaches the middle at z = 1
+          rr.moveTo(X(u, v), Y(u, v)); rr.lineTo(X(u, v - 2 * v * k), Y(u, v - 2 * v * k));
+          rr.moveTo(X(u, -v), Y(u, -v)); rr.lineTo(X(u, -v + 2 * v * k), Y(u, -v + 2 * v * k));
+        }
+      }
+      const T = o.tube, B = o.bead;
+      const beads = (arr, sh) => { for (let i = 0; i < arr.length; i += 3) { const r = B * (.86 + .14 * arr[i + 2]); g.drawImage(BEAD, arr[i] - r, arr[i + 1] - r, r * 2, r * 2); } };
+      g.strokeStyle = '#b7bccb'; g.lineWidth = T * .86; g.stroke(pb);
+      g.strokeStyle = '#eceef3'; g.lineWidth = T * .5; g.stroke(pb);
+      beads(beadsB);
+      g.strokeStyle = 'rgba(10, 20, 51, .5)'; g.lineWidth = o.rw || 1.4; g.stroke(rr);
+      g.strokeStyle = '#98a0b6'; g.lineWidth = T; g.stroke(pf);
+      g.strokeStyle = '#ffffff'; g.lineWidth = T * .58; g.stroke(pf);
+      beads(beadsF);
+      if (marks) for (const m of marks) {
+        const u = m.u - u0; if (u < -20 || u > L + 20) continue;
+        const x = X(u, 0), y = Y(u, 0), r = 7.5;
+        g.beginPath(); g.arc(x, y, r + 3, 0, TAU); g.fillStyle = 'rgba(221, 221, 222, .9)'; g.fill();
+        if (m.on) { g.drawImage(NODE, x - r, y - r, r * 2, r * 2); g.beginPath(); g.arc(x, y, 2.2, 0, TAU); g.fillStyle = '#fff'; g.fill(); }
+        else { g.beginPath(); g.arc(x, y, r - .75, 0, TAU); g.fillStyle = '#f4f5f8'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(10, 20, 51, .35)'; g.stroke(); }
+      }
+      // soft ends: the strand fades in and out at the canvas's ends
+      if (o.fade) {
+        const f = o.fade, gr = V ? g.createLinearGradient(0, 0, 0, H) : g.createLinearGradient(0, 0, W, 0);
+        gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(cl(f / L, 0, .5), '#000'); gr.addColorStop(1 - cl(f / L, 0, .5), '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+      }
+    };
+  }
+
+  /* ---------------- helpers: word splitting, masked headings, decoding labels, rolling numbers ---------------- */
+  const splitWords = (el, cls) => {
+    const out = [];
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = D.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) f.appendChild(D.createTextNode(p));
+          else { const s = mk('span', cls); s.textContent = p; f.appendChild(s); out.push(s); }
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && c.tagName !== 'A') walk(c);
+      else if (c.nodeType === 1) { c.classList.add(cls); out.push(c); }
+    });
+    walk(el); return out;
+  };
+  const maskWords = h => {
+    let i = 0;
+    [...h.childNodes].forEach(c => {
+      const wrap = node => { const m = mk('span', 'c3m-m'), mi = mk('span', 'c3m-mi'); mi.style.setProperty('--i', i++); mi.appendChild(node); m.appendChild(mi); return m; };
+      if (c.nodeType === 3) {
+        const f = D.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; f.appendChild(/^\s+$/.test(p) ? D.createTextNode(p) : wrap(D.createTextNode(p))); });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1) { const ph = D.createTextNode(''); c.replaceWith(ph); ph.replaceWith(wrap(c)); }
+    });
+  };
+  const GLY = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
+  const decode = el => {
+    if (el.__dec) return; el.__dec = 1;
+    const txt = el.textContent, n = txt.length, t0 = performance.now(), dur = 520 + n * 14;
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', txt);
+    const tick = now => {
+      const k = cl((now - t0) / dur), rev = Math.floor(ease(k) * n);
+      let s = '';
+      for (let i = 0; i < n; i++) { const ch = txt[i]; s += (i < rev || /[\s·/.,]/.test(ch)) ? ch : GLY[(Math.random() * GLY.length) | 0]; }
+      el.textContent = k < 1 ? s : txt;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  // a number that rolls into place, digit by digit (transforms only). The real number stays for screen readers.
+  const odometer = (host, textNode, delay) => {
+    const val = textNode.textContent.trim(); if (!val) return null;
+    const box = mk('span', 'c3m-od'), sr = mk('span', 'c3m-sr'); sr.textContent = val;
+    const vis = mk('span', 'c3m-odv'); vis.setAttribute('aria-hidden', 'true');
+    [...val].forEach((ch, i) => {
+      if (!/\d/.test(ch)) { vis.appendChild(D.createTextNode(ch)); return; }
+      const dg = mk('span', 'c3m-dg'), sz = mk('span', 'c3m-sz'), st = mk('span', 'c3m-st');
+      sz.textContent = ch;
+      let s = ''; for (let k = 0; k < 20; k++) s += '<i>' + (k % 10) + '</i>';
+      st.innerHTML = s; st.style.setProperty('--n', 10 + +ch); st.style.setProperty('--d', (delay + i * .12) + 's');
+      dg.append(sz, st); vis.appendChild(dg);
+    });
+    box.append(vis, sr); textNode.replaceWith(box); return box;
+  };
+
+  /* ---------------- the loop ---------------- */
+  let Y = scrollY, VH = innerHeight, raf = 0, on = false;
+  const mods = [];
+  const frame = () => {
+    raf = 0; if (!on) return; Y = scrollY;
+    let more = false;
+    for (const m of mods) if (m.f && m.f(Y, VH)) more = true;
+    if (more) queue();
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  let mraf = 0;
+  const measure = () => { mraf = 0; if (!on) return; VH = innerHeight; for (const m of mods) m.m && m.m(); Y = scrollY; frame(); };
+  const remeasure = () => { if (!mraf) mraf = requestAnimationFrame(measure); };
+
+  // one IntersectionObserver for everything that plays once when it comes into view
+  const ioCbs = new Map();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const cb = ioCbs.get(e.target); io.unobserve(e.target); ioCbs.delete(e.target);
+    e.target.classList.add('c3m-in'); if (cb) cb(e.target);
+  }), { rootMargin: '0px 0px -14% 0px' }) : null;
+  const whenIn = (el, cb) => { if (!el) return; if (!io || RM) { el.classList.add('c3m-in'); cb && cb(el); return; } ioCbs.set(el, cb); io.observe(el); };
+
+  /* ---------------- build (once, on the first phone-sized view) ---------------- */
+  let built = false;
+  function build() {
+    built = true;
+    BEAD = sprite('#ffffff', '#f5f6f9', '#cfd3dd', '#9aa1b5');
+    NODE = sprite('#5d6fa8', '#1d2d63', '#0a1433', '#050a1c');
+    const main = $('.c3-main'); if (!main) return;
+    const strands = [];   // every canvas strand, for sizing
+
+    // ---- connectors: a short porcelain strand that opens a section, zipping itself together as it scrolls up ----
+    const conn = (parent, before, cls) => {
+      const w = mk('div', 'c3m-x c3m-con' + (cls ? ' ' + cls : '')); w.setAttribute('aria-hidden', 'true');
+      const cv = mk('canvas'); w.appendChild(cv); parent.insertBefore(w, before || null);
+      const st = new Strand(cv, { axis: 'v', amp: 11, pitch: 78, rung: 10, tube: 4.4, bead: 2.9, fade: 16 });
+      strands.push(st);
+      let top = 0, h = 0, zp = -1;
+      mods.push({
+        m() { st.size(); top = offTop(w); h = w.offsetHeight; },
+        f(y, vh) {
+          const t = top - y; if (t > vh + 40 || t + h < -40) return;
+          const L = st.L();
+          zp = RM ? 1 : cl((vh * .96 - t) / (vh * .5));   // zips from top to bottom as it rises from the bottom to half way
+          const zf = RM ? null : (U => cl((zp * (L + 40) - U) / 40));
+          st.draw(0, RM ? .6 : y * .011, zf);
+        }
+      });
+    };
+    const state = $('.c3-state'); if (state) conn(state, state.firstChild, 'c3m-con-top');
+    ['.c3-work', '.c3-price', '.c3-rvw'].forEach(s => { const hd = $(s + ' > .c3-head'); if (hd) conn(hd, hd.firstChild); });
+
+    if (RM) { footer(true); return strands; }
+
+    // ---- headings rise out of a mask, labels decode, sub-lines fade up ----
+    $$('.c3-work .c3-h2, .c3-how .c3-h2, .c3-price .c3-h2, .c3-rvw .c3-h2').forEach(h => { maskWords(h); whenIn(h); });
+    $$('.c3-head .c3-lab').forEach(l => whenIn(l, decode));
+    $$('.c3-head .c3-sub, .c3-more').forEach(p => whenIn(p));
+
+    // ---- statements: words light up as you scroll past ----
+    $$('.c3-state .c3-say').forEach(p => {
+      const ws = splitWords(p, 'c3m-wd'); let top = 0, h = 0; const n = ws.length, last = new Float32Array(n).fill(-1);
+      mods.push({
+        m() { top = offTop(p); h = p.offsetHeight; },
+        f(y, vh) {
+          const t = top - y; if (t > vh + 20 || t + h < -20) return;
+          const k = cl((vh * .88 - t) / (vh * .5 + h * .4));
+          for (let i = 0; i < n; i++) {
+            const o = Math.round((.14 + .86 * cl(k * (n + 4) - i, 0, 4) / 4) * 50) / 50;
+            if (o !== last[i]) { last[i] = o; ws[i].style.opacity = o; }
+          }
+        },
+        r() { ws.forEach(w => { w.style.opacity = ''; }); last.fill(-1); }
+      });
+    });
+
+    deck(strands);
+    how(strands);
+    pricing();
+    reviews();
+    footer(false, strands);
+    tilt();
+    return strands;
+  }
+
+  /* ---------------- Our work: a dealt deck ---------------- */
+  function deck(strands) {
+    const grid = $('.c3-grid'); if (!grid) return;
+    const cards = $$('.c3-card', grid), n = cards.length; if (n < 2) return;
+    html.classList.add('c3m-deck');
+    const caps = cards.map(c => $('.c3-cap', c));
+    const shades = cards.map((c, i) => { const s = mk('span', 'c3m-x c3m-shade'); s.setAttribute('aria-hidden', 'true'); c.appendChild(s); c.style.zIndex = 40 - i; return s; });
+    const bar = mk('div', 'c3m-x c3m-deckbar',
+      '<span class="c3m-count" aria-live="polite"><b>01</b> / ' + String(n).padStart(2, '0') + '</span><canvas aria-hidden="true"></canvas>' +
+      '<button type="button" class="c3m-arw" data-d="-1" aria-label="Previous demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="c3m-arw" data-d="1" aria-label="Next demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+    grid.after(bar);
+    const cnt = $('.c3m-count b', bar), pv = $('[data-d="-1"]', bar), nx = $('[data-d="1"]', bar);
+    const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14 });
+    strands.push(st);
+    let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, entered = 0;
+    const last = cards.map(() => ({ t: '', o: -1, c: -1, s: -1 }));
+    const RIM = 21;
+    grid.addEventListener('scroll', () => { sl = grid.scrollLeft; queue(); }, { passive: true });
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('.c3m-arw'); if (!b) return;
+      const i = cl(Math.round(sl / step) + +b.dataset.d, 0, n - 1);
+      grid.scrollTo({ left: i * step, behavior: 'smooth' });
+    });
+    // tapping a card that is still tucked behind the front one brings it forward instead of opening it
+    grid.addEventListener('click', e => {
+      const c = e.target.closest('.c3-card'); if (!c) return;
+      const i = cards.indexOf(c), d = (i * step - sl) / step;
+      if (d > .5) { e.preventDefault(); grid.scrollTo({ left: i * step, behavior: 'smooth' }); }
+    });
+    mods.push({
+      m() { pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); sl = grid.scrollLeft; st.size(); },
+      f(y, vh) {
+        const t = top - y; if (t > vh + 60 || t + h < -60) return;
+        const e = ease(cl((vh - t - 30) / (vh * .5)));
+        if (e >= 1) entered = 1;
+        const E = entered ? 1 : e;
+        for (let i = 0; i < n; i++) {
+          const d = (i * step - sl) / step, L = last[i];
+          let tx = 0, ty = 0, r = 0, s = 1, o = 1, sh = 0, co = 1;
+          if (d >= 0) {
+            const k = Math.min(d, 3.6);
+            tx = k * RIM * E - d * step + (1 - E) * 0;
+            s = 1 - .05 * k * E; r = k * 1.3 * E;
+            o = cl((4.3 - d) / .7); sh = Math.min(.36, k * .13);
+            co = cl(1 - d * 3);
+            if (i === 0 || d < 1) { ty = (1 - E) * 70; r += (1 - E) * -5; }
+          } else {
+            s = 1 + d * .1; o = cl(1 + d * .75); r = d * 2.5; co = cl(1 + d * 2);
+          }
+          const tf = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
+          if (tf !== L.t) { L.t = tf; cards[i].style.transform = tf; }
+          o = Math.round(o * 100) / 100; if (o !== L.o) { L.o = o; cards[i].style.opacity = o; }
+          sh = Math.round(sh * 100) / 100; if (sh !== L.s) { L.s = sh; shades[i].style.opacity = sh; }
+          co = Math.round(co * 100) / 100; if (co !== L.c) { L.c = co; if (caps[i]) caps[i].style.opacity = co; }
+        }
+        const k = Math.round(sl / step); if (k !== idx) { idx = k; cnt.textContent = String(k + 1).padStart(2, '0'); pv.disabled = k <= 0; nx.disabled = k >= n - 1; }
+        const p = cl(sl / ((n - 1) * step));
+        const L = st.L();
+        st.draw(0, sl * .018 + y * .004, U => cl(((p * .92 + .08) * E * (L + 30) - U) / 30));
+      },
+      r() { cards.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); }
+    });
+  }
+
+  /* ---------------- How it works: one sticky strand zips down the steps ---------------- */
+  function how(strands) {
+    const ol = $('.c3-steps'); if (!ol) return;
+    const lis = $$('li', ol); if (!lis.length) return;
+    html.classList.add('c3m-how');
+    const sp = mk('div', 'c3m-x c3m-spine'); sp.setAttribute('aria-hidden', 'true');
+    const cv = mk('canvas'); sp.appendChild(cv); ol.prepend(sp);
+    const st = new Strand(cv, { axis: 'v', amp: 14, pitch: 132, rung: 13, tube: 5.2, bead: 3.3, fade: 30, rw: 1.6 });
+    strands.push(st);
+    const nums = lis.map(li => $('.c3-n', li));
+    let wTop = 0, wH = 0, ch = 0, lt = [], seen = lis.map(() => false), onS = lis.map(() => null);
+    mods.push({
+      m() { st.size(); wTop = offTop(sp); wH = sp.offsetHeight; ch = cv.offsetHeight || 1; lt = lis.map(li => offTop(li) - wTop + 9); },
+      f(y, vh) {
+        if (y + vh < wTop - 40 || y > wTop + wH + 40) return;
+        const ct = cl(y, wTop, Math.max(wTop, wTop + wH - ch));
+        const u0 = ct - wTop, zl = y + vh * .6 - wTop;
+        const marks = lt.map(u => ({ u, on: zl > u }));
+        st.draw(u0, y * .0035, U => cl((zl - U) / 70), marks);
+        lis.forEach((li, i) => {
+          const v = zl > lt[i] - 10;
+          if (v !== onS[i]) { onS[i] = v; li.classList.toggle('c3m-on', v); if (v && !seen[i]) { seen[i] = true; if (nums[i]) decode(nums[i]); } }
+        });
+      },
+      r() { lis.forEach(li => li.classList.remove('c3m-on')); onS = lis.map(() => null); }
+    });
+  }
+
+  /* ---------------- Pricing: cards stack as you scroll, prices roll, a porcelain sheen; the Care Plan ticket; guarantees ---------------- */
+  function pricing() {
+    const box = $('.c3-pks'); if (!box) return;
+    const pks = $$('.zh-pk', box); if (!pks.length) return;
+    html.classList.add('c3m-stack');
+    pks.forEach((p, i) => {
+      p.style.setProperty('--k', i);
+      const sh = mk('span', 'c3m-x c3m-pshade'); sh.setAttribute('aria-hidden', 'true'); p.appendChild(sh); p.__sh = sh;
+      const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); p.appendChild(gl);
+      p.classList.add('c3m-tilt');
+      const amt = $('.amt', p);
+      whenIn(p, () => {
+        const tn = amt && [...amt.childNodes].find(c => c.nodeType === 3 && /\d/.test(c.textContent));
+        if (tn) { const od = odometer(amt, tn, .15); if (od) requestAnimationFrame(() => requestAnimationFrame(() => od.classList.add('c3m-go'))); }
+      });
+    });
+    const TOP = 74, STEP = 12;
+    let N = [], H = [], last = pks.map(() => ({ s: -1, r: -1, o: -1 })), landed = pks.map(() => false), gap = 22;
+    mods.push({
+      m() {
+        html.classList.add('c3m-meas');
+        N = pks.map(p => offTop(p)); H = pks.map(p => p.offsetHeight);
+        gap = pks.length > 1 ? N[1] - N[0] - H[0] : 22;
+        html.classList.remove('c3m-meas');
+      },
+      f(y, vh) {
+        if (y + vh < N[0] - 40 || y > N[N.length - 1] + H[H.length - 1] + vh) return;
+        const c = pks.map((p, i) => {
+          if (i === pks.length - 1) return 0;
+          const Ti = TOP + i * STEP, Tn = TOP + (i + 1) * STEP, nt = N[i + 1] - y, from = Ti + H[i] + gap;
+          return cl((from - nt) / Math.max(1, from - Tn));
+        });
+        pks.forEach((p, i) => {
+          const L = last[i], t = N[i] - y;
+          let cover = 0; for (let k = i; k < c.length; k++) cover += c[k] * (k === i ? 1 : .6);
+          const s = Math.round((1 - .055 * cover) * 1e4) / 1e4;
+          const rin = cl((t - vh * .5) / (vh * .5)), r = Math.round(rin * 3 * (i % 2 ? -1 : 1) * 100) / 100;
+          const o = Math.round(cl(cover * .2, 0, .32) * 100) / 100;
+          if (s !== L.s) { L.s = s; p.style.scale = s; }
+          if (r !== L.r) { L.r = r; p.style.rotate = r + 'deg'; }
+          if (o !== L.o) { L.o = o; p.__sh.style.opacity = o; }
+          if (!landed[i] && t <= TOP + i * STEP + 2) { landed[i] = true; p.classList.add('c3m-shine'); }
+        });
+      },
+      r() { pks.forEach(p => { p.style.scale = ''; p.style.rotate = ''; p.__sh.style.opacity = ''; }); last.forEach(L => { L.s = L.r = L.o = -1; }); }
+    });
+
+    // the Care Plan: a ticket, torn along a perforation, with a stamp
+    const care = $('.c3-care');
+    if (care) {
+      const pr = $('.c3-care-p', care);
+      if (pr) {
+        const perf = mk('span', 'c3m-x c3m-perf'); perf.setAttribute('aria-hidden', 'true'); care.insertBefore(perf, pr);
+        const stamp = mk('span', 'c3m-x c3m-stamp');
+        stamp.setAttribute('aria-hidden', 'true');
+        stamp.innerHTML = '<svg viewBox="0 0 100 100"><defs><path id="c3m-ring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs>' +
+          '<circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="1"/>' +
+          '<text font-size="9.6" letter-spacing="1.4"><textPath href="#c3m-ring">WEBSITE CARE PLAN · $48 / MONTH ·</textPath></text>' +
+          '<path d="M39 50.5l7.5 7.5 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        pr.appendChild(stamp);
+        care.classList.add('c3m-tilt');
+        const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); care.appendChild(gl);
+        mods.push({ m() { care.style.setProperty('--py', (perf.offsetTop + .75) + 'px'); } });
+        whenIn(care, () => setTimeout(() => care.classList.add('c3m-shine'), 500));
+      }
+    }
+    whenIn($('.c3-guar'));
+  }
+
+  /* ---------------- Reviews: the score rolls in, stars pop, the real review card deals in ---------------- */
+  function reviews() {
+    const rv = $('.c3-rv'); if (!rv) return;
+    whenIn(rv, () => {
+      const b = $('.rv-score b', rv);
+      const tn = b && [...b.childNodes].find(c => c.nodeType === 3 && /\d/.test(c.textContent));
+      if (tn) { const od = odometer(b, tn, .05); if (od) requestAnimationFrame(() => requestAnimationFrame(() => od.classList.add('c3m-go'))); }
+      $$('.rcard', rv).forEach(c => {
+        c.classList.add('c3m-tilt');
+        if (!$('.c3m-glare', c)) { const gl = mk('span', 'c3m-x c3m-glare'); gl.setAttribute('aria-hidden', 'true'); c.appendChild(gl); }
+        const q = $('blockquote', c); if (q && !q.__split) { q.__split = 1; splitWords(q, 'c3m-qw').forEach((w, i) => w.style.setProperty('--i', i)); }
+        setTimeout(() => c.classList.add('c3m-shine'), 900);
+      });
+    });
+  }
+
+  /* ---------------- Footer: a strand you can spin, links rise, a porcelain ZS rises at the bottom ---------------- */
+  function footer(still, strands) {
+    const f = $('footer.zf'), wrap = f && $('.wrap', f); if (!wrap) return;
+    const w = mk('div', 'c3m-x c3m-fstrand'); w.setAttribute('aria-hidden', 'true');
+    const cv = mk('canvas'); w.appendChild(cv); wrap.prepend(w);
+    const st = new Strand(cv, { axis: 'h', amp: 12, pitch: 120, rung: 12, tube: 5, bead: 3.1, fade: 40, key: () => '' });
+    (strands || []).push(st);
+    if (still) { mods.push({ m() { st.size(); st.draw(0, .4, null); } }); return; }
+    const mark = mk('div', 'c3m-x c3m-bleed'); mark.setAttribute('aria-hidden', 'true'); f.appendChild(mark);
+    whenIn(f);
+    let top = 0, h = 0, spin = 0, vel = 0, drag = null, lastO = -1, mtop = 0, mh = 150;
+    w.addEventListener('touchstart', e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, t: performance.now(), h: null }; vel = 0; }, { passive: true });
+    w.addEventListener('touchmove', e => {
+      if (!drag) return; const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
+      if (drag.h === null) { if (Math.abs(dx) + Math.abs(dy) < 6) return; drag.h = Math.abs(dx) > Math.abs(dy); }
+      if (!drag.h) return;
+      const now = performance.now(), dt = Math.max(8, now - drag.t);
+      spin += dx * .045; vel = dx * .045 / dt * 16; drag.x = t.clientX; drag.y = t.clientY; drag.t = now; queue();
+    }, { passive: true });
+    const up = () => { drag = null; queue(); };
+    w.addEventListener('touchend', up, { passive: true }); w.addEventListener('touchcancel', up, { passive: true });
+    mods.push({
+      m() { st.size(); top = offTop(f); h = f.offsetHeight; mtop = offTop(mark); mh = mark.offsetHeight || 150; },
+      f(y, vh) {
+        if (top - y > vh + 40) return;
+        let more = false;
+        if (!drag && Math.abs(vel) > .002) { spin += vel; vel *= .93; more = true; }
+        st.draw(0, y * .006 + spin, null);
+        const p = Math.round(cl((y + vh - mtop) / (mh * .7)) * 100) / 100;
+        if (p !== lastO) { lastO = p; mark.style.transform = 'translate3d(0,' + ((1 - p) * 55).toFixed(1) + '%,0)'; mark.classList.toggle('c3m-up', p > .85); }
+        return more;
+      },
+      r() { mark.style.transform = ''; }
+    });
+  }
+
+  /* ---------------- touch: cards lean toward the finger and catch the light (it never stops the page scrolling) ---------------- */
+  function tilt() {
+    let cur = null;
+    const st = new Map();   // el -> { rx, ry, trx, try, hx, hy, rect, sy }
+    const holo = el => { let h = $(':scope > .c3m-holo', el); if (!h) { h = mk('span', 'c3m-x c3m-holo', '<i></i>'); h.setAttribute('aria-hidden', 'true'); el.appendChild(h); } return h.firstChild; };
+    D.addEventListener('touchstart', e => {
+      const el = e.target.closest && e.target.closest('.c3m-tilt'); if (!el) return;
+      const r = el.getBoundingClientRect(), t = e.touches[0];
+      const s = st.get(el) || { rx: 0, ry: 0, trx: 0, try: 0, glow: holo(el), w: 0, h: 0 };
+      s.rect = r; s.sy = scrollY; s.w = r.width; s.h = r.height; st.set(el, s); cur = el; el.classList.add('c3m-touch');
+      move(s, t); queue();
+    }, { passive: true });
+    const move = (s, t) => {
+      const fx = cl((t.clientX - s.rect.left) / s.w), fy = cl((t.clientY - (s.rect.top - (scrollY - s.sy))) / s.h);
+      s.try = (fx - .5) * 9; s.trx = (.5 - fy) * 7;
+      s.glow.style.transform = 'translate3d(' + (fx * s.w).toFixed(0) + 'px,' + (fy * s.h).toFixed(0) + 'px,0)';
+    };
+    D.addEventListener('touchmove', e => { if (!cur) return; move(st.get(cur), e.touches[0]); queue(); }, { passive: true });
+    const end = () => { if (!cur) return; const s = st.get(cur); s.trx = s.try = 0; cur.classList.remove('c3m-touch'); cur = null; queue(); };
+    D.addEventListener('touchend', end, { passive: true }); D.addEventListener('touchcancel', end, { passive: true });
+    mods.push({
+      f() {
+        let more = false;
+        st.forEach((s, el) => {
+          const k = .2; s.rx += (s.trx - s.rx) * k; s.ry += (s.try - s.ry) * k;
+          if (Math.abs(s.rx - s.trx) < .01 && Math.abs(s.ry - s.try) < .01) { s.rx = s.trx; s.ry = s.try; } else more = true;
+          el.style.transform = (s.rx || s.ry) ? 'perspective(900px) rotateX(' + s.rx.toFixed(2) + 'deg) rotateY(' + s.ry.toFixed(2) + 'deg)' : '';
+          if (!more && !s.rx && !s.ry && el !== cur) st.delete(el);
+        });
+        return more;
+      }
+    });
+  }
+
+  /* ---------------- switch on / off with the phone width ---------------- */
+  let strands = [];
+  const start = () => {
+    if (on) return;
+    if (!built) strands = build() || [];
+    on = true; html.classList.add('c3m-x-on'); if (!RM) html.classList.add('c3m');
+    addEventListener('scroll', queue, { passive: true });
+    remeasure();
+  };
+  const stop = () => {
+    if (!on) return; on = false;
+    html.classList.remove('c3m', 'c3m-x-on');
+    removeEventListener('scroll', queue);
+    mods.forEach(m => m.r && m.r());
+  };
+  const check = () => PH.matches ? start() : stop();
+  const go = () => {
+    check();
+    if (PH.addEventListener) PH.addEventListener('change', check); else if (PH.addListener) PH.addListener(check);
+    addEventListener('resize', remeasure);
+    addEventListener('load', remeasure);
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(remeasure);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(remeasure); const mn = $('.c3-main'); if (mn) ro.observe(mn); const ft = $('footer.zf'); if (ft) ro.observe(ft); }
+    addEventListener('zs:shown', remeasure);
+  };
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go, { once: true }); else go();
+})();
