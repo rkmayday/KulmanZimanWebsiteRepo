@@ -148,18 +148,14 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m body.c3 .c3-guar .zh-guar span:nth-child(3)::before { transition-delay: .65s; }
 
   /* ---------- Reviews ---------- */
-  html.c3m body.c3 .c3-rv .rstars svg { transform: scale(0) rotate(-60deg); transition: transform .55s cubic-bezier(.3, 1.5, .5, 1); }
-  html.c3m body.c3 .c3-rv.c3m-in .rstars svg { transform: none; }
+  /* the score's five stars pop in turn (the review card's own stars arrive with the card: fewer things moving at once) */
+  html.c3m body.c3 .c3-rv .rv-score .rstars svg { transform: scale(0) rotate(-60deg); transition: transform .55s cubic-bezier(.3, 1.5, .5, 1); }
+  html.c3m body.c3 .c3-rv.c3m-in .rv-score .rstars svg { transform: none; }
   html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(1) { transition-delay: .55s; }
   html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(2) { transition-delay: .65s; }
   html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(3) { transition-delay: .75s; }
   html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(4) { transition-delay: .85s; }
   html.c3m body.c3 .c3-rv .rv-score .rstars svg:nth-child(5) { transition-delay: .95s; }
-  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(1) { transition-delay: 1.05s; }
-  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(2) { transition-delay: 1.11s; }
-  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(3) { transition-delay: 1.17s; }
-  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(4) { transition-delay: 1.23s; }
-  html.c3m body.c3 .c3-rv .rcard .rstars svg:nth-child(5) { transition-delay: 1.29s; }
   html.c3m body.c3 .c3-rv .rv-score a { opacity: 0; transition: opacity .6s .9s; }
   html.c3m body.c3 .c3-rv.c3m-in .rv-score a { opacity: 1; }
   html.c3m body.c3 .c3-rv .rcard { position: relative; opacity: 0; translate: 70px 34px; rotate: 5deg; transition: opacity .6s .45s, translate .9s cubic-bezier(.2, .8, .2, 1) .45s, rotate .9s cubic-bezier(.2, .8, .2, 1) .45s; }
