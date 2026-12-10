@@ -1,0 +1,20 @@
+{
+  "name": "kulmanziman-com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "deploy": "whop apps deploy",
+    "sync": "python3 ../build.py --theme mono && rm -rf site && cp -R ../dist-mono site && rm -f site/_redirects site/vercel.json",
+    "typecheck": "echo 'static site: nothing to typecheck'"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.67.0",
+    "@whop/cli": "0.34.1",
+    "vite": "6.4.6",
+    "wrangler": "4.158.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}

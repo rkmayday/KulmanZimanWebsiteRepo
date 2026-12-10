@@ -43,19 +43,21 @@ Last updated: Dec 5, 2026 (after v522).
    - (since v474) the preview's index.html is only a FRAME HOLDER (clients/zs-redesign/preview/shell.html): Claude opens links on its main page outside Claude, so every page (home.html = the home, products.html, the demos...) opens inside its frame. Every preview page carries assets/pv-nav.js and links home.html, not index.html. build.py PREVIEW_SHELL = False brings back the old way;
    - if mono.css changes, republish all pages.
    - Never publish pages that look like a real company (client previews) to the artifact.
-4. Make the deploy zip `ziman-sites-vN.zip`:
-   - copy `whop-site/{server,vite.config.js,README.md,wrangler.jsonc,package-lock.json,package.json,deploy.sh}`, plus `dist-mono` as `site/`;
-   - remove `site/_redirects` and `site/vercel.json`;
-   - zip it, put it in the repo root, delete the previous zip;
-   - send it to him (display "attach").
-5. Give the 4 deploy commands, each in its own bash block:
-   ```
-   cd ~/Downloads && unzip -o ziman-sites-vN.zip
-   cd ~/Downloads/ziman-sites-vN
-   npm install
-   whop apps deploy --app app_JdRDs81kkoj3CZ
-   ```
-- **Latest version: v562.**
+4. Make the deploy zips (since v563, Dec 10): `python3 build.py --theme mono --out dist-ship` then
+   `bash whop-site/ship.sh N dist-ship [paths to hold back, e.g. concept3.html samples/zs-concept3.html 'assets/zs-c3.*' assets/c3]`.
+   - WHOP CAPS EACH UPLOAD AT 50 MB ("File size exceeds the maximum limit of 50 MB"), forever. So the site is TWO Whop sites:
+     main/ -> zimansites.com (app_JdRDs81kkoj3CZ) and media/ -> "Ziman Sites Media" (zimansites-media.whop.site, made by deploy.sh
+     the first time; its app id is saved on Ryder's Mac in ~/.zimansites-media). The main worker (whop-site/server/index.js)
+     fetches every path in MEDIA_PATHS from the media site, so visitors see the same addresses. Template: whop-site/media/.
+   - ship.sh moves the MEDIA_PATHS folders into media/site, drops the newsamples duplicates, and writes ziman-sites-vN.zip
+     (deploy.sh + main/) and ziman-sites-vN-part2.zip (media/) in the repo root. If a part nears 45 MB, add another big folder
+     to MEDIA_PATHS (or a second media site). NEVER compress images to fit (Ryder, Dec 10).
+   - deploy.sh: uploads the media site only when its files changed (checksum in ~/.zimansites-media.sum), checks it answers,
+     writes its address into main/server/index.js, then deploys main. It STOPS on any failure (old version promoted the previous
+     build after 5 failed uploads and printed a false "LIVE", Dec 10).
+   - send both zips (display "attach").
+5. Give ONE deploy command (bash block): `cd ~/Downloads && unzip -o ziman-sites-vN.zip && unzip -o ziman-sites-vN-part2.zip && cd ziman-sites-vN && bash deploy.sh`
+- **Latest version: v563.**
 - (Dec 9) LAMENEE, Brandon's notes: (1) 'Work with us' now stays in the top right on PHONES too (it was hidden under 560px; make_pages.py SHARED_CSS). (2) NEW 'By the numbers' section on Home after What we do (#why, make.py): 'Why social media? The numbers don't lie.' 3 stat cards with sources, from Brandon's screenshot, checked: #1 short-form video top ROI format (HubSpot State of Marketing 2026: 49%), 85% convinced to buy by a video (Wyzowl 2026), 5.25X prefer short video over articles (Wyzowl 2026: 63% vs 12%). His 4th card ('40%+ ... Gen Z') was cut off in the screenshot: add it when Ryder sends the rest. Still open: the TikTok note. make-portfolio-clients.py now copies sub-folders (lamenee-img/reels); running it also re-shoots/rewrites OTHER clients' copies, so revert those if only one client changed.
 - **PAY FIRST (Ryder, Dec 9, every new client from now on):** a client pays before the full site is built. A free home-page preview is fine to win the deal, but the full build only starts once payment is in (Jason went quiet for a week on 3 finished, unpaid sites).
 
@@ -268,6 +270,7 @@ Last updated: Dec 5, 2026 (after v522).
 - v558 (Dec 9) Phone scroll-speed pass on all demos (will-change on scrolled/faded photos, cheaper pulse dots and scroll cues, offscreen SVG loops paused, lighter sample2/joule/sable-row/cirrus JS; back-button overlap check throttled). Most demos ~60fps on 6x-slowed phone emulation; WebGL demos (Joule, Solstice, Cirrus, Sable Row) and Sentinel hero need a real-phone check. Home demo row: no rest stops (Ryder hated the pause), cards scroll smoothly; short desktop windows shrink card shots so "Open live demo" is never cut (tight mode only near 1280x600). Cut-off text fixed on 15 demo pages (afterglow, cirrus, synthra, joule-club/shop/story, casa-lumen-village, dew-theory, ostra-seasons, still, still-book, ledgerline, northgate, wildtrail, sete). deploy.sh finds the build id via builds list when deploy output has none. Reviews: Cache API wrapped in try/catch. casa-lumen hero-m.webp resized to 1000x2000 for zip size. Zip 44.93 MB.
 - v559 (Dec 9) STILL new opening (Ryder: it matched Casa Lumen): breathing CIRCLE on the right with the whole word "Still" on the left (desktop), centred circle and no big word on phones; label "Breathe along"; new shots/still*.jpg (v=4). Home GRAIN card label "Professional · 3 pages". deploy.sh retries the upload up to 5x when Whop says "retryable: true" (v558 upload hit ECONNRESET). Zip 44.95 MB.
 - v560 (Dec 9) NEW DESIGN at /update (home only; see the Dec 9 /update note). LAMENEE form: budget "Choose a range", brand-needs hint text. Zip 46.53 MB: over the old 45 MB line on purpose (Ryder: "dont worry about the 45mb limit, we can adjust it after").
+- v563 (Dec 10) SAME SITE AS v562 (concepts 1+2, Ercham gone, concept 3 held back) but the first two-Whop-site deploy (v561/v562 never went live: over 50 MB). Command: `cd ~/Downloads && unzip -o ziman-sites-v563.zip && unzip -o ziman-sites-v563-part2.zip && cd ziman-sites-v563 && bash deploy.sh`. Checked: main build zip 29.8 MB, media 21.6 MB; worker proxy tested in node.
 - v562 (Dec 10) ERCHAM REMOVED completely (Ryder): static/preview/ercham.html, static/preview/ercham-img/ and clients/ercham/ deleted; nothing else linked to it. Same build as v561 otherwise (concepts 1+2 live, concept 3 held back). Sent split: part 1 34.4 MB (all but site/newsamples), part 2 17.0 MB (site/newsamples).
 - v561 (Dec 10) /concept1 and /concept2 live (concept 3, the DNA one, held back: the ship dir drops concept3.html, samples/zs-concept3.html, assets/zs-c3.* and assets/c3/ until it passes). Built with --out dist-ship (deleted after). Zip 56.5 MB was over the 50 MB limit, so it was sent SPLIT in two (part 1 = everything but site/newsamples + site/preview, part 2 = those two folders; both unzip into the same ziman-sites-vN folder). Ryder (Dec 10): NEVER compress images to fit the limit; split the zip instead.
 - ONE-COMMAND DEPLOY (Dec 9, Ryder: 'I DONT WANT A PROCESS EVERY TIME'): whop-site/deploy.sh is in every zip (it's copied with whop-site). Give Ryder ONLY: `cd ~/Downloads && unzip -o ziman-sites-vN.zip && cd ziman-sites-vN && bash deploy.sh` (it installs, uploads, then retries promote every 30 s up to 20 min until live). No more separate commands.
