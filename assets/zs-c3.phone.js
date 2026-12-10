@@ -408,10 +408,10 @@
     const setLive = v => { if (v !== live) { live = v; box.classList.toggle('c3m-live', v); } };
     mods.push({
       m() {
-        html.classList.add('c3m-meas');
+        box.classList.add('c3m-meas');   // un-stick just the cards to read where they sit (a class on the box, not the page)
         N = pks.map(p => offTop(p)); H = pks.map(p => p.offsetHeight);
         gap = pks.length > 1 ? N[1] - N[0] - H[0] : 22;
-        html.classList.remove('c3m-meas');
+        box.classList.remove('c3m-meas');
       },
       f(y, vh) {
         setLive(!(y + vh * 2 < N[0] || y > N[N.length - 1] + H[H.length - 1] + vh * 2));
@@ -531,7 +531,11 @@
       c.el[f]('touchstart', down, o); c.el[f]('touchmove', drag, o); c.el[f]('touchend', end, o); c.el[f]('touchcancel', end, o);
       if (!v && (cur === c.el || (pend && pend.el === c.el))) end();
     };
-    tiltBind = el => { if (cards.some(c => c.el === el)) return; cards.push({ el, top: 0, h: 0, on: false }); remeasure(); };
+    tiltBind = el => {
+      if (cards.some(c => c.el === el)) return;
+      const c = { el, top: -1e9, h: 0, on: false }; cards.push(c);
+      requestAnimationFrame(() => { c.top = offTop(el); c.h = el.offsetHeight; queue(); });   // just this card (a review card the live widget redrew)
+    };
     // a touch only becomes a press after the finger has rested on the card for a moment: a swipe that merely starts on a
     // card (to scroll the page) never measures it, never changes a class and never moves it
     let pend = null, pt = null;

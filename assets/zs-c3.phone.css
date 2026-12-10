@@ -96,7 +96,7 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m.c3m-stack body.c3 .zh-pk.c3m-u1 { scale: .955; }               /* one card over it */
   html.c3m.c3m-stack body.c3 .zh-pk.c3m-u2 { scale: .92; }                /* two */
   html.c3m.c3m-stack body.c3 .c3-pks.c3m-live .zh-pk { will-change: transform; }   /* layers only while the stack is near the screen */
-  html.c3m.c3m-stack.c3m-meas body.c3 .zh-pk { position: relative; top: 0; }
+  html.c3m.c3m-stack body.c3 .c3-pks.c3m-meas .zh-pk { position: relative; top: 0; }
   html.c3m.c3m-stack body.c3 .zh-pk.best { box-shadow: 0 0 0 2px #0a1433, 0 34px 60px -28px rgba(10, 20, 51, .6); }
   .c3m-pshade { position: absolute; inset: 0; border-radius: inherit; background: #0a1433; opacity: 0; pointer-events: none; z-index: 3; transition: opacity .55s; }
   .c3m-u1 > .c3m-pshade { opacity: .14; }
