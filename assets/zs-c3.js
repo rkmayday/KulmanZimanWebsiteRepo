@@ -154,7 +154,7 @@
   const CFG = {
     exposure: 1.06, key: 3.4, top: 1.7, rim: 3.2, fill: 1.15, navy: .55, envBlur: .03,
     color: 0xf2f3f6, rough: .34, cc: .9, ccRough: .14, env: 1, hemi: .5,
-    pitch: 3.9, a: .135, b: .215, rungR: .05,
+    pitch: 3.9, a: .115, b: .18, rungR: .046,
   };
 
   function start(T) {
@@ -220,6 +220,7 @@
       if (inter) M.inter = { top: offTop(inter), h: inter.offsetHeight };
       if (end) M.end = { top: offTop(end), h: end.offsetHeight };
       hero.dataset.stopY = Math.round(M.hero.top + M.hero.h - innerHeight);
+      measurePoses();
       layoutField();
       dirty = true; kick();
     }
@@ -234,24 +235,60 @@
     };
     const wide = () => vw / M.hero.pin > 1.05;
 
-    // Act 1, hero: big and diagonal behind the headline (lower left to upper right, like Garri's), then one screen of
-    // scroll turns it on its own axis and slides it straight up and out; the words stay where they are (sticky).
-    function poseHero(p, t) {
-      const W = wide(), sh = M.hero.pin;
-      const r = W ? Math.min(sh * .37, vw * .26) : Math.min(vw * .56, sh * .3);
-      const rz = W ? -0.99 : -0.46, rx = W ? -0.16 : -0.22;
-      const x0 = vw * (W ? .5 : .5), y0 = sh * (W ? .5 : .44);
-      // how far up it has to go to leave the screen completely (its lowest point is at the left edge)
-      const beta = Math.PI / 2 - Math.abs(rz), need = y0 + x0 * Math.tan(beta) + 1.45 * r / Math.cos(beta) + 40;
-      const e = .45 * p + .55 * p * p * (3 - 2 * p);
-      place(H1, x0 + e * vw * .04, y0 - e * need, r, rz - e * .08, rx, .55 + e * 2.9 + t * .07);
+    // How far (in world units, straight up or down) a helix in its current pose has to move so that every part of it that
+    // is inside the screen's width is out of sight above (up) or below (down) the canvas. Done on its envelope (a
+    // cylinder around its axis), so it holds for any spin; the exact perspective is used, so nothing is left peeking in.
+    const vv = new T.Vector3();
+    const envelope = geo => {
+      if (geo.userData.env) return geo.userData.env;
+      const half = geo.userData.len / 2 + CFG.a + CFG.b, re = 1 + Math.max(CFG.a, CFG.b) + .03, pts = [];
+      for (let i = 0; i <= 64; i++) for (let j = 0; j < 20; j++) {
+        const th = j / 20 * Math.PI * 2; pts.push(new T.Vector3(re * Math.cos(th), mix(-half, half, i / 64), re * Math.sin(th)));
+      }
+      return (geo.userData.env = pts);
+    };
+    function clearance(g, geo, up) {
+      g.updateMatrixWorld(true);
+      let need = up ? -1e9 : 1e9;
+      for (const p of envelope(geo)) {
+        vv.copy(p).applyMatrix4(g.matrixWorld);
+        const ppu = vh / worldH(vv.z), sx = vw / 2 + vv.x * ppu;
+        if (sx < -24 || sx > vw + 24) continue;
+        const d = (up ? 1 : -1) * (vh / 2 + 24) / ppu - vv.y;
+        need = up ? Math.max(need, d) : Math.min(need, d);
+      }
+      return need;
     }
-    // Act 2, interlude: upright and slightly tilted, it rises from below the screen, turning, behind one line of words
+
+    // Act 1, hero: big and diagonal behind the headline (lower left to upper right, like Garri's), then one screen of
+    // scroll turns it on its own axis and slides it up and out to the top left; the words stay where they are (sticky).
+    const heroBase = () => {
+      const W = wide(), sh = M.hero.pin;
+      return W ? { r: Math.min(sh * .27, vw * .19), rz: -0.99, rx: -0.16, x: vw * .5, y: sh * .5, dx: -vw * .03 }
+        : { r: Math.min(vw * .38, sh * .24), rz: -0.5, rx: -0.22, x: vw * .5, y: sh * .45, dx: -vw * .03 };
+    };
+    let HB = null, LIFT = 0;
+    function poseHero(p, t) {
+      const e = .4 * p + .6 * p * p * (3 - 2 * p);
+      place(H1, HB.x + e * HB.dx, HB.y - e * LIFT, HB.r, HB.rz - e * .1, HB.rx, .55 + e * 2.9 + t * .07);
+    }
+    // Act 2, interlude: upright and slightly tilted, it rises from below the screen to above it, turning, behind one line
+    let RB = null, RISE = [0, 0];
+    const riseBase = () => {
+      const W = wide();
+      return { r: W ? Math.min(vh * .27, vw * .2) : vw * .4, x: vw * (W ? .5 : .52), rz: W ? .2 : .14, rx: W ? .3 : .26 };
+    };
     function poseRise(q) {
-      const W = wide(), r = W ? Math.min(vh * .27, vw * .2) : vw * .4;
-      const len = gRise.userData.len * r, half = len * .5 + r * 1.6;
-      const y = mix(M.vis + half, -half, q);
-      place(H2, vw * (W ? .5 : .52), y, r, W ? .2 : .14, W ? .3 : .26, 1.2 + q * 6.2);
+      const ppu = vh / worldH(0);
+      place(H2, RB.x, vh / 2 - mix(RISE[0], RISE[1], q) * ppu, RB.r, RB.rz, RB.rx, 1.2 + q * 6.2);
+    }
+    function measurePoses() {
+      HB = heroBase();
+      place(H1, HB.x + HB.dx, HB.y, HB.r, HB.rz - .1, HB.rx, 0);
+      LIFT = clearance(H1, gHero, true) * (vh / worldH(0));     // in pixels at the helix's depth
+      RB = riseBase();
+      place(H2, RB.x, vh / 2, RB.r, RB.rz, RB.rx, 0);
+      RISE = [clearance(H2, gRise, false), clearance(H2, gRise, true)];
     }
     // Act 4, the ending: short pieces float and turn slowly around the last button, a little parallax with the scroll
     const seed = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };

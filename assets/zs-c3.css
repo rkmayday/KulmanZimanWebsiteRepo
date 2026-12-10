@@ -80,8 +80,10 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
 .c3-foot { position: absolute; left: var(--c3-gut); right: var(--c3-gut); bottom: clamp(26px, 4.4vh, 44px); display: grid; gap: clamp(26px, 4.6vh, 46px); }
 .c3-intro p { max-width: 27ch; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.28; color: var(--c3-ink); }
 .c3-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 22px; }
-.c3-facts { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; color: var(--c3-ink2); }
-.c3-facts span + span::before { content: "·"; margin: 0 .9em; }
+.c3-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; color: var(--c3-ink2); }
+.c3-facts span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.c3-facts span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
+.c3-nw { white-space: nowrap; }
 
 /* ---------- 2. statement ---------- */
 .c3-state { padding: clamp(120px, 22vh, 240px) var(--c3-gut) clamp(110px, 18vh, 200px); text-align: center; display: grid; gap: clamp(56px, 10vh, 110px); }
@@ -296,7 +298,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-foot { bottom: max(22px, env(safe-area-inset-bottom)); gap: 24px; }
   .c3-intro p { font-size: 18px; max-width: 26ch; }
   .c3-acts { margin-top: 16px; gap: 6px 22px; }
-  .c3-facts { font-size: 11px; max-width: 34ch; }
+  .c3-facts { gap: 7px 20px; }
   .c3-state { padding: 18vh var(--c3-gut) 14vh; gap: 9vh; }
   .c3-say { font-size: 21px; }
   .c3-grid { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; gap: 14px; margin-top: 44px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
