@@ -705,12 +705,12 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
   html.c2-js .c2-fr.on{visibility:visible}
   html.c2-js .c2-sl{position:absolute;z-index:3;background:var(--c2-line-2);pointer-events:none}
-  html.c2-js .c2-sl[data-s=t],html.c2-js .c2-sl[data-s=b]{left:calc(var(--ox) + 216 * var(--k));width:calc(1008 * var(--k));height:1px;transform:scaleX(0)}
-  html.c2-js .c2-sl[data-s=l],html.c2-js .c2-sl[data-s=r]{top:calc(var(--oy) + 177 * var(--k));height:calc(618 * var(--k));width:1px;transform:scaleY(0)}
-  html.c2-js .c2-sl[data-s=t]{top:calc(var(--oy) + 161 * var(--k));transform-origin:0 50%}
-  html.c2-js .c2-sl[data-s=b]{top:calc(var(--oy) + 811 * var(--k) - 1px);transform-origin:100% 50%}
-  html.c2-js .c2-sl[data-s=l]{left:calc(var(--ox) + 200 * var(--k));transform-origin:50% 100%}
-  html.c2-js .c2-sl[data-s=r]{left:calc(var(--ox) + 1240 * var(--k) - 1px);transform-origin:50% 0}
+  html.c2-js .c2-sl[data-s=t],html.c2-js .c2-sl[data-s=b]{left:calc(16 * var(--k));width:calc(1008 * var(--k));height:1px;transform:scaleX(0)}
+  html.c2-js .c2-sl[data-s=l],html.c2-js .c2-sl[data-s=r]{top:calc(16 * var(--k));height:calc(618 * var(--k));width:1px;transform:scaleY(0)}
+  html.c2-js .c2-sl[data-s=t]{top:0;transform-origin:0 50%}
+  html.c2-js .c2-sl[data-s=b]{bottom:0;transform-origin:100% 50%}
+  html.c2-js .c2-sl[data-s=l]{left:0;transform-origin:50% 100%}
+  html.c2-js .c2-sl[data-s=r]{right:0;transform-origin:50% 0}
   html.c2-js .c2-sta .c2-after .c2-ishots{display:none}
   html.c2-js .c2-sta .c2-after{margin-top:96px}
 
