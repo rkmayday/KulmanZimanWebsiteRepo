@@ -227,7 +227,7 @@ body.c3 .gear, body.c3 .burger, body.c3 .setp-x, body.c3 .stp-x {
 }
 
 /* drawer (phones) */
-body.c3 .drawer { background: rgba(232, 233, 237, .985); box-shadow: 0 1px 0 var(--c3-line), 0 40px 60px -30px rgba(10, 20, 51, .3); }
+body.c3 .drawer { background: #e9eaee; box-shadow: 0 1px 0 var(--c3-line), 0 40px 60px -30px rgba(10, 20, 51, .3); }
 body.c3 .drawer a, body.c3 .drawer-set { color: var(--c3-ink); font: 500 1.3rem/1.2 var(--c3-sans); border-bottom-color: var(--c3-line); }
 body.c3 .drawer a::after, body.c3 .drawer-set::after { color: var(--c3-lab); }
 body.c3 .drawer a[aria-current=page], body.c3 .drawer a[aria-current=page]::after { color: var(--c3-ink); }
@@ -300,13 +300,23 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   body.c3 .zf-brand { padding-block: 14.5px; margin: -14.5px 0 1.5px; }
   body.c3 footer.zf ul { gap: 0; }
   body.c3 footer.zf a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 0; }
+  body.c3 .stp-x, body.c3 .setp-x { width: 44px; height: 44px; }
+}
+/* phones: the package popup's heading starts below its close button (they touched at 390 wide) */
+@media (max-width: 767px) {
+  body.c3 .stp h2 { margin-top: 30px; text-wrap: balance; }
 }
 /* phones: the footer stays compact (two columns), the Order links get the full width so no name breaks inside its brackets */
 @media (max-width: 800px) {
   body.c3 .zf-grid { gap: 30px 20px; }
   body.c3 .zf-grid > :last-child { grid-column: 1 / -1; }
 }
-@media (max-width: 1100px) {
+/* three price cards side by side down to 900px (a landscape tablet still fits them), then one column */
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.c3 .zh-pk { padding: 26px 22px 24px; }
+  body.c3 .zh-pk.best::before { top: 22px; right: 18px; }
+}
+@media (max-width: 900px) {
   .c3-pks { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
   .c3-care { grid-template-columns: minmax(0, 1fr) auto; max-width: 520px; }
   .c3-care-go { grid-column: 1 / -1; justify-content: center; }

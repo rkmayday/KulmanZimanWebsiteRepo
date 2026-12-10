@@ -323,9 +323,10 @@
       const W = vw >= 768;
       // short pieces standing almost upright around the last button, like Garri's: [x share of the width, y share of the
       // section, on-screen radius in px (at 1440 wide, or 390 on a phone), depth (far ones melt into the grey), parallax, lean]
+      // (ordered so that the first six, all a touch tablet draws, still frame the words evenly: corners, then the sides)
       const spots = W ? [
-        [.07, .22, 62, -2, 1.03, .24], [.2, .55, 44, -8, .98, -.18], [.09, .8, 66, 0, 1.04, .1], [.31, .2, 38, -12, .97, -.3],
-        [.7, .19, 42, -10, .97, .3], [.92, .26, 70, 0, 1.04, -.2], [.8, .56, 48, -7, .98, .22], [.94, .8, 60, -2, 1.03, -.12],
+        [.07, .22, 62, -2, 1.03, .24], [.92, .26, 70, 0, 1.04, -.2], [.09, .8, 66, 0, 1.04, .1], [.94, .8, 60, -2, 1.03, -.12],
+        [.2, .55, 44, -8, .98, -.18], [.8, .56, 48, -7, .98, .22], [.31, .2, 38, -12, .97, -.3], [.7, .19, 42, -10, .97, .3],
         [.35, .82, 36, -13, .97, .16], [.64, .82, 40, -9, .98, -.24],
       ] : [
         [.06, .17, 40, -2, 1.03, .24], [.94, .22, 44, 0, 1.04, -.2], [.02, .52, 34, -8, .98, -.12],

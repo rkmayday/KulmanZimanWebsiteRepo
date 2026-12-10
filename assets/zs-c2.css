@@ -67,10 +67,12 @@ body.c2 .btn.ghost{background:transparent;color:var(--c2-fg);box-shadow:inset 0 
 .c2-tim::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--c2-line);pointer-events:none;transition:box-shadow .2s cubic-bezier(.2,.7,.2,1)}
 .c2-tim picture{display:block}
 .c2-tim img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-body.c2 .c2-chip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 10px;border-radius:999px;background:rgba(3,5,12,.8);color:var(--c2-lb2);white-space:nowrap}
+/* the page name sits under its screenshot (a chip on top would cover the demo's own words) */
+body.c2 .c2-chip{display:block;margin-top:10px;height:18px;font-size:12px;line-height:18px;color:var(--c2-lb);white-space:nowrap;overflow:visible;transition:color .2s}
 @media (hover:hover){
   .c2-tile:hover .c2-tim img{transform:scale(1.02)}
   .c2-tile:hover .c2-tim::after{box-shadow:inset 0 0 0 1px var(--c2-lb)}
+  body.c2 .c2-tile:hover .c2-chip{color:var(--c2-fg)}
 }
 /* sideways snap rows (phones, and the lineup on tablets) */
 .c2-snaprow{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:2px 20px 6px;margin-inline:-20px;scrollbar-width:none}
@@ -194,35 +196,37 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
   .c2-pages.c2-p7::-webkit-scrollbar,.c2-pages.c2-p3::-webkit-scrollbar{display:none}
   .c2-p7 > li,.c2-p3 > li{flex:none;width:220px;scroll-snap-align:start}
   .c2-p7 .c2-tim img,.c2-p3:not(.c2-ishots) .c2-tim img{aspect-ratio:600/1022}
-  body.c2 .c2-pg .c2-chip{position:static;display:block;margin-top:10px;padding:0;background:none;color:var(--c2-lb);white-space:normal}
+  body.c2 .c2-pg .c2-chip{height:auto;white-space:normal}
   .c2-tile .c2-tim{border-radius:16px}
 }
 @media (min-width:768px){
-  .c2-p7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .c2-p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .c2-p7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+  .c2-p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}
   .c2-stand{margin-top:56px}
-  .c2-also{margin-top:16px;padding:20px;border-radius:12px;background:var(--c2-card);box-shadow:inset 0 0 0 1px var(--c2-line)}
 }
 @media (min-width:900px){
   .c2-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
   .c2-head .c2-hl{grid-column:1 / span 7}
   .c2-head .c2-hr{grid-column:8 / span 5;margin-top:36px}
 }
-/* "Also Premium" fills the empty cell after the seventh page (2 columns: row 4, right; 4 columns: row 2, last) */
+/* "Also Premium": on phones a line of links under the swipe row; from 768 a card in the grid cell after the seventh page
+   (2 columns up to 1100: row 4, right; 4 columns on desktop: row 2, last), as tall as the screenshots beside it */
+.c2-alsoc{display:none}
 @media (min-width:768px){
-  .c2-also{position:absolute;right:0;bottom:0;width:calc((100% - 16px) / 2);height:calc((100% - 48px) / 4);margin:0;padding:18px 20px;display:flex;flex-direction:column}
-  .c2-also ul{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:auto}
-  .c2-also a{min-height:44px;font-size:15px}
-}
-@media (min-width:1000px){
-  .c2-p7{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .c2-also{width:calc((100% - 48px) / 4);height:calc((100% - 16px) / 2)}
-  .c2-also a{font-size:14px}
+  .c2-also-m{display:none}
+  .c2-alsoc{display:block}
+  .c2-alsoc .c2-also{display:flex;flex-direction:column;height:calc(100% - 28px);min-height:0;margin:0;padding:18px 20px;border-radius:12px;background:var(--c2-card);box-shadow:inset 0 0 0 1px var(--c2-line)}
+  .c2-alsoc .c2-also ul{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:auto}
+  .c2-alsoc .c2-also a{min-height:44px;font-size:15px}
 }
 @media (min-width:1101px){
+  .c2-p7{grid-template-columns:repeat(4,minmax(0,1fr))}
   .c2-stand{margin-top:72px;transform-origin:50% 0}
-  .c2-also a{min-height:32px;font-size:15px}
+  .c2-alsoc .c2-also a{min-height:32px}
 }
+/* short names keep a 44px target without leaving uneven gaps between them */
+.c2-also a,.c2-also2 a,.c2-alsoline a{justify-content:center}
+@media (hover:hover) and (pointer:fine){.c2-also a,.c2-also2 a,.c2-alsoline a{min-width:0;justify-content:flex-start}}
 
 /* ======================================================================
    P3 PROFESSIONAL (GRAIN in layers)
@@ -356,7 +360,7 @@ body.c2 .c2-fchip{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 
 .c2-sn{margin-top:3px}
 .c2-steps h3{margin-top:6px;font:700 1.375rem/1.2 var(--c2-disp);font-stretch:125%;color:var(--c2-fg)}
 .c2-steps p{margin-top:8px;color:var(--c2-fg-2);font-size:1rem;line-height:1.55}
-body.c2 .c2-pill{justify-self:start;margin-top:14px;padding:6px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--c2-line-2);color:var(--c2-lb2)}
+body.c2 .c2-pill{display:inline-block;justify-self:start;margin-top:14px;padding:6px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--c2-line-2);color:var(--c2-lb2)}
 .c2-fine{margin-top:28px;font-size:.9375rem;line-height:1.55;color:var(--c2-fg-2)}
 .c2-fine + .c2-fine{margin-top:14px}
 /* the links at the end of the fine print keep a 44px hit area without opening up the line */
@@ -453,7 +457,7 @@ body.c2 .zh-guar span::before{content:"";position:absolute;left:3px;top:.38em;wi
   body.c2 .zh-pk .btn{height:52px}
 }
 @media (min-width:768px){
-  .c2-band-p .c2-bimg img{aspect-ratio:1440/560}
+  .c2-band-p .c2-bimg img{aspect-ratio:16/10}
   .c2-band-p .c2-bin{padding-top:56px}
   .c2-price-s .c2-band-p + .c2-w{margin-top:64px}
   .c2-dial{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
@@ -483,8 +487,9 @@ body.c2 .zh-guar span::before{content:"";position:absolute;left:3px;top:.38em;wi
 }
 @media (hover:hover) and (min-width:900px){.c2-exg a:hover .c2-exim img{transform:scale(1.04)}.c2-exg a:hover .c2-mono{color:var(--c2-fg)}}
 @media (min-width:1101px){
+  .c2-band-p .c2-bimg img{aspect-ratio:1440/620}
   .c2-band-p .c2-bin{padding-top:72px}
-  .c2-band-p .c2-sub{font-size:1.125rem}
+  .c2-band-p .c2-sub{font-size:1.125rem;max-width:46em}   /* one line, so it ends above the city lights */
   .c2-price-s .c2-band-p + .c2-w{margin-top:72px}
   .c2-o-amt{font-size:4.5rem}
 }
@@ -680,6 +685,11 @@ html.c2-js .c2-rise.c2-up{transform:none}
   html.c2-js .c2-open .c2-fv[data-v=tl],html.c2-js .c2-open .c2-fv[data-v=tr]{transform:scaleY(.3711)}
   html.c2-js .c2-open .c2-fv[data-v=bl],html.c2-js .c2-open .c2-fv[data-v=br]{transform:scaleY(.4822)}
 
+  /* the pinned chapters already sit in a full screen of space, so their sections start closer to the one before */
+  html.c2-js .c2-pro{padding-top:40px}
+  html.c2-js .c2-sta{padding-top:0}
+  html.c2-js .c2-line{padding-top:24px}
+
   /* P2: Joule's pages stand up as they arrive */
   html.c2-js .c2-stand{transform:perspective(1600px) rotateX(14deg) scale(.94)}
 
@@ -767,8 +777,7 @@ html.c2-js .c2-rise.c2-up{transform:none}
   /* a navy curtain that rises with the steps, so they never sit on the bright light trails (moved by transform only) */
   html.c2-js .c2-proc-dk{display:block;position:absolute;left:0;right:0;top:0;height:calc(var(--vh,1vh) * 160);pointer-events:none;
     background:linear-gradient(to bottom,rgba(3,5,12,0) 0%,rgba(3,5,12,.82) 22%,#03050c 40%);transform:translate3d(0,calc(var(--vh,1vh) * 100),0)}
-  html.c2-js .c2-proc-in{grid-row:2;grid-column:1;margin-top:28vh;padding-bottom:20vh;
-    text-shadow:0 1px 2px rgba(3,5,12,.7),0 0 22px rgba(3,5,12,.9)}   /* the steps cross the light trails: a soft dark halo keeps them readable */
+  html.c2-js .c2-proc-in{grid-row:2;grid-column:1;margin-top:28vh;padding-bottom:20vh}
   html.c2-js .c2-tlw{margin-top:50vh}
   html.c2-js .c2-beam{transform:scaleX(0)}
   html.c2-js .c2-mk{box-shadow:inset 0 0 0 1px var(--c2-line-2);transition:box-shadow .2s}
