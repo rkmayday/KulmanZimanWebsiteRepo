@@ -17,6 +17,21 @@
   };
   addEventListener('zs:shown', fillImgs);
   addEventListener('load', () => setTimeout(fillImgs, 4000));   // a safety net if the loader's event never comes
+
+  // ---------- the menu bar stays fully clear over the helix while the opening plays (html.c3-inhero) ----------
+  // The hero's stop (data-stop-y, kept up to date by the helix block on resize) is where the opening ends; above it the
+  // hero is pinned and nothing scrolls under the bar. Reads only scrollY and that cached number: no layout reads.
+  const hero = $('.c3-hero'), html = D.documentElement;
+  if (hero) {
+    let on = null;
+    const inHero = () => {
+      const stop = +hero.dataset.stopY || 0, v = stop > 0 && scrollY < stop - 1;
+      if (v !== on) { on = v; html.classList.toggle('c3-inhero', v); }
+    };
+    addEventListener('scroll', inHero, { passive: true });
+    if (window.MutationObserver) new MutationObserver(inHero).observe(hero, { attributes: true, attributeFilter: ['data-stop-y'] });
+    inHero();
+  }
 })();
 
 /* =====================================================================================================================

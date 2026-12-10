@@ -17,6 +17,7 @@ body.c3 {
   --c3-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --c3-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --c3-gut: clamp(20px, 3vw, 48px);
+  --c3-colw: 1240px;                              /* one content column: the demo grid, packages, reviews and footer share its left edge */
   --c3-shadow: 0 1px 2px rgba(10, 20, 51, .06), 0 24px 48px -28px rgba(10, 20, 51, .28);
   /* the shared parts read these */
   --bg: #e4e5e9; --fg: #0a1433; --mut: rgba(18, 35, 90, .76); --line: rgba(10, 20, 51, .12); --glass: rgba(255, 255, 255, .72);
@@ -36,8 +37,8 @@ body.c3 :focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
   font-family: var(--c3-mono); font-weight: 500; font-size: 12px; line-height: 1.35; letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3-lab);
 }
 .c3-h1, .c3-h2, .c3-say, .c3-steps h3 { font-weight: 400; color: var(--c3-ink); text-wrap: balance; }
-.c3-h2 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1.1; }
-.c3-say { font-size: clamp(21px, 1.95vw, 28px); line-height: 1.3; max-width: 30ch; margin-inline: auto; }
+.c3-h2 { font-size: clamp(32px, 2.8vw, 42px); line-height: 1.12; }
+.c3-say { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.3; max-width: 30ch; margin-inline: auto; }
 .c3-main p { text-wrap: pretty; }
 .c3-main .c3-say { text-wrap: balance; }   /* the centred statements: even lines, never a lonely last word */
 
@@ -88,12 +89,12 @@ html.c3-calm .c3-pin { position: relative; }
 .c3-facts span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .c3-facts span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 1px; background: var(--c3-acc); }
 .c3-nw { white-space: nowrap; }
-/* a soft ring of page grey behind the words that sit over the helix, so they always read cleanly */
-.c3-h1, .c3-intro p, .c3-facts, .c3-say-one, .c3-end-h, .c3-hero .c3-link { text-shadow: 0 0 20px rgba(228, 229, 233, .95), 0 0 8px rgba(228, 229, 233, .8); }
+/* a faint ring of page grey behind the words that sit over the helix (kept light: a heavy halo smudges the porcelain) */
+.c3-h1, .c3-intro p, .c3-facts, .c3-say-one, .c3-end-h, .c3-hero .c3-link { text-shadow: 0 0 10px rgba(228, 229, 233, .6); }
 
 /* ---------- 2. statement ---------- */
 .c3-state { padding: clamp(120px, 22vh, 240px) var(--c3-gut) clamp(110px, 18vh, 200px); text-align: center; display: grid; gap: clamp(56px, 10vh, 110px); }
-.c3-state .c3-say { max-width: 27ch; font-size: clamp(24px, 2.5vw, 38px); line-height: 1.24; }
+.c3-state .c3-say { max-width: 28ch; font-size: clamp(23px, 2.05vw, 32px); line-height: 1.26; }
 
 /* ---------- section heads ---------- */
 .c3-head { text-align: center; display: grid; justify-items: center; gap: 16px; padding-inline: var(--c3-gut); }
@@ -101,8 +102,8 @@ html.c3-calm .c3-pin { position: relative; }
 .c3-sub { max-width: 46ch; color: var(--c3-ink2); font-size: 17px; line-height: 1.5; margin: 2px auto 0; }
 
 /* ---------- 3. the work: our demos ---------- */
-.c3-work { padding: clamp(40px, 6vh, 80px) 0 clamp(90px, 14vh, 160px); }
-.c3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 56px); row-gap: clamp(48px, 7vh, 80px); width: min(1240px, 100%); margin: clamp(48px, 8vh, 90px) auto 0; padding-inline: var(--c3-gut); }
+.c3-work { padding: clamp(40px, 6vh, 80px) 0 clamp(48px, 8vh, 90px); scroll-margin-top: 56px; }
+.c3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 56px); row-gap: clamp(48px, 7vh, 80px); width: min(var(--c3-colw), 100%); margin: clamp(48px, 8vh, 90px) auto 0; padding-inline: var(--c3-gut); }
 .c3-card { display: grid; gap: 16px; color: var(--c3-ink); text-decoration: none; }
 .c3-card:nth-child(2n) { transform: translateY(clamp(40px, 9vh, 110px)); }
 .c3-card picture { display: block; border-radius: 16px; overflow: hidden; background: #d9dbe1; box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; aspect-ratio: 1440 / 900; }
@@ -116,8 +117,8 @@ html.c3-calm .c3-pin { position: relative; }
 .c3-more { text-align: center; margin: clamp(110px, 16vh, 170px) 0 0; }
 
 /* ---------- 4. interlude: the helix rises through one line ---------- */
-.c3-inter { min-height: 120vh; display: grid; place-items: center; padding: 10vh var(--c3-gut); text-align: center; }
-.c3-say-one { font-size: clamp(24px, 2.3vw, 34px); max-width: 24ch; }
+.c3-inter { min-height: 100vh; display: grid; place-items: center; padding: 4vh var(--c3-gut) 10vh; text-align: center; }
+.c3-say-one { font-size: clamp(23px, 2.05vw, 32px); max-width: 24ch; }
 
 /* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
 .c3-how { padding: clamp(60px, 10vh, 120px) var(--c3-gut) clamp(120px, 18vh, 200px); }
@@ -133,7 +134,7 @@ html.c3-calm .c3-pin { position: relative; }
 
 /* ---------- 6. packages: the live price cards, restyled light ---------- */
 .c3-price { padding: clamp(60px, 10vh, 110px) var(--c3-gut) clamp(90px, 14vh, 150px); }
-.c3-pks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: min(1120px, 100%); margin: clamp(44px, 7vh, 72px) auto 0; align-items: stretch; }
+.c3-pks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: min(calc(var(--c3-colw) - 2 * var(--c3-gut)), 100%); margin: clamp(44px, 7vh, 72px) auto 0; align-items: stretch; }
 body.c3 .zh-pk { position: relative; display: flex; flex-direction: column; padding: 30px 28px 28px; border-radius: 22px; background: #fff; color: var(--c3-ink); box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
 body.c3 .zh-pk h3 { margin: 12px 0 0; font: 500 26px/1.15 var(--c3-sans); }
 body.c3 .zh-pk .amt { margin: 14px 0 0; font: 400 56px/1 var(--c3-sans); display: flex; align-items: flex-start; }
@@ -152,7 +153,7 @@ body.c3 .zh-pk.best .btn { background: #0a1433; color: #fff; box-shadow: 0 12px 
   body.c3 .zh-pk.best .btn:hover { background: #12235a; }
 }
 .c3-care {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 28px; width: min(1120px, 100%); margin: 18px auto 0; padding: 24px 28px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 28px; width: min(calc(var(--c3-colw) - 2 * var(--c3-gut)), 100%); margin: 18px auto 0; padding: 24px 28px;
   border-radius: 22px; background: rgba(255, 255, 255, .55); color: var(--c3-ink); text-decoration: none; box-shadow: 0 0 0 1px var(--c3-line); transition: background .3s, box-shadow .3s;
 }
 .c3-care-t { display: grid; gap: 6px; min-width: 0; }
@@ -164,14 +165,14 @@ body.c3 .zh-pk.best .btn { background: #0a1433; color: #fff; box-shadow: 0 12px 
 .c3-care-p i { font-style: normal; color: var(--c3-ink2); font-size: 14px; }
 .c3-care-go { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #0a1433; font: 500 15px/1 var(--c3-sans); white-space: nowrap; transition: background .25s, color .25s; }
 @media (hover: hover) { .c3-care:hover { background: #fff; box-shadow: 0 0 0 1px var(--c3-line2), var(--c3-shadow); } .c3-care:hover .c3-care-go { background: #0a1433; color: #fff; } }
-.c3-guar { width: min(1120px, 100%); margin: 30px auto 0; }
+.c3-guar { width: min(calc(var(--c3-colw) - 2 * var(--c3-gut)), 100%); margin: 30px auto 0; }
 body.c3 .zh-guar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 0; color: var(--c3-ink2); }
 body.c3 .zh-guar span { display: inline-flex; align-items: center; gap: 10px; }
 body.c3 .zh-guar span::before { content: ""; width: 10px; height: 5px; border: solid #2a4fc4; border-width: 0 0 1.6px 1.6px; transform: translateY(-2px) rotate(-45deg); }
 
 /* ---------- 7. reviews: the live Whop widget, restyled light ---------- */
 .c3-rvw { padding: clamp(50px, 8vh, 90px) var(--c3-gut) clamp(110px, 16vh, 170px); }
-.c3-rv { width: min(1120px, 100%); margin: 0 auto; }
+.c3-rv { width: min(calc(var(--c3-colw) - 2 * var(--c3-gut)), 100%); margin: 0 auto; }
 body.c3 .rv-score { display: grid; justify-items: center; gap: 12px; margin-top: 34px; }
 body.c3 .rv-score b { font: 400 clamp(64px, 8vw, 104px)/.9 var(--c3-sans); color: var(--c3-ink); }
 body.c3 .rstars svg { width: 18px; height: 18px; fill: #0a1433; }
@@ -187,7 +188,7 @@ body.c3 .rcard figcaption span { color: var(--c3-ink2); font-size: 14.5px; }
 @media (hover: hover) { body.c3 .rcard:hover { transform: translateY(-4px); } }
 
 /* ---------- 8. the ending: short helix pieces float around the last button ---------- */
-.c3-end { min-height: 125vh; display: grid; place-items: center; padding: 18vh var(--c3-gut); text-align: center; }
+.c3-end { min-height: 100vh; display: grid; place-items: center; padding: 12vh var(--c3-gut); text-align: center; }
 .c3-end-in { display: grid; justify-items: center; gap: 30px; }
 .c3-end-h { font-size: clamp(32px, 4vw, 60px); line-height: 1.1; }
 .c3-mail { margin: -6px 0 0; color: var(--c3-ink2); font-size: 16px; }
@@ -198,7 +199,7 @@ body.c3 .rcard figcaption span { color: var(--c3-ink2); font-size: 14.5px; }
 /* loader */
 body.c3 .ld { background: #e4e5e9; }
 body.c3 .ld-f { fill: #0a1433; filter: none; }
-body.c3 .ld-o { stroke: #0a1433; filter: none; }
+body.c3 .ld-o { display: none; }                 /* no outlined letters on the light page: the filled mark carries the progress */
 body.c3 .ld-row { color: var(--c3-ink2); font-family: var(--c3-mono); letter-spacing: .1em !important; }
 body.c3 .ld-row > span:last-child { color: #0a1433; }
 body.c3 .ld-bar { background: rgba(10, 20, 51, .14); }
@@ -207,8 +208,16 @@ body.c3 .ld-bar i { background: #0a1433; }
 /* menu bar */
 body.c3 .nav { color: var(--c3-ink); }
 body.c3 .nav .wrap { width: 100%; padding-inline: max(var(--c3-gut), env(safe-area-inset-left)) max(var(--c3-gut), env(safe-area-inset-right)); }
-body.c3 .nav.stuck { background: rgba(228, 229, 233, .8); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--c3-line); }
-@media (hover: none), (pointer: coarse) { body.c3 .nav.stuck { background: #e4e5e9; } }
+body.c3 .nav { transition: background-color .3s; }
+/* once past the opening the bar turns soft glass so the words below never run under the menu; no hairline, so a helix
+   passing the top is never sliced by a line */
+body.c3 .nav.stuck { background: rgba(228, 229, 233, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
+@media (hover: none), (pointer: coarse) { body.c3 .nav.stuck { background: #e4e5e9; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* during the opening (the hero is pinned, nothing scrolls under the menu) the bar stays fully clear over the helix, like Garri's.
+   zs-c3.js sets html.c3-inhero while scrollY is above the hero's stop */
+html.c3-inhero body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* the phone menu is open: the bar above it is solid, so no helix shows behind the gear and close buttons */
+html.c3-root body.c3.menu-open .nav.nav { background: #e9eaee; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
 body.c3 .nav .brand, body.c3 .zf-brand { background: #0a1433; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat; transition: opacity .25s; }
 body.c3 .nav .brand img, body.c3 .zf-brand img { visibility: hidden; filter: none; }
 body.c3 .nav .brand { display: block; line-height: 0; }
@@ -315,6 +324,7 @@ body.c3 footer.zf { position: relative; z-index: 2; background: #e4e5e9; border-
 body.c3 footer.zf h3 { color: var(--c3-ink); font-family: var(--c3-mono); letter-spacing: .1em !important; }
 body.c3 footer.zf a { color: var(--c3-ink2); }
 @media (hover: hover) { body.c3 footer.zf a:hover { color: var(--c3-ink); } }
+body.c3 footer.zf .wrap { width: min(var(--c3-colw), 100%); padding-inline: max(var(--c3-gut), env(safe-area-inset-left)) max(var(--c3-gut), env(safe-area-inset-right)); }
 body.c3 .zf-brand { display: inline-block; line-height: 0; }
 body.c3 .zf-base { border-top-color: var(--c3-line); }
 
@@ -335,7 +345,8 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 /* phones: the footer stays compact (two columns), the Order links get the full width so no name breaks inside its brackets */
 @media (max-width: 800px) {
   body.c3 .zf-grid { gap: 30px 20px; }
-  body.c3 .zf-grid > :last-child { grid-column: 1 / -1; }
+  body.c3 .zf-grid > :nth-child(2), body.c3 .zf-grid > :last-child { grid-column: 1 / -1; }
+  body.c3 .zf-grid > :nth-child(2) ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
 }
 /* three price cards side by side down to 900px (a landscape tablet still fits them), then one column */
 @media (min-width: 901px) and (max-width: 1100px) {
@@ -359,6 +370,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-facts { gap: 7px 20px; }
   .c3-state { padding: 18vh var(--c3-gut) 14vh; gap: 9vh; }
   .c3-say { font-size: 21px; }
+  .c3-h2 { font-size: 29px; }                     /* the headline (30px+) stays the biggest words on a phone */
   .c3-grid { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; gap: 14px; margin-top: 44px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .c3-grid::-webkit-scrollbar { display: none; }
   .c3-card { flex: 0 0 min(74vw, 330px); scroll-snap-align: start; gap: 12px; }
@@ -368,6 +380,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-cap > span { text-align: left; font-size: 11px; }
   .c3-cap b { font-size: 18px; }
   .c3-more { margin-top: 30px; }
+  .c3-work { scroll-margin-top: 64px; }
   .c3-inter { min-height: 110svh; }
   .c3-say-one { font-size: 24px; max-width: 20ch; }
   .c3-steps { margin-top: 44px; }
@@ -378,7 +391,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-care { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px; }
   .c3-care-p b { font-size: 36px; }
   body.c3 .rcard { padding: 26px 24px; }
-  .c3-end { min-height: 110svh; padding: 16vh var(--c3-gut); }
+  .c3-end { min-height: 100svh; padding: 12vh var(--c3-gut); }
   .c3-end-h { font-size: 34px; }
 }
 /* phones held upright: the four facts sit in two tidy lines, two short ones on the left, two long ones on the right */
@@ -387,7 +400,13 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
   .c3-hero { height: 185vh; }
-  .c3-h1 { font-size: clamp(34px, 4.6vw, 48px); }
+  .c3-h1 { font-size: clamp(40px, 5.6vw, 54px); }
+  .c3-intro p { font-size: 21px; max-width: 30ch; }
+}
+/* big screens: a bigger headline over the helix, and a wider demo grid (cards about 620px) so the pictures carry the page */
+@media (min-width: 1600px) {
+  body.c3 { --c3-colw: 1400px; }
+  .c3-h1 { font-size: clamp(56px, 3.9vw, 72px); }
 }
 /* a phone held sideways (short and wide): a smaller headline, and the facts sit in a column beside the intro */
 @media (orientation: landscape) and (max-height: 500px) {
