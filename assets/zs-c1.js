@@ -155,7 +155,7 @@
     css(F.selBar, 'transform', 'translateY(' + (F.selY[i] || 0) + 'px)');
     F.ticks.forEach((t, k) => t.classList.toggle('on', k === i));
     txt(F.code, FEED[i][0]); txt(F.name, FEED[i][1]); txt(F.src, FEED[i][2]);
-    // the picture comes in like a downlink: the new feed slides down over the old one, an orange scan line on its edge
+    // the picture comes in like a downlink: the new feed slides down over the old one, a blue scan line on its edge
     if (F.anim) { F.anim.cancel(); F.anim = null; }
     F.layers.forEach((L, k) => { L.classList.toggle('on', k === i); L.classList.toggle('out', slide && k === prev); L.classList.remove('dl'); });
     const L = F.layers[i]; if (!slide || !L || !L.animate) { F.layers.forEach(x => x.classList.remove('out')); return; }
