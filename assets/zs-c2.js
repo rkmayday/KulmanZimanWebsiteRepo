@@ -203,13 +203,15 @@
   // P6 How it works: the photo settles while the steps scroll over it; a beam joins the three rounds
   scene('.c2-proc', {
     lo: -1.2, hi: 3,
-    init() { this.img = $('.c2-proc-bg img', this.el); this.row = $('.c2-steps', this.el); this.beam = $('.c2-beam', this.el); this.mk = $$('.c2-mk', this.el); },
+    init() { this.img = $('.c2-proc-bg img', this.el); this.row = $('.c2-steps', this.el); this.beam = $('.c2-beam', this.el); this.mk = $$('.c2-mk', this.el); this.dk = $('.c2-proc-dk', this.el); },
     measure() { this.hi = this.h / VH + 0.2; this.rowOff = this.row ? this.row.getBoundingClientRect().top + scrollY - this.top : 0; this.drawn = NaN; },
     render(u) {
       tf(this.img, `scale(${(1.08 - 0.08 * seg(u, -1, 1.2)).toFixed(4)})`);
       const b = clamp((0.85 * VH - this.rowOff + u * VH) / (0.45 * VH));
       tf(this.beam, `scaleX(${b.toFixed(4)})`);
       this.mk.forEach((m, i) => cls(m, 'on', b >= [0.001, 0.5, 0.999][i]));
+      // the curtain's clear edge stays 42% of a screen above the steps (the row's top on screen is rowOff - u * VH)
+      tf(this.dk, `translate3d(0,${r2(clamp(this.rowOff - u * VH - 0.42 * VH, -0.6 * VH, VH))}px,0)`);
     }
   });
 
