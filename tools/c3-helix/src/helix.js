@@ -63,8 +63,9 @@ export const CFG = {
   aoR: .55, aoFall: 1, aoI: 2.4, aoIHero: 1.4, aoIRise: 1.5, aoRHero: 1.0, aoHalf: false, aoQ: 'High',
   // low tier: a cheap near blur (Garri's phone softens the strand nearest the camera too): each pixel's blur weight
   // comes from its own depth (written with the colour), and one last pass mixes in a soft copy taken from the mipmaps
-  // (lowNear: how much, lowNearLod: how soft; 0 turns it off)
-  lowNear: 1, lowNearLod: 1.9,
+  // (lowNear: how much, lowNearLod: how soft, lowNearSpread: how far a near edge softens over what lies behind it; 0
+  // turns it off). Q2: 13 taps from a finer level (1.9, was 8 from 2.2) and a wider spread, so no stair-steps
+  lowNear: 1, lowNearLod: 1.9, lowNearSpread: 2.6,
   // depth of field: blur grows from the focus (the helix centre) towards the camera
   // (focusRange and focusShift in helix radii; the ending's pieces blur less: fieldBokeh)
   dof: 1, bokeh: 4.5, focusRange: 1.5, focusShift: 0, fieldBokeh: .35,
@@ -273,10 +274,10 @@ export function start(X) {
     nbRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: false,
       generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter });
     nbMat = new ShaderMaterial({
-      uniforms: { tMap: { value: nbRT.texture }, px: { value: [1, 1] }, lod: { value: CFG.lowNearLod } },
+      uniforms: { tMap: { value: nbRT.texture }, px: { value: [1, 1] }, lod: { value: CFG.lowNearLod }, spread: { value: CFG.lowNearSpread } },
       vertexShader: 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
       fragmentShader: [
-        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 px;\nuniform float lod;\nvarying vec2 vUv;',
+        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 px;\nuniform float lod;\nuniform float spread;\nvarying vec2 vUv;',
         'void main() {',
         '  vec4 s = texture2D( tMap, vUv );',
         '  // a small Gaussian-like disc from a finer mip level (13 bilinear taps: the centre, a ring of 6 and an outer ring of',
@@ -290,7 +291,7 @@ export function start(X) {
         '    + textureLod( tMap, vUv + d * vec2( 1.645, 0.95 ), lod ) + textureLod( tMap, vUv + d * vec2( -1.645, -0.95 ), lod )',
         '    + textureLod( tMap, vUv + d * vec2( -1.645, 0.95 ), lod ) + textureLod( tMap, vUv + d * vec2( 1.645, -0.95 ), lod );',
         '  b += r1 * 0.09 + r2 * 0.05;',
-        '  float w = clamp( max( 1.0 - s.a, ( 1.0 - b.a ) * 1.6 ), 0.0, 1.0 );',
+        '  float w = clamp( max( 1.0 - s.a, ( 1.0 - b.a ) * spread ), 0.0, 1.0 );',
         '  gl_FragColor = vec4( mix( s.rgb, b.rgb, w * w * ( 3.0 - 2.0 * w ) ), 1.0 );',
         '  #include <tonemapping_fragment>',
         '  #include <colorspace_fragment>',
@@ -549,7 +550,7 @@ export function start(X) {
   if (dev) Object.assign(api, { CFG, renderer, scene, cam, mat, composer, ao, dof, smaa, tone, outPass, U, FT, FP,
     force(o) { FORCE = o; dirty = true; kick(); },
     rebake() {
-      renderer.toneMappingExposure = low && !NB ? CFG.lowExposure : CFG.exposure; setBg(); if (nbMat) nbMat.uniforms.lod.value = CFG.lowNearLod;
+      renderer.toneMappingExposure = low && !NB ? CFG.lowExposure : CFG.exposure; setBg(); if (nbMat) { nbMat.uniforms.lod.value = CFG.lowNearLod; nbMat.uniforms.spread.value = CFG.lowNearSpread; }
       scene.environmentIntensity = low ? CFG.lowEnvI : CFG.envI; scene.environmentRotation.set(CFG.envRX, CFG.envRY, CFG.envRZ);
       aimKey(); U.aoBake.value = low ? CFG.lowAoBake : 1; U.aoDirect.value = low ? CFG.lowAoDirect : 0; U.lift.value = KF.lift;
       if (composer) { dofPass.enabled = CFG.dof > 0; ao.enabled = CFG.aoI > 0; ao.configuration.distanceFalloff = CFG.aoFall; ao.configuration.intensity = CFG.aoI;
