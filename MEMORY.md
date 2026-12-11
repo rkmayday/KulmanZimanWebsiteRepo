@@ -977,7 +977,7 @@ from the notes up to Dec 11.
 
 ## 14. In progress / open items (as of Dec 11)
 
-### v590 (in progress, not shipped)
+### v590 (SHIPPED Dec 11; all 19 pages ALL CLEAR on the 3 checks)
 - Ryder page: glow, signature, the new 6 demos, a dark home-style card back, fixed cut digits/logos.
 - Cut-letter check (check 3 in tools/ui-check) fixed site-wide.
 - Desktop scroll-lag fix.
