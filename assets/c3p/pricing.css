@@ -13,6 +13,7 @@ html.c3p-nogl .c3p-fallback {
 }
 
 .pr { --pr-pane: rgba(255, 255, 255, .92); --pr-hair: 0 0 0 1px rgba(10, 20, 51, .08); }
+.pr .c3p-main .c3p-lede { color: rgba(14, 28, 74, .86); }
 .pr .c3p-h1, .pr .c3p-h2, .pr .c3p-head .c3p-lede, .pr .pr-hero .c3p-lede { text-shadow: 0 0 12px rgba(221, 221, 222, .55); }
 
 /* ---------------- hero: the words on the left, the pages slider on a pane on the right ---------------- */
@@ -59,7 +60,9 @@ html.c3p-nogl .c3p-fallback {
 
 /* ---------------- the packages (the shared /concept cards, with the live page's full lists) ---------------- */
 .pr-pks { margin-top: 0; }
+.pr-tiers > .c3-pks, .pr-tiers > .c3-care, .pr-tiers > .c3-guar { width: min(calc(var(--c3-colw) - 2 * var(--c3-gut)), calc(100% - 2 * var(--c3-gut))); }
 body.c3.pr .zh-pk { background: var(--pr-pane); box-shadow: var(--pr-hair), var(--c3-shadow); }
+body.c3.pr .zh-pk .amt, body.c3.pr .zh-pk h3 { color: #0a1433; }
 body.c3.pr .zh-pk .pr-sub { margin: 12px 0 0; color: rgba(18, 35, 90, .76); font-size: 15.5px; line-height: 1.45; }
 body.c3.pr .zh-pk ul { gap: 9px; font-size: 15px; margin: 18px 0 26px; padding-top: 18px; }
 body.c3.pr .zh-pk li { align-items: flex-start; }
@@ -127,10 +130,10 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-proc .c3p-head { max-width: 760px; }
 .pr-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); position: relative; }
 .pr-steps li { position: relative; display: grid; gap: 12px; align-content: start; padding: clamp(24px, 2.4vw, 32px); padding-top: 64px; border-radius: 22px; background: var(--pr-pane); box-shadow: var(--pr-hair), var(--c3-shadow); color: rgba(18, 35, 90, .76); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, opacity .8s cubic-bezier(.2, .8, .2, 1); }
-.pr-steps li::before { content: ""; position: absolute; left: clamp(24px, 2.4vw, 32px); right: clamp(24px, 2.4vw, 32px); top: 38px; height: 1px; background: rgba(10, 20, 51, .14); }
-.pr-steps li::after { content: ""; position: absolute; left: clamp(24px, 2.4vw, 32px); right: clamp(24px, 2.4vw, 32px); top: 38px; height: 1px; background: #2a4fc4; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1) calc(var(--dl, 0s) + .3s); }
+.pr-steps li::before { content: ""; position: absolute; left: calc(clamp(24px, 2.4vw, 32px) + 34px); right: clamp(24px, 2.4vw, 32px); top: 38px; height: 1px; background: rgba(10, 20, 51, .14); }
+.pr-steps li::after { content: ""; position: absolute; left: calc(clamp(24px, 2.4vw, 32px) + 34px); right: clamp(24px, 2.4vw, 32px); top: 38px; height: 1px; background: #2a4fc4; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1) calc(var(--dl, 0s) + .3s); }
 .pr-steps li.in::after { transform: scaleX(1); }
-.pr-n { position: absolute; top: 26px; left: clamp(24px, 2.4vw, 32px); padding-right: 10px; background: #fff; font: 500 12px/24px var(--c3-mono); letter-spacing: .08em !important; color: #2a4fc4; z-index: 1; }
+.pr-n { position: absolute; top: 26px; left: clamp(24px, 2.4vw, 32px); font: 500 12px/24px var(--c3-mono); letter-spacing: .08em !important; color: #2a4fc4; z-index: 1; }
 .pr-steps h3 { margin: 0; font: 500 22px/1.2 var(--c3-sans); color: #0a1433; }
 .pr-steps p { margin: 0; font-size: 16px; line-height: 1.5; }
 .pr-when { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 500 12px/1.3 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: #0a1433; }
@@ -176,6 +179,11 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 
 /* ---------------- phones: the calm version ---------------- */
 @media (max-width: 767px) {
+  /* the packages here carry the live page's full lists, too tall to stack (the shared phone stack would hide each card's
+     button under the next card): a plain column of cards, opaque; the shared price roll, sheen, ticket and pills stay */
+  html.c3m.c3m-stack body.c3.pr .zh-pk, html.c3m.c3m-stack body.c3.pr .zh-pk.c3m-l { position: relative; top: auto; rotate: none; scale: none; }
+  body.c3.pr .zh-pk { background: #fff; }
+  .pr .c3m-pshade { display: none; }
   .pr-hero { padding-top: calc(var(--c3p-navh) + 40px); gap: 28px; }
   .pr-hero .c3p-h1 { font-size: clamp(40px, 11.5vw, 54px); }
   .pr-q { border-radius: 22px; gap: 16px; }

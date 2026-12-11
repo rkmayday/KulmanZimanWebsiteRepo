@@ -72,8 +72,10 @@
   <label>Domain you'd like<input name="domain" placeholder="yourbusiness.com"></label>
   <label>What should the site do?<textarea name="message" required></textarea></label>
   <div class="ab-row"><button class="c3-btn ab-send" type="submit"><span>Send my brief</span></button><small>Goes straight to our inbox. Nothing is stored on this site.</small></div>
-  <p class="ab-msg ok" role="status">Brief sent. Thank you! We will reply soon.</p>
-  <p class="ab-msg fail" role="status">It didn't go through automatically. Your brief is ready to send in one click: <a id="gm" href="#">Send with Gmail</a> or <a id="ma" href="#">use your email app</a>.</p>
+  <div class="ab-msgs" role="status">
+   <p class="ab-msg ok">Brief sent. Thank you! We will reply soon.</p>
+   <p class="ab-msg fail">It didn't go through automatically. Your brief is ready to send in one click: <a id="gm" href="#">Send with Gmail</a> or <a id="ma" href="#">use your email app</a>.</p>
+  </div>
  </form>
 </section>
 

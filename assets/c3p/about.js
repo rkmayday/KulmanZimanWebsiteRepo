@@ -1,6 +1,6 @@
 /* Ziman Sites, /concept-about. Our own code, written from the "About" spec in clients/zs-redesign/c3pages/backgrounds.json:
    a navy aurora (two curtain layers of soft rays hanging from a bright wavy lip) over a dark horizon and ground band.
-   - scroll brings the dawn up: the curtain lowers (62% -> 42% of the screen height on a desktop) and brightens (.8 -> 1.1);
+   - scroll brings the dawn up: the curtain lowers (65% -> 42% of the screen height on a desktop) and brightens (.8 -> 1.1);
    - scrolling makes the curtains sway faster, then they calm down at rest;
    - each chapter that reaches the middle of the screen lifts the front curtain about 15% for half a second;
    - desktop pointer "wind": the rays lean with the pointer's horizontal offset (eased over about a second);
@@ -55,17 +55,18 @@ void main() {
   float boost = u_int * (1. + .15 * u_pulse);
 
   vec3 c = vec3(.114, .227, .561) * Ib * .55 * u_int + front * If * boost + vec3(.910, .925, .961) * lip * .45 * boost;
-  c += vec3(.165, .310, .769) * exp(min(df, 0.) * 14.) * step(df, 0.) * rf * .22 * boost;   // mist on the water under the lip
+  c += vec3(.165, .310, .769) * exp(min(df, 0.) * 7.) * step(df, 0.) * (.35 + .65 * rf) * .6 * boost;   // mist on the water under the lip
   col += 1. - exp(-c * 1.2);
+  col = mix(col, vec3(.020, .039, .110), smoothstep(.8, 1.02, y) * .55);   // the sky darkens again toward the top (calm under the menu bar)
 
   // the ground: a dark hill whose top line never sways (it follows the lowering base, not the curtain)
   float yg = u_base - .085 + .045 * sin(x * 1.3 + .7) + .05 * (x - .5) + .03 * (c3_noise1(x * 2.6 + 11.) - .5);
   float dg = y - yg;
   float g = 1. - smoothstep(-.012, .012, dg);
-  vec3 ground = vec3(.024, .043, .122);
+  vec3 ground = vec3(.018, .034, .098);
   ground += vec3(.165, .310, .769) * exp(min(dg, 0.) * 18.) * rf * .25 * boost;   // the curtain's faint reflection just under the ridge
   col = mix(col, ground, g);
-  col += vec3(.812, .851, .961) * exp(-(dg * 140.) * (dg * 140.)) * .07 * boost;     // a thin rim light along the ridge
+  col += vec3(.812, .851, .961) * exp(-(dg * 140.) * (dg * 140.)) * .12 * boost;     // a thin rim light along the ridge
 
   // a soft vignette and a little grain
   vec2 q = (uv - .5) * vec2(1.15, 1.);
@@ -89,14 +90,14 @@ void main() {
 
     // ---------- the aurora ----------
     let pulseAt = -1, windV = 0;
-    const st = { base: .62, int: .8, pulse: 0 };
+    const st = { base: .65, int: .8, pulse: 0 };
     const bg = window.C3BG ? C3BG.start({
       frag: FRAG,
-      uniforms: { u_base: .62, u_int: .8, u_pulse: 0, u_wind: 0 },
+      uniforms: { u_base: .65, u_int: .8, u_pulse: 0, u_wind: 0 },
       dprCap: 2, phoneDprCap: 1.25, scale: .75, phoneFps: 30, fadeMs: 800,
       onFrame(s, bg) {
         const p = s.prog;
-        const baseT = s.phone ? .56 - .08 * p : .62 - .2 * p;
+        const baseT = s.phone ? .56 - .08 * p : .65 - .23 * p;
         const intT = .8 + .3 * p;
         if (s.first) { st.base = baseT; st.int = intT; }
         const k = 1 - Math.exp(-s.dt / .4);
