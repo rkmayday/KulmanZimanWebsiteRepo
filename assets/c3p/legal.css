@@ -1,24 +1,43 @@
-/* Ziman Sites, /concept-legal: the Legal page in the /concept design. A light page: grey paper (#ddddde) under a faint navy
-   halftone print screen (the shader is in assets/c3p/legal.js). The notices sit on one clean paper sheet; the dots live in
-   the margins. A sticky contents rail on wide screens, a contents pill on phones and tablets. No backdrop-filter, no blend
-   modes, no stroked letters, no text glow; every state change eases; phones get the calm version. */
+/* Ziman Sites, /concept-legal: the Legal page in the /concept design. A light page: grey paper (#ddddde) with soft window
+   light lying across it (the shader is in assets/c3p/legal.js). The notices sit on one clean paper sheet; the prism edge only
+   lives in the margins. A sticky contents rail on wide screens, a contents pill on phones and tablets. No backdrop-filter, no
+   blend modes, no stroked letters, no text glow; every state change eases; phones get the calm version. */
 html.c3p-root { --c3p-bg: #ddddde; }
-/* no WebGL: a still screen of navy dots at 45 degrees (a rotated pseudo-element), fading out down the page */
+/* no WebGL: a still window of light (a skewed pseudo-element: a soft white patch for each window, masked soft at the top and
+   bottom, with soft mullion and transom bars), fading out down the page. No dots, no patterns, no blur filter. */
 html.c3p-nogl .c3p-fallback { overflow: hidden; }
 html.c3p-nogl .c3p-fallback::before {
-  content: ""; position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; transform: rotate(45deg);
-  background: radial-gradient(circle, rgba(10, 20, 51, .5) 0 1px, rgba(10, 20, 51, 0) 1.6px) 0 0 / 7px 7px; opacity: .32;
+  --bar: rgba(221, 221, 222, .6);
+  content: ""; position: absolute; left: 9%; top: -4%; width: 62%; height: 100%; transform-origin: 0 0; transform: skewX(32deg);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 9px), var(--bar) calc(50% - 3px), var(--bar) calc(50% + 3px), transparent calc(50% + 9px)) 0 0 / 55% 100%,
+    linear-gradient(transparent calc(33.3% - 9px), var(--bar) calc(33.3% - 3px), var(--bar) calc(33.3% + 3px), transparent calc(33.3% + 9px),
+      transparent calc(66.7% - 9px), var(--bar) calc(66.7% - 3px), var(--bar) calc(66.7% + 3px), transparent calc(66.7% + 9px)) 0 0 / 55% 100%,
+    linear-gradient(90deg, rgba(244, 245, 248, 0), rgba(244, 245, 248, .75) 7%, rgba(244, 245, 248, .75) 93%, rgba(244, 245, 248, 0)) 0 0 / 55% 100%,
+    linear-gradient(90deg, transparent calc(50% - 9px), var(--bar) calc(50% - 3px), var(--bar) calc(50% + 3px), transparent calc(50% + 9px)) 100% 30% / 32% 66%,
+    linear-gradient(transparent calc(33.3% - 9px), var(--bar) calc(33.3% - 3px), var(--bar) calc(33.3% + 3px), transparent calc(33.3% + 9px),
+      transparent calc(66.7% - 9px), var(--bar) calc(66.7% - 3px), var(--bar) calc(66.7% + 3px), transparent calc(66.7% + 9px)) 100% 30% / 32% 66%,
+    linear-gradient(90deg, rgba(244, 245, 248, 0), rgba(244, 245, 248, .42) 9%, rgba(244, 245, 248, .42) 91%, rgba(244, 245, 248, 0)) 100% 30% / 32% 66%;
+  background-repeat: no-repeat;
+  -webkit-mask: linear-gradient(transparent, #000 6%, #000 94%, transparent) 0 0 / 55% 100% no-repeat,
+    linear-gradient(transparent, #000 9%, #000 91%, transparent) 100% 30% / 32% 66% no-repeat;
+  mask: linear-gradient(transparent, #000 6%, #000 94%, transparent) 0 0 / 55% 100% no-repeat,
+    linear-gradient(transparent, #000 9%, #000 91%, transparent) 100% 30% / 32% 66% no-repeat;
+}
+@media (max-aspect-ratio: 4/5) {   /* tall phone screens: the main window only, narrower (as the shader does) */
+  html.c3p-nogl .c3p-fallback::before { left: 8%; width: 62%; height: 90%; transform: skewX(24deg);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 0 0, 0 0, 0 0; -webkit-mask-size: 100% 100%, 0 0; mask-size: 100% 100%, 0 0; }
 }
 html.c3p-nogl .c3p-fallback::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(221, 221, 222, 0) 30%, rgba(221, 221, 222, .7)); }
 
 .lg {
-  --lg-paper: rgba(232, 232, 234, .8);        /* the sheet: nearly clean paper over the screen */
+  --lg-paper: rgba(232, 232, 234, .8);        /* the sheet: nearly clean paper over the background */
   --lg-card: rgba(238, 238, 240, .95);        /* the contents cards */
   --lg-hair: rgba(10, 20, 51, .09);
   --lg-ring: rgba(10, 20, 51, .18);
   --lg-ease: cubic-bezier(.2, .8, .2, 1);
 }
-/* text straight on the dots: full-strength ink (the /concept greys are for plain #ddddde) */
+/* text straight on the background: full-strength ink (the /concept greys are for plain #ddddde) */
 body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); --c3-lab: #0a1433; --c3-ink2: rgba(10, 20, 51, .86); }
 .lg .c3p-main .c3p-lede { color: #0a1433; }
 .lg-toast { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }

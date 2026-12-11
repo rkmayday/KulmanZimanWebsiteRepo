@@ -334,7 +334,7 @@ html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before {
 /* round the card it is the card's own rounded rectangle: the moon's black edge and a 1px white rim 1-2px outside the card
    (an outline, snapped to whole pixels), the blue fringe and corona as soft outer glows */
 html.c3p-nogl .rz-cardbox::before {
-  content: ""; position: absolute; inset: -2px; border-radius: 26px; pointer-events: none; z-index: -1; background: #03060f;
+  content: ""; position: absolute; inset: -2px calc(var(--rz-fi, 0px) - 2px); border-radius: 26px; pointer-events: none; z-index: -1; background: #03060f;
   outline: 1px solid rgba(255, 255, 255, .92); outline-offset: -1px;
   box-shadow: 0 0 3px 1px rgba(201, 212, 245, .8), 0 0 12px 3px rgba(42, 79, 196, .75), 0 0 44px 10px rgba(29, 58, 143, .5), 0 0 120px 34px rgba(29, 58, 143, .26);
 }

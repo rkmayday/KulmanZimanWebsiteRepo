@@ -212,7 +212,7 @@ void main() {
 
     // ---------- state the frame reads (events and measuring write plain numbers) ----------
     const M = { ok: false };
-    const st = { x: 0, y: 0, R: 300, bx: 300, by: 300, cr: 300, L: 120, rim: 0, cor: 0, ox: 0, oy: 0, bA: 0, bS: 0, bZ: 1, lean: 0, swell: 0, sg: 1, trail: 0, strm: 1, tdx: 0, tdy: 0, station: 'hero', init: false };
+    const st = { x: 0, y: 0, R: 300, bx: 300, by: 300, cr: 300, L: 120, rim: 0, cor: 0, ox: 0, oy: 0, tx: 0, ty: 0, bA: 0, bS: 0, bZ: 1, lean: 0, swell: 0, sg: 1, trail: 0, strm: 1, tdx: 0, tdy: 0, station: 'hero', init: false };
     const G = new Float32Array(16);
     let t0 = -1, swellT = 0, pulseAt = -1e9, flareAt = -1e9, nextAt = -1e9, parked = false;
     const fl = { a: 0, from: 0, to: 0, at: -1e9, dur: 900, on: false, run: false };
@@ -359,22 +359,22 @@ void main() {
       const fA = fl.run ? fl.from + (fl.to - fl.from) * flipEase((now - fl.at) / fl.dur) : fl.a;
       const fa = fA * DEG, edge = Math.abs(Math.sin(fa));
       let bx = 0, by = 0, crr = -1;   // the shape (rounded box); left at crr < 0 it is the circle of radius R
-      let x, y, R, L, rim, cor, ox = 0, oy = 0, bA = 135 * DEG, bS = 0, bZ = 1, lean = 0, trail = 0, strm = .6, tdx = 0, tdy = 0, ceil = 1e5;
+      let x, y, R, L, rim, cor, ox = 0, oy = 0, tx = 0, ty = 0, bA = 135 * DEG, bS = 0, bZ = 1, lean = 0, trail = 0, strm = .6, tdx = 0, tdy = 0, ceil = 1e5;
       const fall = RM ? 0 : Math.max(0, s.scrollV - 30) / 1400;   // the trail shows while the light is travelling down
       const stn = st.station;
       if (stn === 'hero' || stn === 'none') {
         x = M.cx; y = M.cy - sc; R = Rh;
         // the card's own rounded rectangle, a hair outside its edge
         bx = M.hw + GAP; by = M.hh + GAP; crr = M.cr + GAP;
-        if (!M.split) {   // phones and tablets: as the light fades on the first scroll it lets go of the card, rounding out into a circle
-          const m = ss(.06, .45, p), lg = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), m));
-          bx = lg(bx, Rh); by = lg(by, Rh); crr = lg(crr, Rh);
-        }
+        // (phones and tablets: the light fades out still hugging the card; the rider then comes up round on the spine)
         L = Rh * mix(.14, .5, unf);
         rim = rimI; cor = corI; strm = unf;
         if (M.split) { tdx = 1; } else { tdy = -1; }   // the words: to the right of the card / under it
-        ox = .06 * md * (1 - ie) - .05 * Rh * tc * (1 - hand);
-        oy = -.03 * md * (1 - ie) + .035 * Rh * tc * (1 - hand);
+        // third contact: the sun slips a few px to the lower right (the moon stays on the card, so no dark band ever shows
+        // outside it); only a thin sliver of light thickens the rim on that side, where the bead flares
+        tx = .012 * Rh * tc * (1 - hand); ty = .0084 * Rh * tc * (1 - hand);
+        ox = .06 * md * (1 - ie) - tx;
+        oy = -.03 * md * (1 - ie) + ty;
         // second contact (the glint), third contact (on the first scroll, lower right, clear of the card), the flip's sweep
         const bTc = ss(.03, .13, p) * (1 - ss(.3, .52, p)) * 1.1;
         const bFl = fl.run ? edge * .95 : 0;
@@ -387,9 +387,9 @@ void main() {
           const h = hand;
           y = mix(y, riderY, ss(0, 1, h));
           R = Math.exp(mix(Math.log(Rh), Math.log(Rr), h));
-          // the card's rectangle rounds into the small round rider as it drops
-          const lg = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), h));
-          bx = lg(bx, Rr); by = lg(by, Rr); crr = lg(crr, Rr);
+          // the card's rectangle rounds into a circle (a little ahead of the drop) while it shrinks to the small round rider
+          const m = ss(0, .3, h), k = R / Rh, lg = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), m)) * k;
+          bx = lg(bx, Rh); by = lg(by, Rh); crr = lg(crr, Rh);
           L = Math.exp(mix(Math.log(L), Math.log(Rr * 2.8), h));
           ox *= 1 - h; oy *= 1 - h;
           tdx = mix(tdx, -.5, h);   // riding: the corona eases off the date read-out on the left
@@ -441,7 +441,7 @@ void main() {
 
       // ease toward the targets (the centre follows its anchor with a very short lag; snapped on a station change)
       if (snap || !st.init) {
-        Object.assign(st, { x, y: yU, R, bx, by, cr: crr, L, rim, cor, ox, oy, bS, bA, bZ, trail, strm, tdx, tdy, init: true });
+        Object.assign(st, { x, y: yU, R, bx, by, cr: crr, L, rim, cor, ox, oy, tx, ty, bS, bA, bZ, trail, strm, tdx, tdy, init: true });
       } else {
         const dt = s.dt;
         const nx = ease(st.x, x, dt, .05), ny = ease(st.y, yU, dt, .05);
@@ -449,7 +449,7 @@ void main() {
         st.x = nx; st.y = ny;
         const k = (a, b, tau) => { const v = ease(a, b, dt, tau); if (Math.abs(v - b) > Math.max(.002, Math.abs(b) * .002)) busy = true; return v; };
         st.R = k(st.R, R, .08); st.bx = k(st.bx, bx, .08); st.by = k(st.by, by, .08); st.cr = k(st.cr, crr, .08); st.L = k(st.L, L, .12); st.rim = k(st.rim, rim, .06); st.cor = k(st.cor, cor, .12);
-        st.ox = k(st.ox, ox, .1); st.oy = k(st.oy, oy, .1); st.bS = k(st.bS, bS, .06); st.bZ = k(st.bZ, bZ, .2);
+        st.ox = k(st.ox, ox, .1); st.oy = k(st.oy, oy, .1); st.tx = k(st.tx, tx, .1); st.ty = k(st.ty, ty, .1); st.bS = k(st.bS, bS, .06); st.bZ = k(st.bZ, bZ, .2);
         st.trail = k(st.trail, trail, .25); st.strm = k(st.strm, strm, .3); st.tdx = k(st.tdx, tdx, .3); st.tdy = k(st.tdy, tdy, .3);
         let da = bA - st.bA; da = Math.atan2(Math.sin(da), Math.cos(da)); st.bA += da * (1 - Math.exp(-dt / .06));
       }
@@ -483,7 +483,7 @@ void main() {
       rp[1] *= 1 + tap * rp[0];
 
       const U = bg.uniforms;
-      U.u_c = [st.x + xs, st.y]; U.u_R = st.R; U.u_B = sB; U.u_cr = sCr; U.u_tap = tap;
+      U.u_c = [st.x + xs + st.tx, st.y - st.ty]; U.u_R = st.R; U.u_B = sB; U.u_cr = sCr; U.u_tap = tap;
       U.u_hug = stn === 'hero' ? 1 - ss(.3, .9, sCr / Math.min(sB[0], sB[1])) : 0;
       U.u_bp = [st.ox + rp[0] + rp[2] * w * .3, st.oy + rp[1] + rp[3] * w * .3]; U.u_off = [st.ox, st.oy]; U.u_L = Math.max(4, st.L);
       U.u_glow = st.station === 'none' ? 0 : cl(st.sg, 0, 1);
@@ -508,7 +508,7 @@ void main() {
       // the signature writes itself under the bio once the bio is in (2.1s + its fade), and only where it can be seen
       if (sign) { if (RM) sign.classList.add('done'); else setTimeout(() => {
         if (!('IntersectionObserver' in W)) { sign.classList.add('go'); return; }
-        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sign.classList.add('go'); io.disconnect(); } }, { threshold: .6 });
+        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.intersectionRatio >= .55)) { sign.classList.add('go'); io.disconnect(); } }, { threshold: .6 });
         io.observe(sign);
       }, 2450); }
       if (bg && bg.ok) { if (RM) bg.invalidate(); else bg.burst(3800); }
@@ -520,6 +520,11 @@ void main() {
     // every transform is written straight onto the element it moves (no inherited variables on the card)
     const flipEase = u => u >= 1 ? 1 : 1 - Math.exp(-6.5 * u) * Math.cos(4.6 * u);
     const faces = a => {
+      // no WebGL: the CSS ring narrows with the card's visible width so it keeps fitting it mid-turn
+      if (cardBox && html.classList.contains('c3p-nogl')) {
+        const hw = cardBox.offsetWidth / 2, c = Math.abs(Math.cos(a * DEG));
+        cardBox.style.setProperty('--rz-fi', (hw - Math.max(hw * c, Math.max(5, hw * .05))).toFixed(2) + 'px');
+      }
       if (front) front.style.transform = 'perspective(1400px) rotateY(' + a.toFixed(2) + 'deg)';
       if (back) back.style.transform = 'perspective(1400px) rotateY(' + (a - 180).toFixed(2) + 'deg)';
     };

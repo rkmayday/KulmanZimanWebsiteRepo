@@ -1,17 +1,20 @@
 /* Ziman Sites, /concept-legal (the Legal page in the /concept design). All our own code.
-   - THE BACKGROUND: a faint navy halftone print screen on the grey paper (spec "Legal" in clients/zs-redesign/c3pages/
-     backgrounds.json). A 45-degree screen of dots, 7 CSS px apart (6 on phones), fixed to the screen; under it a soft cloud
-     field that moves only with scroll (at a quarter of the page's speed, like paper feeding through a press) plus a tiny idle
-     drift. Each dot's size comes from the cloud tone at its cell centre, capped per region: margins .18, the page head .25,
-     the reading sheet .04 (and half the ink there), the hero words lighter still so the letters stay crisp. Dense parts of
-     the head lean toward #1d3a8f, and a faint second screen of #2a4fc4 at 15 degrees sits under the title (a spot colour).
-   - THE PLACE MARKER: the notice you are reading gets a denser band of dots in the margins beside its heading; it glides
-     (about .5s) to the next notice and rides at the top of the screen while you read a long one.
-   - Desktop: dots near the pointer shrink away (a clean reading patch). Selecting text clears the dots behind it (.3s).
+   - THE BACKGROUND, "Window light" (spec "Legal" in clients/zs-redesign/c3pages/backgrounds.json): afternoon sun through a
+     tall six-pane window (2 columns by 3 rows) lies across the grey paper as one big soft parallelogram of near-white light,
+     with soft mullion and transom shadows and a second, smaller and fainter window patch to the right. The room falls off
+     very slightly toward navy away from the window, and a hairline cobalt prism edge runs along the main window's leading
+     edge (only ever in the open margins, never behind text). Scrolling is the time of day: the light slides and leans.
+     Nothing small or repeated (no marks, no texture), no pointer or hover term, no time term at all.
+   - Calm zones keep every word readable: the room shade is calmed under the hero words, the reading sheet and the contents
+     card, the prism edge is zero there, the light is gentler on the sheet; clean paper under the menu bar; the effect eases
+     out over 300px above the footer. Selecting text pulls the shade and the prism edge behind it back to plain paper (.3s).
+   - THE PLACE MARKER: a faint strip of brighter light in the margin beside the heading of the notice you are reading; it
+     glides (.16s ease) to the next notice and rides at the top of the screen while you read a long one.
    - Contents: the sticky rail (wide screens) lights the notice you are in, shows how far you have read it and opens its
      clauses; tablets and phones get a contents pill. Each notice has a "Copy link" button.
-   - Draws only when something changes (scroll, pointer, resize, an eased value moving) plus a 4 fps idle tick on desktop
-     (none on phones), at most 60 fps. Reduced motion: one still frame. */
+   - Cost: one pass, a few smoothsteps per pixel (no loops, no noise, no textures, no sin/cos/exp per pixel); the per-frame
+     numbers (time of day, window corners) are worked out here on the CPU. It draws ONLY when something changes (scroll,
+     resize, the marker or selection easing); no idle loop. Reduced motion: one still frame (the hero composition). */
 (() => {
   'use strict';
   const D = document, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
@@ -23,77 +26,74 @@
     if (el.animate) el.animate([{ opacity: 0, transform: RM ? 'none' : 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' }); };
 
   const FRAG = `
-#include <c3p-noise>
-uniform float u_pitch;   // screen pitch, CSS px
+uniform vec4 u_w1;       // the main window: corner x, corner y, width, skew (viewport-height units, y up)
+uniform vec4 u_w2;       // the second window, same layout
+uniform vec4 u_wh;       // heights of window 1 and 2, the second window's strength, unused
 uniform vec4 u_col;      // the reading sheet (x0, y0, x1, y1; CSS px, y up)
-uniform vec4 u_head;     // the page head (hero)
-uniform vec4 u_clear;    // the hero words: lighter ink so the letters stay crisp
-uniform vec4 u_title;    // the page title: the spot colour lives here
+uniform vec4 u_clear;    // the hero words
+uniform vec4 u_card;     // the contents card
 uniform vec4 u_sel;      // the selected paragraph(s)
 uniform vec3 u_band;     // the place marker: y centre, half height, strength
 uniform float u_selA;    // selection clearing 0..1 (eased)
-uniform float u_end;     // the footer's top edge (y up): the screen fades out above it
-uniform float u_still;   // reduced motion: the dot field holds still (no scroll feed; u_time is fixed by bg.js)
+uniform float u_end;     // the footer's top edge (y up): the effect fades out above it
 uniform float u_nav;     // the menu bar's height, CSS px
 const vec3 PAPER = vec3(.867, .867, .871);   // #ddddde
-const vec3 INK = vec3(.039, .078, .200);     // #0a1433
-const vec3 DEEP = vec3(.114, .227, .561);    // #1d3a8f
+const vec3 SHADE = vec3(.784, .788, .804);   // PAPER mixed 10% toward ink #0a1433
+const vec3 WHITE = vec3(.976, .980, .988);   // #f4f5f8 end of the light
 const vec3 ACC = vec3(.165, .310, .769);     // #2a4fc4
-float boxm(vec2 p, vec4 r, float f) {        // 1 inside the rect, feathered over f px
-  vec2 a = smoothstep(r.xy - f, r.xy, p) * (1. - smoothstep(r.zw, r.zw + f, p));
-  return a.x * a.y;
+float boxm(vec2 p, vec4 r, float f) {        // 1 inside the rect, feathered over f px outside it (one smoothstep)
+  vec2 d = max(r.xy - p, p - r.zw);
+  return 1. - smoothstep(0., f, max(d.x, d.y));
 }
-float tone(vec2 p) {                          // the cloud field at a point (CSS px), 0..1
-  vec2 q = p * .0025 + vec2(0., -u_scroll * .0006 * (1. - u_still)) + u_time * .004;
-  return smoothstep(.38, .8, c3_fbm4(q));
+// light through one window at q (viewport-height units). Window space (u, v) runs 0..1 across the glass; fr = prism edge
+float win(vec2 q, vec4 w, float h, float soft, out float fr) {
+  float dy = w.y - q.y;
+  float u = (q.x - w.x - dy * w.w) / w.z;
+  float v = dy / h;
+  fr = 0.;
+  if (u < -.12 || u > 1.06 || v < -.06 || v > 1.06) return 0.;   // far outside this window: nothing to work out
+  float s = soft * (.55 + .9 * v);                       // the penumbra widens away from the sill
+  float ev = smoothstep(0., s * .7, v) * smoothstep(0., s, 1. - v);
+  float box = smoothstep(0., s, u) * smoothstep(0., s, 1. - u) * ev;
+  float mu = smoothstep(.014 - s * .5, .014 + s * .5, abs(u - .5));                                   // the mullion
+  float mv = smoothstep(.014 - s * .5, .014 + s * .5, abs(fract(v * 3. + .5) - .5) * h / (6. * w.z)); // the two transoms
+  fr = smoothstep(-.035 - s, -.012, u) * (1. - smoothstep(-.012, .004 + s * .4, u)) * ev;
+  return box * mu * mv;
 }
 void main() {
   vec2 fc = gl_FragCoord.xy / u_dpr;
-  // the 45-degree screen: cell centre (back in screen px) and where this pixel sits in its cell
-  const float S = .70710678;
-  vec2 g = vec2(S * (fc.x - fc.y), S * (fc.x + fc.y)) / u_pitch;
-  vec2 cc = (floor(g) + .5) * u_pitch;
-  vec2 cp = vec2(S * (cc.x + cc.y), S * (cc.y - cc.x));
-  vec2 lc = fract(g) - .5;
-  float v = tone(cp);
-  // coverage cap by region
-  float mHead = boxm(cp, u_head, 140.);
-  float mCol = boxm(cp, u_col, 60.);
-  float cap = mix(.18, .25, mHead);
-  float band = 1. - smoothstep(u_band.y * .45, u_band.y, abs(cp.y - u_band.x));
-  cap += .08 * u_band.z * band * (1. - mCol);
-  cap = mix(cap, .04, mCol);
-  cap *= smoothstep(0., 300., cp.y - u_end);                                   // eases into the grey footer
   float vh = u_res.y / u_dpr;
-  cap *= smoothstep(u_nav - 10., u_nav + 130., vh - cp.y);                          // clean paper under the menu bar
-  float cov = (.04 + .96 * v) * cap;
-  float r = sqrt(cov) * .56;                                                   // dot area matches the coverage
-  vec2 pp = u_pointer * u_res / u_dpr;
-  r *= mix(1., smoothstep(0., 90., length(cp - pp)), u_hover);                // a clean patch round the pointer
-  float aa = .75 / (u_pitch * u_dpr);
-  float dt = (1. - smoothstep(r - aa, r + aa, length(lc))) * clamp(r / aa, 0., 1.);   // a dot smaller than a pixel fades, never a grey speck
-  float mClear = boxm(cp, u_clear, 44.);
-  float ink = mix(1., .5, mCol) * mix(1., .3, mClear) * (1. - u_selA * boxm(cp, u_sel, 18.));
-  vec3 ic = mix(INK, DEEP, smoothstep(.72, 1., v) * mHead);
-  vec3 col = mix(PAPER, ic, dt * ink);
-  // the spot colour: a sparse #2a4fc4 screen at 15 degrees, under the title only
-  float mT = boxm(fc, u_title, 90.);
-  if (mT > .001) {
-    const float C = .96592583, N = .25881905;
-    float p2 = u_pitch * 1.3;
-    vec2 g2 = vec2(C * fc.x + N * fc.y, -N * fc.x + C * fc.y) / p2;
-    vec2 c2 = (floor(g2) + .5) * p2;
-    vec2 cp2 = vec2(C * c2.x - N * c2.y, N * c2.x + C * c2.y);
-    float cov2 = .055 * tone(cp2 + 517.) * boxm(cp2, u_title, 90.);
-    float r2 = sqrt(cov2) * .56;
-    float d2 = 1. - smoothstep(r2 - aa, r2 + aa, length(fract(g2) - .5));
-    col = mix(col, ACC, d2 * mix(1., .38, mClear));
-  }
-  gl_FragColor = vec4(col, 1.);
+  vec2 q = fc / vh;
+  float fr1, fr2 = 0., L2 = 0.;
+  float L = win(q, u_w1, u_wh.x, .030, fr1);
+  if (u_wh.z > 0.) L2 = win(q, u_w2, u_wh.y, .040, fr2) * u_wh.z;   // a uniform branch: phones skip the second window
+  L = max(L, L2);
+  float fr = max(fr1, fr2 * u_wh.z);
+  // the room: a soft falloff away from the window side (no texture)
+  float room = smoothstep(0., 1.6, length(q - vec2(u_res.x / u_res.y * .25, 1.1)));
+  // calm zones
+  float mClear = boxm(fc, u_clear, 70.), mCol = boxm(fc, u_col, 50.), mCard = boxm(fc, u_card, 40.);
+  float calm = max(mClear * .55, max(mCol * .45, mCard * .2));
+  float sel = u_selA > 0. ? u_selA * boxm(fc, u_sel, 18.) : 0.;
+  float navC = smoothstep(u_nav - 10., u_nav + 130., vh - fc.y);   // clean paper under the menu bar
+  float endC = smoothstep(0., 300., fc.y - u_end);                 // the effect eases out above the footer
+  float clean = navC * endC;
+  float fringe = (1. - mClear) * (1. - mCol) * (1. - mCard) * (1. - sel) * clean;   // 0 inside the hero words, sheet, card
+  vec3 c = mix(PAPER, SHADE, room * .9 * (1. - calm) * (1. - sel) * clean);
+  // the place marker: a faint strip of brighter light in the margin beside the active heading
+  float band = 1. - smoothstep(u_band.y * .45, u_band.y, abs(fc.y - u_band.x));
+  float lit = L * .86 * mix(1., .6, mCol) + .10 * u_band.z * band * (1. - mCol);
+  c = mix(c, WHITE, min(lit, 1.) * mix(.55, 1., navC) * endC);   // the light stays (softer) under the menu: it only lifts the ink
+  c = mix(c, ACC, fr * .18 * fringe);
+  // static grain, only against banding (+-0.5/255)
+  vec2 g = fract(gl_FragCoord.xy * vec2(.1031, .1030));
+  g += dot(g, g.yx + 33.33);
+  c += (fract((g.x + g.y) * g.x) - .5) / 255.;
+  gl_FragColor = vec4(c, 1.);
 }`;
 
   addEventListener('DOMContentLoaded', () => {
-    const sheet = $('.lg-sheet'), hero = $('.lg-hero'), heroCopy = $('.lg-hero-copy'), h1 = $('.lg-h1'), foot = $('footer.zf');
+    const sheet = $('.lg-sheet'), heroCopy = $('.lg-hero-copy'), card = $('.lg-index'), foot = $('footer.zf');
     const secs = $$('.lg-n').map(el => ({ el, h: $('.lg-h2', el), id: el.dataset.n, top: 0, bot: 0, hy: 0, hh: 0, subs: [] }));
     const tocItems = new Map($$('.lg-toc li[data-for]').map(li => [li.dataset.for, li]));
     secs.forEach(s => { const li = tocItems.get(s.id); s.li = li; s.bar = li && $('.lg-tp', li);
@@ -101,11 +101,11 @@ void main() {
     const pill = $('.lg-pill'), pillT = $('.lg-pill-t');
 
     // ---------- measured layout (document px, top-down); only resize / font load / content changes measure ----------
-    const L = { col: [0, 0, 0, 0], head: [0, 0, 0, 0], clear: [0, 0, 0, 0], title: [0, 0, 0, 0], foot: 1e9, nav: 72 };
+    const L = { col: [0, 0, 0, 0], clear: [0, 0, 0, 0], card: [0, 0, 0, 0], foot: 1e9, nav: 72 };
     const docRect = (el, pad = 0) => { const r = el.getBoundingClientRect(), y = scrollY;
       return [r.left - pad, r.top + y - pad, r.right + pad, r.bottom + y + pad]; };
     const measure = () => {
-      L.col = docRect(sheet); L.head = docRect(hero); L.clear = docRect(heroCopy, 18); L.title = docRect(h1, 10);
+      L.col = docRect(sheet); L.clear = docRect(heroCopy, 18); L.card = card ? docRect(card) : [0, 0, 0, 0];
       L.foot = foot ? docRect(foot)[1] : 1e9;
       const nav = $('.nav'); L.nav = nav ? nav.getBoundingClientRect().height : 72;
       secs.forEach(s => { const r = docRect(s.el), h = docRect(s.h); s.top = r[1]; s.bot = r[3]; s.hy = (h[1] + h[3]) / 2; s.hh = h[3] - h[1];
@@ -182,19 +182,34 @@ void main() {
     // ---------- the background ----------
     if (!window.C3BG) { measure(); return; }
     const phone = C3BG.phone;
-    const U = { u_pitch: phone ? 6 : 7, u_col: [0, 0, 0, 0], u_head: [0, 0, 0, 0], u_clear: [0, 0, 0, 0], u_title: [0, 0, 0, 0],
-      u_sel: [0, 0, 0, 0], u_band: [-9999, 60, 0], u_selA: 0, u_end: -1e5, u_still: RM ? 1 : 0, u_nav: 72 };
+    const U = { u_w1: [0, 0, 1, 0], u_w2: [0, 0, 1, 0], u_wh: [1, 1, 0, 0], u_col: [0, 0, 0, 0], u_clear: [0, 0, 0, 0],
+      u_card: [0, 0, 0, 0], u_sel: [0, 0, 0, 0], u_band: [-9999, 60, 0], u_selA: 0, u_end: -1e5, u_nav: 72 };
     // eased state: the marker band (document y, half height, strength) and the selection clearing
     let bandY = -1, bandA = 0, selA = 0, selT = 0; const selR = [0, 0, 0, 0];
     const k = (dt, tau) => 1 - Math.exp(-dt / tau);
     const toGL = (r, sy, h, out) => { out[0] = r[0]; out[1] = h - (r[3] - sy); out[2] = r[2]; out[3] = h - (r[1] - sy); return out; };
+    // the window geometry for a time of day (0 at the top of the page, easing toward 1 over a long read), in viewport-height
+    // units with y up. Worked out once a frame here, so the shader only does smoothsteps.
+    const windows = (day, ar) => {
+      const w1 = U.u_w1, w2 = U.u_w2, wh = U.u_wh;
+      if (ar < .8) {   // a tall phone screen: the main window only, narrower, so the light never washes the whole screen
+        w1[0] = ar * .08; w1[1] = 1.18 - .10 * day; w1[2] = .62 * ar; w1[3] = .45 + .15 * day;
+        wh[0] = .9; wh[2] = 0;
+        return;
+      }
+      const sk = .62 + .22 * day;
+      w1[0] = ar * (.10 + .16 * day); w1[1] = 1.18 - .10 * day; w1[2] = .50 + .05 * day; w1[3] = sk;
+      w2[0] = ar * (.58 + .12 * day); w2[1] = .96 - .06 * day; w2[2] = .30; w2[3] = sk;
+      wh[0] = 1.05; wh[1] = .70; wh[2] = .55;
+    };
     var bg = C3BG.start({
       frag: FRAG, uniforms: U,
       dprCap: 2, phoneDprCap: 2, fps: 60, phoneFps: 30, fadeMs: 600,
-      onDemand: true, idleFps: 4, phoneIdleFps: 0, stillTime: 7,
+      onDemand: true, idleFps: 0, phoneIdleFps: 0,
       onFrame(s) {
         const sy = s.scroll, h = s.h;
-        toGL(L.col, sy, h, U.u_col); toGL(L.head, sy, h, U.u_head); toGL(L.clear, sy, h, U.u_clear); toGL(L.title, sy, h, U.u_title);
+        windows(RM ? 0 : 1 - Math.exp(-(sy / h) * .22), s.w / h);
+        toGL(L.col, sy, h, U.u_col); toGL(L.clear, sy, h, U.u_clear); toGL(L.card, sy, h, U.u_card);
         U.u_end = h - (L.foot - sy); U.u_nav = L.nav;
         // the place marker: beside the heading of the notice you are in; it rides at the top of the screen through a long notice
         let moving = false;
@@ -212,8 +227,8 @@ void main() {
       }
     });
     measure();
-    // reduced motion: the dots never move (no drift, no scroll feed, no marker), but the clean areas stay under the words and
-    // the screen still eases out above the footer, so the frame is redrawn when the page is scrolled (no loop, no animation)
+    // reduced motion: the light never moves (the hero composition, no marker), but the calm areas stay under the words and
+    // the effect still eases out above the footer, so the frame is redrawn when the page is scrolled (no loop, no animation)
     if (RM) addEventListener('scroll', () => bg.invalidate(), { passive: true });
     addEventListener('resize', measure);
     addEventListener('load', measure);
@@ -221,7 +236,7 @@ void main() {
     if (window.ResizeObserver) { let q = 0, lastH = 0; new ResizeObserver(() => { const hh = D.body.scrollHeight; if (hh === lastH) return; lastH = hh;
       if (!q) q = requestAnimationFrame(() => { q = 0; measure(); }); }).observe(D.body); }
 
-    // selecting text clears the dots behind the paragraph(s) it is in
+    // selecting text pulls the shade and the prism edge behind the paragraph(s) it is in back to plain paper
     if (!RM) D.addEventListener('selectionchange', () => {
       const sel = getSelection && getSelection();
       if (!sel || sel.isCollapsed || !sel.rangeCount) { if (selT) { selT = 0; bg.invalidate(); } return; }

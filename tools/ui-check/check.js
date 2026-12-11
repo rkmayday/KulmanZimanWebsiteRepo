@@ -1,5 +1,6 @@
 // Ziman Sites UI check (Ryder, Dec 11: "pill outlines are not even. MAKE SURE THIS APPLIES NO WHERE ON THE SITE. SAME WITH
-// THE CIRCLES THAT HAVE SYMBOLS THAT ARENT CENTERED. BEFORE SENDING A PAGE TO ME, RUN THOSE 2 CHECKS FIRST").
+// THE CIRCLES THAT HAVE SYMBOLS THAT ARENT CENTERED. BEFORE SENDING A PAGE TO ME, RUN THOSE 2 CHECKS FIRST", and later the
+// same day: "there are still letters being cut. ex. question mark at bottom of help page").
 //
 //   node tools/ui-check/check.js <base-url> <page> [page ...]        e.g. node tools/ui-check/check.js http://localhost:8879 concept concept-pricing
 //
@@ -12,6 +13,21 @@
 // CHECK 2, SYMBOLS IN CIRCLES: every small round thing (a circle button or badge) that holds a symbol (svg, img, icon, pseudo-
 //   element drawing, or text) is rendered at 2x and the symbol's ink is measured: its centre must be within 0.6px of the
 //   circle's centre. A +, x, - or arrow typed as a text character in a circle is reported too (draw it instead).
+// CHECK 3, NO CUT LETTERS: the page is loaded again with motion on (as Ryder sees it), scrolled through so every reveal is in,
+//   and every letter's ink is measured: the glyph is drawn big on a canvas and its pixels give how far it pokes past its own
+//   box (italic overhang at a line end, an f or j at a line start, descenders and accents in a tight line-height). That ink is
+//   compared with the box of every ancestor that cuts it off:
+//   - clips, in every browser: overflow other than visible (padding box), clip-path, mask-image, contain: paint;
+//   - likely layers, Safari only (Chrome does not cut these, so look in Safari, not Chrome): transform, opacity < 1, will-change,
+//     filter, backdrop-filter, backface-visibility, 3D, an animation, a transition on opacity / transform, position: fixed.
+//     WebKit gives such a layer a backing store as big as the boxes laid out in it (its own, its children's, each line of
+//     text), so ink past all of those (the "?" of a shrink-wrapped italic heading) is sliced off.
+//   Anything more than 0.5px past is reported. A letter whose box is itself outside a clip (a ticker, a closed panel, text
+//   scrolled away) is hidden on purpose and not counted. Runs on the page, then inside the Get started popup and Settings.
+//   Fix without moving anything: padding on the cut-off box plus an equal negative margin (or padding on the em).
+//   A clip that takes 30% or more of a letter is taken as the design (split-flap halves) and skipped; a deliberate crop that
+//   takes less (a giant word bled off a section's edge) is marked with a data-uick-crop attribute on the text's element.
+//   UICK_SHOTS=<dir> saves a 2x crop of each cut letter's element.
 const { chromium, devices } = require('playwright');
 const [base, ...pages] = process.argv.slice(2);
 if (!base || !pages.length) { console.log('usage: node tools/ui-check/check.js <base-url> <page> [page ...]'); process.exit(2); }
@@ -91,6 +107,151 @@ const findCircles = () => {
   return res;
 };
 
+const findCuts = async (layerSel) => {
+  try { await document.fonts.ready; } catch (e) {}
+  const TOLC = 0.5;
+  // a glyph's ink, measured from pixels: drawn big on a canvas (measureText's ink bounds are rounded to whole pixels), in CSS px
+  // from its origin (x) and its baseline (y). The baseline sits fA below the top of the glyph's box (Chromium rounds the font's
+  // ascent and descent the same way for layout and for measureText).
+  const cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true });
+  const mc = new Map();
+  const metric = (s, ch) => {
+    const size = parseFloat(s.fontSize) || 16, fam = `${s.fontStyle} ${s.fontVariantCaps === 'small-caps' ? 'small-caps ' : ''}${s.fontWeight} `;
+    const key = fam + size + s.fontFamily + '|' + s.fontStretch + '|' + ch; let m = mc.get(key); if (m) return m;
+    const st = ({ '50%': 'ultra-condensed', '62.5%': 'extra-condensed', '75%': 'condensed', '87.5%': 'semi-condensed', '112.5%': 'semi-expanded', '125%': 'expanded', '150%': 'extra-expanded', '200%': 'ultra-expanded' })[s.fontStretch] || 'normal';
+    const setf = px => { g.font = `${fam}${px}px ${s.fontFamily}`; try { g.fontStretch = st; } catch (e) {} g.textBaseline = 'alphabetic'; };
+    setf(size); const t1 = g.measureText(ch);
+    const F = Math.min(16, Math.max(2, 200 / size)), S = size * F;
+    setf(S); const t = g.measureText(ch);
+    const pad = Math.ceil(S * .25) + 4, ox = pad + Math.ceil(Math.max(0, t.actualBoundingBoxLeft)), oy = pad + Math.ceil(Math.max(0, t.actualBoundingBoxAscent));
+    const W = Math.ceil(ox + Math.max(0, t.actualBoundingBoxRight) + pad), H = Math.ceil(oy + Math.max(0, t.actualBoundingBoxDescent) + pad);
+    cv.width = W; cv.height = H; setf(S); g.fillStyle = '#000'; g.fillText(ch, ox, oy);
+    const d = g.getImageData(0, 0, W, H).data; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x + 1 > x1) x1 = x + 1; if (y < y0) y0 = y; if (y + 1 > y1) y1 = y + 1; }
+    m = x1 < 0 ? null : { l: (x0 - ox) / F, r: (x1 - ox) / F, t: (oy - y0) / F, b: (y1 - oy) / F, fA: t1.fontBoundingBoxAscent, fD: t1.fontBoundingBoxDescent };
+    mc.set(key, m); return m;
+  };
+  const desc = el => { if (!el || el.nodeType !== 1) return '?'; if (el.id) return '#' + el.id;
+    const c = String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className || '').trim().split(/\s+/).filter(Boolean).slice(0, 3);
+    return el.tagName.toLowerCase() + (c.length ? '.' + c.join('.') : ''); };
+  const path = el => { const d = desc(el); if (d[0] === '#') return d; const parts = [d];
+    for (let a = el.parentElement, n = 0; a && a !== document.body && n < 3; a = a.parentElement, n++) { const da = desc(a); parts.unshift(da); if (da[0] === '#') break; }
+    return parts.join(' > '); };
+  // what an ancestor does to the ink of its text: hard clip (every browser) and/or a layer (WebKit draws a composited layer's
+  // text into a backing store sized to the layout boxes, so glyph ink past them is sliced off in Safari)
+  const kinds = new Map();
+  const kindOf = el => {
+    if (kinds.has(el)) return kinds.get(el);
+    let k = null;
+    if (el !== document.documentElement && el !== document.body) {
+      const s = getComputedStyle(el); const r = el.getBoundingClientRect();
+      if (s.display !== 'contents' && (r.width || r.height)) {
+        const bl = parseFloat(s.borderLeftWidth) || 0, br = parseFloat(s.borderRightWidth) || 0, bt = parseFloat(s.borderTopWidth) || 0, bb = parseFloat(s.borderBottomWidth) || 0;
+        const pad = { left: r.left + bl, right: r.right - br, top: r.top + bt, bottom: r.bottom - bb };
+        const clips = [];
+        const ox = s.overflowX, oy = s.overflowY;
+        if (ox !== 'visible' || oy !== 'visible') {
+          const m = (ox === 'clip' || oy === 'clip') ? (parseFloat(s.overflowClipMargin) || 0) : 0;
+          const cx = ox !== 'visible', cy = oy !== 'visible';
+          const replaced = /^(IMG|VIDEO|CANVAS|IFRAME|svg|SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
+          if (!replaced) clips.push({ why: `overflow${cx && cy && ox === oy ? '' : cx && cy ? '' : cx ? '-x' : '-y'}: ${cx && cy && ox !== oy ? ox + ' ' + oy : cx ? ox : oy}`, x: cx, y: cy, box: { left: pad.left - m, right: pad.right + m, top: pad.top - m, bottom: pad.bottom + m } });
+        }
+        if (s.clipPath && s.clipPath !== 'none') {
+          let box = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+          const len = (v, ref) => { v = v.trim(); if (/^-?[\d.]+%$/.test(v)) return parseFloat(v) / 100 * ref; if (/^-?[\d.]+(px)?$/.test(v)) return parseFloat(v); return NaN; };
+          const ins = s.clipPath.match(/inset\(([^)]*)\)/);
+          if (ins) { const v = ins[1].split(/\s+round\s+/)[0].trim().split(/\s+/); const [t, rr, b, l] = [v[0], v[1] || v[0], v[2] || v[0], v[3] || v[1] || v[0]];
+            const T = len(t, r.height), R = len(rr, r.width), B = len(b, r.height), L = len(l, r.width);
+            if ([T, R, B, L].every(isFinite)) box = { left: r.left + L, right: r.right - R, top: r.top + T, bottom: r.bottom - B }; }
+          const poly = s.clipPath.match(/polygon\(([^)]*)\)/);
+          if (poly) { const pts = poly[1].replace(/^\s*(nonzero|evenodd)\s*,/, '').split(',').map(p => p.trim().split(/\s+/));
+            const xs = pts.map(p => len(p[0] || '', r.width)), ys = pts.map(p => len(p[1] || '', r.height));
+            if (xs.concat(ys).every(isFinite)) box = { left: r.left + Math.min(...xs), right: r.left + Math.max(...xs), top: r.top + Math.min(...ys), bottom: r.top + Math.max(...ys) }; }
+          clips.push({ why: `clip-path: ${s.clipPath.slice(0, 50)}`, x: true, y: true, box });
+        }
+        const mask = s.maskImage || s.webkitMaskImage;
+        if (mask && mask !== 'none') clips.push({ why: `mask-image`, x: true, y: true, box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+        if (/paint|strict|content/.test(s.contain || '') || s.contentVisibility === 'auto') clips.push({ why: `contain: ${s.contain || 'paint (content-visibility)'}`, x: true, y: true, box: pad });
+        // likely a composited layer in WebKit
+        const lw = [];
+        if (s.transform !== 'none' && s.display !== 'inline') lw.push('transform');
+        if ((s.translate && s.translate !== 'none') || (s.rotate && s.rotate !== 'none') || (s.scale && s.scale !== 'none')) lw.push('translate/rotate/scale');
+        if (+s.opacity < 1) lw.push('opacity ' + (+s.opacity).toFixed(2));
+        if (/transform|opacity|filter|translate|scale|rotate/.test(s.willChange)) lw.push('will-change: ' + s.willChange);
+        if (s.filter !== 'none') lw.push('filter');
+        if (s.backdropFilter && s.backdropFilter !== 'none') lw.push('backdrop-filter');
+        if (s.backfaceVisibility === 'hidden') lw.push('backface-visibility: hidden');
+        if (s.perspective !== 'none' || s.transformStyle === 'preserve-3d') lw.push('3d');
+        if (s.animationName && s.animationName !== 'none') lw.push('animation: ' + s.animationName);
+        const tp = s.transitionProperty.split(',').map(x => x.trim()), td = s.transitionDuration.split(',').map(x => parseFloat(x) || 0);
+        const anim = tp.filter((p, i) => td[i % td.length] > 0 && /^(all|opacity|transform|filter|translate|scale|rotate)$/.test(p));
+        if (anim.length) lw.push('transition: ' + anim.join(', '));
+        if (s.position === 'fixed') lw.push('position: fixed');
+        k = { el, clips, layer: lw.length ? lw.join(', ') : null, ubox: null };
+        if (!clips.length && !k.layer) k = null;
+      }
+    }
+    kinds.set(el, k); return k;
+  };
+  // the layout extent of a layer: its border box, every element box in it, every line of text in it (glyph advance x font
+  // ascent/descent). That is what WebKit sizes the backing store from; glyph ink beyond it (italic overhang) is cut.
+  const rg = document.createRange();
+  const layerBox = k => { if (k.ubox) return k.ubox; const r = k.el.getBoundingClientRect(); const u = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    const add = q => { if (!q.width && !q.height) return; u.left = Math.min(u.left, q.left); u.right = Math.max(u.right, q.right); u.top = Math.min(u.top, q.top); u.bottom = Math.max(u.bottom, q.bottom); };
+    const w = document.createTreeWalker(k.el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { if (n.nodeType === 1) add(n.getBoundingClientRect()); else if (n.data.trim()) { rg.selectNodeContents(n); for (const q of rg.getClientRects()) add(q); } }
+    return (k.ubox = u); };
+  const out = new Map(); window.__uickC = window.__uickC || 0;
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    const p = n.parentElement; if (!p || !n.data.trim()) return NodeFilter.FILTER_REJECT;
+    if (p.closest('script,style,noscript,template,svg,select,option,textarea,.sr-only,.visually-hidden,[data-uick-crop]')) return NodeFilter.FILTER_REJECT;
+    if (layerSel && !p.closest(layerSel)) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; } });
+  let nChars = 0;
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    const p = n.parentElement;
+    if (p.checkVisibility && !p.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const s = getComputedStyle(p); if (s.clip && s.clip !== 'auto') continue;
+    const anc = []; for (let a = p; a && a !== document.documentElement; a = a.parentElement) { const k = kindOf(a); if (k) anc.push(k); }
+    if (!anc.length) continue;
+    const tt = s.textTransform; const d = n.data;
+    for (let i = 0; i < d.length;) {
+      const cp = d.codePointAt(i), len = cp > 0xffff ? 2 : 1; let ch = d.substr(i, len); const at = i; i += len;
+      if (/\s/.test(ch) || /\p{Extended_Pictographic}/u.test(ch)) continue;
+      rg.setStart(n, at); rg.setEnd(n, at + len); const r = rg.getBoundingClientRect(); if (!r.width && !r.height) continue;
+      nChars++;
+      if (tt === 'uppercase') ch = ch.toUpperCase(); else if (tt === 'lowercase') ch = ch.toLowerCase();
+      else if (tt === 'capitalize' && (at === 0 || /\s/.test(d[at - 1]))) ch = ch.toUpperCase();
+      const m = metric(s, ch); if (!m) continue; const fh = m.fA + m.fD; let kk = fh ? r.height / fh : 1; if (Math.abs(kk - 1) < .15) kk = 1;
+      const ink = { left: r.left + m.l * kk, right: r.left + m.r * kk, top: r.top + (m.fA - m.t) * kk, bottom: r.top + (m.fA + m.b) * kk };
+      if (ink.right - ink.left <= 0 || ink.bottom - ink.top <= 0) continue;
+      const over = ink.left < r.left - TOLC || ink.right > r.right + TOLC || ink.top < r.top - TOLC || ink.bottom > r.bottom + TOLC;
+      // a letter whose box is already outside a clip is hidden on purpose (scrolled / masked away, a closed panel): not a cut
+      const cy = (r.top + r.bottom) / 2;
+      if (anc.some(k => k.clips.some(c => (c.x && (r.left < c.box.left - TOLC || r.right > c.box.right + TOLC)) || (c.y && (cy < c.box.top || cy > c.box.bottom))))) continue;
+      for (const k of anc) {
+        const tests = k.clips.map(c => ({ c, box: c.box, why: c.why }));
+        if (k.layer && over) tests.push({ c: { x: true, y: true }, box: layerBox(k), why: 'likely WebKit layer (' + k.layer + ')', layer: true });
+        for (const t of tests) {
+          const sides = [];
+          if (t.c.x) { if (t.box.left - ink.left > TOLC) sides.push(['left', t.box.left - ink.left]); if (ink.right - t.box.right > TOLC) sides.push(['right', ink.right - t.box.right]); }
+          if (t.c.y) { if (t.box.top - ink.top > TOLC) sides.push(['top', t.box.top - ink.top]); if (ink.bottom - t.box.bottom > TOLC) sides.push(['bottom', ink.bottom - t.box.bottom]); }
+          for (const [side, px] of sides) {
+            // a clip that takes a third or more of the letter is the design (split-flap halves, a word bled off an edge), not a slice
+            if (!t.layer && px >= .3 * ((side === 'left' || side === 'right') ? ink.right - ink.left : ink.bottom - ink.top)) continue;
+            const key = path(p) + '|' + desc(k.el) + '|' + t.why + '|' + side;
+            const o = out.get(key);
+            if (!o) { if (!p.hasAttribute('data-uickc')) p.setAttribute('data-uickc', ++window.__uickC);
+              out.set(key, { mark: p.getAttribute('data-uickc'), text: path(p), clip: k.el === p ? '(itself)' : path(k.el), why: t.why, side, px, chars: ch, sample: d.trim().slice(0, 40), layer: !!t.layer }); }
+            else { if (px > o.px) o.px = px; if (!o.chars.includes(ch) && o.chars.length < 12) o.chars += ch; }
+          }
+        }
+      }
+    }
+  }
+  return { n: nChars, cuts: [...out.values()].sort((a, b) => b.px - a.px).map(o => ({ ...o, px: +o.px.toFixed(2) })) };
+};
+
 (async () => {
   const PNG = null; let fails = 0;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -99,7 +260,7 @@ const findCircles = () => {
       const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); const p = await ctx.newPage();
       await p.addInitScript(() => { try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} });
       const url = base.replace(/\/$/, '') + '/' + pg.replace(/^\//, '') + (pg.includes('?') ? '&' : '?') + 'c3psw';
-      try { await p.goto(url, { waitUntil: 'load', timeout: 45000 }); } catch (e) { console.log(`✗ ${pg} [${vp}] did not load: ${e.message.split('\n')[0]}`); fails++; await ctx.close(); continue; }
+      try { const rs = await p.goto(url, { waitUntil: 'load', timeout: 45000 }); if (rs && rs.status() >= 400) throw new Error('HTTP ' + rs.status()); } catch (e) { console.log(`✗ ${pg} [${vp}] did not load: ${e.message.split('\n')[0]}`); fails++; await ctx.close(); continue; }
       await p.waitForTimeout(1500);
       // reveal everything that animates in on scroll, so its final state is measured
       await p.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
@@ -179,11 +340,38 @@ const findCircles = () => {
         if (where !== 'page') { await p.keyboard.press('Escape'); await p.waitForTimeout(600); }
       }
       const circlesN = ncirc;
-      console.log(`  checked ${pg} [${vp}]: ${vp === 'desktop' ? rules.length + ' outline rule(s), ' : ''}${circlesN} circle(s)`);
       await ctx.close();
+      // CHECK 3: cut letters, with motion on so the reveals and their layers are as Ryder sees them
+      let nLetters = 0;
+      const ctx3 = await b.newContext(opts); const p3 = await ctx3.newPage();
+      await p3.addInitScript(() => { try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} });
+      try {
+        await p3.goto(url, { waitUntil: 'load', timeout: 45000 }); await p3.waitForTimeout(1500);
+        await p3.evaluate(async () => { const H = () => document.documentElement.scrollHeight; for (let y = 0; y < H(); y += 450) { scrollTo(0, y); await new Promise(r => setTimeout(r, 110)); }
+          scrollTo(0, H()); await new Promise(r => setTimeout(r, 400)); scrollTo(0, 0); });
+        await p3.waitForTimeout(2200);
+        const LAYER = '[role=dialog], dialog, .setp, #order-modal, .pm, [aria-modal=true]';
+        for (const where of ['page', '[data-start]', '.gear']) {
+          if (where !== 'page') { const opener = p3.locator(where).filter({ visible: true }).first(); if (!(await opener.count())) continue;
+            try { await opener.click({ timeout: 3000 }); } catch (e) { continue; } await p3.waitForTimeout(1200); }
+          const lbl = where === 'page' ? '' : (where === '.gear' ? ' (settings)' : ' (popup)');
+          const res = await p3.evaluate(`(${findCuts.toString()})(${where === 'page' ? 'null' : JSON.stringify(LAYER)})`);
+          nLetters += res.n; if (process.env.UICK_DEBUG) console.log(`    cut check ${where}: ${res.n} letter(s)`);
+          for (const c of res.cuts) {
+            fails++; console.log(`✗ CUT      ${pg} [${vp}]${lbl}  ${c.text}  "${c.chars}" ${c.px}px past the ${c.side} edge of ${c.clip} (${c.why})  "${c.sample}"`);
+            if (process.env.UICK_SHOTS) { try { const loc = p3.locator(`[data-uickc="${c.mark}"]`).first(); await loc.evaluate(e => e.scrollIntoView({ block: 'center' })); await p3.waitForTimeout(300);
+              const bx = await loc.boundingBox(); const vw = p3.viewportSize();
+              if (bx) { const x = Math.max(0, bx.x - 30), y = Math.max(0, bx.y - 30); require('fs').mkdirSync(process.env.UICK_SHOTS, { recursive: true });
+                await p3.screenshot({ path: `${process.env.UICK_SHOTS}/${pg.replace(/\W+/g, '_')}-${vp}${lbl.replace(/\W+/g, '_')}-${c.mark}-${c.side}.png`, clip: { x, y, width: Math.min(vw.width - x, bx.width + 60), height: Math.min(vw.height - y, bx.height + 60) } }); } } catch (e) {} }
+          }
+          if (where !== 'page') { await p3.keyboard.press('Escape'); await p3.waitForTimeout(700); }
+        }
+      } catch (e) { console.log(`✗ ${pg} [${vp}] cut-letter check did not run: ${e.message.split('\n')[0]}`); fails++; }
+      await ctx3.close();
+      console.log(`  checked ${pg} [${vp}]: ${vp === 'desktop' ? rules.length + ' outline rule(s), ' : ''}${circlesN} circle(s), ${nLetters} letter(s)`);
     }
   }
   await b.close();
-  console.log(fails ? `\n${fails} problem(s)` : '\nALL CLEAR: outlines even, symbols centred');
+  console.log(fails ? `\n${fails} problem(s)` : '\nALL CLEAR: outlines even, symbols centred, no cut letters');
   process.exit(fails ? 1 : 0);
 })();
