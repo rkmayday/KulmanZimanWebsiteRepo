@@ -108,7 +108,8 @@ body.c3p-dark .c3p-main .c3p-prose a:hover, body.c3p-dark .c3p-main .c3p-a:hover
 /* the last stretch of a dark page eases into the grey footer (a fixed gradient: nothing moves) */
 body.c3p-dark .c3p-main::after { content: ""; display: block; height: clamp(120px, 20vh, 220px); background: linear-gradient(rgba(221, 221, 222, 0), #ddddde); pointer-events: none; }
 body.c3p-dark.c3p-nofade .c3p-main::after { content: none; }
-body.c3p footer.zf { z-index: 2; }
+/* no z-index on the footer: with z-index 2 Chrome culled a band of the fixed background canvas while the footer was on screen */
+body.c3p footer.zf { z-index: auto; }
 
 /* ---------- cards and grids ---------- */
 .c3p-grid { display: grid; gap: clamp(14px, 1.6vw, 22px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
