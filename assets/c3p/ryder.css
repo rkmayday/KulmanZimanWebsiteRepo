@@ -522,11 +522,11 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
 }
 /* the nav and footer ZS on this page: the shared mask (kz-logo.svg) has the S touching the top and bottom of its canvas, so
    its outer edge pixels were trimmed where the logo sits on a fractional pixel. Here the same logo is drawn from a padded
-   canvas (ryder/zs-logo-pad.svg, 12 units each side) at exactly the same size and place, in a box 2px bigger each side
-   (negative margins: nothing moves). */
-body.rz .nav .brand, body.rz .zf-brand { -webkit-mask: url(ryder/zs-logo-pad.svg) center / var(--rz-lw) var(--rz-lh) no-repeat; mask: url(ryder/zs-logo-pad.svg) center / var(--rz-lw) var(--rz-lh) no-repeat; padding: 2px; }
-body.rz .nav .brand { --rz-lw: calc(43px * 624 / 600); --rz-lh: calc(43px * 359 / 600); margin: -2px; }
-body.rz .zf-brand { --rz-lw: calc(54px * 624 / 600); --rz-lh: calc(54px * 359 / 600); margin: -2px -2px 14px; }
+   canvas at exactly the same size and place (24px / 30px tall, left aligned, as before): ryder/zs-logo-nav.svg and
+   ryder/zs-logo-foot.svg are sized so the mask tile is whole CSS pixels (46x26, 56x32; a fractional tile is rasterised a
+   pixel short), in a box 2px bigger each side (negative margins: nothing moves). */
+body.rz .nav .brand { -webkit-mask: url(ryder/zs-logo-nav.svg) .4925px 50% / 46px 26px no-repeat; mask: url(ryder/zs-logo-nav.svg) .4925px 50% / 46px 26px no-repeat; padding: 2px; margin: -2px; }
+body.rz .zf-brand { -webkit-mask: url(ryder/zs-logo-foot.svg) .8657px 50% / 56px 32px no-repeat; mask: url(ryder/zs-logo-foot.svg) .8657px 50% / 56px 32px no-repeat; padding: 2px; margin: -2px -2px 14px; }
 @media (hover: none), (pointer: coarse) {
   body.rz .nav .brand { padding-block: 14.5px; margin-block: -14.5px; }
   body.rz .zf-brand { padding-block: 14.5px; margin: -14.5px -2px 1.5px; }
