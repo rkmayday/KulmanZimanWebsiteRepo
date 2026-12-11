@@ -50,8 +50,18 @@ const scanRules = () => {
             if (rr >= Math.min(w, h) / 2 - .6) kind = Math.abs(w - h) < 1.5 ? 'circle' : 'pill'; } }
         else { kind = isPill(el);
           // a plain-state ring rule that another rule overrides (e.g. box-shadow: none !important, ring drawn another way) never shows
-          if (kind && ring && !/:(hover|focus|focus-visible|focus-within|active|visited|checked)\b|\[/.test(sel0) && !isRing(getComputedStyle(el).boxShadow)) kind = null; }
-        if (kind) { out.push({ file: (file || '').split('/').pop(), selector: sel0.trim(), what: ring ? 'inset-shadow ring' : 'fractional border', value: ring ? bs : bw.trim(), kind, sample: el.className && el.className.baseVal === undefined ? String(el.className).slice(0, 60) : el.tagName }); break; }
+          if (kind && ring && !/:(hover|focus|focus-visible|focus-within|active|visited|checked)\b/.test(sel0) && !isRing(getComputedStyle(el).boxShadow)) kind = null; }
+        if (kind) {
+          const states = ring && !pseudo ? (sel0.match(/:(hover|focus-visible|focus-within|focus|active|visited)\b/g) || []).map(x => x.slice(1)) : [];
+          const o = { file: (file || '').split('/').pop(), selector: sel0.trim(), what: ring ? 'inset-shadow ring' : 'fractional border', value: ring ? bs : bw.trim(), kind, sample: el.className && el.className.baseVal === undefined ? String(el.className).slice(0, 60) : el.tagName };
+          if (states.length && !/:checked\b/.test(sel0)) {
+            // every matching pill gets an id (its ancestors too: '.card:hover .btn' needs the card hovered)
+            o.states = [...new Set(states)]; o.force = [];
+            for (const e2 of els) { if (!isPill(e2)) continue; const id = 'r' + (window.__uickN = (window.__uickN || 0) + 1); o.force.push(id);
+              e2.setAttribute('data-uickr', ((e2.getAttribute('data-uickr') || '') + ' ' + id).trim());
+              for (let a2 = e2.parentElement; a2; a2 = a2.parentElement) a2.setAttribute('data-uicka', ((a2.getAttribute('data-uicka') || '') + ' ' + id).trim()); }
+          }
+          out.push(o); break; }
       }
     }
   } };
@@ -95,7 +105,29 @@ const findCircles = () => {
       await p.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
       await p.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation-play-state:paused!important}' });
       await p.waitForTimeout(400);
-      const rules = vp === 'desktop' ? await p.evaluate(scanRules) : [];
+      let rules = vp === 'desktop' ? await p.evaluate(scanRules) : [];
+      if (rules.some(r => r.force)) {
+        const cdp = await ctx.newCDPSession(p); await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+        const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
+        const ringNow = id => p.evaluate(id => { const v = getComputedStyle(document.querySelector(`[data-uickr~="${id}"]`)).boxShadow || '';
+          if (!/inset/.test(v)) return false; let d = 0, c = '', ps = []; for (const ch of v) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && !d) { ps.push(c); c = ''; } else c += ch; } ps.push(c);
+          return ps.some(pt => { if (!/inset/.test(pt)) return false; const n = (pt.replace(/(rgba?|hsla?)\([^)]*\)/g, ' ').match(/-?[\d.]+(px)?(?=\s|$)/g) || []).map(parseFloat); return n.length >= 4 && !n[0] && !n[1] && !n[2] && n[3] > 0; }); }, id);
+        const keep = [];
+        for (const r of rules) {
+          if (!r.force) { keep.push(r); continue; }
+          let shows = false;
+          for (const id of r.force) {
+            const ids = [(await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-uickr~="${id}"]` })).nodeId,
+              ...(await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: `[data-uicka~="${id}"]` })).nodeIds].filter(Boolean);
+            for (const n of ids) await cdp.send('CSS.forcePseudoState', { nodeId: n, forcedPseudoClasses: r.states });
+            shows = await ringNow(id);
+            for (const n of ids) await cdp.send('CSS.forcePseudoState', { nodeId: n, forcedPseudoClasses: [] });
+            if (shows) break;
+          }
+          if (shows || !r.force.length) keep.push(r); else if (process.env.UICK_DEBUG) console.log('    (overridden, not drawn)', r.selector);
+        }
+        rules = keep;
+      }
       for (const r of rules) { fails++; console.log(`✗ OUTLINE  ${pg}  ${r.file}  ${r.selector}  (${r.kind}, ${r.what}: ${r.value})`); }
       const circles = await p.evaluate(findCircles);
       for (const c of circles) {
