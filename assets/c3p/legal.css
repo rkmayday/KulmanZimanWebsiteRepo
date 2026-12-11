@@ -137,17 +137,22 @@ body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); -
 .lg-top { gap: 10px; }
 .lg-top svg, .lg-pill svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-/* the contents pill (no rail: tablets and phones): appears once the contents card has scrolled away, names the notice
-   you are in; the name fades when it changes */
+/* the contents pill (no rail: tablets and phones): appears once the contents card has scrolled away and keeps out of the
+   way of the words: hidden while you scroll down (.is-tuck), a small round button (48px, the drawn icon dead centre) while
+   you read, the full pill with the notice's name when you scroll back up (.is-open). The name fades when it changes. */
 .lg-pill {
   position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
-  display: inline-flex; align-items: center; gap: 10px; height: 48px; max-width: calc(100vw - 32px); padding: 0 20px 0 17px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 48px; min-width: 48px; max-width: calc(100vw - 32px); padding: 0 17px; border-radius: 999px;
   background: #0a1433; color: #fff; text-decoration: none; font: 500 14px/1 var(--c3-sans); box-shadow: 0 16px 32px -18px rgba(10, 20, 51, .9);
   opacity: 0; visibility: hidden; transform: translateY(12px);
-  transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s linear .45s, background-color .3s;
+  transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s linear .45s, background-color .3s, padding .45s var(--lg-ease);
 }
-.lg-pill.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s, background-color .3s; }
-.lg-pill-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-pill.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s, background-color .3s, padding .45s var(--lg-ease); }
+.lg-pill.is-on.is-tuck { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s linear .45s, background-color .3s, padding .45s var(--lg-ease); }
+.lg-pill-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 0; margin-left: 0; opacity: 0;
+  transition: max-width .45s var(--lg-ease), margin-left .45s var(--lg-ease), opacity .3s; }
+.lg-pill.is-open { padding-right: 20px; }
+.lg-pill.is-open .lg-pill-t { max-width: calc(100vw - 112px); margin-left: 10px; opacity: 1; transition: max-width .45s var(--lg-ease), margin-left .45s var(--lg-ease), opacity .35s .1s; }
 @media (hover: hover) and (pointer: fine) { .lg-pill:hover { background-color: #1d3a8f; } }
 @media (min-width: 1080px) { .lg-pill { display: none; } }
 /* the pill and the popup / menu never overlap */
@@ -178,6 +183,7 @@ body.menu-open .lg-pill { opacity: 0; visibility: hidden; }
   /* no movement; colours and fades still ease (never an instant pop) */
   .lg-it, .lg-index a:hover .lg-it { transform: none !important; }
   .lg-pill { transform: none; }
-  .lg-sub { transition: visibility 0s; }
-  .lg-toc li.is-on .lg-sub { transition: none; }
+  /* the clauses stay closed while you scroll (nothing in the rail changes size); the active notice is shown by colour alone */
+  .lg-sub, .lg-toc li.is-on .lg-sub { grid-template-rows: 0fr; visibility: hidden; transition: none; }
+  .lg-toc li.is-on .lg-sub a { opacity: 0; }
 }

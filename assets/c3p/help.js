@@ -10,7 +10,9 @@
    - THE SEARCH DRIVES IT: each search sends a clearing wave out of the search box (cells drop to nothing as the ring
      passes, then refill in cobalt), the matching questions (up to 6) get a cobalt glyph glow that fades in, and an open
      answer clears the paper behind it (.3s). Computers: the pointer wipes a soft 110px circle of glyphs away.
-   - Phones: smaller cells, no pointer circle, 30fps. Reduced motion: one still frame (the glow still fades in once).
+   - Drawn on demand: 60fps while anything moves (pointer, scroll, a wave, a glow, an open), 20fps otherwise (the field drifts
+     about half a cell a second, so that looks the same). Phones: smaller cells, no pointer circle, 30fps / 15fps idle.
+     Reduced motion: one still frame (the glow still fades in once).
      No WebGL: the glyphs are drawn once into a 2D canvas.
    - THE LIST: search + topics (with live counts that fade, never pop), answers that glide open and closed, questions that
      collapse and expand as they are filtered, "/" focuses the search, deep links (#q-...) open their answer. */
@@ -243,7 +245,16 @@ void main(){
       if (history.replaceState) history.replaceState(null, '', '#' + d.id);
     }));
     const fromHash = instant => { const id = decodeURIComponent(location.hash.slice(1)); if (!/^q-/.test(id)) return; openTo(D.getElementById(id), instant); };
-    if (location.hash) setTimeout(() => fromHash(true), 60);
+    // a deep link: open the answer straight away (so the page below is laid out as it will be), but scroll to it only once the
+    // loader has lifted (the loader's finish() puts the page back at the top), then re-measure the snap and the background
+    if (location.hash) {
+      const land = () => { fromHash(true); snapSoon(); fx.measure(); };
+      if (html.classList.contains('loading')) {
+        setTimeout(() => { const id = decodeURIComponent(location.hash.slice(1)), d = /^q-/.test(id) && D.getElementById(id);
+          if (d && !d.classList.contains('is-open') && d._show !== false && !d.hidden) toggle(d, true, true); }, 60);
+        addEventListener('zs:shown', () => setTimeout(land, 0), { once: true });
+      } else setTimeout(land, 60);
+    }
     addEventListener('hashchange', () => fromHash(false));
 
     // ---------- the list's top lands on a whole pixel (the hero above it is sized in vh), so the rings and symbols in it are
@@ -279,7 +290,7 @@ void main(){
 
     const bg = C3BG.start({
       frag: FRAG, uniforms: U,
-      dprCap: 2, phoneDprCap: 2, fps: 0, phoneFps: 30, fadeMs: 600, stillTime: 37,
+      dprCap: 2, phoneDprCap: 2, fps: 60, phoneFps: 30, onDemand: true, idleFps: 20, phoneIdleFps: 15, fadeMs: 600, stillTime: 37,
       onFrame(s, b) {
         // the glyph strip follows the drawing buffer's pixel size (a new screen can change it)
         const px = Math.max(8, Math.round(CELL * s.dpr));

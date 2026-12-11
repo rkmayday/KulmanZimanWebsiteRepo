@@ -72,5 +72,7 @@ for key in keys:
         out = out.replace("[[" + k + "]]", v)
     assert "[[" not in out, re.findall(r"\[\[\w+\]\]", out)
     out = out.replace("{{S:zs-home}}", "{{S:zs-concept3}}")   # Home is the new home, /concept (build.py)
+    if key in PAGES:   # a link to this same page (e.g. the footer's Refund policy on Legal) becomes a bare #id, so it glides
+        out = out.replace('href="{{S:zs-%s}}#' % PAGES[key], 'href="#')
     (R / f"src/samples/zs-c3-{key}.html").write_text(out)
     print(f"wrote src/samples/zs-c3-{key}.html", len(out), "bytes")

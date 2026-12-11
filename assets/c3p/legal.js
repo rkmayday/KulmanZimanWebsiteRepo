@@ -10,8 +10,8 @@
    - Desktop: dots near the pointer shrink away (a clean reading patch). Selecting text clears the dots behind it (.3s).
    - Contents: the sticky rail (wide screens) lights the notice you are in, shows how far you have read it and opens its
      clauses; tablets and phones get a contents pill. Each notice has a "Copy link" button.
-   - Draws only when something changes (scroll, pointer, resize, an eased value moving) plus a 10 fps idle tick on desktop
-     (none on phones). Reduced motion: one still frame. */
+   - Draws only when something changes (scroll, pointer, resize, an eased value moving) plus a 4 fps idle tick on desktop
+     (none on phones), at most 60 fps. Reduced motion: one still frame. */
 (() => {
   'use strict';
   const D = document, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
@@ -45,7 +45,6 @@ float boxm(vec2 p, vec4 r, float f) {        // 1 inside the rect, feathered ove
 }
 float tone(vec2 p) {                          // the cloud field at a point (CSS px), 0..1
   vec2 q = p * .0025 + vec2(0., -u_scroll * .0006 * (1. - u_still)) + u_time * .004;
-  q += (vec2(c3_noise(q * 1.7 + 3.1), c3_noise(q * 1.7 + 8.4)) - .5) * .5;   // a light domain warp
   return smoothstep(.38, .8, c3_fbm4(q));
 }
 void main() {
@@ -133,8 +132,17 @@ void main() {
         if (sub !== curSub) { curSub && curSub.a.classList.remove('is-on'); curSub = sub; sub && sub.a.classList.add('is-on'); }
       }
     };
+    // the contents pill keeps out of the reader's way (tablets and phones): it hides while you scroll down, shows in full
+    // (with the notice's name) when you scroll back up, and rests as a small round button once you stop. Every change eases.
+    let lastY = scrollY, restT = 0;
+    const pillMode = () => {
+      if (!pill) return;
+      const y = scrollY, dy = y - lastY;
+      if (Math.abs(dy) > 8) { pill.classList.toggle('is-tuck', dy > 0); pill.classList.toggle('is-open', dy < 0); lastY = y; }
+      clearTimeout(restT); restT = setTimeout(() => { pill.classList.remove('is-tuck', 'is-open'); lastY = scrollY; }, 900);
+    };
     let uq = 0;
-    addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; update(); }); }, { passive: true });
+    addEventListener('scroll', () => { if (!uq) uq = requestAnimationFrame(() => { uq = 0; update(); pillMode(); }); }, { passive: true });
 
     // ---------- the contents pill: on once the contents card is above the screen, off over the footer ----------
     if (pill && 'IntersectionObserver' in window) {
@@ -182,8 +190,8 @@ void main() {
     const toGL = (r, sy, h, out) => { out[0] = r[0]; out[1] = h - (r[3] - sy); out[2] = r[2]; out[3] = h - (r[1] - sy); return out; };
     var bg = C3BG.start({
       frag: FRAG, uniforms: U,
-      dprCap: 2, phoneDprCap: 2, phoneFps: 30, fadeMs: 600,
-      onDemand: true, idleFps: 10, phoneIdleFps: 0, stillTime: 7,
+      dprCap: 2, phoneDprCap: 2, fps: 60, phoneFps: 30, fadeMs: 600,
+      onDemand: true, idleFps: 4, phoneIdleFps: 0, stillTime: 7,
       onFrame(s) {
         const sy = s.scroll, h = s.h;
         toGL(L.col, sy, h, U.u_col); toGL(L.head, sy, h, U.u_head); toGL(L.clear, sy, h, U.u_clear); toGL(L.title, sy, h, U.u_title);

@@ -97,8 +97,9 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
   border: 0; border-radius: 12px; background-color: rgba(10, 20, 51, 0); color: #26325c; font: 400 15px/1.2 var(--c3-sans); text-align: left; cursor: pointer;
   transition: background-color .3s, color .3s, opacity .3s;
 }
-.hp-cat.is-zero { opacity: .5; }
 .hp-cc { font: 500 12px/1 var(--c3-mono); color: #24315f; transition: color .3s; }
+/* no matches: quieter by colour, not opacity (about 6:1 on the console pane, still readable) */
+.hp-cat.is-zero, .hp-cat.is-zero .hp-cc { color: #4a5478; }
 .hp-cat[aria-pressed="true"] { background-color: #0a1433; color: #fff; }
 .hp-cat[aria-pressed="true"] .hp-cc { color: rgba(255, 255, 255, .78); }
 .hp-cat:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 2px; }
