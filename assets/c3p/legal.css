@@ -1,0 +1,181 @@
+/* Ziman Sites, /concept-legal: the Legal page in the /concept design. A light page: grey paper (#ddddde) under a faint navy
+   halftone print screen (the shader is in assets/c3p/legal.js). The notices sit on one clean paper sheet; the dots live in
+   the margins. A sticky contents rail on wide screens, a contents pill on phones and tablets. No backdrop-filter, no blend
+   modes, no stroked letters, no text glow; every state change eases; phones get the calm version. */
+html.c3p-root { --c3p-bg: #ddddde; }
+/* no WebGL: a still screen of navy dots at 45 degrees (a rotated pseudo-element), fading out down the page */
+html.c3p-nogl .c3p-fallback { overflow: hidden; }
+html.c3p-nogl .c3p-fallback::before {
+  content: ""; position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; transform: rotate(45deg);
+  background: radial-gradient(circle, rgba(10, 20, 51, .5) 0 1px, rgba(10, 20, 51, 0) 1.6px) 0 0 / 7px 7px; opacity: .32;
+}
+html.c3p-nogl .c3p-fallback::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(221, 221, 222, 0) 30%, rgba(221, 221, 222, .7)); }
+
+.lg {
+  --lg-paper: rgba(232, 232, 234, .8);        /* the sheet: nearly clean paper over the screen */
+  --lg-card: rgba(238, 238, 240, .95);        /* the contents cards */
+  --lg-hair: rgba(10, 20, 51, .09);
+  --lg-ring: rgba(10, 20, 51, .18);
+  --lg-ease: cubic-bezier(.2, .8, .2, 1);
+}
+/* text straight on the dots: full-strength ink (the /concept greys are for plain #ddddde) */
+body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); --c3-lab: #0a1433; --c3-ink2: rgba(10, 20, 51, .86); }
+.lg .c3p-main .c3p-lede { color: #0a1433; }
+.lg-toast { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+
+/* ---------------- hero: the title on the left, the contents card on the right ---------------- */
+.lg-hero { gap: 40px 72px; align-content: end; }
+.lg-hero-copy { display: grid; gap: 22px; align-content: end; }
+.lg-h1 { font-size: clamp(56px, 7.6vw, 128px); line-height: .98; letter-spacing: -.035em; }
+@media (min-width: 1000px) {
+  .lg-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); align-items: end; }
+}
+.lg-index {
+  position: relative; padding: 22px 10px 10px; border-radius: 24px; background: var(--lg-card);
+  outline: 1px solid var(--lg-hair); outline-offset: -1px; box-shadow: 0 30px 60px -40px rgba(10, 20, 51, .45);
+  scroll-margin-top: calc(var(--c3p-navh) + 16px);
+}
+.lg-index-h { display: flex; justify-content: space-between; gap: 12px; padding: 0 16px 14px; }
+.lg-index-h > span:last-child { color: rgba(10, 20, 51, .62); }
+.lg-index ol { list-style: none; margin: 0; padding: 0; }
+.lg-index li + li { border-top: 1px solid var(--lg-hair); }
+.lg-index a {
+  position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  min-height: 48px; padding: 0 16px; border-radius: 14px; color: #0a1433; text-decoration: none; isolation: isolate;
+}
+.lg-index a::before { content: ""; position: absolute; inset: 2px 0; z-index: -1; border-radius: 12px; background: #fff; opacity: 0; transition: opacity .35s var(--lg-ease); }
+.lg-in, .lg-im { font: 500 11.5px/1 var(--c3-mono); letter-spacing: .06em; color: rgba(10, 20, 51, .62); transition: color .35s; }
+.lg-it { font-size: 17px; line-height: 1.25; transition: transform .45s var(--lg-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .lg-index a:hover::before { opacity: 1; }
+  .lg-index a:hover .lg-it { transform: translateX(4px); }
+  .lg-index a:hover .lg-in { color: #2a4fc4; }
+}
+
+/* ---------------- the document: contents rail + paper sheet ---------------- */
+.lg-doc { position: relative; padding-bottom: clamp(90px, 16vh, 180px); }
+@media (min-width: 1080px) {
+  .lg-doc { display: grid; grid-template-columns: 250px minmax(0, 860px); justify-content: space-between; gap: 48px; align-items: start; }
+}
+.lg-sheet {
+  position: relative; padding: clamp(40px, 5.4vw, 76px) clamp(28px, 5.4vw, 80px) clamp(36px, 4vw, 56px); border-radius: 28px;
+  background: var(--lg-paper); outline: 1px solid var(--lg-hair); outline-offset: -1px;
+  box-shadow: 0 1px 2px rgba(10, 20, 51, .05), 0 40px 80px -56px rgba(10, 20, 51, .5);
+}
+
+/* the contents rail: sticky; the notice you are in lights up, shows how far you have read, and opens its clauses */
+.lg-toc { display: none; }
+@media (min-width: 1080px) {
+  .lg-toc {
+    display: block; position: sticky; top: calc(var(--c3p-navh) + 20px); max-height: calc(100vh - var(--c3p-navh) - 40px); overflow: auto;
+    padding: 20px 10px 12px; border-radius: 22px; background: var(--lg-card); outline: 1px solid var(--lg-hair); outline-offset: -1px;
+    scrollbar-width: none; overscroll-behavior: contain;
+  }
+  .lg-toc::-webkit-scrollbar { display: none; }
+}
+.lg-toc-h { padding: 0 12px 12px; }
+.lg-toc ol { list-style: none; margin: 0; padding: 0; }
+.lg-toc > ol > li > a {
+  position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; min-height: 40px; padding: 6px 12px;
+  border-radius: 12px; color: rgba(10, 20, 51, .7); text-decoration: none; font-size: 15px; line-height: 1.25; isolation: isolate;
+  transition: color .35s;
+}
+.lg-toc > ol > li > a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px; background: #fff; opacity: 0; transition: opacity .35s var(--lg-ease); }
+.lg-tn { font: 500 11px/1 var(--c3-mono); letter-spacing: .06em; color: rgba(10, 20, 51, .5); transition: color .35s; }
+/* reading progress inside the notice: a hairline under the active row (transform only) */
+.lg-tp { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: #2a4fc4; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); opacity: 0; transition: opacity .35s; }
+.lg-toc li.is-on > a { color: #0a1433; }
+.lg-toc li.is-on > a::before { opacity: 1; }
+.lg-toc li.is-on .lg-tn { color: #2a4fc4; }
+.lg-toc li.is-on .lg-tp { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .lg-toc > ol > li > a:hover { color: #0a1433; }
+  .lg-toc > ol > li > a:hover .lg-tn { color: #2a4fc4; }
+}
+/* the clauses of the active notice open below it (rows ease from 0fr to 1fr; hidden from tabbing while closed) */
+.lg-sub { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--lg-ease), visibility 0s linear .45s; }
+.lg-sub > ol { overflow: hidden; min-height: 0; padding: 0 0 0 38px; }
+.lg-sub li:first-child { padding-top: 4px; }
+.lg-sub li:last-child { padding-bottom: 8px; }
+.lg-sub a { display: block; padding: 5px 10px 5px 0; color: rgba(10, 20, 51, .66); text-decoration: none; font-size: 13px; line-height: 1.35; opacity: 0; transition: color .3s, opacity .35s; }
+.lg-toc li.is-on .lg-sub { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .45s var(--lg-ease), visibility 0s; }
+.lg-toc li.is-on .lg-sub a { opacity: 1; transition: color .3s, opacity .4s .1s; }
+.lg-sub a.is-on { color: #0a1433; }
+@media (hover: hover) and (pointer: fine) { .lg-sub a:hover { color: #2a4fc4; } }
+@media (max-height: 760px) { .lg-sub { display: none; } }
+
+/* ---------------- one notice ---------------- */
+.lg-n { position: relative; }
+.lg-n + .lg-n { margin-top: clamp(64px, 9vh, 96px); padding-top: clamp(56px, 8vh, 88px); border-top: 1px solid var(--lg-hair); }
+.lg-nh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px 20px; margin-bottom: 30px; }
+.lg-nl { grid-column: 1 / -1; transition: color .35s; }
+.lg-n.is-on .lg-nl { color: #2a4fc4; }
+.lg-h2 { margin: 0; color: #0a1433; font-weight: 400; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; scroll-margin-top: calc(var(--c3p-navh) + 28px); }
+.lg-body { max-width: none; color: rgba(10, 20, 51, .84); }
+.lg-body > :first-child { margin-top: 0; }
+.lg-body h3 { margin: 2em 0 .55em; font-size: 19px; color: #0a1433; scroll-margin-top: calc(var(--c3p-navh) + 28px); }
+.lg-body p { margin: 0; }
+.lg-body p + p { margin-top: .9em; }
+.lg-body a { overflow-wrap: anywhere; }
+
+/* copy a link to one notice: a pill with an even 1px outline ring (outline, not an inset shadow) */
+.lg-copy {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px 0 13px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .55); color: #0a1433; font: 500 11.5px/1 var(--c3-mono); letter-spacing: .06em; text-transform: uppercase;
+  outline: 1px solid var(--lg-ring); outline-offset: -1px; transition: outline-color .3s, background-color .3s, color .3s;
+}
+.lg-copy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; flex: none; }
+.lg-copy:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 2px; }
+.lg-copy.is-done { color: #2a4fc4; outline-color: rgba(42, 79, 196, .55); background-color: #fff; }
+.lg-cl { display: inline-block; min-width: 9ch; }
+@media (hover: hover) and (pointer: fine) { .lg-copy:hover { outline-color: #0a1433; background-color: #fff; } }
+
+/* end of the sheet */
+.lg-end { margin: clamp(56px, 8vh, 80px) 0 0; padding-top: 32px; border-top: 1px solid var(--lg-hair); }
+.lg-top { gap: 10px; }
+.lg-top svg, .lg-pill svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* the contents pill (no rail: tablets and phones): appears once the contents card has scrolled away, names the notice
+   you are in; the name fades when it changes */
+.lg-pill {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; max-width: calc(100vw - 32px); padding: 0 20px 0 17px; border-radius: 999px;
+  background: #0a1433; color: #fff; text-decoration: none; font: 500 14px/1 var(--c3-sans); box-shadow: 0 16px 32px -18px rgba(10, 20, 51, .9);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s linear .45s, background-color .3s;
+}
+.lg-pill.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s var(--lg-ease), transform .45s var(--lg-ease), visibility 0s, background-color .3s; }
+.lg-pill-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .lg-pill:hover { background-color: #1d3a8f; } }
+@media (min-width: 1080px) { .lg-pill { display: none; } }
+/* the pill and the popup / menu never overlap */
+body.menu-open .lg-pill { opacity: 0; visibility: hidden; }
+
+/* ---------------- phones: one calm column, the sheet nearly edge to edge ---------------- */
+@media (max-width: 767px) {
+  .lg-hero { padding-bottom: 40px; gap: 34px; }
+  .lg-h1 { font-size: clamp(48px, 15vw, 64px); }
+  .lg-index { padding: 18px 6px 6px; border-radius: 20px; }
+  .lg-index-h { padding: 0 14px 12px; }
+  .lg-index a { grid-template-columns: 30px minmax(0, 1fr) auto; padding: 0 14px; min-height: 50px; }
+  .lg-it { font-size: 16px; }
+  .lg-doc { padding-inline: 10px; padding-bottom: 72px; }
+  .lg-sheet { padding: 34px 20px 28px; border-radius: 20px; }
+  .lg-nh { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 22px; }
+  .lg-copy { justify-self: start; height: 44px; }
+  .lg-h2 { font-size: clamp(30px, 9vw, 36px); }
+  .lg-body { font-size: 16.5px; line-height: 1.6; }
+  .lg-body h3 { font-size: 18px; }
+  .lg-n + .lg-n { margin-top: 52px; padding-top: 46px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .lg-index a::before { display: none; }
+  .lg-sub a, .lg-toc a { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no movement; colours and fades still ease (never an instant pop) */
+  .lg-it, .lg-index a:hover .lg-it { transform: none !important; }
+  .lg-pill { transform: none; }
+  .lg-sub { transition: visibility 0s; }
+  .lg-toc li.is-on .lg-sub { transition: none; }
+}
