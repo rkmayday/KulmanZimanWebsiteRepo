@@ -642,11 +642,11 @@ export function start(X) {
       // compile first: under the loader, wait for it (nothing is drawn meanwhile); without one, draw straight away (the
       // first draw then compiles what it needs, as before)
       W.st = 1; const ok = () => { if (W.st === 1) { W.st = 2; kick(); } };
-      try { const p = precompile(); if (p) p.then(ok); else W.st = 2; } catch (e) { W.st = 2; }
+      try { const p = precompile(); if (p) p.then(ok, ok); else W.st = 2; } catch (e) { W.st = 2; }
       setTimeout(ok, 3000);   // (a safety net: never wait longer than this)
       if (!veiled) W.st = 2;
     }
-    if (W.st === 1) return;
+    if (W.st === 1 && veiled) return;   // (the loader lifted first: draw now, the draw compiles what it still needs)
     if (veiled && drawn && !warmFrame(now)) return;
     const t0 = performance.now();
     if (TE && !FORCE && renderField()) drawn = false;   // (the fixed canvas was cleared; an act on screen is drawn below)

@@ -11,14 +11,15 @@ body[data-page] .zs-bg{background:radial-gradient(58% 42% at 86% 4%,rgba(34,66,1
   radial-gradient(70% 55% at 50% 0%,rgba(255,255,255,.05),transparent 70%),#050506}
 body[data-page] .k::before,body[data-page] .carry .eyebrow::before,body[data-page] .carry .ticks li::before{background:var(--nvt);box-shadow:0 0 12px rgba(110,145,255,.95);border-radius:2px}
 body[data-page] .btn:hover{box-shadow:0 14px 40px -12px rgba(70,110,255,.65)}
-body[data-page] .btn.ghost:hover{box-shadow:inset 0 0 0 1px rgba(169,188,255,.7),0 14px 40px -16px rgba(70,110,255,.5)}
+body[data-page] .btn.ghost{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,outline-color .35s}
+body[data-page] .btn.ghost:hover{outline:1px solid rgba(169,188,255,.7);outline-offset:-1px;box-shadow:0 14px 40px -16px rgba(70,110,255,.5)}
 body[data-page] :focus-visible{outline:2px solid var(--nv3);outline-offset:3px}
 body[data-page] .nav.stuck{background:rgba(5,6,12,.74);box-shadow:0 1px 0 rgba(110,145,255,.16)}
 body[data-page] .zf{border-top:0;background:linear-gradient(90deg,transparent,rgba(110,145,255,.4),transparent) top/100% 1px no-repeat,#050506}
 body[data-page] .carry a:not(.btn){text-decoration-color:var(--nv3);text-underline-offset:3px}
 body[data-page] .carry details[open]{box-shadow:inset 0 0 0 1px rgba(130,160,255,.5),0 20px 50px -30px rgba(50,90,230,.5)}
 body[data-page] .carry details[open] summary::after{background-color:var(--nv2);color:#fff}
-body[data-page] .carry .search input:focus{box-shadow:inset 0 0 0 1.5px var(--nv3),0 0 0 4px rgba(60,100,240,.18)}
+body[data-page] .carry .search input:focus{outline:2px solid var(--nv3);outline-offset:-2px;box-shadow:0 0 0 4px rgba(60,100,240,.18)}
 body[data-page] .carry .timeline li::before{-webkit-text-stroke-color:var(--nvt)}
 body[data-page] input[type=range]{accent-color:var(--nv3)}
 body[data-page] .tier.best{box-shadow:inset 0 0 0 1px rgba(150,175,255,.5),0 40px 90px -40px rgba(40,80,230,.7)}
@@ -30,12 +31,12 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .rc-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:start;margin-top:56px;text-align:left}
 .rc-side{position:sticky;top:calc(var(--navh) + 40px);display:grid;gap:20px;align-content:start}
 .rc-side .lede{max-width:40ch}
-.rc-pick{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);justify-self:start}
+.rc-pick{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);outline:1px solid var(--line);outline-offset:-1px;justify-self:start}
 .rc-pick button{height:42px;padding:0 18px;border:0;border-radius:99px;background:transparent;color:var(--mut);font:600 14px var(--d);cursor:pointer;transition:background .3s,color .3s}
 .rc-pick button[aria-pressed=true]{background:#fff;color:#050506}
 .rc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.rc-tear{height:42px;padding:0 16px;border:0;border-radius:99px;cursor:pointer;background:transparent;color:#fff;font:600 14px var(--d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.rc-tear:hover{box-shadow:inset 0 0 0 1px rgba(169,188,255,.8)}
+.rc-tear{height:42px;padding:0 16px;border:0;border-radius:99px;cursor:pointer;background:transparent;color:#fff;font:600 14px var(--d);outline:1px solid rgba(255,255,255,.3);outline-offset:-1px;transition:outline-color .3s}
+.rc-tear:hover{outline-color:rgba(169,188,255,.8)}
 .rc-note{font:500 12px var(--m);letter-spacing:.05em;color:var(--mut)}
 .rc-printer{position:relative;width:min(420px,100%);justify-self:center;padding-bottom:40px}
 .rc-head{position:relative;z-index:3;height:92px;border-radius:24px 24px 16px 16px;background:linear-gradient(180deg,#1b1d24,#0b0c10);
@@ -44,7 +45,7 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .rc-printer.busy .rc-led{animation:rcBlink .35s steps(1) infinite}
 @keyframes rcBlink{50%{opacity:.2}}
 .rc-brand{font:500 12px var(--m);letter-spacing:.12em;color:rgba(255,255,255,.55)}
-.rc-btn{margin-left:auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(#22252e,#121319);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 2px 0 #000}
+.rc-btn{margin-left:auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(#22252e,#121319);outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;box-shadow:0 2px 0 #000}
 .rc-slot{position:absolute;left:26px;right:26px;bottom:14px;height:7px;border-radius:4px;background:#000;box-shadow:inset 0 2px 3px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.07)}
 .rc-feed{position:relative;z-index:2;margin:-17px auto 0;width:calc(100% - 66px);height:var(--fh,0px);overflow:hidden;padding-bottom:10px}
 .rc-paper{position:relative;user-select:none;-webkit-user-select:none;padding:26px 20px 30px;background:#f4f2ec;color:#14151a;font:500 12.5px/1.6 var(--m);letter-spacing:.01em;touch-action:none;cursor:grab;
@@ -85,7 +86,7 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .env-front{background:linear-gradient(160deg,#1d3a8f,#132a6e);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.9);z-index:3}
 .env-flap{background:linear-gradient(180deg,#2a4fc4,#1d3a8f);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transform:rotateX(180deg);transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:4}
 .env-seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:5;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#3d63e0,#1a3488 60%,#0f1f5a);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 0 0 5px rgba(255,255,255,.08);
+  background:radial-gradient(circle at 35% 30%,#3d63e0,#1a3488 60%,#0f1f5a);box-shadow:0 6px 14px rgba(0,0,0,.5);outline:5px solid rgba(255,255,255,.08);outline-offset:-5px;
   font:800 17px/1 var(--d);letter-spacing:-.04em;color:rgba(255,255,255,.82);opacity:0;transform:scale(2.2)}
 .env-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;opacity:0;transition:opacity .5s}
 .env-done b{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em}
@@ -111,7 +112,7 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .tn-p{position:absolute;left:0;top:0;display:block;border-radius:14px;overflow:hidden;background:#0a1230;text-decoration:none;color:#fff;
   box-shadow:0 0 0 1px rgba(170,192,255,.38),0 30px 70px -30px rgba(0,0,0,.95),0 0 70px -20px rgba(60,100,255,.55);transition:box-shadow .35s}
 .tn-p img{width:100%;height:100%;object-fit:cover}
-.tn-p span{position:absolute;left:12px;bottom:10px;font:700 13px var(--d);letter-spacing:.02em;padding:6px 10px;border-radius:99px;background:rgba(5,6,12,.7);box-shadow:inset 0 0 0 1px rgba(169,188,255,.4)}
+.tn-p span{position:absolute;left:12px;bottom:10px;font:700 13px var(--d);letter-spacing:.02em;padding:6px 10px;border-radius:99px;background:rgba(5,6,12,.7);outline:1px solid rgba(169,188,255,.4);outline-offset:-1px}
 .tn-p:hover,.tn-p.cur{box-shadow:0 0 0 2px #dfe7ff,0 30px 70px -30px rgba(0,0,0,.95),0 0 90px -16px rgba(90,130,255,.85)}
 .tn-cap{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
 .tn-cap .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
@@ -156,10 +157,10 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .tape::after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;margin-left:-1px;border-radius:2px;background:var(--nv3);box-shadow:0 0 14px #4d6fe0,0 0 2px #fff}
 .tape-row{display:flex;align-items:center;gap:10px}
 .tape-row .tape{flex:1}
-.tape-step{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;color:#fff;box-shadow:inset 0 0 0 1px var(--line);
+.tape-step{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;color:#fff;outline:1px solid var(--line);outline-offset:-1px;transition:outline-color .3s;
   background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,rgba(255,255,255,.06)}   /* the + and - are drawn, exactly in the middle */
 .tape-step.minus{background-size:14px 2px,0 0}
-.tape-step:hover{box-shadow:inset 0 0 0 1px rgba(169,188,255,.7)}
+.tape-step:hover{outline-color:rgba(169,188,255,.7)}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Help: ask a question, get the answer from our help pages ---------- */
@@ -180,14 +181,14 @@ body[data-page] h1 em,body[data-page] h2 em{color:var(--nvt)}
 .ask-dots i{width:7px;height:7px;border-radius:50%;background:var(--nvt);animation:askDot 1s infinite;animation-delay:calc(var(--n) * .15s)}
 @keyframes askDot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-4px)}}
 .ask-bar{display:flex;gap:8px;margin-top:6px}
-.ask-bar input{flex:1;min-width:0;height:54px;padding:0 20px;border:0;border-radius:99px;font:500 16px var(--d);color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
-.ask-bar input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--nv3),0 0 0 4px rgba(60,100,240,.18)}
+.ask-bar input{flex:1;min-width:0;height:54px;padding:0 20px;border:0;border-radius:99px;font:500 16px var(--d);color:#fff;background:rgba(255,255,255,.06);outline:1px solid var(--line);outline-offset:-1px;transition:outline-color .3s,box-shadow .3s}
+.ask-bar input:focus{outline:2px solid var(--nv3);outline-offset:-2px;box-shadow:0 0 0 4px rgba(60,100,240,.18)}
 .ask-bar button{flex:none;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#fff;color:#050506;transition:box-shadow .3s,background .3s}
 .ask-bar button.ready{background:#dfe7ff;box-shadow:0 0 0 5px rgba(77,111,224,.35),0 0 26px rgba(90,130,255,.8)}
 .ask-bar svg{width:20px;height:20px}
 .ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.ask-chips button{height:36px;padding:0 14px;border:0;border-radius:99px;cursor:pointer;font:500 13.5px var(--d);color:rgba(255,255,255,.85);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
-.ask-chips button:hover{box-shadow:inset 0 0 0 1px rgba(169,188,255,.7);color:#fff}
+.ask-chips button{height:36px;padding:0 14px;border:0;border-radius:99px;cursor:pointer;font:500 13.5px var(--d);color:rgba(255,255,255,.85);background:rgba(255,255,255,.05);outline:1px solid var(--line);outline-offset:-1px;transition:outline-color .3s,color .3s}
+.ask-chips button:hover{outline-color:rgba(169,188,255,.7);color:#fff}
 .carry details.flash{animation:askFlash 1.6s ease-out}
 @keyframes askFlash{0%,40%{box-shadow:inset 0 0 0 2px #4d6fe0,0 0 40px -6px rgba(80,120,255,.8)}}
 
@@ -217,7 +218,7 @@ body[data-page=ryder] .rz .rz-sig{filter:drop-shadow(0 0 8px rgba(110,145,255,.5
 /* no button or link sits still under the mouse (Ryder, Dec 2): FAQ questions, tabs, text links, the receipt's packages,
    the pages slider, the Ask button and the open item of the Legal rail all react (the big RYDER ZIMAN on About is not a link: it stays still) */
 body[data-page] .carry details{transition:box-shadow .3s}
-body[data-page] .carry .tab{transition:background .25s,color .25s,box-shadow .25s}
+body[data-page] .carry .tab{transition:background .25s,color .25s,box-shadow .25s,outline-color .25s}
 .rc-pick button{transition:background .3s,color .3s,box-shadow .3s}
 body[data-page] input[type=range]{transition:filter .25s}
 .ask-bar button{transition:box-shadow .3s,background .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -226,8 +227,8 @@ body[data-page] input[type=range]{transition:filter .25s}
   body[data-page] .carry summary:hover::after{background-color:rgba(61,99,232,.34)}
   body[data-page] .carry details[open] summary:hover::after{background-color:#3b62e6}
   body[data-page] .carry a:not(.btn):not(.tab):hover{color:#b9c8ff;text-decoration-color:#b9c8ff}
-  body[data-page] .carry .tab:hover{color:#fff;background:rgba(61,99,232,.24);box-shadow:inset 0 0 0 1px rgba(130,160,255,.5)}
-  body[data-page] .carry .tab[aria-selected=true]:hover,body[data-page] .carry .tab[aria-pressed=true]:hover{color:#050506;background:#fff;box-shadow:0 0 0 4px rgba(77,111,224,.3),0 8px 26px -8px rgba(110,145,255,.85)}
+  body[data-page] .carry .tab:hover{color:#fff;background:rgba(61,99,232,.24);outline:1px solid rgba(130,160,255,.5);outline-offset:-1px;box-shadow:none}
+  body[data-page] .carry .tab[aria-selected=true]:hover,body[data-page] .carry .tab[aria-pressed=true]:hover{color:#050506;background:#fff;outline-color:transparent;box-shadow:0 0 0 4px rgba(77,111,224,.3),0 8px 26px -8px rgba(110,145,255,.85)}
   .rc-pick button:not([aria-pressed=true]):hover{color:#fff;background:rgba(61,99,232,.26)}
   .rc-pick button[aria-pressed=true]:hover{box-shadow:0 0 0 4px rgba(77,111,224,.3),0 8px 26px -8px rgba(110,145,255,.85)}
   body[data-page] input[type=range]:hover{filter:drop-shadow(0 0 10px rgba(110,145,255,.75))}

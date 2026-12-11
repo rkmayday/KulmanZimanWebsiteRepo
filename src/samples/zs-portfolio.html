@@ -41,7 +41,7 @@
 .pk{margin-top:clamp(60px,10vh,110px)}
 .pk-h{font:800 clamp(2rem,4.4vw,3.8rem)/1 var(--d);letter-spacing:-.045em;text-align:center;margin-top:14px}
 .pk .lede{text-align:center;margin:14px auto 0}
-.pk-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px auto 0;padding:6px;width:max-content;max-width:100%;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.pk-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px auto 0;padding:6px;width:max-content;max-width:100%;border-radius:99px;background:var(--glass);outline:1px solid var(--line);outline-offset:-1px}
 .pk-tab{display:grid;justify-items:center;gap:2px;padding:10px 22px;border:0;border-radius:99px;background:transparent;color:var(--mut);cursor:pointer;font:inherit;transition:background .3s,color .3s}
 .pk-tab b{font:800 1.05rem/1.1 var(--d);letter-spacing:-.02em;color:inherit}
 .pk-tab span{font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
@@ -76,15 +76,17 @@
 .cmade small{grid-column:1;font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .cmade b{grid-column:1;font:800 clamp(1.3rem,2.2vw,1.8rem)/1.05 var(--d);letter-spacing:-.035em}
 .cmade i{grid-column:2;grid-row:1 / span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:600 22px/1 var(--d);font-style:normal;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cmade i svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}   /* a drawn arrow, dead centre (a typed → sat off centre) */
 @media (hover:hover){.cmade:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 70px -30px rgba(0,0,0,1)}.cmade:hover i{transform:translateX(5px) rotate(-45deg)}}
-.clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line);transition:color .25s,box-shadow .25s}
+.clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);outline:1px solid var(--line);outline-offset:-1px;transition:color .25s,outline-color .25s}
 .clive b{font-weight:600;color:var(--fg)}
 /* a site that is built but not live at the client's own address yet */
-.cprog{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;color:var(--fg);font:600 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line)}
+.cprog{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;color:var(--fg);font:600 13px var(--b, inherit);outline:1px solid var(--line);outline-offset:-1px}
 .cprog i{width:8px;height:8px;border-radius:50%;background:#ffc94d;box-shadow:0 0 0 0 rgba(255,201,77,.6);animation:cprog 1.8s infinite}
 @keyframes cprog{70%{box-shadow:0 0 0 9px rgba(255,201,77,0)}100%{box-shadow:0 0 0 0 rgba(255,201,77,0)}}
 @media (prefers-reduced-motion:reduce){.cprog i{animation:none}}
-@media (hover:hover){.clive:hover{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}}
+@media (hover:hover){.clive:hover{color:var(--fg);outline-color:rgba(255,255,255,.4)}}
+.clive:focus-visible{outline:2px solid #fff;outline-offset:3px}   /* the keyboard ring still wins over the outline ring */
 .cshot{display:block;border-radius:20px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,1);text-decoration:none;
   transform:perspective(1400px) rotateY(var(--ry,-5deg)) rotateX(var(--rx,2deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .cshot .cbar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
@@ -152,37 +154,37 @@ html.light .clogo.mono{filter:none}
   <div class="clist"><article class="crow rv">
       <div class="cinfo"><span class="cn">01 / 06</span><img class="clogo" src="{{ASSETS}}clients/sports-culture-logo.svg" alt="Sports Culture logo" loading="lazy">
         <h3>Sports Culture</h3><p class="cab">Sports media and culture brand</p>
-        <a class="cmade" href="/work/sports-culture"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="/work/sports-culture"><small>What we made</small><b>See the site we built</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         <a class="clive" href="https://sportsculturehq.com" target="_blank" rel="noopener">Their live site <b>sportsculturehq.com</b> ↗</a></div>
       <a class="cshot" href="/work/sports-culture" aria-label="Sports Culture: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/sports-culture</em></span><img src="{{ASSETS}}clients/sports-culture-site.webp" alt="The Sports Culture website we built" width="1600" height="1000" loading="lazy"></a>
     </article><article class="crow rv">
       <div class="cinfo"><span class="cn">02 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/hd-logo.svg" alt="HD Development logo" loading="lazy">
         <h3>HD Development</h3><p class="cab">Real estate development in New Jersey</p>
-        <a class="cmade" href="/work/hd"><small>What we made</small><b>See the site we built</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="/work/hd"><small>What we made</small><b>See the site we built</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         <a class="clive" href="https://develophd.com" target="_blank" rel="noopener">Their live site <b>develophd.com</b> ↗</a></div>
       <a class="cshot" href="/work/hd" aria-label="HD Development: see the site we built"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/work/hd</em></span><img src="{{ASSETS}}clients/hd-site.webp" alt="The HD Development website we built" width="1600" height="1000" loading="lazy"></a>
     </article><article class="crow rv">
       <div class="cinfo"><span class="cn">03 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/lamenee-logo.svg" alt="Lamenee logo" loading="lazy">
         <h3>Lamenee</h3><p class="cab">Social media content, production and talent agency</p>
-        <a class="cmade" href="/preview/lamenee"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="/preview/lamenee"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
       <a class="cshot" href="/preview/lamenee" aria-label="Lamenee: see the current preview"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/preview/lamenee</em></span><img src="{{ASSETS}}clients/lamenee-site.webp" alt="The Lamenee website we are building" width="1600" height="1000" loading="lazy"></a>
     </article><article class="crow rv">
       <div class="cinfo"><span class="cn">04 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/made-properties-logo.webp" alt="Made Properties logo" loading="lazy">
         <h3>Made Properties</h3><p class="cab">Real estate investments</p>
-        <a class="cmade" href="/preview/madeproperties"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="/preview/madeproperties"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
       <a class="cshot" href="/preview/madeproperties" aria-label="Made Properties: see the current preview"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/preview/madeproperties</em></span><img src="{{ASSETS}}clients/made-properties-site.webp" alt="The Made Properties website we are building" width="1600" height="1000" loading="lazy"></a>
     </article><article class="crow rv">
       <div class="cinfo"><span class="cn">05 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/made-construction-logo.webp" alt="Made Construction logo" loading="lazy">
         <h3>Made Construction</h3><p class="cab">Real estate development</p>
-        <a class="cmade" href="/preview/madeconstruction"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="/preview/madeconstruction"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
       <a class="cshot" href="/preview/madeconstruction" aria-label="Made Construction: see the current preview"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/preview/madeconstruction</em></span><img src="{{ASSETS}}clients/made-construction-site.webp" alt="The Made Construction website we are building" width="1600" height="1000" loading="lazy"></a>
     </article><article class="crow rv">
       <div class="cinfo"><span class="cn">06 / 06</span><img class="clogo mono" src="{{ASSETS}}clients/jason-cutaiar-logo.webp" alt="Jason Cutaiar logo" loading="lazy">
         <h3>Jason Cutaiar</h3><p class="cab">Entrepreneur, real estate, investments</p>
-        <a class="cmade" href="/preview/jasoncutaiar"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="/preview/jasoncutaiar"><small>What we are making</small><b>See the current preview</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         <span class="cprog"><i aria-hidden="true"></i>In progress</span></div>
       <a class="cshot" href="/preview/jasoncutaiar" aria-label="Jason Cutaiar: see the current preview"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com/preview/jasoncutaiar</em></span><img src="{{ASSETS}}clients/jason-cutaiar-site.webp" alt="The Jason Cutaiar website we are building" width="1600" height="1000" loading="lazy"></a>
     </article><a class="cnext rv" href="{{P:get-started}}"><b>Your business could be next.</b><span>Start your site →</span></a></div>

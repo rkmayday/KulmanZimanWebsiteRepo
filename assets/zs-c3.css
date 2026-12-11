@@ -162,10 +162,11 @@ body.c3 .zh-pk .amt span { align-self: flex-end; margin: 0 0 .5em .55em; font: 4
 body.c3 .zh-pk ul { list-style: none; margin: 22px 0 28px; padding: 20px 0 0; border-top: 1px solid var(--c3-line); display: grid; gap: 10px; color: var(--c3-ink2); font-size: 16px; }
 body.c3 .zh-pk li { display: flex; align-items: center; gap: 12px; }
 body.c3 .zh-pk li::before { content: ""; flex: none; width: 14px; height: 1.5px; background: currentColor; opacity: .55; }
-body.c3 .zh-pk .btn { margin-top: auto; width: 100%; height: 50px; border-radius: 999px; font: 500 15px/1 var(--c3-sans); background: transparent; color: var(--c3-ink); box-shadow: inset 0 0 0 1.5px #0a1433; transform: none; transition: background .25s, color .25s; }
+body.c3 .zh-pk .btn { margin-top: auto; width: 100%; height: 50px; border-radius: 999px; font: 500 15px/1 var(--c3-sans); background: transparent; color: var(--c3-ink); box-shadow: none; outline: 2px solid #0a1433; outline-offset: -2px; transform: none; transition: background .25s, color .25s, outline-color .25s; }   /* an outline ring, not an inset shadow: snapped to whole pixels, so even on every side */
 body.c3 .zh-pk.best { box-shadow: 0 0 0 2px #0a1433, 0 30px 60px -30px rgba(10, 20, 51, .45); }
 body.c3 .zh-pk.best::before { content: "Recommended"; position: absolute; top: 24px; right: 22px; padding: 7px 11px 6px; border-radius: 999px; background: #0a1433; color: #fff; font: 500 11px/1 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; }
-body.c3 .zh-pk.best .btn { background: #0a1433; color: #fff; box-shadow: 0 12px 26px -14px rgba(10, 20, 51, .8); }
+body.c3 .zh-pk.best .btn { background: #0a1433; color: #fff; box-shadow: 0 12px 26px -14px rgba(10, 20, 51, .8); outline-color: transparent; }
+body.c3 .zh-pk .btn:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }   /* the keyboard ring still wins over the outline ring */
 @media (hover: hover) {
   body.c3 .zh-pk:hover { transform: translateY(-4px); }
   body.c3 .zh-pk .btn:hover { background: #0a1433; color: #fff; }
@@ -182,7 +183,7 @@ body.c3 .zh-pk.best .btn { background: #0a1433; color: #fff; box-shadow: 0 12px 
 .c3-care-p b { font: 400 40px/1 var(--c3-sans); }
 .c3-care-p sup { font-size: .45em; vertical-align: top; position: relative; top: .2em; margin-right: 2px; }
 .c3-care-p i { font-style: normal; color: var(--c3-ink2); font-size: 14px; }
-.c3-care-go { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #0a1433; font: 500 15px/1 var(--c3-sans); white-space: nowrap; transition: background .25s, color .25s; }
+.c3-care-go { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; outline: 2px solid #0a1433; outline-offset: -2px; font: 500 15px/1 var(--c3-sans); white-space: nowrap; transition: background .25s, color .25s; }
 @media (hover: hover) { .c3-care:hover { background: #fff; box-shadow: 0 0 0 1px var(--c3-line2), var(--c3-shadow); } .c3-care:hover .c3-care-go { background: #0a1433; color: #fff; } }
 .c3-guar { width: min(calc(var(--c3-colw) - 2 * var(--c3-gut)), 100%); margin: 30px auto 0; }
 body.c3 .zh-guar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 0; color: var(--c3-ink2); }
@@ -288,13 +289,14 @@ body.c3 .set-row small { color: var(--c3-ink2); }
 body.c3 .set-sw { background: rgba(10, 20, 51, .14); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .1); }
 body.c3 .set-sw i { background: #fff; box-shadow: 0 1px 3px rgba(10, 20, 51, .3); }
 body.c3 .set-sw[aria-checked=true] { background: #0a1433; box-shadow: none; }
-body.c3 .seg { background: rgba(10, 20, 51, .07); box-shadow: inset 0 0 0 1px var(--c3-line); }
+body.c3 .seg { background: rgba(10, 20, 51, .07); box-shadow: none; outline: 1px solid var(--c3-line); outline-offset: -1px; }
 body.c3 .seg button { color: var(--c3-ink2); font: 500 13px var(--c3-sans); }
 body.c3 .seg .seg-pill, body.c3 .seg button[aria-pressed=true] { background: #0a1433; box-shadow: none; color: #fff; }
 body.c3 .seg.has-pill button[aria-pressed=true] { background: transparent; color: #fff; }
 @media (hover: hover) { body.c3 .seg button:not([aria-pressed=true]):hover { color: var(--c3-ink); } }
 body.c3 .set-note { color: var(--c3-ink2); }
-body.c3 .setp .btn.ghost { background: transparent; color: var(--c3-ink); box-shadow: inset 0 0 0 1.5px #0a1433; font: 500 15px/1 var(--c3-sans); }
+body.c3 .setp .btn.ghost { background: transparent; color: var(--c3-ink); box-shadow: none; outline: 2px solid #0a1433; outline-offset: -2px; font: 500 15px/1 var(--c3-sans); }
+body.c3 .setp .btn.ghost:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
 @media (hover: hover) { body.c3 .setp .btn.ghost:hover { background: #0a1433; color: #fff; box-shadow: none; transform: none; } }
 
 /* Get started popup */
@@ -330,7 +332,8 @@ body.c3 .stp-add .pr { font-weight: 400; }
 /* the order form before checkout (build.py adds it to the page, zs-order.js runs it): light, like the popup */
 body.c3 #order-modal { background: rgba(10, 20, 51, .32); color: var(--c3-ink); }
 body.c3 #order-modal .pm-box { background: #f3f4f7; box-shadow: 0 0 0 1px var(--c3-line), 0 60px 120px -40px rgba(10, 20, 51, .55); }
-body.c3 #order-modal .pm-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #0a1433; font: 300 26px/1 var(--c3-sans); background: transparent; box-shadow: inset 0 0 0 1.5px rgba(10, 20, 51, .22); }
+body.c3 #order-modal .pm-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #0a1433; font: 300 26px/1 var(--c3-sans); background: transparent; box-shadow: none; outline: 2px solid rgba(10, 20, 51, .22); outline-offset: -2px; }
+body.c3 #order-modal .pm-x:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
 body.c3 #order-modal .eyebrow { font: 500 12px/1 var(--c3-mono); letter-spacing: .1em !important; color: var(--c3-lab); }
 body.c3 #order-modal h2 { font: 400 clamp(28px, 3.4vw, 38px)/1.12 var(--c3-sans); color: var(--c3-ink); }
 body.c3 #order-modal .pm-lede, body.c3 #order-modal small, body.c3 #order-modal .brief-done { color: var(--c3-ink2); }
@@ -345,7 +348,8 @@ body.c3 #order-modal input:focus, body.c3 #order-modal textarea:focus { box-shad
 body.c3 #order-modal button[type=submit] { height: 52px; color: #fff; font: 500 15px var(--c3-sans); background: #0a1433; }
 body.c3 #order-modal .brief-done { display: grid; gap: 6px; padding: 18px 2px 4px; }
 body.c3 #order-modal .brief-done b { font: 500 21px/1.2 var(--c3-sans); color: var(--c3-ink); }
-body.c3 #order-modal .brief-done .btn { justify-self: start; margin-top: 8px; height: 46px; padding: 0 22px; border-radius: 999px; color: var(--c3-ink); font: 500 15px var(--c3-sans); background: transparent; box-shadow: inset 0 0 0 1.5px #0a1433; }
+body.c3 #order-modal .brief-done .btn { justify-self: start; margin-top: 8px; height: 46px; padding: 0 22px; border-radius: 999px; color: var(--c3-ink); font: 500 15px var(--c3-sans); background: transparent; box-shadow: none; outline: 2px solid #0a1433; outline-offset: -2px; }
+body.c3 #order-modal .brief-done .btn:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
 @media (hover: hover) {
   body.c3 #order-modal .pm-x:hover { background: rgba(10, 20, 51, .08); }
   body.c3 #order-modal .om-skip:hover { background: #fff; box-shadow: 0 0 0 1.5px #0a1433; }

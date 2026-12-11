@@ -326,7 +326,7 @@ PORT_CSS = '''
 .pk{margin-top:clamp(60px,10vh,110px)}
 .pk-h{font:800 clamp(2rem,4.4vw,3.8rem)/1 var(--d);letter-spacing:-.045em;text-align:center;margin-top:14px}
 .pk .lede{text-align:center;margin:14px auto 0}
-.pk-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px auto 0;padding:6px;width:max-content;max-width:100%;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.pk-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px auto 0;padding:6px;width:max-content;max-width:100%;border-radius:99px;background:var(--glass);outline:1px solid var(--line);outline-offset:-1px}
 .pk-tab{display:grid;justify-items:center;gap:2px;padding:10px 22px;border:0;border-radius:99px;background:transparent;color:var(--mut);cursor:pointer;font:inherit;transition:background .3s,color .3s}
 .pk-tab b{font:800 1.05rem/1.1 var(--d);letter-spacing:-.02em;color:inherit}
 .pk-tab span{font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
@@ -361,15 +361,17 @@ PORT_CSS = '''
 .cmade small{grid-column:1;font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .cmade b{grid-column:1;font:800 clamp(1.3rem,2.2vw,1.8rem)/1.05 var(--d);letter-spacing:-.035em}
 .cmade i{grid-column:2;grid-row:1 / span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#050506;font:600 22px/1 var(--d);font-style:normal;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cmade i svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}   /* a drawn arrow, dead centre (a typed → sat off centre) */
 @media (hover:hover){.cmade:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 70px -30px rgba(0,0,0,1)}.cmade:hover i{transform:translateX(5px) rotate(-45deg)}}
-.clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line);transition:color .25s,box-shadow .25s}
+.clive{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--mut);font:500 13px var(--b, inherit);outline:1px solid var(--line);outline-offset:-1px;transition:color .25s,outline-color .25s}
 .clive b{font-weight:600;color:var(--fg)}
 /* a site that is built but not live at the client's own address yet */
-.cprog{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;color:var(--fg);font:600 13px var(--b, inherit);box-shadow:inset 0 0 0 1px var(--line)}
+.cprog{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;color:var(--fg);font:600 13px var(--b, inherit);outline:1px solid var(--line);outline-offset:-1px}
 .cprog i{width:8px;height:8px;border-radius:50%;background:#ffc94d;box-shadow:0 0 0 0 rgba(255,201,77,.6);animation:cprog 1.8s infinite}
 @keyframes cprog{70%{box-shadow:0 0 0 9px rgba(255,201,77,0)}100%{box-shadow:0 0 0 0 rgba(255,201,77,0)}}
 @media (prefers-reduced-motion:reduce){.cprog i{animation:none}}
-@media (hover:hover){.clive:hover{color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}}
+@media (hover:hover){.clive:hover{color:var(--fg);outline-color:rgba(255,255,255,.4)}}
+.clive:focus-visible{outline:2px solid #fff;outline-offset:3px}   /* the keyboard ring still wins over the outline ring */
 .cshot{display:block;border-radius:20px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(0,0,0,1);text-decoration:none;
   transform:perspective(1400px) rotateY(var(--ry,-5deg)) rotateX(var(--rx,2deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .cshot .cbar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
@@ -414,7 +416,7 @@ def portfolio():
     rows = ''.join(f'''<article class="crow rv">
       <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.{'svg' if (ROOT / f'assets/clients/{s}-logo.svg').exists() else 'webp'}" alt="{n} logo" loading="lazy">
         <h3>{n}</h3><p class="cab">{about}</p>
-        <a class="cmade" href="{work}"><small>{'What we are making' if prog else 'What we made'}</small><b>{'See the current preview' if prog else 'See the site we built'}</b><i aria-hidden="true">→</i></a>
+        <a class="cmade" href="{work}"><small>{'What we are making' if prog else 'What we made'}</small><b>{'See the current preview' if prog else 'See the site we built'}</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
         {'<span class="cprog"><i aria-hidden="true"></i>In progress</span>' if prog else (f'<a class="clive" href="{url}" target="_blank" rel="noopener">Their live site <b>{dom}</b> ↗</a>' if url else '')}</div>
       <a class="cshot" href="{work}" aria-label="{n}: {'see the current preview' if prog else 'see the site we built'}"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com{work}</em></span><img src="{{{{ASSETS}}}}clients/{s}-site.webp" alt="The {n} website{' we are building' if prog else ' we built'}" width="1600" height="1000" loading="lazy"></a>
     </article>''' for i, (s, n, dom, url, work, about, mono, prog) in enumerate(CLIENTS))
@@ -668,15 +670,16 @@ CARRY_CSS = '''
 .carry .timeline li::before{counter-increment:t;content:"0" counter(t);display:block;font:800 2.4rem/1 var(--d);color:transparent;-webkit-text-stroke:1.3px #fff;margin-bottom:10px}
 .carry .btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .carry .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px}
-.carry .tab{height:40px;padding:0 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--d);color:var(--mut);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s}
+.carry .tab{height:40px;padding:0 16px;border:0;border-radius:99px;cursor:pointer;font:600 14px var(--d);color:var(--mut);background:rgba(255,255,255,.05);outline:1px solid var(--line);outline-offset:-1px;transition:background .25s,color .25s,outline-color .25s}
 .carry .tab[aria-selected=true],.carry .tab[aria-pressed=true]{background:#fff;color:#050506}
-.carry .search input{width:100%;height:54px;padding:0 20px;border:0;border-radius:99px;font:500 16px var(--d);color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:16px}
-.carry .search input:focus{outline:none;box-shadow:inset 0 0 0 1.5px #fff}
+.carry .tab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.carry .search input{width:100%;height:54px;padding:0 20px;border:0;border-radius:99px;font:500 16px var(--d);color:#fff;background:rgba(255,255,255,.06);outline:1px solid var(--line);outline-offset:-1px;margin-bottom:16px}
+.carry .search input:focus{outline:2px solid #fff;outline-offset:-2px}
 .carry details{border-radius:20px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:10px;transition:box-shadow .3s}
 .carry details[open]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .carry summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:700;font-size:1.02rem}
 .carry summary::-webkit-details-marker{display:none}
-.carry summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.carry summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;transition:transform .3s}
 .carry details[open] summary::after{transform:rotate(45deg);background-color:#fff;color:#050506}
 .carry summary .cat{display:block;font:500 11.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .carry details .a{padding:0 22px 22px;color:rgba(255,255,255,.78);overflow:hidden}
@@ -804,9 +807,10 @@ html.light canvas.rzbg{filter:none}
 /* Back: to the big RYDER ZIMAN on the About page (Ryder, Dec 2) */
 .rz1 .rz-backrow{grid-column:1/-1;justify-self:start;margin-bottom:clamp(-14px,-1.4vh,0px)}
 .rz-back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px 0 13px;border-radius:99px;color:#e6e9f4;text-decoration:none;font:600 14px var(--d);
-  background:rgba(12,18,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(140,165,255,.32);transition:background .25s,box-shadow .25s}
+  background:rgba(12,18,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid rgba(140,165,255,.32);outline-offset:-1px;transition:background .25s,outline-color .25s}
 .rz-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.rz-back:hover{background:rgba(42,79,196,.35);box-shadow:inset 0 0 0 1px rgba(170,195,255,.65)}.rz-back:hover svg{transform:translateX(-3px)}}
+@media (hover:hover){.rz-back:hover{background:rgba(42,79,196,.35);outline-color:rgba(170,195,255,.65)}.rz-back:hover svg{transform:translateX(-3px)}}
+.rz-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* the back of the card, new: navy-black with a navy glow, the ZS mark, the name big, contact rows with icons, Save contact and
    a QR code that opens this page; a light sweeps across it as it turns. Sizes follow the card's width (cqw). */
 .rz1 .rzf{container-type:inline-size;border-radius:24px}

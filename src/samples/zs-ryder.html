@@ -60,9 +60,10 @@ html.light canvas.rzbg{filter:none}
 /* Back: to the big RYDER ZIMAN on the About page (Ryder, Dec 2) */
 .rz1 .rz-backrow{grid-column:1/-1;justify-self:start;margin-bottom:clamp(-14px,-1.4vh,0px)}
 .rz-back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px 0 13px;border-radius:99px;color:#e6e9f4;text-decoration:none;font:600 14px var(--d);
-  background:rgba(12,18,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(140,165,255,.32);transition:background .25s,box-shadow .25s}
+  background:rgba(12,18,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid rgba(140,165,255,.32);outline-offset:-1px;transition:background .25s,outline-color .25s}
 .rz-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.rz-back:hover{background:rgba(42,79,196,.35);box-shadow:inset 0 0 0 1px rgba(170,195,255,.65)}.rz-back:hover svg{transform:translateX(-3px)}}
+@media (hover:hover){.rz-back:hover{background:rgba(42,79,196,.35);outline-color:rgba(170,195,255,.65)}.rz-back:hover svg{transform:translateX(-3px)}}
+.rz-back:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* the back of the card, new: navy-black with a navy glow, the ZS mark, the name big, contact rows with icons, Save contact and
    a QR code that opens this page; a light sweeps across it as it turns. Sizes follow the card's width (cqw). */
 .rz1 .rzf{container-type:inline-size;border-radius:24px}

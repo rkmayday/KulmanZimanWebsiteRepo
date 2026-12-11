@@ -57,12 +57,12 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   background-position: 0 calc(var(--fill) * 100%);
   -webkit-background-clip: text; background-clip: text;
 }
-/* the reveal sits on the wrapper, so the link keeps its own eased hover (box-shadow, background) */
+/* the reveal sits on the wrapper, so the link keeps its own eased hover (outline colour, background) */
 .ab-meet-w { margin: 18px 0 0; }
 .ab-meet { gap: 10px; color: #fff; }
 .ab-meet svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--c3p-ease); }
 @media (hover: hover) and (pointer: fine) {
-  .ab-meet:hover { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px #fff; }
+  .ab-meet:hover { background: rgba(255, 255, 255, .06); outline-color: #fff; }
   .ab-meet:hover svg { transform: translateX(3px); }
 }
 
@@ -73,7 +73,7 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 .ab-ct-l .c3p-h2 em { color: var(--ab-ice); }
 .ab-p { margin: 0; color: var(--ab-mist); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; max-width: 48ch; }
 .ab-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 6px; padding: 10px 10px 10px 20px; border-radius: 999px;
-  background: rgba(8, 15, 40, .9); box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .22); max-width: 460px; }
+  background: rgba(8, 15, 40, .9); outline: 1px solid rgba(159, 180, 255, .22); outline-offset: -1px; max-width: 460px; }
 .ab-mail a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-size: 17px; overflow-wrap: anywhere; transition: color .25s; }
 .ab-copy { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: 500 14px/1 var(--c3-sans);
   color: #0a1433; background: #fff; transition: background-color .25s, transform .35s var(--c3p-ease); }
