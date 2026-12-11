@@ -4,7 +4,7 @@
    - scrolling makes the curtains sway faster, then they calm down at rest;
    - each chapter that reaches the middle of the screen lifts the front curtain about 15% for half a second;
    - desktop pointer "wind": the rays lean with the pointer's horizontal offset (eased over about a second);
-   - phones: the curtain stays in the top half, no wind, 30 fps, DPR cap 1.25; reduced motion: one still frame.
+   - phones: the curtain's lip stays near the top (80% -> 72% up the screen), no wind, 30 fps, DPR cap 1.25; reduced motion: one still frame.
    Plus the page itself: the hero comes in when the loader lifts, "Ziman" fills with light from the bottom up as it
    crosses the screen, the chapter rail marks where you are, and the email copy and brief form (FormSubmit, with
    Gmail / email-app fallbacks, exactly as on the live About page). */
@@ -97,7 +97,7 @@ void main() {
       dprCap: 2, phoneDprCap: 1.25, scale: .75, phoneFps: 30, fadeMs: 800,
       onFrame(s, bg) {
         const p = s.prog;
-        const baseT = s.phone ? .56 - .08 * p : .65 - .23 * p;
+        const baseT = s.phone ? .80 - .08 * p : .65 - .23 * p;   // phones: the lip stays high, between the menu bar and the words
         const intT = .8 + .3 * p;
         if (s.first) { st.base = baseT; st.int = intT; }
         const k = 1 - Math.exp(-s.dt / .4);
@@ -150,7 +150,7 @@ void main() {
           q = 0;
           // 0 when the word's bottom is at the bottom of the screen, 1 once its top reaches 35% from the top
           const bot = top - scrollY + hgt;
-          const f = Math.round(sm((vh - bot) / Math.max(1, vh * .65 - hgt)) * 1000) / 1000;
+          const f = Math.round(sm((vh - bot) / Math.max(1, vh * .65 - hgt)) * 100) / 100;   // 0.01 steps: ~10x fewer repaints, no visible change
           if (f !== last) { last = f; nm.style.setProperty('--fill', String(f)); }
         };
         addEventListener('scroll', () => { if (on && !q) q = requestAnimationFrame(upd); }, { passive: true });

@@ -18,6 +18,8 @@ body.ab .c3p-main .ab-brief :is(h1, h2, p, .c3p-lab), body.ab .c3p-main .ab-name
 /* the footer stays above the canvas without its own z-index: with z-index 2 (c3p.css) Chrome culled a band of the fixed
    canvas under the menu bar whenever the footer was on screen (it showed as a black stripe) */
 body.c3p.ab footer.zf { z-index: auto; }
+/* the fade into the grey footer passes through the dark ground first (not straight from the rays into grey) */
+body.c3p-dark.ab .c3p-main::after { background: linear-gradient(rgba(6, 11, 31, 0), #060b1f 45%, #ddddde); }
 
 /* ---------- hero: the words stand on the dark ground under the horizon ---------- */
 .ab-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: end; gap: clamp(32px, 5.5vh, 60px);
@@ -54,7 +56,9 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   background-position: 0 calc(var(--fill) * 100%);
   -webkit-background-clip: text; background-clip: text;
 }
-.ab-meet { gap: 10px; margin-top: 18px; color: #fff; }
+/* the reveal sits on the wrapper, so the link keeps its own eased hover (box-shadow, background) */
+.ab-meet-w { margin: 18px 0 0; }
+.ab-meet { gap: 10px; color: #fff; }
 .ab-meet svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--c3p-ease); }
 @media (hover: hover) and (pointer: fine) {
   .ab-meet:hover { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px #fff; }
@@ -69,7 +73,7 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 .ab-p { margin: 0; color: var(--ab-mist); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; max-width: 48ch; }
 .ab-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 6px; padding: 10px 10px 10px 20px; border-radius: 999px;
   background: rgba(8, 15, 40, .9); box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .22); max-width: 460px; }
-.ab-mail a { flex: 1; min-width: 0; color: #fff; text-decoration: none; font-size: 17px; overflow-wrap: anywhere; transition: color .25s; }
+.ab-mail a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-size: 17px; overflow-wrap: anywhere; transition: color .25s; }
 .ab-copy { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: 500 14px/1 var(--c3-sans);
   color: #0a1433; background: #fff; transition: background-color .25s, transform .35s var(--c3p-ease); }
 .ab-copy span, .ab-send span { display: inline-block; transition: opacity .15s ease; }
@@ -106,6 +110,8 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 }
 .ab-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-top: 4px; }
 .ab-row small { color: rgba(200, 212, 245, .62); font-size: 13px; line-height: 1.4; max-width: 34ch; }
+/* a <button>: no browser bevel; the dim while sending eases like everything else */
+.ab-send { border: 0; cursor: pointer; transition: background .25s, transform .35s var(--c3p-ease), box-shadow .35s, opacity .3s ease; }
 .ab-send:disabled { opacity: .75; cursor: progress; }
 /* the answer under the form eases open (never a pop) */
 .ab-msgs { display: grid; margin-top: -16px; }
@@ -137,6 +143,11 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   .ab-rail a:hover span { opacity: 1; }
 }
 
+/* ---------- small desktops: the form card is too narrow for two fields side by side (the Industry text clipped) ---------- */
+@media (max-width: 1180px) {
+  .ab-ct .ab-two { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- tablets ---------- */
 @media (max-width: 1023px) {
   .ab-log { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -147,7 +158,7 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 
 /* ---------- phones: calm, one column, big targets, nothing sideways ---------- */
 @media (max-width: 767px) {
-  .ab-hero { min-height: 92svh; gap: 36px; padding-block: calc(var(--c3p-navh) + 48px) 32px; }
+  .ab-hero { min-height: 92svh; gap: 36px; padding-block: calc(var(--c3p-navh) + 88px) 32px; }
   .ab-hero-in { gap: 18px; }
   .ab-h1 { font-size: clamp(42px, 12vw, 60px); line-height: 1.02; }
   .ab-ln { display: inline; }
@@ -170,6 +181,7 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   .ab-copy, .ab-meet svg { transition: background-color .25s; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ab-send { transition: none; }
   body.ab .ab-in { opacity: 1; transform: none; transition: none; }
   .ab-name-b em { --fill: 1; }
 }
