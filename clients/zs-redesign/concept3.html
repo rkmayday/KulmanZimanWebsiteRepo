@@ -19,6 +19,9 @@
 </head>
 <body class="c3">
 [[LOADER]]
+<!-- the loading screen on EVERY visit to this page, until the DNA's first frame is drawn (Ryder, Dec 11: "it takes a
+     second for the dna stand to load in. Until the strand loads in, there should be the loading screen") -->
+<script>document.documentElement.classList.add('loading')</script>
 [[NAV]]
 [[DRAWER]]
 [[SETTINGS]]
@@ -47,7 +50,7 @@
 <section class="c3-work" id="work" aria-labelledby="c3-work-h">
  <div class="c3-head">
   <p class="c3-lab">21 demos · built from a blank page</p>
-  <h2 class="c3-h2" id="c3-work-h">Our <em>work.</em></h2>
+  <h2 class="c3-h2" id="c3-work-h">Six examples of <em>our work.</em></h2>
  </div>
  <div class="c3-grid">
   <a class="c3-card" href="{{HOME}}samples/joule"><picture><source media="(max-width: 767px)" data-srcset="{{ASSETS}}u2/demos/joule-m0-780.webp 780w, {{ASSETS}}u2/demos/joule-m0-1170.webp 1170w" sizes="(max-width: 767px) min(74vw, 330px)"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-srcset="{{ASSETS}}u2/demos/joule-d1-960.webp 960w, {{ASSETS}}u2/demos/joule-d1-1600.webp 1600w, {{ASSETS}}u2/demos/joule-d1-2400.webp 2400w" sizes="(min-width: 1600px) 640px, (min-width: 1240px) 560px, 45vw" width="1440" height="900" alt="The Joule demo site, an energy drink brand: a glowing pink can of its Dragon Fruit flavour" decoding="async"></picture><span class="c3-cap"><b>Joule</b><span>Premium · Energy drinks</span></span></a>
