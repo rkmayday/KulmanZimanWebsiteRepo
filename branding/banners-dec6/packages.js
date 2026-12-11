@@ -1,11 +1,16 @@
 // Whop product banners, one per package, 1600x900 (@2 = 3200x1800), browser style.
 // node branding/banners-dec6/packages.js
+// Dec 11: restyled to match icon B (branding/banners-dec10/icon-b.png): the /concept grey, the real hero DNA, the navy
+// pill with a white ZS, navy type. Ryder: "make all three linkedin banners, all three whop banners, all whop packages,
+// to match this logo"
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '../..');
 const uri = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, 'assets/shots', f + '.jpg')).toString('base64');
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto;display:block"><path d="${LP}" fill="${c}"/></svg>`;
+const pill = h => `<span class="zpill" style="padding:${h * .42}px ${h * .55}px;border-radius:${h * 2}px">${zs(h, '#fff')}</span>`;
+const DNA = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, 'branding/banners-dec10/helix-crop.jpg')).toString('base64');
 
 const P = [
   { slug: 'starter', n: '01', name: 'Starter', pages: '1 page', price: 284, line: 'One page that introduces your business and gets people in touch.',
@@ -35,29 +40,29 @@ function cards(shots) {
 const page = p => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>*{margin:0;box-sizing:border-box}
-body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;color:#050608;
- background:radial-gradient(120% 140% at 15% 0%,#f7f5ef 0%,#e9e6dc 60%,#dedad0 100%)}
-.dotbg{position:absolute;inset:0;background-image:radial-gradient(rgba(11,26,74,.16) 1.4px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.4) 25%,transparent 42%)}
+body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;color:#0a1433;background:#ddddde}
+.dna{position:absolute;right:-120px;top:-330px;width:1150px;height:1150px;background:url(${DNA}) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.zpill{display:inline-block;background:#0a1433;box-shadow:0 8px 18px rgba(10,20,51,.28)}
 .copy{position:absolute;left:84px;top:96px;width:560px}
-.brand{display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono';font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3b3f49}
-.brand i{width:1px;height:18px;background:#b9b5aa}
+.brand{display:flex;align-items:center;gap:16px;font-family:'IBM Plex Mono';font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,35,90,.76)}
+.brand i{width:1px;height:18px;background:rgba(10,20,51,.25)}
 .name{font-weight:900;font-size:${p.name.length > 9 ? 98 : 132}px;letter-spacing:-.05em;line-height:.9;margin-top:54px}
-.pages{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 18px;border-radius:30px;background:#0b1a4a;color:#f4f3ef;
+.pages{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 18px;border-radius:30px;background:#0a1433;color:#fff;
  font-family:'IBM Plex Mono';font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .best{margin-left:10px;background:transparent;color:#1d3a8f;box-shadow:inset 0 0 0 2px #1d3a8f}
-.line{font-size:27px;line-height:1.35;color:#3b3f49;font-weight:500;margin-top:30px;max-width:470px}
+.line{font-size:27px;line-height:1.35;color:rgba(18,35,90,.8);font-weight:500;margin-top:30px;max-width:470px}
 .price{position:absolute;left:84px;bottom:92px;display:flex;align-items:baseline;gap:16px}
 .price b{font-weight:900;font-size:104px;letter-spacing:-.05em;line-height:1}
 .price b sup{font-size:.45em;vertical-align:.95em;margin-right:4px;color:#1d3a8f}
-.price span{font-family:'IBM Plex Mono';font-size:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5a5e68;line-height:1.5}
+.price span{font-family:'IBM Plex Mono';font-size:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(18,35,90,.7);line-height:1.5}
 .win{position:absolute;left:690px;top:110px;width:1000px;height:860px;transform:rotate(-2deg);transform-origin:left center;
- border-radius:26px 0 0 0;background:#06070a;box-shadow:-40px 50px 80px rgba(10,14,30,.35),-8px 14px 24px rgba(10,14,30,.25)}
+ border-radius:26px 0 0 0;background:#06070a;box-shadow:-40px 50px 80px rgba(10,20,51,.35),-8px 14px 24px rgba(10,20,51,.25)}
 .chrome{height:62px;position:relative;border-radius:26px 0 0 0;background:linear-gradient(#15171c,#07080b)}
 .dots{position:absolute;left:28px;top:24px;display:flex;gap:10px}.dots i{width:15px;height:15px;border-radius:50%;display:block}
 .tabs{position:absolute;left:120px;bottom:0;display:flex;gap:4px}
 .tab{height:46px;padding:0 20px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:10px;color:#9a9ea8;font-size:${p.tabs.length > 4 ? 16 : 19}px;font-weight:600;white-space:nowrap}
-.tab.on{background:#0e2160;color:#f4f3ef}
-.body{position:absolute;top:62px;left:0;right:0;bottom:0;background:linear-gradient(180deg,#0e2160 0%,#0b1a4a 45%,#081335 100%);overflow:hidden}
+.tab.on{background:#121e45;color:#fff}
+.body{position:absolute;top:62px;left:0;right:0;bottom:0;background:linear-gradient(180deg,#121e45 0%,#0a1433 50%,#070e26 100%);overflow:hidden}
 .body::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px}
 .addr{position:absolute;left:36px;top:26px;height:58px;padding:0 26px;border-radius:29px;background:#f4f3ef;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;letter-spacing:-.02em;box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:20}
 .addr span{color:#1d3a8f}
@@ -77,9 +82,9 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 .rq-ok{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:19px;background:#1d3a8f;color:#f4f3ef;font-family:'IBM Plex Mono';font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 </style></head><body>
-<div class="dotbg"></div>
+<div class="dna"></div>
 <div class="copy">
-  <div class="brand">${zs(20, '#050608')}<i></i>${p.req ? p.n : 'Package ' + p.n}</div>
+  <div class="brand">${pill(18)}<i></i>${p.req ? p.n : 'Package ' + p.n}</div>
   <div class="name">${p.name}</div>
   <div><span class="pages">${p.pages}</span>${p.best ? '<span class="pages best">Most popular</span>' : ''}${p.tag ? `<span class="pages best">${p.tag}</span>` : ''}</div>
   <p class="line">${p.line}</p>

@@ -1,10 +1,9 @@
-// Dec 10 banners, matching the navy link-preview image (assets/og-zs2.jpg).
-// Ryder: "make branding to match it too. dont overdo the demos with it. i need 3 linkedin banners, me charlie and
-// company. then same for whop". Run: node branding/banners-dec10/make.js  (writes 6 PNGs at 3x next to this file)
+// LinkedIn + Whop banners. Dec 11: restyled to match icon B (grey, the real hero DNA, navy pill with a white ZS).
+// Dec 10 Ryder: "i need 3 linkedin banners, me charlie and company. then same for whop".
+// Run: node branding/banners-dec10/make.js  (writes 6 PNGs at 3x next to this file)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const here = __dirname, demos = path.resolve(here, '../../assets/u2/demos');
-const shot = n => `file://${demos}/${n}-1600.webp`;
+const here = __dirname;
 
 const people = {
   ryder: ['zimansites.com/ryderziman', 'Ryder Ziman', 'Founder &nbsp;•&nbsp; CEO'],
@@ -19,41 +18,42 @@ const formats = {
   whop: { w: 1500, h: 500, align: 'center', pad: 0, logo: 92, h1: 64, em: 72, mono: 18 },
 };
 
+// Dec 11 restyle to match icon B, the one Ryder picked (the /concept page's grey, the real hero DNA, the navy "Get
+// started" pill with a white ZS, navy text). Ryder: "make all three linkedin banners, all three whop banners, all whop
+// packages, to match this logo"
+const LP = fs.readFileSync(path.resolve(here, '../../assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
+const pill = (w) => `<div class="pill" style="padding:${w * .24}px ${w * .3}px;border-radius:${w}px"><svg viewBox="0 0 600 335" style="width:${w}px;display:block"><path d="${LP}" fill="#fff"/></svg></div>`;
 function html(f, who) {
   const [url, name, role] = people[who];
   const tag = name ? `<b>${name}</b> &nbsp;·&nbsp; ${role}` : `<b>From $284</b> &nbsp;·&nbsp; Paid once`;
   const left = f.align === 'right';
+  const H = f.h * 1.5;   // the DNA crop, a little taller than the banner
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:${f.w}px;height:${f.h}px;overflow:hidden;background:#04060f;font-family:'Inter Tight',sans-serif;position:relative;color:#fff}
-/* a light touch of demos: one faint tilted strip on each side, fading into the navy */
-.strip{position:absolute;top:50%;width:${f.h * 1.15}px;display:flex;flex-direction:column;gap:${f.h * .05}px;opacity:.34}
-.strip img{width:100%;border-radius:${f.h * .025}px;display:block}
-.s1{left:${-f.h * .32}px;transform:translateY(-50%) rotate(-9deg)}
-.s2{right:${-f.h * .32}px;transform:translateY(-50%) rotate(-9deg)}
-.tint{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(4,6,15,.25) 0%,rgba(5,9,24,.9) ${f.h * .9}px,rgba(5,9,24,.96) 50%,rgba(5,9,24,.9) calc(100% - ${f.h * .9}px),rgba(4,6,15,.25) 100%),
-  radial-gradient(ellipse 60% 90% at ${left ? 62 : 50}% 50%,rgba(10,20,51,.0),rgba(10,20,51,.35))}
-.glow{position:absolute;left:${left ? 62 : 50}%;top:50%;width:${f.w * .55}px;height:${f.h * 1.1}px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(46,72,170,.36),transparent);filter:blur(10px)}
+body{width:${f.w}px;height:${f.h}px;overflow:hidden;background:#ddddde;font-family:'Inter Tight',sans-serif;position:relative;color:#0a1433}
+/* the real hero DNA (helix-crop.jpg) at the sides, fading into the page grey */
+.dna{position:absolute;top:50%;width:${H}px;height:${H}px;background:url(file://${here}/helix-crop.jpg) center/cover}
+.d1{left:${left ? -H * .12 : -H * .3}px;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
+.d2{right:${-H * .3}px;transform:translateY(-50%) scaleX(-1);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
 .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding-left:${left ? f.w * .2 : 0}px}
 .stack{display:flex;flex-direction:column;align-items:center}
-.zs{width:${f.logo}px;margin-bottom:${f.logo * .2}px}
-h1{font-weight:500;font-size:${f.h1}px;letter-spacing:-.025em;line-height:1.04;white-space:nowrap}
-h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:${f.em}px;letter-spacing:-.01em;color:#c9d4ff}
-.tags{margin-top:${f.mono * 1.2}px;font-family:'IBM Plex Mono',monospace;font-size:${f.mono}px;letter-spacing:.12em;text-transform:uppercase;color:#aab6e8;white-space:nowrap}
-.tags b{color:#fff;font-weight:500}
-.tags u{text-decoration:none;color:#fff}
+.row{display:flex;align-items:center;gap:${f.h * .14}px}
+.pill{background:#0a1433;box-shadow:0 ${f.h * .04}px ${f.h * .09}px rgba(10,20,51,.3);margin-bottom:${f.mono * 1.3}px}
+.row .pill{margin:0}
+h1{font-weight:400;font-size:${f.h1}px;letter-spacing:-.025em;line-height:1.04;white-space:nowrap;text-shadow:0 0 14px rgba(221,221,222,.9)}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:${f.em}px;letter-spacing:-.01em}
+.tags{margin-top:${f.mono * 1.2}px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:${f.mono}px;letter-spacing:.12em;text-transform:uppercase;color:rgba(18,35,90,.72);white-space:nowrap}
+.tags b{color:#0a1433;font-weight:500}
+.tags u{text-decoration:none;color:#0a1433}
 </style></head><body>
-<div class="strip s1"><img src="${shot('joule-d1')}"><img src="${shot('aurel-d1')}"></div>
-<div class="strip s2"><img src="${shot('grain-d1')}"><img src="${shot('ember-roast-d1')}"></div>
-<div class="tint"></div><div class="glow"></div>
-<div class="c"><div class="stack">
-${f.logo ? `<img class="zs" src="file://${here}/zs-white.svg">` : ''}
+<div class="dna d1"></div>${left ? '' : '<div class="dna d2"></div>'}
+<div class="c">${f.row ? `<div class="row">${pill(f.h * .3)}<div style="text-align:left">` : '<div class="stack">'}
+${f.logo ? pill(f.logo) : ''}
 <h1>Custom websites, <em>built to order.</em></h1>
 <p class="tags"><u>${url}</u> &nbsp;·&nbsp; ${tag}</p>
-</div></div></body></html>`;
+${f.row ? '</div></div>' : ''}</div></div></body></html>`;
 }
 
 const jobs = [

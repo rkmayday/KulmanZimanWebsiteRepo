@@ -171,6 +171,13 @@ export function start(X) {
   const U = { rungTint: { value: CFG.rungTint }, rungRough: { value: CFG.rungRough }, rim: { value: new Vector3(CFG.rimK, CFG.rimP, 0) },
     lift: { value: KF.lift }, liftColor: { value: new Vector3() },
     aoDirect: { value: 0 }, expo: { value: 1 }, nearF: { value: 1 }, nearR: { value: 1 }, nearK: { value: 0 } };
+  // the hero's near blur only where the helix crosses the words in the bottom left corner (Ryder Dec 11: "the blur should
+  // only be when infering with the words in the BOTTOM CORNER, not the center"): a soft-edged screen rectangle in uv
+  // (x0, y0, x1, y1, y up) around the intro text, running out past the screen's left and bottom edges; zsMaskOn 0: no mask
+  const MK = { zsMask: { value: [-1, -1, 2, 2] }, zsFeather: { value: [.1, .1] }, zsMaskOn: { value: 0 } };
+  const MASK_GLSL = 'uniform vec4 zsMask;uniform vec2 zsFeather;uniform float zsMaskOn;' +
+    'float zsM(vec2 p){vec2 a=smoothstep(zsMask.xy-zsFeather,zsMask.xy,p),b=1.0-smoothstep(zsMask.zw,zsMask.zw+zsFeather,p);' +
+    'return mix(1.0,a.x*a.y*b.x*b.y,zsMaskOn);}';
   const setBg = () => {
     const v = inverseTone(BG, CFG.tone, low && !NB ? CFG.lowExposure : CFG.exposure);
     bgLin.setRGB(v[0], v[1], v[2], LinearSRGBColorSpace); U.liftColor.value.set(bgLin.r, bgLin.g, bgLin.b);
@@ -273,9 +280,10 @@ export function start(X) {
     dof = new DepthOfFieldEffect(cam, { focusDistance: CZ, focusRange: CFG.focusRange, bokehScale: CFG.bokeh, resolutionScale: 1 });
     // our circle of confusion: blur only grows towards the camera (the page grey and anything behind the focus stay sharp,
     // so no dark rims can appear around the helix)
-    dof.cocMaterial.fragmentShader = dof.cocMaterial.fragmentShader.replace(
+    dof.cocMaterial.fragmentShader = dof.cocMaterial.fragmentShader.replace('varying vec2 vUv;', 'varying vec2 vUv;' + MASK_GLSL).replace(
       'gl_FragColor.rg=magnitude*vec2(step(signedDistance,0.0),step(0.0,signedDistance));',
-      'gl_FragColor.rg=vec2(smoothstep(0.0,focusRange,focusDistance+viewPosition.z),0.0);');   // planar depth, like a real lens
+      'gl_FragColor.rg=vec2(smoothstep(0.0,focusRange,focusDistance+viewPosition.z)*zsM(vUv),0.0);');   // planar depth, like a real lens
+    Object.assign(dof.cocMaterial.uniforms, MK);
     dofPass = new EffectPass(cam, dof);
     composer.addPass(dofPass);
     smaa = new SMAAEffect({ preset: SMAAPreset.ULTRA, edgeDetectionMode: EdgeDetectionMode.COLOR });
@@ -291,10 +299,10 @@ export function start(X) {
     nbRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: false,
       generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter });
     nbMat = new ShaderMaterial({
-      uniforms: { tMap: { value: nbRT.texture }, px: { value: [1, 1] }, lod: { value: CFG.lowNearLod }, spread: { value: CFG.lowNearSpread } },
+      uniforms: Object.assign({ tMap: { value: nbRT.texture }, px: { value: [1, 1] }, lod: { value: CFG.lowNearLod }, spread: { value: CFG.lowNearSpread } }, MK),
       vertexShader: 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
       fragmentShader: [
-        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 px;\nuniform float lod;\nuniform float spread;\nvarying vec2 vUv;',
+        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 px;\nuniform float lod;\nuniform float spread;\nvarying vec2 vUv;\n' + MASK_GLSL,
         'void main() {',
         '  vec4 s = texture2D( tMap, vUv );',
         '  // a small Gaussian-like disc from a finer mip level (13 bilinear taps: the centre, a ring of 6 and an outer ring of',
@@ -308,7 +316,7 @@ export function start(X) {
         '    + textureLod( tMap, vUv + d * vec2( 1.645, 0.95 ), lod ) + textureLod( tMap, vUv + d * vec2( -1.645, -0.95 ), lod )',
         '    + textureLod( tMap, vUv + d * vec2( -1.645, 0.95 ), lod ) + textureLod( tMap, vUv + d * vec2( 1.645, -0.95 ), lod );',
         '  b += r1 * 0.09 + r2 * 0.05;',
-        '  float w = clamp( max( 1.0 - s.a, ( 1.0 - b.a ) * spread ), 0.0, 1.0 );',
+        '  float w = clamp( max( 1.0 - s.a, ( 1.0 - b.a ) * spread ), 0.0, 1.0 ) * zsM( vUv );',
         '  gl_FragColor = vec4( mix( s.rgb, b.rgb, w * w * ( 3.0 - 2.0 * w ) ), 1.0 );',
         '  #include <tonemapping_fragment>',
         '  #include <colorspace_fragment>',
@@ -467,7 +475,16 @@ export function start(X) {
   // ---------- focus and AO follow whatever is on screen (high tier) ----------
   // the AO radius is a share of the on-screen helix size, so the hero, the rise and the small pieces all shade alike;
   // the focus sits on the helix axis and the blur grows towards the camera
+  const intro = hero.querySelector('.c3-intro');
+  function heroMask(on) {
+    MK.zsMaskOn.value = on && intro ? 1 : 0;
+    if (!MK.zsMaskOn.value) return;
+    const r = intro.getBoundingClientRect(), pad = 28, f = 150;
+    MK.zsMask.value = [-1, -1, (r.right + pad) / vw, 1 - (r.top - pad) / vh];
+    MK.zsFeather.value = [f / vw, f / vh];
+  }
   function lensFor(heroOn, riseOn) {
+    heroMask(heroOn);
     const rad = heroOn ? KF.hero.R * ZH : riseOn ? RZ.R : KF.bitR * ZB, fz = CZ - (heroOn ? KF.hero.z || 0 : 0);   // focus on the helix axis
     if (NB) {   // the low tier's near blur: the same focus, the blur weight from the view depth (the pieces stay sharp)
       U.nearF.value = fz - CFG.focusShift * rad; U.nearR.value = CFG.focusRange * rad;
