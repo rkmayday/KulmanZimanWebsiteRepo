@@ -31,3 +31,11 @@
   ever happens. It should have a tiny little effect ALWAYS." Anything that changes state while scrolling or hovering
   (a class flips, a colour or fill switches, a step lights up) gets at least a short transition (about .25-.5s). Gradients
   can't be transitioned: put them on a pseudo-element and fade its opacity.
+- **Even outlines, centred symbols (Ryder, Dec 11, every site, checked BEFORE anything is sent to him):** "pill outlines are not
+  even. MAKE SURE THIS APPLIES NO WHERE ON THE SITE. SAME WITH THE CIRCLES THAT HAVE SYMBOLS THAT ARENT CENTERED. BEFORE SENDING
+  A PAGE TO ME, RUN THOSE 2 CHECKS FIRST." Rings on pills and circles are never an inset box-shadow (`inset 0 0 0 Npx`, it
+  lands between pixels on 1x / 1.25x screens) and never a fractional border: use `outline: 1px solid C; outline-offset: -1px`
+  (or 2px), which the browser snaps to whole pixels and which does not change the layout; transition `outline-color`, not
+  `box-shadow`. Symbols in circles are drawn (SVG or CSS bars), never typed characters, and sit dead centre. Run
+  `python3 tools/ui-check/serve.py <build-dir> <port>` then `node tools/ui-check/check.js http://localhost:<port> <page> ...`
+  on every page before sending it; it must say ALL CLEAR.
