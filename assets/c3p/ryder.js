@@ -30,6 +30,7 @@ uniform float u_R;     // the light's scale (CSS px): the rim's width, the trail
 uniform vec2 u_B;      // the shape's half size (CSS px): a rounded box; u_B = (R, R) with u_cr = R is a circle
 uniform float u_cr;    // the shape's corner radius (CSS px)
 uniform float u_tap;   // mid-flip taper (per CSS px of x): the card's near edge is taller than its far edge
+uniform float u_hug;   // 1 while the light hugs the card: its rim is not dimmed by the text guards (even on all four sides)
 uniform vec2 u_bp;     // the bead's position from the sun's centre (CSS px, y up), on the rim (worked out in ryder.js)
 uniform vec2 u_off;    // the moon's offset from the sun (CSS px)
 uniform float u_L;     // corona length (CSS px)
@@ -97,7 +98,8 @@ void main() {
   if (g > .001) {
     float flo = smoothstep(u_floor, u_floor + 170., f.y);
     float disc = 1. - smoothstep(-.9, .9, dm);
-    float dim = mix(1., .38, guard(f)) * (1. - smoothstep(u_ceil - 160., u_ceil, f.y)) * flo;
+    float edge = (1. - smoothstep(u_ceil - 160., u_ceil, f.y)) * flo;
+    float dim = mix(1., .38, guard(f)) * edge;
     vec3 lit = vec3(0.);
     float dr = ds;
     float w = clamp(R * .011, 1.2, 4.2);
@@ -153,7 +155,7 @@ void main() {
 
     col = mix(col, DK, disc * flo * clamp(g * 2.5, 0., 1.));
     col += lit * (1. - disc) * g * dim;
-    col += rim * g * dim;
+    col += rim * g * mix(dim, edge, u_hug);
   }
   col += c3_grain(gl_FragCoord.xy, u_time) * .03;
   gl_FragColor = vec4(col, 1.);
@@ -214,7 +216,7 @@ void main() {
     // ---------- the background (reduced motion: C3BG draws one still frame; this page redraws it only when the scroll moves it) ----------
     const bg = W.C3BG ? C3BG.start({
       frag: FRAG,
-      uniforms: { u_c: [0, 0], u_R: 300, u_B: [300, 300], u_cr: 300, u_tap: 0, u_bp: [0, 0], u_off: [0, 0], u_L: 120, u_glow: 1, u_rim: 0, u_cor: 0, u_bead: [0, 0, 1], u_ptr: [0, 0], u_lean: 0, u_spin: PHONE ? 1 : 0,
+      uniforms: { u_c: [0, 0], u_R: 300, u_B: [300, 300], u_cr: 300, u_tap: 0, u_hug: 0, u_bp: [0, 0], u_off: [0, 0], u_L: 120, u_glow: 1, u_rim: 0, u_cor: 0, u_bead: [0, 0, 1], u_ptr: [0, 0], u_lean: 0, u_spin: PHONE ? 1 : 0,
         u_td: [0, 0], u_strm: 1, u_trail: 0, u_ceil: 1e5, u_floor: -1e5, u_g: G },
       dprCap: 2, phoneDprCap: 1.5, scale: 1, phoneFps: 30, fadeMs: 700,
       onDemand: true, idleFps: 12, phoneIdleFps: 10, pointerEase: .3,
@@ -478,6 +480,7 @@ void main() {
 
       const U = bg.uniforms;
       U.u_c = [st.x + xs, st.y]; U.u_R = st.R; U.u_B = sB; U.u_cr = sCr; U.u_tap = tap;
+      U.u_hug = stn === 'hero' ? 1 - ss(.3, .9, sCr / Math.min(sB[0], sB[1])) : 0;
       U.u_bp = [st.ox + rp[0] + rp[2] * w * .3, st.oy + rp[1] + rp[3] * w * .3]; U.u_off = [st.ox, st.oy]; U.u_L = Math.max(4, st.L);
       U.u_glow = st.station === 'none' ? 0 : cl(st.sg, 0, 1);
       U.u_rim = st.rim; U.u_cor = st.cor; U.u_bead = [st.bA, st.bS, st.bZ];

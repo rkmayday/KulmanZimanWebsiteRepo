@@ -90,7 +90,7 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rzf-face {
   position: absolute; inset: 0; border-radius: 24px; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden;
   transform: perspective(1400px) rotateY(0deg); outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px;
-  box-shadow: 0 50px 90px -50px rgba(0, 0, 0, .95);
+  /* no drop shadow: the eclipse's rim runs 2px outside the card's edge and a shadow would dim it (the bottom most) */
 }
 .rzf-back { transform: perspective(1400px) rotateY(-180deg); }
 .rzf-front { background: #0a1433; }
