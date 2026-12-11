@@ -1,6 +1,6 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 11, 2026. Latest shipped: **v589**. Next version: **v590** (in progress, see section 14).
+Last updated: Dec 11, 2026. Latest shipped: **v590**. Next version: **v591**.
 
 Contents: 0 Monthly fresh chat · 1 Start here · 2 Ryder · Personal · 3 Business · 4 Brand · 5 Ryder's themes for
 building · 6 Scrolltide · 7 The website · 8 The 21 demos · 9 Ship process · 10 Hard rules · 11 Things Ryder commonly
@@ -693,7 +693,7 @@ cd ~/Downloads && unzip -o ziman-sites-vN.zip && cd ziman-sites-vN && bash deplo
 - The old Claude preview artifact (claude.ai/artifact/TwfWuG6g8ErFbHTccXTPXA, a frame holder of the site) was last
   updated at v554 and is no longer part of shipping. Only update it if Ryder asks; never put /preview or /work
   (client) files in it.
-- **Current:** v589 shipped (Dec 11, the Ryder page). v590 in progress.
+- **Current:** v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
 
 ---
 
@@ -970,7 +970,7 @@ from the notes up to Dec 11.
 - **Dec 1:** all six clients listed on Portfolio. **Dec 2:** the navy redesign and new home go live.
 - **Dec 5:** HD Development paid. **Dec 7:** develophd.com live; Care Plan launched; Whop store renamed.
 - **Dec 9:** 21 demos, 7 per package (the "round 3" standard). **Dec 10:** the DNA /concept home; new branding.
-- **Dec 11:** icon B chosen; the 7 new /concept pages built and shipped one by one (v579-v589).
+- **Dec 11:** icon B chosen; the 7 new /concept pages built and shipped one by one (v579-v589); v590 the fixes round.
 - kulmanziman.com now 301-redirects to zimansites.com. The Whop app and repo still carry the old name.
 
 ---
