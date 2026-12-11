@@ -24,9 +24,9 @@
     { n: 'Premium', pg: '4–7 pages', price: 994, url: 'https://whop.com/checkout/plan_kayas42uF3j2w/' }
   ];
   const FEATURED = 2;
-  // the plan glow's strength at rest / over a card. Lower than the spec's .55 / .70 (and the deep spot .40 -> .30) so the
+  // the plan glow's strength at rest / over a card. Lower than the spec's .55 / .70 (and the deep spot .40 -> .25) so the
   // ink text sitting straight on the glass keeps 4.5:1 even where the glows overlap
-  const G0 = .45, G1 = .58;
+  const G0 = .45, G1 = .52;
   const planFor = n => n === 1 ? 0 : n <= 3 ? 1 : 2;
   // a label that changes with the plan never pops: the new words fade up into place (.3s). `translate` (not transform),
   // so a button's own hover lift is left alone
@@ -47,7 +47,7 @@ float gs(vec2 p, vec2 c, float k){ vec2 d = p - c; return exp(-dot(d, d) * k); }
 vec3 field(vec2 p, vec2 c1, vec2 c2, vec2 c3, vec2 c4){
   vec3 col = GROUND;
   col = mix(col, ACC, u_gain * gs(p, c1, 3.5));
-  col = mix(col, DEEP, .30 * gs(p, c2, 5.));
+  col = mix(col, DEEP, .25 * gs(p, c2, 5.));
   col = mix(col, INK, .18 * gs(p, c3, 6.));
   col = mix(col, vec3(1.), .35 * gs(p, c4, 4.));
   return col;

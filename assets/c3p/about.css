@@ -40,7 +40,7 @@ body.c3p-dark.ab .c3p-main::after { background: linear-gradient(rgba(6, 11, 31, 
 body.ab .ab-in { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--c3p-ease), transform 1s var(--c3p-ease); transition-delay: var(--d, 0s); }
 body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 
-/* ---------- founder: the name, and "Ziman" fills with light from the horizon up as it crosses the screen ---------- */
+/* ---------- founder: the name, and "Ziman" brightens from the horizon up as it crosses the screen ---------- */
 .ab-fd { display: grid; justify-items: center; text-align: center; gap: 18px; padding-block: clamp(120px, 20vh, 220px) clamp(100px, 16vh, 180px); }
 .ab-name { margin: 0; color: #fff; font-weight: 400; line-height: .88; font-size: clamp(84px, 15vw, 236px); display: grid; justify-items: center; }
 .ab-name > span { display: block; }
@@ -50,8 +50,9 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 .ab-name-b em {
   --fill: 0;
   display: inline-block; padding: 0 .14em .06em .06em; margin-top: -.06em;
-  color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.25px rgba(207, 217, 245, .75);
-  background-image: linear-gradient(to top, #e8ecf5 0, #ffffff 44%, rgba(159, 180, 255, .85) 49%, rgba(42, 79, 196, 0) 56%, rgba(42, 79, 196, 0) 100%);
+  /* solid letters, never outlined (Ryder's rule): the light only lifts them from ice blue to white */
+  color: #cfd9f5; -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(to top, #e8ecf5 0, #ffffff 44%, #dfe6ff 49%, #b9c7f2 56%, #b9c7f2 100%);
   background-size: 100% 220%; background-repeat: no-repeat;
   background-position: 0 calc(var(--fill) * 100%);
   -webkit-background-clip: text; background-clip: text;
@@ -167,7 +168,6 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   .ab-log dd { font-size: 15px; }
   .ab-fd { padding-block: 96px 80px; gap: 14px; }
   .ab-name { font-size: clamp(76px, 25vw, 132px); }
-  .ab-name-b em { -webkit-text-stroke-width: 1px; }
   .ab-ct { gap: 40px; }
   .ab-ct-l .c3p-h2 { font-size: clamp(32px, 9vw, 42px); }
   .ab-mail { border-radius: 20px; padding: 12px 12px 12px 18px; }
