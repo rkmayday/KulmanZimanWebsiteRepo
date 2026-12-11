@@ -571,9 +571,82 @@ export function start(X) {
   coverCheck();
   const RATE = touch ? 9 : 11;
   const FT = dev ? [] : null, FP = dev ? [] : null;   // tests: the time of every frame callback, and of its JS before draw (ms)
+
+  // ---------- the warm-up, behind the loading screen (Ryder, Dec 11: "when u first go on, the dna will glitch and have
+  // shitty frames while scrolling thru the first strand") ----------
+  // 1. precompile(): every shader the page will ever draw with (the helix and the ending's instanced pieces), compiled in
+  //    parallel (KHR_parallel_shader_compile, so the loader keeps moving) once the studio light is in, and for the buffer
+  //    each is really drawn into (the post chain's float buffer, the phones' multisampled one, or the canvas). The old
+  //    compile ran before the light had loaded and for the canvas, so none of its programs were ever used: the ending's
+  //    pieces compiled their real shader mid-scroll, on the first visit only.
+  // 2. after the first frame (the loader's signal), every rAF while the loader is still up draws one state of the
+  //    opening from WARM (the ending's pieces, the rise, then the hero along its whole act), at the real size and quality:
+  //    every pass, buffer and GPU pipeline is used once and the frame code is warm (JIT) before anyone scrolls. A device
+  //    that keeps up (frames under 50 ms) then keeps drawing the real opening until the loader lifts, so the GPU is not
+  //    idle and cold at the first scroll. Nothing here is ever on screen: the first frame after the loader lifts is the
+  //    real one (zs:shown kicks it), and the loader never waits for any of it (a slow device stops after one frame).
+  const WARM = [[9, .5, 0], [9, .2, 0], [9, .8, 0], [.9, -1, 0], [.75, -1, 0], [.6, -1, 0], [.45, -1, 0], [.3, -1, 0], [.15, -1, 0]];
+  if (!TE && end) WARM.unshift([9, -1, 1]);   // [hero progress (9: off), rise q (-1: off), the ending's pieces]
+  const W = { st: 0, i: 0, idle: 0, last: 0, ms: 0, slow: 0, off: false };   // st 0: not started, 1: compiling (loader up), 2: ready
+  function precompile() {
+    poseHero(0, 0, 1); poseRise(.5, 0);   // (compile() takes every mesh in the scene, shown or not)
+    const was = renderer.getRenderTarget();
+    renderer.setRenderTarget(composer ? composer.inputBuffer : NB ? nbRT : null);
+    const p = renderer.compileAsync(scene, cam);
+    renderer.setRenderTarget(was);
+    return p;
+  }
+  // one state of the page: which acts are on, their poses, the lens and the light (the frame loop and the warm-up)
+  function stage(pH, qI, endOn, g) {
+    const heroOn = pH < 1, riseOn = qI > 0 && qI < 1;
+    H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
+    if (!(heroOn || riseOn || endOn)) return false;
+    if (heroOn) poseHero(pH * LACT, t, g);
+    if (endOn) spinField(fieldT);
+    if (riseOn) poseRise(qI, t);
+    lensFor(heroOn, riseOn);
+    if (ao) ao.configuration.intensity = heroOn ? CFG.aoIHero : riseOn ? CFG.aoIRise : CFG.aoI;
+    // low tier: the tone mapping is in the material, so each act can have its own exposure (the clear colour, the page
+    // grey, is never tone mapped and stays exact)
+    if (low) expose(CFG.lowExposure * (heroOn ? CFG.lowHeroK : riseOn ? CFG.lowRiseK : CFG.lowFieldK));
+    else { const kl = heroOn ? CFG.highHeroK : riseOn ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
+    actLight(heroOn ? 'hero' : riseOn ? 'rise' : 'field');
+    return true;
+  }
+  // a frame while the loader is up, after the first one: true = draw the real frame as usual. Only on a device that keeps
+  // up: after the second frame that comes more than 50 ms after the one before, it stops (a slow GPU would only hold the
+  // loader up, its frames slow the loader's own clock), so a slow device draws one warm-up frame at most
+  // (?c3dev&c3warm: always, for the tests)
+  const WF = dev && /[?&]c3warm/.test(location.search);
+  function warmFrame(now) {
+    const iv = W.last ? now - W.last : 0; W.last = now;
+    if (hold || W.off) return false;
+    if (iv > 50 && !WF && ++W.slow > 1) { W.off = true; return false; }
+    if (W.i < WARM.length) {
+      const s = WARM[W.i++], w0 = performance.now();
+      if (s[2]) bits.position.y = 0;
+      stage(s[0], s[1], !!s[2], 1);
+      draw(1 / 60);
+      W.ms += performance.now() - w0;
+      kick();
+      return false;
+    }
+    return W.idle++ < 300;
+  }
+
   function frame(now) {
     raf = 0;
-    if (frozen || covered || !envReady || (veiled && drawn)) return;
+    if (frozen || covered || !envReady) return;
+    if (W.st === 0) {
+      // compile first: under the loader, wait for it (nothing is drawn meanwhile); without one, draw straight away (the
+      // first draw then compiles what it needs, as before)
+      W.st = 1; const ok = () => { if (W.st === 1) { W.st = 2; kick(); } };
+      try { precompile().then(ok); } catch (e) { W.st = 2; }
+      setTimeout(ok, 3000);   // (a safety net: never wait longer than this)
+      if (!veiled) W.st = 2;
+    }
+    if (W.st === 1) return;
+    if (veiled && drawn && !warmFrame(now)) return;
     const t0 = performance.now();
     if (TE && !FORCE && renderField()) drawn = false;   // (the fixed canvas was cleared; an act on screen is drawn below)
     // (a slow frame still advances the clock by up to 0.1 s, so the idle spin keeps to real time on a slow device)
@@ -608,26 +681,16 @@ export function start(X) {
       cv.style.maskImage = v; cv.style.webkitMaskImage = v; }
     const on = heroOn || riseOn || endOn;
     if (on) t += dt;
-    H1.visible = heroOn; H2.visible = riseOn; bits.visible = endOn;
     if (on) {
-      const g = GLIDE ? (glide0 < 0 ? 1 : Math.pow(1 - Math.min(1, (now - glide0) / 1200), 3)) : 0;
-      if (heroOn) poseHero(pH * LACT, t, g);
-      if (endOn) spinField(fieldT);
-      if (riseOn) poseRise(qI, t);
-      lensFor(heroOn, riseOn);
-      if (ao) ao.configuration.intensity = heroOn ? CFG.aoIHero : riseOn ? CFG.aoIRise : CFG.aoI;
-      // low tier: the tone mapping is in the material, so each act can have its own exposure (the clear colour, the page
-      // grey, is never tone mapped and stays exact)
-      if (low) expose(CFG.lowExposure * (heroOn ? CFG.lowHeroK : riseOn ? CFG.lowRiseK : CFG.lowFieldK));
-      else { const kl = heroOn ? CFG.highHeroK : riseOn ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
-      actLight(heroOn ? 'hero' : riseOn ? 'rise' : 'field');
+      stage(pH, qI, endOn, GLIDE ? (glide0 < 0 ? 1 : Math.pow(1 - Math.min(1, (now - glide0) / 1200), 3)) : 0);
       if (FP && FP.length < 5000) FP.push(performance.now() - t0);   // tests: our own work, before the GPU calls
       draw(dt);
       drawn = true; frames++;
-    } else if (drawn) { renderer.setRenderTarget(null); renderer.clear(); drawn = false; frames++; }
+    } else { stage(9, -1, false, 0); if (drawn) { renderer.setRenderTarget(null); renderer.clear(); drawn = false; frames++; } }
     jsMs = performance.now() - t0;
     if (FT && FT.length < 5000) FT.push(jsMs);
     dirty = false;
+    if (veiled) W.last = now;
     ready3d();   // the loader waits for this (after the very first frame)
     const moving = S.h !== tH || S.i !== tI;
     if (!hold && (heroOn || riseOn || endOn || fieldNear || moving)) kick();   // (the ending's pieces turn too, Dec 10)
@@ -642,16 +705,14 @@ export function start(X) {
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); frozen = true; box.style.display = 'none'; still(true); }, false);
 
   measure();
-  // compile every shader now (the instanced pieces use their own), so the first scroll into an act never stutters
-  H1.visible = H2.visible = bits.visible = true; poseHero(0, 0, 0); poseRise(.5, 0);
-  renderer.compile(scene, cam);
+  // (the shaders are compiled once the studio light is in, see precompile(): compiled before it, they were the wrong ones)
 
   const api = window.__c3 = { M, S, KF, info: () => renderer.info.render, get frames() { return frames; },
     stats: () => ({ tier: low ? 'low' : 'high', dpr: renderer.getPixelRatio(), size: [renderer.domElement.width, renderer.domElement.height], jsMs: +jsMs.toFixed(3),
       tris: { hero: gHero.index.count / 3, rise: gRise.index.count / 3, piece: gBit.index.count / 3, field: gBit.index.count / 3 * FIELD },
       passes: composer ? composer.passes.map(p => p.name) : NB ? ['scene (MSAA half float)', 'near blur + tone'] : ['direct (MSAA)'], aoHalf: ao ? ao.configuration.halfRes : null,
       ao: ao ? ao.configuration.aoSamples + '/' + ao.configuration.denoiseSamples : 'baked',
-      calls: renderer.info.render.calls, programs: renderer.info.programs.length, lact: LACT, t: +t.toFixed(3), rise: Object.assign({}, RZ), covered }) };
+      calls: renderer.info.render.calls, programs: renderer.info.programs.length, warm: { states: W.i, idle: W.idle, ms: +W.ms.toFixed(1), stopped: W.off }, lact: LACT, t: +t.toFixed(3), rise: Object.assign({}, RZ), covered }) };
   if (dev) Object.assign(api, { CFG, renderer, scene, cam, mat, composer, ao, dof, smaa, tone, outPass, U, FT, FP,
     force(o) { FORCE = o; dirty = true; kick(); },
     rebake() {

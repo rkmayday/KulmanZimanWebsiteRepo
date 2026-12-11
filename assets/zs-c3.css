@@ -233,19 +233,16 @@ body.c3 .nav .wrap { width: 100%; padding-inline: max(var(--c3-gut), env(safe-ar
 body.c3 .nav { transition: background-color .3s; }
 /* once past the opening the bar turns soft glass so the words below never run under the menu; no hairline, so a helix
    passing the top is never sliced by a line */
-/* The glass is a layer under the bar's contents whose lower edge fades out (mask), so a helix crossing the top of the
-   window is softened, never cut by a hard line. Touch screens: plain grey fading out, no blur over the moving helix. */
+/* The bar's backing is a layer under its contents: the page grey, whose lower edge fades out, so a helix crossing the top
+   of the window is softened, never cut by a hard line. No blur and no mask on any screen (Dec 11): a backdrop blur over
+   the moving helix re-blurs it every frame, and the first time it appeared (the end of the opening) it was a one-off
+   compositing hitch on a first visit. */
 body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 body.c3 .nav::before {
   content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: rgba(221, 221, 222, .78); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-  -webkit-mask-image: linear-gradient(#000 0, #000 58%, transparent 100%); mask-image: linear-gradient(#000 0, #000 58%, transparent 100%);
+  background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%);
 }
 body.c3 .nav.stuck::before { opacity: 1; }
-@media (hover: none), (pointer: coarse) {
-  body.c3 .nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none;
-    background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%); }
-}
 /* during the opening (the hero is pinned, nothing scrolls under the menu) the bar stays fully clear over the helix, like Garri's.
    zs-c3.js sets html.c3-inhero while scrollY is above the hero's stop */
 html.c3-inhero body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }

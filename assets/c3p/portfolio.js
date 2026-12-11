@@ -127,6 +127,7 @@ void main() {
     lit = $$('[data-lit]').map(el => docRect(el, sy)).filter(o => o.w > 0 && o.h > 0);
     guards = $$('[data-guard]').map(el => docRect(el, sy)).filter(o => o.w > 0 && o.h > 0);
     R.on = !!(reel && pin && getComputedStyle(pin).position === 'sticky');
+    if (reel && !R.on) lit.push(docRect(track, sy));   // phones: the swipe row is one target
     if (R.on) {
       const r = reel.getBoundingClientRect();
       R.top = r.top + sy; R.run = Math.max(1, reel.offsetHeight - innerHeight);
@@ -145,7 +146,7 @@ void main() {
   function reelFrame(force) {
     if (!reel) return;
     if (!R.on) {
-      if (lastQ !== -2) { slides.forEach(s => { s.style.transform = ''; s.style.opacity = ''; s.classList.add('on'); }); track.style.transform = ''; lastQ = -2; }
+      if (lastQ !== -2) { slides.forEach(s => { s.style.transform = ''; s.style.opacity = ''; s.classList.add('on'); }); track.style.transform = ''; lastQ = -2; active = -1; }
       return;
     }
     const n = slides.length, q = Math.min(1, Math.max(0, (scrollY - R.top) / R.run)) * (n - 1);
@@ -170,7 +171,7 @@ void main() {
     reel.__refreshStop = () => { if (R.on && !RM) reel.dataset.stops = stopsAt().join(','); else delete reel.dataset.stops; };
     // keyboard: tabbing to a slide's link brings that slide into the middle
     slides.forEach((s, i) => s.addEventListener('focusin', () => {
-      if (!R.on) return;
+      if (!R.on || !s.querySelector(':focus-visible')) return;   // keyboard only (a click opens the demo)
       pin.scrollLeft = 0;
       const y = stopsAt()[i]; if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
     }));
@@ -185,6 +186,12 @@ void main() {
   if (W.ResizeObserver) new ResizeObserver(remeasure).observe($('.c3p-main') || body);
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(remeasure);
   measure();
+
+  // ---------- pictures fade in as they arrive (never pop in) ----------
+  $$('.pf-shot img, .pf-cshot img, .pf-slide-shot img, .pf-clogo').forEach(img => {
+    const on = () => img.classList.add('pf-ld');
+    if (img.complete && img.naturalWidth) on(); else { img.addEventListener('load', on, { once: true }); img.addEventListener('error', on, { once: true }); }
+  });
 
   // ---------- every demo: the package tabs filter one grid (arrow keys move between them) ----------
   const tabsEl = $('.pf-tabs'), tabs = $$('.pf-tab'), grid = $('#pf-grid'), pill = $('.pf-pill'), cards = $$('.pf-dc', grid || D);
@@ -252,7 +259,7 @@ void main() {
       U.u_par = PHONE ? 0 : sy * .12;
       U.u_tide = sy * .004;
       if (RM) {   // one still frame: still panes, a soft light top left
-        U.u_L = [s.w * .3, s.h * .72]; U.u_lint = .6; U.u_kL = 1.4; U.u_phase = 0; U.u_pulse = [0, 0, 0]; guardBuf.fill(-1e4); U.u_guard = guardBuf;
+        U.u_L = [s.w * .2, s.h * .8]; U.u_lint = .4; U.u_kL = 1.4; U.u_phase = 0; U.u_pulse = [0, 0, 0]; guardBuf.fill(-1e4); U.u_guard = guardBuf;
         return false;
       }
       // where the light goes: the hovered project, else the reel while it is pinned, else the project nearest the middle
