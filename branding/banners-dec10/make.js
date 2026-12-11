@@ -35,8 +35,8 @@ function html(f, who) {
 <style>
 *{margin:0;box-sizing:border-box}
 body{width:${f.w}px;height:${f.h}px;overflow:hidden;background:#ddddde;font-family:'Inter Tight',sans-serif;position:relative;color:#0a1433}
-/* the real hero DNA (helix-crop.jpg) at the sides, fading into the page grey */
-.dna{position:absolute;top:50%;width:${H}px;height:${H}px;background:url(file://${here}/helix-crop.jpg) center/cover}
+/* the real hero DNA (helix-hd.png, a 2400 px capture of the live hero) at the sides, fading into the page grey */
+.dna{position:absolute;top:50%;width:${H}px;height:${H}px;background:url(file://${here}/helix-hd.png) center/cover}
 .d1{left:${left ? -H * .12 : -H * .3}px;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
 .d2{right:${-H * .3}px;transform:translateY(-50%) scaleX(-1);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
 .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding-left:${left ? f.w * .24 : 0}px}
@@ -44,7 +44,7 @@ body{width:${f.w}px;height:${f.h}px;overflow:hidden;background:#ddddde;font-fami
 .row{display:flex;align-items:center;gap:${f.pw * .55}px}
 .pill{background:#0a1433;box-shadow:0 ${f.h * .04}px ${f.h * .09}px rgba(10,20,51,.3);margin-bottom:${f.mono * 1.3}px}
 .row .pill{margin:0}
-h1{font-weight:400;font-size:${f.h1}px;letter-spacing:-.025em;line-height:1.04;white-space:nowrap;text-shadow:0 0 14px rgba(221,221,222,.9)}
+h1{font-weight:400;font-size:${f.h1}px;letter-spacing:-.025em;line-height:1.04;white-space:nowrap}
 h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:${f.em}px;letter-spacing:-.01em}
 .tags{margin-top:${f.mono * 1.2}px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:${f.mono}px;letter-spacing:.12em;text-transform:uppercase;color:rgba(18,35,90,.72);white-space:nowrap}
 .tags b{color:#0a1433;font-weight:500}

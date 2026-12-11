@@ -6,11 +6,16 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '../..');
-const uri = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, 'assets/shots', f + '.jpg')).toString('base64');
+// sharp sources (Ryder Dec 11: "everything looks blurry on whop and linkedin"): 2880 px captures in branding/hd-shots,
+// else the 2400 px demo shots; never the small 960 px ones
+const uri = f => { const k = f.replace(/-960$/, ''), a = path.join(R, 'branding/hd-shots', k + '.jpg'), b = path.join(R, 'assets/u2/demos', k + '-d1-2400.webp');
+  if (fs.existsSync(a)) return 'data:image/jpeg;base64,' + fs.readFileSync(a).toString('base64');
+  if (fs.existsSync(b)) return 'data:image/webp;base64,' + fs.readFileSync(b).toString('base64');
+  throw new Error('no HD shot for ' + k); };
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto;display:block"><path d="${LP}" fill="${c}"/></svg>`;
 const pill = h => `<span class="zpill" style="padding:${h * .52}px ${h * .68}px;border-radius:${h * 2}px">${zs(h, '#fff')}</span>`;
-const DNA = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, 'branding/banners-dec10/helix-crop.jpg')).toString('base64');
+const DNA = 'data:image/png;base64,' + fs.readFileSync(path.join(R, 'branding/banners-dec10/helix-hd.png')).toString('base64');
 
 const P = [
   { slug: 'starter', n: '01', name: 'Starter', pages: '1 page', price: 284, line: 'One page that introduces your business and gets people in touch.',
@@ -98,9 +103,9 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 
 (async () => {
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
+  const pg = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2.4 });   // 3840 x 2160 (4K)
   for (const p of P) {
-    await pg.setContent(page(p)); await pg.waitForLoadState('networkidle'); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
+    await pg.setContent(page(p)); await pg.waitForLoadState('networkidle'); await pg.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
     await pg.screenshot({ path: path.join(__dirname, `whop-package-${p.slug}.png`) });
   }
   await b.close(); console.log('ok');
