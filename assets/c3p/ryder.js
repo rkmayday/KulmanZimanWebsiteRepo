@@ -1,5 +1,9 @@
 /* Ziman Sites, /concept-ryder ("TOTALITY"). Our own code, written from scratch from the "Ryder" spec in
    clients/zs-redesign/c3pages/backgrounds.json (no Scrolltide code): a navy total eclipse that is the page's one light.
+   - in the hero the eclipse is the business card's own shape: the moon, rim and corona are drawn from a rounded-box signed
+     distance (the card's half size and corner radius, 2px outside its edge), so the rim hugs the card evenly on all four
+     sides; the flip keeps it fitted to the turning card (visible width + perspective taper, from the same clock as the
+     faces); on the first scroll the box rounds into a circle (the same shape with half size = corner radius = R);
    - the opening (on zs:shown): the black moon slides into alignment over the business card, a diamond bead glints at
      second contact, the rim ignites (blue inner edge, white core, pale ice fringe) and the corona unfurls; the card comes
      up out of the dark, the name rises and the signature writes itself under the bio;
