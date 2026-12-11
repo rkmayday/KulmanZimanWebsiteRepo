@@ -1,6 +1,6 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 11, 2026. Latest shipped: **v594**. Next version: **v595**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 11, 2026. Latest shipped: **v595**. Next version: **v596**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
 
 Contents: 0 Monthly fresh chat · 1 Start here · 2 Ryder · Personal · 3 Business · 4 Brand · 5 Ryder's themes for
 building · 6 Scrolltide · 7 The website · 8 The 21 demos · 9 Ship process · 10 Hard rules · 11 Things Ryder commonly
@@ -700,7 +700,7 @@ cd ~/Downloads && unzip -o ziman-sites-vN.zip && cd ziman-sites-vN && bash deplo
 - The old Claude preview artifact (claude.ai/artifact/TwfWuG6g8ErFbHTccXTPXA, a frame holder of the site) was last
   updated at v554 and is no longer part of shipping. Only update it if Ryder asks; never put /preview or /work
   (client) files in it.
-- **Current:** v594 shipped (Dec 11: inverse-colour cursor, cursor kept on page change, hover on every box/button, Legal survey-map background). v593: desktop Home ending in its own canvas. New design live since v592. Before that, v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
+- **Current:** v595 shipped (Dec 11: Ryder page / Affiliates on iPhone, the light no longer slides off the card while scrolling: with nativeScroll, bg.js draws WebGL off screen and copies each frame into a 2D canvas that moves with it; iPhones show a WebGL canvas's new picture a frame apart from its move). v594 shipped (Dec 11: inverse-colour cursor, cursor kept on page change, hover on every box/button, Legal survey-map background). v593: desktop Home ending in its own canvas. New design live since v592. Before that, v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
 
 ---
 
