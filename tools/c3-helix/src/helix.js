@@ -592,8 +592,8 @@ export function start(X) {
     poseHero(0, 0, 1); poseRise(.5, 0);   // (compile() takes every mesh in the scene, shown or not)
     const was = renderer.getRenderTarget();
     renderer.setRenderTarget(composer ? composer.inputBuffer : NB ? nbRT : null);
-    // (without the parallel compile extension, the plain compile: same programs, it just blocks for them)
-    const p = renderer.extensions.has('KHR_parallel_shader_compile') ? renderer.compileAsync(scene, cam) : Promise.resolve(renderer.compile(scene, cam));
+    // (without the parallel compile extension, the plain compile: same programs, it just blocks for them; null: done)
+    const p = renderer.extensions.has('KHR_parallel_shader_compile') ? renderer.compileAsync(scene, cam) : (renderer.compile(scene, cam), null);
     renderer.setRenderTarget(was);
     return p;
   }
@@ -642,7 +642,7 @@ export function start(X) {
       // compile first: under the loader, wait for it (nothing is drawn meanwhile); without one, draw straight away (the
       // first draw then compiles what it needs, as before)
       W.st = 1; const ok = () => { if (W.st === 1) { W.st = 2; kick(); } };
-      try { precompile().then(ok); } catch (e) { W.st = 2; }
+      try { const p = precompile(); if (p) p.then(ok); else W.st = 2; } catch (e) { W.st = 2; }
       setTimeout(ok, 3000);   // (a safety net: never wait longer than this)
       if (!veiled) W.st = 2;
     }
