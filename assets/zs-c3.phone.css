@@ -42,7 +42,7 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m .c3-head .c3-sub.c3m-in, html.c3m .c3-more.c3m-in { opacity: 1; translate: none; }
 
   /* ---------- statements: each word starts faint and is lit by the scroll (its ink's alpha, set by the script) ---------- */
-  html.c3m .c3-state .c3m-wd { color: rgba(10, 20, 51, .14); }
+  html.c3m .c3-state .c3m-wd { color: rgba(10, 20, 51, .14); transition: color .35s ease-out; }   /* Dec 11 (Ryder: nothing may ever pop): each ink step eases in */
 
   /* ---------- Our work: the dealt deck ---------- */
   /* the grid only ever scrolls sideways (the dealt cards' entry offset must never make it scroll up and down) */
@@ -89,9 +89,13 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
     box-shadow: 0 0 0 4px rgba(42, 79, 196, .16), 0 0 0 9px rgba(42, 79, 196, .07); transition: opacity .3s; }
   .c3m-head.c3m-hv { opacity: 1; }
   .c3m-dot { position: absolute; left: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #f4f5f8;
-    box-shadow: inset 0 0 0 1.5px rgba(10, 20, 51, .35), 0 0 0 4px rgba(221, 221, 222, .92); transition: scale .5s cubic-bezier(.3, 1.6, .5, 1); }
+    box-shadow: inset 0 0 0 1.5px rgba(10, 20, 51, .35), 0 0 0 4px rgba(221, 221, 222, .92), 0 6px 14px -4px rgba(10, 20, 51, 0);
+    transition: scale .5s cubic-bezier(.3, 1.6, .5, 1), box-shadow .45s; }
+  /* Dec 11 (Ryder: "the things pop instantly... It should have a tiny little effect ALWAYS"): the navy fill fades in */
+  .c3m-dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5d6fa8, #0a1433 70%); opacity: 0; transition: opacity .45s; }
+  .c3m-dot.c3m-on::before { opacity: 1; }
   .c3m-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #fff; scale: 0; transition: scale .4s .1s; }
-  .c3m-dot.c3m-on { background: radial-gradient(circle at 35% 30%, #5d6fa8, #0a1433 70%); box-shadow: inset 0 0 0 1.5px #0a1433, 0 0 0 4px rgba(221, 221, 222, .92), 0 6px 14px -4px rgba(10, 20, 51, .5); scale: 1.15; }
+  .c3m-dot.c3m-on { box-shadow: inset 0 0 0 1.5px #0a1433, 0 0 0 4px rgba(221, 221, 222, .92), 0 6px 14px -4px rgba(10, 20, 51, .5); scale: 1.15; }
   .c3m-dot.c3m-on::after { scale: 1; }
   html.c3m.c3m-how .c3-steps li { opacity: .22; translate: 16px 0; transition: opacity .45s, translate .55s cubic-bezier(.2, .8, .2, 1); }
   html.c3m.c3m-how .c3-steps li.c3m-on { opacity: 1; translate: none; }
@@ -108,7 +112,7 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m.c3m-stack body.c3 .c3-pks.c3m-live .zh-pk { will-change: transform; }   /* layers only while the stack is near the screen */
   html.c3m.c3m-stack body.c3 .c3-pks.c3m-meas .zh-pk { position: relative; top: 0; }
   html.c3m.c3m-stack body.c3 .zh-pk.best { box-shadow: 0 0 0 2px #0a1433, 0 34px 60px -28px rgba(10, 20, 51, .6); }
-  .c3m-pshade { position: absolute; inset: 0; border-radius: inherit; background: #0a1433; opacity: 0; pointer-events: none; z-index: 3; }   /* switches instantly: the card's scale sells the change */
+  .c3m-pshade { position: absolute; inset: 0; border-radius: inherit; background: #0a1433; opacity: 0; pointer-events: none; z-index: 3; transition: opacity .4s; }   /* eases (Dec 11: nothing may pop) */
   .c3m-u1 > .c3m-pshade { opacity: .14; }
   .c3m-u2 > .c3m-pshade { opacity: .26; }
   html.c3m body.c3 .zh-pk .amt { font-variant-numeric: tabular-nums; }

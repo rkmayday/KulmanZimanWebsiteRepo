@@ -27,3 +27,7 @@
 - **Scrolltide rule (Ryder, Dec 3, non-negotiable, every client ever):** before building or redoing any client site or landing
   page, go through scrolltide.co and use what's there (or build the same kind of effect ourselves) to make the site better.
   Scrolltide is a paid template library: unless Ryder has a license, rebuild the effects ourselves instead of copying their code.
+- **No instant pops, ever (Ryder, Dec 11, every site we build):** "There should be no point ever on any site we build this
+  ever happens. It should have a tiny little effect ALWAYS." Anything that changes state while scrolling or hovering
+  (a class flips, a colour or fill switches, a step lights up) gets at least a short transition (about .25-.5s). Gradients
+  can't be transitioned: put them on a pseudo-element and fade its opacity.
