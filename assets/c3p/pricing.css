@@ -12,6 +12,9 @@ html.c3p-nogl .c3p-fallback {
     #ddddde;
 }
 
+/* the footer stays above the canvas without its own z-index: with z-index 2 (c3p.css) Chrome dropped the fixed canvas
+   from the frame whenever the footer was on screen (white or black over the page) */
+body.c3p.pr footer.zf { z-index: auto; }
 .pr { --pr-pane: rgba(255, 255, 255, .92); --pr-hair: 0 0 0 1px rgba(10, 20, 51, .08); }
 .pr .c3p-main .c3p-lede { color: rgba(14, 28, 74, .86); }
 .pr .c3p-h1, .pr .c3p-h2, .pr .c3p-head .c3p-lede, .pr .pr-hero .c3p-lede { text-shadow: 0 0 12px rgba(221, 221, 222, .55); }
