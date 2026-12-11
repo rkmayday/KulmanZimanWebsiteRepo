@@ -581,9 +581,22 @@ export function start(X) {
   }
   // while the ending is near, the turning pieces are drawn every frame and copied into the section's canvas (the
   // canvas still scrolls natively with its section, so nothing is positioned from the scroll: no shake)
-  function liveField(dt) {
-    fieldSize(); fieldScene(); spinField(fieldT); draw(dt);
-    ectx.drawImage(cv, 0, 0);
+  // Dec 11 (Ryder: "on desktop on the home page when scrolling past the reviews part it stutters and lags"): copying every
+  // frame into the section's 2D canvas made the browser read the whole full-resolution picture back off the GPU each
+  // frame (Safari, Retina). Now the WebGL canvas itself moves into the section's place while the ending is live (the
+  // context survives a move) and draws there straight away: the same pixels, no copy. Leaving, the last frame is copied
+  // once into the section's own canvas (so the picture left there is the current one) and the canvas goes back.
+  let inEnd = false;
+  function endIn(on) {
+    if (on === inEnd) return;
+    inEnd = on;
+    if (on) { ecv.parentNode.insertBefore(cv, ecv); ecv.style.visibility = 'hidden'; cv.style.height = ecv.style.height; }
+    else { box.appendChild(cv); cv.style.height = ''; ecv.style.visibility = ''; }
+  }
+  function liveField(dt, last) {
+    fieldSize(); fieldScene(); spinField(fieldT); endIn(true); draw(dt);
+    if (last) { try { ectx.clearRect(0, 0, ecv.width, ecv.height); ectx.drawImage(cv, 0, 0); } catch (e) {} endIn(false); }
+    else return;
     renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
   }
 
@@ -708,7 +721,7 @@ export function start(X) {
     // touch: the ending's own canvas, live while its section is within a screen of view (never with an act on screen)
     const fieldNear = TE && !FORCE && !heroOn && !riseOn && y + M.vis > M.end.top - .3 * vh && y < M.end.top + M.end.h;
     if (fieldNear || endOn) fieldT += dt;
-    if (fieldNear) liveField(dt); else if (fieldSized) unField();
+    if (fieldNear) { liveField(dt); drawn = false; } else if (inEnd) { liveField(0, true); unField(); } else if (fieldSized) unField();
     // the ending: still pieces that scroll in whole with their section, then stay put once it reaches the top
     if (endOn) bits.position.y = FORCE ? 0 : -Math.max(0, M.end.top - y) / vh;
     // ... and never show above their own section: a soft 160 px fade that starts 80 px above the section's top (a CSS
