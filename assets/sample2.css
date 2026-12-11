@@ -191,9 +191,10 @@ p{margin:0}
 
 /* headings light up word by word as you scroll (sample2.js) */
 .sw-word{opacity:var(--wo,.14);transition:opacity .25s linear}
-/* a word made by the script gets room for its ink: while it is faded, Safari clips a word to its own box and sliced the
-   tops of the last letters (T, P, F, Y, W); padding with an equal negative margin moves nothing. Not on gradient words. */
-.sw-wt{padding-inline:.12em;margin-inline:-.12em}
+/* a plain word made by the script fades with its text colour, not opacity: Safari draws a word with opacity below 1 clipped
+   to its own box, which sliced off the ink of its last letter (the tops of T, P, F, Y, W). Same look, nothing cut. Gradient
+   words (no .sw-wt) keep opacity. */
+.sw-wt{opacity:1;color:color-mix(in srgb,currentColor calc(var(--wo,.14) * 100%),transparent);transition:color .25s linear}
 
 /* cards lift and glow on hover (sample2.js adds .lift on computers). "translate" works alongside each page's own transforms. */
 .lift{position:relative;transition:translate .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
