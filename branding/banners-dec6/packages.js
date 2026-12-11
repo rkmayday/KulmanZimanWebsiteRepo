@@ -9,7 +9,7 @@ const R = path.resolve(__dirname, '../..');
 const uri = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, 'assets/shots', f + '.jpg')).toString('base64');
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto;display:block"><path d="${LP}" fill="${c}"/></svg>`;
-const pill = h => `<span class="zpill" style="padding:${h * .42}px ${h * .55}px;border-radius:${h * 2}px">${zs(h, '#fff')}</span>`;
+const pill = h => `<span class="zpill" style="padding:${h * .52}px ${h * .68}px;border-radius:${h * 2}px">${zs(h, '#fff')}</span>`;
 const DNA = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(R, 'branding/banners-dec10/helix-crop.jpg')).toString('base64');
 
 const P = [
