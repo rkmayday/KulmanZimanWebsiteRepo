@@ -75,7 +75,9 @@ void main(){
 
   addEventListener('DOMContentLoaded', () => {
     let pick = -1;   // the plan picked anywhere on the page (-1: none yet, the glow rests on the recommended plan)
-    let hotCard = null;
+    let qd = 0, aim = () => {};   // want(): re-aim the plan glow on the next frame (aim is set up with the background)
+    function want() { if (!qd && !RM) qd = requestAnimationFrame(() => { qd = 0; aim(); }); }
+    let hotCard = null, rcPick = null;   // rcPick(k): the receipt printer's package (set up below)
     const cards = $$('.pr-pks .zh-pk');
 
     /* ---------------- the pages slider ---------------- */
@@ -111,7 +113,6 @@ void main(){
 
     /* ---------------- the receipt printer ---------------- */
     const paper = $('#rc-paper'), feed = $('.pr-feed'), pr = $('.pr-printer'), rcGo = $('#rc-go'), segBtns = $$('.pr-seg button');
-    let rcPick = null;
     if (paper && feed && pr) {
       let cur = Math.max(0, segBtns.findIndex(b => b.getAttribute('aria-pressed') === 'true')), order = 1, busy = false, seen = false, timer = 0;
       const money = v => '$' + v.toFixed(2);
@@ -177,7 +178,6 @@ void main(){
         paper.addEventListener('pointerup', up); paper.addEventListener('pointercancel', up);
         paper.classList.add('grab');
       } else { const n = $('.pr-rc-note'); if (n) n.remove(); }
-      if (r) r.addEventListener('input', () => {});   // (the slider reaches the printer through setPick)
     }
 
     /* ---------------- tool cards: a soft light under the pointer (computers) ---------------- */
@@ -225,8 +225,6 @@ void main(){
     const vis = new Set();
     const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); want(); }, { rootMargin: '-8% 0px -8% 0px' });
     anchors.forEach(a => io.observe(a));
-    let qd = 0;
-    function want() { if (!qd && !RM) qd = requestAnimationFrame(aim); }
     function point(a, b) {
       const kind = a.dataset.glow;
       if (kind === 'pick') { const v = +(q.style.getPropertyValue('--v') || 0), pad = Math.min(48, b.width * .12); return [b.left + pad + (b.width - 2 * pad) * v, b.top + b.height * .55]; }
@@ -242,15 +240,14 @@ void main(){
       if (kind === 'tools' || kind === 'cta' || kind === 'review') return [b.left + b.width / 2, Math.max(b.top, Math.min(b.bottom, innerHeight * .5))];
       return [b.left + b.width / 2, b.top + b.height / 2];
     }
-    function aim() {
-      qd = 0;
+    aim = () => {
       const h = innerHeight; let best = null, bd = 1e9, bb = null;
       vis.forEach(a => { const b = a.getBoundingClientRect(); const cy = Math.max(b.top, Math.min(b.bottom, h / 2)); const d = Math.abs(cy - h / 2) + (a.dataset.glow === 'tiers' ? -40 : 0); if (d < bd) { bd = d; best = a; bb = b; } });
       if (!best) return;
       const p = point(best, bb); if (!p) return;
       T[0] = p[0]; T[1] = (bg.h || h) - p[1];
       bg.invalidate && bg.invalidate();
-    }
+    };
     addEventListener('scroll', want, { passive: true });
     addEventListener('resize', want);
     addEventListener('zs:shown', want);
