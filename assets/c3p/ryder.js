@@ -446,13 +446,20 @@ void main() {
       cor *= 1 + .2 * st.swell; L *= 1 + .2 * st.swell;
 
       // ease toward the targets (the centre follows its anchor with a very short lag; snapped on a station change)
+      // Dec 11 (Ryder's iPhone videos: the light slid off the card while scrolling): the centre is eased in PAGE space for
+      // the lights pinned to the page (card, key light, finale ring), so scrolling never leaves them behind; only the rider,
+      // which rides at reading height on the screen, eases in screen space
+      const off = stn === 'rider' ? 0 : sc;
       if (snap || !st.init) {
+        st.ya = yU - off; st.mode = stn === 'rider' ? 1 : 0;
         Object.assign(st, { x, y: yU, R, bx, by, cr: crr, L, rim, cor, ox, oy, tx, ty, bS, bA, bZ, trail, strm, tdx, tdy, init: true });
       } else {
         const dt = s.dt;
-        const nx = ease(st.x, x, dt, .05), ny = ease(st.y, yU, dt, .05);
-        if (Math.abs(nx - x) + Math.abs(ny - yU) > .3) busy = true;
-        st.x = nx; st.y = ny;
+        const mode = stn === 'rider' ? 1 : 0;
+        if (st.mode !== mode) { st.mode = mode; st.ya = st.y - off; }   // switched between page and screen space: no jump
+        const nx = ease(st.x, x, dt, .05), na = ease(st.ya, yU - off, dt, .05);
+        if (Math.abs(nx - x) + Math.abs(na - (yU - off)) > .3) busy = true;
+        st.x = nx; st.ya = na; st.y = na + off;
         const k = (a, b, tau) => { const v = ease(a, b, dt, tau); if (Math.abs(v - b) > Math.max(.002, Math.abs(b) * .002)) busy = true; return v; };
         st.R = k(st.R, R, .08); st.bx = k(st.bx, bx, .08); st.by = k(st.by, by, .08); st.cr = k(st.cr, crr, .08); st.L = k(st.L, L, .12); st.rim = k(st.rim, rim, .06); st.cor = k(st.cor, cor, .12);
         st.ox = k(st.ox, ox, .1); st.oy = k(st.oy, oy, .1); st.tx = k(st.tx, tx, .1); st.ty = k(st.ty, ty, .1); st.bS = k(st.bS, bS, .06); st.bZ = k(st.bZ, bZ, .2);

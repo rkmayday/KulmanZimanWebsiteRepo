@@ -411,7 +411,9 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 }
 @media (max-width: 767px) {
   body.c3 { font-size: 16px; }
-  .c3-hero { height: 170vh; height: 170svh; }
+  /* phones (Ryder, Dec 11: "the DNA goes way too fast on mobile"): the helix gets twice the scroll to leave (was 170svh)
+     and the rise 40% more (the interlude was 110svh) */
+  .c3-hero { height: 240vh; height: 240svh; }
   .c3-h1 { top: 41%; font-size: clamp(28px, 7.7vw, 36px); line-height: 1.14; width: calc(100vw - 40px); }
   .c3-br { display: inline; }
   .c3-foot { bottom: max(22px, env(safe-area-inset-bottom)); gap: 24px; }
@@ -431,7 +433,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-cap b { font-size: 18px; }
   .c3-more { margin-top: 30px; }
   .c3-work { scroll-margin-top: 64px; }
-  .c3-inter { min-height: 110svh; }
+  .c3-inter { min-height: 200svh; }
   .c3-say-one { font-size: 24px; max-width: 20ch; }
   .c3-steps { margin-top: 44px; }
   .c3-steps h3 { font-size: 24px; }
