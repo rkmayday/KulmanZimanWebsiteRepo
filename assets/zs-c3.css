@@ -289,7 +289,7 @@ body.c3 .set-row small { color: var(--c3-ink2); }
 body.c3 .set-sw { background: rgba(10, 20, 51, .14); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .1); }
 body.c3 .set-sw i { background: #fff; box-shadow: 0 1px 3px rgba(10, 20, 51, .3); }
 body.c3 .set-sw[aria-checked=true] { background: #0a1433; box-shadow: none; }
-body.c3 .seg { background: rgba(10, 20, 51, .07); box-shadow: none; outline: 1px solid var(--c3-line); outline-offset: -1px; }
+body.c3 .seg { background: rgba(10, 20, 51, .07); box-shadow: none; outline: 1px solid rgba(78, 101, 189, .3); outline-offset: -1px; }   /* one outline ring in the exact colour the old navy inset ring + the draft's blue outline made together */
 body.c3 .seg button { color: var(--c3-ink2); font: 500 13px var(--c3-sans); }
 body.c3 .seg .seg-pill, body.c3 .seg button[aria-pressed=true] { background: #0a1433; box-shadow: none; color: #fff; }
 body.c3 .seg.has-pill button[aria-pressed=true] { background: transparent; color: #fff; }
