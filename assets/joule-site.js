@@ -17,7 +17,7 @@
   // the drawer
   const el = document.createElement('div'); el.className = 'jl-cart'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="jl-cart-in" role="dialog" aria-modal="true" aria-label="Your cart">
-    <div class="jl-cart-hd"><h2>Your cart</h2><button class="jl-x" aria-label="Close cart">×</button></div>
+    <div class="jl-cart-hd"><h2>Your cart</h2><button class="jl-x" aria-label="Close cart"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     <div class="jl-cart-list"></div>
     <div class="jl-cart-ft">
       <div class="jl-sub"><span><b>Subscribe &amp; save 15%</b><small>Delivered every 4 weeks. Skip or cancel any time.</small></span><button class="jl-tg" role="switch" aria-checked="false" aria-label="Subscribe and save"></button></div>

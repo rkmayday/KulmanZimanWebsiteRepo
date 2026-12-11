@@ -73,7 +73,7 @@ const scanRules = () => {
 
 const findCircles = () => {
   // small round things that hold a symbol
-  const res = [];
+  const res = []; document.querySelectorAll('[data-uick]').forEach(e => e.removeAttribute('data-uick'));
   document.querySelectorAll('body *').forEach(el => {
     const r = el.getBoundingClientRect(); if (r.width < 14 || r.width > 110 || Math.abs(r.width - r.height) > 1.5) return;
     const s = getComputedStyle(el); if (s.visibility === 'hidden' || +s.opacity === 0 || s.display === 'none') return;
@@ -86,7 +86,7 @@ const findCircles = () => {
     if (kids.some(k => k.getBoundingClientRect().width > r.width * .95)) return;   // a photo / avatar filling the circle
     if (r.bottom < 0 || r.top > document.documentElement.scrollHeight) return;
     el.setAttribute('data-uick', res.length);
-    res.push({ i: res.length, tag: el.tagName.toLowerCase(), cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).slice(0, 60), label: (el.getAttribute('aria-label') || txt || '').slice(0, 30), txtChar: /^[+×x✕−\-–→←↗↓↑›‹»«✓]$/.test(txt), w: r.width });
+    res.push({ inLayer: !!el.closest('[role=dialog], dialog, .setp, #order-modal, .pm, [aria-modal=true]'), i: res.length, tag: el.tagName.toLowerCase(), cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).slice(0, 60), label: (el.getAttribute('aria-label') || txt || '').slice(0, 30), txtChar: /^[+×x✕−\-–→←↗↓↑›‹»«✓]$/.test(txt), w: r.width });
   });
   return res;
 };
@@ -129,36 +129,57 @@ const findCircles = () => {
         rules = keep;
       }
       for (const r of rules) { fails++; console.log(`✗ OUTLINE  ${pg}  ${r.file}  ${r.selector}  (${r.kind}, ${r.what}: ${r.value})`); }
-      const circles = await p.evaluate(findCircles);
-      for (const c of circles) {
-        if (c.txtChar) { fails++; console.log(`✗ SYMBOL   ${pg} [${vp}]  ${c.tag}.${c.cls}  "${c.label}" is a typed character in a circle (draw it with CSS bars or an SVG)`); continue; }
-        const loc = p.locator(`[data-uick="${c.i}"]`);
-        let box; try { box = await loc.boundingBox(); } catch (e) { continue; } if (!box || box.width < 1) continue;
-        await loc.evaluate(e => e.scrollIntoView({ block: 'center' })); box = await loc.boundingBox(); if (!box) continue;
-        // ink of the symbol: render the circle alone (ring hidden, background kept), compare to the plain circle
-        const shot = async hide => { await loc.evaluate((e, h) => { e.style.setProperty('box-shadow', 'none', 'important'); e.style.setProperty('border-color', 'transparent', 'important'); e.style.setProperty('outline', 'none', 'important');
-            e.dataset.uickh = h ? '1' : ''; if (!document.getElementById('uick-st')) { const st = document.createElement('style'); st.id = 'uick-st'; st.textContent = '[data-uickh="1"]>*{visibility:hidden!important}[data-uickh="1"]::before,[data-uickh="1"]::after{visibility:hidden!important}[data-uickh="1"]{color:transparent!important;background-image:none!important}'; document.head.appendChild(st); } }, hide);
-          return loc.screenshot({ animations: 'disabled' }); };
-        const withSym = await shot(false), plain = await shot(true);
-        await loc.evaluate(e => { e.style.removeProperty('box-shadow'); e.style.removeProperty('border-color'); e.style.removeProperty('outline'); delete e.dataset.uickh; });
-        const diff = await p.evaluate(async ([a, bb]) => {
-          const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = 'data:image/png;base64,' + src; });
-          const [ia, ib] = await Promise.all([load(a), load(bb)]); const W = ia.width, H = ia.height;
-          const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true });
-          g.drawImage(ia, 0, 0); const A = g.getImageData(0, 0, W, H).data; g.clearRect(0, 0, W, H); g.drawImage(ib, 0, 0); const B = g.getImageData(0, 0, W, H).data;
-          let sx = 0, sy = 0, sw = 0, minx = 1e9, miny = 1e9, maxx = -1, maxy = -1; const R = Math.min(W, H) / 2 - 3, cx = W / 2, cy = H / 2;
-          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 > R * R) continue; const i = (y * W + x) * 4;
-            const d = (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2])) / 765; if (d < .08) continue;
-            sx += (x + .5) * d; sy += (y + .5) * d; sw += d; minx = Math.min(minx, x); miny = Math.min(miny, y); maxx = Math.max(maxx, x + 1); maxy = Math.max(maxy, y + 1); }
-          if (sw < 3) return null;
-          return { bx: ((minx + maxx) / 2 - cx) / 2, by: ((miny + maxy) / 2 - cy) / 2, w: (maxx - minx) / 2, h: (maxy - miny) / 2 };
-        }, [withSym.toString('base64'), plain.toString('base64')]);
-        if (process.env.UICK_DEBUG) console.log('   ', c.tag, c.cls, JSON.stringify(diff));
-        if (!diff) continue;
-        const off = Math.hypot(diff.bx, diff.by);
-        if (off > TOL) { fails++; console.log(`✗ SYMBOL   ${pg} [${vp}]  ${c.tag}.${c.cls} ${c.label ? '"' + c.label + '" ' : ''}symbol is ${Math.abs(diff.bx).toFixed(2)}px ${diff.bx >= 0 ? 'right' : 'left'}, ${Math.abs(diff.by).toFixed(2)}px ${diff.by >= 0 ? 'low' : 'high'} of centre (circle ${c.w.toFixed(1)}px)`); }
+      // circles on the page, then inside the Get started popup and the Settings panel (hidden until opened)
+      let circles = [], ncirc = 0; const seenRule = new Set(rules.map(r => r.file + r.selector));
+      for (const where of ['page', '[data-start]', '.gear']) {
+        if (where !== 'page') { const opener = p.locator(where).filter({ visible: true }).first(); if (!(await opener.count())) continue;
+          try { await opener.click({ timeout: 3000 }); } catch (e) { continue; } await p.waitForTimeout(700); }
+        circles = await p.evaluate(findCircles); if (where !== 'page') circles = circles.filter(c => c.inLayer); ncirc += circles.length;
+        if (where !== 'page' && vp === 'desktop') {   // rings that only exist inside the opened layer
+          const more = (await p.evaluate(scanRules)).filter(r => !r.force && !seenRule.has(r.file + r.selector));
+          for (const r of more) { seenRule.add(r.file + r.selector); fails++; console.log(`✗ OUTLINE  ${pg}${where === '.gear' ? ' (settings)' : ' (popup)'}  ${r.file}  ${r.selector}  (${r.kind}, ${r.what}: ${r.value})`); } }
+        const lbl = where === 'page' ? '' : (where === '.gear' ? ' (settings)' : ' (popup)');
+        for (const c of circles) {
+          if (c.txtChar) { fails++; console.log(`✗ SYMBOL   ${pg} [${vp}]${lbl}  ${c.tag}.${c.cls}  "${c.label}" is a typed character in a circle (draw it with CSS bars or an SVG)`); continue; }
+          const loc = p.locator(`[data-uick="${c.i}"]`);
+          let box; try { box = await loc.boundingBox(); } catch (e) { continue; } if (!box || box.width < 1) continue;
+          await loc.evaluate(e => e.scrollIntoView({ block: 'center' })); box = await loc.boundingBox(); if (!box) continue;
+          // ink of the symbol: render the circle alone (ring hidden, background kept), compare to the plain circle
+          const shot = async hide => { await loc.evaluate((e, h) => { e.style.setProperty('box-shadow', 'none', 'important'); e.style.setProperty('border-color', 'transparent', 'important'); e.style.setProperty('outline', 'none', 'important');
+              e.dataset.uickh = h ? '1' : ''; if (!document.getElementById('uick-st')) { const st = document.createElement('style'); st.id = 'uick-st'; st.textContent = '[data-uickh="1"]>*{visibility:hidden!important}[data-uickh="1"]::before,[data-uickh="1"]::after{visibility:hidden!important}[data-uickh="1"]{color:transparent!important;background-image:none!important}'; document.head.appendChild(st); } }, hide);
+            return loc.screenshot({ animations: 'disabled' }); };
+          const withSym = await shot(false), plain = await shot(true);
+          // where the circle really sits in the crop (it can sit on a fraction of a pixel): paint it solid magenta, symbol hidden
+          await loc.evaluate(e => { e.style.setProperty('background', '#ff00ff', 'important'); e.dataset.uickh = '1'; });
+          const mark = await loc.screenshot({ animations: 'disabled' });
+          await loc.evaluate(e => e.style.removeProperty('background'));
+          await loc.evaluate(e => { e.style.removeProperty('box-shadow'); e.style.removeProperty('border-color'); e.style.removeProperty('outline'); delete e.dataset.uickh; });
+          const diff = await p.evaluate(async ([a, bb, mm]) => {
+            const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = 'data:image/png;base64,' + src; });
+            const [ia, ib, im] = await Promise.all([load(a), load(bb), load(mm)]); const W = ia.width, H = ia.height;
+            const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true });
+            g.drawImage(ia, 0, 0); const A = g.getImageData(0, 0, W, H).data; g.clearRect(0, 0, W, H); g.drawImage(ib, 0, 0); const B = g.getImageData(0, 0, W, H).data;
+            g.clearRect(0, 0, W, H); g.drawImage(im, 0, 0); const M = g.getImageData(0, 0, W, H).data;
+            // the disk's true centre: centroid of magenta coverage (anti-aliased edge pixels count by how magenta they are)
+            let mx = 0, my = 0, mw = 0;
+            for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; const m = Math.max(0, Math.min(1, ((M[i] + M[i + 2]) / 2 - M[i + 1]) / 255));
+              if (m > .02) { mx += (x + .5) * m; my += (y + .5) * m; mw += m; } }
+            let sx = 0, sy = 0, sw = 0, minx = 1e9, miny = 1e9, maxx = -1, maxy = -1; const R = Math.min(W, H) / 2 - 3, cx = mw > 50 ? mx / mw : W / 2, cy = mw > 50 ? my / mw : H / 2;
+            for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 > R * R) continue; const i = (y * W + x) * 4;
+              const d = (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2])) / 765; if (d < .08) continue;
+              sx += (x + .5) * d; sy += (y + .5) * d; sw += d; minx = Math.min(minx, x); miny = Math.min(miny, y); maxx = Math.max(maxx, x + 1); maxy = Math.max(maxy, y + 1); }
+            if (sw < 3) return null;
+            return { bx: ((minx + maxx) / 2 - cx) / 2, by: ((miny + maxy) / 2 - cy) / 2, w: (maxx - minx) / 2, h: (maxy - miny) / 2 };
+          }, [withSym.toString('base64'), plain.toString('base64'), mark.toString('base64')]);
+          if (process.env.UICK_DEBUG) console.log('   ', c.tag, c.cls, JSON.stringify(diff));
+          if (!diff) continue;
+          const off = Math.hypot(diff.bx, diff.by);
+          if (off > TOL) { fails++; console.log(`✗ SYMBOL   ${pg} [${vp}]${lbl}  ${c.tag}.${c.cls} ${c.label ? '"' + c.label + '" ' : ''}symbol is ${Math.abs(diff.bx).toFixed(2)}px ${diff.bx >= 0 ? 'right' : 'left'}, ${Math.abs(diff.by).toFixed(2)}px ${diff.by >= 0 ? 'low' : 'high'} of centre (circle ${c.w.toFixed(1)}px)`); }
+        }
+        if (where !== 'page') { await p.keyboard.press('Escape'); await p.waitForTimeout(600); }
       }
-      console.log(`  checked ${pg} [${vp}]: ${vp === 'desktop' ? rules.length + ' outline rule(s), ' : ''}${circles.length} circle(s)`);
+      const circlesN = ncirc;
+      console.log(`  checked ${pg} [${vp}]: ${vp === 'desktop' ? rules.length + ' outline rule(s), ' : ''}${circlesN} circle(s)`);
       await ctx.close();
     }
   }

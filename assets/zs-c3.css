@@ -295,7 +295,7 @@ body.c3 .seg .seg-pill, body.c3 .seg button[aria-pressed=true] { background: #0a
 body.c3 .seg.has-pill button[aria-pressed=true] { background: transparent; color: #fff; }
 @media (hover: hover) { body.c3 .seg button:not([aria-pressed=true]):hover { color: var(--c3-ink); } }
 body.c3 .set-note { color: var(--c3-ink2); }
-body.c3 .setp .btn.ghost { background: transparent; color: var(--c3-ink); box-shadow: none; outline: 2px solid #0a1433; outline-offset: -2px; font: 500 15px/1 var(--c3-sans); }
+body.c3 .setp .btn.ghost { background: transparent; color: var(--c3-ink); box-shadow: none; outline: 2px solid #0a1433; outline-offset: -2px; font: 500 15px/1 var(--c3-sans); transition: background .25s, color .25s, outline-color .25s; }
 body.c3 .setp .btn.ghost:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 3px; }
 @media (hover: hover) { body.c3 .setp .btn.ghost:hover { background: #0a1433; color: #fff; box-shadow: none; transform: none; } }
 

@@ -47,7 +47,7 @@ def package_modal():
       </a>""")
     return f"""<dialog class="pkg-modal" id="pkg-modal" aria-labelledby="pm-title">
   <div class="pm-box">
-    <button class="pm-x" type="button" aria-label="Close" data-pm-close>×</button>
+    <button class="pm-x" type="button" aria-label="Close" data-pm-close><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
     <span class="eyebrow">Get started</span>
     <h2 id="pm-title">Choose your package</h2>
     <p class="pm-lede">Step 1 of 3. Pick a package, tell us about your project, then pay securely on Whop.</p>
@@ -72,7 +72,7 @@ def order_modal():
     plans = {link: f"{name} · ${price}" for key, name, price, scope, best, link in PACKAGES if link}
     return f"""<dialog class="pkg-modal order-modal" id="order-modal" aria-labelledby="om-title" data-plans='{json.dumps(plans)}'>
   <div class="pm-box">
-    <button class="pm-x" type="button" aria-label="Close" data-om-close>×</button>
+    <button class="pm-x" type="button" aria-label="Close" data-om-close><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
     <span class="eyebrow" data-om-eyebrow>Step 2 of 3 · Your project</span>
     <h2 id="om-title" data-om-title>Tell us about your project</h2>
     <p class="pm-lede" data-om-lede>You chose <b data-om-pkg>your package</b>. A few details so we can start right away, then you pay securely on Whop.</p>
