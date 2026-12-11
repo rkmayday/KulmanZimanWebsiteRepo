@@ -47,6 +47,9 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   /* ---------- Our work: the dealt deck ---------- */
   /* the grid only ever scrolls sideways (the dealt cards' entry offset must never make it scroll up and down) */
   html.c3m.c3m-deck .c3-grid { position: relative; margin-top: 30px; padding-top: 16px; padding-bottom: 26px; overflow-y: hidden; overscroll-behavior-y: auto; }
+  /* Dec 10 (iOS shake): no native sideways scroll; the finger drives the deck (zs-c3.phone.js deck()), vertical swipes stay the page's */
+  html.c3m.c3m-deck .c3-grid { overflow-x: hidden; scroll-snap-type: none; touch-action: pan-y; }
+  html.c3m.c3m-deck .c3-card { -webkit-user-drag: none; }
   html.c3m.c3m-deck .c3-grid::after { content: ""; flex: 0 0 calc(100% - min(74vw, 330px) - 14px); }
   /* the <a> stays still (it is the snap target); its inner wrapper (.c3m-cw) is what fans out and fades */
   html.c3m.c3m-deck .c3-card { position: relative; display: block; -webkit-tap-highlight-color: transparent; }
@@ -178,10 +181,12 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   html.c3m body.c3 footer.zf.c3m-in .zf-grid > div:nth-child(4) { transition-delay: .18s; }
   html.c3m body.c3 footer.zf.c3m-in .zf-base { transition-delay: .24s; }
   .c3m-bleed { position: relative; display: block; width: 74vw; height: 41vw; margin: 34px auto -15vw; overflow: hidden; pointer-events: none;
+    transform: translateY(55%); transition: transform 1.1s cubic-bezier(.2, .8, .2, 1);
     background: linear-gradient(170deg, #ffffff 0%, #f3f4f7 38%, #c3c8d4 100%);
     -webkit-mask: url(kz-logo.svg) center / contain no-repeat; mask: url(kz-logo.svg) center / contain no-repeat; }
   .c3m-bleed::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; transform: translateX(-120%) skewX(-18deg);
     background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(130, 148, 205, .45) 40%, rgba(255, 255, 255, 1) 52%, rgba(255, 255, 255, 0)); }
+  .c3m-bleed.c3m-up { transform: none; }
   .c3m-bleed.c3m-up::before { animation: c3m-sheen 1.6s cubic-bezier(.35, .1, .25, 1) .1s both; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {

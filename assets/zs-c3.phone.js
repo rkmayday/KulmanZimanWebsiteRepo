@@ -278,27 +278,50 @@
     cws.forEach((w, i) => w.style.setProperty('--i', i));
     strands.push(st);
     let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, dealt = false, live = false;
-    const setLive = v => { if (v !== live) { live = v; grid.classList.toggle('c3m-live', v); } };
+    // Dec 10 (iOS shake): the deck no longer scrolls natively. Mixing the browser's sideways scroll with JS
+    // counter-transforms made the cards shake on a real iPhone (JS always ran a frame behind the compositor).
+    // Now one value, sl, drives everything and only a finger (or the arrows) changes it.
+    let tgt = 0, drag = null, dragged = false;
+    const maxS = () => (n - 1) * step;
+    const go = i => { tgt = cl(i, 0, n - 1) * step; queue(); };
+    const pd = e => { if (e.isPrimary === false) return; drag = { x: e.clientX, y: e.clientY, s: sl, h: null, vx: 0, lx: e.clientX, lt: performance.now() }; dragged = false; };
+    const pm = e => {
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (drag.h === null) { if (Math.abs(dx) + Math.abs(dy) < 7) return; drag.h = Math.abs(dx) > Math.abs(dy); }
+      if (!drag.h) { drag = null; return; }
+      dragged = true;
+      const now = performance.now(), dt = Math.max(8, now - drag.lt); drag.vx = (e.clientX - drag.lx) / dt * 16; drag.lx = e.clientX; drag.lt = now;
+      let v = drag.s - dx; const M = maxS();
+      if (v < 0) v *= .35; else if (v > M) v = M + (v - M) * .35;   // a little give at both ends
+      sl = tgt = v; queue();
+    };
+    const pu = () => { if (!drag) return; const d = drag; drag = null; if (!d.h) return; go(Math.round((sl - d.vx * 9) / step)); };
+    const setLive = v => { if (v !== live) { live = v; grid.classList.toggle('c3m-live', v);
+      const f = v ? 'addEventListener' : 'removeEventListener', o = { passive: true };
+      grid[f]('pointerdown', pd, o); grid[f]('pointermove', pm, o); grid[f]('pointerup', pu, o); grid[f]('pointercancel', pu, o); if (!v) drag = null; } };
     const last = cards.map(() => ({ t: '', o: -1, c: -1, s: -1 }));
     const RIM = 21;
-    grid.addEventListener('scroll', () => { sl = grid.scrollLeft; queue(); }, { passive: true });
+    // keyboard focus can still scroll an overflow:hidden box: turn that into a deck move instead
+    grid.addEventListener('scroll', () => { if (grid.scrollLeft) { const k = Math.round(grid.scrollLeft / step); grid.scrollLeft = 0; sl = tgt = cl(k, 0, n - 1) * step; queue(); } }, { passive: true });
     bar.addEventListener('click', e => {
       const b = e.target.closest('.c3m-arw'); if (!b) return;
-      const i = cl(Math.round(sl / step) + +b.dataset.d, 0, n - 1);
-      grid.scrollTo({ left: i * step, behavior: 'smooth' });
+      go(Math.round(tgt / step) + +b.dataset.d);
     });
     // tapping a card that is still tucked behind the front one brings it forward instead of opening it
     grid.addEventListener('click', e => {
       const c = e.target.closest('.c3-card'); if (!c) return;
+      if (dragged) { e.preventDefault(); dragged = false; return; }   // the end of a swipe is not a tap
       const i = cards.indexOf(c), d = (i * step - sl) / step;
-      if (d > .5) { e.preventDefault(); grid.scrollTo({ left: i * step, behavior: 'smooth' }); }
+      if (d > .5) { e.preventDefault(); go(i); }
     });
     mods.push({
-      m() { if (grid.scrollTop) grid.scrollTop = 0; pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); sl = grid.scrollLeft; st.size(); },
+      m() { if (grid.scrollTop) grid.scrollTop = 0; pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); if (grid.scrollLeft) grid.scrollLeft = 0; sl = tgt = cl(Math.round(tgt / step), 0, n - 1) * step; st.size(); },
       f(y, vh) {
         const t = top - y;
         setLive(!(t > vh * 2 || t + h < -vh));   // GPU layers for the cards only while the deck is about a screen away
         if (t > vh + 60 || t + h < -60) return;
+        let more = false;
+        if (!drag) { const g = tgt - sl; if (Math.abs(g) > .4) { sl += g * .2; more = true; } else sl = tgt; }   // glide to the card
         // the deal: once the deck is well up the screen the cards rise into the fan one after another (a CSS transition
         // on translate/rotate, so it runs on the compositor); after that only a sideways swipe moves anything here
         if (!dealt && t < vh * .8) { dealt = true; grid.classList.add('c3m-dealt'); }
@@ -316,16 +339,17 @@
           }
           o = Math.round(o * 100) / 100;
           if (o === 0 && L.o === 0) continue;   // out of the stack and already hidden: nothing to move
-          const tf = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
+          const tf = 'translate(' + (tx - sl).toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
           if (tf !== L.t) { L.t = tf; cws[i].style.transform = tf; }
           if (o !== L.o) { L.o = o; cws[i].style.opacity = o; }
           sh = Math.round(sh * 100) / 100; if (sh !== L.s) { L.s = sh; shades[i].style.opacity = sh; }
           co = Math.round(co * 100) / 100; if (co !== L.c) { L.c = co; if (caps[i]) caps[i].style.opacity = co; }
         }
-        const k = Math.round(sl / step); if (k !== idx) { idx = k; cnt.textContent = String(k + 1).padStart(2, '0'); pv.disabled = k <= 0; nx.disabled = k >= n - 1; }
+        const k = cl(Math.round(sl / step), 0, n - 1); if (k !== idx) { idx = k; cnt.textContent = String(k + 1).padStart(2, '0'); pv.disabled = k <= 0; nx.disabled = k >= n - 1; }
         const p = cl(sl / ((n - 1) * step));
         const L = st.L();
         st.draw(0, sl * .018, U => cl(((p * .92 + .08) * (L + 30) - U) / 30));
+        return more;
       },
       r() { cws.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); setLive(false); }
     });
@@ -486,7 +510,11 @@
     if (still) { mods.push({ m() { st.size(); st.draw(0, .4, null); } }); return; }
     const mark = mk('div', 'c3m-x c3m-bleed'); mark.setAttribute('aria-hidden', 'true'); f.appendChild(mark);
     whenIn(f);
-    let top = 0, spin = 0, vel = 0, drag = null, lastO = -1, lastX = '', mtop = 0, mh = 150, live = false;
+    // Dec 10 (iOS shake): the mark used to be moved from scrollY every frame, which lagged the real scroll on an
+    // iPhone. Now it rises once, by itself, when it comes into view (a CSS transition on the compositor).
+    if ('IntersectionObserver' in window) { const mio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mark.classList.add('c3m-up'); mio.disconnect(); } }); mio.observe(mark); }
+    else mark.classList.add('c3m-up');
+    let top = 0, spin = 0, vel = 0, drag = null, lastX = '', live = false;
     const ts = e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, t: performance.now(), h: null }; vel = 0; };
     const tm = e => {
       if (!drag) return; const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
@@ -501,7 +529,7 @@
     const lis = v => { if (v === lon) return; lon = v; const f = v ? 'addEventListener' : 'removeEventListener', o = { passive: true };
       w[f]('touchstart', ts, o); w[f]('touchmove', tm, o); w[f]('touchend', up, o); w[f]('touchcancel', up, o); if (!v) drag = null; };
     mods.push({
-      m() { st.size(); st.draw(0, .4, null); top = offTop(f); mtop = offTop(mark); mh = mark.offsetHeight || 150; lastX = ''; },
+      m() { st.size(); st.draw(0, .4, null); top = offTop(f); lastX = ''; },
       f(y, vh) {
         const lv = top - y < vh * 2; if (lv !== live) { live = lv; f.classList.toggle('c3m-live', lv); lis(lv); }   // GPU layers and finger listeners only near the screen
         if (top - y > vh + 40) return;
@@ -509,11 +537,9 @@
         if (!drag && Math.abs(vel) > .05) { spin += vel; vel *= .94; more = true; }
         const off = ((y * .35 + spin) % PITCH + PITCH) % PITCH, tx = 'translateX(' + (off - PITCH).toFixed(1) + 'px)';
         if (tx !== lastX) { lastX = tx; cv.style.transform = tx; }
-        const p = Math.round(cl((y + vh - mtop) / (mh * .7)) * 100) / 100;
-        if (p !== lastO) { lastO = p; mark.style.transform = 'translateY(' + ((1 - p) * 55).toFixed(1) + '%)'; mark.classList.toggle('c3m-up', p > .85); }
         return more;
       },
-      r() { mark.style.transform = ''; cv.style.transform = ''; lis(false); }
+      r() { cv.style.transform = ''; lis(false); }
     });
   }
 
