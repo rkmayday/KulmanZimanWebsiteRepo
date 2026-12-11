@@ -769,6 +769,10 @@ cd ~/Downloads && unzip -o ziman-sites-vN.zip && cd ziman-sites-vN && bash deplo
 
 Every recurring problem from the whole log, with the cause and the fix. Check these BEFORE sending anything.
 
+- **Scroll lag on his Mac:** first ask if the Mac is in **Low Power Mode** (it was, Dec 11). Safari caps animations at 30 fps
+  there, so the smooth-scroll glide steps while the system cursor stays smooth. His Mac is a 15" Retina MacBook Pro
+  (2880x1800 shots), so the WebGL backgrounds are GPU-heavy at full size. The Dec 11 lag report is in the v590 notes.
+
 | # | Problem he flags | Cause | Fix / prevention |
 |---|---|---|---|
 | 1 | Pill/circle outlines uneven ("pill outlines are not even") | inset box-shadow rings or fractional borders land between pixels on 1x/1.25x screens | `outline: 1px solid C; outline-offset: -1px`; ui-check check 1 |
