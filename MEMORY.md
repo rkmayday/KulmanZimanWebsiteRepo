@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 11, 2026. Latest shipped: **v596**. Next version: **v597**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 11, 2026. Latest shipped: **v597**. Next version: **v598**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v597 (Dec 11): DNA speeds per Ryder: phone spin x0.2 (SPINK in tools/c3-helix/src/helix.js) and 20% more scroll (hero 188svh, inter 163svh); computer spin x0.65 and 10% more scroll (hero 211vh, inter 144vh). Menu bar: Safari 26's see-through toolbar shows the page above a fixed bar unless the bar has a SOLID background-color, so the stuck nav is solid (#ddddde light, #060b1d dark) and its soft fade is a 40px ::before hanging BELOW it (zs-c3.css, c3p.css).
 
 Contents: 0 Monthly fresh chat · 1 Start here · 2 Ryder · Personal · 3 Business · 4 Brand · 5 Ryder's themes for
 building · 6 Scrolltide · 7 The website · 8 The 21 demos · 9 Ship process · 10 Hard rules · 11 Things Ryder commonly
