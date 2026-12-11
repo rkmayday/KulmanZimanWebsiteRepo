@@ -8,6 +8,7 @@
     const out = [];
     for (const el of document.querySelectorAll('[data-stop-y], [data-stops]')) {
       if (el.__refreshStop) el.__refreshStop();
+      if (el.dataset.nostop != null) continue;   // Joule (Ryder, Dec 11): no stop, people thought the page ended there
       if (el.dataset.stopY) out.push({ y: +el.dataset.stopY, up: !!el.dataset.stopUp });
       if (el.dataset.stops) el.dataset.stops.split(',').forEach(v => out.push({ y: +v, up: true }));
     }

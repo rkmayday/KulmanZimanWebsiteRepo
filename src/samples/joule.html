@@ -197,7 +197,17 @@ main,.jl-foot{position:relative;z-index:3}
 @media (prefers-reduced-motion:reduce){.jl-name.swap span{animation:none}}
 </style>
 <style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
-.jl-stage .jl-ui{will-change:opacity}.stage .copy.jl-copy{will-change:transform,opacity}</style>
+.jl-stage .jl-ui{will-change:opacity}.stage .copy.jl-copy{will-change:transform,opacity}
+/* "Scroll for more" (Ryder, Dec 11: people didn't know they could scroll past the flavors): fades in as the carousel settles,
+   fades out as the page moves on. Computers: under the buttons. Phones: at the end of the 01 / 06 line. */
+.jl-more{position:absolute;left:0;top:calc(100% + 46px);margin:0;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.66);white-space:nowrap;pointer-events:none;
+  opacity:min(calc((var(--p,0) - .62) * 10),calc((.92 - var(--p,0)) * 12))}
+.jl-more i{position:relative;width:9px;height:9px;animation:jlmore 1.4s cubic-bezier(.45,0,.55,1) infinite}
+.jl-more i::after{content:"";position:absolute;inset:0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+@keyframes jlmore{0%,100%{translate:0 -2px}50%{translate:0 3px}}
+@media (max-width:760px){.jl-more{left:auto;right:0;top:0;font-size:10px;letter-spacing:.16em;gap:8px}.jl-more span{display:none}}
+@media (prefers-reduced-motion:reduce){.jl-more i{animation:none}}
+.no-stage .jl-more{display:none}</style>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="jl-ol" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff"/><feComposite in2="o" operator="in"/></filter><filter id="jl-ol-s" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff"/><feComposite in2="o" operator="in"/></filter></svg>
@@ -209,7 +219,7 @@ main,.jl-foot{position:relative;z-index:3}
 </div></header>
 <nav class="drawer" aria-label="Mobile"><a href="{{S:joule}}" aria-current=page>Flavors</a><a href="{{S:joule-shop}}">Shop</a><a href="{{S:joule-lab}}">Flavor Lab</a><a href="{{S:joule-story}}">Our story</a><a href="{{S:joule-club}}">Club</a><a href="{{S:joule-contact}}">Contact</a><a href="{{S:joule-legal}}">Legal</a><a class="btn" href="{{S:joule-shop}}">Shop</a></nav>
 <main>
-<section class="stage jl-stage" data-stop=".78" data-hold=".84" aria-label="Joule flavors">
+<section class="stage jl-stage" data-stop=".78" data-hold=".84" data-nostop aria-label="Joule flavors">
   <div class="pin">
     <h1 class="sr-only">Joule sparkling energy, in six flavors</h1>
     <div class="jl-fb" aria-hidden="true"></div>
@@ -226,6 +236,7 @@ main,.jl-foot{position:relative;z-index:3}
     </div>
     <div class="copy jl-copy">
       <p class="jl-kick"><b data-fl="num">01</b> / 06 · Sparkling energy</p>
+      <p class="jl-more" aria-hidden="true">Scroll<span> for more</span><i></i></p>
       <h2 class="jl-title" data-fl="name">Dragon Fruit</h2>
       <p class="lede" data-fl="note">Pink pitaya and wild strawberry. Juicy, a little tart, gone too fast.</p>
       <ul class="jl-chips"><li><b>120 mg</b> caffeine</li><li><b>2 g</b> sugar</li><li><b>63 kJ</b> a can</li></ul>
