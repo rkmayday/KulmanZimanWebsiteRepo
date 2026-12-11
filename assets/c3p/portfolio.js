@@ -62,12 +62,18 @@ void main() {
 #ifdef PF_PHONE
   float ed = (sqrt(md2) - f1) * .5;          // phones: the cheap seam (F2 - F1)
 #else
-  float ed = 8.;                             // desktop: the true distance to the pane's edge, for crisp even seams
-  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-    vec2 g = mg + vec2(float(i), float(j));
-    vec2 r = g + seedAt(n + g) - f;
-    vec2 dr = r - mr;
-    if (dot(dr, dr) > 1e-5) ed = min(ed, dot(.5 * (mr + r), normalize(dr)));
+  // desktop: the true distance to the pane's edge, for crisp even seams. (F2 - F1) / 2 is never more than it, so where
+  // that cheap value is .2 or more the exact pass is skipped (seam and bevel are both 0 there): pane interiors branch together
+  float ed = (sqrt(md2) - f1) * .5;
+  if (ed < .2) {
+    ed = 8.;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec2 g = mg + vec2(float(i), float(j));
+      vec2 r = g + seedAt(n + g) - f;
+      vec2 dr = r - mr;
+      float l2 = dot(dr, dr);
+      if (l2 > 1e-5) ed = min(ed, dot(.5 * (mr + r), dr) * inversesqrt(l2));
+    }
   }
 #endif
   vec2 id = n + mg;
@@ -76,7 +82,7 @@ void main() {
   // the pane: graphite navy, a touch lighter toward its upper left, a soft bevel inside its edges
   vec3 col = mix(PANE0, PANE1, c3_hash(id + 11.7));
   col *= 1. + .06 * clamp(dot(-mr, vec2(-.6, .8)), -1., 1.);
-  col += DEEP * .09 * exp(-ed * 14.);
+  col += DEEP * .09 * max(exp(-ed * 14.) - .061, 0.);   // reaches 0 at ed = .2, so the desktop shortcut below .2 leaves no step
 
   float k = 1. - .82 * guardAt(css);         // under words the light steps back
   vec2 Lc = (u_L - vec2(0., u_par)) / u_cell;
@@ -138,6 +144,22 @@ void main() {
     }
     if (hovered) { const i = lit.findIndex(o => o.el === hovered.el); if (i >= 0) hovered = lit[i]; }
     reelFrame(true);
+    snapRings();
+  }
+
+  // ---------- the arrow circles in the client rows sit on whole pixels (the 5fr / 7fr columns put them on fractions,
+  // which smears the circle and its arrow by a pixel). Their own and their row's transforms are left out ----------
+  const rings = $$('.pf-cmade i');
+  function snapRings() {
+    const d = W.devicePixelRatio || 1, k = Number.isInteger(d) ? 1 : d;   // whole CSS px on 1x / 2x / 3x screens, whole device px on 1.25x, 1.5x
+    rings.forEach(e => { e.style.left = e.style.top = ''; });   // a relative offset, not a transform: the browser snaps that like layout
+    rings.forEach(e => {
+      const r = e.getBoundingClientRect(); let x = r.left + scrollX, y = r.top + scrollY;
+      for (const el of [e, e.closest('.pf-crow')]) { const t = el && getComputedStyle(el).transform;
+        if (t && t !== 'none' && W.DOMMatrixReadOnly) { const m = new DOMMatrixReadOnly(t); x -= m.m41; y -= m.m42; } }
+      const dx = Math.round(x * k) / k - x, dy = Math.round(y * k) / k - y;
+      if (Math.abs(dx) > .001 || Math.abs(dy) > .001) { e.style.left = dx.toFixed(3) + 'px'; e.style.top = dy.toFixed(3) + 'px'; }
+    });
   }
 
   // ---------- the reel (desktop): the track slides sideways while the section is pinned ----------
@@ -199,8 +221,13 @@ void main() {
   const placePill = () => { if (!pill || !cur) return;
     pill.style.setProperty('--px', cur.offsetLeft + 'px'); pill.style.setProperty('--py', cur.offsetTop + 'px');
     pill.style.setProperty('--pw', cur.offsetWidth + 'px'); pill.style.setProperty('--ph', cur.offsetHeight + 'px'); };
+  // a package's lead demo goes full width: its picture then asks for a bigger file (the browser picks again from srcset)
+  const sizeImg = (c, wide) => { const img = $('.pf-shot img', c); if (!img || !img.dataset.wideSizes) return;
+    if (!img.dataset.sizes) img.dataset.sizes = img.sizes;
+    const want = wide ? img.dataset.wideSizes : img.dataset.sizes; if (img.sizes !== want) img.sizes = want; };
   const apply = pk => { let k = 0;
-    cards.forEach(c => { const on = pk === 'all' || c.dataset.pk === pk; c.hidden = !on; c.classList.toggle('pf-wide', on && pk !== 'all' && k === 0); if (on) c.style.setProperty('--k', Math.min(k++, 9)); }); };
+    cards.forEach(c => { const on = pk === 'all' || c.dataset.pk === pk, wide = on && pk !== 'all' && k === 0; c.hidden = !on; c.classList.toggle('pf-wide', wide); sizeImg(c, wide);
+      if (on) c.style.setProperty('--k', Math.min(k++, 9)); }); };
   const pick = (t, focus) => {
     if (focus) t.focus();
     if (t === cur) return;
@@ -241,25 +268,31 @@ void main() {
   if (FINE) $$('.pf-cmade').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
     c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }));
 
+  // ---------- the "In progress" pulse rests while its row is off screen ----------
+  const prog = $$('.pf-cprog').map(e => e.closest('.pf-crow')).filter(Boolean);
+  if (W.IntersectionObserver) { const vo = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('pf-vis', en.isIntersecting)));
+    prog.forEach(r => vo.observe(r)); }
+  else prog.forEach(r => r.classList.add('pf-vis'));
+
   // ---------- the background ----------
   if (!W.C3BG) return;
   const PHONE = C3BG.phone;
-  const guardBuf = new Float32Array(24);
+  const guardBuf = new Float32Array(24), pulseBuf = new Float32Array(3), Lbuf = new Float32Array(2);
   let L = null, lint = 0, kL = 2, spd = 1, phase = 0, curT = null, last = null;
   const cellOf = s => PHONE ? Math.sqrt(s.w * s.h / 5.5) : Math.min(420, Math.max(240, Math.sqrt(s.w * s.h / 12)));
   const kOf = (w, h, cell) => 2 / Math.max(1, Math.pow(Math.sqrt(w * h) / cell * .7, 2));
 
   const bg = C3BG.start({
     frag: (PHONE ? '#define PF_PHONE 1\n' : '') + FRAG,
-    uniforms: { u_L: [0, 0], u_lint: 0, u_kL: 2, u_phase: 0, u_cell: 300, u_par: 0, u_tide: 0, u_pulse: [0, 0, 0], u_guard: guardBuf },
-    dprCap: 2, phoneDprCap: 1.5, phoneFps: 30, fadeMs: 600, pointerEase: .25, scrollEase: .3,
+    uniforms: { u_L: Lbuf, u_lint: 0, u_kL: 2, u_phase: 0, u_cell: 300, u_par: 0, u_tide: 0, u_pulse: pulseBuf, u_guard: guardBuf },
+    dprCap: 2, phoneDprCap: 1.5, fps: 60, phoneFps: 30, fadeMs: 600, pointerEase: .25, scrollEase: .3,
     onFrame(s) {
       const U = bg.uniforms, cell = cellOf(s), sy = s.scroll, dt = s.dt;
       U.u_cell = cell;
       U.u_par = PHONE ? 0 : sy * .12;
       U.u_tide = sy * .004;
       if (RM) {   // one still frame: still panes, a soft light top left
-        U.u_L = [s.w * .2, s.h * .8]; U.u_lint = .4; U.u_kL = 1.4; U.u_phase = 0; U.u_pulse = [0, 0, 0]; guardBuf.fill(-1e4); U.u_guard = guardBuf;
+        Lbuf[0] = s.w * .2; Lbuf[1] = s.h * .8; U.u_lint = .4; U.u_kL = 1.4; U.u_phase = 0; pulseBuf.fill(0); guardBuf.fill(-1e4);
         return false;
       }
       // where the light goes: the hovered project, else the reel while it is pinned, else the project nearest the middle
@@ -280,7 +313,7 @@ void main() {
       if (best) { curT = best; tx = best.x + best.w / 2; ty = best.y - sy + best.h / 2; tw = best.w; th = best.h; last = [tx, ty, tw, th]; }
       else if (last) [tx, ty, tw, th] = last;   // nothing on screen: the light stays where it was, dimmer
       ty = s.h - ty;   // y up
-      if (!L) L = [tx, ty];
+      if (!L) { L = Lbuf; L[0] = tx; L[1] = ty; }
       const e = 1 - Math.exp(-dt / .15);
       L[0] += (tx - L[0]) * e; L[1] += (ty - L[1]) * e;
       kL += (kOf(tw, th, cell) - kL) * (1 - Math.exp(-dt / .3));
@@ -295,13 +328,13 @@ void main() {
       // a client coming in: its panes brighten over .5 s, then fade
       let pz = 0;
       if (pulseAt >= 0) { const a = (s.now - pulseAt) / 1000; pz = a < .5 ? a / .5 : Math.exp(-(a - .5) / .9); if (a > 5) pulseAt = -1; }
-      U.u_pulse = [pulseP[0], s.h - (pulseP[1] - sy), pz];
+      pulseBuf[0] = pulseP[0]; pulseBuf[1] = s.h - (pulseP[1] - sy); pulseBuf[2] = pz;
       // the text blocks on screen (up to six), as rects in shader px
       let g = 0;
       for (const o of guards) { const top = o.y - sy; if (top > s.h || top + o.h < 0 || g > 5) continue;
         guardBuf[g * 4] = o.x; guardBuf[g * 4 + 1] = s.h - (top + o.h); guardBuf[g * 4 + 2] = o.x + o.w; guardBuf[g * 4 + 3] = s.h - top; g++; }
       for (; g < 6; g++) { guardBuf[g * 4] = guardBuf[g * 4 + 1] = -1e4; guardBuf[g * 4 + 2] = guardBuf[g * 4 + 3] = -1e4 + 1; }
-      U.u_L = L; U.u_lint = lint; U.u_kL = kL; U.u_phase = phase; U.u_guard = guardBuf;
+      U.u_lint = lint; U.u_kL = kL; U.u_phase = phase;   // u_L, u_pulse and u_guard are the buffers above, written in place
       return false;
     }
   });
