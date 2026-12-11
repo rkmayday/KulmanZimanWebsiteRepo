@@ -24,6 +24,9 @@
     { n: 'Premium', pg: '4–7 pages', price: 994, url: 'https://whop.com/checkout/plan_kayas42uF3j2w/' }
   ];
   const FEATURED = 2;
+  // the plan glow's strength at rest / over a card. Lower than the spec's .55 / .70 (and the deep spot .40 -> .30) so the
+  // ink text sitting straight on the glass keeps 4.5:1 even where the glows overlap
+  const G0 = .45, G1 = .58;
   const planFor = n => n === 1 ? 0 : n <= 3 ? 1 : 2;
   // a label that changes with the plan never pops: the new words fade up into place (.3s). `translate` (not transform),
   // so a button's own hover lift is left alone
@@ -32,7 +35,7 @@
   const FRAG = `
 #include <c3p-noise>
 uniform vec2 u_c1;     // the plan glow's centre, CSS px (y up), steered from JS
-uniform float u_gain;  // the plan glow's strength (.55 at rest, .70 over a card)
+uniform float u_gain;  // the plan glow's strength (G0 at rest, G1 over a card)
 uniform float u_rib;   // rib width, CSS px (fixed per device)
 const vec3 GROUND = vec3(.867, .867, .871);   // #ddddde
 const vec3 ACC = vec3(.165, .310, .769);      // #2a4fc4
@@ -44,7 +47,7 @@ float gs(vec2 p, vec2 c, float k){ vec2 d = p - c; return exp(-dot(d, d) * k); }
 vec3 field(vec2 p, vec2 c1, vec2 c2, vec2 c3, vec2 c4){
   vec3 col = GROUND;
   col = mix(col, ACC, u_gain * gs(p, c1, 3.5));
-  col = mix(col, DEEP, .40 * gs(p, c2, 5.));
+  col = mix(col, DEEP, .30 * gs(p, c2, 5.));
   col = mix(col, INK, .18 * gs(p, c3, 6.));
   col = mix(col, vec3(1.), .35 * gs(p, c4, 4.));
   return col;
@@ -214,12 +217,12 @@ void main(){
     // rib width in CSS px, fixed per device: about 34 ribs across a 1440 screen, about 16 across a phone
     const rib = PHONE ? Math.max(20, Math.min(30, W0 / 16)) : Math.max(34, Math.min(60, W0 / 34));
     const c1 = [0, 0], T = [0, 0];
-    let gain = .55, gainT = .55;
+    let gain = G0, gainT = G0;
     // the first rest spot is worked out here, before the background starts (never inside its frame)
     restTarget(innerWidth, innerHeight); c1[0] = T[0]; c1[1] = T[1];
     const bg = C3BG.start({
       frag: FRAG,
-      uniforms: { u_c1: c1, u_gain: .55, u_rib: rib },
+      uniforms: { u_c1: c1, u_gain: G0, u_rib: rib },
       dprCap: 2, phoneDprCap: 1.5, phoneFps: 30, fadeMs: 600,
       onFrame(s) {
         let tx = T[0], ty = T[1];
@@ -260,7 +263,8 @@ void main(){
       }
       if (kind === 'printer') return [b.left + b.width / 2, Math.max(b.top + 80, Math.min(b.bottom - 80, innerHeight * .5))];
       if (kind === 'cta') { const hd = $('.c3p-head', a), hb = hd ? hd.getBoundingClientRect() : b; return [b.left + b.width / 2, hb.top + hb.height * .3]; }   // the headline, never the footer line
-      if (kind === 'tools' || kind === 'review') return [b.left + b.width / 2, Math.max(b.top, Math.min(b.bottom, innerHeight * .5))];
+      if (kind === 'tools') return [b.left + b.width / 2, Math.max(b.top + Math.min(b.height * .35, 220), Math.min(b.bottom, innerHeight * .5))];   // in among the cards, off the lede above
+      if (kind === 'review') return [b.left + b.width / 2, Math.max(b.top, Math.min(b.bottom, innerHeight * .5))];
       return [b.left + b.width / 2, b.top + b.height / 2];
     }
     aim = () => {
@@ -279,8 +283,8 @@ void main(){
     // hovering a card brightens the light and (plan cards) brings it over that card (computers)
     if (FINE && !RM) {
       $$('.pr-pks .zh-pk, .c3-care, .pr-tool, .pr-steps li, .pr-q').forEach(c => {
-        c.addEventListener('pointerenter', () => { gainT = .70; if (c.classList.contains('zh-pk')) hotCard = c; want(); bg.invalidate(); });
-        c.addEventListener('pointerleave', () => { gainT = .55; if (hotCard === c) hotCard = null; want(); bg.invalidate(); });
+        c.addEventListener('pointerenter', () => { gainT = G1; if (c.classList.contains('zh-pk')) hotCard = c; want(); bg.invalidate(); });
+        c.addEventListener('pointerleave', () => { gainT = G0; if (hotCard === c) hotCard = null; want(); bg.invalidate(); });
       });
     }
   });

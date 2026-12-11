@@ -19,9 +19,12 @@ body.c3p.pr footer.zf { z-index: auto; }
 /* text straight on the glass sits over the moving cobalt light: full-strength ink here (the /concept greys are for its
    plain #ddddde and drop under 4.5:1 where the glow peaks). No text-shadow haze: crisp letters. The white panes and cards
    keep their own tokens (c3p.css) */
-body.c3p.pr .c3p-main { --c3p-lab: rgba(10, 20, 51, .88); --c3p-ink2: rgba(10, 20, 51, .9); --c3-lab: rgba(10, 20, 51, .88); --c3-ink2: rgba(10, 20, 51, .9); }
+body.c3p.pr .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .9); --c3-lab: #0a1433; --c3-ink2: rgba(10, 20, 51, .9); }
 .pr .c3p-main .c3p-lede { color: #0a1433; }
 body.c3.pr .c3-guar .zh-guar { color: #0a1433; }
+/* the three guarantees are small mono words: each sits on its own frosted pill so the glow never runs behind the letters */
+body.c3.pr .c3-guar .zh-guar span { padding: 10px 16px 9px 14px; border-radius: 999px; background: rgba(255, 255, 255, .78); box-shadow: var(--pr-hair); }
+html.c3m body.c3.pr .c3-guar .zh-guar span { background: rgba(255, 255, 255, .78); }
 /* the end of the glass eases into the grey footer (no hard line where the light stops) */
 body.c3p.pr .c3p-main::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(110px, 18vh, 200px); background: linear-gradient(rgba(221, 221, 222, 0), #ddddde 92%); pointer-events: none; }
 /* labels that change with the plan (slider, receipt) cross-fade in (pricing.js) */
@@ -85,7 +88,7 @@ body.c3.pr .zh-pk.pr-is::after { opacity: 1; }
 .zh-pk.pr-is .pr-fit:not(:empty) { height: 14px; margin-top: 12px; opacity: 1; }
 body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 @media (hover: hover) { body.c3.pr .c3-care:hover { background: #fff; } }
-.pr-fine { max-width: 76ch; margin: 26px auto 0; text-align: center; color: #12235a; font-size: 14.5px; line-height: 1.55; }
+.pr-fine { max-width: 76ch; margin: 26px auto 0; text-align: center; color: #0a1433; font-size: 14.5px; line-height: 1.55; }
 
 /* ---------------- what's in the price: the receipt printer ---------------- */
 .pr-rc { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
