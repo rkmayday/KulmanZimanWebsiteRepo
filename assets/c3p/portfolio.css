@@ -133,7 +133,7 @@ html:not(.pf-js) .pf-slide { width: min(70vw, 900px); scroll-snap-align: center;
 .pf-tab span { font: 500 11px/1.2 var(--c3-mono); letter-spacing: .05em !important; text-transform: uppercase; color: inherit; opacity: .78; }
 .pf-tab[aria-selected="true"] { color: #0a1433; }
 html:not(.pf-js) .pf-tab[aria-selected="true"], .pf-tabs:not(.pf-ready) .pf-tab[aria-selected="true"] { background: #fff; }
-@media (hover: hover) and (pointer: fine) { .pf-tab:not([aria-selected="true"]):hover { color: #fff; } }
+@media (hover: hover) and (pointer: fine) { .pf-tab:not([aria-selected="true"]):hover { color: #fff; } .pf-tab[aria-selected="true"]:hover { color: #2a4fc4; } }
 .pf-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 .pf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); transition: opacity .25s ease, transform .3s var(--pf-ease); }

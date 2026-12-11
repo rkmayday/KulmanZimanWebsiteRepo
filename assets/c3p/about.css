@@ -74,11 +74,11 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   background: rgba(8, 15, 40, .9); outline: 1px solid rgba(159, 180, 255, .22); outline-offset: -1px; max-width: 460px; }
 .ab-mail a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-size: 17px; overflow-wrap: anywhere; transition: color .25s; }
 .ab-copy { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: 500 14px/1 var(--c3-sans);
-  color: #0a1433; background: #fff; transition: background-color .25s, transform .35s var(--c3p-ease); }
+  color: #0a1433; background: #fff; transition: background-color .3s, transform .35s var(--c3p-ease), box-shadow .35s; }
 .ab-copy span, .ab-send span { display: inline-block; transition: opacity .15s ease; }
 @media (hover: hover) and (pointer: fine) {
   .ab-mail a:hover { color: var(--ab-ice); }
-  .ab-copy:hover { background: #e8ecf5; }
+  .ab-copy:hover { background: #dde4f6; transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .8); }
 }
 
 .ab-brief { position: relative; display: grid; gap: 16px; padding: clamp(24px, 2.8vw, 36px); border-radius: 26px;

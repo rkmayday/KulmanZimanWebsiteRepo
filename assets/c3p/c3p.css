@@ -53,7 +53,7 @@ body.c3p-dark ::selection { background: rgba(42, 79, 196, .55); color: #fff; }
 body.c3p .nav::before { -webkit-mask-image: none; mask-image: none; background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%); }
 html.c3-root body.c3p.menu-open .nav.nav { transition: background-color .3s; }
 body.c3p.menu-open .nav::before { transition: opacity .3s; }
-body.c3p .nav ul a { transition: color .3s; }
+body.c3p .nav ul a { transition: color .3s, opacity .3s; }
 body.c3p .nav .brand, body.c3p .zf-brand { transition: opacity .25s, background-color .3s; }
 body.c3p .nav .btn.top-cta { transition: background-color .3s, color .3s, box-shadow .35s; }
 body.c3p .gear, body.c3p .burger { transition: background-color .3s, color .3s; }
@@ -184,4 +184,21 @@ body.c3p .c3p-rv.rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   body.c3p .c3p-rv.rv { opacity: 1; transform: none; transition: none; }
   .c3p-card { transition: none; }
+}
+
+/* ---------- every box reacts on hover (Ryder, Dec 11: "all the boxes on pricing and all over the site should be a little
+   interactive... just have it do a tiny something"). A 3px lift (the `translate` property, so it never fights the reveal's
+   transform) and a firmer edge, .4s. Reduced motion: the edge only, no lift. ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body.c3p :is(.pr-inn > div, .pr-steps > li, .pr-note, .pf-note, .af-steps > li) { transition: translate .4s var(--c3p-ease), box-shadow .4s, background-color .4s; }
+  body.c3p :is(.pr-inn > div, .pr-steps > li, .pr-note, .pf-note, .af-steps > li).c3p-rv.rv {
+    transition: opacity .8s var(--c3p-ease), transform .9s var(--c3p-ease), translate .4s var(--c3p-ease), box-shadow .4s, background-color .4s;
+    transition-delay: var(--dl, 0s), var(--dl, 0s), 0s, 0s, 0s; }
+  body.c3p :is(.pr-inn > div, .pr-steps > li, .pr-note):hover { box-shadow: 0 0 0 1px rgba(10, 20, 51, .17), var(--c3-shadow); }
+  body.c3p .pr-note:hover { background-color: rgba(255, 255, 255, .86); }
+  body.c3p .pf-note:hover { box-shadow: 0 0 0 1px rgba(159, 180, 255, .42); }
+  body.c3p .af-steps > li:hover { box-shadow: inset 0 0 0 1px #3f63d6; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.c3p :is(.pr-inn > div, .pr-steps > li, .pr-note, .pf-note, .af-steps > li):hover { translate: 0 -3px; }
 }

@@ -112,7 +112,10 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-steps p { margin: 0; font-size: 16px; line-height: 1.5; }
 .pr-when { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 500 12px/1.3 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: #0a1433; }
 .pr-when::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: #2a4fc4; }
-@media (hover: hover) and (pointer: fine) { .pr-steps li.in:hover { transform: translateY(-4px); } }
+@media (hover: hover) and (pointer: fine) {
+  .pr-q { transition: box-shadow .4s; }
+  .pr-q:hover { box-shadow: 0 0 0 1px rgba(10, 20, 51, .17), 0 2px 4px rgba(10, 20, 51, .05), 0 40px 80px -40px rgba(10, 20, 51, .55); }
+}
 .pr-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); margin-top: clamp(14px, 1.6vw, 22px); }
 .pr-note { margin: 0; padding: 18px 22px; border-radius: 18px; background: rgba(255, 255, 255, .62); box-shadow: var(--pr-hair); color: rgba(10, 20, 51, .86); font-size: 15.5px; line-height: 1.5; }
 .pr-note b { color: #0a1433; font-weight: 500; }

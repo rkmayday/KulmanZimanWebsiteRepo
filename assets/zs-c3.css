@@ -260,6 +260,9 @@ body.c3 .nav .brand:hover, body.c3 .zf-brand:hover { filter: none; opacity: .72;
 body.c3 .nav ul a { color: var(--c3-ink2); font: 500 14.5px/1 var(--c3-sans); padding: 10px 13px; }
 body.c3 .nav ul a[aria-current=page] { color: var(--c3-ink); }
 @media (hover: hover) { body.c3 .nav ul a:hover { color: var(--c3-ink); } }
+body.c3 .nav ul a { transition: color .3s, opacity .3s; }
+/* the page you are on reacts too (Ryder, Dec 11: every button reacts on hover): it fades a touch */
+@media (hover: hover) and (pointer: fine) { body.c3 .nav ul a[aria-current=page]:hover { opacity: .62; } }
 body.c3 .nav .btn.top-cta { height: 42px; padding: 0 20px; background: #0a1433; color: #fff; font: 500 14.5px/1 var(--c3-sans); box-shadow: none; }
 @media (hover: hover) { body.c3 .nav .btn.top-cta:hover { background: #12235a; transform: none; box-shadow: 0 10px 22px -12px rgba(10, 20, 51, .7); } }
 body.c3 .gear, body.c3 .burger, body.c3 .setp-x, body.c3 .stp-x {

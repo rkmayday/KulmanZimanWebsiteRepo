@@ -101,6 +101,7 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
 /* no matches: quieter by colour, not opacity (about 6:1 on the console pane, still readable) */
 .hp-cat.is-zero, .hp-cat.is-zero .hp-cc { color: #4a5478; }
 .hp-cat[aria-pressed="true"] { background-color: #0a1433; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .hp-cat[aria-pressed="true"]:hover { background-color: #1d3a8f; } }
 .hp-cat[aria-pressed="true"] .hp-cc { color: rgba(255, 255, 255, .78); }
 .hp-cat:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
