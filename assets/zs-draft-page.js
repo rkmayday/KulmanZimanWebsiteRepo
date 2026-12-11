@@ -23,14 +23,55 @@ document.addEventListener('DOMContentLoaded', () => {
     let x = 0, y = 0, toneAt = 0, toneT = 0, dk = null, rnd = false;
     // over a round button (settings, menu, close...) the cursor stays a small dot, no ring: a second ring off-centre around a centred icon looked wrong (Ryder, Dec 9)
     const round = el => { if (!el) return null; const r = el.getBoundingClientRect(); if (r.width > 72 || Math.abs(r.width - r.height) > 2) return null; const br = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return br >= r.width / 2 - 1 ? el : null; };
-    const lum = c => { const m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return null; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
-    // the background under the pointer, looked up at most every 90 ms (and after a scroll); the class only changes when it flips
+    const rgb = c => { const m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return null; return [+m[0], +m[1], +m[2]]; };
+    const lum = c => c && (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;
+    // Dec 11 (Ryder: "make it directly inverted color of whatever its hovering over"): the dot and ring are drawn here, in the
+    // inverse of the colour under the pointer, and handed to the SYSTEM cursor (still never drawn by the page, never blended).
+    // A picture under the pointer is sampled at that spot; anything else gives its background colour.
+    const pick = document.createElement('canvas'); pick.width = pick.height = 1; let pctx = null;
+    const imgAt = el => { try { if (!(el instanceof HTMLImageElement) || !el.complete || !el.naturalWidth) return null;
+      const r = el.getBoundingClientRect(); if (!r.width || !r.height) return null;
+      const fit = getComputedStyle(el).objectFit, nw = el.naturalWidth, nh = el.naturalHeight;
+      let k = (fit === 'cover' ? Math.max : fit === 'contain' ? Math.min : null);
+      let sx, sy;
+      if (k) { k = k(r.width / nw, r.height / nh); sx = (x - r.left - (r.width - nw * k) / 2) / k; sy = (y - r.top - (r.height - nh * k) / 2) / k; }
+      else { sx = (x - r.left) / r.width * nw; sy = (y - r.top) / r.height * nh; }
+      if (sx < 0 || sy < 0 || sx >= nw || sy >= nh) return null;
+      pctx = pctx || pick.getContext('2d', { willReadFrequently: true });
+      pctx.clearRect(0, 0, 1, 1); pctx.drawImage(el, sx, sy, 1, 1, 0, 0, 1, 1);
+      const d = pctx.getImageData(0, 0, 1, 1).data; return d[3] > 128 ? [d[0], d[1], d[2]] : null; } catch (e) { return null; } };
+    const made = new Map();
+    const draw = (col, s, ring) => { const n = (ring ? 22 : 12) * s, c = document.createElement('canvas'); c.width = c.height = n;
+      const g = c.getContext('2d'); g.beginPath(); g.arc(n / 2, n / 2, (ring ? 8.9 : 5.5) * s, 0, Math.PI * 2);
+      if (ring) { g.lineWidth = 1.7 * s; g.strokeStyle = col; g.stroke(); } else { g.fillStyle = col; g.fill(); } return c.toDataURL('image/png'); };
+    const paint = c => {   // c: the colour under the pointer
+      let v = c ? c.map(n => 255 - n) : [255, 255, 255];
+      // a mid grey inverts to the same grey: then the plain dark or light dot, so it never disappears
+      if (c && Math.abs(lum(v) - lum(c)) < .3) v = lum(c) > .5 ? [29, 29, 31] : [255, 255, 255];
+      v = v.map(n => Math.min(255, Math.round(n / 8) * 8));
+      const key = v.join();
+      if (key === cur) return; cur = key;
+      let m = made.get(key);
+      if (!m) { const col = 'rgb(' + key + ')';
+        m = { dot: '-webkit-image-set(url(' + draw(col, 1, 0) + ') 1x,url(' + draw(col, 2, 0) + ') 2x) 6 6,auto',
+              ring: '-webkit-image-set(url(' + draw(col, 1, 1) + ') 1x,url(' + draw(col, 2, 1) + ') 2x) 11 11,pointer' };
+        made.set(key, m); }
+      const st = html.style;
+      st.setProperty('--zc-dot-w', m.dot); st.setProperty('--zc-dot-d', m.dot); st.setProperty('--zc-ring-w', m.ring); st.setProperty('--zc-ring-d', m.ring); };
+    let cur = '';
+    // the colour under the pointer, looked up at most every 90 ms (and after a scroll)
     const tone = () => { toneT = 0; toneAt = performance.now();
-      let el = document.elementFromPoint(x, y), L = null;
-      for (; el && L === null; el = el.parentElement) L = lum(getComputedStyle(el).backgroundColor);
-      if (L === null) L = lum(getComputedStyle(document.body).backgroundColor) ?? 0;
-      const v = L > .5; if (v !== dk) { dk = v; html.classList.toggle('zc-dk', v); } };
-    dk = (lum(getComputedStyle(document.body).backgroundColor) ?? 0) > .5; html.classList.toggle('zc-dk', dk);   // the page's own background until the pointer moves
+      const top = document.elementFromPoint(x, y); let el = top, c = imgAt(top);
+      for (; el && !c; el = el.parentElement) c = rgb(getComputedStyle(el).backgroundColor);
+      if (!c) c = pageBg();
+      const v = !!c && lum(c) > .5; if (v !== dk) { dk = v; html.classList.toggle('zc-dk', v); }
+      paint(c); };
+    // the page's own background until the pointer moves (the new pages keep it on <html>, their body is see-through: reading
+    // only the body gave a white dot on the light pages, invisible on the grey until the mouse moved, Dec 11 "the custom
+    // cursor keeps just not showing when i click onto another page")
+    const pageBg = () => rgb(getComputedStyle(document.body).backgroundColor) || rgb(getComputedStyle(html).backgroundColor);
+    dk = (lum(pageBg()) ?? 0) > .5; html.classList.toggle('zc-dk', dk);
+    paint(pageBg());
     const toneSoon = () => { if (toneT) return; const w = 90 - (performance.now() - toneAt); if (w <= 0) tone(); else toneT = setTimeout(tone, w); };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !set.cursor) return; x = e.clientX; y = e.clientY; toneSoon(); }, { passive: true });
     addEventListener('scroll', () => { if (set.cursor) toneSoon(); }, { passive: true });

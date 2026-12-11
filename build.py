@@ -361,12 +361,21 @@ def lock_sides(html):
     return html.replace("</head>", SIDE_LOCK + "</head>", 1) if "</head>" in html else html + SIDE_LOCK   # the preview's main page has no <head> of its own
 
 
+# the custom cursor from the very first paint (Dec 11, Ryder: "the custom cursor keeps just not showing when i click onto
+# another page"): its class is set here, before the page draws, dark on the light pages and white on the dark ones;
+# zs-draft-page.js then takes over (the inverse of the colour under the pointer)
+CUR_EARLY = ("<script>try{var s=JSON.parse(localStorage.getItem('zs-settings')||'{}'),h=document.documentElement;"
+             "if((!s.cursorPicked2||s.cursor!==false)&&matchMedia('(hover: hover) and (pointer: fine)').matches){h.classList.add('zc');"
+             "if(/(^|\\s)c3p?-root(\\s|$)/.test(h.className)&&!/c3p-dark-root/.test(h.className))h.classList.add('zc-dk')}}catch(e){}</script>")
+
+
 def lock_vh(html):
     html = lock_sides(html)
     if "--vh'" in html:
         return html
+    early = VH_LOCK + (CUR_EARLY if "zs-draft-page.js" in html else "")
     m = re.search(r'<meta name="viewport"[^>]*>', html)
-    return html[:m.end()] + "\n" + VH_LOCK + html[m.end():] if m else html.replace("<head>", "<head>\n" + VH_LOCK, 1)
+    return html[:m.end()] + "\n" + early + html[m.end():] if m else html.replace("<head>", "<head>\n" + early, 1)
 
 
 def head_tags(meta):
