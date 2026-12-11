@@ -91,61 +91,14 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-fine { max-width: 76ch; margin: 26px auto 0; text-align: center; color: #0a1433; font-size: 14.5px; line-height: 1.55; }
 
 /* ---------------- what's in the price: the receipt printer ---------------- */
-.pr-rc { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
-.pr-rc-side { position: sticky; top: calc(var(--c3p-navh) + 48px); display: grid; gap: 20px; align-content: start; }
-.pr-rc-side .c3p-lede { max-width: 38ch; }
-.pr-seg { position: relative; display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: start; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .72); box-shadow: var(--pr-hair); --k: 1; }
-.pr-seg-k { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: #0a1433; box-shadow: 0 8px 18px -10px rgba(10, 20, 51, .8); transform: translateX(calc(var(--k) * 100%)); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-.pr-seg button { position: relative; z-index: 1; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: rgba(10, 20, 51, .86); font: 500 15px/1 var(--c3-sans); cursor: pointer; transition: color .3s; }
-.pr-seg button[aria-pressed=true] { color: #fff; }
-@media (hover: hover) { .pr-seg button[aria-pressed=false]:hover { color: #0a1433; } }
-.pr-rc-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-.pr-tear { border: 0; background: transparent; cursor: pointer; }
-.pr-rc-note { margin: 0; font: 500 12px/1.4 var(--c3-mono); letter-spacing: .05em !important; color: #12235a; }
-.pr-printer { position: relative; width: min(420px, 100%); justify-self: center; padding-bottom: 40px; }
-/* the printer head: a slim porcelain slot in the page's own language (a white pane with the cards' hairline and soft
-   shadow, mono labels, a recessed groove the paper feeds from). Printing: the label cross-fades to PRINTING and a thin
-   cobalt line runs along the groove; both ease in and out (the line pauses where it is while it fades, never jumps) */
-.pr-ph { position: relative; z-index: 3; height: 62px; margin-inline: 15px; border-radius: 20px 20px 14px 14px; display: flex; align-items: center; gap: 12px; padding: 0 20px 16px;
-  background: #fff; box-shadow: var(--pr-hair), 0 2px 4px rgba(10, 20, 51, .04), 0 26px 44px -30px rgba(10, 20, 51, .42); }
-.pr-brand { font: 500 12px/1 var(--c3-mono); letter-spacing: .12em !important; color: #0a1433; }
-.pr-st { margin-left: auto; display: grid; font: 500 11px/1 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; color: rgba(18, 35, 90, .72); }
-.pr-st span { grid-area: 1 / 1; text-align: right; transition: opacity .35s ease, translate .35s ease; }
-.pr-st .pr-st-b { opacity: 0; translate: 0 4px; color: #2a4fc4; }
-.pr-printer.busy .pr-st .pr-st-r { opacity: 0; translate: 0 -4px; }
-.pr-printer.busy .pr-st .pr-st-b { opacity: 1; translate: 0 0; }
-.pr-slot { position: absolute; left: 14px; right: 14px; bottom: 12px; height: 5px; border-radius: 3px; overflow: hidden; background: #e4e5ea; box-shadow: inset 0 1px 2px rgba(10, 20, 51, .2), 0 1px 0 #fff; }
-.pr-slot::after { content: ""; position: absolute; left: 0; top: 2px; height: 1px; width: 26%; border-radius: 1px; background: #2a4fc4; opacity: 0; transition: opacity .35s ease;
-  animation: prScan 1.1s cubic-bezier(.45, 0, .55, 1) infinite alternate paused; }
-.pr-printer.busy .pr-slot::after { opacity: .9; animation-play-state: running; }
-@keyframes prScan { to { transform: translateX(285%); } }
-.pr-feed { position: relative; z-index: 2; margin: -17px auto 0; width: calc(100% - 66px); height: var(--fh, 0px); overflow: hidden; padding-bottom: 10px; }
-.pr-paper { position: relative; user-select: none; -webkit-user-select: none; padding: 26px 20px 30px; background: #fff; color: #0a1433; font: 500 12.5px/1.6 var(--c3-mono);
-  box-shadow: 0 18px 30px -22px rgba(10, 20, 51, .55);
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / 12px 6px repeat-x;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / 12px 6px repeat-x; }
-.pr-paper.grab { touch-action: none; cursor: grab; }
-.pr-paper.grab:active { cursor: grabbing; }
-.pr-paper.fall { animation: prFall .9s cubic-bezier(.5, 0, .75, 0) forwards; }
-@keyframes prFall { to { transform: translate(40px, 520px) rotate(14deg); opacity: 0; } }
-.pr-paper .rl { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.pr-paper .rl span:first-child { min-width: 0; }
-.pr-paper .rl span:last-child:not(:first-child) { flex: none; white-space: nowrap; }
-.pr-paper .rl.c { justify-content: center; text-align: center; }
-.pr-paper .rl.h { font-size: 15px; letter-spacing: .24em !important; margin-bottom: 2px; }
-.pr-paper .rl.m { color: rgba(10, 20, 51, .68); }
-.pr-paper .rl.t { font-size: 16px; margin-top: 2px; }
-.pr-paper .rl.w { display: block; }
-.pr-paper .rl.ink { animation: prInk .5s ease-out; }
-@keyframes prInk { from { opacity: .2; } }
-.pr-paper .rsep { border-top: 1.5px dashed rgba(10, 20, 51, .28); margin: 9px 0; }
-.pr-paper .rbar { height: 42px; margin: 12px 0 6px; background: repeating-linear-gradient(90deg, #0a1433 0 2px, #0000 2px 3px, #0a1433 3px 4px, #0000 4px 7px, #0a1433 7px 10px, #0000 10px 11px, #0a1433 11px 12px, #0000 12px 15px); }
-.pr-paper .rstamp { position: absolute; left: 50%; top: var(--st, 50%); white-space: nowrap; padding: 7px 11px; border: 2.5px solid #1d3a8f; border-radius: 7px; color: #1d3a8f; background: rgba(255, 255, 255, .55);
-  font: 500 13.5px/1 var(--c3-mono); letter-spacing: .12em !important; pointer-events: none; opacity: 0; transform: translateX(-50%) rotate(-11deg) scale(1.8);
-  transition: opacity .35s, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
-.pr-paper .rstamp.on { opacity: .9; transform: translateX(-50%) rotate(-11deg) scale(1); }
-/* the Included / Not included lists stay for screen readers (the receipt says it all on screen) */
-.pr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* what is and is not included: two plain white panes (the receipt printer was removed, Ryder Dec 11) */
+.pr-inn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.pr-inn > div { display: grid; gap: 16px; align-content: start; padding: clamp(24px, 2.4vw, 32px); border-radius: 22px; background: var(--pr-pane); box-shadow: var(--pr-hair), var(--c3-shadow); }
+.pr-inn h3 { margin: 0; font: 500 22px/1.2 var(--c3-sans); color: #0a1433; }
+.pr-inn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pr-inn li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.5; color: rgba(10, 20, 51, .86); }
+.pr-inn li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 12px; height: 1px; background: #2a4fc4; }
+.pr-inn > div + div li::before { background: rgba(10, 20, 51, .4); }
 
 /* ---------------- the refinement process: three panes on one rail ---------------- */
 .pr-proc .c3p-head { max-width: 760px; }
@@ -190,12 +143,10 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 
 /* ---------------- tablets ---------------- */
 @media (max-width: 999px) {
-  .pr-rc { grid-template-columns: minmax(0, 1fr); }
-  .pr-rc-side { position: relative; top: 0; }
   .pr-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .pr-steps, .pr-notes { grid-template-columns: minmax(0, 1fr); }
+  .pr-steps, .pr-notes, .pr-inn { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------------- phones: the calm version ---------------- */
@@ -210,15 +161,6 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
   .pr-q { border-radius: 22px; gap: 16px; }
   .pr-q-sum b { font-size: 52px; }
   .pr-q-out .c3-btn { width: 100%; }
-  .pr-rc-side { justify-items: stretch; }
-  .pr-seg { justify-self: stretch; }
-  .pr-seg button { padding: 0 8px; font-size: 14.5px; }
-  .pr-rc-row .c3-btn { width: 100%; }
-  .pr-rc-row .pr-tear { width: 100%; }
-  .pr-ph { margin-inline: 0; }
-  .pr-feed { width: calc(100% - 36px); }
-  .pr-paper { padding: 22px 14px 28px; font-size: 11px; }
-  .pr-paper .rstamp { font-size: 11px; padding: 6px 9px; }
   .pr-tgrid { grid-template-columns: minmax(0, 1fr); }
   .pr-tool { padding: 22px; }
   .pr-fine { font-size: 14px; text-align: left; }
@@ -229,6 +171,5 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
   .pr .c3p-a { padding: 14px 6px; margin-inline: -6px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pr-fill, .pr-seg-k, .pr-steps li::after, .pr-paper .rstamp, .pr-fit, body.c3.pr .zh-pk::after { transition: none; }
-  .pr-paper, .pr-paper .rl.ink, .pr-slot::after { animation: none !important; }
+  .pr-fill, .pr-steps li::after, .pr-fit, body.c3.pr .zh-pk::after { transition: none; }
 }

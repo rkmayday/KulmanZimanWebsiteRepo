@@ -10,8 +10,8 @@
 <!-- /concept-pricing, the Pricing page in the /concept design (the new version of zs-pricing, live at /products).
      Background: reeded glass over a moving cobalt glow (our own shader in assets/c3p/pricing.js, spec "Pricing" in
      c3pages/backgrounds.json). The ribs never move, only the light behind them: it slides to the plan you are looking at.
-     Every word, price, link and feature of the live page is here: the pages slider, the three packages, the Care Plan, the
-     receipt printer (pick a package, it prints; tear it off), the refinement process, the tool connections and the custom
+     Every word, price, link and feature of the live page is here: the pages slider, the three packages, the Care Plan, what is
+     and is not included, the refinement process, the tool connections and the custom
      quote. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
@@ -85,23 +85,15 @@
 </section>
 
 <section class="c3p-sec c3p-wrap pr-inc" id="included" aria-labelledby="pr-inc-h">
- <div class="pr-rc">
-  <div class="pr-rc-side">
-   <p class="c3p-lab">What's in the price</p>
-   <h2 class="c3p-h2" id="pr-inc-h">No <em>surprises.</em></h2>
-   <p class="c3p-lede">Pick a package and the printer runs your receipt. Every line is on it, including what is not.</p>
-   <div class="pr-seg" role="group" aria-label="Package"><i class="pr-seg-k" aria-hidden="true"></i><button type="button" data-k="0" aria-pressed="false">Starter</button><button type="button" data-k="1" aria-pressed="true">Professional</button><button type="button" data-k="2" aria-pressed="false">Premium</button></div>
-   <div class="pr-rc-row"><a class="c3-btn" id="rc-go" href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/">Choose Professional · $568</a><button class="c3p-ghost pr-tear" type="button">Tear it off</button></div>
-   <p class="pr-rc-note">Or pull the receipt down to tear it off.</p>
-  </div>
-  <div class="pr-printer" data-glow="printer">
-   <div class="pr-ph" aria-hidden="true"><span class="pr-brand">ZIMAN SITES</span><span class="pr-st"><span class="pr-st-r">Ready</span><span class="pr-st-b">Printing</span></span><span class="pr-slot"></span></div>
-   <div class="pr-feed"><div class="pr-paper" id="rc-paper" aria-hidden="true"></div></div>
-  </div>
+ <!-- the receipt printer is gone (Ryder, Dec 11: "idk why i just hate the whole receipt take it out completely");
+      what was on it stays as two plain panes -->
+ <div class="c3p-head">
+  <p class="c3p-lab">What's in the price</p>
+  <h2 class="c3p-h2" id="pr-inc-h">No <em>surprises.</em></h2>
  </div>
- <div class="pr-sr">
-  <div><h3>Included</h3><ul><li>The design and code for your website</li><li>All three stages: concept, iteration, final delivery</li><li>Domain registration once you approve our quote</li><li>First year of the domain paid by us if under $20.00 USD</li></ul></div>
-  <div><h3>Not included</h3><ul><li>Hosting. You choose where the site lives</li><li>Maintenance and updates after final delivery, unless you add the optional Care Plan ($48 a month)</li><li>Domain renewal after the first year</li><li>Domains costing $20 or more carry a 20% markup on the registrar's cost, paid by a separate Whop invoice once you approve the quote</li></ul></div>
+ <div class="pr-inn" data-glow="printer">
+  <div class="rv c3p-rv"><h3>Included</h3><ul><li>The design and code for your website</li><li>All three stages: concept, iteration, final delivery</li><li>Domain registration once you approve our quote</li><li>First year of the domain paid by us if under $20.00 USD</li></ul></div>
+  <div class="rv c3p-rv" style="--dl:.08s"><h3>Not included</h3><ul><li>Hosting. You choose where the site lives</li><li>Maintenance and updates after final delivery, unless you add the optional Care Plan ($48 a month)</li><li>Domain renewal after the first year</li><li>Domains costing $20 or more carry a 20% markup on the registrar's cost, paid by a separate Whop invoice once you approve the quote</li></ul></div>
  </div>
 </section>
 

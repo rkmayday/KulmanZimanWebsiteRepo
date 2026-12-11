@@ -5,13 +5,11 @@
      Lissajous paths. Each colour channel is refracted a touch more than the last, so the rib edges fringe blue to white.
      The ribs never move, only the light behind them.
    - THE PLAN GLOW follows what you are looking at: the pages slider (it slides along the slider with the number of pages),
-     the plan card you picked or hover (at rest: the recommended plan), the receipt printer, each refinement step, the
+     the plan card you picked or hover (at rest: the recommended plan), the included / not included panes, each refinement step, the
      tool grid. It eases there (about .6s). Computers: the pointer pulls it a little; hovering a card brightens it.
-   - ONE PLAN, PICKED EVERYWHERE: the slider picks a package (price rolls), the matching card says it fits your pages, and
-     the receipt printer prints it. The receipt printer: pick a package, it prints; tear it off (button, or pull it down
-     with a mouse), a fresh one prints.
-   - Phones: wider ribs, no pointer pull, no pulls on the paper, the light just follows the card in the middle of the screen.
-     Reduced motion: one still frame, the receipt appears at once. */
+   - ONE PLAN, PICKED EVERYWHERE: the slider picks a package (price rolls), the matching card says it fits your pages,. (The receipt printer was removed, Ryder Dec 11.)
+   - Phones: wider ribs, no pointer pull, the light just follows the card in the middle of the screen.
+     Reduced motion: one still frame. */
 (() => {
   'use strict';
   const D = document, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
@@ -83,7 +81,7 @@ void main(){
     let pick = -1;   // the plan picked anywhere on the page (-1: none yet, the glow rests on the recommended plan)
     let qd = 0, aim = () => {};   // want(): re-aim the plan glow on the next frame (aim is set up with the background)
     function want() { if (!qd && !RM) qd = requestAnimationFrame(() => { qd = 0; aim(); }); }
-    let hotCard = null, rcPick = null;   // rcPick(k): the receipt printer's package (set up below)
+    let hotCard = null;
     const cards = $$('.pr-pks .zh-pk');
 
     /* ---------------- the pages slider ---------------- */
@@ -92,7 +90,6 @@ void main(){
     const setPick = (k, from) => {
       pick = k;
       cards.forEach((c, i) => c.classList.toggle('pr-is', i === k));
-      if (from !== 'rc') rcPick && rcPick(k);
       want();
     };
     const sliderUpd = (user, via) => {
@@ -121,79 +118,6 @@ void main(){
     };
     if (r) { r.addEventListener('input', () => sliderUpd(true)); sliderUpd(false); }
 
-    /* ---------------- the receipt printer ---------------- */
-    const paper = $('#rc-paper'), feed = $('.pr-feed'), pr = $('.pr-printer'), rcGo = $('#rc-go'), segBtns = $$('.pr-seg button');
-    if (paper && feed && pr) {
-      let cur = Math.max(0, segBtns.findIndex(b => b.getAttribute('aria-pressed') === 'true')), order = 1, busy = false, seen = false, timer = 0;
-      const money = v => '$' + v.toFixed(2);
-      const when = () => { const d = new Date(); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase().replace(',', '') + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
-      const L = (a, b, cls) => '<div class="rl' + (cls ? ' ' + cls : '') + '"><span>' + a + '</span>' + (b ? '<span>' + b + '</span>' : '') + '</div>';
-      const SEP = '<div class="rsep"></div>';
-      const body = k => { const p = PLANS[k];
-        return L('ZIMAN SITES', '', 'c h') + L('Custom websites, built to order', '', 'c m') + L('ORDER Nº ' + String(order).padStart(4, '0'), '', 'c m') + L(when(), '', 'c m') + SEP
-          + L(p.n.toUpperCase() + ' WEBSITE', p.pg.toUpperCase()) + L('Paid once', money(p.price), 'm') + SEP
-          + L('Design and code for your site', 'INCL') + L('Concept, iteration, delivery', 'INCL') + L('Three rounds of refinement', 'INCL')
-          + L('Domain registration*', 'INCL') + L('First-year domain under $20', '$0.00') + SEP
-          + L('TOTAL', money(p.price), 't') + L('MONTHLY', '$0.00') + SEP
-          + L('NOT ON THIS RECEIPT', '', 'm') + L('Hosting: you choose where it lives', '', 'w') + L('Maintenance: optional Care Plan, $48/mo', '', 'w')
-          + L('Domain renewal after the first year', '', 'w') + L('Domains $20+: registrar cost +20%, paid by a separate Whop invoice once you approve the quote', '', 'w m') + SEP
-          + L('* once you approve our quote', '', 'm') + '<div class="rbar"></div>' + L('THANK YOU · ZIMANSITES.COM', '', 'c')
-          + '<span class="rstamp">PAID ONCE</span>'; };
-      const fh = v => feed.style.setProperty('--fh', v + 'px');
-      const done = () => { busy = false; pr.classList.remove('busy'); const s = $('.rstamp', paper); if (s) s.classList.add('on'); want(); };
-      const print = () => {
-        clearTimeout(timer); busy = true; pr.classList.add('busy');
-        paper.classList.remove('fall'); paper.style.transition = 'none'; paper.style.transform = '';
-        paper.innerHTML = body(cur);
-        const lines = [...paper.children].filter(el => !el.classList.contains('rstamp'));
-        const ends = lines.map(el => el.offsetTop + el.offsetHeight), full = paper.offsetHeight + 12;
-        const tl = $('.rl.t', paper); paper.style.setProperty('--st', (tl.offsetTop - 10) + 'px');
-        if (RM) { feed.style.transition = 'none'; fh(full); done(); return; }
-        let i = 0; feed.style.transition = 'height .12s linear'; fh(28);
-        const step = () => {
-          if (i >= lines.length) { fh(full); timer = setTimeout(done, 180); return; }
-          fh(ends[i] + 12); lines[i].classList.add('ink'); i++; timer = setTimeout(step, 36 + Math.random() * 30);
-        };
-        step();
-      };
-      const rewind = cb => { if (RM) return cb(); clearTimeout(timer); feed.style.transition = 'height .34s cubic-bezier(.6,0,.4,1)'; fh(0); timer = setTimeout(cb, 360); };
-      rcPick = (k, user) => {
-        if (k === cur && seen && !busy) return;
-        cur = k;
-        segBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
-        $('.pr-seg').style.setProperty('--k', k);
-        const lbl = 'Choose ' + PLANS[k].n + ' · $' + PLANS[k].price;
-        rcGo.href = PLANS[k].url; if (rcGo.textContent !== lbl) { rcGo.textContent = lbl; swap(rcGo); }
-        if (seen) rewind(print);
-        if (user) {
-          // one plan everywhere: the hero slider moves to a page count that buys this package (its price rolls)
-          if (r && planFor(+r.value) !== k) { r.value = [1, 2, 4][k]; sliderUpd(true, 'rc'); }
-          else setPick(k, 'rc');
-        }
-      };
-      $('.pr-seg').style.setProperty('--k', cur);
-      segBtns.forEach((b, k) => b.addEventListener('click', () => rcPick(k, true)));
-      new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; io.disconnect(); print(); } }), { threshold: .2 }).observe(pr);
-      const tear = () => {
-        if (busy || !seen) return; busy = true; clearTimeout(timer);
-        if (RM) { order++; print(); return; }
-        feed.style.transition = 'none'; fh(paper.offsetHeight + 700); paper.style.transition = 'none'; void paper.offsetWidth; paper.classList.add('fall');
-        timer = setTimeout(() => { order++; fh(0); paper.classList.remove('fall'); timer = setTimeout(print, 240); }, 840);
-      };
-      $('.pr-tear') && $('.pr-tear').addEventListener('click', tear);
-      if (FINE && !RM) {
-        let y0 = null, dy = 0;
-        paper.addEventListener('pointerdown', e => { if (busy || e.button > 0) return; y0 = e.clientY; dy = 0; paper.setPointerCapture(e.pointerId); paper.style.transition = 'none'; feed.style.transition = 'none'; fh(paper.offsetHeight + 700); });
-        paper.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); paper.style.transform = 'translateY(' + (dy * .5).toFixed(1) + 'px) rotate(' + (dy * .018).toFixed(2) + 'deg)'; });
-        const up = () => {
-          if (y0 === null) return; y0 = null;
-          if (dy > 120) { paper.style.transform = ''; busy = false; tear(); }
-          else { paper.style.transition = 'transform .4s cubic-bezier(.2,.8,.2,1)'; paper.style.transform = ''; setTimeout(() => { if (!busy) fh(paper.offsetHeight + 12); }, 400); }
-        };
-        paper.addEventListener('pointerup', up); paper.addEventListener('pointercancel', up);
-        paper.classList.add('grab');
-      } else { const n = $('.pr-rc-note'); if (n) n.remove(); }
-    }
 
     /* ---------------- tool cards: a soft light under the pointer (computers) ---------------- */
     // the card's rect is read once on enter (and again after a scroll / resize), never between two writes of --lx / --ly
