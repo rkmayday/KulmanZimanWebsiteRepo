@@ -1,6 +1,6 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 11, 2026. Latest shipped: **v593**. Next version: **v594**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 11, 2026. Latest shipped: **v594**. Next version: **v595**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
 
 Contents: 0 Monthly fresh chat · 1 Start here · 2 Ryder · Personal · 3 Business · 4 Brand · 5 Ryder's themes for
 building · 6 Scrolltide · 7 The website · 8 The 21 demos · 9 Ship process · 10 Hard rules · 11 Things Ryder commonly
@@ -309,6 +309,10 @@ To be filled in once the repo is private.
   magnetic buttons, no pointer glows, no card tilt following the cursor, unless he asks.
 - **Custom cursor on by default** ("the site should automatically have the custom cursor on"), drawn by the system
   (never page-drawn: "THE MOUSE MOVES AT 2 FRAMES PER FUCKING SECOND").
+- **Every box reacts too** (Ryder, Dec 11: "all the boxes on pricing and all over the site should be a little interactive...
+  dont do anything insane... just have it do a tiny something"): cards/panes lift 3px (the CSS `translate` property, so the
+  reveal's transform can't override it) with a firmer edge, .4s (shared block at the end of assets/c3p/c3p.css); the current
+  menu link fades a touch; selected tabs shift colour. Audit script idea: hover every clickable/box and diff computed styles.
 - **Every button reacts:** "the x on Settings does absolutely nothing when you hover over it; there should be no
   buttons like this on the entire site". Big non-link display text stays still ("the Ryder Ziman text should NOT be
   interactive").
@@ -375,7 +379,10 @@ To be filled in once the repo is private.
   - `whop-site/package.json` pins vite 6.4.6 with an `overrides` for ws 8.23.1 (npm audit was 0 after).
 - Settings panel (every page): text size, custom cursor, smooth scrolling. **No light/dark theme switch, ever.**
 - Custom cursor = the SYSTEM cursor with our PNG images (`--zc-dot-*`, `--zc-ring-*` in zs-draft.css; `html.zc`,
-  `html.zc-dk` over light backgrounds), on by default on computers.
+  `html.zc-dk` over light backgrounds), on by default on computers. Since v594 (Dec 11, Ryder: "make it directly inverted
+  color of whatever its hovering over") zs-draft-page.js paints the dot/ring PNGs in the INVERSE of the colour under the
+  pointer (background colour of the element under it, or the image pixel; falls back to the page colour on html/body),
+  quantized and cached. build.py's CUR_EARLY script puts `zc` on html in the head so the cursor never vanishes on a new page.
 - Order form (`with_order()` in build.py, `assets/zs-order.css/js`) is on every page.
 - Loader: only on first entry (sessionStorage `zs-in`) or after clicking a ZS logo (nav brand or footer brand), not
   when clicking Home. It waits for the 3D scene, images and fonts (safety cap 9 s).
@@ -406,7 +413,7 @@ To be filled in once the repo is private.
 | Home | /concept | DNA helix | light | see above |
 | Pricing | /concept-pricing | fluted-ice: reeded glass, cobalt glow follows the plan in view | light | page-count slider, tools grid, Included / Not included as two plain panes. **No receipt printer, ever.** |
 | Help | /concept-help | ascii-paper: IBM Plex Mono glyph field on paper | light | FAQ, ask box |
-| Legal | /concept-legal | window-light: window light across the paper (replaced the dot-screen halftone on Dec 11) | light | contents rail |
+| Legal | /concept-legal | survey map: navy contour lines on the grey paper, redrawn slowly as you scroll (v594; Ryder: the window light "sucks", our own rebuild of Scrolltide's Paper Contour idea) | light | contents rail |
 | About | /concept-about | borealis-ice: navy aurora over a dark horizon | dark | founder name "Ziman" SOLID, brightens ice to white; stats row with no lines ("remove the little lines here") |
 | Portfolio | /concept-portfolio | cells-mono: frosted panes + spotlight, cell-tide wave | dark | reel, lead demos, all 21 by package, clients |
 | Affiliates | /concept-affiliates | dither-ripple: 1-bit ripples, two navy inks | dark | |
@@ -693,7 +700,7 @@ cd ~/Downloads && unzip -o ziman-sites-vN.zip && cd ziman-sites-vN && bash deplo
 - The old Claude preview artifact (claude.ai/artifact/TwfWuG6g8ErFbHTccXTPXA, a frame holder of the site) was last
   updated at v554 and is no longer part of shipping. Only update it if Ryder asks; never put /preview or /work
   (client) files in it.
-- **Current:** v593 shipped (new design live since v592). Before that, v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
+- **Current:** v594 shipped (Dec 11: inverse-colour cursor, cursor kept on page change, hover on every box/button, Legal survey-map background). v593: desktop Home ending in its own canvas. New design live since v592. Before that, v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
 
 ---
 
