@@ -89,24 +89,7 @@
   const pathEl = $('.zh-fallback path');
   if (!R || !pathEl || !window.Path2D) { root.classList.add('zh-no3d'); addEventListener('DOMContentLoaded', () => setTimeout(report, 0)); return; }
 
-  // Dec 11 (Ryder: "the whole site is still so laggy"): a computer that can't keep up draws at fewer pixels. While the
-  // scene runs, if 40% or more of the last 40 frames took longer than 21 ms it steps down (1.25 > 1 > .8 pixels per CSS
-  // pixel); still slow at the last step, the page goes light (html.zs-lite: no glass blur behind the cards, which the
-  // browser redraws every frame over the moving 3D). Both are remembered on this device
-  const QD = [FINE ? 1.25 : 1.2, 1, .8];
-  let qL = 0, qN = 0, qBad = 0, qPrev = 0, qFrom = performance.now() + 2500;
-  try { qL = Math.min(QD.length - 1, Math.max(0, +localStorage.getItem('zs-q3d-home') || 0)); } catch (e) {}
-  const qTick = now => {
-    const d = now - qPrev; qPrev = now;
-    if (now < qFrom || d > 250) { qN = qBad = 0; return; }
-    qN++; if (d > 21) qBad++;
-    if (qN < 40) return;
-    const slow = qBad >= qN * .4; qN = qBad = 0; if (!slow) return;
-    qFrom = now + 500;
-    if (qL < QD.length - 1) { qL++; R.setPixelRatio(Math.min(devicePixelRatio || 1, QD[qL])); measure(); try { localStorage.setItem('zs-q3d-home', String(qL)); } catch (e) {} }
-    else if (!root.classList.contains('zs-lite')) { root.classList.add('zs-lite'); try { localStorage.setItem('zs-lite', '1'); } catch (e) {} }
-  };
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, QD[qL]));   // Dec 9: lighter on retina Macs (hover lag)   // phones: 1.3x is sharp enough and far lighter (Ryder, Dec 2: laggy on phone)
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, FINE ? 1.25 : 1.2));   // Dec 9: lighter on retina Macs (hover lag)   // phones: 1.3x is sharp enough and far lighter (Ryder, Dec 2: laggy on phone)
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
   const scene = new T.Scene(), FOV = 32, CAMZ = 24, TANF = Math.tan(FOV / 2 * Math.PI / 180);
   const cam = new T.PerspectiveCamera(FOV, 1, .1, 140); cam.position.set(0, 0, CAMZ);
@@ -336,7 +319,7 @@
       for (let c = 0; c < 3; c++) { const v = mix(A.c[i * 3 + c], B.c[i * 3 + c], e); carr[i * 3 + c] = mix(v, P.spark[c === 0 ? 'r' : c === 1 ? 'g' : 'b'], gl); }
     }
     mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
-    R.render(scene, cam); if (!reduce) qTick(now);
+    R.render(scene, cam);
     if (first) { first = false; report(); setTimeout(report, 300); }
     if (!reduce && !document.hidden) { running = true; requestAnimationFrame(frame); }
   };

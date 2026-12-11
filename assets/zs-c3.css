@@ -246,9 +246,6 @@ body.c3 .nav.stuck::before { opacity: 1; }
   body.c3 .nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none;
     background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%); }
 }
-/* computers that can't keep up with the 3D (html.zs-lite, set by the helix): the same solid bar as touch screens, no blur */
-html.zs-lite body.c3 .nav::before { -webkit-mask-image: none; mask-image: none;
-  background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%); }
 /* during the opening (the hero is pinned, nothing scrolls under the menu) the bar stays fully clear over the helix, like Garri's.
    zs-c3.js sets html.c3-inhero while scrollY is above the hero's stop */
 html.c3-inhero body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }

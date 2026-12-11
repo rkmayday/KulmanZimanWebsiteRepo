@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   // ---------- settings (saved on this device): theme, text size, custom cursor, 3D scene, animations, smooth scrolling ----------
   const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // a computer that couldn't keep up with the 3D before (zs-home.js, the /concept helix) starts light: no glass blur
-  try { if (localStorage.getItem('zs-lite')) html.classList.add('zs-lite'); } catch (e) {}
+  // (v571 saved a lower 3D quality on slow computers; that was undone in v572, so its saved values are cleared)
+  try { ['zs-lite', 'zs-q3d', 'zs-q3d-home'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the custom cursor is ON by default (Ryder, Dec 9 night: 'the site should automatically have the custom cursor on'); it was off for a few hours for the hover lag, now fixed without the colour-invert blend   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
   set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tick = () => { cx = x; cy = y; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = 0; };   // sits exactly on the mouse, no trailing (Dec 9)
     const show = v => { if (v !== on) { on = v; cur.classList.toggle('on', v); html.classList.toggle('blend-on', v); } };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
-      if (!set.cursor) { show(false); return; } if (!on) { cx = x; cy = y; show(true); } if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+      if (!set.cursor) { show(false); return; } if (!on) show(true); tick(); }, { passive: true });   // moved right away, not a frame later (Dec 11: it lagged behind a fast mouse)
     const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
     document.addEventListener('pointerover', e => { const t = e.target instanceof Element ? e.target : null;
       const hot = t && t.closest(HOT); cur.classList.toggle('big', !!hot && !round(hot));

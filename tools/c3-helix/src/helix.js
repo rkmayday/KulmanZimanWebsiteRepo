@@ -553,35 +553,10 @@ export function start(X) {
   if (window.MutationObserver) { const mo = new MutationObserver(coverCheck); [D.body].concat(covers).forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] })); }
   coverCheck();
   const RATE = touch ? 9 : 11;
-  // Dec 11 (Ryder, on a Mac in Safari: "the whole site is still so laggy", his recording ran at ~30 fps): a computer
-  // that can't keep up draws at fewer pixels. Only while it draws every frame: if 40% or more of the last 40 frames
-  // took longer than 21 ms, it steps down one level (1.25 > 1 > .85 > .7 pixels per CSS pixel, the last also with
-  // half-size AO), never back up, and remembers the level on this device so the next page starts there
-  const QD = [CFG.highDpr, 1, .85, .7];
-  let qL = 0, qN = 0, qBad = 0, qPrev = 0, qCont = false, qFrom = performance.now() + 2000;
-  try { qL = Math.min(QD.length - 1, Math.max(0, +localStorage.getItem('zs-q3d') || 0)); } catch (e) {}
-  const qApply = () => {
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, QD[qL])); setSize(vw, vh);
-    if (ao && qL === QD.length - 1) ao.configuration.halfRes = true;
-  };
-  if (composer && qL) qApply();
-  const qTick = now => {
-    if (!composer || FORCE || hold) return;
-    const d = now - qPrev; qPrev = now;
-    if (now < qFrom || !qCont) { qN = qBad = 0; return; }   // only frames that follow straight on from the last one (not after a pause)
-    qN++; if (d > 21) qBad++;
-    if (qN < 40) return;
-    const slow = qBad >= qN * .4; qN = qBad = 0;
-    if (!slow) return;
-    // still slow at the last step: the page goes light (no glass blur behind the menu bar, redrawn every frame over the 3D)
-    if (qL >= QD.length - 1) { if (!D.documentElement.classList.contains('zs-lite')) { D.documentElement.classList.add('zs-lite'); try { localStorage.setItem('zs-lite', '1'); } catch (e) {} } return; }
-    qL++; qApply(); qFrom = now + 500;
-    try { localStorage.setItem('zs-q3d', String(qL)); } catch (e) {}
-  };
   const FT = dev ? [] : null, FP = dev ? [] : null;   // tests: the time of every frame callback, and of its JS before draw (ms)
   function frame(now) {
     raf = 0;
-    if (frozen || covered || !envReady || (veiled && drawn)) { qCont = false; return; }
+    if (frozen || covered || !envReady || (veiled && drawn)) return;
     const t0 = performance.now();
     if (TE && !FORCE && renderField()) drawn = false;   // (the fixed canvas was cleared; an act on screen is drawn below)
     // (a slow frame still advances the clock by up to 0.1 s, so the idle spin keeps to real time on a slow device)
@@ -630,7 +605,7 @@ export function start(X) {
       else { const kl = heroOn ? CFG.highHeroK : riseOn ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
       actLight(heroOn ? 'hero' : riseOn ? 'rise' : 'field');
       if (FP && FP.length < 5000) FP.push(performance.now() - t0);   // tests: our own work, before the GPU calls
-      draw(dt); qTick(now);
+      draw(dt);
       drawn = true; frames++;
     } else if (drawn) { renderer.setRenderTarget(null); renderer.clear(); drawn = false; frames++; }
     jsMs = performance.now() - t0;
@@ -638,8 +613,7 @@ export function start(X) {
     dirty = false;
     ready3d();   // the loader waits for this (after the very first frame)
     const moving = S.h !== tH || S.i !== tI;
-    qCont = !hold && (heroOn || riseOn || endOn || fieldNear || moving);
-    if (qCont) kick();   // (the ending's pieces turn too, Dec 10)
+    if (!hold && (heroOn || riseOn || endOn || fieldNear || moving)) kick();   // (the ending's pieces turn too, Dec 10)
   }
   addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
   D.addEventListener('visibilitychange', () => { if (!D.hidden) { last = 0; kick(); } });

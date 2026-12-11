@@ -66,7 +66,7 @@
   const EASE = .075;   // how quickly the page catches up each frame (lower = smoother, longer glide)
   const SPEED = .85;   // distance per wheel step compared with the browser's normal amount (lower = slower)
   const root = document.documentElement;
-  let target = scrollY, cur = scrollY, raf = 0, last = 0, held = false, heldUntil = 0, lastAbs = 0, lastWheel = 0, noStops = null;
+  let target = scrollY, cur = scrollY, raf = 0, last = 0, held = false, heldUntil = 0, lastAbs = 0, lastWheel = 0;
 
   const max = () => root.scrollHeight - innerHeight;
   const glideCap = () => {
@@ -105,13 +105,6 @@
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;                  // sideways swipes
     let dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
     if (!dy || ownScroller(e, dy) || getComputedStyle(document.body).overflow === 'hidden') return;
-    // Dec 11 (Ryder: "the whole site is still so laggy", in Safari on a Mac): on pages with no stop points (the Ziman
-    // Sites pages themselves; the demos keep theirs) a trackpad scrolls natively: the browser's own scrolling runs at the
-    // screen's full rate whatever the page is drawing, a scripted glide only as fast as the page can draw. A mouse
-    // wheel's clicks (fixed steps) still glide
-    const click = e.deltaMode !== 0 || (Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 100 && (Math.abs(e.deltaY) % 100 === 0 || Math.abs(e.deltaY) % 120 === 0));
-    if (noStops === null) noStops = !document.querySelector('[data-stop-y], [data-stops], [data-glide]');
-    if (noStops && !click && !raf) return;
     e.preventDefault();
     // after stopping at the end of an opening animation, the rest of that flick (trackpad momentum) is ignored
     const now = performance.now(), gap = now - lastWheel, abs = Math.abs(dy); lastWheel = now;
