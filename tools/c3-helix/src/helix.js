@@ -257,7 +257,10 @@ export function start(X) {
   // inside the ending's own section (.c3-endf), which the browser scrolls natively: it rides in with the section, then
   // stays put (CSS sticky) while the section leaves. EP: how far above the section it shows (faded in by the CSS, like
   // the computer's mask)
-  const ecv = touch && end ? end.querySelector('.c3-endf canvas') : null, ectx = ecv && ecv.getContext('2d');
+  // Computers too (Dec 11, Ryder: "when u scroll through the bottom part of home its laggy. and the backgrounds words and
+  // everything dont just flow"): with smooth scrolling the pieces in the fixed canvas trailed the words by a frame whenever
+  // a frame ran long; drawn into the section's own canvas they move with the words on the compositor. Same look and size.
+  const ecv = end ? end.querySelector('.c3-endf canvas') : null, ectx = ecv && ecv.getContext('2d');
   let TE = !!ectx;
   const EP = 80;
   let fieldKey = '';
@@ -528,7 +531,7 @@ export function start(X) {
     dof.bokehScale = CFG.dof ? CFG.bokeh * renderer.getPixelRatio() * (heroOn || riseOn ? 1 : CFG.fieldBokeh) : 0;   // the ending's pieces are nearly all in focus
   }
 
-  // the ending's field into the section's own canvas (touch only, see TE): the canvas grows by EP at the top for one
+  // the ending's field into the section's own canvas (see TE): the canvas grows by EP at the top for one
   // frame (the camera keeps its scale and centre: the same lens over a taller frame, cropped by a view offset), the field
   // is drawn as it would be with the section at the top of the screen, copied, and everything is put back in the same task
   function renderField() {
@@ -573,7 +576,7 @@ export function start(X) {
     if (low) expose(CFG.lowExposure * CFG.lowFieldK); else { scene.environmentIntensity = CFG.envI; key.intensity = CFG.key; }
     actLight('field');
   }
-  // touch: while the ending is near, the turning pieces are drawn every frame and copied into the section's canvas (the
+  // while the ending is near, the turning pieces are drawn every frame and copied into the section's canvas (the
   // canvas still scrolls natively with its section, so nothing is positioned from the scroll: no shake)
   function liveField(dt) {
     fieldSize(); fieldScene(); spinField(fieldT); draw(dt);
