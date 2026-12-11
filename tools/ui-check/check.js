@@ -48,7 +48,9 @@ const scanRules = () => {
           const w = ins ? r.width : parseFloat(ps.width), h = ins ? r.height : parseFloat(ps.height);
           if (w >= 10 && h >= 10) { const rr = /%/.test(ps.borderTopLeftRadius) ? parseFloat(ps.borderTopLeftRadius) / 100 * Math.min(w, h) : rad;
             if (rr >= Math.min(w, h) / 2 - .6) kind = Math.abs(w - h) < 1.5 ? 'circle' : 'pill'; } }
-        else kind = isPill(el);
+        else { kind = isPill(el);
+          // a plain-state ring rule that another rule overrides (e.g. box-shadow: none !important, ring drawn another way) never shows
+          if (kind && ring && !/:(hover|focus|focus-visible|focus-within|active|visited|checked)\b|\[/.test(sel0) && !isRing(getComputedStyle(el).boxShadow)) kind = null; }
         if (kind) { out.push({ file: (file || '').split('/').pop(), selector: sel0.trim(), what: ring ? 'inset-shadow ring' : 'fractional border', value: ring ? bs : bw.trim(), kind, sample: el.className && el.className.baseVal === undefined ? String(el.className).slice(0, 60) : el.tagName }); break; }
       }
     }
