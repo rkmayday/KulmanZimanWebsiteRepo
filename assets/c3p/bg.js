@@ -74,10 +74,16 @@ varying vec2 v_uv;
 
     let running = true, raf = 0, idleT = 0, lastT = 0, lastDraw = 0, frames = 0, want = true, burstUntil = 0, more = false;
     const cv = D.createElement('canvas');
-    cv.style.cssText = (NATIVE ? 'position:absolute;will-change:transform;' : 'position:fixed;') + 'left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none;display:block';
-    cv.style.height = '100lvh';   // the largest viewport: the address bar never uncovers an edge
-    cv.className = 'c3p-bg'; cv.setAttribute('aria-hidden', 'true');
-    cv.style.opacity = '0'; cv.style.transition = 'opacity ' + Math.max(0, +o.fadeMs || 0) + 'ms ease';
+    // nativeScroll (Dec 11, Ryder's iPhone video of the Ryder page: the glow slid off the card while scrolling): iPhones show
+    // a WebGL canvas's new picture a frame apart from its new position, so moving the WebGL canvas every frame made the light
+    // jump against the page. Now WebGL draws off screen and each frame is copied into a plain 2D canvas (vis); the copy and
+    // the move land on screen together, like the Home page's ending on phones.
+    const vis = NATIVE ? D.createElement('canvas') : cv;   // the canvas the page shows
+    const ctx2 = NATIVE ? vis.getContext('2d', { alpha: !!o.alpha }) : null;
+    vis.style.cssText = (NATIVE ? 'position:absolute;will-change:transform;' : 'position:fixed;') + 'left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none;display:block';
+    vis.style.height = '100lvh';   // the largest viewport: the address bar never uncovers an edge
+    vis.className = 'c3p-bg'; vis.setAttribute('aria-hidden', 'true');
+    vis.style.opacity = '0'; vis.style.transition = 'opacity ' + Math.max(0, +o.fadeMs || 0) + 'ms ease';
 
     const bg = active = {
       canvas: cv, gl: null, ok: false, phone: LITE, reduced: RM, timeScale: 1, uniforms: U,
@@ -96,7 +102,7 @@ varying vec2 v_uv;
     const fail = why => {
       if (why) console.warn('C3BG: still background (' + why + ')');
       html.classList.add('c3p-nogl'); html.classList.remove('c3p-gl');
-      if (cv.parentNode) cv.remove();
+      if (vis.parentNode) vis.remove();
       bg.ok = false; running = false; ready();
     };
     let readied = false;
@@ -208,10 +214,10 @@ varying vec2 v_uv;
     // ---------- size: CSS size of the canvas (100% x 100lvh) times a FIXED pixel ratio ----------
     let maxPx = 8192, maxScroll = 1, docH = 1, MG = 0, vpH = 1, oyB = 0;   // MG: the extra CSS px above and below (nativeScroll)
     const size = () => {
-      if (NATIVE) cv.style.height = '100lvh';
-      const r = cv.getBoundingClientRect();
+      if (NATIVE) vis.style.height = '100lvh';
+      const r = vis.getBoundingClientRect();
       bg.w = Math.max(1, r.width || innerWidth); bg.h = Math.max(1, r.height || innerHeight);
-      if (NATIVE) { MG = Math.round(Math.max(120, bg.h * .2)); cv.style.height = (bg.h + 2 * MG) + 'px'; }
+      if (NATIVE) { MG = Math.round(Math.max(120, bg.h * .2)); vis.style.height = (bg.h + 2 * MG) + 'px'; }
       const ch = bg.h + 2 * MG;
       const want = Math.min(W.devicePixelRatio || 1, cap) * (o.scale || 1);
       const k = Math.min(want, maxPx / bg.w, maxPx / ch);
@@ -225,7 +231,7 @@ varying vec2 v_uv;
     const place = () => {
       const ch = bg.h + 2 * MG, dp = W.devicePixelRatio || 1;
       const top = Math.round(Math.max(0, Math.min(sy - MG, docH - ch)) * dp) / dp;
-      cv.style.transform = 'translate3d(0,' + top + 'px,0)';
+      vis.style.transform = 'translate3d(0,' + top + 'px,0)';
       oyB = ((top + ch) - (sy + bg.h)) * bg.dpr;
     };
 
@@ -288,10 +294,14 @@ varying vec2 v_uv;
       setAll(info);
       if (o.alpha || o.clear) gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (ctx2) {   // nativeScroll: copy the frame into the canvas the page shows (same frame as its move)
+        if (vis.width !== cv.width || vis.height !== cv.height) { vis.width = cv.width; vis.height = cv.height; }
+        ctx2.globalCompositeOperation = 'copy'; ctx2.drawImage(cv, 0, 0);
+      }
       want = false;
       if (!frames++) {   // first frame: fade the canvas in, tell the loader, then wait for the page to show
         html.classList.add('c3p-gl');
-        requestAnimationFrame(() => { cv.style.opacity = '1'; });
+        requestAnimationFrame(() => { vis.style.opacity = '1'; });
         ready();
       }
     }
@@ -331,7 +341,7 @@ varying vec2 v_uv;
     cv.addEventListener('webglcontextrestored', () => { texDirty.clear(); if (build()) { bg.ok = true; size(); want = true; kick(); } else fail('lost'); }, false);
 
     // ---------- go ----------
-    D.body.insertBefore(cv, D.body.firstChild);
+    D.body.insertBefore(vis, D.body.firstChild);
     maxPx = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 8192, (gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [8192])[0] || 8192, 8192);
     if (!build()) { fail('shader error'); return bg; }
     bg.ok = true;
