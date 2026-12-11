@@ -30,9 +30,9 @@ body.c3p-dark.ab .c3p-main::after { background: linear-gradient(rgba(6, 11, 31, 
 .ab-h1 em { color: var(--ab-ice); }
 .ab-hero .c3p-lede { max-width: 62ch; margin-top: 2px; }
 /* the facts from the story, read like instruments along the horizon */
-.ab-log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(223, 230, 245, .16); }
+.ab-log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }   /* no divider lines (Ryder, Dec 11: "remove the little lines here") */
 .ab-log > div { padding: 16px 18px 0 0; display: grid; gap: 6px; }
-.ab-log > div + div { padding-left: 18px; border-left: 1px solid rgba(223, 230, 245, .1); }
+.ab-log > div + div { padding-left: 18px; }
 .ab-log dt { font: 500 11px/1.3 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; color: rgba(200, 212, 245, .6); }
 .ab-log dd { margin: 0; color: #fff; font-size: 16px; line-height: 1.35; }
 
@@ -152,7 +152,7 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
 /* ---------- tablets ---------- */
 @media (max-width: 1023px) {
   .ab-log { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ab-log > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ab-log > div:nth-child(3) { padding-left: 0; }
   .ab-log > div:nth-child(n+3) { padding-top: 14px; }
   .ab-ct { grid-template-columns: minmax(0, 1fr); }
 }

@@ -81,10 +81,11 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && stp && !stp.hidden) closeS(); });
 
   // loading screen
-  // only on entering the site (once per visit) or after clicking the Ziman Sites logo; other pages open straight away
+  // only on entering the site (once per visit) or after clicking a Ziman Sites logo (ZS); other pages and Home in the menu open straight away
   const ld = $('.ld'), root = document.documentElement; let real = 0, shown = 0, finished = !root.classList.contains('loading'); const tStart = performance.now();
   if (finished) { ld && ld.remove(); setTimeout(() => dispatchEvent(new Event('zs:shown')), 0); }
-  $$('.nav .brand').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('zs-in'); } catch (e) {} }));
+  // the loading screen shows again only after a click on either ZS (top left, or the footer's); Home in the menu skips it (Ryder, Dec 11)
+  $$('.nav .brand, .zf-brand').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('zs-in'); } catch (e) {} }));
   // the loader waits for EVERYTHING on the page (Ryder, Dec 9: "all the stuff loads AFTER the loading screen"): the 3D scene,
   // every image (lazy ones are fetched now, while the loader is up), the fonts and the page's own load event
   let p3 = 0, fontsOK = false, loaded = false; const imgs = finished ? [] : [...document.images];
