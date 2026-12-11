@@ -13,11 +13,13 @@
 // CHECK 2, SYMBOLS IN CIRCLES: every small round thing (a circle button or badge) that holds a symbol (svg, img, icon, pseudo-
 //   element drawing, or text) is rendered at 2x and the symbol's ink is measured: its centre must be within 0.6px of the
 //   circle's centre. A +, x, - or arrow typed as a text character in a circle is reported too (draw it instead).
-// CHECK 3, NO CUT LETTERS: the page is loaded again with motion on (as Ryder sees it), scrolled through so every reveal is in,
+// CHECK 3, NO CUT LETTERS (at 1440, on an iPhone 13 and on a 320px phone): the page is loaded again with motion on (as Ryder
+//   sees it), scrolled through so every reveal is in,
 //   and every letter's ink is measured: the glyph is drawn big on a canvas and its pixels give how far it pokes past its own
 //   box (italic overhang at a line end, an f or j at a line start, descenders and accents in a tight line-height). That ink is
 //   compared with the box of every ancestor that cuts it off:
-//   - clips, in every browser: overflow other than visible (padding box), clip-path, mask-image, contain: paint;
+//   - clips, in every browser: overflow other than visible (padding box), clip-path, mask-image, contain: paint, and the box of
+//     gradient lettering (background-clip: text paints nothing past the border box);
 //   - likely layers, Safari only (Chrome does not cut these, so look in Safari, not Chrome): transform, opacity < 1, will-change,
 //     filter, backdrop-filter, backface-visibility, 3D, an animation, a transition on opacity / transform, position: fixed.
 //     WebKit gives such a layer a backing store as big as the boxes laid out in it (its own, its children's, each line of
@@ -152,9 +154,11 @@ const findCuts = async (layerSel) => {
         const ox = s.overflowX, oy = s.overflowY;
         if (ox !== 'visible' || oy !== 'visible') {
           const m = (ox === 'clip' || oy === 'clip') ? (parseFloat(s.overflowClipMargin) || 0) : 0;
-          const cx = ox !== 'visible', cy = oy !== 'visible';
+          // a panel you can scroll (overflow auto / scroll with more content than fits) only hides what is scrolled past its edge:
+          // the reader scrolls to it, so that axis is not a cut
+          const cx = ox !== 'visible' && !(/auto|scroll/.test(ox) && el.scrollWidth > el.clientWidth + 1), cy = oy !== 'visible' && !(/auto|scroll/.test(oy) && el.scrollHeight > el.clientHeight + 1);
           const replaced = /^(IMG|VIDEO|CANVAS|IFRAME|svg|SELECT|INPUT|TEXTAREA)$/.test(el.tagName);
-          if (!replaced) clips.push({ why: `overflow${cx && cy && ox === oy ? '' : cx && cy ? '' : cx ? '-x' : '-y'}: ${cx && cy && ox !== oy ? ox + ' ' + oy : cx ? ox : oy}`, x: cx, y: cy, box: { left: pad.left - m, right: pad.right + m, top: pad.top - m, bottom: pad.bottom + m } });
+          if (!replaced && (cx || cy)) clips.push({ why: `overflow${cx && cy && ox === oy ? '' : cx && cy ? '' : cx ? '-x' : '-y'}: ${cx && cy && ox !== oy ? ox + ' ' + oy : cx ? ox : oy}`, x: cx, y: cy, box: { left: pad.left - m, right: pad.right + m, top: pad.top - m, bottom: pad.bottom + m } });
         }
         if (s.clipPath && s.clipPath !== 'none') {
           let box = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
@@ -171,6 +175,8 @@ const findCuts = async (layerSel) => {
         }
         const mask = s.maskImage || s.webkitMaskImage;
         if (mask && mask !== 'none') clips.push({ why: `mask-image`, x: true, y: true, box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+        // gradient lettering: the background is only painted inside the border box, so ink past it is invisible (every browser)
+        if ((s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text') && s.backgroundImage !== 'none') clips.push({ why: 'background-clip: text', x: true, y: true, box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
         if (/paint|strict|content/.test(s.contain || '') || s.contentVisibility === 'auto') clips.push({ why: `contain: ${s.contain || 'paint (content-visibility)'}`, x: true, y: true, box: pad });
         // likely a composited layer in WebKit
         const lw = [];
@@ -256,17 +262,21 @@ const findCuts = async (layerSel) => {
   const PNG = null; let fails = 0;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const pg of pages) {
-    for (const [vp, opts] of [['desktop', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['phone', { ...devices['iPhone 13'], deviceScaleFactor: 2 }]]) {
+    for (const [vp, opts] of [['desktop', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['phone', { ...devices['iPhone 13'], deviceScaleFactor: 2 }],
+      ['phone-320', { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: devices['iPhone 13'].userAgent }]]) {
+      const url = base.replace(/\/$/, '') + '/' + pg.replace(/^\//, '') + (pg.includes('?') ? '&' : '?') + 'c3psw';
+      let rules = [], circlesN = 0;
+      // a 320px phone gets the cut-letter check only (lines wrap differently there; outlines and circles are as on the iPhone 13)
+      if (vp !== 'phone-320') {
       const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); const p = await ctx.newPage();
       await p.addInitScript(() => { try { sessionStorage.setItem('zs-in', '1'); } catch (e) {} });
-      const url = base.replace(/\/$/, '') + '/' + pg.replace(/^\//, '') + (pg.includes('?') ? '&' : '?') + 'c3psw';
       try { const rs = await p.goto(url, { waitUntil: 'load', timeout: 45000 }); if (rs && rs.status() >= 400) throw new Error('HTTP ' + rs.status()); } catch (e) { console.log(`✗ ${pg} [${vp}] did not load: ${e.message.split('\n')[0]}`); fails++; await ctx.close(); continue; }
       await p.waitForTimeout(1500);
       // reveal everything that animates in on scroll, so its final state is measured
       await p.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
       await p.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation-play-state:paused!important}' });
       await p.waitForTimeout(400);
-      let rules = vp === 'desktop' ? await p.evaluate(scanRules) : [];
+      rules = vp === 'desktop' ? await p.evaluate(scanRules) : [];
       if (rules.some(r => r.force)) {
         const cdp = await ctx.newCDPSession(p); await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
         const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
@@ -339,8 +349,9 @@ const findCuts = async (layerSel) => {
         }
         if (where !== 'page') { await p.keyboard.press('Escape'); await p.waitForTimeout(600); }
       }
-      const circlesN = ncirc;
+      circlesN = ncirc;
       await ctx.close();
+      }
       // CHECK 3: cut letters, with motion on so the reveals and their layers are as Ryder sees them
       let nLetters = 0;
       const ctx3 = await b.newContext(opts); const p3 = await ctx3.newPage();
@@ -373,7 +384,7 @@ const findCuts = async (layerSel) => {
         }
       } catch (e) { console.log(`✗ ${pg} [${vp}] cut-letter check did not run: ${e.message.split('\n')[0]}`); fails++; }
       await ctx3.close();
-      console.log(`  checked ${pg} [${vp}]: ${vp === 'desktop' ? rules.length + ' outline rule(s), ' : ''}${circlesN} circle(s), ${nLetters} letter(s)`);
+      console.log(`  checked ${pg} [${vp}]: ${vp === 'desktop' ? rules.length + ' outline rule(s), ' : ''}${vp === 'phone-320' ? '' : circlesN + ' circle(s), '}${nLetters} letter(s)`);
     }
   }
   await b.close();

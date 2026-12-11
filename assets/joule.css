@@ -102,8 +102,8 @@ h2{font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.04}
 }
 /* titles that fly in letter by letter */
 /* padding + an equal negative margin give each word's window, and each moving letter, room for the ink past the letter's box
-   (the right edge of a Y, W or V, the tail of a comma), which was sliced off; nothing moves, whole px so no letter drifts by a fraction (Dec 11, "letters being cut") */
-.sp-l{display:inline-block;overflow:hidden;vertical-align:top;padding:0 round(.12em,1px) calc(.06em + round(.03em,1px));margin:0 calc(-1 * round(.12em,1px)) calc(-1 * round(.03em,1px));white-space:nowrap}
+   (the right edge of a Y, S, W or a full stop), which was sliced off; nothing moves, whole px so no letter drifts by a fraction (Dec 11, "letters being cut") */
+.sp-l{display:inline-block;overflow:hidden;vertical-align:top;padding:0 round(.12em,1px) .06em;margin:0 calc(-1 * round(.12em,1px));white-space:nowrap}
 .sp-l > i{display:inline-block;font-style:normal;padding-inline:round(.12em,1px);margin-inline:calc(-1 * round(.12em,1px));transform:translateY(105%) rotate(8deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n) * 35ms)}
 .split-in .sp-l > i{transform:none}
 @media (prefers-reduced-motion:reduce){.sp-l > i{transform:none;transition:none}}
