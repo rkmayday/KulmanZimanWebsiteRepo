@@ -1,6 +1,6 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 11, 2026. Latest shipped: **v590**. Next version: **v591**.
+Last updated: Dec 11, 2026. Latest shipped: **v593**. Next version: **v594**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
 
 Contents: 0 Monthly fresh chat · 1 Start here · 2 Ryder · Personal · 3 Business · 4 Brand · 5 Ryder's themes for
 building · 6 Scrolltide · 7 The website · 8 The 21 demos · 9 Ship process · 10 Hard rules · 11 Things Ryder commonly
@@ -693,7 +693,7 @@ cd ~/Downloads && unzip -o ziman-sites-vN.zip && cd ziman-sites-vN && bash deplo
 - The old Claude preview artifact (claude.ai/artifact/TwfWuG6g8ErFbHTccXTPXA, a frame holder of the site) was last
   updated at v554 and is no longer part of shipping. Only update it if Ryder asks; never put /preview or /work
   (client) files in it.
-- **Current:** v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
+- **Current:** v593 shipped (new design live since v592). Before that, v590 shipped (Dec 11: cut letters fixed site-wide (check 3 in tools/ui-check, now also at 320px), Ryder page round 2, dark footers blend, phone backgrounds scroll natively, Help/helix lighter, preview do-not-copy notice + label (clients/protect.py)).
 
 ---
 
@@ -995,7 +995,7 @@ from the notes up to Dec 11.
 - LAMENEE: the 4th stat card and the TikTok note.
 - GRAIN grid question.
 - Ledgerline phone chips question.
-- When to swap the /concept pages onto the live addresses. READY (Dec 11): branch `go-live` (build.py `--go-live` + /concept* 301s in whop-site/server/index.js), zip ziman-sites-v592.zip built from it (v591 + the Portfolio light-hop flash fix), all 8 pages ALL CLEAR at the real addresses. Ryder is checking v590 on his phone first; on his go: merge go-live into main (it is v592). /website-designs and /get-started stay as they are.
+- DONE: the /concept pages went live at the real addresses in v592 (Dec 11). build.py does it by default now (GO_LIVE; `--old-site` = the old pages); /concept* 301 to the real addresses (whop-site/server/index.js). /website-designs and /get-started kept. v593: desktop Home ending drawn in its own section canvas (scrolls with the words).
 - Cirrus Dairy demo: list it on Portfolio/home/sitemap or not?
 - Wallpapers round 2: any he likes?
 - What are Vulcaris and the "Afterglow Detailing" folder?
