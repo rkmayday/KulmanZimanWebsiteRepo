@@ -35,7 +35,7 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
   outline: 1px solid var(--rz-ring); outline-offset: -1px;
   transition: outline-color .3s, background-color .3s, transform .35s var(--rz-e);
 }
-.rz-pill:focus-visible, .rz-btn:focus-visible, .rz-mail:focus-visible, .rz-a:focus-visible, .rz-demo:focus-visible, .rz-feat:focus-visible, .rz-back:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.rz-pill:focus-visible, .rz-btn:focus-visible, .rz-mail:focus-visible, .rz-a:focus-visible, .rz-demo:focus-visible, .rz-back:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .rz-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px;
   background: #fff; color: #0a1433; font: 500 15px/1 var(--c3-sans); text-decoration: none; white-space: nowrap;
@@ -103,40 +103,58 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
   background: radial-gradient(60% 50% at 50% 50%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%); will-change: transform; }
 .rz-tilt.is-hov .rz-sheen { opacity: 1; }
 
-/* the back: navy-black brushed card (the live card's back, rebuilt) */
+/* the back: the /concept home in its dark version (Ryder, Dec 11: "redo the backside to get it a theme like the home page,
+   but a dark version"). The home's grey ground becomes deep navy, its porcelain DNA is re-lit as dark chrome (the real hero
+   capture, assets/c3p/ryder/helix-dark-*.webp, 1120px for 2x), the brand icon's white ZS sits in its navy pill, the name
+   takes the home's serif italic accent and the labels its mono. Sizes come from the card's own width (cqw), so the same
+   layout fits a 400px desktop card and a 170px card on a 320px phone. */
 .rzf-back {
-  display: grid; grid-template-rows: auto auto auto auto; align-content: space-between; text-align: left; gap: 3cqw; padding: 8cqw 8cqw 7cqw; color: #fff;
-  background: linear-gradient(160deg, #0f1c48 0%, #0a1433 38%, #03060f 100%);
+  display: grid; grid-template-rows: auto 1fr auto auto; text-align: left; gap: 3.4cqw; padding: 8cqw 8cqw 7.5cqw; color: #fff;
+  background: linear-gradient(165deg, #0d1a45 0%, #0a1433 34%, #050a1c 100%);
 }
-.rzf-back::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 1px, rgba(255, 255, 255, 0) 1px 3px); }
-.rzf-back > :not(.rz-sheen) { position: relative; z-index: 1; }
-.cb-top { display: flex; align-items: center; justify-content: space-between; }
-.cb-mark { width: 17cqw; height: auto; fill: #fff; }
-.cb-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 clamp(10px, 3cqw, 12px)/1 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
+/* the light the helix stands in (upper right), and a calm floor under the contact rows: both drawn once, never animated */
+.rzf-back::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 55% at 88% 22%, rgba(42, 79, 196, .34), rgba(42, 79, 196, 0) 70%); }
+.rzf-back::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 10, 28, 0) 38%, rgba(5, 10, 28, .7) 62%, rgba(5, 10, 28, .92) 100%); }
+.rzf-back > :not(.rz-sheen):not(.cb-art) { position: relative; z-index: 1; }
+.cb-art { position: absolute; z-index: 0; top: -5%; right: -13%; width: 68%; aspect-ratio: 1120 / 1500; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 34%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 34%); }
+.cb-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cb-top { display: flex; align-items: center; gap: 4cqw; }
+/* the brand icon (icon B): the white ZS in the navy "Get started" pill, ringed so it reads on the navy ground */
+.cb-pill { display: inline-grid; place-items: center; padding: 2.8cqw 4.2cqw; border-radius: 999px; background: #0a1433;
+  outline: 1px solid rgba(201, 212, 245, .32); outline-offset: -1px; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .8); }
+.cb-mark { display: block; width: 11.5cqw; height: auto; fill: #fff; overflow: visible; }
+.cb-id { align-self: end; display: grid; justify-items: start; gap: 2.2cqw; }
+.cb-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 clamp(10px, 3cqw, 12px)/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 .cb-tag i { width: 7px; height: 7px; border-radius: 2px; background: #2a4fc4; }
-.cb-id { align-self: end; display: grid; gap: 2.4cqw; }
-.cb-nm { font: 500 clamp(26px, 11cqw, 44px)/1.06 var(--c3-sans); color: #fff; }
-.cb-role { font: 500 clamp(10px, 3.1cqw, 12.5px)/1 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
-.cb-lines { display: grid; padding-top: 3cqw; border-top: 1px solid rgba(201, 212, 245, .14); }
-.cb-lines a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; color: #e4e9f7; font: 400 clamp(12px, 3.7cqw, 15px)/1.2 var(--c3-sans); text-decoration: none; transition: color .3s; }
-.cb-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(42, 79, 196, .22); outline: 1px solid rgba(201, 212, 245, .22); outline-offset: -1px; transition: outline-color .3s, background-color .3s; }
+.cb-nm { display: block; font: 500 clamp(24px, 10cqw, 40px)/1.1 var(--c3-sans); color: #fff; white-space: nowrap; }
+/* "Ziman" in the home's serif italic; padding + equal negative margin give the italic's overhang room inside its own box */
+.cb-nm em { display: inline-block; font: 400 1.16em/1 var(--c3-serif); font-style: italic; color: #fff; padding: .06em .16em .12em .12em; margin: -.06em -.16em -.12em -.12em; }
+.cb-role { font: 500 clamp(10px, 3.1cqw, 12.5px)/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
+.cb-lines { display: grid; padding-top: 3cqw; border-top: 1px solid rgba(201, 212, 245, .16); }
+.cb-lines a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 42px; color: #e4e9f7; font: 400 clamp(12px, 3.7cqw, 15px)/1.3 var(--c3-sans); text-decoration: none; transition: color .3s; }
+.cb-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background-color: rgba(10, 20, 51, .9); outline: 1px solid rgba(201, 212, 245, .26); outline-offset: -1px; transition: outline-color .3s, background-color .3s; }
 .cb-ic svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .cb-ic svg.fill { fill: #fff; stroke: none; }
-@media (hover: hover) and (pointer: fine) { .cb-lines a:hover { color: #fff; } .cb-lines a:hover .cb-ic { outline-color: #fff; background-color: rgba(42, 79, 196, .45); } }
+@media (hover: hover) and (pointer: fine) { .cb-lines a:hover { color: #fff; } .cb-lines a:hover .cb-ic { outline-color: #fff; background-color: rgba(42, 79, 196, .5); } }
 .cb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cb-save { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; white-space: nowrap; border-radius: 999px; background: #fff; color: #0a1433; font: 500 15px/1 var(--c3-sans); text-decoration: none; transition: background-color .3s; }
+.cb-save { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; white-space: nowrap; border-radius: 999px; background: #fff; color: #0a1433; font: 500 15px/1.2 var(--c3-sans); text-decoration: none; transition: background-color .3s; }
 @media (hover: hover) and (pointer: fine) { .cb-save:hover { background-color: #e1e7f7; } }
+/* the QR stays black on a white tile (it must scan), 2px modules at 2x */
 .cb-qr { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; background: #fff; }
 .cb-qr img { width: 58px; height: 58px; image-rendering: pixelated; }
 /* the back, compact: chosen by the card's own width (container query), not the viewport, so it fits on every layout
    (1024-1179, short desktops, phones). Rows 36px with 44px hit areas; the name on one line; the QR keeps 2px modules */
 @container (max-width: 349.98px) {
-  .rzf-back { gap: 2.4cqw; padding: 6cqw 6cqw 7cqw; }
-  .cb-mark { width: 13cqw; }
-  .cb-tag { font-size: clamp(9px, 3.8cqw, 12px); gap: 6px; }
-  .cb-nm { font-size: clamp(19px, 10cqw, 34px); }
-  .cb-nm br { display: none; }
-  .cb-role { font-size: clamp(9px, 3.8cqw, 12px); }
+  .rzf-back { gap: 2.6cqw; padding: 7cqw 7cqw 7cqw; }
+  .cb-pill { padding: 2.6cqw 3.8cqw; }
+  .cb-mark { width: 11cqw; }
+  .cb-tag { font-size: clamp(9px, 3.6cqw, 12px); gap: 6px; }
+  .cb-tag i { width: 6px; height: 6px; }
+  .cb-nm { font-size: clamp(17px, 9.4cqw, 32px); }
+  .cb-role { font-size: clamp(9px, 3.6cqw, 12px); }
   .cb-lines { padding-top: 2cqw; }
   .cb-lines a { min-height: 36px; gap: 10px; font-size: clamp(11px, 5.4cqw, 14px); }
   .cb-lines a::before { content: ""; position: absolute; inset: -4px 0; }
@@ -144,9 +162,19 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
   .cb-ic svg { width: 12px; height: 12px; }
   .cb-save { padding: 0 18px; font-size: 14px; }
   .cb-qr { width: 66px; height: 66px; border-radius: 10px; }
+  .cb-art { top: -10%; right: -22%; width: 64%; }
 }
 /* below 280px there is no room for the QR (the same page is one tap away) */
 @container (max-width: 279.98px) { .cb-qr { display: none; } }
+/* the smallest cards (a 320px phone): tighter rows, so the whole back fits with room round it */
+@container (max-width: 199.98px) {
+  .rzf-back { gap: 2cqw; padding: 6.5cqw 7cqw; }
+  .cb-mark { width: 10cqw; }
+  .cb-nm { line-height: 1.05; }
+  .cb-lines { padding-top: 1.2cqw; }
+  .cb-lines a { min-height: 32px; }
+  .cb-lines a::before { inset: -6px 0; }
+}
 
 .rz-flipbtn { background-color: #0a1433; padding: 0 20px 0 8px; }
 @media (hover: hover) and (pointer: fine) { .rz-flipbtn:hover { background-color: #12235a; } }
@@ -160,7 +188,10 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-h1 { margin: 12px 0 0; color: #fff; font: 400 clamp(80px, 9vw, 150px)/.94 var(--c3-sans); white-space: nowrap; }
 .rz-h1 .rz-ln { display: block; width: max-content; }
 .rz-h1 em { font-size: 1.1em; }
-.rz-ln { display: inline-block; overflow: hidden; padding: .04em .06em .14em 0; margin: -.04em -.06em -.14em 0; vertical-align: top; }
+/* the line masks reach well past the italic Z's overhang (left) and the descenders (bottom); the em carries its own room,
+   so a Safari layer on the rising span covers its ink too */
+.rz-ln { display: inline-block; overflow: hidden; padding: .06em .1em .16em .14em; margin: -.06em -.1em -.16em -.14em; vertical-align: top; }
+.rz-h1 em { display: inline-block; padding: 0 .08em 0 .1em; margin: 0 -.08em 0 -.1em; }
 .rz-ln > span { display: inline-block; }
 .rz-js .rz-ln > span { transform: translateY(110%); }
 .rz-ln > span { transition: transform 1s var(--rz-e) var(--rd, 0s); }
@@ -198,10 +229,13 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
 .rz-dates > span.on { opacity: 1; transform: none; }
 .rz-dates > span.up { transform: translateY(-8px); }
 .rz-dates small { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .1em; color: var(--rz-lab); }
-.rz-dates b { font: 400 clamp(44px, 4.8vw, 78px)/1 var(--c3-serif); font-style: italic; color: #fff; white-space: nowrap; }
+/* every big serif date, the small year and the 01 / 07 counter carry room for their ink in their own boxes (Safari cuts ink
+   at a fading layer's laid-out boxes) */
+.rz-dates b { font: 400 clamp(44px, 4.8vw, 78px)/1 var(--c3-serif); font-style: italic; color: #fff; white-space: nowrap; padding: .12em .16em .14em .16em; margin: -.12em -.16em -.14em -.16em; }
+.rz-dates small { padding: .1em .2em; margin: -.1em -.2em; }
 .rz-count { margin: 10px 0 0; font: 500 12px/1 var(--c3-mono); letter-spacing: .1em; color: #fff; }
 .rz-cn { display: inline-grid; }
-.rz-cn > span { grid-area: 1 / 1; opacity: 0; transition: opacity .4s; }
+.rz-cn > span { grid-area: 1 / 1; opacity: 0; transition: opacity .4s; padding: .2em .14em; margin: -.2em -.14em; }
 .rz-cn > span.on { opacity: 1; }
 .rz-head { display: grid; gap: 14px; margin-bottom: clamp(48px, 9vh, 96px); }
 .rz-h2 { color: #fff; }
@@ -232,20 +266,21 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
 .rz-hair { position: absolute; top: 14px; left: calc(var(--rz-sp) + 52px); width: calc(var(--rz-gap) + var(--rz-cw) / 2 - 74px); height: 1px; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, rgba(255, 255, 255, .75), rgba(42, 79, 196, .35)); transition: transform .5s var(--rz-e); }
 .rz-it.cur .rz-hair { transform: scaleX(1); }
-.rz-date { margin: 4px 0 0; font: 500 12.5px/1.4 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
+.rz-date { margin: calc(4px - .1em) 0 -.1em; padding: .1em 0; font: 500 12.5px/1.4 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 .rz-it h3 { margin: 10px 0 0; color: #fff; font: 500 clamp(24px, 2.2vw, 32px)/1.18 var(--c3-sans); }
 .rz-it > p:not(.rz-date):not(.rz-cap) { margin: 12px 0 0; max-width: 46ch; color: var(--rz-txt); font-size: 17px; line-height: 1.6; }
 .rz-acts { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 22px; }
 /* evidence at the real dates */
 .rz-ev { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
 .rz-zs { gap: 28px; margin-top: 30px; }
-.rz-zsm { flex: none; width: clamp(110px, 11vw, 160px); height: auto; fill: #fff; }
+.rz-zsm { flex: none; width: clamp(110px, 11vw, 160px); height: auto; fill: #fff; overflow: visible; }
 .rz-ren { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: start; gap: 8px 10px; font: 500 12.5px/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 .rz-ren .rz-is { color: #fff; }
 .rz-ren .rz-url { grid-column: 1 / -1; text-transform: none; }
 .rz-arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.rz-zs { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--rz-e); }
-.rz-it.on .rz-zs { clip-path: inset(0 0 0 0); }
+/* the wipe opens past the box on every side (the logo's and the letters' ink never meets its edge) */
+.rz-zs { clip-path: inset(-12px 100% -12px -12px); transition: clip-path .9s var(--rz-e); }
+.rz-it.on .rz-zs { clip-path: inset(-12px -12px -12px -12px); }
 .rz-scf { display: block; max-width: 520px; margin-top: 26px; color: inherit; text-decoration: none; }
 .rz-scf .rz-frame { border-radius: 14px; }
 .rz-js .rz-scf .rz-shot img { clip-path: inset(0 0 100% 0); }
@@ -254,6 +289,9 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
 @media (hover: hover) and (pointer: fine) { .rz-scf:hover .rz-frame { outline-color: #b9c8ff; } .rz-scf:hover .rz-shot img { transform: scale(1.02); } }
 .rz-sc { margin-top: 14px; }
 .rz-sclogo { width: 34px; height: 41px; background: #fff; -webkit-mask: url(../clients/sports-culture-logo.svg) center / contain no-repeat; mask: url(../clients/sports-culture-logo.svg) center / contain no-repeat; }
+/* the same logo on a padded canvas (its ink came within 0.1px of the mask's edge): the box grows 3px each side (negative
+   margins, so nothing moves) and the mask is sized so the logo lands exactly where it was */
+.rz-sclogo { box-sizing: content-box; padding: 3px; margin: -3px; -webkit-mask: url(ryder/sports-culture-logo-pad.svg) center / calc(34px * 320.62 / 296.62) calc(34px * 379.5 / 296.62) no-repeat; mask: url(ryder/sports-culture-logo-pad.svg) center / calc(34px * 320.62 / 296.62) calc(34px * 379.5 / 296.62) no-repeat; }
 .rz-cap { margin: 30px 0 0; font: 500 12px/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 body.c3 .rz-quote { width: auto; margin: 12px 0 0; max-width: 560px; }
 body.c3 .rz-quote .rv-score { justify-items: start; grid-template-columns: auto auto; align-items: center; gap: 4px 14px; margin-top: 0; }
@@ -272,11 +310,10 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
 /* ---------- 3. THE WORK ---------- */
 .rz-work { width: min(var(--c3p-w), 100%); margin: 0 auto; padding: clamp(110px, 18vh, 200px) var(--c3-gut) clamp(60px, 10vh, 110px); }
 .rz-whead { display: grid; gap: 14px; margin-bottom: clamp(36px, 6vh, 64px); max-width: 640px; }
-.rz-feat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 3.4vw, 56px); align-items: center; color: inherit; text-decoration: none; }
 .rz-frame { display: block; border-radius: 18px; overflow: hidden; background: #0a1433; outline: 1px solid rgba(201, 212, 245, .16); outline-offset: -1px; box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .9); transition: outline-color .4s; }
 .rz-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #08112b; }
 .rz-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(201, 212, 245, .22); }
-.rz-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 10px; font: 400 11.5px/1 var(--c3-mono); color: var(--rz-lab); }
+.rz-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 10px; font: 400 11.5px/1.6 var(--c3-mono); color: var(--rz-lab); }
 .rz-shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a1433; }
 .rz-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--rz-e); }
 /* the projector wipe: each screenshot reveals top to bottom, once */
@@ -284,27 +321,27 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
 .rz-wipe .rz-shot img { transition: clip-path .9s var(--rz-e) var(--dl, 0s), transform .6s var(--rz-e); }
 .rz-js .rz-wipe.in .rz-shot img { clip-path: inset(0 0 0 0); }
 .rz-wipe { opacity: 1; }
-.rz-fmeta { display: grid; justify-items: start; gap: 10px; }
-.rz-ft { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px 0 12px; border-radius: 999px; font: 500 12px/1 var(--c3-mono); letter-spacing: .08em; text-transform: uppercase; color: #fff; outline: 1px solid var(--rz-ring); outline-offset: -1px; }
-.rz-ft svg { width: 13px; height: 13px; fill: #fff; }
-.rz-fmeta b { margin-top: 8px; color: #fff; font: 400 clamp(44px, 4.4vw, 68px)/1 var(--c3-sans); }
-.rz-fmeta small, .rz-dm small { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rz-lab); }
+/* the six: the top two of each package, grouped by package (Premium, Professional, Starter) */
+.rz-pks { display: grid; gap: clamp(52px, 8vh, 88px); }
+.rz-pk { display: grid; gap: clamp(18px, 2.4vh, 26px); }
+.rz-pkh { display: flex; align-items: baseline; gap: 16px; margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--rz-line); }
+.rz-pkn { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .1em; color: #8e9cc8; }
+.rz-pkh b { color: #fff; font: 400 clamp(30px, 2.8vw, 42px)/1.15 var(--c3-sans); }
+.rz-pkp { margin-left: auto; font: 500 13px/1.4 var(--c3-mono); letter-spacing: .08em; color: #fff; }
+.rz-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); }
+.rz-dm small { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rz-lab); }
 .rz-dm small span { white-space: nowrap; }
-.rz-fd { max-width: 36ch; color: var(--rz-txt); font-size: 17px; line-height: 1.55; }
 .rz-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: #fff; font: 500 15px/1 var(--c3-sans); }
-.rz-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); margin-top: clamp(56px, 9vh, 96px); }
 .rz-demo { display: grid; align-content: start; border-radius: 18px; overflow: hidden; background: #0a1433; color: inherit; text-decoration: none;
   outline: 1px solid rgba(201, 212, 245, .14); outline-offset: -1px; transition: outline-color .4s, transform .45s var(--rz-e); }
 .rz-dm { display: grid; justify-items: start; gap: 6px; padding: 18px 20px 20px; }
 .rz-dm .rz-ix { color: #8e9cc8; }
-.rz-dm b { color: #fff; font: 500 22px/1.2 var(--c3-sans); }
-.rz-dd { color: var(--rz-txt); font-size: 15px; line-height: 1.5; }
+.rz-dm b { color: #fff; font: 500 clamp(22px, 1.9vw, 28px)/1.2 var(--c3-sans); }
+.rz-dd { max-width: 46ch; color: var(--rz-txt); font-size: 15.5px; line-height: 1.5; }
 @media (hover: hover) and (pointer: fine) {
-  .rz-feat:hover .rz-frame { outline-color: #b9c8ff; }
-  .rz-feat:hover .rz-shot img { transform: scale(1.02); }
   .rz-demo:hover { outline-color: #b9c8ff; transform: translateY(-4px); }
   .rz-demo:hover .rz-shot img { transform: scale(1.03); }
-  .rz-feat:hover .rz-go svg, .rz-demo:hover .rz-go svg { transform: translateX(4px); }
+  .rz-demo:hover .rz-go svg { transform: translateX(4px); }
 }
 .rz-more { margin: 28px 0 0; display: flex; justify-content: flex-end; }
 .rz-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; margin-top: clamp(40px, 7vh, 72px); padding: clamp(28px, 3vw, 44px); border-radius: 22px; background: #0a1433; outline: 1px solid rgba(201, 212, 245, .14); outline-offset: -1px; }
@@ -385,8 +422,6 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-head { margin-left: 88px; }
   .rz-hair { display: none; }
   .rz-it { min-height: 0; padding-bottom: 72px; }
-  .rz-feat { grid-template-columns: minmax(0, 1fr); }
-  .rz-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- phones: the calm version (one column, nothing sideways, 44px+ targets, no hover lifts) ---------- */
@@ -429,8 +464,12 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-acts > * { min-height: 48px; }
   body.c3 .rz-quote .rv-score b { font-size: 44px; }
   .rz-work { padding-top: 96px; }
-  .rz-fmeta b { font-size: 44px; }
-  .rz-sheet { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rz-pks { gap: 44px; }
+  .rz-pk { gap: 14px; }
+  .rz-pkh { padding-bottom: 12px; }
+  .rz-pkh b { font-size: 28px; }
+  .rz-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rz-demo .rz-bar { display: none; }
   .rz-demo { grid-template-columns: 42% minmax(0, 1fr); align-items: center; min-height: 104px; border-radius: 16px; }
   .rz-demo .rz-shot { height: 100%; aspect-ratio: auto; min-height: 104px; }
   .rz-demo .rz-shot img { object-position: 0 0; }
@@ -461,8 +500,8 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
 /* small phones: the finale line on two lines, well inside the disc */
 @media (max-width: 369px) { .rz-endh em { display: block; } }
 @media (hover: none), (pointer: coarse) {
-  .rz-pill:active, .rz-btn:active, .rz-demo:active, .rz-feat:active { transform: scale(.98); }
-  .rz-demo, .rz-feat { transition: transform .25s var(--rz-e), outline-color .4s; }
+  .rz-pill:active, .rz-btn:active, .rz-demo:active { transform: scale(.98); }
+  .rz-demo { transition: transform .25s var(--rz-e), outline-color .4s; }
 }
 
 /* ---------- reduced motion: no intro, no rises; the flip is a short crossfade ---------- */
@@ -478,6 +517,17 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-js .rz-wipe .rz-shot img { clip-path: none; transition: none; }
   .rz-zs { clip-path: none; transition: none; }
   .rz-sig mask path { stroke-dashoffset: 0 !important; stroke-opacity: 1 !important; animation: none !important; }
+}
+/* the nav and footer ZS on this page: the shared mask (kz-logo.svg) has the S touching the top and bottom of its canvas, so
+   its outer edge pixels were trimmed where the logo sits on a fractional pixel. Here the same logo is drawn from a padded
+   canvas (ryder/zs-logo-pad.svg, 12 units each side) at exactly the same size and place, in a box 2px bigger each side
+   (negative margins: nothing moves). */
+body.rz .nav .brand, body.rz .zf-brand { -webkit-mask: url(ryder/zs-logo-pad.svg) center / var(--rz-lw) var(--rz-lh) no-repeat; mask: url(ryder/zs-logo-pad.svg) center / var(--rz-lw) var(--rz-lh) no-repeat; padding: 2px; }
+body.rz .nav .brand { --rz-lw: calc(43px * 624 / 600); --rz-lh: calc(43px * 359 / 600); margin: -2px; }
+body.rz .zf-brand { --rz-lw: calc(54px * 624 / 600); --rz-lh: calc(54px * 359 / 600); margin: -2px -2px 14px; }
+@media (hover: none), (pointer: coarse) {
+  body.rz .nav .brand { padding-block: 14.5px; margin-block: -14.5px; }
+  body.rz .zf-brand { padding-block: 14.5px; margin: -14.5px -2px 1.5px; }
 }
 /* the shared phone review "landing sheen" is tuned for a white card: on this page's dark card it is kept soft */
 body.rz .rz-quote .c3m-glare::before { opacity: .3; }

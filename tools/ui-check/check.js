@@ -355,10 +355,10 @@ const findCuts = async (layerSel) => {
           if (where !== 'page') { const opener = p3.locator(where).filter({ visible: true }).first(); if (!(await opener.count())) continue;
             const url0 = p3.url();
             try { await opener.click({ timeout: 4000 }); } catch (e) { try { await opener.evaluate(e => e.click()); } catch (e2) {} }   // covered on a phone: click it from the page
-            await p3.waitForTimeout(1200);
+            const open = await p3.waitForFunction(L => [...document.querySelectorAll(L)].some(e => e.checkVisibility && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })), LAYER, { timeout: 4000 }).then(() => true, () => false);
             if (p3.url() !== url0) { await p3.goBack().catch(() => {}); continue; }
-            if (!(await p3.evaluate(L => [...document.querySelectorAll(L)].some(e => e.checkVisibility && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })), LAYER))) {
-              if (process.env.UICK_DEBUG) console.log(`    cut check: ${where} did not open`); continue; } }
+            if (!open) { if (process.env.UICK_DEBUG) console.log(`    cut check: ${where} did not open`); await p3.keyboard.press('Escape'); await p3.waitForTimeout(700); continue; }
+            await p3.waitForTimeout(1200); }
           const lbl = where === 'page' ? '' : (where === '.gear' ? ' (settings)' : ' (popup)');
           const res = await p3.evaluate(`(${findCuts.toString()})(${where === 'page' ? 'null' : JSON.stringify(LAYER)})`);
           nLetters += res.n; if (process.env.UICK_DEBUG) console.log(`    cut check ${where}: ${res.n} letter(s)`);

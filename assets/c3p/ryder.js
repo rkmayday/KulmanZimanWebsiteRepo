@@ -203,7 +203,7 @@ void main() {
     const cardBox = $('#rz-card'), tilt = $('#rz-tilt'), flipEl = $('#flip'), flipBtn = $('#flip-btn'), txt = $('#rz-txt');
     const nodes = $$('.rz-node'), items = $$('.rz-it'), tl = $('#timeline'), lit = $('.rz-lit');
     const sup = $('.rz-super'), dates = $$('.rz-dates > span'), counts = $$('.rz-cn > span');
-    const work = $('#work'), whead = $('#rz-whead'), fmeta = $('.rz-fmeta'), more = $('.rz-more'), storyHead = $('.rz-story .rz-head');
+    const work = $('#work'), whead = $('#rz-whead'), pkh = $('.rz-pkh'), more = $('.rz-more'), storyHead = $('.rz-story .rz-head');
     const nextIt = $('.rz-it.rz-next'), cta = $('#rz-cta');
     const end = $('.rz-end'), ringD = $('.rz-ringd'), ringM = $('.rz-ringm'), endOut = $('.rz-endout'), foot = $('footer.zf');
     const sign = $('.rz-sign');
@@ -258,9 +258,9 @@ void main() {
       M.work = work ? docRect(work)[1] : 1e9;
       M.nextB = nextIt ? docRect(nextIt)[3] : M.work;
       // the work's key light: a big circle whose rim runs from just right of the heading (top) to just above the
-      // featured build's words at the screen's right edge, its centre up and to the right (so the light falls lower left)
-      if (whead && fmeta) {
-        const wr = docRect(whead), fm = docRect(fmeta);
+      // first package's row (Premium) at the screen's right edge, its centre up and to the right (so the light falls lower left)
+      if (whead && pkh) {
+        const wr = docRect(whead), fm = docRect(pkh);
         const p1 = [M.vw - 16, fm[1] - 64], p2 = [Math.min(wr[2], wr[0] + 660) + 80, wr[1] - .1 * M.vh];
         const cx = p2[0] - p1[0], cy = p2[1] - p1[1], ch = Math.hypot(cx, cy) || 1;
         const Rk = Math.max(1.05 * md, ch * .8), h = Math.sqrt(Math.max(0, Rk * Rk - ch * ch / 4));
@@ -278,7 +278,7 @@ void main() {
         const sr = docRect(sup), b = sup.querySelector('.rz-dates b'), br = b && docRect(b), lr = docRect(sup.parentNode);
         if (br) { sa = (br[1] + br[3]) / 2 - sr[1]; sPad = Math.max(0, lr[3] - (M.ny[M.ny.length - 1] - sa + (sr[3] - sr[1]))); }
       }
-      M.guards = [txt, storyHead, nextIt, whead, fmeta, more, cta, ringM && ringM.offsetWidth ? endOut : null].filter(Boolean).map(docRect);
+      M.guards = [txt, storyHead, nextIt, whead, pkh, more, cta, ringM && ringM.offsetWidth ? endOut : null].filter(Boolean).map(docRect);
       // whole-pixel snaps: the timeline's round nodes and the flip button's round icon, so each symbol sits dead centre
       const snaps = snapEls.map(e => { const t = e === flipBtn ? e.querySelector('.rz-ic') : e; const r = t.getBoundingClientRect();
         return (Math.round(r.left * d) / d - r.left).toFixed(3) + 'px ' + (Math.round(r.top * d) / d - r.top).toFixed(3) + 'px'; });
