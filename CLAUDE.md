@@ -1,15 +1,20 @@
 # Working on this repo
 
-- **Read MEMORY.md first.** It holds everything about Ziman Sites, Ryder, the clients, the ship process and how he
-  wants to work, so a new session can pick up where the last one left off. Update it (and push) whenever something
-  important changes.
+- **Read MEMORY.md first, fully.** It is the handbook: Ziman Sites, Ryder, the brand, his design standards, the demos,
+  the clients, the ship process and how he wants to work, so a new session can pick up where the last one left off.
+  Update it (and push) whenever something important changes, and fully at the end of each month (Ryder starts a new
+  chat about once a month). The full old dated log is docs/memory-archive.md (not read by default).
+- **No helper agents or multi-agent workflows unless Ryder asks** (they burned most of the usage). Do the work
+  directly; keep checks and screenshots lean.
 
 - **Always back up to GitHub.** After every meaningful change, commit and push to the
   KulmanZimanWebsiteRepo GitHub repository. Never leave work only in a local or cloud checkout.
-- Build with `python3 build.py`; output goes to `dist/` (not committed).
-- Respect `prefers-reduced-motion` and touch devices for anything added to `assets/motion.js`.
+- Build with `python3 build.py --theme mono --out <dir>` (default output `dist-mono/`; plain `python3 build.py` is the old
+  royal theme). Build output is not committed.
+- Respect `prefers-reduced-motion` and touch devices for anything animated we add (assets/motion.js and everywhere else).
 - Sample (demo) openings: one scroll to play, then the scroll glides to a stop right after the animation,
   when the headline is fully in: set `data-stop` on the `.stage` to that point on the timeline (smooth.js stops there).
+  Ziman Sites' own pages have no scroll stop.
 - Don't add testimonials, client logos or stats that aren't real.
 - Client copies on the Portfolio "Our clients" section (static/work/<client>.html, made by a clients/make-*.py script):
   before adding one, compress it as much as possible without a visible change: every photo resized to the size it
