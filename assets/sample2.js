@@ -55,7 +55,7 @@
           if (!n.textContent.trim()) return;
           const frag = document.createDocumentFragment();
           n.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) { frag.append(p); return; }
-            const w = document.createElement('span'); w.className = 'sw-word'; w.textContent = p; frag.append(w); words.push(w); });
+            const w = document.createElement('span'); w.className = 'sw-word sw-wt'; w.textContent = p; frag.append(w); words.push(w); });
           n.replaceWith(frag);
         } else if (n.nodeType === 1 && n.tagName !== 'BR') {
           const cs = getComputedStyle(n);

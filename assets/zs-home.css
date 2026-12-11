@@ -26,7 +26,9 @@ body.zh h2{font-weight:700;letter-spacing:-.03em;line-height:1.04}
   font:500 12.5px/1 var(--m);letter-spacing:.05em;color:rgba(225,232,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .zh-chip i{width:8px;height:8px;border-radius:2px;background:#7fa0ff;box-shadow:0 0 0 4px rgba(127,160,255,.18);animation:zhPulse 2.2s infinite}
 @keyframes zhPulse{50%{box-shadow:0 0 0 8px rgba(127,160,255,0)}}
-.zh-h1{margin-top:20px;font-size:clamp(2.9rem,6.5vw,6.3rem);font-weight:700;letter-spacing:-.032em;line-height:1.07}
+/* padding + equal negative margin: room for the ink of the last letter on each line (the tight letter-spacing pushes it past
+   the box), which Safari otherwise slices off while the heading rises in (zhUp); nothing moves */
+.zh-h1{margin-top:20px;padding-inline:.08em;margin-inline:-.08em;font-size:clamp(2.9rem,6.5vw,6.3rem);font-weight:700;letter-spacing:-.032em;line-height:1.07}
 .zh-rot{display:inline-grid;justify-items:center;padding-bottom:.08em}
 .zh-rot>span{grid-area:1/1;display:inline-block;background:linear-gradient(96deg,#f2f5ff 8%,#9db2ff 48%,#4d6fe0 92%);-webkit-background-clip:text;background-clip:text;color:transparent;
   transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .55s,filter .55s}

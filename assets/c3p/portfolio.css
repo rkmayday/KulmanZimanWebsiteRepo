@@ -193,7 +193,8 @@ html:not(.pf-js) .pf-tab[aria-selected="true"], .pf-tabs:not(.pf-ready) .pf-tab[
 .pf-cshot { display: block; overflow: hidden; text-decoration: none; border-radius: 16px; background: #0d1838; box-shadow: 0 0 0 1px var(--pf-line2), 0 30px 60px -36px rgba(0, 0, 0, .9); transition: transform .5s var(--pf-ease), box-shadow .5s var(--pf-ease); }
 .pf-cbar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #0e1a42; border-bottom: 1px solid var(--pf-line); }
 .pf-cbar u { flex: none; width: 9px; height: 9px; border-radius: 50%; background: rgba(223, 230, 245, .2); }
-.pf-cbar em { min-width: 0; margin-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/1 var(--c3-mono); font-style: normal; color: rgba(200, 212, 245, .7); line-height: 1; }
+.pf-cbar em { min-width: 0; margin-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/1 var(--c3-mono); font-style: normal; color: rgba(200, 212, 245, .7); line-height: 1;
+  padding-block: .25em; margin-block: -.25em; }   /* room under the line for the tails of p / j (overflow: hidden cut them); the negative margin keeps it in place */
 .pf-cshot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; transition: transform .8s var(--pf-ease); }
 @media (hover: hover) and (pointer: fine) {
   .pf-cmade:hover { box-shadow: inset 0 0 0 1px rgba(223, 230, 245, .36); }

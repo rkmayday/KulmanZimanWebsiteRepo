@@ -11,6 +11,9 @@ font: inherit; color: inherit; margin: 0; padding: 0; align-self: auto; line-hei
 html body.c3 .zh-pk .amt .c3m-od .c3m-sr { position: absolute; }
 .c3m-odv { display: inline-flex; align-items: flex-start; }
 .c3m-dg { position: relative; display: inline-block; height: var(--lh, 1em); overflow: hidden; }
+/* a little room either side so a wide digit (the 4) is not sliced by the window it rolls in; the strip is centred in it, so
+   the digits stay exactly where they were (the .amt / .rv-score reset above zeroes span padding, hence the long selectors) */
+.c3m-dg, html body.c3 .zh-pk .amt .c3m-od span.c3m-dg, html body.c3 .rv-score b .c3m-od span.c3m-dg { padding-inline: .08em; margin-inline: -.08em; }
 .c3m-sz { visibility: hidden; display: block; line-height: var(--lh, 1em); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .c3m-st { position: absolute; left: 0; right: 0; top: 0; display: block; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .c3m-st i { display: block; font-style: normal; height: var(--lh, 1em); line-height: var(--lh, 1em); }
@@ -34,7 +37,7 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
 
   /* ---------- headings rise out of a mask, labels decode, sub-lines fade up ---------- */
   html.c3m .c3m-m { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .12em .18em; margin: -.1em -.12em -.18em; }
-  html.c3m .c3m-mi { display: inline-block; transform: translateY(112%); transition: transform .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 70ms + 40ms); }
+  html.c3m .c3m-mi { display: inline-block; padding-inline: .12em; margin-inline: -.12em; transform: translateY(112%); transition: transform .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 70ms + 40ms); }
   html.c3m .c3m-in .c3m-mi { transform: none; }
   html.c3m .c3-head .c3-lab { opacity: 0; transition: opacity .25s; }
   html.c3m .c3-head .c3-lab.c3m-in { opacity: 1; }

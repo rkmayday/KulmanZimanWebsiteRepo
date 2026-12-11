@@ -77,6 +77,12 @@ body.c3p-dark:not(.menu-open) .nav .gear, body.c3p-dark:not(.menu-open) .nav .bu
 .c3p-main { position: relative; }
 .c3p-main em, .c3p-em { font-family: var(--c3-serif); font-style: italic; font-weight: 400; }
 .c3p-main h1 em, .c3p-main h2 em, .c3p-main h3 em { font-size: 1.08em; line-height: 0; }
+/* room for the italic ink (Dec 11, Ryder: "there are still letters being cut. ex. question mark at bottom of help page"): an
+   italic letter pokes out past its own box (the top of a "?" at a line end, the tail of a "p" or the foot of an "N" at a line
+   start). Safari slices that ink off at the edge of a moving / fading box (the .rv reveal, .pf-in, any transform or opacity).
+   Padding on every line piece of the em (clone) with an equal negative margin widens the box the ink sits in without moving
+   a single letter. :where() keeps this at the lowest priority so a page's own em padding (.ab-name-b em, .rz-h em) wins. */
+:where(.c3p-main) :where(h1, h2, h3) em { padding-inline: .15em; margin-inline: -.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .c3p-lab { margin: 0; font-family: var(--c3-mono); font-weight: 500; font-size: 12px; line-height: 1.35; letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3p-lab); }
 .c3p-h1 { margin: 0; font-weight: 400; color: var(--c3p-ink); font-size: clamp(44px, 6.4vw, 104px); line-height: 1.02; text-wrap: balance; }
 .c3p-h2 { margin: 0; font-weight: 400; color: var(--c3p-ink); font-size: clamp(32px, 3.4vw, 52px); line-height: 1.1; text-wrap: balance; }
