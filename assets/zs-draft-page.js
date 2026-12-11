@@ -16,41 +16,34 @@ document.addEventListener('DOMContentLoaded', () => {
   set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';
   if (!set.cursorPicked2) set.cursor = true;   // a saved 'off' from before this counts only if it was chosen in Settings after the cursor came back on   // no white theme any more; a bad saved text size is reset
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
-  // the custom cursor: the live site's blend cursor (a dot that inverts what it is over, a hollow ring over anything clickable)
+  // the custom cursor (Dec 11): the computer's own cursor showing our dot (a ring over anything clickable), so the system
+  // draws it at full speed however busy the page is (a dot drawn by the page moved at a few frames a second on Ryder's
+  // Mac). zs-draft.css holds the images; here only its colour: dark over light backgrounds, white over dark
   if (fineP) {
-    const cur = document.createElement('div'); cur.className = 'blend-cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
-    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    let x = 0, y = 0, toneAt = 0, toneT = 0, dk = null, rnd = false;
     // over a round button (settings, menu, close...) the cursor stays a small dot, no ring: a second ring off-centre around a centred icon looked wrong (Ryder, Dec 9)
     const round = el => { if (!el) return null; const r = el.getBoundingClientRect(); if (r.width > 72 || Math.abs(r.width - r.height) > 2) return null; const br = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return br >= r.width / 2 - 1 ? el : null; };
-    // its colour: the opposite of the background under it (dark over light, white over dark), looked up at most every 90 ms
     const lum = c => { const m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return null; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
-    let toneAt = 0, toneT = 0;
+    // the background under the pointer, looked up at most every 90 ms (and after a scroll); the class only changes when it flips
     const tone = () => { toneT = 0; toneAt = performance.now();
       let el = document.elementFromPoint(x, y), L = null;
       for (; el && L === null; el = el.parentElement) L = lum(getComputedStyle(el).backgroundColor);
       if (L === null) L = lum(getComputedStyle(document.body).backgroundColor) ?? 0;
-      cur.classList.toggle('dk', L > .5); };
+      const v = L > .5; if (v !== dk) { dk = v; html.classList.toggle('zc-dk', v); } };
+    dk = (lum(getComputedStyle(document.body).backgroundColor) ?? 0) > .5; html.classList.toggle('zc-dk', dk);   // the page's own background until the pointer moves
     const toneSoon = () => { if (toneT) return; const w = 90 - (performance.now() - toneAt); if (w <= 0) tone(); else toneT = setTimeout(tone, w); };
-    addEventListener('scroll', () => { if (on) toneSoon(); }, { passive: true });
-    const tick = () => { cx = x; cy = y; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = 0; };   // sits exactly on the mouse, no trailing (Dec 9)
-    const show = v => { if (v !== on) { on = v; cur.classList.toggle('on', v); html.classList.toggle('blend-on', v); } };
-    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
-      if (!set.cursor) { show(false); return; } if (!on) show(true); tick(); toneSoon(); }, { passive: true });   // moved right away, not a frame later (Dec 11: it lagged behind a fast mouse)
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !set.cursor) return; x = e.clientX; y = e.clientY; toneSoon(); }, { passive: true });
+    addEventListener('scroll', () => { if (set.cursor) toneSoon(); }, { passive: true });
     const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
-    document.addEventListener('pointerover', e => { const t = e.target instanceof Element ? e.target : null;
-      const hot = t && t.closest(HOT); cur.classList.toggle('big', !!hot && !round(hot));
-      // over the tilting 3D cards the browser can paint the custom cursor behind the card, so the normal pointer shows there instead (Ryder, Dec 9: 'my mouse doesn't even show')
-      const nat = !!(t && t.closest('.dc,.tool,.idc,.tier,.cmade,.tn-p,[data-tilt]')); cur.classList.toggle('nat', nat); html.classList.toggle('cur-nat', nat);
-      cur.classList.toggle('text', !!(t && t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]'))); }, { passive: true });
-    html.addEventListener('mouseleave', () => show(false)); addEventListener('blur', () => show(false));
-    addEventListener('pointerdown', () => cur.classList.add('down'), { passive: true }); addEventListener('pointerup', () => cur.classList.remove('down'), { passive: true });
+    document.addEventListener('pointerover', e => { if (!set.cursor) return; const t = e.target instanceof Element ? e.target : null;
+      const r = !!round(t && t.closest(HOT)); if (r !== rnd) { rnd = r; html.classList.toggle('zc-round', r); } }, { passive: true });
   }
   // smooth scrolling off: a wheel listener that runs first and lets the browser scroll normally
   addEventListener('wheel', e => { if (!set.smooth) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   const apply = () => {
     html.classList.remove('light');   // the site is always black (Ryder, Dec 2: the white theme is gone for good)
     html.classList.toggle('tx-l', set.size === 'l'); html.classList.toggle('tx-xl', set.size === 'xl');
-    html.classList.toggle('has-cur', set.cursor && fineP);
+    html.classList.toggle('zc', !!(set.cursor && fineP));
     $$('button[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === set.theme)));
     $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === set.size)));
     $$('[data-set]').forEach(b => b.setAttribute('aria-checked', String(!!set[b.dataset.set])));
