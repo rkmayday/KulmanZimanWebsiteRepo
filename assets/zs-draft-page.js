@@ -22,10 +22,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
     // over a round button (settings, menu, close...) the cursor stays a small dot, no ring: a second ring off-centre around a centred icon looked wrong (Ryder, Dec 9)
     const round = el => { if (!el) return null; const r = el.getBoundingClientRect(); if (r.width > 72 || Math.abs(r.width - r.height) > 2) return null; const br = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return br >= r.width / 2 - 1 ? el : null; };
+    // its colour: the opposite of the background under it (dark over light, white over dark), looked up at most every 90 ms
+    const lum = c => { const m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return null; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
+    let toneAt = 0, toneT = 0;
+    const tone = () => { toneT = 0; toneAt = performance.now();
+      let el = document.elementFromPoint(x, y), L = null;
+      for (; el && L === null; el = el.parentElement) L = lum(getComputedStyle(el).backgroundColor);
+      if (L === null) L = lum(getComputedStyle(document.body).backgroundColor) ?? 0;
+      cur.classList.toggle('dk', L > .5); };
+    const toneSoon = () => { if (toneT) return; const w = 90 - (performance.now() - toneAt); if (w <= 0) tone(); else toneT = setTimeout(tone, w); };
+    addEventListener('scroll', () => { if (on) toneSoon(); }, { passive: true });
     const tick = () => { cx = x; cy = y; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = 0; };   // sits exactly on the mouse, no trailing (Dec 9)
     const show = v => { if (v !== on) { on = v; cur.classList.toggle('on', v); html.classList.toggle('blend-on', v); } };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
-      if (!set.cursor) { show(false); return; } if (!on) show(true); tick(); }, { passive: true });   // moved right away, not a frame later (Dec 11: it lagged behind a fast mouse)
+      if (!set.cursor) { show(false); return; } if (!on) show(true); tick(); toneSoon(); }, { passive: true });   // moved right away, not a frame later (Dec 11: it lagged behind a fast mouse)
     const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
     document.addEventListener('pointerover', e => { const t = e.target instanceof Element ? e.target : null;
       const hot = t && t.closest(HOT); cur.classList.toggle('big', !!hot && !round(hot));
