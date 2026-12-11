@@ -256,6 +256,7 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
 .rz-mark::before { content: ""; position: absolute; left: 7.5px; bottom: 9px; width: 1px; height: 400vh;
   background: linear-gradient(rgba(42, 79, 196, .9) calc(100% - 70vh), #fff); }
 .rz-mark::after { content: ""; position: absolute; left: 3px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 2px #050a1c;   /* (page navy, not a ring: it only hides the spine between the dot and its ring) */
   outline: 1px solid rgba(201, 212, 245, .4); outline-offset: 2px; }
 .rz-node {
   position: absolute; z-index: 2; left: calc(var(--rz-sp) - 14px); top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
