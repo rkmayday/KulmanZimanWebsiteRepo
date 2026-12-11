@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   // ---------- settings (saved on this device): theme, text size, custom cursor, 3D scene, animations, smooth scrolling ----------
   const html = document.documentElement, fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // a computer that couldn't keep up with the 3D before (zs-home.js, the /concept helix) starts light: no glass blur
+  try { if (localStorage.getItem('zs-lite')) html.classList.add('zs-lite'); } catch (e) {}
   const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the custom cursor is ON by default (Ryder, Dec 9 night: 'the site should automatically have the custom cursor on'); it was off for a few hours for the hover lag, now fixed without the colour-invert blend   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
   set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';

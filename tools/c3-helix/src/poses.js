@@ -34,10 +34,13 @@ export const KF = {
     turns: 2.6, R: 0.35, ang: 46, tilt: 24, spin: -0.3, ph: 2.58, z: 0.24, act: [1.05, 1.22], exitM: .8,
     // Q2 (v6 r2): the computer's path refitted on its own (the phone kept its own, uM / vM below): overlap, centroid and
     // lowest edge at every 10% of the act, averaged over four spin phases
-    u: [[0, 1.825], [0.2, 1.225], [0.4, 0.775], [0.6, 0.745], [0.8, 0.375], [1, -0.165], [1.2, -0.6902], [1.4, -0.815]],
-    v: [[0, -0.24], [0.2, -0.306], [0.4, -0.4236], [0.6, -0.458], [0.8, -0.584], [1, -0.5544], [1.2, -0.7536], [1.4, -0.702]],
+    // Dec 11 (Ryder's recording: it still went backwards halfway): v ran back from -.584 to -.554 (and -.754 to -.702),
+    // and u all but stopped between .4 and .6 before speeding up again. Both now only ever move one way, at a pace
+    // that slows a little then picks up again with no stall (same start and end)
+    u: [[0, 1.825], [0.2, 1.225], [0.4, 0.775], [0.6, 0.425], [0.8, 0.095], [1, -0.275], [1.2, -0.6902], [1.4, -0.815]],
+    v: [[0, -0.24], [0.2, -0.306], [0.4, -0.39], [0.6, -0.46], [0.8, -0.53], [1, -0.61], [1.2, -0.7], [1.4, -0.76]],
     uM: [[0, 1.825], [0.2, 1.225], [0.4, 0.985], [0.6, 0.745], [0.8, 0.265], [1, -0.095], [1.2, -0.6902], [1.4, -0.815]],
-    vM: [[0, -0.24], [0.2, -0.306], [0.4, -0.3936], [0.6, -0.438], [0.8, -0.504], [1, -0.5844], [1.2, -0.7536], [1.4, -0.702]],
+    vM: [[0, -0.24], [0.2, -0.306], [0.4, -0.3936], [0.6, -0.438], [0.8, -0.504], [1, -0.5844], [1.2, -0.7536], [1.4, -0.79]],
   },
   // Act 2: straight up through the screen at a constant speed, axis vertical at the centre, one turn and a bit per act.
   // Its top leans a little towards the camera (lean, deg), so its top end runs up faster than its bottom end (theirs:

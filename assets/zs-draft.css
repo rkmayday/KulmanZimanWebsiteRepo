@@ -521,6 +521,8 @@ body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.ls
 /* phones and tablets: no frosted-glass blur anywhere. Blurring over the moving 3D scene had to be redone every frame and
    made scrolling lag (Ryder, Dec 2: 'the site is so laggy on phone') */
 @media (hover:none),(pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+/* Dec 11: computers that can't keep up with the 3D (set by zs-home.js / the /concept helix) drop the glass blur too, like touch screens */
+html.zs-lite *,html.zs-lite *::before,html.zs-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Care Plan add-on (Dec 7): a wide card under the 3 packages (Pricing page + Home) and a slim row in the Get started popup.
    Glows navy on hover like the package cards. data-direct = straight to Whop checkout (no order form). */
 .zs-add{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:28px;margin:18px auto 0;padding:24px 30px;border-radius:26px;text-decoration:none;color:#fff;text-align:left;
