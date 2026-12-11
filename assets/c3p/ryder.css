@@ -8,10 +8,13 @@
 html.c3p-root { --c3p-bg: #050a1c; }
 body.rz {
   --rz-gap: clamp(150px, 14vw, 200px);
-  --rz-tw: 540px;
+  --rz-tw: clamp(460px, 40vw, 580px);
   --rz-shift: calc(var(--rz-cw) * .3 + 20px);
   /* the card: at most 400 CSS px (2x = the real 800 px photo); small enough that the eclipse around it fits on screen */
   --rz-cw: clamp(280px, min(calc((100svh - 300px) * .8), calc((100vw - var(--rz-gap) - var(--rz-tw) - 64px) / 1.6)), 400px);
+  /* the hero's first screen: the card (and its eclipse) sits in the middle of the screen under the nav */
+  --rz-top: calc(var(--c3p-navh) + 32px);
+  --rz-cm: max(0px, calc((100svh - var(--c3p-navh)) / 2 - 32px - var(--rz-cw) * .625));
   --rz-lab: #aebbe6;      /* labels: a solid colour, never alpha over the moving light */
   --rz-txt: #d5dbee;      /* body copy, solid */
   --rz-line: rgba(201, 212, 245, .18);
@@ -61,7 +64,7 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 }
 
 /* ---------- 1. THE FOUNDER ---------- */
-.rz-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding: calc(var(--c3p-navh) + 40px) var(--c3-gut) 64px; }
+.rz-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: start; padding: var(--rz-top) var(--c3-gut) 72px; }
 .rz-back {
   position: absolute; top: calc(var(--c3p-navh) + 12px); left: max(var(--c3-gut), calc(50% - 620px + var(--c3-gut)));
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
@@ -71,40 +74,42 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--rz-e); }
 @media (hover: hover) and (pointer: fine) { .rz-back:hover { outline-color: #fff; background-color: rgba(255, 255, 255, .07); } .rz-back:hover svg { transform: translateX(-3px); } }
 
-.rz-stage { display: grid; grid-template-columns: var(--rz-cw) minmax(0, var(--rz-tw)); column-gap: var(--rz-gap); justify-content: center; align-items: center; padding-left: var(--rz-shift); }
-.rz-cardcol { display: grid; justify-items: center; gap: 24px; }
+.rz-stage { display: grid; grid-template-columns: var(--rz-cw) minmax(0, var(--rz-tw)); column-gap: var(--rz-gap); justify-content: center; align-items: start; padding-left: var(--rz-shift); }
+/* the Flip card pill sits inside the eclipse, at least ~20px clear of the rim (the ring is the card's half-diagonal + 36px) */
+.rz-cardcol { position: relative; display: grid; justify-items: center; gap: 14px; margin-top: var(--rz-cm); }
+.rz-txt { margin-top: max(0px, calc(var(--rz-cm) - 18px)); }
 .rz-cardbox { position: relative; width: var(--rz-cw); aspect-ratio: 4 / 5; container-type: inline-size; }
 .rz-rise, .rz-tilt, .rzf { position: absolute; inset: 0; }
 /* the card rises out of the dark (totality): opacity + a turn, the photo "develops" under a veil */
 .rz-js .rz-rise { opacity: 0; transform: perspective(1400px) translateY(14px) rotateY(-12deg); }
 .rz-rise { transition: opacity 1.1s var(--rz-e) .7s, transform 1.3s var(--rz-e) .7s; }
 .rz-play .rz-rise { opacity: 1; transform: none; }
-.rz-tilt { transform: perspective(1400px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)); transition: transform .5s var(--rz-e); }
+.rz-tilt { transform: perspective(1400px); transition: transform .5s var(--rz-e); }
 .rzf { cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 /* each face carries its own perspective (no preserve-3d chain: Safari flattens those) */
 .rzf-face {
   position: absolute; inset: 0; border-radius: 24px; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  transform: perspective(1400px) rotateY(var(--fa, 0deg)); outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px;
+  transform: perspective(1400px) rotateY(0deg); outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px;
   box-shadow: 0 50px 90px -50px rgba(0, 0, 0, .95);
 }
-.rzf-back { transform: perspective(1400px) rotateY(calc(var(--fa, 0deg) - 180deg)); }
+.rzf-back { transform: perspective(1400px) rotateY(-180deg); }
 .rzf-front { background: #0a1433; }
 .rzf-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rzf-front::after { content: ""; position: absolute; inset: 0; background: #03060f; opacity: 0; pointer-events: none; transition: opacity 1.2s ease .75s; }
 .rz-js .rzf-front::after { opacity: .9; }
 .rz-play .rzf-front::after { opacity: 0; }
-/* the sheen: a soft light that follows the pointer over the card (fine pointers only), fading in and out */
-.rzf-front::before, .rzf-back::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s;
-  background: radial-gradient(60% 50% at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%); }
-.rz-tilt.is-hov .rzf-front::before, .rz-tilt.is-hov .rzf-back::after { opacity: 1; }
+/* the sheen: a pre-drawn soft light that follows the pointer over the card (fine pointers only; moved with a transform), fading in and out */
+.rz-sheen { position: absolute; left: -50%; top: -50%; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%); will-change: transform; }
+.rz-tilt.is-hov .rz-sheen { opacity: 1; }
 
 /* the back: navy-black brushed card (the live card's back, rebuilt) */
 .rzf-back {
-  display: grid; grid-template-rows: auto 1fr auto auto; text-align: left; gap: 4cqw; padding: 8cqw 8cqw 7cqw; color: #fff;
+  display: grid; grid-template-rows: auto auto auto auto; align-content: space-between; text-align: left; gap: 3cqw; padding: 8cqw 8cqw 7cqw; color: #fff;
   background: linear-gradient(160deg, #0f1c48 0%, #0a1433 38%, #03060f 100%);
 }
 .rzf-back::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 1px, rgba(255, 255, 255, 0) 1px 3px); }
-.rzf-back > * { position: relative; z-index: 1; }
+.rzf-back > :not(.rz-sheen) { position: relative; z-index: 1; }
 .cb-top { display: flex; align-items: center; justify-content: space-between; }
 .cb-mark { width: 17cqw; height: auto; fill: #fff; }
 .cb-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 clamp(10px, 3cqw, 12px)/1 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
@@ -113,16 +118,35 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .cb-nm { font: 500 clamp(26px, 11cqw, 44px)/1.06 var(--c3-sans); color: #fff; }
 .cb-role { font: 500 clamp(10px, 3.1cqw, 12.5px)/1 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 .cb-lines { display: grid; padding-top: 3cqw; border-top: 1px solid rgba(201, 212, 245, .14); }
-.cb-lines a { display: flex; align-items: center; gap: 12px; min-height: 44px; color: #e4e9f7; font: 400 clamp(12px, 3.7cqw, 15px)/1.2 var(--c3-sans); text-decoration: none; transition: color .3s; }
+.cb-lines a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; color: #e4e9f7; font: 400 clamp(12px, 3.7cqw, 15px)/1.2 var(--c3-sans); text-decoration: none; transition: color .3s; }
 .cb-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(42, 79, 196, .22); outline: 1px solid rgba(201, 212, 245, .22); outline-offset: -1px; transition: outline-color .3s, background-color .3s; }
 .cb-ic svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .cb-ic svg.fill { fill: #fff; stroke: none; }
 @media (hover: hover) and (pointer: fine) { .cb-lines a:hover { color: #fff; } .cb-lines a:hover .cb-ic { outline-color: #fff; background-color: rgba(42, 79, 196, .45); } }
 .cb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cb-save { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0a1433; font: 500 15px/1 var(--c3-sans); text-decoration: none; transition: background-color .3s; }
+.cb-save { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; white-space: nowrap; border-radius: 999px; background: #fff; color: #0a1433; font: 500 15px/1 var(--c3-sans); text-decoration: none; transition: background-color .3s; }
 @media (hover: hover) and (pointer: fine) { .cb-save:hover { background-color: #e1e7f7; } }
 .cb-qr { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; background: #fff; }
 .cb-qr img { width: 58px; height: 58px; image-rendering: pixelated; }
+/* the back, compact: chosen by the card's own width (container query), not the viewport, so it fits on every layout
+   (1024-1179, short desktops, phones). Rows 36px with 44px hit areas; the name on one line; the QR keeps 2px modules */
+@container (max-width: 349.98px) {
+  .rzf-back { gap: 2.4cqw; padding: 6cqw 6cqw 7cqw; }
+  .cb-mark { width: 13cqw; }
+  .cb-tag { font-size: clamp(9px, 3.8cqw, 12px); gap: 6px; }
+  .cb-nm { font-size: clamp(19px, 10cqw, 34px); }
+  .cb-nm br { display: none; }
+  .cb-role { font-size: clamp(9px, 3.8cqw, 12px); }
+  .cb-lines { padding-top: 2cqw; }
+  .cb-lines a { min-height: 36px; gap: 10px; font-size: clamp(11px, 5.4cqw, 14px); }
+  .cb-lines a::before { content: ""; position: absolute; inset: -4px 0; }
+  .cb-ic { width: 24px; height: 24px; }
+  .cb-ic svg { width: 12px; height: 12px; }
+  .cb-save { padding: 0 18px; font-size: 14px; }
+  .cb-qr { width: 66px; height: 66px; border-radius: 10px; }
+}
+/* below 280px there is no room for the QR (the same page is one tap away) */
+@container (max-width: 279.98px) { .cb-qr { display: none; } }
 
 .rz-flipbtn { background-color: #0a1433; padding: 0 20px 0 8px; }
 @media (hover: hover) and (pointer: fine) { .rz-flipbtn:hover { background-color: #12235a; } }
@@ -133,21 +157,24 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 /* the words */
 .rz-txt { display: grid; justify-items: start; }
 .rz-kick { margin: 0; font: 500 12px/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
-.rz-h1 { margin: 14px 0 0; color: #fff; font: 400 clamp(56px, 6.2vw, 96px)/1 var(--c3-sans); white-space: nowrap; }
-.rz-h1 em { font-size: 1.08em; }
+.rz-h1 { margin: 12px 0 0; color: #fff; font: 400 clamp(80px, 9vw, 150px)/.94 var(--c3-sans); white-space: nowrap; }
+.rz-h1 .rz-ln { display: block; width: max-content; }
+.rz-h1 em { font-size: 1.1em; }
 .rz-ln { display: inline-block; overflow: hidden; padding: .04em .06em .14em 0; margin: -.04em -.06em -.14em 0; vertical-align: top; }
 .rz-ln > span { display: inline-block; }
 .rz-js .rz-ln > span { transform: translateY(110%); }
 .rz-ln > span { transition: transform 1s var(--rz-e) var(--rd, 0s); }
 .rz-play .rz-ln > span { transform: none; }
-.rz-bio { margin: 20px 0 0; max-width: 46ch; color: var(--rz-txt); font-size: 17.5px; line-height: 1.58; }
-.rz-sign { width: 230px; margin: 14px 0 0 -6px; }
+.rz-bio { margin: 34px 0 0; max-width: 46ch; color: var(--rz-txt); font-size: 17px; line-height: 1.6; }
+.rz-sign { width: 250px; margin: 16px 0 0 -6px; }
 .rz-sig { display: block; width: 100%; height: auto; overflow: visible; }
 .rz-sig mask path { stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-opacity: 0; }
 .rz-sign.go .rz-sig mask path { animation: rzsig var(--u) cubic-bezier(.45, .05, .55, .95) var(--t) forwards; }
 .rz-sign.done .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; animation: none; }
+/* safety net: if ryder.js never runs, the inline timer drops html.rz-js and the signature fades in whole */
+html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; transition: stroke-opacity .5s; }
 @keyframes rzsig { 0% { stroke-dashoffset: 1; stroke-opacity: 0; } .5% { stroke-opacity: 1; } 100% { stroke-dashoffset: 0; stroke-opacity: 1; } }
-.rz-contact { display: grid; gap: 14px; margin-top: 18px; }
+.rz-contact { display: grid; gap: 14px; margin-top: 20px; }
 .rz-mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .rz-btnrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .rz-facts { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 36px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--rz-line); }
@@ -164,7 +191,7 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-story { position: relative; padding: clamp(80px, 12vh, 150px) var(--c3-gut) clamp(40px, 8vh, 90px); }
 .rz-grid { display: grid; grid-template-columns: var(--rz-cw) minmax(0, var(--rz-tw)); column-gap: var(--rz-gap); justify-content: center; padding-left: var(--rz-shift); }
 .rz-l { position: relative; display: flex; justify-content: flex-end; align-items: flex-start; }
-.rz-super { position: sticky; top: calc(50vh - 66px); flex: none; width: max-content; margin: 0 calc(var(--rz-cw) / 2 + 84px) 0 0; text-align: right; opacity: 0; transition: opacity .5s; }
+.rz-super { position: sticky; top: calc(50vh - var(--rz-sa, 66px)); flex: none; width: max-content; margin: 0 calc(var(--rz-cw) / 2 + 84px) 0 0; text-align: right; opacity: 0; transition: opacity .5s; }
 .rz-super.is-on { opacity: 1; }
 .rz-dates { display: grid; }
 .rz-dates > span { grid-area: 1 / 1; display: grid; justify-items: end; opacity: 0; transform: translateY(8px); transition: opacity .45s, transform .45s var(--rz-e); }
@@ -172,20 +199,20 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-dates > span.up { transform: translateY(-8px); }
 .rz-dates small { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .1em; color: var(--rz-lab); }
 .rz-dates b { font: 400 clamp(44px, 4.8vw, 78px)/1 var(--c3-serif); font-style: italic; color: #fff; white-space: nowrap; }
-.rz-count { margin: 10px 0 0; font: 500 12px/1 var(--c3-mono); letter-spacing: .1em; color: var(--rz-lab); }
+.rz-count { margin: 10px 0 0; font: 500 12px/1 var(--c3-mono); letter-spacing: .1em; color: #fff; }
 .rz-cn { display: inline-grid; }
 .rz-cn > span { grid-area: 1 / 1; opacity: 0; transition: opacity .4s; }
 .rz-cn > span.on { opacity: 1; }
 .rz-head { display: grid; gap: 14px; margin-bottom: clamp(48px, 9vh, 96px); }
 .rz-h2 { color: #fff; }
 .rz-tl { --rz-sp: calc(-1 * (var(--rz-gap) + var(--rz-cw) / 2)); position: relative; list-style: none; margin: 0; padding: 0; }
-.rz-it { position: relative; min-height: 46vh; padding-bottom: 56px; }
+.rz-it { position: relative; min-height: 30vh; padding-bottom: 64px; }
 .rz-it:last-child { min-height: 0; padding-bottom: 0; }
 /* the spine: one segment per step (the last one, into the future, is dashed) */
 .rz-it::before { content: ""; position: absolute; left: calc(var(--rz-sp) - .5px); top: 14px; bottom: -14px; width: 1px; background: var(--rz-line); }
 .rz-it:last-child::before { content: none; }
 .rz-now::before { background: repeating-linear-gradient(rgba(201, 212, 245, .32) 0 6px, rgba(201, 212, 245, 0) 6px 12px); }
-.rz-lit { position: absolute; left: calc(var(--rz-sp) - .5px); top: 14px; width: 1px; height: var(--rz-lh, 0px); transform-origin: 50% 0; transform: scaleY(var(--rz-lf, 0));
+.rz-lit { position: absolute; left: calc(var(--rz-sp) - .5px); top: 14px; width: 1px; height: 0; transform-origin: 50% 0; transform: scaleY(0);
   background: linear-gradient(#2a4fc4, #fff); pointer-events: none; z-index: 1; }
 .rz-node {
   position: absolute; z-index: 2; left: calc(var(--rz-sp) - 14px); top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
@@ -193,14 +220,16 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 }
 .rz-node svg { width: 28px; height: 28px; }
 .rz-halo { fill: none; stroke: rgba(201, 212, 245, .22); stroke-width: 1; transition: stroke .4s; }
+.rz-disc { fill: #8e9cc8; fill-opacity: .3; transition: fill .4s, fill-opacity .4s; }
 .rz-sun { fill: #8e9cc8; transition: fill .4s; }
 .rz-moon { fill: #03060f; }
+.rz-it.on .rz-disc { fill: #fff; fill-opacity: .45; }
 .rz-ring { fill: #8e9cc8; transition: fill .4s; }
 .rz-bead { fill: #8e9cc8; transition: fill .4s; }
 .rz-it.on .rz-node { outline-color: #fff; background-color: #0a1433; }
 .rz-it.on .rz-sun, .rz-it.on .rz-ring, .rz-it.on .rz-bead { fill: #fff; }
 .rz-it.on .rz-halo { stroke: rgba(201, 212, 245, .5); }
-.rz-hair { position: absolute; top: 14px; left: calc(var(--rz-sp) + 26px); width: calc(var(--rz-gap) + var(--rz-cw) / 2 - 48px); height: 1px; transform-origin: 0 50%; transform: scaleX(0);
+.rz-hair { position: absolute; top: 14px; left: calc(var(--rz-sp) + 52px); width: calc(var(--rz-gap) + var(--rz-cw) / 2 - 74px); height: 1px; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, rgba(255, 255, 255, .75), rgba(42, 79, 196, .35)); transition: transform .5s var(--rz-e); }
 .rz-it.cur .rz-hair { transform: scaleX(1); }
 .rz-date { margin: 4px 0 0; font: 500 12.5px/1.4 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
@@ -209,10 +238,21 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-acts { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 22px; }
 /* evidence at the real dates */
 .rz-ev { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
-.rz-zs svg { width: 72px; height: auto; fill: #fff; }
-.rz-zs span { font: 500 12.5px/1 var(--c3-mono); letter-spacing: .1em; color: var(--rz-lab); }
+.rz-zs { gap: 28px; margin-top: 30px; }
+.rz-zsm { flex: none; width: clamp(110px, 11vw, 160px); height: auto; fill: #fff; }
+.rz-ren { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: start; gap: 8px 10px; font: 500 12.5px/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
+.rz-ren .rz-is { color: #fff; }
+.rz-ren .rz-url { grid-column: 1 / -1; text-transform: none; }
+.rz-arr { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .rz-zs { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--rz-e); }
 .rz-it.on .rz-zs { clip-path: inset(0 0 0 0); }
+.rz-scf { display: block; max-width: 520px; margin-top: 26px; color: inherit; text-decoration: none; }
+.rz-scf .rz-frame { border-radius: 14px; }
+.rz-js .rz-scf .rz-shot img { clip-path: inset(0 0 100% 0); }
+.rz-scf .rz-shot img { transition: clip-path 1s var(--rz-e) .15s, transform .6s var(--rz-e); }
+.rz-js .rz-it.on .rz-scf .rz-shot img { clip-path: inset(0 0 0 0); }
+@media (hover: hover) and (pointer: fine) { .rz-scf:hover .rz-frame { outline-color: #b9c8ff; } .rz-scf:hover .rz-shot img { transform: scale(1.02); } }
+.rz-sc { margin-top: 14px; }
 .rz-sclogo { width: 34px; height: 41px; background: #fff; -webkit-mask: url(../clients/sports-culture-logo.svg) center / contain no-repeat; mask: url(../clients/sports-culture-logo.svg) center / contain no-repeat; }
 .rz-cap { margin: 30px 0 0; font: 500 12px/1.3 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 body.c3 .rz-quote { width: auto; margin: 12px 0 0; max-width: 560px; }
@@ -222,7 +262,12 @@ body.c3 .rz-quote .rv-score .rstars svg { fill: #fff; }
 body.c3 .rz-quote .rv-score a { padding: 4px 0 4px; color: var(--rz-txt); border-bottom-color: var(--rz-line); transition: color .3s, border-color .3s; }
 @media (hover: hover) { body.c3 .rz-quote .rv-score a:hover { color: #fff; border-color: #fff; } }
 body.c3 .rz-quote .rv-list { justify-content: flex-start; margin-top: 18px; }
-body.c3 .rz-quote .rcard { flex-basis: 560px; }
+body.c3 .rz-quote .rcard { flex-basis: 560px; background: #0a1433; box-shadow: none; outline: 1px solid rgba(201, 212, 245, .18); outline-offset: -1px; transition: outline-color .4s, transform .45s var(--rz-e); }
+body.c3 .rz-quote .rcard .rstars svg { fill: #fff; }
+body.c3 .rz-quote .rcard blockquote { color: #fff; font-family: var(--c3-serif); font-style: italic; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.14; }
+body.c3 .rz-quote .rcard figcaption b { color: #fff; }
+body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
+@media (hover: hover) and (pointer: fine) { body.c3 .rz-quote .rcard:hover { outline-color: rgba(201, 212, 245, .4); } }
 
 /* ---------- 3. THE WORK ---------- */
 .rz-work { width: min(var(--c3p-w), 100%); margin: 0 auto; padding: clamp(110px, 18vh, 200px) var(--c3-gut) clamp(60px, 10vh, 110px); }
@@ -231,7 +276,7 @@ body.c3 .rz-quote .rcard { flex-basis: 560px; }
 .rz-frame { display: block; border-radius: 18px; overflow: hidden; background: #0a1433; outline: 1px solid rgba(201, 212, 245, .16); outline-offset: -1px; box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .9); transition: outline-color .4s; }
 .rz-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #08112b; }
 .rz-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(201, 212, 245, .22); }
-.rz-bar span { margin-left: 10px; font: 400 11.5px/1 var(--c3-mono); color: var(--rz-lab); }
+.rz-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 10px; font: 400 11.5px/1 var(--c3-mono); color: var(--rz-lab); }
 .rz-shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a1433; }
 .rz-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--rz-e); }
 /* the projector wipe: each screenshot reveals top to bottom, once */
@@ -244,6 +289,7 @@ body.c3 .rz-quote .rcard { flex-basis: 560px; }
 .rz-ft svg { width: 13px; height: 13px; fill: #fff; }
 .rz-fmeta b { margin-top: 8px; color: #fff; font: 400 clamp(44px, 4.4vw, 68px)/1 var(--c3-sans); }
 .rz-fmeta small, .rz-dm small { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rz-lab); }
+.rz-dm small span { white-space: nowrap; }
 .rz-fd { max-width: 36ch; color: var(--rz-txt); font-size: 17px; line-height: 1.55; }
 .rz-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: #fff; font: 500 15px/1 var(--c3-sans); }
 .rz-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); margin-top: clamp(56px, 9vh, 96px); }
@@ -266,7 +312,7 @@ body.c3 .rz-quote .rcard { flex-basis: 560px; }
 .rz-cta .rz-acts { margin: 0; }
 
 /* ---------- 4. KEEP IN TOUCH: the second totality ---------- */
-.rz-end { --rz-D: min(700px, 86svh, 92vw); position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 14vh var(--c3-gut) 24vh; }
+.rz-end { --rz-D: min(700px, 86svh, 92vw); position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 14vh var(--c3-gut) 9vh; }
 .rz-endc { position: relative; display: grid; justify-items: center; gap: 22px; text-align: center; }
 .rz-ringd, .rz-ringm { position: absolute; left: 50%; top: 50%; width: var(--rz-D); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: -1; }
 .rz-ringm { display: none; }
@@ -282,30 +328,55 @@ body.c3 .rz-quote .rcard { flex-basis: 560px; }
 /* no WebGL: the eclipse ring is CSS (it scrolls with the card and the finale) */
 html.c3p-nogl .rz-cardbox::before, html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: var(--rz-nr, 200%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: -1;
-  background: radial-gradient(circle closest-side, #03060f calc(100% - 14px), #fff calc(100% - 13px), #c9d4f5 calc(100% - 11px), #2a4fc4 calc(100% - 9px), rgba(29, 58, 143, .45) calc(100% - 4px), rgba(29, 58, 143, 0) 100%);
+  background: radial-gradient(circle closest-side, #03060f calc(100% - 57px), #fff calc(100% - 56px), #c9d4f5 calc(100% - 54.5px), #2a4fc4 calc(100% - 53px),
+    rgba(29, 58, 143, .45) calc(100% - 38px), rgba(29, 58, 143, .16) calc(100% - 18px), rgba(29, 58, 143, 0) 100%);
 }
-html.c3p-nogl .rz-cardbox::before { --rz-nr: calc(var(--rz-cw) * 1.6 + 68px); }
-html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before { --rz-nr: calc(100% + 28px); }
+html.c3p-nogl .rz-cardbox::before { --rz-nr: calc(var(--rz-cw) * 1.6 + 156px); }
+html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before { --rz-nr: calc(100% + 112px); }
 html.c3p-nogl .rz-ringd, html.c3p-nogl .rz-ringm { z-index: 0; }
 html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index: 1; }
 
-/* ---------- desktop widths between the phone and the two-column layout: stacked, centred ---------- */
-@media (max-width: 1179px) {
-  body.rz { --rz-cw: min(360px, 56vw); }
-  .rz-hero { padding-top: calc(var(--c3p-navh) + 76px); }
+/* ---------- desktops with the height for it: the name out-scales the About page's "Founded by" teaser ---------- */
+@media (min-width: 1024px) and (min-height: 781px) {
+  .rz-h1 { font-size: clamp(96px, 11vw, 180px); }
+}
+
+/* ---------- short desktop screens (1280x720 and the like): tighter, so the contact row stays above the fold ---------- */
+@media (min-width: 1024px) and (max-height: 780px) {
+  body.rz { --rz-top: calc(var(--c3p-navh) + 16px); --rz-cw: clamp(260px, min(calc((100svh - 330px) * .8), calc((100vw - var(--rz-gap) - var(--rz-tw) - 64px) / 1.6)), 400px); }
+  .rz-h1 { font-size: clamp(76px, 8.6vw, 130px); }
+  .rz-sign { width: 220px; margin-top: 10px; }
+  .rz-contact { margin-top: 14px; }
+  .rz-facts { margin-top: 16px; }
+}
+
+/* ---------- 1024-1179: the same side-by-side layout, compact (a 260px card, the spine under it) ---------- */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  /* the ring (half-diagonal + 36px) must clear the words on the right and the screen edge on the left */
+  body.rz { --rz-gap: 168px; --rz-tw: 420px; --rz-shift: 80px; --rz-cw: min(260px, max(230px, calc((100svh - 300px) * .8))); }
+  .rz-super { margin-right: calc(var(--rz-cw) / 2 + 56px); }
+  .rz-dates b { font-size: 46px; }
+  /* the read-out sits nearer the riding light here: its small year label goes a solid brighter tint (>= 4.5:1 on the corona) */
+  .rz-dates small { color: #dfe5f7; }
+}
+
+/* ---------- tablets (768-1023): stacked, centred ---------- */
+@media (max-width: 1023px) {
+  body.rz { --rz-cw: min(360px, 56vw); --rz-cm: 0px; --rz-top: calc(var(--c3p-navh) + 76px); }
   .rz-stage, .rz-grid { padding-left: 0; }
   .rz-stage { grid-template-columns: minmax(0, 640px); row-gap: 64px; justify-items: center; text-align: center; }
-  .rz-cardcol { gap: 40px; }
-  .rz-txt { justify-items: center; }
+  .rz-txt { justify-items: center; margin-top: 0; }
+  .rz-h1 .rz-ln { margin-inline: auto; }
   .rz-bio { margin-inline: auto; }
   .rz-sign { margin-inline: auto; }
   .rz-mailrow, .rz-btnrow { justify-content: center; }
   .rz-facts { justify-content: center; text-align: left; }
   .rz-grid { grid-template-columns: minmax(0, 720px); }
   .rz-l { display: none; }
-  .rz-tl { --rz-sp: -38px; padding-left: 0; margin-left: 52px; }
+  /* the spine sits well left of the words, so the riding light never touches them */
+  .rz-tl { --rz-sp: -66px; padding-left: 0; margin-left: 88px; }
   .rz-r { padding-left: 0; }
-  .rz-head { margin-left: 52px; }
+  .rz-head { margin-left: 88px; }
   .rz-hair { display: none; }
   .rz-it { min-height: 0; padding-bottom: 72px; }
   .rz-feat { grid-template-columns: minmax(0, 1fr); }
@@ -314,14 +385,20 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
 
 /* ---------- phones: the calm version (one column, nothing sideways, 44px+ targets, no hover lifts) ---------- */
 @media (max-width: 767px) {
-  body.rz { --rz-cw: min(68vw, 266px); }
-  .rz-hero { padding: calc(var(--c3p-navh) + 72px) var(--c3-gut) 56px; }
-  .rz-back { top: calc(var(--c3p-navh) + 10px); }
-  .rz-stage { row-gap: 48px; }
-  .rz-cardcol { gap: 34px; }
-  .rz-h1 { font-size: clamp(42px, 13vw, 64px); line-height: 1.02; white-space: normal; }
-  .rz-h1 .rz-ln { display: block; }
-  .rz-bio { font-size: 17px; }
+  /* the card is small enough that the whole eclipse (half-diagonal + 18px) fits across the screen */
+  body.rz { --rz-cw: min(53vw, 226px); --rz-top: calc(var(--c3p-navh) + 56px); }
+  .rz-hero { padding: var(--rz-top) var(--c3-gut) 56px; }
+  .rz-back { top: calc(var(--c3p-navh) + 6px); }
+  /* ring below the card: the card's bottom + (ring radius - half the card height) + a little air */
+  .rz-stage { row-gap: calc(var(--rz-cw) * .175 + 36px); }
+  .rz-cardcol { gap: 0; margin-top: calc(var(--rz-cw) * .175 + 6px); }
+  /* the flip control: a round button on the card's lower right corner (inside the card, clear of the rim) */
+  .rz-flipbtn { position: absolute; z-index: 3; right: calc(50% - var(--rz-cw) / 2 + var(--rz-cw) * .06); top: calc(var(--rz-cw) * 1.18 - 44px); width: 44px; padding: 0; gap: 0; background-color: #0a1433; outline-color: rgba(201, 212, 245, .4); }
+  html.c3p-nogl .rz-cardbox::before { --rz-nr: calc(var(--rz-cw) * 1.6 + 120px); }
+  .rz-flipbtn .rz-swap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rz-h1 { margin-top: 10px; font-size: clamp(34px, 11vw, 48px); line-height: 1.04; }
+  .rz-h1 .rz-ln { display: inline-block; margin-inline: 0; }
+  .rz-bio { font-size: 16.5px; margin-top: 30px; }
   .rz-sign { width: 200px; }
   .rz-contact { width: 100%; }
   .rz-mailrow { display: grid; justify-items: center; gap: 12px; }
@@ -329,16 +406,20 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-btnrow { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .rz-btnrow > * { min-height: 48px; padding: 0 12px; font-size: 14px; }
   .rz-facts { grid-template-columns: 1fr; gap: 14px; width: 100%; text-align: center; justify-items: center; }
-  .cb-qr { display: none; }
-  .cb-foot { justify-content: stretch; }
-  .cb-save { flex: 1; }
-  .rzf-back { gap: 3cqw; padding: 7cqw; }
+  /* the card back on a phone (the compact sizes come from the container query above): the web row goes (it is in the
+     footer), Save contact fills the row up to the round flip button */
+  .cb-lines a:nth-child(3) { display: none; }
+  .cb-lines a { gap: 8px; }
+  .cb-foot { justify-content: flex-start; padding-right: 58px; }
+  .cb-save { flex: 1; padding: 0 12px; }
   .rz-story { padding-top: 72px; }
   .rz-tl { --rz-sp: -34px; margin-left: 48px; }
   .rz-head { margin-left: 48px; margin-bottom: 48px; }
   .rz-it { padding-bottom: 56px; }
   .rz-it h3 { font-size: 24px; }
   .rz-it > p:not(.rz-date):not(.rz-cap) { font-size: 16.5px; }
+  .rz-zs { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .rz-zsm { width: 112px; }
   .rz-acts { display: grid; grid-template-columns: 1fr; }
   .rz-acts > * { min-height: 48px; }
   body.c3 .rz-quote .rv-score b { font-size: 44px; }
@@ -350,22 +431,30 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-demo .rz-shot img { object-position: 0 0; }
   .rz-dm { gap: 4px; padding: 12px 14px; }
   .rz-dm b { font-size: 18px; }
-  .rz-dm small { font-size: 10.5px; letter-spacing: .06em; }
+  .rz-dm small { font-size: 10.5px; letter-spacing: .04em; }
+  .rz-dm .rz-pg { display: none; }
   .rz-dd { display: none; }
   .rz-dm .rz-go { margin-top: 2px; font-size: 14px; }
   .rz-more { justify-content: flex-start; }
   .rz-cta { display: grid; }
   .rz-cta .rz-acts { display: grid; grid-template-columns: 1fr; width: 100%; }
-  .rz-end { --rz-D: min(92vw, 380px); padding: 12vh var(--c3-gut) 18vh; }
+  .rz-end { --rz-D: min(92vw, 380px); padding: 12vh var(--c3-gut) 8vh; }
   .rz-endc { gap: 0; width: 100%; }
   .rz-ringd { display: none; }
   .rz-ringm { display: block; }
   .rz-endin { width: var(--rz-D); height: var(--rz-D); align-content: center; gap: 12px; }
-  .rz-endh { font-size: clamp(38px, 11vw, 46px); white-space: normal; line-height: 1.04; }
+  .rz-endh { font-size: clamp(32px, 9.5vw, 46px); white-space: normal; line-height: 1.04; }
   .rz-endout { width: 100%; margin-top: 120px; }
   .rz-end .rz-btnrow { display: grid; grid-template-columns: 1fr; width: 100%; }
   .rz-end .rz-mailrow { display: grid; justify-items: center; }
 }
+/* the smallest cards (320px phones): shorter LinkedIn label (same link), a tighter Save contact */
+@container (max-width: 199px) {
+  .cb-host { display: none; }
+  .cb-save { padding: 0 8px; font-size: 12.5px; }
+}
+/* small phones: the finale line on two lines, well inside the disc */
+@media (max-width: 369px) { .rz-endh em { display: block; } }
 @media (hover: none), (pointer: coarse) {
   .rz-pill:active, .rz-btn:active, .rz-demo:active, .rz-feat:active { transform: scale(.98); }
   .rz-demo, .rz-feat { transition: transform .25s var(--rz-e), outline-color .4s; }
@@ -385,3 +474,5 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-zs { clip-path: none; transition: none; }
   .rz-sig mask path { stroke-dashoffset: 0 !important; stroke-opacity: 1 !important; animation: none !important; }
 }
+/* the shared phone review "landing sheen" is tuned for a white card: on this page's dark card it is kept soft */
+body.rz .rz-quote .c3m-glare::before { opacity: .3; }
