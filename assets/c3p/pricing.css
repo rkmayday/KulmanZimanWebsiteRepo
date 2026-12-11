@@ -16,8 +16,15 @@ html.c3p-nogl .c3p-fallback {
    from the frame whenever the footer was on screen (white or black over the page) */
 body.c3p.pr footer.zf { z-index: auto; }
 .pr { --pr-pane: rgba(255, 255, 255, .92); --pr-hair: 0 0 0 1px rgba(10, 20, 51, .08); }
-.pr .c3p-main .c3p-lede { color: rgba(14, 28, 74, .86); }
-.pr .c3p-h1, .pr .c3p-h2, .pr .c3p-head .c3p-lede, .pr .pr-hero .c3p-lede { text-shadow: 0 0 12px rgba(221, 221, 222, .55); }
+/* text straight on the glass sits over the moving cobalt light: full-strength ink here (the /concept greys are for its
+   plain #ddddde and drop under 4.5:1 where the glow peaks). No text-shadow haze: crisp letters. The white panes and cards
+   keep their own tokens (c3p.css) */
+body.c3p.pr .c3p-main { --c3p-lab: rgba(10, 20, 51, .88); --c3p-ink2: rgba(10, 20, 51, .9); --c3-lab: rgba(10, 20, 51, .88); --c3-ink2: rgba(10, 20, 51, .9); }
+.pr .c3p-main .c3p-lede { color: #0a1433; }
+body.c3.pr .c3-guar .zh-guar { color: #0a1433; }
+/* the end of the glass eases into the grey footer (no hard line where the light stops) */
+body.c3p.pr .c3p-main::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(110px, 18vh, 200px); background: linear-gradient(rgba(221, 221, 222, 0), #ddddde 92%); pointer-events: none; }
+/* labels that change with the plan (slider, receipt) cross-fade in (pricing.js) */
 
 /* ---------------- hero: the words on the left, the pages slider on a pane on the right ---------------- */
 .pr-hero { gap: 34px 64px; }
@@ -33,7 +40,7 @@ body.c3p.pr footer.zf { z-index: auto; }
 }
 .pr-q-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .pr-q-top label { font: 500 17px/1.3 var(--c3-sans); color: #0a1433; }
-.pr-q-top output { font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: rgba(18, 35, 90, .7); }
+.pr-q-top output { display: inline-block; font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: #12235a; }
 .pr-range { position: relative; }
 .pr-range input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; position: relative; z-index: 2; cursor: pointer; }
 .pr-range input:focus { outline: none; }
@@ -49,17 +56,17 @@ body.c3p.pr footer.zf { z-index: auto; }
 .pr-track { position: absolute; left: 13px; right: 13px; top: 20px; height: 4px; border-radius: 2px; background: rgba(10, 20, 51, .12); overflow: hidden; }
 .pr-fill { display: block; height: 100%; background: #0a1433; transform-origin: 0 50%; transform: scaleX(var(--v)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .pr-ticks { display: flex; justify-content: space-between; padding: 0 13px; margin-top: -4px; }
-.pr-ticks span { width: 0; display: flex; justify-content: center; font: 500 12px/1 var(--c3-mono); color: rgba(18, 35, 90, .55); transition: color .3s; }
+.pr-ticks span { width: 0; display: flex; justify-content: center; font: 500 12px/1 var(--c3-mono); color: rgba(18, 35, 90, .7); transition: color .3s; }
 /* which package each stretch of the slider buys: 1 | 2-3 | 4-7 */
 .pr-bands { display: grid; grid-template-columns: 1fr 4fr 7fr; gap: 4px; margin: 12px 13px 0; }
 .pr-bands span { height: 3px; border-radius: 2px; background: rgba(10, 20, 51, .12); font-size: 0; transition: background-color .35s; }
 .pr-bands span.on { background: #2a4fc4; }
 .pr-q-out { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; padding-top: 18px; border-top: 1px solid rgba(10, 20, 51, .1); }
 .pr-q-sum { display: grid; grid-template-columns: auto auto; align-items: end; column-gap: 10px; }
-.pr-q-sum > span { grid-column: 1 / -1; font: 500 12px/1.4 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: rgba(18, 35, 90, .7); }
+.pr-q-sum > span { grid-column: 1 / -1; font: 500 12px/1.4 var(--c3-mono); letter-spacing: .08em !important; text-transform: uppercase; color: #12235a; }
 .pr-q-sum b { display: flex; align-items: flex-start; font: 400 clamp(52px, 5vw, 72px)/1 var(--c3-sans); color: #0a1433; font-variant-numeric: tabular-nums; }
 .pr-q-sum b sup { font-size: .42em; line-height: 1; margin: .2em .06em 0 0; }
-.pr-q-sum small { margin-bottom: .55em; font-size: 15px; color: rgba(18, 35, 90, .76); }
+.pr-q-sum small { margin-bottom: .55em; font-size: 15px; color: rgba(10, 20, 51, .82); }
 
 /* ---------------- the packages (the shared /concept cards, with the live page's full lists) ---------------- */
 .pr-pks { margin-top: 0; }
@@ -78,7 +85,7 @@ body.c3.pr .zh-pk.pr-is::after { opacity: 1; }
 .zh-pk.pr-is .pr-fit:not(:empty) { height: 14px; margin-top: 12px; opacity: 1; }
 body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 @media (hover: hover) { body.c3.pr .c3-care:hover { background: #fff; } }
-.pr-fine { max-width: 76ch; margin: 26px auto 0; text-align: center; color: rgba(18, 35, 90, .76); font-size: 14.5px; line-height: 1.55; }
+.pr-fine { max-width: 76ch; margin: 26px auto 0; text-align: center; color: #12235a; font-size: 14.5px; line-height: 1.55; }
 
 /* ---------------- what's in the price: the receipt printer ---------------- */
 .pr-rc { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
@@ -86,12 +93,12 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-rc-side .c3p-lede { max-width: 38ch; }
 .pr-seg { position: relative; display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: start; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .72); box-shadow: var(--pr-hair); --k: 1; }
 .pr-seg-k { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: #0a1433; box-shadow: 0 8px 18px -10px rgba(10, 20, 51, .8); transform: translateX(calc(var(--k) * 100%)); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-.pr-seg button { position: relative; z-index: 1; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: rgba(18, 35, 90, .76); font: 500 15px/1 var(--c3-sans); cursor: pointer; transition: color .3s; }
+.pr-seg button { position: relative; z-index: 1; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: rgba(10, 20, 51, .86); font: 500 15px/1 var(--c3-sans); cursor: pointer; transition: color .3s; }
 .pr-seg button[aria-pressed=true] { color: #fff; }
 @media (hover: hover) { .pr-seg button[aria-pressed=false]:hover { color: #0a1433; } }
 .pr-rc-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .pr-tear { border: 0; background: transparent; cursor: pointer; }
-.pr-rc-note { margin: 0; font: 500 12px/1.4 var(--c3-mono); letter-spacing: .05em !important; color: rgba(18, 35, 90, .6); }
+.pr-rc-note { margin: 0; font: 500 12px/1.4 var(--c3-mono); letter-spacing: .05em !important; color: #12235a; }
 .pr-printer { position: relative; width: min(420px, 100%); justify-self: center; padding-bottom: 40px; }
 .pr-ph { position: relative; z-index: 3; height: 92px; border-radius: 24px 24px 16px 16px; display: flex; align-items: center; gap: 12px; padding: 0 22px 18px;
   background: linear-gradient(180deg, #1a2a66, #0a1433 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 30px 50px -26px rgba(10, 20, 51, .75); }
@@ -115,7 +122,7 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-paper .rl span:last-child:not(:first-child) { flex: none; white-space: nowrap; }
 .pr-paper .rl.c { justify-content: center; text-align: center; }
 .pr-paper .rl.h { font-size: 15px; letter-spacing: .24em !important; margin-bottom: 2px; }
-.pr-paper .rl.m { color: rgba(10, 20, 51, .55); }
+.pr-paper .rl.m { color: rgba(10, 20, 51, .68); }
 .pr-paper .rl.t { font-size: 16px; margin-top: 2px; }
 .pr-paper .rl.w { display: block; }
 .pr-paper .rl.ink { animation: prInk .5s ease-out; }
@@ -143,7 +150,7 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-when::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: #2a4fc4; }
 @media (hover: hover) and (pointer: fine) { .pr-steps li.in:hover { transform: translateY(-4px); } }
 .pr-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); margin-top: clamp(14px, 1.6vw, 22px); }
-.pr-note { margin: 0; padding: 18px 22px; border-radius: 18px; background: rgba(255, 255, 255, .62); box-shadow: var(--pr-hair); color: rgba(18, 35, 90, .76); font-size: 15.5px; line-height: 1.5; }
+.pr-note { margin: 0; padding: 18px 22px; border-radius: 18px; background: rgba(255, 255, 255, .62); box-shadow: var(--pr-hair); color: rgba(10, 20, 51, .86); font-size: 15.5px; line-height: 1.5; }
 .pr-note b { color: #0a1433; font-weight: 500; }
 
 /* ---------------- tool connections ---------------- */
@@ -151,7 +158,7 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
 .pr-tool { position: relative; display: grid; gap: 10px; align-content: start; padding: 26px; border-radius: 22px; background: var(--pr-pane); box-shadow: var(--pr-hair), 0 1px 2px rgba(10, 20, 51, .05); overflow: hidden; color: rgba(18, 35, 90, .76);
   transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, opacity .8s cubic-bezier(.2, .8, .2, 1); }
 .pr-tool::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), rgba(42, 79, 196, .12), rgba(42, 79, 196, 0) 70%); }
-.pr-tn { font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; color: rgba(18, 35, 90, .55); }
+.pr-tn { font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; color: rgba(18, 35, 90, .7); }
 .pr-tool svg { width: 32px; height: 32px; margin: 6px 0 4px; fill: none; stroke: #0a1433; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pr-tool h3 { margin: 0; font: 500 19px/1.25 var(--c3-sans); color: #0a1433; }
 .pr-tool p { margin: 0; font-size: 15.5px; line-height: 1.45; }
@@ -205,6 +212,9 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
   .pr-fine { font-size: 14px; text-align: left; }
   .pr-scope { text-align: left; }
   .pr-cta-acts .c3-btn, .pr-cta-acts .c3p-ghost { width: 100%; }
+  /* inline text links: a 44px tap area without changing the line spacing (vertical padding on an inline box does not
+     move the lines; the side padding is cancelled by the negative margin) */
+  .pr .c3p-a { padding: 13px 6px; margin-inline: -6px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-fill, .pr-seg-k, .pr-steps li::after, .pr-paper .rstamp, .pr-fit, body.c3.pr .zh-pk::after { transition: none; }

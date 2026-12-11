@@ -25,6 +25,9 @@
   ];
   const FEATURED = 2;
   const planFor = n => n === 1 ? 0 : n <= 3 ? 1 : 2;
+  // a label that changes with the plan never pops: the new words fade up into place (.3s). `translate` (not transform),
+  // so a button's own hover lift is left alone
+  const swap = el => { if (!RM && el && el.animate) el.animate([{ opacity: 0, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'ease-out' }); };
 
   const FRAG = `
 #include <c3p-noise>
@@ -82,18 +85,22 @@ void main(){
 
     /* ---------------- the pages slider ---------------- */
     const r = $('#pages'), q = $('#pick');
-    let shown = 284, roll = 0;
+    let shown = 284, roll = 0, lastK = -1, lastN = -1;
     const setPick = (k, from) => {
       pick = k;
       cards.forEach((c, i) => c.classList.toggle('pr-is', i === k));
       if (from !== 'rc') rcPick && rcPick(k);
       want();
     };
-    const sliderUpd = (user) => {
+    const sliderUpd = (user, via) => {
       const n = +r.value, k = planFor(n), p = PLANS[k];
-      $('#pages-o').textContent = n + (n > 1 ? ' pages' : ' page');
-      $('#pick-name').textContent = p.n;
-      const go = $('#pick-go'); go.textContent = 'Choose ' + p.n; go.href = p.url;
+      const po = $('#pages-o'), nm = $('#pick-name'), go = $('#pick-go');
+      po.textContent = n + (n > 1 ? ' pages' : ' page');
+      nm.textContent = p.n;
+      go.textContent = 'Choose ' + p.n; go.href = p.url;
+      if (lastN >= 0 && n !== lastN) swap(po);
+      if (lastK >= 0 && k !== lastK) { swap(nm); swap(go); }
+      lastN = n; lastK = k;
       q.style.setProperty('--v', (n - 1) / 6);
       q.dataset.band = k;
       $$('.pr-bands span', q).forEach((b, i) => b.classList.toggle('on', i === k));
@@ -105,7 +112,7 @@ void main(){
         roll = requestAnimationFrame(step); }
       if (user) {
         cards.forEach((c, i) => { const s = $('.pr-fit', c); if (s) s.textContent = i === k ? 'Fits your ' + n + (n > 1 ? ' pages' : ' page') : ''; });
-        setPick(k);
+        setPick(k, via);
       }
       want();
     };
@@ -152,9 +159,14 @@ void main(){
         cur = k;
         segBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
         $('.pr-seg').style.setProperty('--k', k);
-        rcGo.href = PLANS[k].url; rcGo.textContent = 'Choose ' + PLANS[k].n + ' · $' + PLANS[k].price;
+        const lbl = 'Choose ' + PLANS[k].n + ' · $' + PLANS[k].price;
+        rcGo.href = PLANS[k].url; if (rcGo.textContent !== lbl) { rcGo.textContent = lbl; swap(rcGo); }
         if (seen) rewind(print);
-        if (user) setPick(k, 'rc');
+        if (user) {
+          // one plan everywhere: the hero slider moves to a page count that buys this package (its price rolls)
+          if (r && planFor(+r.value) !== k) { r.value = [1, 2, 4][k]; sliderUpd(true, 'rc'); }
+          else setPick(k, 'rc');
+        }
       };
       $('.pr-seg').style.setProperty('--k', cur);
       segBtns.forEach((b, k) => b.addEventListener('click', () => rcPick(k, true)));
@@ -181,9 +193,19 @@ void main(){
     }
 
     /* ---------------- tool cards: a soft light under the pointer (computers) ---------------- */
-    if (FINE && !RM) $$('.pr-tool').forEach(c => c.addEventListener('pointermove', e => {
-      const b = c.getBoundingClientRect(); c.style.setProperty('--lx', (e.clientX - b.left) + 'px'); c.style.setProperty('--ly', (e.clientY - b.top) + 'px');
-    }, { passive: true }));
+    // the card's rect is read once on enter (and again after a scroll / resize), never between two writes of --lx / --ly
+    if (FINE && !RM) {
+      let tb = null;
+      const drop = () => { tb = null; };
+      addEventListener('scroll', drop, { passive: true }); addEventListener('resize', drop);
+      $$('.pr-tool').forEach(c => {
+        c.addEventListener('pointerenter', () => { tb = c.getBoundingClientRect(); }, { passive: true });
+        c.addEventListener('pointermove', e => {
+          if (!tb) tb = c.getBoundingClientRect();
+          c.style.setProperty('--lx', (e.clientX - tb.left) + 'px'); c.style.setProperty('--ly', (e.clientY - tb.top) + 'px');
+        }, { passive: true });
+      });
+    }
 
     /* ---------------- the background ---------------- */
     if (!window.C3BG) return;
@@ -192,13 +214,14 @@ void main(){
     // rib width in CSS px, fixed per device: about 34 ribs across a 1440 screen, about 16 across a phone
     const rib = PHONE ? Math.max(20, Math.min(30, W0 / 16)) : Math.max(34, Math.min(60, W0 / 34));
     const c1 = [0, 0], T = [0, 0];
-    let gain = .55, gainT = .55, have = false;
+    let gain = .55, gainT = .55;
+    // the first rest spot is worked out here, before the background starts (never inside its frame)
+    restTarget(innerWidth, innerHeight); c1[0] = T[0]; c1[1] = T[1];
     const bg = C3BG.start({
       frag: FRAG,
       uniforms: { u_c1: c1, u_gain: .55, u_rib: rib },
       dprCap: 2, phoneDprCap: 1.5, phoneFps: 30, fadeMs: 600,
       onFrame(s) {
-        if (!have) { restTarget(s.w, s.h); c1[0] = T[0]; c1[1] = T[1]; have = true; }
         let tx = T[0], ty = T[1];
         if (!PHONE && s.hover > 0) {   // the pointer pulls the light a little (computers)
           const px = s.pointer[0] * s.w, py = s.pointer[1] * s.h, k = .15 * s.hover;
@@ -217,7 +240,6 @@ void main(){
       if (b && b.bottom > 0 && b.top < h) { T[0] = b.left + b.width * .5; T[1] = h - (b.top + b.height * .5); }
       else { T[0] = w * .6; T[1] = h * .55; }
     }
-    if (RM) { restTarget(innerWidth, innerHeight); c1[0] = T[0]; c1[1] = T[1]; have = true; }
 
     // anchors: the glow goes to the visible one whose centre is nearest the middle of the screen. Rects are read only in
     // a rAF after a scroll / resize / state change (never in the background's frame).
@@ -237,7 +259,8 @@ void main(){
         const r2 = c.getBoundingClientRect(); return [r2.left + r2.width / 2, r2.top + Math.min(r2.height * .42, innerHeight * .4)];
       }
       if (kind === 'printer') return [b.left + b.width / 2, Math.max(b.top + 80, Math.min(b.bottom - 80, innerHeight * .5))];
-      if (kind === 'tools' || kind === 'cta' || kind === 'review') return [b.left + b.width / 2, Math.max(b.top, Math.min(b.bottom, innerHeight * .5))];
+      if (kind === 'cta') { const hd = $('.c3p-head', a), hb = hd ? hd.getBoundingClientRect() : b; return [b.left + b.width / 2, hb.top + hb.height * .3]; }   // the headline, never the footer line
+      if (kind === 'tools' || kind === 'review') return [b.left + b.width / 2, Math.max(b.top, Math.min(b.bottom, innerHeight * .5))];
       return [b.left + b.width / 2, b.top + b.height / 2];
     }
     aim = () => {
