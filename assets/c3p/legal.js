@@ -199,13 +199,18 @@ void main() {
       }
       const sk = .62 + .22 * day;
       w1[0] = ar * (.10 + .16 * day); w1[1] = 1.18 - .10 * day; w1[2] = .50 + .05 * day; w1[3] = sk;
-      w2[0] = ar * (.58 + .12 * day); w2[1] = .96 - .06 * day; w2[2] = .30; w2[3] = sk;
-      wh[0] = 1.05; wh[1] = .70; wh[2] = .55;
+      // the second window's top edge also starts above the screen (as the main one does): a flat top edge just under the
+      // menu bar read as the light being cut off by the bar
+      w2[0] = ar * (.58 + .12 * day); w2[1] = 1.08 - .06 * day; w2[2] = .30; w2[3] = sk;
+      wh[0] = 1.05; wh[1] = .82; wh[2] = .55;
     };
     var bg = C3BG.start({
       frag: FRAG, uniforms: U,
       dprCap: 2, phoneDprCap: 2, fps: 60, phoneFps: 30, fadeMs: 600,
       onDemand: true, idleFps: 0, phoneIdleFps: 0,
+      // the shader reads neither the scroll velocity nor the pointer, so their eased copies settle at once: no tail of
+      // redraws for a second or two after the page stops (bg.js keeps drawing while an eased value is still moving)
+      scrollEase: .01, pointerEase: .01,
       onFrame(s) {
         const sy = s.scroll, h = s.h;
         windows(RM ? 0 : 1 - Math.exp(-(sy / h) * .22), s.w / h);
