@@ -834,7 +834,7 @@ from the notes up to Dec 11.
 - **HD Development**: paid Dec 5, live at develophd.com since Dec 7.
 
 ### In progress / waiting
-- **LAMENEE**: full 7-page site built; still taking their notes; payment status not recorded.
+- **LAMENEE**: full 7-page site built and PAID (Ryder confirmed Dec 11); still taking their notes.
 - **Jason Cutaiar (3 sites)**: all changes done; waiting on payment and his OK.
 - **Home Buying Newark**: 7 pages built; waiting for Shalom's go (nothing charged).
 - **Sevy's Electrical**: free homepage preview sent.
@@ -857,6 +857,7 @@ from the notes up to Dec 11.
 - Live: **https://develophd.com** since Dec 7 on Cloudflare Pages (develophd.pages.dev) with Cloudflare DNS. Ryder
   moved the nameservers through GoDaddy delegate access (Derek's own form kept failing). Microsoft email (MX) records
   untouched; Cloudflare email obfuscation on. Derek once texted his Wix password: never use it; tell him to change it.
+- Not a current client any more (Ryder, Dec 11): don't chase his hosting, Cloudflare or open items unless Ryder asks.
 - Portfolio: listed 2nd ("2nd COMPLETED site"), live button develophd.com, copy `/work/hd`. No credit (no footer).
 - Open: FormSubmit "Activate form" email to Derek on the first form send; SPF merge waiting on Ryder's OK; add his name
   to `NAMES` when he leaves a Whop review; his email had 2 attachments we never saw. Marketing before/after images in
@@ -1008,7 +1009,7 @@ from the notes up to Dec 11.
 - Real-phone checks for the WebGL demos (Joule, Solstice, Cirrus, Sable Row) and Sentinel's hero.
 - Why the Whop worker doesn't run (logs on Ryder's Mac).
 - HD: FormSubmit activation, SPF merge (Ryder's OK).
-- Jason: payment. Shalom: waiting for his go. LAMENEE: payment and open notes.
+- Jason: payment. Shalom: waiting for his go. LAMENEE: open notes (paid).
 - Google Search Console: submit the sitemap.
 - Outreach: emails 7-20 from a Gmail sender; maybe Google Workspace later.
 - Domain move to Cloudflare after the transfer lock (about Jan 12, 2027).
