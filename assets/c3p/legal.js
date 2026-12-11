@@ -1,20 +1,18 @@
-/* Ziman Sites, /concept-legal (the Legal page in the /concept design). All our own code.
-   - THE BACKGROUND, "Window light" (spec "Legal" in clients/zs-redesign/c3pages/backgrounds.json): afternoon sun through a
-     tall six-pane window (2 columns by 3 rows) lies across the grey paper as one big soft parallelogram of near-white light,
-     with soft mullion and transom shadows and a second, smaller and fainter window patch to the right. The room falls off
-     very slightly toward navy away from the window, and a hairline cobalt prism edge runs along the main window's leading
-     edge (only ever in the open margins, never behind text). Scrolling is the time of day: the light slides and leans.
-     Nothing small or repeated (no marks, no texture), no pointer or hover term, no time term at all.
-   - Calm zones keep every word readable: the room shade is calmed under the hero words, the reading sheet and the contents
-     card, the prism edge is zero there, the light is gentler on the sheet; clean paper under the menu bar; the effect eases
-     out over 300px above the footer. Selecting text pulls the shade and the prism edge behind it back to plain paper (.3s).
-   - THE PLACE MARKER: a faint strip of brighter light in the margin beside the heading of the notice you are reading; it
+/* Ziman Sites, Legal (the new design). All our own code.
+   - THE BACKGROUND, "Survey map" (Dec 11, Ryder: "the background on legal sucks. find a light themed one from scrolltide.co";
+     the idea is Scrolltide's "Paper Contour", rebuilt here from scratch, no Scrolltide code): crisp topographic contour lines
+     in navy ink on the grey paper, every fifth line a little heavier, like a surveyor's map of where the terms run.
+     Scrolling slowly re-draws the terrain (the map drifts and the hills rise and fall); nothing moves on its own.
+   - Calm zones keep every word readable: the lines fade far back under the hero words, the reading sheet and the contents
+     card; clean paper under the menu bar; the map eases out over 300px above the footer. Selecting text clears the lines
+     behind it (.3s).
+   - THE PLACE MARKER: a faint strip of brighter paper in the margin beside the heading of the notice you are reading; it
      glides (.16s ease) to the next notice and rides at the top of the screen while you read a long one.
    - Contents: the sticky rail (wide screens) lights the notice you are in, shows how far you have read it and opens its
      clauses; tablets and phones get a contents pill. Each notice has a "Copy link" button.
-   - Cost: one pass, a few smoothsteps per pixel (no loops, no noise, no textures, no sin/cos/exp per pixel); the per-frame
-     numbers (time of day, window corners) are worked out here on the CPU. It draws ONLY when something changes (scroll,
-     resize, the marker or selection easing); no idle loop. Reduced motion: one still frame (the hero composition). */
+   - Cost: one pass; the terrain is a sum of a few warped sine waves (no noise loops, no textures), sampled 3 times for a
+     pixel-exact line width. It draws ONLY when something changes (scroll, resize, the marker or selection easing); no idle
+     loop. Reduced motion: one still frame. */
 (() => {
   'use strict';
   const D = document, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
@@ -26,69 +24,62 @@
     if (el.animate) el.animate([{ opacity: 0, transform: RM ? 'none' : 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' }); };
 
   const FRAG = `
-uniform vec4 u_w1;       // the main window: corner x, corner y, width, skew (viewport-height units, y up)
-uniform vec4 u_w2;       // the second window, same layout
-uniform vec4 u_wh;       // heights of window 1 and 2, the second window's strength, unused
+uniform vec3 u_map;      // the terrain: x offset, y offset (CSS px), shape phase
 uniform vec4 u_col;      // the reading sheet (x0, y0, x1, y1; CSS px, y up)
 uniform vec4 u_clear;    // the hero words
 uniform vec4 u_card;     // the contents card
 uniform vec4 u_sel;      // the selected paragraph(s)
 uniform vec3 u_band;     // the place marker: y centre, half height, strength
 uniform float u_selA;    // selection clearing 0..1 (eased)
-uniform float u_end;     // the footer's top edge (y up): the effect fades out above it
+uniform float u_end;     // the footer's top edge (y up): the map fades out above it
 uniform float u_nav;     // the menu bar's height, CSS px
+uniform float u_sc;      // the map's scale: CSS px per terrain unit
 const vec3 PAPER = vec3(.867, .867, .871);   // #ddddde
-const vec3 SHADE = vec3(.784, .788, .804);   // PAPER mixed 10% toward ink #0a1433
-const vec3 WHITE = vec3(.976, .980, .988);   // #f4f5f8 end of the light
-const vec3 ACC = vec3(.165, .310, .769);     // #2a4fc4
-float boxm(vec2 p, vec4 r, float f) {        // 1 inside the rect, feathered over f px outside it (one smoothstep)
+const vec3 INK = vec3(.039, .078, .200);     // #0a1433
+const vec3 WHITE = vec3(.957, .961, .973);   // #f4f5f8
+float boxm(vec2 p, vec4 r, float f) {        // 1 inside the rect, feathered over f px outside it
   vec2 d = max(r.xy - p, p - r.zw);
   return 1. - smoothstep(0., f, max(d.x, d.y));
 }
-// light through one window at q (viewport-height units). Window space (u, v) runs 0..1 across the glass; fr = prism edge
-float win(vec2 q, vec4 w, float h, float soft, out float fr) {
-  float dy = w.y - q.y;
-  float u = (q.x - w.x - dy * w.w) / w.z;
-  float v = dy / h;
-  fr = 0.;
-  if (u < -.12 || u > 1.06 || v < -.06 || v > 1.06) return 0.;   // far outside this window: nothing to work out
-  float s = soft * (.55 + .9 * v);                       // the penumbra widens away from the sill
-  float ev = smoothstep(0., s * .7, v) * smoothstep(0., s, 1. - v);
-  float box = smoothstep(0., s, u) * smoothstep(0., s, 1. - u) * ev;
-  float mu = smoothstep(.014 - s * .5, .014 + s * .5, abs(u - .5));                                   // the mullion
-  float mv = smoothstep(.014 - s * .5, .014 + s * .5, abs(fract(v * 3. + .5) - .5) * h / (6. * w.z)); // the two transoms
-  fr = smoothstep(-.035 - s, -.012, u) * (1. - smoothstep(-.012, .004 + s * .4, u)) * ev;
-  return box * mu * mv;
+// the terrain height at p (terrain units): warped sine hills, smooth everywhere, so its contours are long and organic
+float hgt(vec2 p) {
+  float ph = u_map.z;
+  vec2 q = p + .55 * vec2(sin(p.y * 1.13 + ph * .7 + 1.3), sin(p.x * .97 - ph * .5 + 4.1));
+  return sin(q.x * .83 + ph) * .55 + sin(q.y * 1.21 - ph * .6 + 2.) * .5
+       + sin((q.x + q.y) * .61 + 3.7) * .45 + sin((q.x - q.y) * 1.73 + ph * .4) * .22;
 }
 void main() {
-  vec2 fc = gl_FragCoord.xy / u_dpr;
+  vec2 fc = gl_FragCoord.xy / u_dpr;           // CSS px, y up
   float vh = u_res.y / u_dpr;
-  vec2 q = fc / vh;
-  float fr1, fr2 = 0., L2 = 0.;
-  float L = win(q, u_w1, u_wh.x, .030, fr1);
-  if (u_wh.z > 0.) L2 = win(q, u_w2, u_wh.y, .040, fr2) * u_wh.z;   // a uniform branch: phones skip the second window
-  L = max(L, L2);
-  float fr = max(fr1, fr2 * u_wh.z);
-  // the room: a soft falloff away from the window side (no texture)
-  float room = smoothstep(0., 1.6, length(q - vec2(u_res.x / u_res.y * .25, 1.1)));
-  // calm zones
+  vec2 m = (fc + u_map.xy) / u_sc;
+  float e = 1. / u_sc;                          // one CSS px in terrain units
+  float h0 = hgt(m), hx = hgt(m + vec2(e, 0.)), hy = hgt(m + vec2(0., e));
+  float N = 7.;                                 // contour levels per unit of height
+  float v = h0 * N;
+  float g = max(length(vec2(hx - h0, hy - h0)) * N, 1e-4);   // level change per CSS px
+  float d = abs(fract(v + .5) - .5) / g;        // distance to the nearest contour line, CSS px
+  float idx = floor(v + .5);
+  float major = 1. - step(.5, abs(mod(idx, 5.)));            // every fifth line
+  float w = mix(.5, .95, major);                // half width, CSS px
+  float aa = .5 / u_dpr + .35;
+  float line = 1. - smoothstep(w - aa, w + aa, d);
+  float a = line * mix(.17, .36, major);
+
   float mClear = boxm(fc, u_clear, 70.), mCol = boxm(fc, u_col, 50.), mCard = boxm(fc, u_card, 40.);
-  float calm = max(mClear * .55, max(mCol * .45, mCard * .2));
+  float calm = max(mClear * .6, max(mCol * .8, mCard * .65));
   float sel = u_selA > 0. ? u_selA * boxm(fc, u_sel, 18.) : 0.;
   float navC = smoothstep(u_nav - 10., u_nav + 130., vh - fc.y);   // clean paper under the menu bar
-  float endC = smoothstep(0., 300., fc.y - u_end);                 // the effect eases out above the footer
-  float clean = navC * endC;
-  float fringe = (1. - mClear) * (1. - mCol) * (1. - mCard) * (1. - sel) * clean;   // 0 inside the hero words, sheet, card
-  vec3 c = mix(PAPER, SHADE, room * .9 * (1. - calm) * (1. - sel) * clean);
-  // the place marker: a faint strip of brighter light in the margin beside the active heading
+  float endC = smoothstep(0., 300., fc.y - u_end);                 // the map eases out above the footer
+  a *= (1. - calm) * (1. - sel) * navC * endC;
+
+  vec3 c = PAPER;
   float band = 1. - smoothstep(u_band.y * .45, u_band.y, abs(fc.y - u_band.x));
-  float lit = L * .86 * mix(1., .6, mCol) + .10 * u_band.z * band * (1. - mCol);
-  c = mix(c, WHITE, min(lit, 1.) * mix(.55, 1., navC) * endC);   // the light stays (softer) under the menu: it only lifts the ink
-  c = mix(c, ACC, fr * .18 * fringe);
+  c = mix(c, WHITE, .16 * u_band.z * band * (1. - mCol) * endC);
+  c = mix(c, INK, a);
   // static grain, only against banding (+-0.5/255)
-  vec2 g = fract(gl_FragCoord.xy * vec2(.1031, .1030));
-  g += dot(g, g.yx + 33.33);
-  c += (fract((g.x + g.y) * g.x) - .5) / 255.;
+  vec2 gg = fract(gl_FragCoord.xy * vec2(.1031, .1030));
+  gg += dot(gg, gg.yx + 33.33);
+  c += (fract((gg.x + gg.y) * gg.x) - .5) / 255.;
   gl_FragColor = vec4(c, 1.);
 }`;
 
@@ -182,27 +173,17 @@ void main() {
     // ---------- the background ----------
     if (!window.C3BG) { measure(); return; }
     const phone = C3BG.phone;
-    const U = { u_w1: [0, 0, 1, 0], u_w2: [0, 0, 1, 0], u_wh: [1, 1, 0, 0], u_col: [0, 0, 0, 0], u_clear: [0, 0, 0, 0],
+    const U = { u_map: [0, 0, 0], u_sc: 260, u_col: [0, 0, 0, 0], u_clear: [0, 0, 0, 0],
       u_card: [0, 0, 0, 0], u_sel: [0, 0, 0, 0], u_band: [-9999, 60, 0], u_selA: 0, u_end: -1e5, u_nav: 72 };
     // eased state: the marker band (document y, half height, strength) and the selection clearing
     let bandY = -1, bandA = 0, selA = 0, selT = 0; const selR = [0, 0, 0, 0];
     const k = (dt, tau) => 1 - Math.exp(-dt / tau);
     const toGL = (r, sy, h, out) => { out[0] = r[0]; out[1] = h - (r[3] - sy); out[2] = r[2]; out[3] = h - (r[1] - sy); return out; };
-    // the window geometry for a time of day (0 at the top of the page, easing toward 1 over a long read), in viewport-height
-    // units with y up. Worked out once a frame here, so the shader only does smoothsteps.
-    const windows = (day, ar) => {
-      const w1 = U.u_w1, w2 = U.u_w2, wh = U.u_wh;
-      if (ar < .8) {   // a tall phone screen: the main window only, narrower, so the light never washes the whole screen
-        w1[0] = ar * .08; w1[1] = 1.18 - .10 * day; w1[2] = .62 * ar; w1[3] = .45 + .15 * day;
-        wh[0] = .9; wh[2] = 0;
-        return;
-      }
-      const sk = .62 + .22 * day;
-      w1[0] = ar * (.10 + .16 * day); w1[1] = 1.18 - .10 * day; w1[2] = .50 + .05 * day; w1[3] = sk;
-      // the second window's top edge also starts above the screen (as the main one does): a flat top edge just under the
-      // menu bar read as the light being cut off by the bar
-      w2[0] = ar * (.58 + .12 * day); w2[1] = 1.08 - .06 * day; w2[2] = .30; w2[3] = sk;
-      wh[0] = 1.05; wh[1] = .82; wh[2] = .55;
+    // the terrain for a scroll position: the map drifts up at a quarter of the page's speed (so it sits behind the words)
+    // and its hills slowly rise and fall as you read. Worked out once a frame here.
+    const terrain = (sy, w, h) => {
+      const m = U.u_map; m[0] = w * .31; m[1] = -sy * .25 + 900; m[2] = RM ? 0 : sy / h * .16;
+      U.u_sc = phone ? 170 : Math.max(220, Math.min(320, w / 5.2));
     };
     var bg = C3BG.start({
       frag: FRAG, uniforms: U,
@@ -213,7 +194,7 @@ void main() {
       scrollEase: .01, pointerEase: .01,
       onFrame(s) {
         const sy = s.scroll, h = s.h;
-        windows(RM ? 0 : 1 - Math.exp(-(sy / h) * .22), s.w / h);
+        terrain(RM ? 0 : sy, s.w, h);
         toGL(L.col, sy, h, U.u_col); toGL(L.clear, sy, h, U.u_clear); toGL(L.card, sy, h, U.u_card);
         U.u_end = h - (L.foot - sy); U.u_nav = L.nav;
         // the place marker: beside the heading of the notice you are in; it rides at the top of the screen through a long notice
@@ -232,8 +213,8 @@ void main() {
       }
     });
     measure();
-    // reduced motion: the light never moves (the hero composition, no marker), but the calm areas stay under the words and
-    // the effect still eases out above the footer, so the frame is redrawn when the page is scrolled (no loop, no animation)
+    // reduced motion: the map never moves (no marker), but the calm areas stay under the words and
+    // the map still eases out above the footer, so the frame is redrawn when the page is scrolled (no loop, no animation)
     if (RM) addEventListener('scroll', () => bg.invalidate(), { passive: true });
     addEventListener('resize', measure);
     addEventListener('load', measure);
@@ -241,7 +222,7 @@ void main() {
     if (window.ResizeObserver) { let q = 0, lastH = 0; new ResizeObserver(() => { const hh = D.body.scrollHeight; if (hh === lastH) return; lastH = hh;
       if (!q) q = requestAnimationFrame(() => { q = 0; measure(); }); }).observe(D.body); }
 
-    // selecting text pulls the shade and the prism edge behind the paragraph(s) it is in back to plain paper
+    // selecting text clears the lines behind the paragraph(s) it is in
     if (!RM) D.addEventListener('selectionchange', () => {
       const sel = getSelection && getSelection();
       if (!sel || sel.isCollapsed || !sel.rangeCount) { if (selT) { selT = 0; bg.invalidate(); } return; }
