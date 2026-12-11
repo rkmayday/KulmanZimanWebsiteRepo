@@ -222,12 +222,16 @@ void main(){
     // ---------- the most-asked links and deep links open their answer ----------
     const openTo = (d, instant) => {
       if (!d) return;
-      if (!d._show && d._show !== undefined || d.hidden) {   // filtered away: show everything again first
+      let wait = 0;
+      if (d._show === false || d.hidden) {   // filtered away: show everything again first (then scroll once the list has settled)
         q.value = ''; cat = 'All'; cats.forEach(o => o.setAttribute('aria-pressed', String(o.dataset.cat === 'All'))); run();
+        wait = RM || instant ? 0 : 360;
       }
       if (!d.classList.contains('is-open')) toggle(d, true, instant);
-      const y = scrollY + d.getBoundingClientRect().top - navH() - 24;
-      scrollTo({ top: Math.max(0, y), behavior: RM || instant ? 'auto' : 'smooth' });
+      setTimeout(() => {
+        const y = scrollY + d.getBoundingClientRect().top - navH() - 24;
+        scrollTo({ top: Math.max(0, y), behavior: RM || instant ? 'auto' : 'smooth' });
+      }, wait);
     };
     $$('[data-open]').forEach(a => a.addEventListener('click', e => {
       const d = D.getElementById(a.getAttribute('href').slice(1));
@@ -237,6 +241,20 @@ void main(){
     const fromHash = instant => { const id = decodeURIComponent(location.hash.slice(1)); if (!/^q-/.test(id)) return; openTo(D.getElementById(id), instant); };
     if (location.hash) setTimeout(() => fromHash(true), 60);
     addEventListener('hashchange', () => fromHash(false));
+
+    // ---------- the list's top lands on a whole pixel (the hero above it is sized in vh), so the rings and symbols in it are
+    // painted on whole pixels too ----------
+    let snapQ = 0;
+    const snap = () => {
+      snapQ = 0;
+      const cur = parseFloat(desk.style.marginTop) || 0;
+      const y = desk.getBoundingClientRect().top + scrollY - cur, f = y - Math.floor(y);
+      const want = f > .01 && f < .99 ? +(1 - f).toFixed(3) : 0;
+      if (Math.abs(want - cur) > .005) desk.style.marginTop = want + 'px';
+    };
+    const snapSoon = () => { if (!snapQ) snapQ = requestAnimationFrame(snap); };
+    snap(); addEventListener('resize', snapSoon); addEventListener('load', snapSoon); addEventListener('zs:remeasure', snapSoon);
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(snapSoon);
 
     // ---------- the background ----------
     if (!window.C3BG) return;
@@ -316,8 +334,11 @@ void main(){
     const assign = (S, el, on) => {
       let o = S.find(x => x.el === el);
       if (on) {
-        if (!o) o = S.find(x => !x.el) || S.reduce((a, b) => (b.a < a.a ? b : a));
-        if (o.el !== el) { o.el = el; o.a = 0; }
+        if (!o) {   // a free slot, else the faintest one that is fading out (never one that is fading in)
+          o = S.find(x => !x.el) || S.filter(x => !x.to).sort((x, y) => x.a - y.a)[0];
+          if (!o) return;
+          o.el = el; o.a = 0;
+        }
         o.to = 1;
       } else if (o) o.to = 0;
     };

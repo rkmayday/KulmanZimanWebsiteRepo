@@ -42,6 +42,11 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
 
 /* ---------------- the questions: console on the left, the list on the right ---------------- */
 .hp-desk { position: relative; display: grid; gap: 28px; padding-bottom: clamp(40px, 8vh, 96px); scroll-margin-top: calc(var(--c3p-navh) + 12px); }
+/* whole-pixel layout for the list (help.js also lands its top on a whole pixel), so every ring and its symbol are painted
+   on the same pixels: rounded gutters, px line heights */
+@supports (padding: round(1.5px, 1px)) {
+  .hp-desk { padding-inline: max(round(var(--c3-gut), 1px), env(safe-area-inset-left)) max(round(var(--c3-gut), 1px), env(safe-area-inset-right)); }
+}
 @media (min-width: 1000px) {
   .hp-desk { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
   .hp-side { position: sticky; top: calc(var(--c3p-navh) + 20px); }
@@ -68,14 +73,19 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
   font: 500 12px/1 var(--c3-mono); color: #24315f; outline: 1px solid var(--hp-ring); outline-offset: -1px; background: #f4f4f6;
 }
 .hp-x {
-  width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 50%; background: #eef0f5; cursor: pointer;
-  outline: 1px solid rgba(10, 20, 51, .12); outline-offset: -1px; opacity: 0; visibility: hidden; color: #0a1433;
+  width: 44px; height: 44px; margin-top: -22px; right: 4px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  display: grid; place-items: center; opacity: 0; visibility: hidden; color: #0a1433;
 }
-.hp-x::before, .hp-x::after { content: ""; position: absolute; left: 9px; top: 15px; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
-.hp-x::before { transform: rotate(45deg); } .hp-x::after { transform: rotate(-45deg); }
-.hp-field.has-v .hp-x { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s, background-color .25s, outline-color .25s; }
+/* the visible circle is 32px; the button around it is a 44px target */
+.hp-x i {
+  display: block; width: 32px; height: 32px; border-radius: 50%; color: #0a1433;
+  background: linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) center / 14px 14px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) center / 14px 14px no-repeat, #eef0f5;
+  outline: 1px solid rgba(10, 20, 51, .12); outline-offset: -1px; transition: background-color .25s, outline-color .25s;
+}
+.hp-field.has-v .hp-x { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
 .hp-field.has-v .hp-kbd { opacity: 0; visibility: hidden; }
-@media (hover: hover) and (pointer: fine) { .hp-x:hover { background-color: #e2e6f0; outline-color: rgba(10, 20, 51, .3); } }
+@media (hover: hover) and (pointer: fine) { .hp-x:hover i { background-color: #e2e6f0; outline-color: rgba(10, 20, 51, .3); } }
 .hp-x:focus-visible { outline: 2px solid #2a4fc4; outline-offset: 2px; }
 .hp-count { margin: 0; padding-left: 4px; font: 500 12px/1.4 var(--c3-mono); letter-spacing: .06em !important; text-transform: uppercase; color: #24315f; }
 .hp-sw { display: inline-block; }
@@ -98,10 +108,10 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
 
 /* the list */
 .hp-list { min-width: 0; }
-.hp-grp { padding-bottom: clamp(36px, 5vh, 56px); }
+.hp-grp { padding-bottom: 48px; }
 .hp-grp:last-child { padding-bottom: 0; }
 .hp-grp, .hp-q, .hp-empty { overflow: clip; }
-.hp-gh { display: flex; align-items: baseline; gap: 16px; margin: 0; padding: 0 20px 14px; color: #0a1433; font: 400 clamp(24px, 2.2vw, 32px)/1.15 var(--c3-sans); letter-spacing: -.01em; }
+.hp-gh { display: flex; align-items: baseline; gap: 16px; margin: 0; padding: 0 20px 14px; color: #0a1433; font: 400 clamp(24px, 2.2vw, 32px)/36px var(--c3-sans); letter-spacing: -.01em; }
 .hp-gi { font: 500 12px/1 var(--c3-mono); letter-spacing: .08em; color: #2a4fc4; transform: translateY(-.35em); }
 .hp-gt { flex: 1; }
 .hp-gn { font: 500 12px/1 var(--c3-mono); letter-spacing: .06em; color: #24315f; }
@@ -117,19 +127,23 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
 .hp-q summary::-webkit-details-marker { display: none; }
 .hp-q summary:focus { outline: none; }
 .hp-q summary:focus-visible { outline: 2px solid #2a4fc4; outline-offset: -2px; }
-.hp-qt { font: 400 clamp(18px, 1.4vw, 20px)/1.35 var(--c3-sans); transition: color .3s; text-wrap: pretty; }
+.hp-qt { font: 400 clamp(18px, 1.4vw, 20px)/27px var(--c3-sans); transition: color .3s; text-wrap: pretty; }
 /* the plus / minus: a drawn circle with two bars, dead centre; it fills navy when open */
-.hp-pm { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background-color: rgba(255, 255, 255, 0); color: #0a1433; outline: 1px solid rgba(10, 20, 51, .22); outline-offset: -1px; transition: background-color .35s, color .35s, outline-color .35s; }
-.hp-pm::before, .hp-pm::after { content: ""; position: absolute; left: 11px; top: 16px; width: 12px; height: 2px; border-radius: 1px; background: currentColor; transition: transform .4s var(--hp-ease); }
-.hp-pm::after { transform: rotate(90deg); }
-.hp-q.is-open .hp-pm { background-color: #0a1433; color: #fff; outline-color: #0a1433; }
-.hp-q.is-open .hp-pm::after { transform: rotate(0deg); }
+/* the plus / minus: two bars painted as the circle's own background (centred on the same snapped box as its ring, so
+   they sit dead centre at any position); the vertical bar shrinks to nothing when open, the circle fills navy */
+.hp-pm {
+  position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; color: #0a1433;
+  background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat, rgba(255, 255, 255, 0);
+  outline: 1px solid rgba(10, 20, 51, .22); outline-offset: -1px;
+  transition: background-color .35s, background-size .4s var(--hp-ease), color .35s, outline-color .35s;
+}
+.hp-q.is-open .hp-pm { background-color: #0a1433; background-size: 12px 2px, 2px 0px; color: #fff; outline-color: #0a1433; }
 @media (hover: hover) and (pointer: fine) {
   .hp-q summary:hover .hp-qt { color: #1d3a8f; }
   .hp-q summary:hover .hp-pm { outline-color: #0a1433; }
 }
 .hp-q .a { overflow: hidden; }
-.hp-ai { max-width: 64ch; padding: 0 20px 26px; color: #26325c; font: 400 16.5px/1.65 var(--c3-sans); }
+.hp-ai { max-width: 64ch; padding: 0 20px 26px; color: #26325c; font: 400 16.5px/27px var(--c3-sans); }
 .hp-ai a { color: #0a1433; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(10, 20, 51, .35); transition: color .25s, text-decoration-color .25s; white-space: nowrap; }
 @media (hover: hover) { .hp-ai a:hover { color: #2a4fc4; text-decoration-color: currentColor; } }
 
@@ -156,11 +170,11 @@ body.hp.hp-go .hp-in { opacity: 1; transform: none; }
   .hp-cats { display: flex; flex-wrap: wrap; gap: 8px; }
   .hp-cat { width: auto; min-height: 44px; padding: 0 16px; border-radius: 999px; gap: 10px; font-size: 14px; outline: 1px solid rgba(10, 20, 51, .16); outline-offset: -1px; transition: background-color .3s, color .3s, outline-color .3s, opacity .3s; }
   .hp-cat[aria-pressed="true"] { outline-color: #0a1433; }
-  .hp-gh { padding: 0 14px 12px; font-size: 24px; }
+  .hp-gh { padding: 0 14px 12px; font-size: 24px; line-height: 30px; }
   .hp-q::before { left: 14px; right: 14px; }
   .hp-q summary { min-height: 64px; padding: 14px; gap: 16px; }
-  .hp-qt { font-size: 17px; }
-  .hp-ai { padding: 0 14px 22px; font-size: 16px; }
+  .hp-qt { font-size: 17px; line-height: 24px; }
+  .hp-ai { padding: 0 14px 22px; font-size: 16px; line-height: 26px; }
   .hp-ai a { white-space: normal; }
   .hp-q.is-open { box-shadow: none; }
 }

@@ -36,7 +36,7 @@ body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); -
   scroll-margin-top: calc(var(--c3p-navh) + 16px);
 }
 .lg-index-h { display: flex; justify-content: space-between; gap: 12px; padding: 0 16px 14px; }
-.lg-index-h > span:last-child { color: rgba(10, 20, 51, .62); }
+.lg-index-h > span:last-child { color: rgba(10, 20, 51, .68); }
 .lg-index ol { list-style: none; margin: 0; padding: 0; }
 .lg-index li + li { border-top: 1px solid var(--lg-hair); }
 .lg-index a {
@@ -44,7 +44,7 @@ body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); -
   min-height: 48px; padding: 0 16px; border-radius: 14px; color: #0a1433; text-decoration: none; isolation: isolate;
 }
 .lg-index a::before { content: ""; position: absolute; inset: 2px 0; z-index: -1; border-radius: 12px; background: #fff; opacity: 0; transition: opacity .35s var(--lg-ease); }
-.lg-in, .lg-im { font: 500 11.5px/1 var(--c3-mono); letter-spacing: .06em; color: rgba(10, 20, 51, .62); transition: color .35s; }
+.lg-in, .lg-im { font: 500 11.5px/1 var(--c3-mono); letter-spacing: .06em; color: rgba(10, 20, 51, .68); transition: color .35s; }
 .lg-it { font-size: 17px; line-height: 1.25; transition: transform .45s var(--lg-ease); }
 @media (hover: hover) and (pointer: fine) {
   .lg-index a:hover::before { opacity: 1; }
@@ -81,12 +81,12 @@ body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); -
   transition: color .35s;
 }
 .lg-toc > ol > li > a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px; background: #fff; opacity: 0; transition: opacity .35s var(--lg-ease); }
-.lg-tn { font: 500 11px/1 var(--c3-mono); letter-spacing: .06em; color: rgba(10, 20, 51, .5); transition: color .35s; }
+.lg-tn { font: 500 11px/1 var(--c3-mono); letter-spacing: .06em; color: rgba(10, 20, 51, .68); transition: color .35s; }
 /* reading progress inside the notice: a hairline under the active row (transform only) */
 .lg-tp { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: #2a4fc4; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); opacity: 0; transition: opacity .35s; }
 .lg-toc li.is-on > a { color: #0a1433; }
 .lg-toc li.is-on > a::before { opacity: 1; }
-.lg-toc li.is-on .lg-tn { color: #2a4fc4; }
+.lg-toc li.is-on .lg-tn { color: #1d3a8f; }
 .lg-toc li.is-on .lg-tp { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .lg-toc > ol > li > a:hover { color: #0a1433; }
@@ -108,9 +108,11 @@ body.c3p.lg .c3p-main { --c3p-lab: #0a1433; --c3p-ink2: rgba(10, 20, 51, .86); -
 .lg-n { position: relative; }
 .lg-n + .lg-n { margin-top: clamp(64px, 9vh, 96px); padding-top: clamp(56px, 8vh, 88px); border-top: 1px solid var(--lg-hair); }
 .lg-nh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px 20px; margin-bottom: 30px; }
-.lg-nl { grid-column: 1 / -1; transition: color .35s; }
-.lg-n.is-on .lg-nl { color: #2a4fc4; }
-.lg-h2 { margin: 0; color: #0a1433; font-weight: 400; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; scroll-margin-top: calc(var(--c3p-navh) + 28px); }
+.lg-nl { position: relative; z-index: 1; grid-column: 1 / -1; transition: color .35s; }
+.lg-n.is-on .lg-nl { color: #1d3a8f; }
+.lg-h2 { margin: 0; color: #0a1433; font-weight: 400; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance;
+  /* the heading's box reaches up over its label, so a jump to #id (smooth.js or the browser) lands with the label in view */
+  position: relative; padding-top: 64px; margin-top: -64px; scroll-margin-top: calc(var(--c3p-navh) - 24px); }
 .lg-body { max-width: none; color: rgba(10, 20, 51, .84); }
 .lg-body > :first-child { margin-top: 0; }
 .lg-body h3 { margin: 2em 0 .55em; font-size: 19px; color: #0a1433; scroll-margin-top: calc(var(--c3p-navh) + 28px); }

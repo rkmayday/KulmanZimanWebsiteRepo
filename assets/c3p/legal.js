@@ -74,7 +74,7 @@ void main() {
   float aa = .75 / (u_pitch * u_dpr);
   float dt = (1. - smoothstep(r - aa, r + aa, length(lc))) * clamp(r / aa, 0., 1.);   // a dot smaller than a pixel fades, never a grey speck
   float mClear = boxm(cp, u_clear, 44.);
-  float ink = mix(1., .5, mCol) * mix(1., .34, mClear) * (1. - u_selA * boxm(cp, u_sel, 18.));
+  float ink = mix(1., .5, mCol) * mix(1., .3, mClear) * (1. - u_selA * boxm(cp, u_sel, 18.));
   vec3 ic = mix(INK, DEEP, smoothstep(.72, 1., v) * mHead);
   vec3 col = mix(PAPER, ic, dt * ink);
   // the spot colour: a sparse #2a4fc4 screen at 15 degrees, under the title only
@@ -124,7 +124,7 @@ void main() {
         if (cur >= 0) { secs[cur].el.classList.remove('is-on'); secs[cur].li && secs[cur].li.classList.remove('is-on'); }
         cur = k;
         if (k >= 0) { secs[k].el.classList.add('is-on'); secs[k].li && secs[k].li.classList.add('is-on'); }
-        if (pillT) swap(pillT, k >= 0 ? $('.lg-tn', secs[k].li || D).textContent + '  ' + secs[k].h.textContent : 'Contents');
+        if (pillT) swap(pillT, k >= 0 ? $('.lg-tn', secs[k].li || D).textContent + ' · ' + secs[k].h.textContent : 'Contents');
       }
       if (k >= 0) {
         const s = secs[k], p = Math.min(1, Math.max(0, (y + h * .32 - s.top) / Math.max(1, s.bot - s.top)));
