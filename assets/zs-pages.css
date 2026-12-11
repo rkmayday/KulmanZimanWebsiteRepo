@@ -19,6 +19,7 @@ body[data-page] .zf{border-top:0;background:linear-gradient(90deg,transparent,rg
 body[data-page] .carry a:not(.btn){text-decoration-color:var(--nv3);text-underline-offset:3px}
 body[data-page] .carry details[open]{box-shadow:inset 0 0 0 1px rgba(130,160,255,.5),0 20px 50px -30px rgba(50,90,230,.5)}
 body[data-page] .carry details[open] summary::after{background-color:var(--nv2);color:#fff}
+body[data-page] .carry .search input{transition:outline-color .3s,box-shadow .3s}
 body[data-page] .carry .search input:focus{outline:2px solid var(--nv3);outline-offset:-2px;box-shadow:0 0 0 4px rgba(60,100,240,.18)}
 body[data-page] .carry .timeline li::before{-webkit-text-stroke-color:var(--nvt)}
 body[data-page] input[type=range]{accent-color:var(--nv3)}
