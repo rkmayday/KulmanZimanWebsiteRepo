@@ -247,8 +247,16 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
 .rz-it::before { content: ""; position: absolute; left: calc(var(--rz-sp) - .5px); top: 14px; bottom: -14px; width: 1px; background: var(--rz-line); }
 .rz-it:last-child::before { content: none; }
 .rz-now::before { background: repeating-linear-gradient(rgba(201, 212, 245, .32) 0 6px, rgba(201, 212, 245, 0) 6px 12px); }
-.rz-lit { position: absolute; left: calc(var(--rz-sp) - .5px); top: 14px; width: 1px; height: 0; transform-origin: 50% 0; transform: scaleY(0);
-  background: linear-gradient(#2a4fc4, #fff); pointer-events: none; z-index: 1; }
+.rz-rail { position: absolute; left: calc(var(--rz-sp) - 8px); top: 14px; width: 16px; height: 0; pointer-events: none; z-index: 1; overflow: hidden; overflow: clip; }
+/* the marker (Dec 11, Ryder: the glowing light on the spine "scrolls like shit ... replace it with something not glowing"): a
+   plain white dot that rides the spine on the reading line, CSS sticky, so the browser scrolls it natively with the page (no
+   script, no lag). The lit spine is a line drawn up from it, cut off at the first node by the rail. Under the nodes (z-index),
+   so a step's own node covers it as it passes */
+.rz-mark { position: sticky; top: 50vh; top: 50svh; display: block; height: 0; }
+.rz-mark::before { content: ""; position: absolute; left: 7.5px; bottom: 9px; width: 1px; height: 400vh;
+  background: linear-gradient(rgba(42, 79, 196, .9) calc(100% - 70vh), #fff); }
+.rz-mark::after { content: ""; position: absolute; left: 3px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff;
+  outline: 1px solid rgba(201, 212, 245, .4); outline-offset: 2px; }
 .rz-node {
   position: absolute; z-index: 2; left: calc(var(--rz-sp) - 14px); top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   background-color: #050a1c; outline: 1px solid var(--rz-ring); outline-offset: -1px; transition: outline-color .4s, background-color .4s;
@@ -429,6 +437,7 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
 
 /* ---------- phones: the calm version (one column, nothing sideways, 44px+ targets, no hover lifts) ---------- */
 @media (max-width: 767px) {
+  .rz-mark { top: 46vh; top: 46svh; }
   /* the card is small enough that the whole eclipse (half-diagonal + 18px) fits across the screen */
   body.rz { --rz-cw: min(53vw, 226px); --rz-top: calc(var(--c3p-navh) + 56px); }
   .rz-hero { padding: var(--rz-top) var(--c3-gut) 56px; }

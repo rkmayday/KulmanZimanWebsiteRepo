@@ -203,7 +203,7 @@ void main() {
     const $ = s => D.querySelector(s), $$ = s => [...D.querySelectorAll(s)];
 
     const cardBox = $('#rz-card'), tilt = $('#rz-tilt'), flipEl = $('#flip'), flipBtn = $('#flip-btn'), txt = $('#rz-txt');
-    const nodes = $$('.rz-node'), items = $$('.rz-it'), tl = $('#timeline'), lit = $('.rz-lit');
+    const nodes = $$('.rz-node'), items = $$('.rz-it'), tl = $('#timeline'), lit = $('.rz-rail');
     const sup = $('.rz-super'), dates = $$('.rz-dates > span'), counts = $$('.rz-cn > span');
     const work = $('#work'), whead = $('#rz-whead'), pkh = $('.rz-pkh'), more = $('.rz-more'), storyHead = $('.rz-story .rz-head');
     const nextIt = $('.rz-it.rz-next'), cta = $('#rz-cta');
@@ -287,7 +287,7 @@ void main() {
       const snaps = snapEls.map(e => { const t = e === flipBtn ? e.querySelector('.rz-ic') : e; const r = t.getBoundingClientRect();
         return (Math.round(r.left * d) / d - r.left).toFixed(3) + 'px ' + (Math.round(r.top * d) / d - r.top).toFixed(3) + 'px'; });
       snapEls.forEach((e, i) => { e.style.translate = snaps[i]; });
-      if (lit && nodes.length) lit.style.height = Math.max(0, M.sb - M.st) + 'px';
+      if (lit && nodes.length) lit.style.height = Math.max(0, M.sb - M.st) + 'px';   // (the marker's rail: first node to last)
       if (sa != null) { sup.style.setProperty('--rz-sa', sa.toFixed(1) + 'px'); sup.parentNode.style.paddingBottom = sPad.toFixed(1) + 'px'; }
       M.ok = true;
       onScroll();
@@ -325,7 +325,7 @@ void main() {
       const unf = ss(iD - .1, iD + 1, ti);
       const glint = PHONE ? 0 : bump(ti, .62, .2) * (1 - ss(.85, 1.15, ti)) * .9;
       const tc = ss(0, .3, p);
-      const hand = M.split ? ss(.35, 1, p) : 0;
+      const hand = 0;   // (Dec 11, Ryder: no glowing light on the story's spine any more, so the card's light no longer drops into it)
       const riderOut = ss(.5 * vh - 30, .5 * vh - 260, M.sb - sc);
 
       // --- the stations and how much each one wants the light ---
@@ -333,8 +333,10 @@ void main() {
       const wEnd = ss(1.2 * vh, .62 * vh, ringV);
       const footFade = 1 - ss(1.0 * vh, .62 * vh, M.foot - sc);
       const W8 = {
-        hero: M.split ? 1 - riderOut : 1 - ss(.22, .5, p),
-        rider: M.split ? 0 : ss(.55, .85, p) * (1 - riderOut),
+        hero: M.split ? 1 - ss(.35, .95, p) : 1 - ss(.22, .5, p),
+        // the spine's rider is gone (Ryder, Dec 11: "scrolls like shit, completely remove it ... replace it with something not
+        // glowing"): a plain marker in the CSS (.rz-mark, sticky, so the browser scrolls it natively) rides the spine instead
+        rider: 0,
         // the key light only comes once the story's last step has left the top 30% of the screen
         key: M.split && M.kR ? ss(M.nextB - .3 * vh, M.nextB + .02 * vh, sc) * (1 - ss(1.5 * vh, 1.2 * vh, ringV)) : 0,
         end: wEnd * footFade
@@ -617,10 +619,7 @@ void main() {
     function onScroll() {
       if (!M.ok || !M.ny || !M.ny.length) return;
       const line = (PHONE ? .46 : .5) * M.vh, sy = scrollY;
-      // the lit spine ends just above the riding moon (its radius + 8px), so the moon reads solid
-      const gap = lightOn() ? (PHONE ? 13 : M.split ? 40 : 14) + 8 : 0;
-      const f = !lightOn() && RM ? 1 : cl((line - gap - (M.st - sy)) / Math.max(1, M.sb - M.st), 0, 1);
-      if (lit) lit.style.transform = 'scaleY(' + f.toFixed(4) + ')';
+      // (the lit spine and its marker are CSS now: .rz-rail / .rz-mark, sticky on the reading line)
       const r = line + sy, ny = M.ny, n = ny.length;
       let k = -1;
       if (r >= ny[0] - (n > 1 ? (ny[1] - ny[0]) / 2 : 0)) { k = 0; for (let i = 1; i < n; i++) if (r >= (ny[i - 1] + ny[i]) / 2) k = i; }
