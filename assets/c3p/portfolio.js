@@ -278,7 +278,7 @@ void main() {
   if (!W.C3BG) return;
   const PHONE = C3BG.phone;
   const guardBuf = new Float32Array(24), pulseBuf = new Float32Array(3), Lbuf = new Float32Array(2);
-  let L = null, lint = 0, kL = 2, spd = 1, phase = 0, curT = null, last = null;
+  let L = null, lint = 0, kL = 2, spd = 1, phase = 0, curT = null, last = null, prevBest = null, hop = 0, hopK = 1;
   const cellOf = s => PHONE ? Math.sqrt(s.w * s.h / 5.5) : Math.min(420, Math.max(240, Math.sqrt(s.w * s.h / 12)));
   const kOf = (w, h, cell) => 2 / Math.max(1, Math.pow(Math.sqrt(w * h) / cell * .7, 2));
 
@@ -314,9 +314,20 @@ void main() {
       else if (last) [tx, ty, tw, th] = last;   // nothing on screen: the light stays where it was, dimmer
       ty = s.h - ty;   // y up
       if (!L) { L = Lbuf; L[0] = tx; L[1] = ty; }
-      const e = 1 - Math.exp(-dt / .15);
-      L[0] += (tx - L[0]) * e; L[1] += (ty - L[1]) * e;
-      kL += (kOf(tw, th, cell) - kL) * (1 - Math.exp(-dt / .3));
+      // the light moving to a far-off project: it no longer streaks across the screen (that read as a flash, Dec 11,
+      // "when you scroll down around here a random tiny flash happens"); it fades out where it is and back in at the new one
+      const bKey = best && (best.el || (best === hovered ? best : 'reel'));   // the reel's rect is new each frame: key it
+      if (bKey && prevBest && bKey !== prevBest && Math.hypot(tx - L[0], ty - L[1]) > 220) hop = 1;
+      if (bKey) prevBest = bKey;
+      if (hop) {
+        hopK += (0 - hopK) * (1 - Math.exp(-dt / .1));
+        if (hopK < .03) { hop = 0; L[0] = tx; L[1] = ty; kL = kOf(tw, th, cell); }
+      } else {
+        hopK += (1 - hopK) * (1 - Math.exp(-dt / .3));
+        const e = 1 - Math.exp(-dt / .15);
+        L[0] += (tx - L[0]) * e; L[1] += (ty - L[1]) * e;
+        kL += (kOf(tw, th, cell) - kL) * (1 - Math.exp(-dt / .3));
+      }
       // the light steps back as the grey footer comes up (no bright pane in the fade)
       const rem = maxScroll - sy, foot = Math.max(0, Math.min(1, (rem - footH * .25) / (footH + s.h * .25)));
       const lt = shown ? (hovered ? 1.12 : 1) * (best ? 1 : .55) * foot * foot * (3 - 2 * foot) : 0;
@@ -334,7 +345,7 @@ void main() {
       for (const o of guards) { const top = o.y - sy; if (top > s.h || top + o.h < 0 || g > 5) continue;
         guardBuf[g * 4] = o.x; guardBuf[g * 4 + 1] = s.h - (top + o.h); guardBuf[g * 4 + 2] = o.x + o.w; guardBuf[g * 4 + 3] = s.h - top; g++; }
       for (; g < 6; g++) { guardBuf[g * 4] = guardBuf[g * 4 + 1] = -1e4; guardBuf[g * 4 + 2] = guardBuf[g * 4 + 3] = -1e4 + 1; }
-      U.u_lint = lint; U.u_kL = kL; U.u_phase = phase;   // u_L, u_pulse and u_guard are the buffers above, written in place
+      U.u_lint = lint * hopK; U.u_kL = kL; U.u_phase = phase;   // u_L, u_pulse and u_guard are the buffers above, written in place
       return false;
     }
   });

@@ -995,7 +995,7 @@ from the notes up to Dec 11.
 - LAMENEE: the 4th stat card and the TikTok note.
 - GRAIN grid question.
 - Ledgerline phone chips question.
-- When to swap the /concept pages onto the live addresses.
+- When to swap the /concept pages onto the live addresses. READY (Dec 11): branch `go-live` (build.py `--go-live` + /concept* 301s in whop-site/server/index.js), zip ziman-sites-v591.zip built from it, all 8 pages ALL CLEAR at the real addresses. Ryder is checking v590 on his phone first; on his go: merge go-live into main and ship it (v591). /website-designs and /get-started stay as they are.
 - Cirrus Dairy demo: list it on Portfolio/home/sitemap or not?
 - Wallpapers round 2: any he likes?
 - What are Vulcaris and the "Afterglow Detailing" folder?
