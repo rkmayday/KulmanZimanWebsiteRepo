@@ -452,7 +452,7 @@ function dropState(now) {
 }
 const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const local = t => { const o = offAt(t), d = new Date(t + o); return { d, zone: o > 36e5 ? 'CEST' : 'CET' }; };
-const dropName = n => 'Drop ' + p2(n) + (n === 7 ? ' / Concrete Season' : '');
+const dropName = n => 'Drop ' + p2(n) + ' / Concrete Season';
 
 /* marquee content */
 const L0 = local(dropState(Date.now()).t);
@@ -664,6 +664,41 @@ function start() {
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 start();
+})();
+</script>
+<script>
+/* drop number: every "Drop 07" on the page follows the drop clock, so once Drop 07's 48 hours are over the whole page
+   says Drop 08, then 09... (Ryder, Dec 11: "fix the drop # thing"). Same schedule as the countdown on /samples/grain. */
+(() => {
+  const TZ = 'Europe/Amsterdam', FIRST = Date.UTC(2026, 11, 18, 11, 0, 0), WEEK = 6048e5, LIVE = 48 * 36e5;
+  let zf = null; try { zf = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); } catch (e) {}
+  const off = t => { if (!zf) return 36e5; try { const q = {}; zf.formatToParts(new Date(t)).forEach(x => q[x.type] = +x.value);
+    const o = Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute, q.second) - Math.floor(t / 1000) * 1000; return isFinite(o) && Math.abs(o) < 864e5 ? o : 36e5; } catch (e) { return 36e5; } };
+  const at = n => { const d = new Date(FIRST + (n - 7) * WEEK + 36e5), noon = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12);
+    let t = noon - off(noon - 36e5); return noon - off(t); };
+  const num = now => { if (!(now >= FIRST)) return 7; let n = 7 + Math.floor((now - FIRST + 72e5) / WEEK), t = at(n);
+    if (t > now && n > 7) { n--; t = at(n); } return now - t < LIVE ? n : n + 1; };
+  let N = '07';
+  const RX = [[/Drop \d\d/g, () => 'Drop ' + N], [/GRN-\d\d-/g, () => 'GRN-' + N + '-'], [/GRN\.AW26\.\d\d/g, () => 'GRN.AW26.' + N]];
+  const fixStr = s => RX.reduce((a, [r, f]) => a.replace(r, f), s);
+  function fixText(t) { const p = t.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return;
+    const v = fixStr(t.data); if (v !== t.data) t.data = v;
+    const s = t.nextSibling; if (/Drop\s$/.test(t.data) && s && s.nodeType === 1 && /^\d\d$/.test(s.textContent) && s.textContent !== N) s.textContent = N; }
+  function fix(root) {
+    if (root.nodeType === 3) return fixText(root); if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) fixText(t);
+    [root, ...root.querySelectorAll('[aria-label]')].forEach(e => { const a = e.getAttribute && e.getAttribute('aria-label'); if (a) { const v = fixStr(a); if (v !== a) e.setAttribute('aria-label', v); } });
+  }
+  // the bag, the flying "added" label and anything else the page writes later get the same number
+  new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? fixText(m.target) : m.addedNodes.forEach(fix)))
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  let last = '';
+  function apply() {
+    const n = String(num(Date.now())).padStart(2, '0'); if (n === last) return; last = N = n;
+    fix(document.body);
+    document.title = document.title.replace(/Drop \d\d/, 'Drop ' + n);
+  }
+  apply(); setInterval(apply, 15000);
 })();
 </script>
 </body>
