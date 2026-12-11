@@ -1,0 +1,170 @@
+/* Ziman Sites, /concept-about: the About page in the /concept design. A dark page: the navy aurora (assets/c3p/about.js)
+   hangs over a black horizon and the words sit on the dark ground and sky. Navy, black, white only. No backdrop-filter,
+   no blend modes; every state change eases. Phones: calmer, one column, no rail, no hover effects. */
+
+html.c3p-root { --c3p-bg: #050a1c; }
+/* no WebGL: the same scene as a still (sky, a soft navy band at the horizon, the dark ground) */
+html.c3p-nogl .c3p-fallback {
+  background:
+    radial-gradient(70% 14% at 50% 44%, rgba(42, 79, 196, .55), rgba(42, 79, 196, 0) 70%),
+    radial-gradient(90% 40% at 50% 40%, rgba(29, 58, 143, .35), rgba(29, 58, 143, 0) 70%),
+    linear-gradient(#050a1c, #0a1433 55%, #060b1f 62%, #060b1f);
+}
+
+body.ab .c3p-main { --ab-white: #ffffff; --ab-mist: rgba(232, 236, 245, .78); --ab-ice: #cfd9f5; }
+/* words over the sky: a soft dark halo so they stay crisp over the brightest rays (static, costs nothing per frame) */
+body.ab .c3p-main :is(h1, h2, .c3p-lede, .ab-p, .c3p-lab, .ab-log) { text-shadow: 0 1px 2px rgba(5, 10, 28, .35), 0 6px 36px rgba(5, 10, 28, .55); }
+body.ab .c3p-main .ab-brief :is(h1, h2, p, .c3p-lab) { text-shadow: none; }
+
+/* ---------- hero: the words stand on the dark ground under the horizon ---------- */
+.ab-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: end; gap: clamp(40px, 7vh, 72px);
+  padding-block: calc(var(--c3p-navh) + 40px) clamp(36px, 6vh, 64px); scroll-margin-top: 0; }
+.ab-hero-in { display: grid; gap: 22px; max-width: 900px; }
+.ab-h1 { font-size: clamp(48px, 6.6vw, 112px); line-height: 1; }
+.ab-ln { display: inline-block; }
+.ab-h1 em { color: var(--ab-ice); }
+.ab-hero .c3p-lede { max-width: 54ch; margin-top: 4px; }
+/* the facts from the story, read like instruments along the horizon */
+.ab-log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(223, 230, 245, .16); }
+.ab-log > div { padding: 16px 18px 0 0; display: grid; gap: 6px; }
+.ab-log > div + div { padding-left: 18px; border-left: 1px solid rgba(223, 230, 245, .1); }
+.ab-log dt { font: 500 11px/1.3 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; color: rgba(200, 212, 245, .6); }
+.ab-log dd { margin: 0; color: #fff; font-size: 16px; line-height: 1.35; }
+
+/* the hero comes in once the loader has lifted (about.js adds .ab-go) */
+body.ab .ab-in { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--c3p-ease), transform 1s var(--c3p-ease); transition-delay: var(--d, 0s); }
+body.ab.ab-go .ab-in { opacity: 1; transform: none; }
+
+/* ---------- founder: the name, and "Ziman" fills with light from the horizon up as it crosses the screen ---------- */
+.ab-fd { display: grid; justify-items: center; text-align: center; gap: 18px; padding-block: clamp(120px, 20vh, 220px) clamp(100px, 16vh, 180px); }
+.ab-name { margin: 0; color: #fff; font-weight: 400; line-height: .88; font-size: clamp(84px, 15vw, 236px); display: grid; justify-items: center; }
+.ab-name > span { display: block; }
+.ab-name-a { letter-spacing: -.01em; }
+.c3p-main .ab-name em { font-size: 1.12em; line-height: .9; white-space: nowrap; }
+.ab-name-b em {
+  --fill: 0;
+  display: inline-block; padding: 0 .14em .06em .06em; margin-top: -.06em;
+  color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.25px rgba(207, 217, 245, .75);
+  background-image: linear-gradient(to top, #e8ecf5 0, #ffffff 44%, rgba(159, 180, 255, .85) 49%, rgba(42, 79, 196, 0) 56%, rgba(42, 79, 196, 0) 100%);
+  background-size: 100% 220%; background-repeat: no-repeat;
+  background-position: 0 calc(var(--fill) * 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.ab-meet { gap: 10px; margin-top: 18px; color: #fff; }
+.ab-meet svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--c3p-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .ab-meet:hover { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px #fff; }
+  .ab-meet:hover svg { transform: translateX(3px); }
+}
+
+/* ---------- contact: the words on the left, the brief on a solid navy card on the right ---------- */
+.ab-ct { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+.ab-ct-l { display: grid; gap: 20px; align-content: start; padding-top: 8px; }
+.ab-ct-l .c3p-h2 { font-size: clamp(36px, 3.8vw, 58px); }
+.ab-ct-l .c3p-h2 em { color: var(--ab-ice); }
+.ab-p { margin: 0; color: var(--ab-mist); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; max-width: 48ch; }
+.ab-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 6px; padding: 10px 10px 10px 20px; border-radius: 999px;
+  background: rgba(8, 15, 40, .9); box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .22); max-width: 460px; }
+.ab-mail a { flex: 1; min-width: 0; color: #fff; text-decoration: none; font-size: 17px; overflow-wrap: anywhere; transition: color .25s; }
+.ab-copy { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: 500 14px/1 var(--c3-sans);
+  color: #0a1433; background: #fff; transition: background-color .25s, transform .35s var(--c3p-ease); }
+.ab-copy span, .ab-send span { display: inline-block; transition: opacity .15s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .ab-mail a:hover { color: var(--ab-ice); }
+  .ab-copy:hover { background: #e8ecf5; }
+}
+
+.ab-brief { position: relative; display: grid; gap: 16px; padding: clamp(24px, 2.8vw, 36px); border-radius: 26px;
+  background: linear-gradient(180deg, rgba(13, 24, 62, .96), rgba(7, 13, 36, .97));
+  box-shadow: inset 0 0 0 1px rgba(29, 58, 143, .9), inset 0 1px 0 rgba(207, 217, 245, .14), 0 50px 100px -50px rgba(0, 0, 0, .9); }
+/* the card catches the dawn: one thin lit edge along the top (static) */
+.ab-brief::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(207, 217, 245, 0), rgba(232, 236, 245, .75), rgba(207, 217, 245, 0)); }
+.ab-brief-lab { margin-bottom: 2px; }
+.ab-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.ab-brief label { display: grid; gap: 8px; font: 500 13px/1.3 var(--c3-sans); color: rgba(232, 236, 245, .78); transition: color .3s; }
+.ab-brief label:focus-within { color: #fff; }
+.ab-brief input, .ab-brief select, .ab-brief textarea {
+  width: 100%; min-height: 48px; padding: 13px 16px; border: 0; border-radius: 14px; font: 400 16px/1.4 var(--c3-sans); color: #fff;
+  -webkit-appearance: none; appearance: none; background-color: #060c22;
+  box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .2); transition: box-shadow .3s, background-color .3s;
+}
+.ab-brief select { padding-right: 44px; cursor: pointer;
+  background: #060c22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23cfd9f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center/16px no-repeat; }
+.ab-brief select option { color: #0a1433; background: #fff; }
+.ab-brief textarea { min-height: 128px; resize: vertical; }
+.ab-brief input::placeholder, .ab-brief textarea::placeholder { color: rgba(207, 217, 245, .38); }
+.ab-brief input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .2), inset 0 0 0 100px #060c22; }
+.ab-brief input:focus, .ab-brief select:focus, .ab-brief textarea:focus { outline: none; background-color: #08102c; box-shadow: inset 0 0 0 1.5px #2a4fc4, 0 0 0 4px rgba(42, 79, 196, .25); }
+.ab-brief .ab-bad, .ab-brief .ab-bad:focus { box-shadow: inset 0 0 0 1.5px #e8ecf5, 0 0 0 4px rgba(232, 236, 245, .18); }
+@media (hover: hover) and (pointer: fine) {
+  .ab-brief input:hover:not(:focus), .ab-brief select:hover:not(:focus), .ab-brief textarea:hover:not(:focus) { box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .45); }
+}
+.ab-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-top: 4px; }
+.ab-row small { color: rgba(200, 212, 245, .62); font-size: 13px; line-height: 1.4; max-width: 34ch; }
+.ab-send:disabled { opacity: .75; cursor: progress; }
+/* the answer under the form eases open (never a pop) */
+.ab-msg { margin: 0; max-height: 0; padding: 0 16px; overflow: hidden; opacity: 0; visibility: hidden; border-radius: 14px; font-size: 15px; line-height: 1.5; color: #fff;
+  background: rgba(42, 79, 196, .16); box-shadow: inset 0 0 0 1px rgba(159, 180, 255, .25);
+  transition: opacity .4s ease, max-height .45s var(--c3p-ease), padding .45s var(--c3p-ease), visibility 0s linear .45s; }
+.ab-brief.ok .ab-msg.ok, .ab-brief.fail .ab-msg.fail { max-height: 220px; padding: 14px 16px; opacity: 1; visibility: visible; transition-delay: 0s; }
+.ab-msg a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- the close ---------- */
+.ab-end { display: grid; justify-items: center; text-align: center; gap: 22px; min-height: 72vh; align-content: center; padding-block: clamp(120px, 18vh, 200px) clamp(60px, 10vh, 120px); }
+.ab-end-h { margin: 0; color: #fff; font-weight: 400; font-size: clamp(52px, 7.4vw, 124px); line-height: 1; }
+.ab-end-h em { color: var(--ab-ice); }
+.ab-end .c3p-lede { margin-inline: auto; }
+.ab-end .c3p-acts { justify-content: center; }
+
+/* ---------- the chapter rail: wide desktops only; ticks on the right edge, the current one longer and white ---------- */
+.ab-rail { display: none; }
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .ab-rail { position: fixed; right: 22px; top: 50%; z-index: 5; display: grid; gap: 2px; transform: translateY(-50%); transition: opacity .5s ease, visibility 0s linear 0s; }
+  .ab-rail.ab-off { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+  .ab-rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 30px; padding-left: 10px; text-decoration: none; text-shadow: none !important; }
+  .ab-rail i { display: block; width: 14px; height: 1px; background: rgba(223, 230, 245, .35); transition: width .45s var(--c3p-ease), background-color .45s ease; }
+  .ab-rail span { order: -1; font: 500 11px/1 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; color: rgba(232, 236, 245, .85); white-space: nowrap;
+    opacity: 0; transform: translateX(8px); transition: opacity .35s ease, transform .45s var(--c3p-ease); }
+  .ab-rail a.on i { width: 34px; background: #fff; }
+  .ab-rail:hover span { opacity: .9; transform: none; }
+  .ab-rail a:hover i { background: #fff; }
+  .ab-rail a:hover span { opacity: 1; }
+}
+
+/* ---------- tablets ---------- */
+@media (max-width: 1023px) {
+  .ab-log { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-log > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ab-log > div:nth-child(n+3) { padding-top: 14px; }
+  .ab-ct { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- phones: calm, one column, big targets, nothing sideways ---------- */
+@media (max-width: 767px) {
+  .ab-hero { min-height: 92svh; gap: 36px; padding-block: calc(var(--c3p-navh) + 48px) 32px; }
+  .ab-hero-in { gap: 18px; }
+  .ab-h1 { font-size: clamp(42px, 12vw, 60px); line-height: 1.02; }
+  .ab-ln { display: inline; }
+  .c3p-main .ab-h1 em { white-space: normal; }
+  .ab-log > div { padding-right: 10px; }
+  .ab-log dd { font-size: 15px; }
+  .ab-fd { padding-block: 96px 80px; gap: 14px; }
+  .ab-name { font-size: clamp(76px, 25vw, 132px); }
+  .ab-name-b em { -webkit-text-stroke-width: 1px; }
+  .ab-ct { gap: 40px; }
+  .ab-ct-l .c3p-h2 { font-size: clamp(32px, 9vw, 42px); }
+  .ab-mail { border-radius: 20px; padding: 12px 12px 12px 18px; }
+  .ab-brief { padding: 22px 18px; border-radius: 20px; gap: 14px; }
+  .ab-two { grid-template-columns: minmax(0, 1fr); }
+  .ab-row .c3-btn { width: 100%; }
+  .ab-end { min-height: 0; padding-block: 96px 64px; }
+  .ab-end-h { font-size: clamp(46px, 14vw, 72px); }
+}
+@media (hover: none), (pointer: coarse) {
+  .ab-copy, .ab-meet svg { transition: background-color .25s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ab .ab-in { opacity: 1; transform: none; transition: none; }
+  .ab-name-b em { --fill: 1; }
+}

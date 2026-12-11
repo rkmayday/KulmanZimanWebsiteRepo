@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" class="c3-root c3p-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ziman Sites | Products &amp; Pricing</title>
+<meta name="description" content="Three website packages, paid once: Starter $284, Professional $568 and Premium $994, with an optional Care Plan at $48 a month.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ddddde">
+<!-- /concept-pricing, the Pricing page in the /concept design (the new version of zs-pricing, live at /products).
+     Background: reeded glass over a moving cobalt glow (our own shader in assets/c3p/pricing.js, spec "Pricing" in
+     c3pages/backgrounds.json). The ribs never move, only the light behind them: it slides to the plan you are looking at.
+     Every word, price, link and feature of the live page is here: the pages slider, the three packages, the Care Plan, the
+     receipt printer (pick a package, it prints; tear it off), the refinement process, the tool connections and the custom
+     quote. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.phone.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/c3p.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/pricing.css">
+</head>
+<body class="c3 c3p c3p-light pr">
+[[LOADER]]
+[[NAV]]
+[[DRAWER]]
+[[SETTINGS]]
+[[POPUP]]
+<div class="c3p-fallback" aria-hidden="true"></div>
+<main class="c3-main c3p-main">
+
+<section class="c3p-hero c3p-wrap pr-hero" aria-labelledby="pr-h">
+ <div class="pr-hero-copy">
+  <p class="c3p-lab">Pricing</p>
+  <h1 class="c3p-h1" id="pr-h">Three packages. <em>Honest prices.</em></h1>
+  <p class="c3p-lede">One clear price, paid once. Nothing hidden in the small print.</p>
+ </div>
+ <div class="pr-q" id="pick" data-glow="pick">
+  <div class="pr-q-top"><label for="pages">How many pages do you need?</label><output id="pages-o" for="pages">1 page</output></div>
+  <div class="pr-range">
+   <div class="pr-track" aria-hidden="true"><i class="pr-fill"></i></div>
+   <input id="pages" type="range" min="1" max="7" step="1" value="1">
+   <div class="pr-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+   <div class="pr-bands" aria-hidden="true"><span data-b="0">Starter</span><span data-b="1">Professional</span><span data-b="2">Premium</span></div>
+  </div>
+  <div class="pr-q-out">
+   <div class="pr-q-sum"><span id="pick-name">Starter</span><b><sup>$</sup><span id="pick-price">284</span></b><small>once</small></div>
+   <a class="c3-btn" id="pick-go" href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/">Choose Starter</a>
+  </div>
+ </div>
+</section>
+
+<section class="c3p-sec pr-tiers" id="packages" aria-labelledby="pr-pk-h">
+ <div class="c3p-head c3p-head-c c3p-wrap">
+  <p class="c3p-lab">The packages</p>
+  <h2 class="c3p-h2" id="pr-pk-h">Pick a size. <em>Pay once.</em></h2>
+  <p class="c3p-lede">Every package gets custom design, motion, mobile polish and three rounds of refinement.</p>
+ </div>
+ <div class="c3-pks pr-pks" data-glow="tiers">
+  <div class="zh-pk" data-plan="0"><small>1 page</small><h3>Starter</h3><p class="amt"><sup>$</sup>284<span>once</span></p><p class="pr-sub">A single page that introduces your business and gets people in touch.</p><span class="pr-fit" aria-live="polite"></span><ul><li>1-page interactive website</li><li>Interactive, animated website experience</li><li>Mobile-friendly design tailored to your industry</li><li>Three rounds of refinement with you</li><li>Fast turnaround: on time, or a full refund</li><li>First-year domain paid by us when under $20</li><li>Fully handed over to you: yours to own</li><li>Tool connections included: forms, bookings, checkout and more</li></ul><a class="btn ghost" href="https://whop.com/checkout/plan_PI6FfWmjEqWBP/">Choose Starter · $284</a></div>
+  <div class="zh-pk" data-plan="1"><small>2–3 pages</small><h3>Professional</h3><p class="amt"><sup>$</sup>568<span>once</span></p><p class="pr-sub">A home page plus your services and a contact or booking page.</p><span class="pr-fit" aria-live="polite"></span><ul><li>2–3-page interactive website</li><li>Interactive, animated website experience</li><li>Mobile-friendly design tailored to your industry</li><li>Three rounds of refinement with you</li><li>Fast turnaround: on time, or a full refund</li><li>First-year domain paid by us when under $20</li><li>Fully handed over to you: yours to own</li><li>Tool connections included: forms, bookings, checkout and more</li></ul><a class="btn ghost" href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/">Choose Professional · $568</a></div>
+  <div class="zh-pk best" data-plan="2"><small>4–7 pages</small><h3>Premium</h3><p class="amt"><sup>$</sup>994<span>once</span></p><p class="pr-sub">A full business site: services, about, gallery, pricing and more.</p><span class="pr-fit" aria-live="polite"></span><ul><li>4–7-page interactive website</li><li>Interactive, animated website experience</li><li>Mobile-friendly design tailored to your industry</li><li>Three rounds of refinement with you</li><li>Fast turnaround: on time, or a full refund</li><li>First-year domain paid by us when under $20</li><li>Fully handed over to you: yours to own</li><li>Tool connections included: forms, bookings, checkout and more</li></ul><a class="btn" href="https://whop.com/checkout/plan_kayas42uF3j2w/">Choose Premium · $994</a></div>
+ </div>
+ <a class="c3-care" data-direct data-glow="care" href="https://whop.com/checkout/plan_BPpCHOeJEhkd4/"><span class="c3-care-t"><small>Optional add-on</small><b>Website Care Plan</b><span>After delivery, send us one change request every month: new text, photos, prices or hours, or a fix. Cancel anytime.</span></span><span class="c3-care-p"><b><sup>$</sup>48</b><i>/ month</i></span><span class="c3-care-go">Add the Care Plan</span></a>
+ <div class="c3-guar">[[GUAR]]</div>
+ <p class="pr-fine c3p-wrap">One-time payment, no subscription. Hosting is not included, and maintenance after delivery comes only with the optional Care Plan ($48 a month, one change request each month, cancel anytime). Domains costing $20 or more carry a 20% markup on the registrar's cost. Extras like domain fees or more pages are quoted first and paid by a separate Whop invoice. See the <a class="c3p-a" href="{{S:zs-legal}}">terms</a>.</p>
+</section>
+
+<section class="c3p-sec c3p-wrap pr-inc" id="included" aria-labelledby="pr-inc-h">
+ <div class="pr-rc">
+  <div class="pr-rc-side">
+   <p class="c3p-lab">What's in the price</p>
+   <h2 class="c3p-h2" id="pr-inc-h">No <em>surprises.</em></h2>
+   <p class="c3p-lede">Pick a package and the printer runs your receipt. Every line is on it, including what is not.</p>
+   <div class="pr-seg" role="group" aria-label="Package"><i class="pr-seg-k" aria-hidden="true"></i><button type="button" data-k="0" aria-pressed="false">Starter</button><button type="button" data-k="1" aria-pressed="true">Professional</button><button type="button" data-k="2" aria-pressed="false">Premium</button></div>
+   <div class="pr-rc-row"><a class="c3-btn" id="rc-go" href="https://whop.com/checkout/plan_nhAPjhAm2Hdoo/">Choose Professional · $568</a><button class="c3p-ghost pr-tear" type="button">Tear it off</button></div>
+   <p class="pr-rc-note">Or pull the receipt down to tear it off.</p>
+  </div>
+  <div class="pr-printer" data-glow="printer">
+   <div class="pr-ph"><span class="pr-led"></span><span class="pr-brand">ZIMAN SITES</span><span class="pr-knob" aria-hidden="true"></span><span class="pr-slot" aria-hidden="true"></span></div>
+   <div class="pr-feed"><div class="pr-paper" id="rc-paper" aria-hidden="true"></div></div>
+  </div>
+ </div>
+ <div class="pr-sr">
+  <div><h3>Included</h3><ul><li>The design and code for your website</li><li>All three stages: concept, iteration, final delivery</li><li>Domain registration once you approve our quote</li><li>First year of the domain paid by us if under $20.00 USD</li></ul></div>
+  <div><h3>Not included</h3><ul><li>Hosting. You choose where the site lives</li><li>Maintenance and updates after final delivery, unless you add the optional Care Plan ($48 a month)</li><li>Domain renewal after the first year</li><li>Domains costing $20 or more carry a 20% markup on the registrar's cost, paid by a separate Whop invoice once you approve the quote</li></ul></div>
+ </div>
+</section>
+
+<section class="c3p-sec c3p-wrap pr-proc" id="process" aria-labelledby="pr-proc-h">
+ <div class="c3p-head">
+  <p class="c3p-lab">Our refinement process</p>
+  <h2 class="c3p-h2" id="pr-proc-h">Three rounds to get your site <em>exactly right.</em></h2>
+ </div>
+ <ol class="pr-steps">
+  <li class="rv c3p-rv" data-glow="step"><span class="pr-n">01</span><h3>Initial concept</h3><p>Once we have your specifications, we develop a first draft for your review.</p><span class="pr-when">You reply within 72h</span></li>
+  <li class="rv c3p-rv" style="--dl:.08s" data-glow="step"><span class="pr-n">02</span><h3>Second iteration</h3><p>We build your first round of feedback into a refined second version.</p><span class="pr-when">You reply within 72h</span></li>
+  <li class="rv c3p-rv" style="--dl:.16s" data-glow="step"><span class="pr-n">03</span><h3>Final delivery</h3><p>After your final round of revisions, we polish and deliver the completed project.</p><span class="pr-when">Delivered on time, guaranteed</span></li>
+ </ol>
+ <div class="pr-notes">
+  <p class="pr-note rv c3p-rv"><b>Full refund if we miss the deadline.</b> Applies when you reply to each feedback request within 72 hours. <a class="c3p-a" href="{{S:zs-legal}}#refund">Refund policy</a></p>
+  <p class="pr-note rv c3p-rv" style="--dl:.08s"><b>Want to see it first?</b> If you want, we will build a free 1-page preview of your site before you pay. <a class="c3p-a" href="{{S:zs-about}}#contact">Ask for a preview</a></p>
+ </div>
+</section>
+
+<section class="c3p-sec c3p-wrap pr-tools" id="tools" aria-labelledby="pr-tools-h">
+ <div class="c3p-head c3p-head-c">
+  <p class="c3p-lab">Tool connections</p>
+  <h2 class="c3p-h2" id="pr-tools-h">The tools you need, <em>included.</em></h2>
+  <p class="c3p-lede">Every package includes connecting these proven tools to your website, at no extra cost. Each tool runs on your own account, under its own terms and fees.</p>
+ </div>
+ <div class="pr-tgrid" data-glow="tools">
+  <div class="pr-tool rv c3p-rv"><span class="pr-tn">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg><h3>Contact &amp; quote forms</h3><p>Messages go straight to your email inbox.</p></div>
+  <div class="pr-tool rv c3p-rv" style="--dl:.06s"><span class="pr-tn">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Bookings</h3><p>A Calendly or Cal.com booking calendar, right on your page.</p></div>
+  <div class="pr-tool rv c3p-rv" style="--dl:.12s"><span class="pr-tn">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Payments</h3><p>Checkout buttons through Whop or Stripe.</p></div>
+  <div class="pr-tool rv c3p-rv" style="--dl:.18s"><span class="pr-tn">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3>Email sign-ups</h3><p>A newsletter form connected to Mailchimp or Kit.</p></div>
+  <div class="pr-tool rv c3p-rv" style="--dl:.24s"><span class="pr-tn">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Maps, reviews &amp; video</h3><p>Google Maps, Google reviews, YouTube or Instagram content.</p></div>
+  <div class="pr-tool rv c3p-rv" style="--dl:.30s"><span class="pr-tn">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>Smart page setup</h3><p>Clean page addresses, redirects and spam protection for forms.</p></div>
+ </div>
+ <p class="pr-note pr-scope rv c3p-rv"><b>What we don't build:</b> user accounts or logins, member areas, custom databases that store your customers' details, admin dashboards, or full online stores with inventory. <a class="c3p-a" href="{{S:zs-legal}}#scope">Scope of work</a></p>
+</section>
+
+<section class="c3p-sec pr-rvw" id="reviews" aria-labelledby="pr-rv-h">
+ <div class="c3p-head c3p-head-c c3p-wrap">
+  <p class="c3p-lab">Reviews</p>
+  <h2 class="c3p-h2" id="pr-rv-h">What clients <em>say.</em></h2>
+ </div>
+ <div class="c3-rv" data-glow="review">
+[[REVIEWS]]
+ </div>
+</section>
+
+<section class="c3p-sec c3p-wrap pr-cta" id="custom" aria-labelledby="pr-cta-h" data-glow="cta">
+ <div class="c3p-head c3p-head-c">
+  <p class="c3p-lab">Need something else?</p>
+  <h2 class="c3p-h2 pr-cta-h" id="pr-cta-h">Bigger projects, <em>scoped to you.</em></h2>
+  <p class="c3p-lede">Need more than seven pages, or something that is not on our list? Tell us what you need and we will let you know if we can build it, and quote it.</p>
+ </div>
+ <div class="c3p-acts pr-cta-acts"><a class="c3-btn c3-btn-lg" href="{{S:zs-about}}#contact">Get a custom quote</a><a class="c3p-ghost" href="{{P:}}#start">Send a website brief</a></div>
+</section>
+
+</main>
+[[FOOTER]]
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script src="{{ASSETS}}zs-draft-page.js" defer></script>
+<script src="{{ASSETS}}zs-c3.phone.js" defer></script>
+<script src="{{ASSETS}}c3p/bg.js" defer></script>
+<script src="{{ASSETS}}c3p/pricing.js" defer></script>
+</body>
+</html>

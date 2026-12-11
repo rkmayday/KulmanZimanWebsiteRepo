@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="c3-root c3p-root c3p-dark-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ziman Sites | About</title>
+<meta name="description" content="Ziman Sites was founded on November 12, 2026 by Ryder Ziman to build custom websites for businesses. Questions or a custom request? Write to us.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a1c">
+<!-- /concept-about: the About page in the /concept design. Background: our own navy aurora over a dark horizon
+     (assets/c3p/about.js, written from the "About" spec in c3pages/backgrounds.json). Scrolling brings the dawn up:
+     the curtain lowers and brightens as you read, each chapter that comes in lifts the front curtain for a moment, and
+     on a desktop the pointer leans the rays like wind. Phones: a calmer curtain in the top half, no wind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.phone.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/c3p.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/about.css">
+</head>
+<body class="c3 c3p c3p-dark ab">
+[[LOADER]]
+[[NAV]]
+[[DRAWER]]
+[[SETTINGS]]
+[[POPUP]]
+<div class="c3p-fallback" aria-hidden="true"></div>
+<main class="c3-main c3p-main">
+
+<!-- the chapter rail (wide desktops only): where you are on the page; the aurora lifts a little at each new chapter -->
+<nav class="ab-rail" aria-label="On this page">
+ <a href="#top" data-ch="top"><i></i><span>01 · About</span></a>
+ <a href="#founder" data-ch="founder"><i></i><span>02 · Founder</span></a>
+ <a href="#contact" data-ch="contact"><i></i><span>03 · Contact</span></a>
+ <a href="#start" data-ch="start"><i></i><span>04 · Start</span></a>
+</nav>
+
+<section class="ab-hero c3p-wrap" id="top" data-ch-sec="top" aria-labelledby="ab-h">
+ <div class="ab-hero-in">
+  <p class="c3p-lab ab-in" style="--d:.05s">About us</p>
+  <h1 class="c3p-h1 ab-h1" id="ab-h"><span class="ab-ln ab-in" style="--d:.12s">One founder.</span> <span class="ab-ln ab-in" style="--d:.22s"><em>One clear process.</em></span></h1>
+  <p class="c3p-lede ab-in" style="--d:.34s">Ziman Sites was founded on November 12, 2026 by Ryder Ziman to build custom websites for businesses. Every website follows the same three-step refinement process, so you know what to expect from the first draft to final delivery.</p>
+  <div class="c3p-acts ab-in" style="--d:.44s"><a class="c3-btn" href="#contact">Contact us</a><a class="c3-link" href="#founder">Our founder</a></div>
+ </div>
+ <dl class="ab-log ab-in" style="--d:.56s">
+  <div><dt>Founded</dt><dd>November 12, 2026</dd></div>
+  <div><dt>Founder</dt><dd>Ryder Ziman</dd></div>
+  <div><dt>Process</dt><dd>Three-step refinement</dd></div>
+  <div><dt>Built for</dt><dd>Businesses</dd></div>
+ </dl>
+</section>
+
+<section class="ab-fd c3p-sec c3p-wrap" id="founder" data-ch-sec="founder" aria-labelledby="ab-fd-h">
+ <p class="c3p-lab rv c3p-rv">Founded by</p>
+ <h2 class="ab-name rv c3p-rv" id="ab-fd-h" style="--dl:.08s"><span class="ab-name-a">Ryder</span> <span class="ab-name-b"><em>Ziman</em></span></h2>
+ <a class="c3p-ghost ab-meet rv c3p-rv" style="--dl:.18s" href="{{S:zs-ryder}}">Meet the founder <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a>
+</section>
+
+<section class="ab-ct c3p-sec c3p-wrap" id="contact" data-ch-sec="contact" aria-labelledby="ab-ct-h">
+ <div class="ab-ct-l">
+  <p class="c3p-lab rv c3p-rv">Contact</p>
+  <h2 class="c3p-h2 rv c3p-rv" id="ab-ct-h" style="--dl:.06s">Questions or a custom request? <em>Write to us.</em></h2>
+  <p class="ab-p rv c3p-rv" style="--dl:.12s">Please contact us before you pay, or immediately after, so we can confirm your specifications and domain. Want to see it first? If you want, we will build a free 1-page preview of your site before you pay.</p>
+  <div class="ab-mail rv c3p-rv" style="--dl:.18s"><a href="mailto:ryder@zimansites.com" id="mail">ryder@zimansites.com</a><button class="ab-copy" type="button" id="copy"><span>Copy email</span></button></div>
+  <p class="rv c3p-rv" style="--dl:.24s"><a class="c3-link" href="{{S:zs-pricing}}">Packages from $284</a></p>
+ </div>
+ <form class="ab-brief rv c3p-rv" id="brief" style="--dl:.1s" novalidate>
+  <p class="c3p-lab ab-brief-lab">Your brief</p>
+  <div class="ab-two"><label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label></div>
+  <div class="ab-two"><label>Business name<input name="business"></label><label>Industry<select name="industry"><option>Products &amp; E-commerce</option><option>Technology &amp; IT</option><option>Service Businesses</option><option>Local Services</option><option>Creators &amp; Education</option><option>Fitness &amp; Wellness</option><option>Something else</option></select></label></div>
+  <label>Domain you'd like<input name="domain" placeholder="yourbusiness.com"></label>
+  <label>What should the site do?<textarea name="message" required></textarea></label>
+  <div class="ab-row"><button class="c3-btn ab-send" type="submit"><span>Send my brief</span></button><small>Goes straight to our inbox. Nothing is stored on this site.</small></div>
+  <p class="ab-msg ok" role="status">Brief sent. Thank you! We will reply soon.</p>
+  <p class="ab-msg fail" role="status">It didn't go through automatically. Your brief is ready to send in one click: <a id="gm" href="#">Send with Gmail</a> or <a id="ma" href="#">use your email app</a>.</p>
+ </form>
+</section>
+
+<section class="ab-end c3p-sec c3p-wrap" id="start" data-ch-sec="start" aria-labelledby="ab-end-h">
+ <h2 class="ab-end-h rv c3p-rv" id="ab-end-h">Let's build <em>yours.</em></h2>
+ <p class="c3p-lede rv c3p-rv" style="--dl:.08s">Tell us about your business. We'll take it from there.</p>
+ <div class="c3p-acts rv c3p-rv" style="--dl:.16s"><a class="c3-btn c3-btn-lg" href="{{P:get-started}}" data-start>Get started</a><a class="c3-link" href="{{S:zs-portfolio}}">See our work</a></div>
+</section>
+
+</main>
+[[FOOTER]]
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script src="{{ASSETS}}zs-draft-page.js" defer></script>
+<script src="{{ASSETS}}zs-c3.phone.js" defer></script>
+<script src="{{ASSETS}}c3p/bg.js" defer></script>
+<script src="{{ASSETS}}c3p/about.js" defer></script>
+</body>
+</html>
