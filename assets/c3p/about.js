@@ -10,34 +10,8 @@
    Gmail / email-app fallbacks, exactly as on the live About page). */
 (() => {
   'use strict';
-  // the curtains' lips and the hill's top line depend only on the screen column: worked out once per column in a small
-  // pre-pass (bg.js "pre", a texture as wide as the canvas and 2 rows high: yb | yf, then yg | -, 16 bits each over two
-  // bytes) instead of once for every pixel. Same maths, so the same look (the 16-bit values are within 1/30000 of the
-  // screen height of the exact ones)
-  const PRE = `
-#include <c3p-noise>
-uniform float u_base;
-float lipY(float x, float t, float base, float ph) {
-  return base + .06 * sin(x * 2.1 + t * .25 + ph) + .035 * (c3_noise1(x * 4. + t * .12 + ph * 5.) - .5);
-}
-vec2 pack16(float y){ float k = floor(clamp((y + .5) * .5, 0., 1.) * 65535. + .5); float hi = floor(k / 256.); return vec2(hi, k - hi * 256.) / 255.; }
-void main() {
-  float asp = u_res.x / u_res.y;
-  float x = (gl_FragCoord.x / u_res.x - .5) * max(asp, .75) / 1.6 + .5;   // (as in the main shader)
-  float t = u_time;
-  if (gl_FragCoord.y < 1.) {
-    gl_FragColor = vec4(pack16(lipY(x + .3, t * .8, u_base + .05, 2.4)), pack16(lipY(x, t, u_base, 0.)));
-  } else {
-    float yg = u_base - .085 + .045 * sin(x * 1.3 + .7) + .05 * (x - .5) + .03 * (c3_noise1(x * 2.6 + 11.) - .5);
-    gl_FragColor = vec4(pack16(yg), 0., 0.);
-  }
-}
-`;
-
   const FRAG = `
 #include <c3p-noise>
-uniform sampler2D u_pre;   // the per-column values (the pre-pass above)
-uniform vec2 u_preRes;
 uniform float u_base;    // the curtain's lip, 0..1 of the screen height from the bottom (eased)
 uniform float u_int;     // overall intensity (eased)
 uniform float u_pulse;   // 0..1, a chapter just came in
@@ -50,26 +24,27 @@ float rays(float x, float t) {
 }
 // three taps side by side so the streaks stay soft
 float rays3(float x, float t) { return (rays(x - .009, t) + 1.4 * rays(x, t) + rays(x + .009, t)) * (1. / 3.4); }
-float unpack16(vec2 b){ return (floor(b.x * 255. + .5) * 256. + floor(b.y * 255. + .5)) / 65535. * 2. - .5; }
+float lipY(float x, float t, float base, float ph) {
+  return base + .06 * sin(x * 2.1 + t * .25 + ph) + .035 * (c3_noise1(x * 4. + t * .12 + ph * 5.) - .5);
+}
 
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res;
   float asp = u_res.x / u_res.y;
   float x = (uv.x - .5) * max(asp, .75) / 1.6 + .5;   // the same ray width on any screen shape
   float y = uv.y, t = u_time;
-  vec4 c0 = texture2D(u_pre, vec2(gl_FragCoord.x, .5) / u_preRes), c1 = texture2D(u_pre, vec2(gl_FragCoord.x, 1.5) / u_preRes);
 
   // sky: near black at the top, navy toward the horizon
   vec3 col = mix(vec3(.020, .039, .110), vec3(.039, .078, .200), 1. - smoothstep(.45, 1., y));
 
   // back curtain: deeper navy, higher, slower, a parallax step to the side
-  float yb = unpack16(c0.xy);   // lipY(x + .3, t * .8, u_base + .05, 2.4), from the pre-pass
+  float yb = lipY(x + .3, t * .8, u_base + .05, 2.4);
   float db = y - yb;
   float rb = rays((x + .3 + db * u_wind * .15) * .7 + 3.1, t * .8);
   float Ib = (db > 0. ? exp(-db * 2.2) : exp(db * 60.)) * rb;
 
   // front curtain: brighter navy, turning ice white near the lip
-  float yf = unpack16(c0.zw);   // lipY(x, t, u_base, 0.)
+  float yf = lipY(x, t, u_base, 0.);
   float df = y - yf;
   float xf = x + df * u_wind * .15;
   float rf = rays3(xf, t);
@@ -85,7 +60,7 @@ void main() {
   col = mix(col, vec3(.020, .039, .110), smoothstep(.8, 1.02, y) * .55);   // the sky darkens again toward the top (calm under the menu bar)
 
   // the ground: a dark hill whose top line never sways (it follows the lowering base, not the curtain)
-  float yg = unpack16(c1.xy);   // u_base - .085 + .045 * sin(x * 1.3 + .7) + .05 * (x - .5) + .03 * (c3_noise1(x * 2.6 + 11.) - .5)
+  float yg = u_base - .085 + .045 * sin(x * 1.3 + .7) + .05 * (x - .5) + .03 * (c3_noise1(x * 2.6 + 11.) - .5);
   float dg = y - yg;
   float g = 1. - smoothstep(-.012, .012, dg);
   vec3 ground = vec3(.018, .034, .098);
@@ -118,7 +93,6 @@ void main() {
     const st = { base: .65, int: .8, pulse: 0 };
     const bg = window.C3BG ? C3BG.start({
       frag: FRAG,
-      pre: { frag: PRE, size: (s, b) => [b.canvas.width, 2] },   // one texel per screen column, 2 rows
       uniforms: { u_base: .65, u_int: .8, u_pulse: 0, u_wind: 0 },
       dprCap: 2, phoneDprCap: 1.25, scale: .75, phoneFps: 30, fadeMs: 800,
       onFrame(s, bg) {
