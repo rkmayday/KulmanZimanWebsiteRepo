@@ -321,14 +321,14 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
 .rz-wipe .rz-shot img { transition: clip-path .9s var(--rz-e) var(--dl, 0s), transform .6s var(--rz-e); }
 .rz-js .rz-wipe.in .rz-shot img { clip-path: inset(0 0 0 0); }
 .rz-wipe { opacity: 1; }
-/* the six: the top two of each package, grouped by package (Premium, Professional, Starter) */
-.rz-pks { display: grid; gap: clamp(52px, 8vh, 88px); }
-.rz-pk { display: grid; gap: clamp(18px, 2.4vh, 26px); }
+/* the six: the top two of each package (the six that lead the Portfolio), one column per package in package order */
+.rz-pks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); }
+.rz-pk { display: grid; align-content: start; gap: clamp(16px, 1.6vw, 22px); }
 .rz-pkh { display: flex; align-items: baseline; gap: 16px; margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--rz-line); }
 .rz-pkn { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .1em; color: #8e9cc8; }
-.rz-pkh b { color: #fff; font: 400 clamp(30px, 2.8vw, 42px)/1.15 var(--c3-sans); }
+.rz-pkh b { color: #fff; font: 400 clamp(26px, 2.2vw, 34px)/1.15 var(--c3-sans); }
 .rz-pkp { margin-left: auto; font: 500 13px/1.4 var(--c3-mono); letter-spacing: .08em; color: #fff; }
-.rz-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); }
+.rz-pair { display: grid; gap: clamp(16px, 1.6vw, 22px); }
 .rz-dm small { font: 500 12px/1.4 var(--c3-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rz-lab); }
 .rz-dm small span { white-space: nowrap; }
 .rz-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: #fff; font: 500 15px/1 var(--c3-sans); }
@@ -336,8 +336,8 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
   outline: 1px solid rgba(201, 212, 245, .14); outline-offset: -1px; transition: outline-color .4s, transform .45s var(--rz-e); }
 .rz-dm { display: grid; justify-items: start; gap: 6px; padding: 18px 20px 20px; }
 .rz-dm .rz-ix { color: #8e9cc8; }
-.rz-dm b { color: #fff; font: 500 clamp(22px, 1.9vw, 28px)/1.2 var(--c3-sans); }
-.rz-dd { max-width: 46ch; color: var(--rz-txt); font-size: 15.5px; line-height: 1.5; }
+.rz-dm b { color: #fff; font: 500 22px/1.2 var(--c3-sans); }
+.rz-dd { color: var(--rz-txt); font-size: 15px; line-height: 1.5; }
 @media (hover: hover) and (pointer: fine) {
   .rz-demo:hover { outline-color: #b9c8ff; transform: translateY(-4px); }
   .rz-demo:hover .rz-shot img { transform: scale(1.03); }
@@ -415,6 +415,8 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-mailrow, .rz-btnrow { justify-content: center; }
   .rz-facts { justify-content: center; text-align: left; }
   .rz-grid { grid-template-columns: minmax(0, 720px); }
+  .rz-pks { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .rz-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rz-l { display: none; }
   /* the spine sits well left of the words, so the riding light never touches them */
   .rz-tl { --rz-sp: -66px; padding-left: 0; margin-left: 88px; }
@@ -464,10 +466,10 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-acts > * { min-height: 48px; }
   body.c3 .rz-quote .rv-score b { font-size: 44px; }
   .rz-work { padding-top: 96px; }
-  .rz-pks { gap: 44px; }
+  .rz-pks { gap: 40px; }
   .rz-pk { gap: 14px; }
   .rz-pkh { padding-bottom: 12px; }
-  .rz-pkh b { font-size: 28px; }
+  .rz-pkh b { font-size: 26px; }
   .rz-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .rz-demo .rz-bar { display: none; }
   .rz-demo { grid-template-columns: 42% minmax(0, 1fr); align-items: center; min-height: 104px; border-radius: 16px; }
