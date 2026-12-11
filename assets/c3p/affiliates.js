@@ -28,6 +28,7 @@ uniform float u_near;   // 0..1, S0 sits behind the calculator: its surroundings
 uniform vec4 u_src[6];  // extra sources: x, y (CSS px, y up), age (s), amplitude
 uniform vec4 u_q;       // the hero's words: x0, y0, x1, y1 (CSS px, y up), quiet behind them
 uniform vec3 u_col;     // the content column x0, x1, and the y (up) under which the column is quiet
+uniform float u_qk;     // how much ink is left where it is quiet (.3 on a computer, .15 on a phone: near-plain navy under the copy)
 
 const vec3 INK0 = vec3(.039, .078, .200);   // #0a1433
 const vec3 INK1 = vec3(.114, .227, .561);   // #1d3a8f
@@ -54,7 +55,7 @@ void main() {
   float cq = (1. - smoothstep(0., 110., cx)) * (1. - smoothstep(u_col.z - 90., u_col.z + 90., px.y));
   float quiet = max(boxq(px, u_q, 110.), cq * .9);
   quiet *= 1. - u_near * exp(-r0 * r0 * 7.);
-  float V = v * mix(1., .3, quiet) * u_amp;
+  float V = v * mix(1., u_qk, quiet) * u_amp;
 
   // the extra rings
   float e = 0.;
@@ -66,7 +67,7 @@ void main() {
     float env = s.w * exp(-a / 6.) * smoothstep(0., .4, a) * (1. - smoothstep(14., 20., a));
     e += env * sin(d * 18. - a * 3.) * exp(-max(d - front, 0.) * 6.) * exp(-max(front - d, 0.) * 1.6);
   }
-  V += e * mix(1., .35, quiet);
+  V += e * mix(1., u_qk + .05, quiet);
 
   // ordered dither into the three inks (every boundary is a dither ramp, never a hard edge)
   float b = bayer8(gl_FragCoord.xy) + 1. / 128.;
@@ -124,11 +125,13 @@ void main() {
     // ---------- the field ----------
     let phase = 0, speed = 1.4, speedT = 1.4, near = 0, nearT = 0, first = true;
     const S0 = [0, 0];
+    // the uniforms the frame writes, allocated once and written in place (no garbage every frame)
+    const US0 = new Float32Array(2), UQ = new Float32Array(4), UCOL = new Float32Array([0, 0, -1e4]), UCR = new Float32Array([60, 150]);
     const B = C3BG.phone ? 2 : 3;
     const blockDev = Math.max(1, Math.round(B * (W.devicePixelRatio || 1)));   // a whole number of screen pixels per block
     const bg = W.C3BG ? C3BG.start({
       frag: FRAG,
-      uniforms: { u_s0: [0, 0], u_unit: 900, u_phase: 0, u_amp: 1, u_crest: 1, u_cr: [60, 150], u_near: 0, u_src: SRC, u_q: [0, 0, 0, 0], u_col: [0, 0, -1e4] },
+      uniforms: { u_s0: US0, u_unit: 900, u_phase: 0, u_amp: 1, u_crest: 1, u_cr: UCR, u_near: 0, u_src: SRC, u_q: UQ, u_col: UCOL, u_qk: W.C3BG && C3BG.phone ? .15 : .3 },
       dprCap: 8, phoneDprCap: 8, scale: 1 / blockDev, phoneFps: 30, fadeMs: 500, stillTime: 2,
       onFrame(s, bg) {
         const sc = RM ? scroll0 : s.scroll, h = s.h;
@@ -143,17 +146,17 @@ void main() {
           const k = 1 - Math.exp(-s.dt / .55);
           S0[0] += (tgt[0] - S0[0]) * k; S0[1] += (tgt[1] - S0[1]) * k; near += (nearT - near) * k;
         }
-        U.u_s0 = [S0[0], h - (S0[1] - sc)];
-        U.u_near = near; U.u_crest = 1 - near; U.u_cr = G.cr;
+        US0[0] = S0[0]; US0[1] = h - (S0[1] - sc);
+        U.u_near = near; U.u_crest = 1 - near; UCR[0] = G.cr[0]; UCR[1] = G.cr[1];
         // the rings' speed eases (.4 s) and the phase is integrated: a change of speed never makes the rings jump
         speed += (speedT - speed) * (1 - Math.exp(-s.dt / .4));
         if (!RM) phase += s.dt * speed;
         U.u_phase = RM ? 2.2 : phase;
         // quiet behind the hero's words and the content column under the hero
         const c = G.copy;
-        U.u_q = [c[0], h - (c[3] - sc), c[2], h - (c[1] - sc)];
+        UQ[0] = c[0]; UQ[1] = h - (c[3] - sc); UQ[2] = c[2]; UQ[3] = h - (c[1] - sc);
         const colL = Math.max(16, (s.w - 1240) / 2 + 24);
-        U.u_col = [colL, s.w - colL, h - (G.heroBot - sc)];
+        UCOL[0] = colL; UCOL[1] = s.w - colL; UCOL[2] = h - (G.heroBot - sc);
         // the extra sources
         const now = s.now;
         let busy = false;
@@ -175,7 +178,12 @@ void main() {
     }) : null;
 
     measure();
-    addEventListener('load', measure); addEventListener('resize', measure); addEventListener('zs:remeasure', measure); addEventListener('zs:shown', measure);
+    // touch screens: the address bar sliding fires resize while scrolling but changes nothing here (the ResizeObserver
+    // on the body catches real layout changes), so only a new width re-measures
+    const TOUCH = !!(W.matchMedia && matchMedia('(hover: none), (pointer: coarse)').matches);
+    let lastW = innerWidth;
+    const onResize = () => { if (TOUCH && innerWidth === lastW) return; lastW = innerWidth; measure(); };
+    addEventListener('load', measure); addEventListener('resize', onResize); addEventListener('zs:remeasure', measure); addEventListener('zs:shown', measure);
     D.fonts && D.fonts.ready && D.fonts.ready.then(measure);
     if (W.ResizeObserver) { let q = 0; new ResizeObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; measure(); }); }).observe(body); }
 
@@ -274,7 +282,8 @@ void main() {
       s.addEventListener('click', e => {
         e.preventDefault();
         const opening = !d.open || d.classList.contains('af-closing');
-        const from = a.getBoundingClientRect().height;
+        // a closed <details> still lays its answer out in Chrome, so measure only when it is really open (else open from 0)
+        const from = (d.open || d.classList.contains('af-closing')) ? a.getBoundingClientRect().height : 0;
         if (anim) anim.cancel();
         const dur = RM ? 200 : 420, ease = 'cubic-bezier(.2,.8,.2,1)';
         if (opening) {

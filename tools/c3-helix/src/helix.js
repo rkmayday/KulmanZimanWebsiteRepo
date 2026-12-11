@@ -592,7 +592,8 @@ export function start(X) {
     poseHero(0, 0, 1); poseRise(.5, 0);   // (compile() takes every mesh in the scene, shown or not)
     const was = renderer.getRenderTarget();
     renderer.setRenderTarget(composer ? composer.inputBuffer : NB ? nbRT : null);
-    const p = renderer.compileAsync(scene, cam);
+    // (without the parallel compile extension, the plain compile: same programs, it just blocks for them)
+    const p = renderer.extensions.has('KHR_parallel_shader_compile') ? renderer.compileAsync(scene, cam) : Promise.resolve(renderer.compile(scene, cam));
     renderer.setRenderTarget(was);
     return p;
   }

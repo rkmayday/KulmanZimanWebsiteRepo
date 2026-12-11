@@ -23,6 +23,10 @@ body.af .c3p-main {
   color: var(--af-mist);
 }
 body.af .c3p-main em { color: var(--af-ice); }
+/* the nav links sit on the field at full strength before the nav tints: a solid light colour, 5.0:1 against the
+   brightest ink (#2a4fc4); the current page and a hovered link stay white */
+body.c3p-dark.af:not(.menu-open) .nav ul a:not([aria-current]) { color: #d3dbef; }
+@media (hover: hover) and (pointer: fine) { body.c3p-dark.af:not(.menu-open) .nav ul a:not([aria-current]):hover { color: #fff; } }
 /* the last stretch passes through the ground navy before the grey footer (no hard seam) */
 body.c3p-dark.af .c3p-main::after { height: clamp(180px, 28vh, 300px); background: linear-gradient(rgba(10, 20, 51, 0), #0a1433 42%, #ddddde); }
 
@@ -51,6 +55,8 @@ body.af.af-hot .af-disc { transform: scale(1.04); box-shadow: inset 0 0 0 1px #c
 .af-hint { grid-column: 1; grid-row: 3; margin: 26px 0 0; font: 500 11px/1.4 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; color: var(--af-lab); }
 .af-hint::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 0; background: var(--af-chk); box-shadow: 0 0 0 1px #2a4fc4; }
 .af-hint-m { display: none; }
+/* no WebGL: a click draws nothing, so the hint would promise something that isn't there (the still rings stand alone) */
+html.c3p-nogl .af-hint { display: none; }
 @media (hover: none), (pointer: coarse) { .af-hint-d { display: none; } .af-hint-m { display: inline; } }
 /* the facts, on a solid strip along the bottom of the hero */
 .af-facts { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(28px, 5vh, 56px) 0 0;
@@ -69,10 +75,14 @@ body.af.af-on .af-node.af-in { transform: none; }
 /* ---------- shared: solid navy cards ---------- */
 .af-card { position: relative; display: grid; gap: 16px; align-content: start; padding: clamp(24px, 2.6vw, 34px); border-radius: 22px;
   background: var(--af-card); box-shadow: inset 0 0 0 1px var(--af-edge), 0 40px 80px -48px rgba(0, 0, 0, .85); color: var(--af-mist);
-  transition: box-shadow .4s var(--c3p-ease), transform .45s var(--c3p-ease); }
+  transition: box-shadow .4s var(--c3p-ease), translate .45s var(--c3p-ease); }
+/* the cards also reveal (c3p.css .c3p-rv.rv), whose transition list would drop the hover's: keep both. The hover lift uses
+   `translate`, so it never fights the reveal's transform (nor waits for its delay) */
+body.c3p .af-card.c3p-rv.rv { transition: opacity .8s var(--c3p-ease) var(--dl, 0s), transform .9s var(--c3p-ease) var(--dl, 0s),
+  box-shadow .4s var(--c3p-ease), translate .45s var(--c3p-ease); }
 .af-card h3 { margin: 0; color: #fff; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.15; }
 @media (hover: hover) and (pointer: fine) {
-  .af-card:hover { box-shadow: inset 0 0 0 1px #2a4fc4, 0 40px 80px -44px rgba(0, 0, 0, .9); transform: translateY(-3px); }
+  .af-card:hover { box-shadow: inset 0 0 0 1px #2a4fc4, 0 40px 80px -44px rgba(0, 0, 0, .9); translate: 0 -3px; }
 }
 .af-tag { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 500 11.5px/1 var(--c3-mono); letter-spacing: .1em !important; text-transform: uppercase; color: var(--af-lab); }
 .af-tag i { width: 10px; height: 10px; background: var(--af-chk); box-shadow: 0 0 0 1px #2a4fc4; }
@@ -197,6 +207,9 @@ body.af .af-faq { padding-bottom: clamp(40px, 6vh, 72px); }
 }
 @media (prefers-reduced-motion: reduce) {
   body.af .af-in, body.af .af-node.af-in { opacity: 1; transform: none; transition: none; }
-  .af-disc, .af-card { transition: none; }
+  /* the colour still fades, the movement goes */
+  .af-disc, .af-card, body.c3p .af-card.c3p-rv.rv { transition: box-shadow .3s ease; }
+  body.af.af-hot .af-disc { transform: none; }
+  .af-card:hover { translate: none; }
   .af-px i::after { transition: opacity .25s ease; transform: none; transition-delay: 0s; }
 }
