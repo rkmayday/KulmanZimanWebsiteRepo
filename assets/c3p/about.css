@@ -18,8 +18,6 @@ body.ab .c3p-main .ab-brief :is(h1, h2, p, .c3p-lab), body.ab .c3p-main .ab-name
 /* the footer stays above the canvas without its own z-index: with z-index 2 (c3p.css) Chrome culled a band of the fixed
    canvas under the menu bar whenever the footer was on screen (it showed as a black stripe) */
 body.c3p.ab footer.zf { z-index: auto; }
-/* the fade into the grey footer passes through the dark ground first (not straight from the rays into grey) */
-body.c3p-dark.ab .c3p-main::after { background: linear-gradient(rgba(6, 11, 31, 0), #060b1f 45%, #ddddde); }
 
 /* ---------- hero: the words stand on the dark ground under the horizon ---------- */
 .ab-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: end; gap: clamp(32px, 5.5vh, 60px);

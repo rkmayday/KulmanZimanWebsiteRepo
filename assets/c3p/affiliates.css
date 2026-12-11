@@ -27,8 +27,6 @@ body.af .c3p-main em { color: var(--af-ice); }
    brightest ink (#2a4fc4); the current page and a hovered link stay white */
 body.c3p-dark.af:not(.menu-open) .nav ul a:not([aria-current]) { color: #d3dbef; }
 @media (hover: hover) and (pointer: fine) { body.c3p-dark.af:not(.menu-open) .nav ul a:not([aria-current]):hover { color: #fff; } }
-/* the last stretch passes through the ground navy before the grey footer (no hard seam) */
-body.c3p-dark.af .c3p-main::after { height: clamp(180px, 28vh, 300px); background: linear-gradient(rgba(10, 20, 51, 0), #0a1433 42%, #ddddde); }
 
 /* the 1-bit motif: a 2 px checker in the bright ink (pixels like the field's) */
 body.af { --af-chk: repeating-conic-gradient(#2a4fc4 0 25%, transparent 0 50%) 0 0 / 4px 4px; }

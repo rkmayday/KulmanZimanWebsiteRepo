@@ -112,9 +112,16 @@ body.c3p-dark .c3p-main .c3p-prose a:hover, body.c3p-dark .c3p-main .c3p-a:hover
 .c3p-head-c { justify-items: center; text-align: center; }
 .c3p-head-c .c3p-lede { margin-inline: auto; }
 .c3p-rule { height: 1px; border: 0; margin: 0; background: var(--c3p-line); }
-/* the last stretch of a dark page eases into the grey footer (a fixed gradient: nothing moves) */
-body.c3p-dark .c3p-main::after { content: ""; display: block; height: clamp(120px, 20vh, 220px); background: linear-gradient(rgba(221, 221, 222, 0), #ddddde); pointer-events: none; }
-body.c3p-dark.c3p-nofade .c3p-main::after { content: none; }
+/* dark pages: the footer is part of the page (Ryder, Dec 11: "make it blend way better"): no grey band and no fade, the
+   page's own background runs on under it; light text, a hairline above it, the same hover fades */
+body.c3p-dark footer.zf { background: transparent; color: rgba(214, 223, 247, .7); }
+body.c3p-dark footer.zf .wrap { border-top: 1px solid rgba(201, 212, 245, .13); padding-top: clamp(40px, 5vw, 64px); }
+body.c3p-dark footer.zf h3 { color: #fff; }
+body.c3p-dark footer.zf a { color: rgba(214, 223, 247, .7); transition: color .25s; }
+@media (hover: hover) { body.c3p-dark footer.zf a:hover { color: #fff; } }
+body.c3p-dark .zf-brand { background-color: #fff; }
+body.c3p-dark .zf-base, body.c3p-dark .zf-grid > div { border-top-color: rgba(201, 212, 245, .13); }
+@media (max-width: 800px) { body.c3p-dark footer.zf .wrap { padding-top: 32px; } }
 /* no z-index on the footer: with z-index 2 Chrome culled a band of the fixed background canvas while the footer was on screen */
 body.c3p footer.zf { z-index: auto; }
 
