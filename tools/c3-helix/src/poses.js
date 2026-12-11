@@ -76,15 +76,24 @@ export const KF = {
   fieldPad: .01,
 };
 
-// a smooth curve through a table of [x, y] points (cubic Hermite, Catmull-Rom tangents; straight lines beyond the ends)
+// a smooth curve through a table of [x, y] points (cubic Hermite; straight lines beyond the ends). Dec 10: monotone
+// (Fritsch-Carlson) tangents, so it never overshoots between two points. The plain Catmull-Rom tangents made the hero's
+// path run BACKWARDS for a moment halfway through its act (u .775 -> .745 between two steep stretches dipped and came
+// back up): Ryder, "halfway through the first strand it literally goes backwards for a sec"
 export function curve(T, x) {
   const n = T.length;
   if (x <= T[0][0]) return T[0][1] + (x - T[0][0]) * (T[1][1] - T[0][1]) / (T[1][0] - T[0][0]);
   if (x >= T[n - 1][0]) return T[n - 1][1] + (x - T[n - 1][0]) * (T[n - 1][1] - T[n - 2][1]) / (T[n - 1][0] - T[n - 2][0]);
   let i = 0; while (x > T[i + 1][0]) i++;
+  const d = j => (T[j + 1][1] - T[j][1]) / (T[j + 1][0] - T[j][0]);
+  const m = j => {
+    if (j <= 0) return d(0);
+    if (j >= n - 1) return d(n - 2);
+    const a = d(j - 1), b = d(j);
+    if (a * b <= 0) return 0;
+    return 2 * a * b / (a + b);   // harmonic mean of the two slopes (same sign): never overshoots
+  };
   const [x0, y0] = T[i], [x1, y1] = T[i + 1], h = x1 - x0, t = (x - x0) / h;
-  const m = j => j <= 0 ? (T[1][1] - T[0][1]) / (T[1][0] - T[0][0]) : j >= n - 1 ? (T[n - 1][1] - T[n - 2][1]) / (T[n - 1][0] - T[n - 2][0])
-    : (T[j + 1][1] - T[j - 1][1]) / (T[j + 1][0] - T[j - 1][0]);
   const t2 = t * t, t3 = t2 * t;
   return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * m(i) + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * m(i + 1);
 }

@@ -18,18 +18,18 @@
   addEventListener('zs:shown', fillImgs);
   addEventListener('load', () => setTimeout(fillImgs, 4000));   // a safety net if the loader's event never comes
 
-  // ---------- the menu bar stays fully clear over the helix while the opening plays (html.c3-inhero) ----------
+  // The hero's end (data-hero-end, kept up to date by the helix block on resize; Dec 10: no longer a scroll stop, Ryder: "there should be no scroll stop on the site")
   // The hero's stop (data-stop-y, kept up to date by the helix block on resize) is where the opening ends; above it the
   // hero is pinned and nothing scrolls under the bar. Reads only scrollY and that cached number: no layout reads.
   const hero = $('.c3-hero'), html = D.documentElement;
   if (hero) {
     let on = null;
     const inHero = () => {
-      const stop = +hero.dataset.stopY || 0, v = stop > 0 && scrollY < stop - 1;
+      const stop = +hero.dataset.heroEnd || 0, v = stop > 0 && scrollY < stop - 1;
       if (v !== on) { on = v; html.classList.toggle('c3-inhero', v); }
     };
     addEventListener('scroll', inHero, { passive: true });
-    if (window.MutationObserver) new MutationObserver(inHero).observe(hero, { attributes: true, attributeFilter: ['data-stop-y'] });
+    if (window.MutationObserver) new MutationObserver(inHero).observe(hero, { attributes: true, attributeFilter: ['data-hero-end'] });
     inHero();
   }
 })();
@@ -67,10 +67,10 @@
   let fired = false;
   const ready3d = () => { if (fired) return; fired = true; dispatchEvent(new CustomEvent('zs:progress', { detail: 1 })); };
   const still = nogl => { if (nogl) html.classList.add('zs-no3d'); html.classList.add('c3-calm'); ready3d(); };
-
+  // the desktop opening: scrolling plays the hero's act (no scroll stop since Dec 10)
   // the desktop opening: one scroll plays the hero's act, then the page glides to a stop right where it ends (smooth.js)
   const M = { hero: { top: 0, h: 1, pin: 1 }, inter: { top: 1e9, h: 1 }, end: { top: 1e9, h: 1 }, vis: innerHeight };
-  if (hero) hero.__refreshStop = () => { hero.dataset.stopY = Math.round(offTop(hero) + hero.offsetHeight - innerHeight); };
+  if (hero) hero.__heroEnd = () => { hero.dataset.heroEnd = Math.round(offTop(hero) + hero.offsetHeight - innerHeight); };
 
   const webgl = () => {
     try { const c = D.createElement('canvas'), g = c.getContext('webgl2');   // the helix needs WebGL 2

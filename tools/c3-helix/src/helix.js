@@ -377,7 +377,7 @@ export function start(X) {
     // the ending's text block, in vh from the screen centre once its section has reached the top (the field keeps clear of it)
     const tb = end && end.querySelector('.c3-end-in');
     if (tb) { const r = tb.getBoundingClientRect(), r0 = end.getBoundingClientRect(); ET.t = (r.top - r0.top) / vh - .5; ET.b = (r.bottom - r0.top) / vh - .5; }
-    hero.dataset.stopY = Math.round(M.hero.top + M.hero.h - innerHeight);
+    hero.dataset.heroEnd = Math.round(M.hero.top + M.hero.h - innerHeight);
     measurePoses();
     layoutField();
     dirty = true; kick();
