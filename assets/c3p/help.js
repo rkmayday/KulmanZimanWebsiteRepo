@@ -26,11 +26,13 @@
   const RAMP = [' ', '.', ':', '-', '=', '+', 'o', '%', '#'];
   const FONT = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
 
-  const FRAG = `
+  // the per-cell part (everything that depends only on the cell: the flowing field, the calm areas, the waves, the glows):
+  // worked out once per cell in a small pre-pass (bg.js "pre"), not once for each of the ~676 screen pixels of a cell.
+  // Its texture holds two texels per cell (x = 2 * cell column, + 1): dv | ht, then fade | -, each 16 bits over two bytes.
+  // Same maths as before, so the same look (the 16-bit values differ from the exact ones by < 1/65535).
+  const PRE = `
 #include <c3p-noise>
-uniform sampler2D u_atlas;   // the glyph strip: 9 cells, white on transparent (alpha = coverage)
 uniform float u_cell;        // one cell, drawing-buffer px (a whole number, the same as a strip cell)
-uniform float u_ink;         // 0 until the strip is drawn with the real font, then eases to 1
 uniform vec4 u_mask[4];      // calm areas, page px (x0, y0, x1, y1; y down from the top of the page)
 uniform float u_maskK[4];    // how much of the field is left inside each
 uniform vec4 u_glow[6];      // matching questions, page px
@@ -40,16 +42,13 @@ uniform float u_openA[4];
 uniform vec4 u_wave[2];      // search waves: origin (viewport CSS px, y down), radius (px), strength
 uniform float u_wipe;        // the pointer circle's radius, CSS px (0 = off)
 uniform float u_end;         // page px where the paper ends (the top of the footer)
-const vec3 PAPER = vec3(.867, .867, .871);   // #ddddde
-const vec3 EDGE = vec3(.831, .835, .847);    // #d4d5d8
-const vec3 INK = vec3(.039, .078, .200);     // #0a1433
-const vec3 ACC = vec3(.165, .310, .769);     // #2a4fc4
 float box(vec2 p, vec4 r){ vec2 c = (r.xy + r.zw) * .5, h = max((r.zw - r.xy) * .5, 0.); vec2 d = abs(p - c) - h;
   return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
-float glyph(float g, vec2 lc){ return texture2D(u_atlas, vec2((g + lc.x) / 9., 1. - lc.y)).a; }
+vec2 pack16(float x){ float k = floor(clamp(x, 0., 1.) * 65535. + .5); float hi = floor(k / 256.); return vec2(hi, k - hi * 256.) / 255.; }
 void main(){
-  vec2 fc = gl_FragCoord.xy;
-  vec2 id = floor(fc / u_cell), lc = fract(fc / u_cell);
+  vec2 px = floor(gl_FragCoord.xy);
+  float col = floor(px.x * .5), half2 = px.x - col * 2.;   // which cell, and which of its two texels
+  vec2 id = vec2(col, px.y);
   float W = u_res.x / u_dpr, H = u_res.y / u_dpr;
   vec2 cc = (id + .5) * u_cell / u_dpr;     // this cell's centre, CSS px, y up (everything below is per cell)
   vec2 vp = vec2(cc.x, H - cc.y);           // viewport px, y down
@@ -88,6 +87,31 @@ void main(){
 
   float dv = max(v * m, g * .7);
   float ht = max(max(hot * m, tint * .9), g);
+  gl_FragColor = half2 < .5 ? vec4(pack16(dv), pack16(ht)) : vec4(pack16(fade), 0., 0.);
+}`;
+
+  // the per-pixel part: the glyph for the cell's level, the ink colour and the paper
+  const FRAG = `
+#include <c3p-noise>
+uniform sampler2D u_atlas;   // the glyph strip: 9 cells, white on transparent (alpha = coverage)
+uniform sampler2D u_pre;     // the per-cell values (the pre-pass above)
+uniform vec2 u_preRes;
+uniform float u_cell;        // one cell, drawing-buffer px (a whole number, the same as a strip cell)
+uniform float u_ink;         // 0 until the strip is drawn with the real font, then eases to 1
+const vec3 PAPER = vec3(.867, .867, .871);   // #ddddde
+const vec3 EDGE = vec3(.831, .835, .847);    // #d4d5d8
+const vec3 INK = vec3(.039, .078, .200);     // #0a1433
+const vec3 ACC = vec3(.165, .310, .769);     // #2a4fc4
+float glyph(float g, vec2 lc){ return texture2D(u_atlas, vec2((g + lc.x) / 9., 1. - lc.y)).a; }
+float unpack16(vec2 b){ return (floor(b.x * 255. + .5) * 256. + floor(b.y * 255. + .5)) / 65535.; }
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  vec2 id = floor(fc / u_cell), lc = fract(fc / u_cell);
+  float W = u_res.x / u_dpr, H = u_res.y / u_dpr;
+  vec4 c0 = texture2D(u_pre, vec2(id.x * 2. + .5, id.y + .5) / u_preRes);
+  vec4 c1 = texture2D(u_pre, vec2(id.x * 2. + 1.5, id.y + .5) / u_preRes);
+  float dv = unpack16(c0.xy), ht = unpack16(c0.zw), fade = unpack16(c1.xy);
+
   float lv = clamp(dv, 0., .999) * 9.;
   float g0 = floor(lv);
   float cov = mix(glyph(g0, lc), glyph(min(g0 + 1., 8.), lc), smoothstep(.74, 1., fract(lv)));   // a narrow cross-fade, no glyph pops
@@ -290,6 +314,8 @@ void main(){
 
     const bg = C3BG.start({
       frag: FRAG, uniforms: U,
+      // one pre-pass texel pair per cell (the cells cover the canvas; the last row and column may run past its edge)
+      pre: { frag: PRE, size: (s, b) => [2 * Math.ceil(b.canvas.width / U.u_cell), Math.ceil(b.canvas.height / U.u_cell)] },
       dprCap: 2, phoneDprCap: 2, fps: 60, phoneFps: 30, onDemand: true, idleFps: 20, phoneIdleFps: 15, fadeMs: 600, stillTime: 37,
       onFrame(s, b) {
         // the glyph strip follows the drawing buffer's pixel size (a new screen can change it)

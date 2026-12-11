@@ -387,9 +387,10 @@ void main() {
           const h = hand;
           y = mix(y, riderY, ss(0, 1, h));
           R = Math.exp(mix(Math.log(Rh), Math.log(Rr), h));
-          // the card's rectangle rounds into a circle (a little ahead of the drop) while it shrinks to the small round rider
-          const m = ss(0, .3, h), k = R / Rh, lg = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), m)) * k;
-          bx = lg(bx, Rh); by = lg(by, Rh); crr = lg(crr, Rh);
+          // the card's rectangle shrinks straight down to the small round rider (never wider than the card on the way),
+          // its corners rounding out into the circle a little ahead of the drop
+          const m = ss(0, .55, h), lg = a => Math.exp(mix(Math.log(a), Math.log(Rr), h));
+          bx = lg(bx); by = lg(by); crr = mix(lg(crr), Math.min(bx, by), m);
           L = Math.exp(mix(Math.log(L), Math.log(Rr * 2.8), h));
           ox *= 1 - h; oy *= 1 - h;
           tdx = mix(tdx, -.5, h);   // riding: the corona eases off the date read-out on the left

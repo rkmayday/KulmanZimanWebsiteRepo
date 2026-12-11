@@ -286,6 +286,37 @@ export function start(X) {
     Object.assign(dof.cocMaterial.uniforms, MK);
     dofPass = new EffectPass(cam, dof);
     composer.addPass(dofPass);
+    // Less GPU work per frame, the same pixels (Dec 11 scroll lag; checked byte for byte against the full update):
+    // 1. our CoC never blurs anything behind the focus (.g is always 0), so the far-field passes (mask, far base, far fill)
+    //    only ever wrote zeros: they are skipped and the far target is cleared to transparent black once (and after a resize);
+    // 2. in the hero the near blur is masked to the bottom-left text corner (zsM), so the CoC blur and the near bokeh are
+    //    only drawn inside that corner plus a 160 px margin (more than their spread); outside it their targets stay cleared
+    //    (cleared again whenever that corner moves or the size changes)
+    const dofT = [dof.renderTargetCoCBlurred, dof.blurPass.renderTargetA, dof.blurPass.renderTargetB, dof.renderTarget, dof.renderTargetNear];
+    const clr = new Color();
+    let farKey = '', scKey = '';
+    const clearTo0 = (rr, ts) => { const a = rr.getClearAlpha(); rr.getClearColor(clr); rr.setClearColor(0x000000, 0);
+      ts.forEach(t => { const st = t.scissorTest; t.scissorTest = false; rr.setRenderTarget(t); rr.clear(true, false, false); t.scissorTest = st; });
+      rr.setClearColor(clr, a); };
+    dof.update = function (rr, inputBuffer) {
+      if (this.target !== null) this.cocMaterial.focusDistance = this.calculateFocusDistance(this.target);
+      const far = this.renderTargetFar, fk = far.width + 'x' + far.height;
+      if (fk !== farKey) { farKey = fk; clearTo0(rr, [far]); }
+      if (MK.zsMaskOn.value) {
+        const m = MK.zsMask.value, f = MK.zsFeather.value, pad = 160, rect = [];
+        let k = '';
+        dofT.forEach(t => { const W = t.width, H = t.height, sx = W / this.renderTargetCoC.width, sy = H / this.renderTargetCoC.height;
+          const x0 = Math.max(0, Math.floor((m[0] - f[0]) * W - pad * sx)), y0 = Math.max(0, Math.floor((m[1] - f[1]) * H - pad * sy));
+          const x1 = Math.min(W, Math.ceil((m[2] + f[0]) * W + pad * sx)), y1 = Math.min(H, Math.ceil((m[3] + f[1]) * H + pad * sy));
+          rect.push([x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0)]); k += W + 'x' + H + ':' + rect[rect.length - 1].join(',') + ';'; });
+        if (k !== scKey) { scKey = k; clearTo0(rr, dofT); }
+        dofT.forEach((t, i) => { t.scissor.set(rect[i][0], rect[i][1], rect[i][2], rect[i][3]); t.scissorTest = true; });
+      } else if (scKey) { scKey = ''; dofT.forEach(t => { t.scissorTest = false; }); }
+      this.cocPass.render(rr, null, this.renderTargetCoC);
+      this.blurPass.render(rr, this.renderTargetCoC, this.renderTargetCoCBlurred);
+      this.bokehNearBasePass.render(rr, inputBuffer, this.renderTarget);
+      this.bokehNearFillPass.render(rr, this.renderTarget, this.renderTargetNear);
+    };
     smaa = new SMAAEffect({ preset: SMAAPreset.ULTRA, edgeDetectionMode: EdgeDetectionMode.COLOR });
     tone = new ToneMappingEffect({ mode: CFG.tone === 'neutral' ? ToneMappingMode.NEUTRAL : ToneMappingMode.AGX });
     outPass = new EffectPass(cam, smaa, tone);

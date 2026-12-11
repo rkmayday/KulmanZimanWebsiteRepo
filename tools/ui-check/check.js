@@ -353,7 +353,7 @@ const findCuts = async (layerSel) => {
         const LAYER = '[role=dialog], dialog, .setp, #order-modal, .pm, [aria-modal=true]';
         for (const where of ['page', '[data-start]', '.gear']) {
           if (where !== 'page') { const opener = p3.locator(where).filter({ visible: true }).first(); if (!(await opener.count())) continue;
-            try { await opener.click({ timeout: 3000 }); } catch (e) { continue; } await p3.waitForTimeout(1200); }
+            try { await opener.click({ timeout: 8000 }); } catch (e) { if (process.env.UICK_DEBUG) console.log(`    cut check: could not open ${where}`); continue; } await p3.waitForTimeout(1200); }
           const lbl = where === 'page' ? '' : (where === '.gear' ? ' (settings)' : ' (popup)');
           const res = await p3.evaluate(`(${findCuts.toString()})(${where === 'page' ? 'null' : JSON.stringify(LAYER)})`);
           nLetters += res.n; if (process.env.UICK_DEBUG) console.log(`    cut check ${where}: ${res.n} letter(s)`);

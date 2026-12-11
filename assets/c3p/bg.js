@@ -6,6 +6,10 @@
      px), u_pointer (0..1, y up, eased; fine pointers only, else .5,.5), u_hover (0..1 eased: a fine pointer is over the
      window), u_scroll (scrollY in px), u_scrollV (eased scroll velocity, px/s, + = down), u_prog (0..1 page progress);
      CSS px in the shader: gl_FragCoord.xy / u_dpr (origin bottom left, y up); bg.rect(el) / bg.point(x, y) convert DOM rects;
+   - optional pre-pass (pre: { frag, size(s, bg) -> [w, h] }): a second shader drawn first, each frame, into a small RGBA8
+     texture of that size (NEAREST, clamped); the main shader reads it as "uniform sampler2D u_pre; uniform vec2 u_preRes;"
+     (declare them). Same built-in and page uniforms as the main shader (u_res is still the canvas). For values that are the
+     same over a whole block of pixels (a cell): worked out once per block instead of once per pixel, same look;
    - "#include <c3p-noise>" in a shader pastes our small noise kit: c3_hash, c3_hash2, c3_noise (2D value noise), c3_noise1
      (1D), c3_fbm3, c3_fbm4, c3_grain;
    - fades the canvas in after its first frame (no pop), pauses while the tab is hidden or a popup/menu covers the page,
@@ -56,6 +60,7 @@ varying vec2 v_uv;
     let frag = o.frag || '';
     if (typeof frag !== 'string' || /^[#.][\w-]+$/.test(frag)) { const el = typeof frag === 'string' ? D.querySelector(frag) : frag; frag = el ? el.textContent : ''; }
     frag = HEAD + frag.replace(/^[ \t]*#include\s*<c3p-noise>[ \t]*$/m, NOISE);
+    const PRE = o.pre && o.pre.frag ? HEAD + o.pre.frag.replace(/^[ \t]*#include\s*<c3p-noise>[ \t]*$/m, NOISE) : null;
     const U = o.uniforms;
     const cap = (LITE ? o.phoneDprCap : o.dprCap) || 1;
     const fps = LITE ? o.phoneFps : o.fps;
@@ -103,6 +108,7 @@ varying vec2 v_uv;
 
     // ---------- program, the triangle, uniforms ----------
     let prog = null, buf = null, info = {}, texs = {}, units = {}, flat = {};
+    let preProg = null, preInfo = null, preFbo = null, preTex = null, preUnit = 0, preW = 0, preH = 0;   // the optional pre-pass
     const texDirty = new Set();
     const isSrc = v => (W.HTMLCanvasElement && v instanceof HTMLCanvasElement) || (W.HTMLImageElement && v instanceof HTMLImageElement) ||
       (W.ImageBitmap && v instanceof ImageBitmap) || (W.ImageData && v instanceof ImageData) || (W.HTMLVideoElement && v instanceof HTMLVideoElement);
@@ -112,23 +118,52 @@ varying vec2 v_uv;
         const lines = src.split('\n').map((l, i) => String(i + 1).padStart(4) + '  ' + l).join('\n');
         console.error('C3BG shader error:\n' + log + '\n' + lines); return null; }
       return s; };
+    const link = src => {
+      const v = sh(gl.VERTEX_SHADER, VERT), f = sh(gl.FRAGMENT_SHADER, src); if (!v || !f) return null;
+      const p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'a_p'); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error('C3BG link error: ' + gl.getProgramInfoLog(p)); return null; }
+      return p;
+    };
+    const uniformsOf = p => {
+      const out = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); out[a.name.replace(/\[0\]$/, '')] = { loc: gl.getUniformLocation(p, a.name), type: a.type, size: a.size }; }
+      return out;
+    };
     const build = () => {
-      const v = sh(gl.VERTEX_SHADER, VERT), f = sh(gl.FRAGMENT_SHADER, frag); if (!v || !f) return false;
-      prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.bindAttribLocation(prog, 0, 'a_p'); gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error('C3BG link error: ' + gl.getProgramInfoLog(prog)); return false; }
+      prog = link(frag); if (!prog) return false;
+      preProg = PRE ? link(PRE) : null; if (PRE && !preProg) return false;
       gl.useProgram(prog);
       buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      info = {}; texs = {}; units = {}; let unit = 0;
-      const n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
-      for (let i = 0; i < n; i++) {
-        const a = gl.getActiveUniform(prog, i), name = a.name.replace(/\[0\]$/, '');
-        info[name] = { loc: gl.getUniformLocation(prog, a.name), type: a.type, size: a.size };
-        if (a.type === gl.SAMPLER_2D) { units[name] = unit++; texDirty.add(name); }
+      info = uniformsOf(prog); preInfo = preProg ? uniformsOf(preProg) : null;
+      texs = {}; units = {}; let unit = 0;
+      // one texture unit per page texture (shared by both programs); the pre-pass result gets the next one
+      [info, preInfo || {}].forEach(inf => { for (const name in inf) if (inf[name].type === gl.SAMPLER_2D && name !== 'u_pre' && units[name] == null) { units[name] = unit++; texDirty.add(name); } });
+      preUnit = unit;
+      [[prog, info], [preProg, preInfo]].forEach(([p, inf]) => { if (!p) return; gl.useProgram(p);
+        for (const name in inf) if (inf[name].type === gl.SAMPLER_2D) gl.uniform1i(inf[name].loc, name === 'u_pre' ? preUnit : units[name]); });
+      gl.useProgram(prog);
+      if (preProg) {
+        preTex = gl.createTexture(); preW = preH = 0;
+        gl.activeTexture(gl.TEXTURE0 + preUnit); gl.bindTexture(gl.TEXTURE_2D, preTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        preFbo = gl.createFramebuffer();
       }
       const c = o.clear; if (c) { const k = col(c); gl.clearColor(k[0], k[1], k[2], k[3]); }
       return true;
+    };
+    // the pre-pass target follows the size the page asks for (re-allocated only when it changes)
+    const preSize = (w, h) => {
+      w = Math.max(1, Math.min(maxPx, Math.round(w))); h = Math.max(1, Math.min(maxPx, Math.round(h)));
+      if (w === preW && h === preH) return;
+      preW = w; preH = h;
+      gl.activeTexture(gl.TEXTURE0 + preUnit); gl.bindTexture(gl.TEXTURE_2D, preTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, preFbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, preTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     };
     const col = c => { if (Array.isArray(c)) return [c[0], c[1], c[2], c[3] == null ? 1 : c[3]];
       const m = String(c).replace('#', ''), h = m.length === 3 ? m.replace(/./g, x => x + x) : m;
@@ -146,7 +181,6 @@ varying vec2 v_uv;
       const rep = spec.wrap === 'repeat' && pot(w) && pot(h) ? gl.REPEAT : gl.CLAMP_TO_EDGE;   // WebGL 1: repeat only on power-of-two sizes
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, rep); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, rep);
-      gl.uniform1i(info[name].loc, units[name]);
     };
     const toF32 = (name, v) => {
       if (v instanceof Float32Array) return v;
@@ -155,8 +189,8 @@ varying vec2 v_uv;
       let b = flat[name]; if (!b || b.length !== out.length) b = flat[name] = new Float32Array(out.length);
       b.set(out); return b;
     };
-    const setU = (name, v) => {
-      const u = info[name]; if (!u || v == null) return;
+    const setU = (name, v, inf) => {
+      const u = (inf || info)[name]; if (!u || v == null) return;
       const T = u.type, L = u.loc;
       if (T === gl.SAMPLER_2D) return;
       if (T === gl.FLOAT) { if (typeof v === 'number' && u.size === 1) gl.uniform1f(L, v); else { const a = toF32(name, typeof v === 'number' ? [v] : v); a && gl.uniform1fv(L, a); } return; }
@@ -219,10 +253,23 @@ varying vec2 v_uv;
       s.prog = Math.min(1, Math.max(0, sy / maxScroll)); s.hover = hv; s.frame = frames; s.first = !frames;
       more = !!(o.onFrame && o.onFrame(s, bg));
       texDirty.forEach(upload); texDirty.clear();
+      const vals = {};
+      for (const k in U) if (info[k] || (preInfo && preInfo[k])) vals[k] = typeof U[k] === 'function' ? U[k](s) : U[k];
+      const setAll = inf => {
+        setU('u_res', [cv.width, cv.height], inf); setU('u_time', t, inf); setU('u_dpr', bg.dpr, inf); setU('u_pointer', P, inf); setU('u_hover', hv, inf);
+        setU('u_scroll', sy, inf); setU('u_scrollV', sv, inf); setU('u_prog', s.prog, inf); setU('u_preRes', [preW, preH], inf);
+        for (const k in vals) if (inf[k]) setU(k, vals[k], inf);
+      };
+      if (preProg) {   // the pre-pass: into its own small texture first
+        const ps = o.pre.size ? o.pre.size(s, bg) : [cv.width, cv.height];
+        preSize(ps[0], ps[1]);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, preFbo); gl.viewport(0, 0, preW, preH);
+        gl.useProgram(preProg); setAll(preInfo);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+      }
       gl.useProgram(prog);
-      setU('u_res', [cv.width, cv.height]); setU('u_time', t); setU('u_dpr', bg.dpr); setU('u_pointer', P); setU('u_hover', hv);
-      setU('u_scroll', sy); setU('u_scrollV', sv); setU('u_prog', s.prog);
-      for (const k in U) if (info[k]) setU(k, typeof U[k] === 'function' ? U[k](s) : U[k]);
+      setAll(info);
       if (o.alpha || o.clear) gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       want = false;
