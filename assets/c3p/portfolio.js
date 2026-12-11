@@ -106,7 +106,7 @@ void main() {
   const mm = q => !!(W.matchMedia && W.matchMedia(q).matches);
   const RM = mm('(prefers-reduced-motion: reduce)');
   const FINE = mm('(hover: hover) and (pointer: fine)');
-  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('pf-go')));
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('pf-shown')));
   let shown = !html.classList.contains('loading');
   let hovered = null, pulseAt = -1, pulseP = [0, 0];   // the hovered project, a client coming in (read by the background)
 

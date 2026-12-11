@@ -37,9 +37,9 @@ body.pf {
   .pf-index a:hover b { transform: translateX(5px); }
   .pf-index a:hover i, .pf-index a:hover span { color: #fff; }
 }
-/* the hero comes in once the loader has lifted (portfolio.js adds .pf-go) */
+/* the hero comes in once the loader has lifted (portfolio.js adds .pf-shown) */
 body.pf .pf-in { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--pf-ease), transform 1s var(--pf-ease); transition-delay: var(--d, 0s); }
-body.pf.pf-go .pf-in { opacity: 1; transform: none; }
+body.pf.pf-shown .pf-in { opacity: 1; transform: none; }
 
 /* ---------- the reel: six demos (two from each package) slide through the light while the section is pinned.
    Without the script (or on phones) it is a plain row you swipe ---------- */
