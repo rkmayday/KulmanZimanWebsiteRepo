@@ -637,13 +637,39 @@ def build(preview=False, theme="royal", out=None):
         # zimansites.com/concept: the new home page design (concept 3, the DNA one). Dec 10, Ryder: "from now on, concept3
         # should be /concept and remove concept 2 completely" (concept 1 was deleted earlier). noindex until it becomes the home.
         up = out_dir / "samples" / "zs-concept3.html"
-        if up.exists():
-            html = up.read_text()
+        # the other pages in the /concept design (clients/zs-redesign/make-c3pages.py -> src/samples/zs-c3-<key>.html), each
+        # at zimansites.com/concept-<key> (noindex). While a page has a concept version, the menus, footer and links of
+        # /concept and of every concept-<key> page lead to it (and Home to /concept); the others keep their live address.
+        C3P = {"pricing": "products", "about": "about", "portfolio": "portfolio", "affiliates": "affiliates", "help": "help", "legal": "legal", "ryder": "ryderziman"}
+        c3have = sorted(f.stem[6:] for f in (out_dir / "samples").glob("zs-c3-*.html"))
+        c3live = {C3P[k]: k for k in c3have if k in C3P}
+        if "products" in c3live:
+            c3live["get-started"] = c3live["products"]   # /get-started is the Pricing page
+        def c3links(html, page=False):
+            html = re.sub(r'href="/samples/zs-c3-([\w-]+)(\.html)?(?=[#"])', lambda mm: 'href="/concept-' + mm.group(1), html)
+            html = re.sub(r'href="/samples/zs-concept3(\.html)?(?=[#"])', 'href="/concept', html)
+            if c3live:
+                html = re.sub(r'href="/(' + "|".join(map(re.escape, c3live)) + r')(?=[#"?])', lambda mm: 'href="/concept-' + c3live[mm.group(1)], html)
+            if page:   # the live home's address is /concept in these pages
+                html = re.sub(r'href="/(?=[#"])', 'href="/concept', html)
+            return html
+        def lswap(html):
             for l2, d2 in LINKS(LSWAP):
                 html = re.sub(r'href="/samples/' + d2 + r'(\.html)?([#"])', lambda mm: 'href="' + ("/" if l2 == "index" else "/" + l2) + (mm.group(2) if mm.group(2) == '#' else '"'), html)
+            return html
+        if up.exists():
+            html = lswap(up.read_text())
             html = html.replace('href="/samples/zs-concept3"', 'href="/concept"')
+            if c3have:
+                html = c3links(html)
             (out_dir / "concept.html").write_text(with_order(html, "/"))
             print("live concept <- zs-concept3")
+        for k in c3have:
+            html = c3links(lswap((out_dir / "samples" / f"zs-c3-{k}.html").read_text()), page=True)
+            if not re.search(r'<meta name="robots"[^>]*noindex', html):
+                html = re.sub(r'<meta name="robots"[^>]*>\n?', "", html).replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+            (out_dir / f"concept-{k}.html").write_text(with_order(html, "/"))
+            print(f"live concept-{k} <- zs-c3-{k}")
     # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
     # with links between pages, to the demos and to the assets rewritten for the root folder
     if preview:
