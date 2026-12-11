@@ -96,5 +96,6 @@
   html.c3x-js .c3x + .c3-more { margin-top: clamp(24px, 4vh, 48px); }
   /* while the scene is on screen and moving: drawn on the page grey, and the menu bar's glass is plain grey (zs-c3.xpl.js explains) */
   html.c3x-near .c3x-pin { background: #ddddde; }
-  html.c3x-near body.c3 .nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(221, 221, 222, .94); }
+  /* (the menu bar keeps its own soft fade here: Dec 11, Ryder: "the fade suddenly stops"; the flat grey bar it was swapped
+     for had a hard lower edge, and the bar has no blur any more, so there is nothing to switch off) */
 }
