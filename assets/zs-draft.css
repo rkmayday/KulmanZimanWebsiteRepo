@@ -105,7 +105,7 @@ main,footer{position:relative;z-index:2}
 
 /* the featured build */
 .feat .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-.feat .chips span{padding:7px 12px;border-radius:99px;font:500 12px var(--m);letter-spacing:.05em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.feat .chips span{padding:7px 12px;border-radius:99px;font:500 12px var(--m);letter-spacing:.05em;text-transform:uppercase;outline:1px solid rgba(255,255,255,.25);outline-offset:-1px}
 .feat .tag{display:inline-block;margin-bottom:16px;padding:7px 12px;border-radius:99px;background:#ff2e8a;color:#050506;font:700 12px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 30px -4px #ff2e8a}
 
 
@@ -199,7 +199,7 @@ html.loading,html.loading body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.sp > i,.rv{transform:none!important;opacity:1!important;transition:none!important}.scrollcue i,.si-name span{animation:none}}
 
 /* ===== menu on small screens: a button opens every page ===== */
-.burger{display:none;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);place-items:center}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);place-items:center}
 .burger span{display:block;width:16px;height:1.5px;margin:3px auto;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .menu-open .burger span:first-child{transform:translateY(2.25px) rotate(45deg)}.menu-open .burger span:last-child{transform:translateY(-2.25px) rotate(-45deg)}
 .drawer{position:fixed;inset:var(--navh) 0 auto 0;z-index:29;max-height:calc(100dvh - var(--navh));overflow:auto;padding:10px max(22px,env(safe-area-inset-left)) 28px;background:rgba(5,5,6,.96);
@@ -529,7 +529,7 @@ body[data-scene]:not([data-scene="home"]):not([data-scene="rings"]) .cta :is(.ls
 .zs-add .za-p b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1}
 .zs-add .za-p sup{font-size:.45em;vertical-align:top;position:relative;top:.3em;margin-right:2px}
 .zs-add .za-p i{font-style:normal;color:rgba(220,228,255,.6);font-size:.9rem}
-.zs-add .za-go{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);font-weight:700;white-space:nowrap;transition:background .3s,color .3s}
+.zs-add .za-go{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:99px;outline:1px solid rgba(255,255,255,.4);outline-offset:-1px;font-weight:700;white-space:nowrap;transition:background .3s,color .3s}
 @media (hover:hover) and (pointer:fine){
   .zs-add:hover{box-shadow:inset 0 0 0 1px rgba(170,195,255,.6),0 0 0 1px rgba(77,111,224,.3),0 0 70px -6px rgba(61,99,232,.62),0 40px 100px -40px rgba(40,80,230,.85)}
   .zs-add:hover .za-go{background:#fff;color:#04060e}
