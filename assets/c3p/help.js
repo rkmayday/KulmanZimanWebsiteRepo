@@ -66,6 +66,7 @@ void main(){
   for (int i = 0; i < 4; i++) m *= mix(u_maskK[i], 1., smoothstep(0., 90., box(pg, u_mask[i])));
   float fade = 1. - smoothstep(u_end - 320., u_end - 40., pg.y);
   m *= fade;
+  m *= mix(.22, 1., smoothstep(70., 150., vp.y));   // calm under the menu bar (its words sit on the field at the top of the page)
   // an open answer clears the paper behind it
   for (int i = 0; i < 4; i++) m *= 1. - u_openA[i] * (1. - smoothstep(0., 32., box(pg, u_open[i])));
   // the pointer wipes a soft circle away (computers)
@@ -225,13 +226,16 @@ void main(){
       let wait = 0;
       if (d._show === false || d.hidden) {   // filtered away: show everything again first (then scroll once the list has settled)
         q.value = ''; cat = 'All'; cats.forEach(o => o.setAttribute('aria-pressed', String(o.dataset.cat === 'All'))); run();
-        wait = RM || instant ? 0 : 360;
+        wait = 1;
       }
       if (!d.classList.contains('is-open')) toggle(d, true, instant);
-      setTimeout(() => {
+      const glide = () => {
         const y = scrollY + d.getBoundingClientRect().top - navH() - 24;
         scrollTo({ top: Math.max(0, y), behavior: RM || instant ? 'auto' : 'smooth' });
-      }, wait);
+      };
+      if (!wait) return glide();
+      const moving = [...groups, ...items, empty].map(el => el._fx && el._fx.finished.catch(() => {})).filter(Boolean);
+      Promise.all(moving).then(glide);
     };
     $$('[data-open]').forEach(a => a.addEventListener('click', e => {
       const d = D.getElementById(a.getAttribute('href').slice(1));
