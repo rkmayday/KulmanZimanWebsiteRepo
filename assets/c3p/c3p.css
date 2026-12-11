@@ -114,7 +114,7 @@ body.c3p-dark .c3p-main .c3p-prose a:hover, body.c3p-dark .c3p-main .c3p-a:hover
 .c3p-rule { height: 1px; border: 0; margin: 0; background: var(--c3p-line); }
 /* dark pages: the footer is part of the page (Ryder, Dec 11: "make it blend way better"): no grey band and no fade, the
    page's own background runs on under it; light text, a hairline above it, the same hover fades */
-body.c3p-dark footer.zf { background: transparent; color: rgba(214, 223, 247, .7); }
+body.c3p-dark footer.zf { background: linear-gradient(rgba(0, 0, 0, 0), var(--c3p-bg, #050a1c) clamp(110px, 14vw, 190px)); color: rgba(214, 223, 247, .7); }   /* the page's light and patterns melt into its own navy under the links */
 body.c3p-dark footer.zf .wrap { border-top: 1px solid rgba(201, 212, 245, .13); padding-top: clamp(40px, 5vw, 64px); }
 body.c3p-dark footer.zf h3 { color: #fff; }
 body.c3p-dark footer.zf a { color: rgba(214, 223, 247, .7); transition: color .25s; }

@@ -160,7 +160,7 @@ body.ab.ab-go .ab-in { opacity: 1; transform: none; }
   .ab-hero { min-height: 92svh; gap: 36px; padding-block: calc(var(--c3p-navh) + 88px) 32px; }
   .ab-hero-in { gap: 18px; }
   .ab-h1 { font-size: clamp(42px, 12vw, 60px); line-height: 1.02; }
-  .ab-ln { display: inline; }
+  .ab-ln { display: inline; padding-inline: .15em; margin-inline: -.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* room for the italic ink at every line end of the fading line (the "e" of "One" on a 320px phone), cloned onto each line, the equal negative margin keeps every letter in place */
   .c3p-main .ab-h1 em { white-space: normal; }
   .ab-log > div { padding-right: 10px; }
   .ab-log dd { font-size: 15px; }
