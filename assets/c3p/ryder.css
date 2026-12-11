@@ -75,8 +75,8 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 @media (hover: hover) and (pointer: fine) { .rz-back:hover { outline-color: #fff; background-color: rgba(255, 255, 255, .07); } .rz-back:hover svg { transform: translateX(-3px); } }
 
 .rz-stage { display: grid; grid-template-columns: var(--rz-cw) minmax(0, var(--rz-tw)); column-gap: var(--rz-gap); justify-content: center; align-items: start; padding-left: var(--rz-shift); }
-/* the Flip card pill sits inside the eclipse, at least ~20px clear of the rim (the ring is the card's half-diagonal + 36px) */
-.rz-cardcol { position: relative; display: grid; justify-items: center; gap: 14px; margin-top: var(--rz-cm); }
+/* the eclipse hugs the card (its rim runs 2px outside the card's edge): the Flip card pill sits under it, clear of the rim's glow */
+.rz-cardcol { position: relative; display: grid; justify-items: center; gap: 30px; margin-top: var(--rz-cm); }
 .rz-txt { margin-top: max(0px, calc(var(--rz-cm) - 18px)); }
 .rz-cardbox { position: relative; width: var(--rz-cw); aspect-ratio: 4 / 5; container-type: inline-size; }
 .rz-rise, .rz-tilt, .rzf { position: absolute; inset: 0; }
@@ -166,7 +166,7 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-ln > span { transition: transform 1s var(--rz-e) var(--rd, 0s); }
 .rz-play .rz-ln > span { transform: none; }
 .rz-bio { margin: 34px 0 0; max-width: 46ch; color: var(--rz-txt); font-size: 17px; line-height: 1.6; }
-.rz-sign { width: 250px; margin: 16px 0 0 -6px; }
+.rz-sign { width: 160px; margin: 22px 0 0 -4px; }   /* under the bio: Ryder signs off the paragraph */
 .rz-sig { display: block; width: 100%; height: auto; overflow: visible; }
 .rz-sig mask path { stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-opacity: 0; }
 .rz-sign.go .rz-sig mask path { animation: rzsig var(--u) cubic-bezier(.45, .05, .55, .95) var(--t) forwards; }
@@ -326,12 +326,18 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
 .rz-js .rz-end.in .rz-endc > .rz-endout { transition-delay: .15s; }
 .rz-js .rz-end.in .rz-endc > .rz-ringd { transform: translate(-50%, -50%); }
 /* no WebGL: the eclipse ring is CSS (it scrolls with the card and the finale) */
-html.c3p-nogl .rz-cardbox::before, html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before {
+html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: var(--rz-nr, 200%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: -1;
   background: radial-gradient(circle closest-side, #03060f calc(100% - 57px), #fff calc(100% - 56px), #c9d4f5 calc(100% - 54.5px), #2a4fc4 calc(100% - 53px),
     rgba(29, 58, 143, .45) calc(100% - 38px), rgba(29, 58, 143, .16) calc(100% - 18px), rgba(29, 58, 143, 0) 100%);
 }
-html.c3p-nogl .rz-cardbox::before { --rz-nr: calc(var(--rz-cw) * 1.6 + 156px); }
+/* round the card it is the card's own rounded rectangle: the moon's black edge and a 1px white rim 1-2px outside the card
+   (an outline, snapped to whole pixels), the blue fringe and corona as soft outer glows */
+html.c3p-nogl .rz-cardbox::before {
+  content: ""; position: absolute; inset: -2px; border-radius: 26px; pointer-events: none; z-index: -1; background: #03060f;
+  outline: 1px solid rgba(255, 255, 255, .92); outline-offset: -1px;
+  box-shadow: 0 0 3px 1px rgba(201, 212, 245, .8), 0 0 12px 3px rgba(42, 79, 196, .75), 0 0 44px 10px rgba(29, 58, 143, .5), 0 0 120px 34px rgba(29, 58, 143, .26);
+}
 html.c3p-nogl .rz-ringd::before, html.c3p-nogl .rz-ringm::before { --rz-nr: calc(100% + 112px); }
 html.c3p-nogl .rz-ringd, html.c3p-nogl .rz-ringm { z-index: 0; }
 html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index: 1; }
@@ -345,7 +351,7 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
 @media (min-width: 1024px) and (max-height: 780px) {
   body.rz { --rz-top: calc(var(--c3p-navh) + 16px); --rz-cw: clamp(260px, min(calc((100svh - 330px) * .8), calc((100vw - var(--rz-gap) - var(--rz-tw) - 64px) / 1.6)), 400px); }
   .rz-h1 { font-size: clamp(76px, 8.6vw, 130px); }
-  .rz-sign { width: 220px; margin-top: 10px; }
+  .rz-sign { width: 140px; margin-top: 16px; }
   .rz-contact { margin-top: 14px; }
   .rz-facts { margin-top: 16px; }
 }
@@ -394,12 +400,11 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-cardcol { gap: 0; margin-top: calc(var(--rz-cw) * .175 + 6px); }
   /* the flip control: a round button on the card's lower right corner (inside the card, clear of the rim) */
   .rz-flipbtn { position: absolute; z-index: 3; right: calc(50% - var(--rz-cw) / 2 + var(--rz-cw) * .06); top: calc(var(--rz-cw) * 1.18 - 44px); width: 44px; padding: 0; gap: 0; background-color: #0a1433; outline-color: rgba(201, 212, 245, .4); }
-  html.c3p-nogl .rz-cardbox::before { --rz-nr: calc(var(--rz-cw) * 1.6 + 120px); }
   .rz-flipbtn .rz-swap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rz-h1 { margin-top: 10px; font-size: clamp(34px, 11vw, 48px); line-height: 1.04; }
   .rz-h1 .rz-ln { display: inline-block; margin-inline: 0; }
   .rz-bio { font-size: 16.5px; margin-top: 30px; }
-  .rz-sign { width: 200px; }
+  .rz-sign { width: 126px; }
   .rz-contact { width: 100%; }
   .rz-mailrow { display: grid; justify-items: center; gap: 12px; }
   .rz-mail { font-size: 20px; }

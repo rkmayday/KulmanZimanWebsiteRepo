@@ -2,7 +2,7 @@
    clients/zs-redesign/c3pages/backgrounds.json (no Scrolltide code): a navy total eclipse that is the page's one light.
    - the opening (on zs:shown): the black moon slides into alignment over the business card, a diamond bead glints at
      second contact, the rim ignites (blue inner edge, white core, pale ice fringe) and the corona unfurls; the card comes
-     up out of the dark, the name rises and the signature writes itself;
+     up out of the dark, the name rises and the signature writes itself under the bio;
    - third contact: the first scroll breaks the alignment (the rim thickens on one side, a bead flares), then the light
      lets go of the card, falls straight down the empty card column (desktop) and rides the story's spine at reading
      height; each real date that reaches it pulses the rim, the bead flares at "Now", the corona swells at "Next";
@@ -498,7 +498,12 @@ void main() {
       t0 = performance.now();
       html.classList.add('rz-live');
       requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('rz-play')));
-      if (sign) { if (RM) sign.classList.add('done'); else setTimeout(() => sign.classList.add('go'), PHONE ? 1300 : 1900); }
+      // the signature writes itself under the bio once the bio is in (2.1s + its fade), and only where it can be seen
+      if (sign) { if (RM) sign.classList.add('done'); else setTimeout(() => {
+        if (!('IntersectionObserver' in W)) { sign.classList.add('go'); return; }
+        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sign.classList.add('go'); io.disconnect(); } }, { threshold: .6 });
+        io.observe(sign);
+      }, 2450); }
       if (bg && bg.ok) { if (RM) bg.invalidate(); else bg.burst(3800); }
     };
     if (html.classList.contains('loading')) { addEventListener('zs:shown', go, { once: true }); setTimeout(go, 11000); }
