@@ -8,7 +8,7 @@
    - the packages stack as you scroll (each one slides over the last), prices roll in, a porcelain sheen crosses each;
    - the Care Plan is a ticket with a stamp; the guarantees check in one by one;
    - reviews: the 5.0 rolls in, the stars pop, the (real) review card deals in;
-   - footer: a strand you can spin with a finger, the links rise, a porcelain ZS rises at the very bottom.
+   - footer: the links rise.
    Phones only (max-width 767px): nothing here runs or shows on a computer. Reduced motion: only still strands, no motion.
    Performance: one rAF loop fed by passive scroll events; layout is measured only on load and resize (ResizeObserver),
    never in the frame; the frame writes transforms and opacity only. Separate file so the helix team's zs-c3.js stays theirs. */
@@ -484,15 +484,13 @@
     });
   }
 
-  /* ---------------- Footer: links rise, a porcelain ZS rises at the bottom ---------------- */
-  // Dec 11: the spinnable strand above the links is gone (Ryder: remove it); the ZS mark sits fully inside the footer
+  /* ---------------- Footer: the links rise ---------------- */
+  // Dec 11: the spinnable strand above the links is gone (Ryder: remove it). The big ZS at the very bottom is gone too
+  // (Ryder, Dec 11: "i dont love the big ZS at the bottom of the footer. the little zs in the top left corner of the footer
+  // ... is enough")
   function footer(still) {
     const f = $('footer.zf'); if (!f || still) return;
-    const mark = mk('div', 'c3m-x c3m-bleed'); mark.setAttribute('aria-hidden', 'true'); f.appendChild(mark);
     whenIn(f);
-    // it rises once, by itself, when it comes into view (a CSS transition on the compositor, never moved from scrollY)
-    if ('IntersectionObserver' in window) { const mio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mark.classList.add('c3m-up'); mio.disconnect(); } }); mio.observe(mark); }
-    else mark.classList.add('c3m-up');
   }
 
   /* ---------------- touch: cards lean toward the finger and catch the light (it never stops the page scrolling) ---------------- */

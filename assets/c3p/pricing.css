@@ -217,7 +217,7 @@ body.c3.pr .c3-care { background: rgba(255, 255, 255, .72); }
   .pr-cta-acts .c3-btn, .pr-cta-acts .c3p-ghost { width: 100%; }
   /* inline text links: a 44px tap area without changing the line spacing (vertical padding on an inline box does not
      move the lines; the side padding is cancelled by the negative margin) */
-  .pr .c3p-a { padding: 13px 6px; margin-inline: -6px; white-space: nowrap; }
+  .pr .c3p-a { padding: 14px 6px; margin-inline: -6px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-fill, .pr-seg-k, .pr-steps li::after, .pr-paper .rstamp, .pr-fit, body.c3.pr .zh-pk::after { transition: none; }
