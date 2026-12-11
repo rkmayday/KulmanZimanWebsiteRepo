@@ -353,9 +353,10 @@ void main() {
 
       // --- this station's light ---
       const since = x => (now - x) / 1000;
-      const pulse = bump(since(pulseAt), .14, .16);
-      const flare = bump(since(flareAt), .3, .28);
-      const nextSw = bump(since(nextAt), .35, .3);
+      // a new date swells the light slowly and softly (Ryder, Dec 11: the old quick pulse read as a flash every second)
+      const pulse = bump(since(pulseAt), .5, .4);
+      const flare = bump(since(flareAt), .55, .42);
+      const nextSw = bump(since(nextAt), .6, .45);
       if (pulse > .01 || flare > .01 || nextSw > .01) busy = true;
       // the card's turn, read from the same clock as the faces (so the light fits the card in this very frame)
       const fA = fl.run ? fl.from + (fl.to - fl.from) * flipEase((now - fl.at) / fl.dur) : fl.a;
@@ -396,20 +397,20 @@ void main() {
           L = Math.exp(mix(Math.log(L), Math.log(Rr * 2.8), h));
           ox *= 1 - h; oy *= 1 - h;
           tdx = mix(tdx, -.5, h);   // riding: the corona eases off the date read-out on the left
-          const rb = .4 + .9 * flare;
+          const rb = .4 + .35 * flare;
           bS = mix(bS, rb, ss(.6, 1, h)); if (h > .6) bA = -90 * DEG;
-          rim = mix(rim, 1 + .9 * pulse + .4 * flare, h);
-          cor = mix(Math.max(cor, 1), 1.1 + .8 * pulse + .5 * nextSw, h);
-          L *= 1 + (.5 * pulse + .5 * nextSw) * h;
+          rim = mix(rim, 1 + .22 * pulse + .12 * flare, h);
+          cor = mix(Math.max(cor, 1), 1.1 + .2 * pulse + .18 * nextSw, h);
+          L *= 1 + (.12 * pulse + .12 * nextSw) * h;
           strm = mix(strm, .7, h);
           bZ = mix(1, .75, h);
           trail = ss(.15, .6, h) * cl(fall, 0, 1);
         }
       } else if (stn === 'rider') {
         x = M.sx; y = riderY; R = Rr; L = Rr * (PHONE ? 2 : 2.8); tdx = .5;   // the words are to the right of the spine
-        rim = 1 + .9 * pulse + .4 * flare; cor = 1.1 + .8 * pulse + .5 * nextSw;
-        L *= 1 + .5 * pulse + .5 * nextSw;
-        bS = .4 + .9 * flare; bA = -90 * DEG; bZ = PHONE ? .6 : .75;
+        rim = 1 + .22 * pulse + .12 * flare; cor = 1.1 + .2 * pulse + .18 * nextSw;
+        L *= 1 + .12 * pulse + .12 * nextSw;
+        bS = .4 + .35 * flare; bA = -90 * DEG; bZ = PHONE ? .6 : .75;
         trail = cl(fall, 0, 1) * (PHONE ? .6 : 1);
       } else if (stn === 'key') {
         x = M.kx; y = M.ky - sc; R = M.kR; L = .26 * md;
@@ -600,7 +601,7 @@ void main() {
         pulseAt = performance.now();
         if (k === 5) flareAt = pulseAt;
         if (k === 6) nextAt = pulseAt;
-        if (bg && bg.ok) { wake(); bg.burst(1100); }
+        if (bg && bg.ok) { wake(); bg.burst(1800); }
       }
     };
     // one passive scroll listener, batched to a frame: the lit spine (a transform on the one element) and the current step
