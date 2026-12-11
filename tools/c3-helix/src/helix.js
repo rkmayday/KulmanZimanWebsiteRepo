@@ -142,7 +142,7 @@ export function start(X) {
   // parts"): the one-lens scene is cropped to a phone's width, so every helix looked huge. On a phone each act is drawn
   // smaller: the hero at .45 of its size (with more turns, so it is just as long and its path stays the same), the rise
   // at .8 and the ending's pieces at .85
-  const PH = innerWidth < 768, ZH = PH ? .45 : 1, ZR = PH ? .8 : 1, ZB = PH ? .85 : 1;
+  const PH = innerWidth < 768, ZH = PH ? .45 : 1, ZR = PH ? .8 : 1, ZB = PH ? .85 : 1, ZV = PH ? .4 : 1;  // ZV: a phone keeps the hero's drift across its axis small, so it stays crossing the screen instead of leaving by the top left
   if (X.cfg) Object.assign(CFG, X.cfg);
   const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
@@ -397,7 +397,7 @@ export function start(X) {
     const v = FORCE && FORCE.hv != null ? FORCE.hv : P.vM ? mix(curve(P.v, s), curve(P.vM, s), HN) : curve(P.v, s);
     // narrow screens: a last extra slide at the very end, so a phone's narrower crop is empty by p .9 like theirs
     const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : (P.uM ? mix(curve(P.u, s), curve(P.uM, s), HN) : curve(P.u, s)) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
-    H1.position.set(vx * v, vy * v, P.z || 0);   // z: how far in front of the axis plane it sits (vh, towards the camera)
+    H1.position.set(vx * v * ZV, vy * v * ZV, P.z || 0);   // z: how far in front of the axis plane it sits (vh, towards the camera)
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
     const R = P.R * ZH;
     H1.scale.setScalar(R);

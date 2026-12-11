@@ -484,50 +484,15 @@
     });
   }
 
-  /* ---------------- Footer: a strand you can spin, links rise, a porcelain ZS rises at the bottom ---------------- */
-  function footer(still, strands) {
-    const f = $('footer.zf'), wrap = f && $('.wrap', f); if (!wrap) return;
-    const w = mk('div', 'c3m-x c3m-fstrand'); w.setAttribute('aria-hidden', 'true');
-    const cv = mk('img'); w.appendChild(cv); wrap.prepend(w);
-    // drawn once, a little wider than the screen; scrolling (and a finger) slides it sideways by exactly one turn at most,
-    // so it seems to flow endlessly without ever being redrawn
-    const PITCH = 120;
-    const st = new Strand(cv, { axis: 'h', amp: 12, pitch: PITCH, rung: 12, tube: 5, bead: 3.1, fade: 0 });
-    (strands || []).push(st);
-    if (still) { mods.push({ m() { st.size(); st.draw(0, .4, null); } }); return; }
+  /* ---------------- Footer: links rise, a porcelain ZS rises at the bottom ---------------- */
+  // Dec 11: the spinnable strand above the links is gone (Ryder: remove it); the ZS mark sits fully inside the footer
+  function footer(still) {
+    const f = $('footer.zf'); if (!f || still) return;
     const mark = mk('div', 'c3m-x c3m-bleed'); mark.setAttribute('aria-hidden', 'true'); f.appendChild(mark);
     whenIn(f);
-    // Dec 10 (iOS shake): the mark used to be moved from scrollY every frame, which lagged the real scroll on an
-    // iPhone. Now it rises once, by itself, when it comes into view (a CSS transition on the compositor).
+    // it rises once, by itself, when it comes into view (a CSS transition on the compositor, never moved from scrollY)
     if ('IntersectionObserver' in window) { const mio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mark.classList.add('c3m-up'); mio.disconnect(); } }); mio.observe(mark); }
     else mark.classList.add('c3m-up');
-    let top = 0, spin = 0, vel = 0, drag = null, lastX = '', live = false;
-    const ts = e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, t: performance.now(), h: null }; vel = 0; };
-    const tm = e => {
-      if (!drag) return; const t = e.touches[0], dx = t.clientX - drag.x, dy = t.clientY - drag.y;
-      if (drag.h === null) { if (Math.abs(dx) + Math.abs(dy) < 6) return; drag.h = Math.abs(dx) > Math.abs(dy); }
-      if (!drag.h) return;
-      const now = performance.now(), dt = Math.max(8, now - drag.t);
-      spin += dx; vel = dx / dt * 16; drag.x = t.clientX; drag.y = t.clientY; drag.t = now; queue();
-    };
-    const up = () => { drag = null; queue(); };
-    // the finger listeners exist only while the footer is near (see the tilt note: any touch listener costs every touch)
-    let lon = false;
-    const lis = v => { if (v === lon) return; lon = v; const f = v ? 'addEventListener' : 'removeEventListener', o = { passive: true };
-      w[f]('touchstart', ts, o); w[f]('touchmove', tm, o); w[f]('touchend', up, o); w[f]('touchcancel', up, o); if (!v) drag = null; };
-    mods.push({
-      m() { st.size(); st.draw(0, .4, null); top = offTop(f); lastX = ''; },
-      f(y, vh) {
-        const lv = top - y < vh * 2; if (lv !== live) { live = lv; f.classList.toggle('c3m-live', lv); lis(lv); }   // GPU layers and finger listeners only near the screen
-        if (top - y > vh + 40) return;
-        let more = false;
-        if (!drag && Math.abs(vel) > .05) { spin += vel; vel *= .94; more = true; }
-        const off = ((y * .35 + spin) % PITCH + PITCH) % PITCH, tx = 'translateX(' + (off - PITCH).toFixed(1) + 'px)';
-        if (tx !== lastX) { lastX = tx; cv.style.transform = tx; }
-        return more;
-      },
-      r() { cv.style.transform = ''; lis(false); }
-    });
   }
 
   /* ---------------- touch: cards lean toward the finger and catch the light (it never stops the page scrolling) ---------------- */

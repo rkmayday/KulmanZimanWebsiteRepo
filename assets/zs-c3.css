@@ -209,6 +209,9 @@ body.c3 .rcard figcaption span { color: var(--c3-ink2); font-size: 14.5px; }
 /* ---------- 8. the ending: short helix pieces float around the last button ---------- */
 .c3-end { min-height: 100vh; display: grid; place-items: center; padding: 12vh var(--c3-gut); text-align: center; }
 .c3-end-in { display: grid; justify-items: center; gap: 30px; }
+/* Dec 11: the ending's helix fades into the footer's grey (it used to stop at a hard line where the footer starts) */
+.c3-end::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; pointer-events: none; background: linear-gradient(rgba(221, 221, 222, 0), #ddddde); }
+.c3-end-in { position: relative; z-index: 1; }
 .c3-end-h { font-size: clamp(32px, 3.4vw, 52px); line-height: 1.1; }   /* never bigger than the opening headline */
 .c3-mail { margin: -6px 0 0; color: var(--c3-ink2); font-size: 16px; }
 .c3-mail a { display: inline-block; padding: 12px 2px; color: var(--c3-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(10, 20, 51, .35); }
@@ -354,7 +357,7 @@ body.c3 #order-modal .brief-done .btn { justify-self: start; margin-top: 8px; he
 }
 
 /* footer */
-body.c3 footer.zf { position: relative; z-index: 2; background: #ddddde; border-top: 1px solid var(--c3-line); color: var(--c3-ink2); }
+body.c3 footer.zf { position: relative; z-index: 2; background: #ddddde; border-top: 0; color: var(--c3-ink2); }
 body.c3 footer.zf h3 { color: var(--c3-ink); font-family: var(--c3-mono); letter-spacing: .1em !important; }
 body.c3 footer.zf a { color: var(--c3-ink2); }
 @media (hover: hover) { body.c3 footer.zf a:hover { color: var(--c3-ink); } }
@@ -376,15 +379,20 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 @media (max-width: 767px) {
   body.c3 .stp h2 { margin-top: 30px; text-wrap: balance; }
 }
-/* phones: the footer stays compact (two columns), the Order links get the full width so no name breaks inside its brackets */
+/* phones and narrow windows (Dec 11, Ryder: "the footer is sloppy"): one clean column of sections, each under a thin
+   line with a small mono heading; Site links in two columns, Order in one (its names are long), Founder last as one row */
 @media (max-width: 800px) {
-  body.c3 .zf-grid { gap: 30px 20px; }
-  body.c3 .zf-grid > :nth-child(2), body.c3 .zf-grid > :last-child { grid-column: 1 / -1; }
-  /* Founder (one link) sits beside the wordmark, so the phone footer is one block shorter */
-  body.c3 .zf-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  body.c3 .zf-grid > :first-child { grid-column: 1; grid-row: 1; }
-  body.c3 .zf-grid > :nth-child(3) { grid-column: 2; grid-row: 1; }
-  body.c3 .zf-grid > :nth-child(2) ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  body.c3 footer.zf { padding-block: 40px 28px; }
+  body.c3 .zf-grid { display: flex; flex-direction: column; gap: 0; }
+  body.c3 .zf-grid > div { padding-block: 20px 14px; border-top: 1px solid var(--c3-line); }
+  body.c3 .zf-grid > :first-child { padding-block: 0 24px; border-top: 0; }
+  body.c3 .zf-grid > :first-child p { margin: 0; }
+  body.c3 .zf-grid > :first-child p + p { margin-top: 4px !important; }
+  body.c3 footer.zf h3 { margin: 0 0 6px; font-size: 11px; }
+  body.c3 .zf-grid > :nth-child(2) ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  body.c3 .zf-grid > :nth-child(3) { order: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 8px; }
+  body.c3 .zf-grid > :nth-child(3) h3 { margin: 0; }
+  body.c3 .zf-base { margin-top: 0; padding-top: 18px; flex-direction: column; gap: 4px; font-size: 12px; }
 }
 /* three price cards side by side down to 900px (a landscape tablet still fits them), then one column */
 @media (min-width: 901px) and (max-width: 1100px) {
