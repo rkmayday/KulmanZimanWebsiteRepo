@@ -1,0 +1,171 @@
+/* Ziman Sites, the pages in the /concept design (/concept-pricing, -about, -portfolio, -affiliates, -help, -legal, -ryder):
+   the shared layout, in the /concept language (navy ink #0a1433, accents #1d3a8f #2a4fc4, page grey #ddddde; Inter Tight,
+   Instrument Serif italic for the accent words, IBM Plex Mono labels). Loaded AFTER zs-draft.css + zs-c3.css + zs-c3.phone.css
+   (the shared nav, drawer, settings, popup, loader and footer keep exactly their /concept look) and BEFORE the page's own
+   assets/c3p/<key>.css. Everything is scoped to body.c3p / .c3p-*.
+   - <html class="c3-root c3p-root"> + <body class="c3 c3p c3p-light"> (grey page) or "c3 c3p c3p-dark" (navy/black page);
+     the page colour lives on <html> (--c3p-bg), the body is transparent so the fixed background canvas (z-index -1) shows;
+   - house rules: no backdrop-filter anywhere on these pages (it re-blurs the moving canvas every frame), no mix-blend-mode,
+     every hover/scroll state change eases (.25-.5s), phones get the calm version. */
+
+/* ---------- page colour, canvas ---------- */
+html.c3p-root { background: var(--c3p-bg, #ddddde); }
+html.c3p-dark-root { --c3p-bg: #050a1c; }   /* a page sets its own: html.c3p-root { --c3p-bg: #0a1433; } in assets/c3p/<key>.css */
+body.c3.c3p { background: transparent; overflow-x: clip; }
+.c3p-bg { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; display: block; }
+html.c3p-nogl .c3p-bg { display: none; }
+/* without WebGL the page's own CSS fallback shows: each page styles html.c3p-nogl .c3p-fallback (a fixed layer like the canvas) */
+.c3p-fallback { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+html.c3p-nogl .c3p-fallback { display: block; }
+body.c3p *, body.c3p *::before, body.c3p *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ---------- tokens: light (default) and dark. The dark ones only apply inside the page itself (main) and the menu bar;
+   the drawer, settings panel, popup and footer stay their light /concept selves ---------- */
+body.c3p {
+  --c3p-ink: #0a1433; --c3p-ink2: rgba(18, 35, 90, .76); --c3p-lab: rgba(18, 35, 90, .7);
+  --c3p-line: rgba(10, 20, 51, .12); --c3p-line2: rgba(10, 20, 51, .2);
+  --c3p-card: #ffffff; --c3p-card-line: rgba(10, 20, 51, .08); --c3p-acc: #2a4fc4; --c3p-deep: #1d3a8f;
+  --c3p-shadow: 0 1px 2px rgba(10, 20, 51, .06), 0 24px 48px -28px rgba(10, 20, 51, .28);
+  --c3p-navh: 72px;
+  --c3p-w: 1240px;      /* the content column (same as /concept's) */
+  --c3p-text: 720px;    /* a reading column (legal, help answers) */
+  --c3p-ease: cubic-bezier(.2, .8, .2, 1);
+}
+body.c3p-dark .c3p-main, body.c3p-dark .c3p-dk {
+  --c3-ink: #ffffff; --c3-ink2: rgba(232, 236, 245, .78); --c3-lab: rgba(200, 212, 245, .72); --c3-line: rgba(223, 230, 245, .12); --c3-line2: rgba(223, 230, 245, .22);
+  --c3p-ink: #ffffff; --c3p-ink2: rgba(232, 236, 245, .78); --c3p-lab: rgba(200, 212, 245, .72);
+  --c3p-line: rgba(223, 230, 245, .12); --c3p-line2: rgba(223, 230, 245, .22);
+  --c3p-card: rgba(10, 20, 51, .92); --c3p-card-line: rgba(223, 230, 245, .10);
+  --c3p-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8);
+  color: var(--c3p-ink2);
+}
+/* a light island inside a dark page (e.g. the white price cards): the /concept tokens again */
+body.c3p .c3p-lt {
+  --c3-ink: #0a1433; --c3-ink2: rgba(18, 35, 90, .76); --c3-lab: rgba(18, 35, 90, .7); --c3-line: rgba(10, 20, 51, .12); --c3-line2: rgba(10, 20, 51, .2);
+  --c3p-ink: #0a1433; --c3p-ink2: rgba(18, 35, 90, .76); --c3p-lab: rgba(18, 35, 90, .7); --c3p-line: rgba(10, 20, 51, .12); --c3p-line2: rgba(10, 20, 51, .2);
+  --c3p-card: #ffffff; --c3p-card-line: rgba(10, 20, 51, .08); --c3p-shadow: 0 1px 2px rgba(10, 20, 51, .06), 0 24px 48px -28px rgba(10, 20, 51, .28);
+  color: var(--c3p-ink2);
+}
+body.c3p-dark ::selection { background: rgba(42, 79, 196, .55); color: #fff; }
+
+/* ---------- menu bar: no blur over the moving background, a calm tinted bar instead ---------- */
+body.c3p .nav::before { -webkit-mask-image: none; mask-image: none; background: linear-gradient(rgba(221, 221, 222, .96) 0, rgba(221, 221, 222, .96) 64%, rgba(221, 221, 222, 0) 100%); }
+html.c3-root body.c3p.menu-open .nav.nav { transition: background-color .3s; }
+body.c3p.menu-open .nav::before { transition: opacity .3s; }
+body.c3p .nav ul a { transition: color .3s; }
+body.c3p .nav .brand, body.c3p .zf-brand { transition: opacity .25s, background-color .3s; }
+body.c3p .nav .btn.top-cta { transition: background-color .3s, color .3s, box-shadow .35s; }
+body.c3p .gear, body.c3p .burger { transition: background-color .3s, color .3s; }
+/* dark pages: white words on the bar (until the light phone menu opens under it) */
+body.c3p-dark .nav::before { background: linear-gradient(rgba(5, 10, 28, .94) 0, rgba(5, 10, 28, .94) 64%, rgba(5, 10, 28, 0) 100%); }
+body.c3p-dark:not(.menu-open) .nav { color: #fff; }
+body.c3p-dark:not(.menu-open) .nav .brand { background-color: #fff; }
+body.c3p-dark:not(.menu-open) .nav ul a { color: rgba(232, 236, 245, .72); }
+body.c3p-dark:not(.menu-open) .nav ul a[aria-current=page] { color: #fff; }
+body.c3p-dark:not(.menu-open) .nav .btn.top-cta { background: #fff; color: #0a1433; }
+body.c3p-dark:not(.menu-open) .nav .gear, body.c3p-dark:not(.menu-open) .nav .burger {
+  color: #fff; background: rgba(255, 255, 255, .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='none' stroke='%23ffffff' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+@media (hover: hover) {
+  body.c3p-dark:not(.menu-open) .nav ul a:hover { color: #fff; }
+  body.c3p-dark:not(.menu-open) .nav .btn.top-cta:hover { background: #e8ecf5; color: #0a1433; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .7); }
+  body.c3p-dark:not(.menu-open) .nav .gear:hover, body.c3p-dark:not(.menu-open) .nav .burger:hover { background-color: rgba(255, 255, 255, .16); }
+}
+
+/* ---------- type ---------- */
+.c3p-main { position: relative; }
+.c3p-main em, .c3p-em { font-family: var(--c3-serif); font-style: italic; font-weight: 400; }
+.c3p-main h1 em, .c3p-main h2 em, .c3p-main h3 em { font-size: 1.08em; line-height: 0; }
+.c3p-lab { margin: 0; font-family: var(--c3-mono); font-weight: 500; font-size: 12px; line-height: 1.35; letter-spacing: .08em !important; text-transform: uppercase; color: var(--c3p-lab); }
+.c3p-h1 { margin: 0; font-weight: 400; color: var(--c3p-ink); font-size: clamp(44px, 6.4vw, 104px); line-height: 1.02; text-wrap: balance; }
+.c3p-h2 { margin: 0; font-weight: 400; color: var(--c3p-ink); font-size: clamp(32px, 3.4vw, 52px); line-height: 1.1; text-wrap: balance; }
+.c3p-h3 { margin: 0; font-weight: 500; color: var(--c3p-ink); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.25; }
+.c3p-lede { margin: 0; max-width: 46ch; color: var(--c3p-ink2); font-size: clamp(18px, 1.45vw, 22px); line-height: 1.42; text-wrap: pretty; }
+.c3p-main p { text-wrap: pretty; }
+.c3p-prose { max-width: var(--c3p-text); color: var(--c3p-ink2); font-size: 17px; line-height: 1.62; }
+.c3p-prose h2, .c3p-prose h3 { color: var(--c3p-ink); font-weight: 500; line-height: 1.25; }
+.c3p-prose h2 { font-size: 26px; margin: 2.2em 0 .6em; } .c3p-prose h3 { font-size: 19px; margin: 1.8em 0 .5em; }
+.c3p-prose a, .c3p-a { color: var(--c3p-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--c3p-line2); transition: color .25s, text-decoration-color .25s; }
+@media (hover: hover) { .c3p-prose a:hover, .c3p-a:hover { color: var(--c3p-acc); text-decoration-color: currentColor; } }
+body.c3p-dark .c3p-main .c3p-prose a:hover, body.c3p-dark .c3p-main .c3p-a:hover { color: #fff; }
+
+/* ---------- layout: page hero, sections, content widths ---------- */
+.c3p-wrap { width: min(var(--c3p-w), 100%); margin-inline: auto; padding-inline: max(var(--c3-gut), env(safe-area-inset-left)) max(var(--c3-gut), env(safe-area-inset-right)); }
+.c3p-narrow { max-width: 880px; margin-inline: auto; }
+.c3p-reading { max-width: var(--c3p-text); margin-inline: auto; }
+.c3p-hero { position: relative; min-height: 78vh; min-height: 78svh; display: grid; align-content: end; gap: 22px; padding-block: calc(var(--c3p-navh) + clamp(48px, 10vh, 120px)) clamp(56px, 9vh, 110px); }
+.c3p-hero .c3p-lede { margin-top: 6px; }
+.c3p-hero-c { justify-items: center; text-align: center; align-content: center; }
+.c3p-hero-c .c3p-lede { margin-inline: auto; }
+.c3p-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 10px; }
+.c3p-sec { position: relative; padding-block: clamp(64px, 11vh, 140px); scroll-margin-top: calc(var(--c3p-navh) + 12px); }
+.c3p-sec + .c3p-sec { padding-top: 0; }
+.c3p-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vh, 56px); }
+.c3p-head-c { justify-items: center; text-align: center; }
+.c3p-head-c .c3p-lede { margin-inline: auto; }
+.c3p-rule { height: 1px; border: 0; margin: 0; background: var(--c3p-line); }
+/* the last stretch of a dark page eases into the grey footer (a fixed gradient: nothing moves) */
+body.c3p-dark .c3p-main::after { content: ""; display: block; height: clamp(120px, 20vh, 220px); background: linear-gradient(rgba(221, 221, 222, 0), #ddddde); pointer-events: none; }
+body.c3p-dark.c3p-nofade .c3p-main::after { content: none; }
+body.c3p footer.zf { z-index: 2; }
+
+/* ---------- cards and grids ---------- */
+.c3p-grid { display: grid; gap: clamp(14px, 1.6vw, 22px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.c3p-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.c3p-card {
+  position: relative; display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.4vw, 32px); border-radius: 22px;
+  background: var(--c3p-card); color: var(--c3p-ink2); box-shadow: 0 0 0 1px var(--c3p-card-line), var(--c3p-shadow);
+  transition: transform .45s var(--c3p-ease), box-shadow .45s var(--c3p-ease);
+}
+.c3p-card h3 { margin: 0; color: var(--c3p-ink); font-weight: 500; font-size: 19px; line-height: 1.25; }
+.c3p-card p { margin: 0; }
+a.c3p-card { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .c3p-card.c3p-lift:hover, a.c3p-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--c3p-line2), var(--c3p-shadow); }
+}
+.c3p-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; border-radius: 999px; font: 500 12px/1 var(--c3-mono); letter-spacing: .06em !important; text-transform: uppercase; color: var(--c3p-ink); box-shadow: inset 0 0 0 1px var(--c3p-line2); }
+.c3p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.c3p-list li { position: relative; padding-left: 20px; }
+.c3p-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 1px; background: var(--c3p-acc); }
+
+/* ---------- buttons: .c3-btn / .c3-btn-lg / .c3-link from /concept; on dark pages they turn white ---------- */
+body.c3p .c3-btn { min-height: 48px; }
+body.c3p-dark .c3p-main .c3-btn:not(.c3p-lt .c3-btn) { background: #fff; color: #0a1433; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .8); }
+body.c3p-dark .c3p-main .c3-link:not(.c3p-lt .c3-link) { color: #fff; text-decoration-color: rgba(255, 255, 255, .4); }
+.c3p-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; color: var(--c3p-ink); font: 500 15px/1 var(--c3-sans); text-decoration: none; box-shadow: inset 0 0 0 1px var(--c3p-line2); transition: box-shadow .3s, background-color .3s, color .3s; }
+@media (hover: hover) {
+  body.c3p-dark .c3p-main .c3-btn:not(.c3p-lt .c3-btn):hover { background: #e8ecf5; color: #0a1433; }
+  body.c3p-dark .c3p-main .c3-link:not(.c3p-lt .c3-link):hover { color: #fff; text-decoration-color: #fff; }
+  .c3p-ghost:hover { box-shadow: inset 0 0 0 1px var(--c3p-ink); }
+}
+
+/* ---------- reveal: add class "rv c3p-rv" (zs-draft-page.js adds "in" when 25% is on screen; reduced motion: shown) ---------- */
+body.c3p .c3p-rv.rv { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--c3p-ease), transform .9s var(--c3p-ease); transition-delay: var(--dl, 0s); }
+body.c3p .c3p-rv.rv.in { opacity: 1; transform: none; }
+
+/* ---------- forms (the About brief, Affiliates sign-up, Help search) ---------- */
+.c3p-field { display: grid; gap: 8px; font: 500 13px/1.3 var(--c3-sans); color: var(--c3p-ink); }
+.c3p-input { width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 14px; font: 400 16px/1.4 var(--c3-sans); color: #0a1433; background: #fff; box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .14); transition: box-shadow .25s; }
+.c3p-input::placeholder { color: rgba(18, 35, 90, .45); }
+.c3p-input:focus { outline: none; box-shadow: inset 0 0 0 2px #2a4fc4; }
+
+/* ---------- phones (max-width 767px) and touch: the calm version. Bigger gaps, no hover lifts, 44px targets,
+   nothing sideways ---------- */
+@media (max-width: 767px) {
+  body.c3p { --c3p-navh: 64px; }
+  .c3p-hero { min-height: 0; padding-block: calc(var(--c3p-navh) + 56px) 56px; gap: 18px; }
+  .c3p-h1 { font-size: clamp(38px, 11vw, 56px); line-height: 1.04; }
+  .c3p-h2 { font-size: clamp(28px, 8vw, 38px); }
+  .c3p-lede { font-size: 18px; }
+  .c3p-sec { padding-block: 64px; }
+  .c3p-card { border-radius: 18px; }
+  .c3p-main h1 em, .c3p-main h2 em { white-space: normal; }
+}
+@media (hover: none), (pointer: coarse) {
+  .c3p-card, a.c3p-card { transition: none; }
+  .c3p-main a, .c3p-main button { min-height: 44px; }   /* (no effect on links inside running text: those are inline) */
+}
+@media (prefers-reduced-motion: reduce) {
+  body.c3p .c3p-rv.rv { opacity: 1; transform: none; transition: none; }
+  .c3p-card { transition: none; }
+}

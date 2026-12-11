@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="c3-root c3p-root c3p-dark-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ziman Sites | Example</title>
+<meta name="description" content="How a page in the /concept design is put together.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a1c">
+<!-- THE EXAMPLE PAGE for the pages in the /concept design (never built into the site: `make-c3pages.py _example` builds it
+     on purpose, for a test; a plain `make-c3pages.py` deletes src/samples/zs-c3-_example.html again).
+     A real page: copy this file to c3pages/<key>.html (key = pricing, about, portfolio, affiliates, help, legal or ryder),
+     move the <style> into assets/c3p/<key>.css and the scripts into assets/c3p/<key>.js (the shader as a string there, or
+     keep it in a <script type="x-shader/x-fragment">), and keep every word, price, link and form of the live page
+     (src/samples/zs-<live>.html). Light pages: html class "c3-root c3p-root", body "c3 c3p c3p-light", theme-color #ddddde. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.phone.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/c3p.css">
+<style>
+/* (a real page: assets/c3p/<key>.css) */
+html.c3p-root { --c3p-bg: #050a1c; }
+html.c3p-nogl .c3p-fallback { background: radial-gradient(60% 50% at 30% 25%, rgba(42, 79, 196, .35), transparent 70%), linear-gradient(#050a1c, #0a1433); }
+.ex-demo .c3p-card { min-height: 180px; }
+</style>
+</head>
+<body class="c3 c3p c3p-dark">
+[[LOADER]]
+[[NAV]]
+[[DRAWER]]
+[[SETTINGS]]
+[[POPUP]]
+<div class="c3p-fallback" aria-hidden="true"></div>
+<main class="c3-main c3p-main">
+
+<section class="c3p-hero c3p-wrap" aria-labelledby="ex-h">
+ <p class="c3p-lab">Example · shared setup</p>
+ <h1 class="c3p-h1" id="ex-h">A page in the <em>concept</em> design.</h1>
+ <p class="c3p-lede">One fixed background shader behind the words, the same menu, popup and footer as /concept, and a calm phone version.</p>
+ <div class="c3p-acts"><a class="c3-btn" href="{{S:zs-pricing}}" data-start>Get started</a><a class="c3-link" href="{{S:zs-about}}#contact">Send us a short brief</a></div>
+</section>
+
+<section class="c3p-sec c3p-wrap ex-demo" aria-labelledby="ex-cards">
+ <div class="c3p-head">
+  <p class="c3p-lab">Cards</p>
+  <h2 class="c3p-h2" id="ex-cards">Hover a card, the <em>light</em> follows.</h2>
+ </div>
+ <div class="c3p-grid">
+  <article class="c3p-card c3p-lift rv c3p-rv" data-glow><h3>One canvas</h3><p>assets/c3p/bg.js draws the page's shader into one fixed canvas.</p></article>
+  <article class="c3p-card c3p-lift rv c3p-rv" style="--dl:.06s" data-glow><h3>Calm on phones</h3><p>Lower pixel ratio, 30 frames a second, no hover effects.</p></article>
+  <article class="c3p-card c3p-lift rv c3p-rv" style="--dl:.12s" data-glow><h3>Still when asked</h3><p>Reduced motion draws one frame and stops.</p></article>
+ </div>
+</section>
+
+<section class="c3p-sec c3p-wrap" aria-labelledby="ex-pk">
+ <div class="c3p-head c3p-head-c">
+  <p class="c3p-lab">Packages · from the live home</p>
+  <h2 class="c3p-h2" id="ex-pk">The real prices and <em>review.</em></h2>
+ </div>
+ <div class="c3p-lt">
+  <div class="c3-pks">
+[[TIERS]]
+  </div>
+  <div class="c3-guar">[[GUAR]]</div>
+  <div class="c3-rv">
+[[REVIEWS]]
+  </div>
+ </div>
+</section>
+
+</main>
+[[FOOTER]]
+<script type="x-shader/x-fragment" id="ex-frag">
+// built in (declared by bg.js): u_res u_time u_dpr u_pointer u_hover u_scroll u_scrollV u_prog, varying v_uv
+#include <c3p-noise>
+uniform float u_glow;   // this page's own uniform, eased in onFrame
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float asp = u_res.x / u_res.y;
+  vec2 p = vec2(uv.x * asp, uv.y);
+  float n = c3_fbm3(p * 2.2 + vec2(0., u_scroll * .0006) + u_time * .03);
+  vec3 col = mix(vec3(.020, .039, .110), vec3(.039, .078, .200), n);       // #050a1c -> #0a1433
+  vec2 m = vec2(u_pointer.x * asp, u_pointer.y);
+  col += vec3(.165, .310, .769) * exp(-dot(p - m, p - m) * 6.) * u_hover * .3 * u_glow;   // #2a4fc4 glow at the pointer
+  col += c3_grain(gl_FragCoord.xy, u_time) * .02;
+  gl_FragColor = vec4(col, 1.);
+}
+</script>
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script src="{{ASSETS}}zs-draft-page.js" defer></script>
+<script src="{{ASSETS}}zs-c3.phone.js" defer></script>
+<script src="{{ASSETS}}c3p/bg.js" defer></script>
+<script>
+/* (a real page: assets/c3p/<key>.js, loaded with defer after bg.js) */
+addEventListener('DOMContentLoaded', () => {
+  let glow = 1, glowT = 1;
+  const bg = C3BG.start({
+    frag: '#ex-frag',
+    uniforms: { u_glow: 1 },
+    dprCap: 2, phoneDprCap: 1.25, phoneFps: 30, fadeMs: 600,
+    onFrame(s) {                       // s: t dt w h dpr phone reduced scroll scrollV prog pointer hover frame first
+      glow += (glowT - glow) * (1 - Math.exp(-s.dt / .35));
+      bg.uniforms.u_glow = glow;
+      return Math.abs(glowT - glow) > .001;   // "keep drawing" (matters with onDemand or reduced motion)
+    }
+  });
+  if (C3BG.fine) document.querySelectorAll('[data-glow]').forEach(c => {
+    c.addEventListener('pointerenter', () => { glowT = 2.2; bg.invalidate(); });
+    c.addEventListener('pointerleave', () => { glowT = 1; bg.invalidate(); });
+  });
+});
+</script>
+</body>
+</html>
