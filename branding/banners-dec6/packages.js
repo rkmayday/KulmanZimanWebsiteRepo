@@ -15,6 +15,9 @@ const uri = f => { const k = f.replace(/-960$/, ''), a = path.join(R, 'branding/
 const LP = fs.readFileSync(path.join(R, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 const zs = (h, c) => `<svg viewBox="0 0 600 335" style="height:${h}px;width:auto;display:block"><path d="${LP}" fill="${c}"/></svg>`;
 const pill = h => `<span class="zpill" style="padding:${h * .52}px ${h * .68}px;border-radius:${h * 2}px">${zs(h, '#fff')}</span>`;
+// each package can have its own view of the DNA (Ryder Dec 11: "the premium and care package but with individual
+// backgrounds. the they should each have their own view or angle of the dna"), captured from the live hero/rise acts
+const png = f => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, f)).toString('base64');
 const DNA = 'data:image/png;base64,' + fs.readFileSync(path.join(R, 'branding/banners-dec10/helix-hd.png')).toString('base64');
 
 const P = [
@@ -22,9 +25,9 @@ const P = [
     tabs: ['Home'], shots: ['aurel'] },
   { slug: 'professional', n: '02', name: 'Professional', pages: '2–3 pages', price: 568, best: true, line: 'A home page, your services and a contact or booking page.',
     tabs: ['Home', 'Services', 'Contact'], shots: ['dew-theory', 'still', 'grain'] },
-  { slug: 'premium', n: '03', name: 'Premium', pages: '4–7 pages', price: 994, line: 'A full business site: services, about, gallery, pricing and more.',
+  { slug: 'premium', dna: { img: 'dna-premium.png', css: 'right:-40px;top:-170px;width:1150px;height:1150px;transform:rotate(-16deg)' }, n: '03', name: 'Premium', pages: '4–7 pages', price: 994, line: 'A full business site: services, about, gallery, pricing and more.',
     tabs: ['Home', 'Services', 'About', 'Gallery', 'Pricing', 'Contact', 'FAQ'], shots: ['solstice', 'casa-lumen', 'meridian', 'halden', 'ostra', 'ember-roast', 'joule'] },
-  { slug: 'care-plan', n: 'Add-on', name: 'Care Plan', pages: 'Monthly', tag: 'Optional add-on', price: 48, per: 'per month<br>cancel anytime', line: 'One change request every month, so your site never goes stale.',
+  { slug: 'care-plan', dna: { img: 'dna-care-plan.png', css: 'right:-330px;top:-380px;width:1400px;height:1400px' }, n: 'Add-on', name: 'Care Plan', pages: 'Monthly', tag: 'Optional add-on', price: 48, per: 'per month<br>cancel anytime', line: 'One change request every month, so your site never goes stale.',
     tabs: ['Home'], shots: ['ember-roast'], req: true },
 ];
 const REQ = `<div class="req"><div class="rq-h"><span class="rq-dot"></span>Change request<span class="rq-m">DEC</span></div>
@@ -88,7 +91,7 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 .rq-ok{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:19px;background:#1d3a8f;color:#f4f3ef;font-family:'IBM Plex Mono';font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 </style></head><body>
-<div class="dna"></div>
+<div class="dna"${p.dna ? ` style="background-image:url(${png(p.dna.img)});${p.dna.css}"` : ''}></div>
 <div class="copy">
   <div class="brand">${pill(18)}<i></i>${p.req ? p.n : 'Package ' + p.n}</div>
   <div class="name">${p.name}</div>
