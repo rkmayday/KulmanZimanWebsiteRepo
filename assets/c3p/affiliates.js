@@ -97,7 +97,7 @@ void main() {
     const G = { cr: [60, 150], node: [0, 0], total: [0, 0], earnTop: 1e9, copy: [0, 0, 0, 0], heroBot: 0 };
     const docRect = el => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.right, r.bottom + scrollY]; };
     const measure = () => {
-      if (node) { const r = docRect(node), rad = (r[2] - r[0]) / 2; G.node = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]; G.cr = [rad, rad + (C3BG.phone ? 34 : 84)]; }
+      if (node) { const r = docRect(node), rad = (r[2] - r[0]) / 2; G.node = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]; G.cr = [rad, rad + (C3BG.phone ? 30 : 84)]; }
       if (total) { const r = docRect(total); G.total = [r[0] + Math.min(r[2] - r[0], 260) / 2, (r[1] + r[3]) / 2]; }
       if (earn) G.earnTop = docRect(earn)[1];
       if (copy) G.copy = docRect(copy);
