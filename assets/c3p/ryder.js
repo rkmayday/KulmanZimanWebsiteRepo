@@ -67,8 +67,9 @@ float guard(vec2 f) {
     vec4 r = u_g[i];
     vec2 c = (r.xy + r.zw) * .5, h = (r.zw - r.xy) * .5 + 150.;
     vec2 q = min(abs(f - c) / max(h, vec2(1.)), vec2(2.));
-    float d = pow(q.x * q.x * q.x + q.y * q.y * q.y + 1e-6, 1. / 3.);
-    g = max(g, 1. - smoothstep(.62, 1., d));
+    float s3 = q.x * q.x * q.x + q.y * q.y * q.y + 1e-6;
+    if (s3 >= 1.) continue;   // d >= 1: this guard adds nothing here (same result, skips the pow)
+    g = max(g, 1. - smoothstep(.62, 1., pow(s3, 1. / 3.)));
   }
   return g;
 }
@@ -131,9 +132,10 @@ void main() {
     // the rim, with a chromatic fringe; brighter where the sun's limb is nearer (an offset moon thickens one side)
     float sunlit = exp(-max(ds + 1.5, 0.) / (w * 3.));
     float x = dm;
-    vec3 rim = BLUE * exp(-pow((x + w * .9) / (w * .8), 2.)) * 1.15
-             + vec3(1.) * exp(-pow(x / (w * .55), 2.))
-             + PALE * exp(-pow((x - w * 1.25) / (w * 1.05), 2.)) * .7;
+    float t1 = (x + w * .9) / (w * .8), t2 = x / (w * .55), t3 = (x - w * 1.25) / (w * 1.05);   // squared by hand: pow(neg, 2.) is undefined in GLSL
+    vec3 rim = BLUE * exp(-t1 * t1) * 1.15
+             + vec3(1.) * exp(-t2 * t2)
+             + PALE * exp(-t3 * t3) * .7;
     rim *= u_rim * sunlit;
     // the uncovered sliver of the sun when the moon is off centre: white at the moon's edge, ice then blue toward the limb
     vec3 slc = mix(vec3(1.), mix(PALE, BLUE, .45), smoothstep(1.5, 10., x));
