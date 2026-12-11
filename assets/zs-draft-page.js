@@ -2,8 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let navEl = null;   // (looked up once, not on every scroll event)
-  addEventListener('scroll', () => { if (!navEl || !navEl.isConnected) navEl = $('.nav'); if (navEl) navEl.classList.toggle('stuck', scrollY > 20); }, { passive: true });
+  addEventListener('scroll', () => $('.nav').classList.toggle('stuck', scrollY > 20), { passive: true });
   // ---------- menu on small screens ----------
   const burger = $('.burger');
   burger && burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', String(o)); });
@@ -23,14 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (fineP) {
     let x = 0, y = 0, toneAt = 0, toneT = 0, dk = null, rnd = false;
     // over a round button (settings, menu, close...) the cursor stays a small dot, no ring: a second ring off-centre around a centred icon looked wrong (Ryder, Dec 9)
-    // (the answer is kept per element until the window is resized: content sliding under a still pointer while the page
-    // scrolls fires pointerover all the time, and measuring there forced a layout in the middle of the scroll)
-    let roundK = new WeakMap();
-    const round = el => { if (!el) return null; if (roundK.has(el)) return roundK.get(el) ? el : null;
-      const r = el.getBoundingClientRect(); let ok = false;
-      if (!(r.width > 72 || Math.abs(r.width - r.height) > 2)) ok = (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) >= r.width / 2 - 1;
-      if (r.width) roundK.set(el, ok); return ok ? el : null; };   // (a size of 0, e.g. mid scale-in, is not kept)
-    addEventListener('resize', () => { roundK = new WeakMap(); }); addEventListener('zs:remeasure', () => { roundK = new WeakMap(); });
+    const round = el => { if (!el) return null; const r = el.getBoundingClientRect(); if (r.width > 72 || Math.abs(r.width - r.height) > 2) return null; const br = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return br >= r.width / 2 - 1 ? el : null; };
     const lum = c => { const m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return null; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
     // the background under the pointer, looked up at most every 90 ms (and after a scroll); the class only changes when it flips
     const tone = () => { toneT = 0; toneAt = performance.now();
@@ -39,10 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (L === null) L = lum(getComputedStyle(document.body).backgroundColor) ?? 0;
       const v = L > .5; if (v !== dk) { dk = v; html.classList.toggle('zc-dk', v); } };
     dk = (lum(getComputedStyle(document.body).backgroundColor) ?? 0) > .5; html.classList.toggle('zc-dk', dk);   // the page's own background until the pointer moves
-    // (it runs just after the next frame is drawn, when the layout is already up to date, so elementFromPoint never forces
-    // a layout in the middle of a scroll frame)
-    const toneSoon = () => { if (toneT) return; const w = Math.max(0, 90 - (performance.now() - toneAt));
-      toneT = setTimeout(() => requestAnimationFrame(() => setTimeout(tone, 0)), w); };
+    const toneSoon = () => { if (toneT) return; const w = 90 - (performance.now() - toneAt); if (w <= 0) tone(); else toneT = setTimeout(tone, w); };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !set.cursor) return; x = e.clientX; y = e.clientY; toneSoon(); }, { passive: true });
     addEventListener('scroll', () => { if (set.cursor) toneSoon(); }, { passive: true });
     const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';

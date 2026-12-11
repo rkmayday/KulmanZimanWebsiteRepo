@@ -353,7 +353,12 @@ const findCuts = async (layerSel) => {
         const LAYER = '[role=dialog], dialog, .setp, #order-modal, .pm, [aria-modal=true]';
         for (const where of ['page', '[data-start]', '.gear']) {
           if (where !== 'page') { const opener = p3.locator(where).filter({ visible: true }).first(); if (!(await opener.count())) continue;
-            try { await opener.click({ timeout: 8000 }); } catch (e) { if (process.env.UICK_DEBUG) console.log(`    cut check: could not open ${where}`); continue; } await p3.waitForTimeout(1200); }
+            const url0 = p3.url();
+            try { await opener.click({ timeout: 4000 }); } catch (e) { try { await opener.evaluate(e => e.click()); } catch (e2) {} }   // covered on a phone: click it from the page
+            await p3.waitForTimeout(1200);
+            if (p3.url() !== url0) { await p3.goBack().catch(() => {}); continue; }
+            if (!(await p3.evaluate(L => [...document.querySelectorAll(L)].some(e => e.checkVisibility && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })), LAYER))) {
+              if (process.env.UICK_DEBUG) console.log(`    cut check: ${where} did not open`); continue; } }
           const lbl = where === 'page' ? '' : (where === '.gear' ? ' (settings)' : ' (popup)');
           const res = await p3.evaluate(`(${findCuts.toString()})(${where === 'page' ? 'null' : JSON.stringify(LAYER)})`);
           nLetters += res.n; if (process.env.UICK_DEBUG) console.log(`    cut check ${where}: ${res.n} letter(s)`);
