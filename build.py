@@ -544,6 +544,7 @@ def with_order(html, base):
 # The new home (samples/zs-home, Dec 2): "preview" = the Claude preview opens on it, linked to every page; "live" = it is
 # the home page on zimansites.com too (set this when Ryder says publish); "off" = not used.
 NEW_HOME = "live"
+GO_LIVE = "--go-live" in sys.argv   # the /concept design on the real addresses (Ryder's go)
 # The Claude preview's main page is a frame holder that shows every page inside it, so moving between pages stays in
 # Claude (it opens links on its main page outside Claude). False = the old way: the home itself is the main page.
 PREVIEW_SHELL = True
@@ -670,6 +671,30 @@ def build(preview=False, theme="royal", out=None):
                 html = re.sub(r'<meta name="robots"[^>]*>\n?', "", html).replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
             (out_dir / f"concept-{k}.html").write_text(with_order(html, "/"))
             print(f"live concept-{k} <- zs-c3-{k}")
+        # GO LIVE (build.py --go-live): the /concept pages take over the real addresses (/, /products, /about, /portfolio,
+        # /affiliates, /help, /legal, /ryderziman) with each page's real search title, description, link preview and structured
+        # data, no noindex, and every link between them on the real address. /concept* then 301 to these (whop-site/server/index.js).
+        if GO_LIVE and up.exists():
+            addr = {"concept": "index", **{"concept-" + k: C3P[k] for k in c3have if k in C3P}}
+            def golinks(html):
+                html = re.sub(r'href="/concept-([\w-]+)(?=[#"?])', lambda mm: 'href="/' + C3P.get(mm.group(1), "concept-" + mm.group(1)), html)
+                return re.sub(r'href="/concept(?=[#"?])', 'href="/', html)
+            for name, live in addr.items():
+                m = re.match(r"---\n(.*?)\n---\n", (SRC / "pages" / f"{live}.html").read_text(), re.S)
+                meta = dict(line.split(": ", 1) for line in m.group(1).splitlines())
+                ht = head_tags(meta)
+                html = golinks((out_dir / f"{name}.html").read_text())
+                own_ld = '<script type="application/ld+json">' in html.split("</head>", 1)[0]   # Ryder page: keep its own (newer) ProfilePage, no duplicate
+                seo = ht[:ht.index('<link rel="icon"')] + ("" if own_ld else re.search(r'<script type="application/ld\+json">.*?</script>\n', ht, re.S).group(0))
+                html = re.sub(r"<title>.*?</title>\n?", "", html, count=1, flags=re.S)
+                html = re.sub(r'<meta name="(description|robots)"[^>]*>\n?', "", html)
+                html = re.sub(r'<script>document\.title=.*?;', lambda _: "<script>document.title=" + json.dumps(meta["title"]).replace("</", "<\\/") + ";", html)
+                vp = re.search(r'<meta name="viewport"[^>]*>\n?', html)
+                html = html[:vp.end()] + seo + html[vp.end():] if vp else html.replace("<head>", "<head>" + seo, 1)
+                (out_dir / f"{live}.html").write_text(html)
+                if live == "products":
+                    (out_dir / "get-started.html").write_text(html)
+                print("GO LIVE", live, "<-", name)
     # the preview (the Claude artifact) shows the new site too: each built draft is copied onto its page at the root,
     # with links between pages, to the demos and to the assets rewritten for the root folder
     if preview:
