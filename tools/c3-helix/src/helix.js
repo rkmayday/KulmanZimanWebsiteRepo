@@ -138,6 +138,11 @@ export function start(X) {
   // buffer reads, so no sharp-edge notches where a blur meets an in-focus rung) and AgX (light enough for an iPhone 12
   // at 1.5 pixels per CSS pixel)
   const low = touch || innerWidth < 768;
+  // phones (Ryder, Dec 10: "at the top it's WAY too zoomed in... zoom it out more at the top and a little in the other
+  // parts"): the one-lens scene is cropped to a phone's width, so every helix looked huge. On a phone each act is drawn
+  // smaller: the hero at .45 of its size (with more turns, so it is just as long and its path stays the same), the rise
+  // at .8 and the ending's pieces at .85
+  const PH = innerWidth < 768, ZH = PH ? .45 : 1, ZR = PH ? .8 : 1, ZB = PH ? .85 : 1;
   if (X.cfg) Object.assign(CFG, X.cfg);
   const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
@@ -223,7 +228,7 @@ export function start(X) {
   let gHero, gRise, gBit;
   const mkGeo = () => {
     const base = shape();
-    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns }, KF.hero.shape || null, KF.hero.ext ? { ext: KF.hero.ext } : null, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
+    gHero = helixGeometry(Object.assign({}, base, G, { turns: KF.hero.turns / ZH }, KF.hero.shape || null, KF.hero.ext ? { ext: KF.hero.ext } : null, low ? { aoIn: CFG.lowHeroAoIn, aoFoot: CFG.lowHeroAoFoot } : null));
     gRise = helixGeometry(Object.assign({}, base, G, { turns: KF.rise.turns }, KF.rise.ext ? { ext: KF.rise.ext } : null));
     gBit = helixGeometry(Object.assign({}, base, KF.bitShape, { turns: KF.bitTurns, segTurn: low ? 56 : 96, segR: low ? 14 : 16, capSeg: low ? 4 : 6, rungLenSeg: low ? 2 : 3 }));
   };
@@ -394,11 +399,12 @@ export function start(X) {
     const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : (P.uM ? mix(curve(P.u, s), curve(P.uM, s), HN) : curve(P.u, s)) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
     H1.position.set(vx * v, vy * v, P.z || 0);   // z: how far in front of the axis plane it sits (vh, towards the camera)
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
-    H1.scale.setScalar(P.R);
+    const R = P.R * ZH;
+    H1.scale.setScalar(R);
     const inner = H1.userData.inner;
     // spinX: a last extra turn as it leaves (Garri's top-right end turns to lie level, pointing right, before it goes)
     inner.rotation.y = P.ph + t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN;
-    inner.position.y = uTop / (P.R * Math.cos(tl)) - gHero.userData.len / 2;
+    inner.position.y = uTop / (R * Math.cos(tl)) - gHero.userData.len / 2;
   }
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
   // the centre, its top leaning a little towards the camera, the same size all the way, a turn and a bit per act on top
@@ -407,7 +413,7 @@ export function start(X) {
   let HN = 0;   // how narrow the screen is (0: a computer, 1: a phone)
   function measurePoses() {
     const P = KF.rise;
-    RZ.R = touch && vw >= 768 ? Math.min(P.R, Math.min(vw * .4, vh * .2) / vh) : P.R;
+    RZ.R = (touch && vw >= 768 ? Math.min(P.R, Math.min(vw * .4, vh * .2) / vh) : P.R) * ZR;
     RZ.th = P.lean * DEG;
     const asp = vw / vh, A = KF.hero.act;
     HN = clamp((1.2 - asp) / .6, 0, 1);
@@ -428,8 +434,8 @@ export function start(X) {
   let FX = 0;
   const ET = { t: 1, b: -1 };   // (until measured: no limit)
   function layoutField() {
-    const R = KF.bitR, half = gBit.userData.len * R / 2;
-    FX = 0;
+    const R = KF.bitR * ZB, half = gBit.userData.len * R / 2;
+    FX = 0; FB.length = 0; FB.R = R;
     KF.field.forEach((f, i) => {
       const ang = f[2] * DEG, lean = f[3] * DEG;
       d4.set(Math.cos(ang) * Math.cos(lean), Math.sin(ang) * Math.cos(lean), Math.sin(lean));
@@ -440,22 +446,32 @@ export function start(X) {
       if (Math.abs(f[0]) < .1 && f[1] > 0) y = Math.max(y, ET.b + KF.fieldPad + reach);
       if (Math.abs(f[0]) < .1 && f[1] < 0) y = Math.min(y, ET.t - KF.fieldPad - reach);
       v4.set(f[0], -y, f[5]).addScaledVector(d4, half);
-      q4.setFromUnitVectors(UP, d4).multiply(q5.setFromAxisAngle(UP, f[4]));
-      bits.setMatrixAt(i, new Matrix4().compose(v4, q4, s4.setScalar(R)));
+      FB.push({ p: v4.clone(), d: d4.clone(), turn: f[4] });
       // how far this piece reaches above the top of the screen (vh): its outer end, plus the backbones around it
       FX = Math.max(FX, v4.y + Math.abs(d4.y) * half + R * 1.6 - .5);
     });
     bits.count = FIELD;
+    spinField(fieldT);
+  }
+  // the ending's pieces turn slowly about their own axes (Ryder, Dec 10: "the spinning dna at the bottom doesn't move,
+  // it's frozen"), neighbours the other way round; only their turn changes, never where they sit
+  const FB = [], FM = new Matrix4();
+  let fieldT = 0;
+  function spinField(tt) {
+    FB.forEach((b, i) => {
+      q4.setFromUnitVectors(UP, b.d).multiply(q5.setFromAxisAngle(UP, b.turn + (i % 2 ? -1 : 1) * tt * KF.idle));
+      bits.setMatrixAt(i, FM.compose(b.p, q4, s4.setScalar(FB.R)));
+    });
     bits.instanceMatrix.needsUpdate = true;
   }
   // ---------- focus and AO follow whatever is on screen (high tier) ----------
   // the AO radius is a share of the on-screen helix size, so the hero, the rise and the small pieces all shade alike;
   // the focus sits on the helix axis and the blur grows towards the camera
   function lensFor(heroOn, riseOn) {
-    const rad = heroOn ? KF.hero.R : riseOn ? RZ.R : KF.bitR, fz = CZ - (heroOn ? KF.hero.z || 0 : 0);   // focus on the helix axis
+    const rad = heroOn ? KF.hero.R * ZH : riseOn ? RZ.R : KF.bitR * ZB, fz = CZ - (heroOn ? KF.hero.z || 0 : 0);   // focus on the helix axis
     if (NB) {   // the low tier's near blur: the same focus, the blur weight from the view depth (the pieces stay sharp)
       U.nearF.value = fz - CFG.focusShift * rad; U.nearR.value = CFG.focusRange * rad;
-      U.nearK.value = CFG.dof && (heroOn || riseOn) ? CFG.lowNear : 0;
+      U.nearK.value = CFG.dof && (heroOn || riseOn) && !touch ? CFG.lowNear : 0;   // (phones: no near blur, Ryder Dec 10: "blurry in the front")
     }
     if (!composer) return;
     ao.configuration.aoRadius = (heroOn ? CFG.aoRHero : CFG.aoR) * rad;
@@ -471,15 +487,8 @@ export function start(X) {
     const fk = [vw, vh, ET.t.toFixed(4), ET.b.toFixed(4)].join();
     if (fk === fieldKey) return false;
     fieldKey = fk;
-    const H = vh + EP, F = vh + 2 * EP;
-    setSize(vw, H);
-    cam.fov = 2 * Math.atan(Math.tan(FOV * Math.PI / 360) * F / vh) * 360 / TAU; cam.aspect = vw / F;
-    cam.setViewOffset(vw, F, 0, 0, vw, H); cam.updateProjectionMatrix();
-    H1.visible = H2.visible = false; bits.visible = true; bits.position.y = 0;
-    lensFor(false, false);
-    if (ao) ao.configuration.intensity = CFG.aoI;
-    if (low) expose(CFG.lowExposure * CFG.lowFieldK); else { scene.environmentIntensity = CFG.envI; key.intensity = CFG.key; }
-    actLight('field');
+    const H = fieldSize();
+    fieldScene();
     draw(1 / 60);
     if (ecv.width !== cv.width || ecv.height !== cv.height) { ecv.width = cv.width; ecv.height = cv.height; } else ectx.clearRect(0, 0, ecv.width, ecv.height);
     ecv.style.height = H + 'px';
@@ -488,10 +497,40 @@ export function start(X) {
     let ok = false;
     try { ectx.drawImage(cv, 0, 0); ok = ectx.getImageData(0, ecv.height - 1, 1, 1).data[3] > 0; } catch (e) { ok = false; }
     if (!ok) { TE = false; D.documentElement.classList.remove('c3-endlive'); }
-    cam.clearViewOffset(); cam.fov = FOV; cam.aspect = vw / vh; cam.updateProjectionMatrix();
-    setSize(vw, vh);
+    unField();
     renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
     return true;
+  }
+  // the renderer and lens for the section's canvas: vh + EP tall, the same scale and centre (kept while the ending is near)
+  let fieldSized = false;
+  function fieldSize() {
+    const H = vh + EP, F = vh + 2 * EP;
+    if (!fieldSized) {
+      setSize(vw, H);
+      cam.fov = 2 * Math.atan(Math.tan(FOV * Math.PI / 360) * F / vh) * 360 / TAU; cam.aspect = vw / F;
+      cam.setViewOffset(vw, F, 0, 0, vw, H); cam.updateProjectionMatrix();
+      fieldSized = true;
+    }
+    return H;
+  }
+  function unField() {
+    if (!fieldSized) return; fieldSized = false;
+    cam.clearViewOffset(); cam.fov = FOV; cam.aspect = vw / vh; cam.updateProjectionMatrix();
+    setSize(vw, vh);
+  }
+  function fieldScene() {
+    H1.visible = H2.visible = false; bits.visible = true; bits.position.y = 0;
+    lensFor(false, false);
+    if (ao) ao.configuration.intensity = CFG.aoI;
+    if (low) expose(CFG.lowExposure * CFG.lowFieldK); else { scene.environmentIntensity = CFG.envI; key.intensity = CFG.key; }
+    actLight('field');
+  }
+  // touch: while the ending is near, the turning pieces are drawn every frame and copied into the section's canvas (the
+  // canvas still scrolls natively with its section, so nothing is positioned from the scroll: no shake)
+  function liveField(dt) {
+    fieldSize(); fieldScene(); spinField(fieldT); draw(dt);
+    ectx.drawImage(cv, 0, 0);
+    renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
   }
 
   // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
@@ -538,6 +577,10 @@ export function start(X) {
       qI = FORCE.q != null ? FORCE.q : -1; endOn = !!FORCE.f;
     }
     const heroOn = pH < 1, riseOn = qI > 0 && qI < 1;
+    // touch: the ending's own canvas, live while its section is within a screen of view (never with an act on screen)
+    const fieldNear = TE && !FORCE && !heroOn && !riseOn && y + M.vis > M.end.top - .3 * vh && y < M.end.top + M.end.h;
+    if (fieldNear || endOn) fieldT += dt;
+    if (fieldNear) liveField(dt); else if (fieldSized) unField();
     // the ending: still pieces that scroll in whole with their section, then stay put once it reaches the top
     if (endOn) bits.position.y = FORCE ? 0 : -Math.max(0, M.end.top - y) / vh;
     // ... and never show above their own section: a soft 160 px fade that starts 80 px above the section's top (a CSS
@@ -552,6 +595,7 @@ export function start(X) {
     if (on) {
       const g = GLIDE ? (glide0 < 0 ? 1 : Math.pow(1 - Math.min(1, (now - glide0) / 1200), 3)) : 0;
       if (heroOn) poseHero(pH * LACT, t, g);
+      if (endOn) spinField(fieldT);
       if (riseOn) poseRise(qI, t);
       lensFor(heroOn, riseOn);
       if (ao) ao.configuration.intensity = heroOn ? CFG.aoIHero : riseOn ? CFG.aoIRise : CFG.aoI;
@@ -569,7 +613,7 @@ export function start(X) {
     dirty = false;
     ready3d();   // the loader waits for this (after the very first frame)
     const moving = S.h !== tH || S.i !== tI;
-    if (!hold && (heroOn || riseOn || moving)) kick();   // the ending is still: it only redraws on scroll
+    if (!hold && (heroOn || riseOn || endOn || fieldNear || moving)) kick();   // (the ending's pieces turn too, Dec 10)
   }
   addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
   D.addEventListener('visibilitychange', () => { if (!D.hidden) { last = 0; kick(); } });

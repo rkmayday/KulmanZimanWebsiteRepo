@@ -25,7 +25,7 @@
   const mk = (tag, cls, htmlStr) => { const e = D.createElement(tag); if (cls) e.className = cls; if (htmlStr) e.innerHTML = htmlStr; return e; };
   const TAU = Math.PI * 2;
 
-  /* ---------------- the porcelain strand: a small 2D double helix (sprite beads, two-tone tubes, navy rungs) ---------------- */
+  /* ---------------- the strand: a navy hairline with square ticks (was a small 2D double helix until Dec 10) ---------------- */
   const sprite = (c0, c1, c2, c3) => {
     const c = D.createElement('canvas'), s = 64; c.width = c.height = s;
     const g = c.getContext('2d'), r = g.createRadialGradient(s * .36, s * .3, s * .03, s * .5, s * .5, s * .5);
@@ -52,50 +52,37 @@
       if (!W || !H) return;
       const key = (u0 | 0) + ':' + ph.toFixed(3) + ':' + (o.key ? o.key() : '');
       if (key === last) return; last = key;
-      const V = o.axis !== 'h', L = V ? H : W, C = (V ? W : H) / 2, A = o.amp, P = o.pitch, step = 4, SP = o.spread == null ? .7 : o.spread;
+      // Dec 10 (Ryder: "the dna isn't our site's theme, it's just the home page background"): no double helix here any
+      // more. The site's own marks instead: a navy hairline with small square ticks (the labels' blue square bullets);
+      // where it has "zipped" (z) the line turns solid navy and the ticks fill in blue. ph slides the ticks along.
+      const V = o.axis !== 'h', L = V ? H : W, C = (V ? W : H) / 2, P = o.pitch;
       const X = (u, v) => V ? C + v : u, Y = (u, v) => V ? u : C + v;
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      g.lineCap = 'round'; g.lineJoin = 'round';
-      const pb = new Path2D(), pf = new Path2D();    // back and front tube segments
-      const beadsB = [], beadsF = [];
-      for (let s = 0; s < 2; s++) {
-        const sg = s ? -1 : 1;
-        let pu = -1, pv = 0, pz = 0;
-        for (let u = -step; u <= L + step; u += step) {
-          const U = u0 + u, a = ph + U / P * TAU, z = zip ? zip(U) : 1, amp = A * (1 + SP * (1 - z));
-          const v = sg * amp * Math.sin(a), zz = sg * Math.cos(a);
-          if (pu > -1e8 && u > -step) { const p = (zz + pz) < 0 ? pb : pf; p.moveTo(X(pu, pv), Y(pu, pv)); p.lineTo(X(u, v), Y(u, v)); }
-          pu = u; pv = v; pz = zz;
-        }
+      g.lineCap = 'butt';
+      const zAt = U => zip ? zip(U) : 1;
+      // the hairline, then the solid part over it, in short runs so the zip can start and stop anywhere
+      g.strokeStyle = 'rgba(10, 20, 51, .2)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(0, 0), Y(0, 0)); g.lineTo(X(L, 0), Y(L, 0)); g.stroke();
+      const solid = new Path2D(); let run = -1;
+      for (let u = 0; u <= L + 2; u += 2) {
+        const on = u <= L && zAt(u0 + u) > .5;
+        if (on && run < 0) run = u;
+        if (!on && run >= 0) { solid.moveTo(X(run, 0), Y(run, 0)); solid.lineTo(X(u, 0), Y(u, 0)); run = -1; }
       }
-      // rungs: fixed to the strand (so they travel with the page), drawn half from each side as the zip closes
-      const R = o.rung, rr = new Path2D();
-      for (let U = Math.ceil(u0 / R) * R; U <= u0 + L; U += R) {
-        const u = U - u0, a = ph + U / P * TAU, z = zip ? zip(U) : 1, amp = A * (1 + SP * (1 - z));
-        const v = amp * Math.sin(a), zz = Math.cos(a);
-        (zz < 0 ? beadsB : beadsF).push(X(u, v), Y(u, v), zz);
-        (-zz < 0 ? beadsB : beadsF).push(X(u, -v), Y(u, -v), -zz);
-        if (z > .02 && Math.abs(v) > 1.2) {
-          const k = z * .5;   // each half reaches the middle at z = 1
-          rr.moveTo(X(u, v), Y(u, v)); rr.lineTo(X(u, v - 2 * v * k), Y(u, v - 2 * v * k));
-          rr.moveTo(X(u, -v), Y(u, -v)); rr.lineTo(X(u, -v + 2 * v * k), Y(u, -v + 2 * v * k));
-        }
+      g.strokeStyle = '#0a1433'; g.lineWidth = 1.6; g.stroke(solid);
+      // ticks: a small square every half pitch, sliding with ph; every other one a touch bigger
+      const T = P / 2, sh = ((ph / TAU) * P) % T;
+      for (let U = Math.floor((u0 - sh) / T) * T + sh; U <= u0 + L + T; U += T) {
+        const u = U - u0; if (u < -6 || u > L + 6) continue;
+        const big = Math.round((U - sh) / T) % 2 === 0, r = big ? 2.6 : 1.8, z = zAt(U), x = X(u, 0), y = Y(u, 0);
+        if (z > .5) { g.fillStyle = big ? '#2a4fc4' : '#0a1433'; g.fillRect(x - r, y - r, r * 2, r * 2); }
+        else { g.fillStyle = '#dcdde3'; g.fillRect(x - r, y - r, r * 2, r * 2); g.lineWidth = 1; g.strokeStyle = 'rgba(10, 20, 51, .32)'; g.strokeRect(x - r + .5, y - r + .5, r * 2 - 1, r * 2 - 1); }
       }
-      const T = o.tube, B = o.bead;
-      const beads = (arr, sh) => { for (let i = 0; i < arr.length; i += 3) { const r = B * (.86 + .14 * arr[i + 2]); g.drawImage(BEAD, arr[i] - r, arr[i + 1] - r, r * 2, r * 2); } };
-      g.strokeStyle = '#a3a9ba'; g.lineWidth = T * .86; g.stroke(pb);
-      g.strokeStyle = '#e6e8ee'; g.lineWidth = T * .5; g.stroke(pb);
-      beads(beadsB);
-      g.strokeStyle = 'rgba(10, 20, 51, .62)'; g.lineWidth = o.rw || 1.4; g.stroke(rr);
-      g.strokeStyle = '#7d869f'; g.lineWidth = T; g.stroke(pf);
-      g.strokeStyle = '#ffffff'; g.lineWidth = T * .6; g.stroke(pf);
-      beads(beadsF);
       if (marks) for (const m of marks) {
         const u = m.u - u0; if (u < -20 || u > L + 20) continue;
-        const x = X(u, 0), y = Y(u, 0), r = 7.5;
-        g.beginPath(); g.arc(x, y, r + 3, 0, TAU); g.fillStyle = 'rgba(221, 221, 222, .9)'; g.fill();
-        if (m.on) { g.drawImage(NODE, x - r, y - r, r * 2, r * 2); g.beginPath(); g.arc(x, y, 2.2, 0, TAU); g.fillStyle = '#fff'; g.fill(); }
-        else { g.beginPath(); g.arc(x, y, r - .75, 0, TAU); g.fillStyle = '#f4f5f8'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(10, 20, 51, .35)'; g.stroke(); }
+        const x = X(u, 0), y = Y(u, 0), r = 7;
+        g.fillStyle = 'rgba(221, 221, 222, .95)'; g.fillRect(x - r - 3, y - r - 3, (r + 3) * 2, (r + 3) * 2);
+        if (m.on) { g.fillStyle = '#0a1433'; g.fillRect(x - r, y - r, r * 2, r * 2); g.fillStyle = '#2a4fc4'; g.fillRect(x - 2.5, y - 2.5, 5, 5); }
+        else { g.fillStyle = '#f4f5f8'; g.fillRect(x - r, y - r, r * 2, r * 2); g.lineWidth = 1.5; g.strokeStyle = 'rgba(10, 20, 51, .35)'; g.strokeRect(x - r + .75, y - r + .75, r * 2 - 1.5, r * 2 - 1.5); }
       }
       // soft ends: the strand fades in and out at the canvas's ends
       if (o.fade) {
