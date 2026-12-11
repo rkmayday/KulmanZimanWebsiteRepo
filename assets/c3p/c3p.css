@@ -50,7 +50,7 @@ body.c3p .c3p-lt, body.c3p .zh-pk, body.c3p .rcard, body.c3p .c3-care {
 body.c3p-dark ::selection { background: rgba(42, 79, 196, .55); color: #fff; }
 
 /* ---------- menu bar: no blur over the moving background, a calm tinted bar instead ---------- */
-body.c3p .nav::before { -webkit-mask-image: none; mask-image: none; background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%); }
+body.c3p .nav::before { -webkit-mask-image: none; mask-image: none; }   /* (the fade below the bar: zs-c3.css) */
 html.c3-root body.c3p.menu-open .nav.nav { transition: background-color .3s; }
 body.c3p.menu-open .nav::before { transition: opacity .3s; }
 body.c3p .nav ul a { transition: color .3s, opacity .3s; }
@@ -58,7 +58,8 @@ body.c3p .nav .brand, body.c3p .zf-brand { transition: opacity .25s, background-
 body.c3p .nav .btn.top-cta { transition: background-color .3s, color .3s, box-shadow .35s; }
 body.c3p .gear, body.c3p .burger { transition: background-color .3s, color .3s; }
 /* dark pages: white words on the bar (until the light phone menu opens under it) */
-body.c3p-dark .nav::before { background: linear-gradient(rgba(5, 10, 28, .94) 0, rgba(5, 10, 28, .94) 64%, rgba(5, 10, 28, 0) 100%); }
+body.c3p-dark .nav.stuck { background: #060b1d; }   /* solid, so Safari's toolbar takes this colour instead of showing the page */
+body.c3p-dark .nav::before { background: linear-gradient(#060b1d 0, rgba(6, 11, 29, .82) 30%, rgba(6, 11, 29, .4) 65%, rgba(6, 11, 29, 0) 100%); }
 body.c3p-dark:not(.menu-open) .nav { color: #fff; }
 body.c3p-dark:not(.menu-open) .nav .brand { background-color: #fff; }
 body.c3p-dark:not(.menu-open) .nav ul a { color: rgba(232, 236, 245, .72); }

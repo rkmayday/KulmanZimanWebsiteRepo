@@ -239,10 +239,13 @@ body.c3 .nav { transition: background-color .3s; }
    of the window is softened, never cut by a hard line. No blur and no mask on any screen (Dec 11): a backdrop blur over
    the moving helix re-blurs it every frame, and the first time it appeared (the end of the opening) it was a one-off
    compositing hitch on a first visit. */
-body.c3 .nav.stuck { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* Dec 11 (Ryder: "with the bar you can kinda see ABOVE it, that cant happen"): Safari's see-through toolbar shows a blur
+   of the page unless the bar at the top has a SOLID background colour, which it then extends into the toolbar. So the bar
+   itself is solid page grey, and its soft fade hangs below it (::before, 40px) */
+body.c3 .nav.stuck { background: #ddddde; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 body.c3 .nav::before {
-  content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: linear-gradient(#ddddde 0, #ddddde 62%, rgba(221, 221, 222, .9) 76%, rgba(221, 221, 222, 0) 100%);
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 40px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(#ddddde 0, rgba(221, 221, 222, .82) 30%, rgba(221, 221, 222, .4) 65%, rgba(221, 221, 222, 0) 100%);
 }
 body.c3 .nav.stuck::before { opacity: 1; }
 /* during the opening (the hero is pinned, nothing scrolls under the menu) the bar stays fully clear over the helix, like Garri's.
