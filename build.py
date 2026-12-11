@@ -726,6 +726,15 @@ def build(preview=False, theme="royal", out=None):
     sys.path.insert(0, str(ROOT / "clients")); from credit import add_credit
     for f in list((out_dir / "preview").glob("*.html")) + [w for w in (out_dir / "work").glob("*.html") if w.stem != "sports-culture"]:   # Sports Culture was handed over before this rule
         f.write_text(add_credit(f.read_text()))
+    # "do not copy" (Ryder, Dec 11, after Joe): every client preview gets the copyright / no-license notice for people and AI
+    # tools plus a small visible label; our demos get the notice only (clients/protect.py)
+    from protect import protect
+    for f in (out_dir / "preview").glob("*.html"):
+        f.write_text(protect(f.read_text()))
+    for d in ("samples", "newsamples"):
+        for f in (out_dir / d).glob("*.html"):
+            if not f.stem.startswith("zs-"):   # zs-* are drafts of our own site's pages, not demos
+                f.write_text(protect(f.read_text(), visible=False, demo=True))
     # every demo (our own sample sites) gets a small "Portfolio" back button, bottom left, on computers and phones (Ryder, Dec 9)
     back = ('<a class="zs-back" href="/portfolio#every" aria-label="Back to the Ziman Sites portfolio">&larr; Portfolio</a>'
             '<style>.zs-back{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;'
