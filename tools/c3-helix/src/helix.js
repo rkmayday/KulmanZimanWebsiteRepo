@@ -143,6 +143,9 @@ export function start(X) {
   // smaller: the hero at .45 of its size (with more turns, so it is just as long and its path stays the same), the rise
   // at .8 and the ending's pieces at .85
   const PH = innerWidth < 768, ZH = PH ? .45 : 1, ZR = PH ? .8 : 1, ZB = PH ? .85 : 1, ZV = PH ? .4 : 1;  // ZV: a phone keeps the hero's drift across its axis small, so it stays crossing the screen instead of leaving by the top left
+  // how fast the helices turn (Ryder, Dec 11: "it SPINS too quick"): phones 80% slower, computers 35% slower (tablets as before).
+  // Scales every turn: the idle turn, the turn with the scroll, the hero's entrance glide and the ending's pieces
+  const SPINK = PH ? .2 : touch ? 1 : .65;
   if (X.cfg) Object.assign(CFG, X.cfg);
   const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
@@ -445,7 +448,7 @@ export function start(X) {
     H1.scale.setScalar(R);
     const inner = H1.userData.inner;
     // spinX: a last extra turn as it leaves (Garri's top-right end turns to lie level, pointing right, before it goes)
-    inner.rotation.y = P.ph + t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN;
+    inner.rotation.y = P.ph + SPINK * (t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN);
     inner.position.y = uTop / (R * Math.cos(tl)) - gHero.userData.len / 2;
   }
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
@@ -469,7 +472,7 @@ export function start(X) {
   function poseRise(q, t) {
     const P = KF.rise;
     H2.position.set(0, RZ.y0 + RZ.v * q, 0); H2.rotation.set(RZ.th, 0, 0); H2.scale.setScalar(RZ.R);
-    H2.userData.inner.rotation.y = P.ph + t * idle + TAU * P.spinAct * q; H2.userData.inner.position.y = 0;
+    H2.userData.inner.rotation.y = P.ph + SPINK * (t * idle + TAU * P.spinAct * q); H2.userData.inner.position.y = 0;
   }
   // Act 3, the ending: six still pieces fixed on the screen around the last call to action, their inner ends around an
   // empty middle and their outer ends running off the edges (a phone sees the middle of the same ring)
@@ -501,7 +504,7 @@ export function start(X) {
   let fieldT = 0;
   function spinField(tt) {
     FB.forEach((b, i) => {
-      q4.setFromUnitVectors(UP, b.d).multiply(q5.setFromAxisAngle(UP, b.turn + (i % 2 ? -1 : 1) * tt * KF.idle));
+      q4.setFromUnitVectors(UP, b.d).multiply(q5.setFromAxisAngle(UP, b.turn + (i % 2 ? -1 : 1) * tt * KF.idle * SPINK));
       bits.setMatrixAt(i, FM.compose(b.p, q4, s4.setScalar(FB.R)));
     });
     bits.instanceMatrix.needsUpdate = true;

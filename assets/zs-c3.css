@@ -84,7 +84,7 @@ html.c3-calm .c3-endf, html.zs-no3d .c3-endf { display: none; }
 html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
-.c3-hero { height: 200vh; }
+.c3-hero { height: 211vh; }   /* computers: the helix's act is 111vh of scroll (Ryder, Dec 11: "move 10% slower"; was 100vh) */
 .c3-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 /* without the live helix (reduced motion, no WebGL) there is nothing to play: the hero is one plain screen */
 html.c3-calm .c3-hero { height: auto; }
@@ -135,7 +135,8 @@ html.c3-calm .c3-pin { position: relative; }
    rise begins while "See all 21 demos" is still on screen, never after a blank screen of grey. Its line keeps its place
    on the page (the extra height is all top padding). Dec 10, 06:10, noted in FEEDBACK.md for the helix team. */
 @media (hover: hover) and (pointer: fine) {
-  html:not(.c3-calm):not(.zs-no3d) .c3-inter { margin-top: -20vh; padding-top: 24vh; min-height: 120vh; pointer-events: none; }
+  /* Dec 11 ("move 10% slower"): 144vh, was 120vh; the extra goes to the bottom padding so the line keeps its place */
+  html:not(.c3-calm):not(.zs-no3d) .c3-inter { margin-top: -20vh; padding-top: 24vh; padding-bottom: 34vh; min-height: 144vh; pointer-events: none; }
   html:not(.c3-calm):not(.zs-no3d) .c3-inter > * { pointer-events: auto; }
 }
 
@@ -412,9 +413,9 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 }
 @media (max-width: 767px) {
   body.c3 { font-size: 16px; }
-  /* phones (Ryder, Dec 11: "the DNA goes way too fast on mobile"): the helix gets twice the scroll to leave (was 170svh)
-     and the rise 40% more (the interlude was 110svh) */
-  .c3-hero { height: 240vh; height: 240svh; }
+  /* phones (Ryder, Dec 11: "make it move 20% slower"): the helix gets 25% more scroll to leave (88svh, was 70: the hero
+     was 170svh) and to rise (the interlude was 110svh) */
+  .c3-hero { height: 188vh; height: 188svh; }
   .c3-h1 { top: 41%; font-size: clamp(28px, 7.7vw, 36px); line-height: 1.14; width: calc(100vw - 40px); }
   .c3-br { display: inline; }
   .c3-foot { bottom: max(22px, env(safe-area-inset-bottom)); gap: 24px; }
@@ -434,7 +435,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-cap b { font-size: 18px; }
   .c3-more { margin-top: 30px; }
   .c3-work { scroll-margin-top: 64px; }
-  .c3-inter { min-height: 200svh; }
+  .c3-inter { min-height: 163svh; }
   .c3-say-one { font-size: 24px; max-width: 20ch; }
   .c3-steps { margin-top: 44px; }
   .c3-steps h3 { font-size: 24px; }
