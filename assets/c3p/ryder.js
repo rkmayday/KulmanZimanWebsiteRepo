@@ -26,13 +26,17 @@
   const FRAG = `
 #include <c3p-noise>
 uniform vec2 u_c;      // the sun's centre (CSS px, y up)
-uniform float u_R;     // the moon's radius (CSS px)
+uniform float u_R;     // the light's scale (CSS px): the rim's width, the trail
+uniform vec2 u_B;      // the shape's half size (CSS px): a rounded box; u_B = (R, R) with u_cr = R is a circle
+uniform float u_cr;    // the shape's corner radius (CSS px)
+uniform float u_tap;   // mid-flip taper (per CSS px of x): the card's near edge is taller than its far edge
+uniform vec2 u_bp;     // the bead's position from the sun's centre (CSS px, y up), on the rim (worked out in ryder.js)
 uniform vec2 u_off;    // the moon's offset from the sun (CSS px)
 uniform float u_L;     // corona length (CSS px)
 uniform float u_glow;  // the whole light, 0..1
 uniform float u_rim;   // rim gain (flashes to 1.55 at ignition)
 uniform float u_cor;   // corona gain
-uniform vec3 u_bead;   // diamond bead: angle (rad), strength, size
+uniform vec3 u_bead;   // diamond bead: angle (rad; ryder.js turns it into u_bp), strength, size
 uniform vec2 u_ptr;    // pointer (CSS px, y up)
 uniform float u_lean;  // 0..1, the corona leans toward the pointer
 uniform float u_spin;  // phones: slow idle turn of the rays
@@ -64,13 +68,25 @@ float guard(vec2 f) {
   return g;
 }
 
+// the light's shape: a rounded box (the business card, plus a hair of air) that blends to a circle on the other stations
+float sdrb(vec2 p, vec2 b, float r) {
+  r = min(r, min(b.x, b.y));
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r;
+}
+float shape(vec2 p) {
+  float k = max(1. + u_tap * p.x, .2);
+  return sdrb(vec2(p.x, p.y / k), u_B, u_cr) * k;
+}
+
 void main() {
   vec2 f = gl_FragCoord.xy / u_dpr;
   vec2 S = u_res / u_dpr;
   float md = min(S.x, S.y);
   vec2 ps = f - u_c; float rs = length(ps);
-  vec2 pm = ps - u_off; float rm = length(pm);
+  vec2 pm = ps - u_off;
   float R = max(u_R, 1.);
+  float ds = shape(ps), dm = shape(pm);   // signed distance to the sun's limb and to the moon's edge
   float g = u_glow;
 
   // the field: navy near the light, deeper toward the edges; a soft screen vignette
@@ -80,10 +96,10 @@ void main() {
 
   if (g > .001) {
     float flo = smoothstep(u_floor, u_floor + 170., f.y);
-    float disc = 1. - smoothstep(R - .9, R + .9, rm);
+    float disc = 1. - smoothstep(-.9, .9, dm);
     float dim = mix(1., .38, guard(f)) * (1. - smoothstep(u_ceil - 160., u_ceil, f.y)) * flo;
     vec3 lit = vec3(0.);
-    float dr = rs - R;
+    float dr = ds;
     float w = clamp(R * .011, 1.2, 4.2);
 
     // corona: streaky rays from a polar fbm sampled on a circle (wrap-safe), only inside its annulus
@@ -107,15 +123,15 @@ void main() {
     }
 
     // the rim, with a chromatic fringe; brighter where the sun's limb is nearer (an offset moon thickens one side)
-    float sunlit = exp(-max(rs - R + 1.5, 0.) / (w * 3.));
-    float x = rm - R;
+    float sunlit = exp(-max(ds + 1.5, 0.) / (w * 3.));
+    float x = dm;
     vec3 rim = BLUE * exp(-pow((x + w * .9) / (w * .8), 2.)) * 1.15
              + vec3(1.) * exp(-pow(x / (w * .55), 2.))
              + PALE * exp(-pow((x - w * 1.25) / (w * 1.05), 2.)) * .7;
     rim *= u_rim * sunlit;
     // the uncovered sliver of the sun when the moon is off centre: white at the moon's edge, ice then blue toward the limb
     vec3 slc = mix(vec3(1.), mix(PALE, BLUE, .45), smoothstep(1.5, 10., x));
-    rim += slc * (1. - disc) * (1. - smoothstep(R - 2.3, R - .7, rs)) * min(u_rim, 1.2);
+    rim += slc * (1. - disc) * (1. - smoothstep(-2.3, -.7, ds)) * min(u_rim, 1.2);
     // the trail: a short glow up the spine above the light while it falls / rides
     if (u_trail > .001 && ps.y > 0. && abs(ps.x) < 48.) {
       float tr = exp(-ps.y / (R * 7.)) * smoothstep(R * .6, R * 2., ps.y) * (exp(-ps.x * ps.x / 6.) * .8 + exp(-abs(ps.x) / 12.) * .22);
@@ -124,8 +140,7 @@ void main() {
 
     // the diamond bead with a soft 4-point starburst
     if (u_bead.y > .001) {
-      vec2 bp = u_off + (R + w * .3) * vec2(cos(u_bead.x), sin(u_bead.x));
-      vec2 d = ps - bp; float dd = length(d); float s = u_bead.z;
+      vec2 d = ps - u_bp; float dd = length(d); float s = u_bead.z;
       if (dd < 180. * s) {
         float core = exp(-dd * dd / (18. * s * s));
         float halo = exp(-dd * dd / (968. * s * s)) * .32;
@@ -153,6 +168,23 @@ void main() {
   const bump = (x, c, w) => Math.exp(-((x - c) / w) * ((x - c) / w));
   const ease = (v, t, dt, tau) => v + (t - v) * (1 - Math.exp(-dt / tau));
   const DEG = Math.PI / 180;
+  const GAP = 2;   // the rim's white core runs this many CSS px outside the card's edge, all the way round
+  // the rounded box (half size bx, by; corner radius r) the shader draws, as a signed distance
+  const sdrb = (x, y, bx, by, r) => {
+    r = Math.min(r, bx, by);
+    const qx = Math.abs(x) - bx + r, qy = Math.abs(y) - by + r;
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+  };
+  // the point on that box at angle a (read on the box's own diagonals: 45deg is a corner), and its outward normal
+  const onRim = (a, bx, by, r) => {
+    const vx = Math.cos(a) * bx, vy = Math.sin(a) * by;
+    let lo = 0, hi = 2;
+    for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (sdrb(m * vx, m * vy, bx, by, r) > 0) hi = m; else lo = m; }
+    const x = vx * lo, y = vy * lo, e = .25;
+    let nx = sdrb(x + e, y, bx, by, r) - sdrb(x - e, y, bx, by, r), ny = sdrb(x, y + e, bx, by, r) - sdrb(x, y - e, bx, by, r);
+    const nl = Math.hypot(nx, ny) || 1;
+    return [x, y, nx / nl, ny / nl];
+  };
 
   addEventListener('DOMContentLoaded', () => {
     const mm = q => !!(W.matchMedia && matchMedia(q).matches);
@@ -174,7 +206,7 @@ void main() {
 
     // ---------- state the frame reads (events and measuring write plain numbers) ----------
     const M = { ok: false };
-    const st = { x: 0, y: 0, R: 300, L: 120, rim: 0, cor: 0, ox: 0, oy: 0, bA: 0, bS: 0, bZ: 1, lean: 0, swell: 0, sg: 1, trail: 0, strm: 1, tdx: 0, tdy: 0, station: 'hero', init: false };
+    const st = { x: 0, y: 0, R: 300, bx: 300, by: 300, cr: 300, L: 120, rim: 0, cor: 0, ox: 0, oy: 0, bA: 0, bS: 0, bZ: 1, lean: 0, swell: 0, sg: 1, trail: 0, strm: 1, tdx: 0, tdy: 0, station: 'hero', init: false };
     const G = new Float32Array(16);
     let t0 = -1, swellT = 0, pulseAt = -1e9, flareAt = -1e9, nextAt = -1e9, parked = false;
     const fl = { a: 0, from: 0, to: 0, at: -1e9, dur: 900, on: false, run: false };
@@ -182,7 +214,7 @@ void main() {
     // ---------- the background (reduced motion: C3BG draws one still frame; this page redraws it only when the scroll moves it) ----------
     const bg = W.C3BG ? C3BG.start({
       frag: FRAG,
-      uniforms: { u_c: [0, 0], u_R: 300, u_off: [0, 0], u_L: 120, u_glow: 1, u_rim: 0, u_cor: 0, u_bead: [0, 0, 1], u_ptr: [0, 0], u_lean: 0, u_spin: PHONE ? 1 : 0,
+      uniforms: { u_c: [0, 0], u_R: 300, u_B: [300, 300], u_cr: 300, u_tap: 0, u_bp: [0, 0], u_off: [0, 0], u_L: 120, u_glow: 1, u_rim: 0, u_cor: 0, u_bead: [0, 0, 1], u_ptr: [0, 0], u_lean: 0, u_spin: PHONE ? 1 : 0,
         u_td: [0, 0], u_strm: 1, u_trail: 0, u_ceil: 1e5, u_floor: -1e5, u_g: G },
       dprCap: 2, phoneDprCap: 1.5, scale: 1, phoneFps: 30, fadeMs: 700,
       onDemand: true, idleFps: 12, phoneIdleFps: 10, pointerEase: .3,
@@ -210,9 +242,13 @@ void main() {
         M.sx = (a[0] + a[2]) / 2; M.st = M.ny[0]; M.sb = M.ny[M.ny.length - 1];
       }
       M.split = Math.abs(M.sx - M.cx) < 40;   // desktop: the spine runs straight down under the card
-      M.Rh = Math.hypot(M.cw / 2, M.ch / 2) + (PHONE ? 18 : 36);
-      // third contact: the bead sits on the rim below and right of the card's corner, clear of the card and the Flip pill
-      M.bA = -Math.acos(cl((M.cw / 2 + (PHONE ? 30 : 72)) / M.Rh, .45, .95));
+      // the hero's light is the card's own shape: half size, corner radius (the faces' border-radius)
+      M.hw = M.cw / 2; M.hh = M.ch / 2;
+      M.cr = front ? parseFloat(getComputedStyle(front).borderTopLeftRadius) || 0 : 0;
+      // the light's scale (the rim's width, the corona's length): the circle this light used to be, so both keep their feel
+      M.Rh = Math.hypot(M.hw, M.hh) + (PHONE ? 18 : 36);
+      // third contact: the bead flares on the card's lower right corner (angles on the box are read on its diagonals)
+      M.bA = -45 * DEG;
       M.work = work ? docRect(work)[1] : 1e9;
       M.nextB = nextIt ? docRect(nextIt)[3] : M.work;
       // the work's key light: a big circle whose rim runs from just right of the heading (top) to just above the
@@ -313,12 +349,21 @@ void main() {
       const flare = bump(since(flareAt), .3, .28);
       const nextSw = bump(since(nextAt), .35, .3);
       if (pulse > .01 || flare > .01 || nextSw > .01) busy = true;
-      const fa = fl.a * DEG, edge = Math.abs(Math.sin(fa));
+      // the card's turn, read from the same clock as the faces (so the light fits the card in this very frame)
+      const fA = fl.run ? fl.from + (fl.to - fl.from) * flipEase((now - fl.at) / fl.dur) : fl.a;
+      const fa = fA * DEG, edge = Math.abs(Math.sin(fa));
+      let bx = 0, by = 0, crr = -1;   // the shape (rounded box); left at crr < 0 it is the circle of radius R
       let x, y, R, L, rim, cor, ox = 0, oy = 0, bA = 135 * DEG, bS = 0, bZ = 1, lean = 0, trail = 0, strm = .6, tdx = 0, tdy = 0, ceil = 1e5;
       const fall = RM ? 0 : Math.max(0, s.scrollV - 30) / 1400;   // the trail shows while the light is travelling down
       const stn = st.station;
       if (stn === 'hero' || stn === 'none') {
         x = M.cx; y = M.cy - sc; R = Rh;
+        // the card's own rounded rectangle, a hair outside its edge
+        bx = M.hw + GAP; by = M.hh + GAP; crr = M.cr + GAP;
+        if (!M.split) {   // phones and tablets: as the light fades on the first scroll it lets go of the card, rounding out into a circle
+          const m = ss(.06, .45, p), lg = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), m));
+          bx = lg(bx, Rh); by = lg(by, Rh); crr = lg(crr, Rh);
+        }
         L = Rh * mix(.14, .5, unf);
         rim = rimI; cor = corI; strm = unf;
         if (M.split) { tdx = 1; } else { tdy = -1; }   // the words: to the right of the card / under it
@@ -328,7 +373,7 @@ void main() {
         const bTc = ss(.03, .13, p) * (1 - ss(.3, .52, p)) * 1.1;
         const bFl = fl.run ? edge * .95 : 0;
         bS = Math.max(glint, bTc, bFl);
-        bA = bS === bFl && bFl > 0 ? (135 + fl.a) * DEG : bS === bTc && bTc > 0 ? M.bA : 135 * DEG;
+        bA = bS === bFl && bFl > 0 ? (135 + fA) * DEG : bS === bTc && bTc > 0 ? M.bA : 135 * DEG;
         rim *= 1 + .4 * edge * (fl.run ? 1 : 0);
         cor *= 1 + .25 * edge * (fl.run ? 1 : 0);
         lean = hand < .5 ? 1 : 0;
@@ -336,6 +381,9 @@ void main() {
           const h = hand;
           y = mix(y, riderY, ss(0, 1, h));
           R = Math.exp(mix(Math.log(Rh), Math.log(Rr), h));
+          // the card's rectangle rounds into the small round rider as it drops
+          const lg = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), h));
+          bx = lg(bx, Rr); by = lg(by, Rr); crr = lg(crr, Rr);
           L = Math.exp(mix(Math.log(L), Math.log(Rr * 2.8), h));
           ox *= 1 - h; oy *= 1 - h;
           tdx = mix(tdx, -.5, h);   // riding: the corona eases off the date read-out on the left
@@ -369,7 +417,9 @@ void main() {
         lean = 1;
       }
 
-      // pointer: the corona leans toward it, the moon shifts a few px away (desktop only)
+      if (crr < 0) { bx = by = crr = R; }
+      // pointer: the corona leans toward it, the moon shifts a few px away (desktop only; not while it hugs the card, so the
+      // rim stays even on all four sides)
       const ptr = [s.pointer[0] * Wd, s.pointer[1] * H];
       const leanT = FINE && !PHONE && !RM ? lean * s.hover : 0;
       st.lean = RM ? 0 : ease(st.lean, leanT, s.dt, .8);
@@ -378,20 +428,21 @@ void main() {
       const yU = H - y;   // to shader coordinates (y up)
       if (st.lean > .001) {
         const dx = ptr[0] - x, dy = ptr[1] - yU, dl = Math.hypot(dx, dy) || 1;
-        ox -= dx / dl * 5 * st.lean; oy -= dy / dl * 5 * st.lean;
+        const sh = 5 * st.lean * ss(.4, 1, crr / Math.min(bx, by));
+        ox -= dx / dl * sh; oy -= dy / dl * sh;
       }
       cor *= 1 + .2 * st.swell; L *= 1 + .2 * st.swell;
 
       // ease toward the targets (the centre follows its anchor with a very short lag; snapped on a station change)
       if (snap || !st.init) {
-        Object.assign(st, { x, y: yU, R, L, rim, cor, ox, oy, bS, bA, bZ, trail, strm, tdx, tdy, init: true });
+        Object.assign(st, { x, y: yU, R, bx, by, cr: crr, L, rim, cor, ox, oy, bS, bA, bZ, trail, strm, tdx, tdy, init: true });
       } else {
         const dt = s.dt;
         const nx = ease(st.x, x, dt, .05), ny = ease(st.y, yU, dt, .05);
         if (Math.abs(nx - x) + Math.abs(ny - yU) > .3) busy = true;
         st.x = nx; st.y = ny;
         const k = (a, b, tau) => { const v = ease(a, b, dt, tau); if (Math.abs(v - b) > Math.max(.002, Math.abs(b) * .002)) busy = true; return v; };
-        st.R = k(st.R, R, .08); st.L = k(st.L, L, .12); st.rim = k(st.rim, rim, .06); st.cor = k(st.cor, cor, .12);
+        st.R = k(st.R, R, .08); st.bx = k(st.bx, bx, .08); st.by = k(st.by, by, .08); st.cr = k(st.cr, crr, .08); st.L = k(st.L, L, .12); st.rim = k(st.rim, rim, .06); st.cor = k(st.cor, cor, .12);
         st.ox = k(st.ox, ox, .1); st.oy = k(st.oy, oy, .1); st.bS = k(st.bS, bS, .06); st.bZ = k(st.bZ, bZ, .2);
         st.trail = k(st.trail, trail, .25); st.strm = k(st.strm, strm, .3); st.tdx = k(st.tdx, tdx, .3); st.tdy = k(st.tdy, tdy, .3);
         let da = bA - st.bA; da = Math.atan2(Math.sin(da), Math.cos(da)); st.bA += da * (1 - Math.exp(-dt / .06));
@@ -407,8 +458,27 @@ void main() {
       }
       for (; gi < 4; gi++) { G[gi * 4] = G[gi * 4 + 1] = G[gi * 4 + 2] = G[gi * 4 + 3] = -9000; }
 
+      // the flip: the light keeps fitting the turning card (its visible width, and its near edge taller than its far one under
+      // the faces' perspective(1400px)), worked out exactly each frame, never eased
+      let sB = [st.bx, st.by], sCr = st.cr, xs = 0, tap = 0;
+      if (stn === 'hero' && Math.abs(Math.sin(fa)) + Math.abs(1 - Math.abs(Math.cos(fa))) > 1e-4) {
+        const P = 1400, hw = M.hw, hh = M.hh, c = Math.cos(fa), sn = Math.sin(fa);
+        const X1 = hw * c * P / (P + hw * sn), X2 = -hw * c * P / (P - hw * sn);
+        const H1 = hh * P / (P + hw * sn), H2 = hh * P / (P - hw * sn);
+        const half = Math.max(Math.abs(X1 - X2) / 2, Math.max(5, hw * .05)), hc = (H1 + H2) / 2;
+        const ex = st.bx - GAP, ey = st.by - GAP;   // the eased card part of the shape (all of it unless the light is leaving)
+        sB = [ex * half / hw + GAP, ey * hc / hh + GAP];
+        sCr = Math.min(st.cr - GAP, ex * half / hw) + GAP;
+        xs = (X1 + X2) / 2 * ex / hw;
+        tap = (X1 > X2 ? H1 - H2 : H2 - H1) / Math.max(1, Math.abs(X1 - X2)) / hc * hw / Math.max(1, ex);
+      }
+      // the bead sits on the rim itself, at its angle round the box
+      const w = cl(st.R * .011, 1.2, 4.2), rp = onRim(st.bA, sB[0], sB[1], sCr);
+      rp[1] *= 1 + tap * rp[0];
+
       const U = bg.uniforms;
-      U.u_c = [st.x, st.y]; U.u_R = st.R; U.u_off = [st.ox, st.oy]; U.u_L = Math.max(4, st.L);
+      U.u_c = [st.x + xs, st.y]; U.u_R = st.R; U.u_B = sB; U.u_cr = sCr; U.u_tap = tap;
+      U.u_bp = [st.ox + rp[0] + rp[2] * w * .3, st.oy + rp[1] + rp[3] * w * .3]; U.u_off = [st.ox, st.oy]; U.u_L = Math.max(4, st.L);
       U.u_glow = st.station === 'none' ? 0 : cl(st.sg, 0, 1);
       U.u_rim = st.rim; U.u_cor = st.cor; U.u_bead = [st.bA, st.bS, st.bZ];
       U.u_ptr = ptr; U.u_lean = st.lean; U.u_g = G;
