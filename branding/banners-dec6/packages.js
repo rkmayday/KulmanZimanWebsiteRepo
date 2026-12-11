@@ -71,7 +71,7 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 .stage{position:absolute;left:0;top:60px;right:0;bottom:0}
 .card{position:absolute;border-radius:12px;overflow:hidden;background:#15171c;box-shadow:0 30px 60px rgba(10,20,51,.32),0 8px 18px rgba(10,20,51,.18),0 0 0 1px rgba(10,20,51,.08)}
 .card{aspect-ratio:16/10}
-.card img{display:block;width:100%;margin-top:-3.4%}
+.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}   /* the whole shot, nav included (Ryder Dec 11) */
 .req{position:absolute;left:500px;top:110px;width:330px;z-index:30;border-radius:18px;background:#f4f3ef;padding:20px 22px 18px;transform:rotate(3deg);
  box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .rq-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
