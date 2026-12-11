@@ -299,7 +299,9 @@ html:not(.zh-fine) .zh-card{scroll-snap-align:start}
   .zm-end .lede{margin:14px auto 0;max-width:30ch}
   .zm-end .zm-acts{margin-top:26px}
   .zm-bleed{margin:34px 0 -.3em;font-size:31vw;font-weight:900;letter-spacing:-.06em;line-height:1;text-align:center;
-    background:linear-gradient(180deg,#5b7cf0,#1d3a8f 55%,rgba(10,20,51,0));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+    background:linear-gradient(180deg,#5b7cf0,#1d3a8f 55%,rgba(10,20,51,0) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+  /* the section ends .3em above the bottom of the word's box (margin-bottom:-.3em), i.e. at 70%: the letters fade out right
+     at that edge instead of being sliced off there while still solid (Dec 11, Ryder: "there are still letters being cut") */
   .zh-price{padding-top:64px}
   /* no blur on touch screens, so the stuck header gets a near solid navy black instead of a see-through one */
   body.zh .nav.stuck{background:rgba(4,7,18,.94)}
