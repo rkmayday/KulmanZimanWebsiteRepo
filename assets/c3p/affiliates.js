@@ -132,7 +132,7 @@ void main() {
     const bg = W.C3BG ? C3BG.start({
       frag: FRAG,
       uniforms: { u_s0: US0, u_unit: 900, u_phase: 0, u_amp: 1, u_crest: 1, u_cr: UCR, u_near: 0, u_src: SRC, u_q: UQ, u_col: UCOL, u_qk: W.C3BG && C3BG.phone ? .15 : .3 },
-      dprCap: 8, phoneDprCap: 8, scale: 1 / blockDev, phoneFps: 30, fadeMs: 500, stillTime: 2,
+      dprCap: 8, phoneDprCap: 8, scale: 1 / blockDev, phoneFps: 30, nativeScroll: true, fadeMs: 500, stillTime: 2,
       onFrame(s, bg) {
         const sc = RM ? scroll0 : s.scroll, h = s.h;
         const U = bg.uniforms;

@@ -222,7 +222,7 @@ void main() {
       frag: FRAG,
       uniforms: { u_c: [0, 0], u_R: 300, u_B: [300, 300], u_cr: 300, u_tap: 0, u_hug: 0, u_bp: [0, 0], u_off: [0, 0], u_L: 120, u_glow: 1, u_rim: 0, u_cor: 0, u_bead: [0, 0, 1], u_ptr: [0, 0], u_lean: 0, u_spin: PHONE ? 1 : 0,
         u_td: [0, 0], u_strm: 1, u_trail: 0, u_ceil: 1e5, u_floor: -1e5, u_g: G },
-      dprCap: 2, phoneDprCap: 1.5, scale: 1, phoneFps: 30, fadeMs: 700,
+      dprCap: 2, phoneDprCap: 1.5, scale: 1, phoneFps: 30, nativeScroll: true, fadeMs: 700,
       onDemand: true, idleFps: 12, phoneIdleFps: 10, pointerEase: .3,
       onFrame
     }) : null;

@@ -59,7 +59,12 @@ varying vec2 v_uv;
       phoneIdleFps: null, alpha: false, clear: null, pointerEase: .25, scrollEase: .3, stillTime: 0, uniforms: {} }, o || {});
     let frag = o.frag || '';
     if (typeof frag !== 'string' || /^[#.][\w-]+$/.test(frag)) { const el = typeof frag === 'string' ? D.querySelector(frag) : frag; frag = el ? el.textContent : ''; }
-    frag = HEAD + frag.replace(/^[ \t]*#include\s*<c3p-noise>[ \t]*$/m, NOISE);
+    // phones, pages that opt in (nativeScroll): the canvas lives in the document, a little taller than the screen, so the
+    // phone scrolls it with the page between our frames (no stutter against the text); each frame moves it back over the
+    // screen. The shader still sees the screen: gl_FragCoord is shifted so (0, 0) is the screen's bottom left, as before.
+    const NATIVE = !!o.nativeScroll && COARSE && !RM;
+    if (NATIVE) frag = frag.replace(/gl_FragCoord/g, 'c3_FC');
+    frag = (NATIVE ? HEAD + 'uniform float u_c3oy;\n#define c3_FC (gl_FragCoord - vec4(0., u_c3oy, 0., 0.))\n' : HEAD) + frag.replace(/^[ \t]*#include\s*<c3p-noise>[ \t]*$/m, NOISE);
     const PRE = o.pre && o.pre.frag ? HEAD + o.pre.frag.replace(/^[ \t]*#include\s*<c3p-noise>[ \t]*$/m, NOISE) : null;
     const U = o.uniforms;
     const cap = (LITE ? o.phoneDprCap : o.dprCap) || 1;
@@ -69,7 +74,7 @@ varying vec2 v_uv;
 
     let running = true, raf = 0, idleT = 0, lastT = 0, lastDraw = 0, frames = 0, want = true, burstUntil = 0, more = false;
     const cv = D.createElement('canvas');
-    cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none;display:block';
+    cv.style.cssText = (NATIVE ? 'position:absolute;will-change:transform;' : 'position:fixed;') + 'left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none;display:block';
     cv.style.height = '100lvh';   // the largest viewport: the address bar never uncovers an edge
     cv.className = 'c3p-bg'; cv.setAttribute('aria-hidden', 'true');
     cv.style.opacity = '0'; cv.style.transition = 'opacity ' + Math.max(0, +o.fadeMs || 0) + 'ms ease';
@@ -201,18 +206,28 @@ varying vec2 v_uv;
     };
 
     // ---------- size: CSS size of the canvas (100% x 100lvh) times a FIXED pixel ratio ----------
-    let maxPx = 8192, maxScroll = 1;
+    let maxPx = 8192, maxScroll = 1, docH = 1, MG = 0, vpH = 1, oyB = 0;   // MG: the extra CSS px above and below (nativeScroll)
     const size = () => {
+      if (NATIVE) cv.style.height = '100lvh';
       const r = cv.getBoundingClientRect();
       bg.w = Math.max(1, r.width || innerWidth); bg.h = Math.max(1, r.height || innerHeight);
+      if (NATIVE) { MG = Math.round(Math.max(120, bg.h * .2)); cv.style.height = (bg.h + 2 * MG) + 'px'; }
+      const ch = bg.h + 2 * MG;
       const want = Math.min(W.devicePixelRatio || 1, cap) * (o.scale || 1);
-      const k = Math.min(want, maxPx / bg.w, maxPx / bg.h);
-      const pw = Math.max(1, Math.round(bg.w * k)), ph = Math.max(1, Math.round(bg.h * k));
+      const k = Math.min(want, maxPx / bg.w, maxPx / ch);
+      const pw = Math.max(1, Math.round(bg.w * k)), ph = Math.max(1, Math.round(ch * k));
       if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
-      bg.dpr = pw / bg.w;
+      bg.dpr = pw / bg.w; vpH = MG ? Math.round(bg.h * bg.dpr) : ph;
       gl.viewport(0, 0, pw, ph);
     };
-    const measure = () => { maxScroll = Math.max(1, (D.scrollingElement || html).scrollHeight - innerHeight); };
+    const measure = () => { docH = (D.scrollingElement || html).scrollHeight; maxScroll = Math.max(1, docH - innerHeight); };
+    // nativeScroll: put the canvas over the screen for this frame (never past the end of the page, so it adds no scroll)
+    const place = () => {
+      const ch = bg.h + 2 * MG, dp = W.devicePixelRatio || 1;
+      const top = Math.round(Math.max(0, Math.min(sy - MG, docH - ch)) * dp) / dp;
+      cv.style.transform = 'translate3d(0,' + top + 'px,0)';
+      oyB = ((top + ch) - (sy + bg.h)) * bg.dpr;
+    };
 
     // ---------- state the frame reads (events only write numbers; nothing in the frame reads layout) ----------
     let t = RM ? +o.stillTime || 0 : 0, sy = scrollY, lastSy = scrollY, sv = 0;
@@ -243,6 +258,7 @@ varying vec2 v_uv;
       const dt = lastT ? Math.min(.1, (now - lastT) / 1000) : 1 / 60;
       lastT = now; lastDraw = now;
       sy = scrollY;
+      if (NATIVE) place();
       const raw = frames ? (sy - lastSy) / Math.max(dt, 1 / 240) : 0; lastSy = sy;
       sv += (raw - sv) * (1 - Math.exp(-dt / Math.max(.01, o.scrollEase)));
       if (Math.abs(sv) < .5 && raw === 0) sv = 0;
@@ -256,7 +272,7 @@ varying vec2 v_uv;
       const vals = {};
       for (const k in U) if (info[k] || (preInfo && preInfo[k])) vals[k] = typeof U[k] === 'function' ? U[k](s) : U[k];
       const setAll = inf => {
-        setU('u_res', [cv.width, cv.height], inf); setU('u_time', t, inf); setU('u_dpr', bg.dpr, inf); setU('u_pointer', P, inf); setU('u_hover', hv, inf);
+        setU('u_res', [cv.width, vpH], inf); setU('u_c3oy', oyB, inf); setU('u_time', t, inf); setU('u_dpr', bg.dpr, inf); setU('u_pointer', P, inf); setU('u_hover', hv, inf);
         setU('u_scroll', sy, inf); setU('u_scrollV', sv, inf); setU('u_prog', s.prog, inf); setU('u_preRes', [preW, preH], inf);
         for (const k in vals) if (inf[k]) setU(k, vals[k], inf);
       };
