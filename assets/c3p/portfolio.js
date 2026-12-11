@@ -75,7 +75,7 @@ void main() {
 
   // the pane: graphite navy, a touch lighter toward its upper left, a soft bevel inside its edges
   vec3 col = mix(PANE0, PANE1, c3_hash(id + 11.7));
-  col *= 1. + .09 * clamp(dot(-mr, vec2(-.6, .8)), -1., 1.);
+  col *= 1. + .06 * clamp(dot(-mr, vec2(-.6, .8)), -1., 1.);
   col += DEEP * .09 * exp(-ed * 14.);
 
   float k = 1. - .82 * guardAt(css);         // under words the light steps back
@@ -83,8 +83,8 @@ void main() {
   vec2 dS = s - Lc, dP = p - Lc;
   float lc = exp(-dot(dS, dS) * u_kL) * u_lint;                          // the lit pane, flat like glass
   float lp = exp(-dot(dP, dP) * u_kL * 1.6) * (1. - f1 * .8) * u_lint;   // the soft core inside it
-  float w = .5 + .5 * sin(dot(id, vec2(.25, 1.)) * .55 + u_tide);        // the tide band
-  w *= w * w;
+  float w = .5 + .5 * sin(dot(id, vec2(.25, 1.)) * 1.1 + u_tide);        // the tide: a narrow band of brighter panes
+  w *= w; w *= w; w *= w;
   vec2 dQ = s - (u_pulse.xy - vec2(0., u_par)) / u_cell;
   float pl = exp(-dot(dQ, dQ) * 1.2) * u_pulse.z;                       // a client coming in
   col += COBALT * ((lc * .55 + pl * .3) * k + w * .12) + vec3(lp * .2 * k);
@@ -117,11 +117,13 @@ void main() {
   const reel = $('#pf-reel'), pin = reel && $('.pf-reel-pin', reel), track = reel && $('.pf-reel-track', reel);
   const slides = reel ? $$('.pf-slide', reel) : [];
   const ticks = reel ? $$('.pf-reel-bar i', reel) : [], groups = reel ? $$('.pf-reel-bar li', reel) : [];
-  let lit = [], guards = [], vw = innerWidth, vh = innerHeight;
+  let lit = [], guards = [], vw = innerWidth, vh = innerHeight, maxScroll = 1, footH = 400;
   const R = { on: false, top: 0, run: 1, step: 1, cy: 0, w: 0, h: 0 };
   const docRect = (el, sy) => { const r = el.getBoundingClientRect(); return { el, x: r.left, y: r.top + sy, w: r.width, h: r.height }; };
   function measure() {
     const sy = scrollY; vw = innerWidth; vh = innerHeight;
+    maxScroll = Math.max(1, (D.scrollingElement || html).scrollHeight - innerHeight);
+    const ft = $('footer.zf'); footH = ft ? ft.offsetHeight + 200 : 400;   // + the fade into it
     lit = $$('[data-lit]').map(el => docRect(el, sy)).filter(o => o.w > 0 && o.h > 0);
     guards = $$('[data-guard]').map(el => docRect(el, sy)).filter(o => o.w > 0 && o.h > 0);
     R.on = !!(reel && pin && getComputedStyle(pin).position === 'sticky');
@@ -236,7 +238,7 @@ void main() {
   if (!W.C3BG) return;
   const PHONE = C3BG.phone;
   const guardBuf = new Float32Array(24);
-  let L = null, lint = 0, kL = 2, spd = 1, phase = 0, curT = null, t0 = 0;
+  let L = null, lint = 0, kL = 2, spd = 1, phase = 0, curT = null, last = null;
   const cellOf = s => PHONE ? Math.sqrt(s.w * s.h / 5.5) : Math.min(420, Math.max(240, Math.sqrt(s.w * s.h / 12)));
   const kOf = (w, h, cell) => 2 / Math.max(1, Math.pow(Math.sqrt(w * h) / cell * .7, 2));
 
@@ -263,18 +265,21 @@ void main() {
           if (y > -R.h / 2 && y < s.h + R.h / 2) { best = { x: cx - R.w / 2, y: y - R.h / 2 + sy, w: R.w, h: R.h }; bd = Math.abs(y - cy) - 1; }
         }
         for (const o of lit) {
-          const top = o.y - sy; if (top > s.h || top + o.h < 0) continue;
+          const top = o.y - sy, mid = top + o.h / 2; if (mid > s.h * .92 || mid < s.h * .08) continue;   // its middle must be on screen
           const d = Math.abs(top + o.h / 2 - cy) + Math.abs(o.x + o.w / 2 - cx) * .35 + (o === curT ? -40 : 0);
           if (d < bd) { bd = d; best = o; }
         }
       }
-      if (best) { curT = best; tx = best.x + best.w / 2; ty = best.y - sy + best.h / 2; tw = best.w; th = best.h; }
+      if (best) { curT = best; tx = best.x + best.w / 2; ty = best.y - sy + best.h / 2; tw = best.w; th = best.h; last = [tx, ty, tw, th]; }
+      else if (last) [tx, ty, tw, th] = last;   // nothing on screen: the light stays where it was, dimmer
       ty = s.h - ty;   // y up
       if (!L) L = [tx, ty];
       const e = 1 - Math.exp(-dt / .15);
       L[0] += (tx - L[0]) * e; L[1] += (ty - L[1]) * e;
       kL += (kOf(tw, th, cell) - kL) * (1 - Math.exp(-dt / .3));
-      const lt = shown ? (hovered ? 1.12 : 1) : 0;
+      // the light steps back as the grey footer comes up (no bright pane in the fade)
+      const rem = maxScroll - sy, foot = Math.max(0, Math.min(1, (rem - footH * .25) / (footH + s.h * .25)));
+      const lt = shown ? (hovered ? 1.12 : 1) * (best ? 1 : .55) * foot * foot * (3 - 2 * foot) : 0;
       lint += (lt - lint) * (1 - Math.exp(-dt / (shown && lint < .9 ? .45 : .2)));
       // the panes drift faster while scrolling (1x to 3x), then settle over about a second
       const want = 1 + Math.min(2, Math.abs(s.scrollV) / 900);

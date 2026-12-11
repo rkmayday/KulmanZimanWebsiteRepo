@@ -58,12 +58,12 @@ body.pf.pf-shown .pf-in { opacity: 1; transform: none; }
 .pf-slide { position: relative; flex: none; display: grid; border-radius: 22px; overflow: hidden; background: var(--pf-card); box-shadow: 0 0 0 1px var(--pf-line), var(--c3p-shadow); }
 .pf-slide-shot { display: block; background: #0d1838; }
 .pf-slide-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
-.pf-slide-cap { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: center; gap: 6px 28px; padding: 18px 26px 20px; }
+.pf-slide-cap { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 6px 28px; padding: 18px 26px 20px; }
 .pf-slide-n { font: 500 11.5px/1 var(--c3-mono); letter-spacing: .08em !important; color: var(--c3p-lab); }
 .pf-slide-h { margin: 0; font: 400 clamp(24px, 2vw, 30px)/1.1 var(--c3-sans); color: #fff; }
 .pf-slide-h a { color: inherit; text-decoration: none; }
 .pf-slide-h a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }   /* the whole slide opens the demo */
-.pf-slide-ind { margin: 0; grid-column: 2; grid-row: 2; font: 500 11.5px/1.35 var(--c3-mono); letter-spacing: .06em !important; text-transform: uppercase; color: var(--c3p-lab); }
+.pf-slide-ind { margin: 0; grid-column: 2; grid-row: 2; font: 500 11.5px/1.35 var(--c3-mono); letter-spacing: .06em !important; text-transform: uppercase; color: var(--c3p-lab); white-space: nowrap; }
 .pf-slide-d { margin: 0; grid-column: 3; grid-row: 1 / span 2; font-size: 15px; line-height: 1.5; color: var(--c3p-ink2); }
 .pf-slide-go { grid-column: 4; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #0a1433; font: 500 14px/1 var(--c3-sans); white-space: nowrap; transition: background-color .3s, transform .35s var(--pf-ease); }
 .pf-slide-go svg, .pf-go svg, .pf-cnext svg, .pf-cmade i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--pf-ease); }
@@ -79,7 +79,7 @@ body.pf.pf-shown .pf-in { opacity: 1; transform: none; }
 /* desktop with the script: pinned, the track moves sideways with the scroll (portfolio.js sets the transforms) */
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   html.pf-js .pf-reel { --sw: min(62vw, calc((100vh - 300px) * 1.6), 1040px); --gap: clamp(28px, 4vw, 64px); height: calc(100vh + 5 * 58vh); }
-  html.pf-js .pf-reel-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; display: grid; grid-template-rows: auto 1fr; align-content: start;
+  html.pf-js .pf-reel-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start;
     gap: clamp(18px, 3vh, 32px); padding-top: calc(var(--c3p-navh) + clamp(12px, 3vh, 36px)); }
   html.pf-js .pf-reel-track { gap: var(--gap); padding-inline: calc((100% - var(--sw)) / 2); will-change: transform; }
   html.pf-js .pf-slide { width: var(--sw); transform-origin: 50% 40%; will-change: transform; }
@@ -96,6 +96,7 @@ body.pf.pf-shown .pf-in { opacity: 1; transform: none; }
   .pf-slide-cap { grid-template-columns: 1fr; align-content: start; gap: 8px; padding: 16px 18px 18px; }
   .pf-slide-n, .pf-slide-ind, .pf-slide-d, .pf-slide-go { grid-column: auto; grid-row: auto; }
   .pf-slide-go { justify-self: start; margin-top: 4px; }
+  .pf-slide-ind { white-space: normal; }
 }
 html:not(.pf-js) .pf-reel-top { display: none; }
 html:not(.pf-js) .pf-reel-track { overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding: 4px var(--c3-gut) 8px; }
@@ -147,6 +148,7 @@ html:not(.pf-js) .pf-tab[aria-selected="true"], .pf-tabs:not(.pf-ready) .pf-tab[
 .pf-clist { display: grid; gap: clamp(18px, 2.4vw, 28px); }
 .pf-crow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 3.4vw, 56px); padding: clamp(22px, 2.6vw, 36px);
   border-radius: 26px; background: var(--pf-card); box-shadow: 0 0 0 1px var(--pf-line), var(--c3p-shadow); }
+.pf-crow:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .pf-crow:nth-child(even) .pf-cinfo { order: 2; }
 .pf-cinfo { display: grid; gap: 14px; justify-items: start; align-content: center; }
 .pf-cn { font: 500 11.5px/1 var(--c3-mono); letter-spacing: .08em !important; color: var(--c3p-lab); }
@@ -166,7 +168,7 @@ html:not(.pf-js) .pf-tab[aria-selected="true"], .pf-tabs:not(.pf-ready) .pf-tab[
 .pf-cprog { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border-radius: 999px; color: #fff; font: 500 13px/1 var(--c3-sans); box-shadow: inset 0 0 0 1px var(--pf-line2); }
 .pf-cprog i { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); animation: pf-prog 2s ease-out infinite; }
 @keyframes pf-prog { 70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
-.pf-cshot { display: block; overflow: hidden; border-radius: 16px; background: #0d1838; box-shadow: 0 0 0 1px var(--pf-line2), 0 30px 60px -36px rgba(0, 0, 0, .9); transition: transform .5s var(--pf-ease), box-shadow .5s var(--pf-ease); }
+.pf-cshot { display: block; overflow: hidden; text-decoration: none; border-radius: 16px; background: #0d1838; box-shadow: 0 0 0 1px var(--pf-line2), 0 30px 60px -36px rgba(0, 0, 0, .9); transition: transform .5s var(--pf-ease), box-shadow .5s var(--pf-ease); }
 .pf-cbar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #0e1a42; border-bottom: 1px solid var(--pf-line); }
 .pf-cbar u { flex: none; width: 9px; height: 9px; border-radius: 50%; background: rgba(223, 230, 245, .2); }
 .pf-cbar em { min-width: 0; margin-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/1 var(--c3-mono); font-style: normal; color: rgba(200, 212, 245, .7); line-height: 1; }
@@ -212,7 +214,7 @@ body.pf .pf-rvw .rv-score a { color: rgba(232, 236, 245, .8); border-bottom-colo
 @media (max-width: 960px) {
   .pf-hero { grid-template-columns: 1fr; align-items: start; min-height: 0; }
   .pf-index { max-width: 520px; width: 100%; }
-  .pf-crow { grid-template-columns: 1fr; }
+  .pf-crow, .pf-crow:nth-child(even) { grid-template-columns: 1fr; }
   .pf-crow:nth-child(even) .pf-cinfo { order: 0; }
 }
 
