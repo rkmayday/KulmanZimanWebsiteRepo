@@ -416,7 +416,7 @@ def portfolio():
     rows = ''.join(f'''<article class="crow rv">
       <div class="cinfo"><span class="cn">{i + 1:02d} / {len(CLIENTS):02d}</span><img class="clogo{" mono" if mono else ""}" src="{{{{ASSETS}}}}clients/{s}-logo.{'svg' if (ROOT / f'assets/clients/{s}-logo.svg').exists() else 'webp'}" alt="{n} logo" loading="lazy">
         <h3>{n}</h3><p class="cab">{about}</p>
-        <a class="cmade" href="{work}"><small>{'What we are making' if prog else 'What we made'}</small><b>{'See the current preview' if prog else 'See the site we built'}</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M0 8h14.5M8 1.5l6.5 6.5L8 14.5"/></svg></i></a>
+        <a class="cmade" href="{work}"><small>{'What we are making' if prog else 'What we made'}</small><b>{'See the current preview' if prog else 'See the site we built'}</b><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M.75 8h14.5M8.75 1.5l6.5 6.5L8.75 14.5"/></svg></i></a>
         {'<span class="cprog"><i aria-hidden="true"></i>In progress</span>' if prog else (f'<a class="clive" href="{url}" target="_blank" rel="noopener">Their live site <b>{dom}</b> ↗</a>' if url else '')}</div>
       <a class="cshot" href="{work}" aria-label="{n}: {'see the current preview' if prog else 'see the site we built'}"><span class="cbar" aria-hidden="true"><u></u><u></u><u></u><em>zimansites.com{work}</em></span><img src="{{{{ASSETS}}}}clients/{s}-site.webp" alt="The {n} website{' we are building' if prog else ' we built'}" width="1600" height="1000" loading="lazy"></a>
     </article>''' for i, (s, n, dom, url, work, about, mono, prog) in enumerate(CLIENTS))
