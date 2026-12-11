@@ -208,6 +208,8 @@ void main() {
     const end = $('.rz-end'), ringD = $('.rz-ringd'), ringM = $('.rz-ringm'), endOut = $('.rz-endout'), foot = $('footer.zf');
     const sign = $('.rz-sign');
     const front = flipEl && flipEl.querySelector('.rzf-front'), back = flipEl && flipEl.querySelector('.rzf-back');
+    // decode the card back's helix ahead of the first flip, so the back never shows a frame without it
+    const cbArt = back && back.querySelector('.cb-art img'); if (cbArt && cbArt.decode) cbArt.decode().catch(() => {});
     const sheens = flipEl ? [...flipEl.querySelectorAll('.rz-sheen')] : [];
 
     // ---------- state the frame reads (events and measuring write plain numbers) ----------

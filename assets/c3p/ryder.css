@@ -190,8 +190,9 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-h1 em { font-size: 1.1em; }
 /* the line masks reach well past the italic Z's overhang (left) and the descenders (bottom); the em carries its own room,
    so a Safari layer on the rising span covers its ink too */
-.rz-ln { display: inline-block; overflow: hidden; padding: .06em .1em .16em .14em; margin: -.06em -.1em -.16em -.14em; vertical-align: top; }
-.rz-h1 em { display: inline-block; padding: 0 .08em 0 .1em; margin: 0 -.08em 0 -.1em; }
+.rz-ln { display: inline-block; overflow: hidden; padding: .04em .2em .14em .14em; margin: -.04em -.2em -.14em -.14em; vertical-align: top; }
+
+.rz-h1 em { padding: 0 .08em 0 .1em; margin: 0 -.08em 0 -.1em; }
 .rz-ln > span { display: inline-block; }
 .rz-js .rz-ln > span { transform: translateY(110%); }
 .rz-ln > span { transition: transform 1s var(--rz-e) var(--rd, 0s); }
@@ -266,7 +267,7 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
 .rz-hair { position: absolute; top: 14px; left: calc(var(--rz-sp) + 52px); width: calc(var(--rz-gap) + var(--rz-cw) / 2 - 74px); height: 1px; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, rgba(255, 255, 255, .75), rgba(42, 79, 196, .35)); transition: transform .5s var(--rz-e); }
 .rz-it.cur .rz-hair { transform: scaleX(1); }
-.rz-date { margin: calc(4px - .1em) 0 -.1em; padding: .1em 0; font: 500 12.5px/1.4 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
+.rz-date { position: relative; top: -.1em; margin: 4px 0 -.2em; padding: .1em 0; font: 500 12.5px/1.4 var(--c3-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rz-lab); }
 .rz-it h3 { margin: 10px 0 0; color: #fff; font: 500 clamp(24px, 2.2vw, 32px)/1.18 var(--c3-sans); }
 .rz-it > p:not(.rz-date):not(.rz-cap) { margin: 12px 0 0; max-width: 46ch; color: var(--rz-txt); font-size: 17px; line-height: 1.6; }
 .rz-acts { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 22px; }
@@ -439,7 +440,7 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-flipbtn { position: absolute; z-index: 3; right: calc(50% - var(--rz-cw) / 2 + var(--rz-cw) * .06); top: calc(var(--rz-cw) * 1.18 - 44px); width: 44px; padding: 0; gap: 0; background-color: #0a1433; outline-color: rgba(201, 212, 245, .4); }
   .rz-flipbtn .rz-swap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rz-h1 { margin-top: 10px; font-size: clamp(34px, 11vw, 48px); line-height: 1.04; }
-  .rz-h1 .rz-ln { display: inline-block; margin-inline: 0; }
+  .rz-h1 .rz-ln { display: inline-block; margin-inline: -.14em; }
   .rz-bio { font-size: 16.5px; margin-top: 30px; }
   .rz-sign { width: 126px; }
   .rz-contact { width: 100%; }
@@ -481,6 +482,8 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-dm .rz-pg { display: none; }
   .rz-dd { display: none; }
   .rz-dm .rz-go { margin-top: 2px; font-size: 14px; }
+  /* Dew Theory's headline sits mid-frame: centre that one crop so its words stay whole in the narrow thumbnail */
+  .rz-demo[href$="/dew-theory"] .rz-shot img { object-position: 50% 0; }
   .rz-more { justify-content: flex-start; }
   .rz-cta { display: grid; }
   .rz-cta .rz-acts { display: grid; grid-template-columns: 1fr; width: 100%; }
@@ -493,6 +496,10 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-endout { width: 100%; margin-top: 120px; }
   .rz-end .rz-btnrow { display: grid; grid-template-columns: 1fr; width: 100%; }
   .rz-end .rz-mailrow { display: grid; justify-items: center; }
+}
+/* 320px phones: the "Open X" links stay on one line, arrow right after the name */
+@media (max-width: 359px) {
+  .rz-dm .rz-go { gap: 6px; font-size: 13.5px; white-space: nowrap; }
 }
 /* the smallest cards (320px phones): shorter LinkedIn label (same link), a tighter Save contact */
 @container (max-width: 199px) {
