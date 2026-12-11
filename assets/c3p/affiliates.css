@@ -208,7 +208,8 @@ body.af .af-faq { padding-bottom: clamp(40px, 6vh, 72px); }
 @media (prefers-reduced-motion: reduce) {
   body.af .af-in, body.af .af-node.af-in { opacity: 1; transform: none; transition: none; }
   /* the colour still fades, the movement goes */
-  .af-disc, .af-card, body.c3p .af-card.c3p-rv.rv { transition: box-shadow .3s ease; }
+  .af-disc, .af-card { transition: box-shadow .3s ease; }
+  body.c3p .af-card.c3p-rv.rv { transition: box-shadow .3s ease !important; }   /* zs-draft.css sets .rv { transition: none !important } here */
   body.af.af-hot .af-disc { transform: none; }
   .af-card:hover { translate: none; }
   .af-px i::after { transition: opacity .25s ease; transform: none; transition-delay: 0s; }
