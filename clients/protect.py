@@ -42,14 +42,21 @@ NOTICE = """<!--
 WHAT_PREVIEW = "This page is an UNPAID PREVIEW made by Ziman Sites to show one prospective client. It is not their website."
 WHAT_DEMO = "This page is a Ziman Sites demo website, shown as an example of our work. It is not for reuse."
 
-LABEL = ('<div class="zs-lic" aria-hidden="true">Preview by Ziman Sites. Not licensed for reuse.</div>'
+LABEL = ('<div class="zs-lic" aria-hidden="true"><span class="zs-lic-l">Preview by Ziman Sites. Not licensed for reuse.</span>'
+         '<span class="zs-lic-s">Ziman Sites preview. Not for reuse.</span></div>'
          '<style>.zs-lic{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));'
-         'z-index:2147483000;padding:6px 11px;border-radius:99px;background:rgba(10,12,16,.78);color:rgba(255,255,255,.92);'
+         'z-index:2147483000;padding:6px 11px;border-radius:99px;background:rgba(10,12,16,.9);color:rgba(255,255,255,.92);'
          'font:500 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;white-space:nowrap;pointer-events:none;'
          '-webkit-user-select:none;user-select:none;opacity:0;animation:zs-lic-in .6s ease .8s forwards}'
-         '@keyframes zs-lic-in{to{opacity:1}}'
+         '@keyframes zs-lic-in{to{opacity:1}}.zs-lic-s{display:none}'
+         '@media (max-width:600px){.zs-lic{position:relative;left:auto;bottom:auto;display:table;margin:14px auto calc(14px + env(safe-area-inset-bottom,0px));padding:4px 9px;font-size:10px}.zs-lic-l{display:none}.zs-lic-s{display:inline}}'
+         '@media (max-width:600px){.zs-credit+.zs-lic{margin:10px 0 0;font-size:10px}}'
          '@media (prefers-reduced-motion:reduce){.zs-lic{animation:none;opacity:1}}'
-         '@media print{.zs-lic{display:none}}</style>\n')
+         '@media print{.zs-lic{display:none}}</style>'
+         # phones: the floating label would sit on the site's own buttons, so it goes in the footer, under the credit line
+         '<script>(function(){var l=document.querySelector(".zs-lic"),q=window.matchMedia("(max-width:600px)"),h=l&&l.parentNode,n=l&&l.nextSibling;'
+         'function m(){var c=document.querySelector(".zs-credit");if(!l||!c)return;if(q.matches)c.parentNode.insertBefore(l,c.nextSibling);else h.insertBefore(l,n)}'
+         'm();q.addEventListener&&q.addEventListener("change",m)})()</script>\n')
 
 
 def protect(html, visible=True, demo=False):
