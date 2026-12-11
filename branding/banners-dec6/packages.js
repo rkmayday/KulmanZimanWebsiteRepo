@@ -26,12 +26,12 @@ const REQ = `<div class="req"><div class="rq-h"><span class="rq-dot"></span>Chan
   <ul><li>Update holiday hours</li><li>Swap the menu photo</li><li>New latte price: $5.25</li></ul>
   <div class="rq-ok"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke="#f4f3ef" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</div></div>`;
 
-// cards fanned inside the window body; the last one is in front
+// cards fanned on the right; the last one is in front
 function cards(shots) {
   const n = shots.length, W = n === 1 ? 640 : n === 3 ? 540 : 440;
   return shots.map((s, i) => {
     const t = n === 1 ? 0 : i / (n - 1) - .5;              // -0.5 .. 0.5
-    const x = 470 + t * (n === 3 ? 360 : 520) - W / 2, y = 100 + Math.abs(t) * 60;
+    const x = 445 + t * (n === 3 ? 330 : 460) - W / 2, y = 130 + Math.abs(t) * 60;
     const r = t * (n === 3 ? 10 : 16);
     return `<div class="card" style="width:${W}px;left:${x}px;top:${y}px;transform:rotate(${r}deg);z-index:${i}"><img src="${uri(fs.existsSync(path.join(R,'assets/shots',s+'-960.jpg')) ? s + '-960' : s)}"></div>`;
   }).join('');
@@ -41,7 +41,7 @@ const page = p => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>*{margin:0;box-sizing:border-box}
 body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;color:#0a1433;background:#ddddde}
-.dna{position:absolute;right:-120px;top:-330px;width:1150px;height:1150px;background:url(${DNA}) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.dna{position:absolute;right:-260px;top:-230px;width:1300px;height:1300px;background:url(${DNA}) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent)}
 .zpill{display:inline-block;background:#0a1433;box-shadow:0 8px 18px rgba(10,20,51,.28)}
 .copy{position:absolute;left:84px;top:96px;width:560px}
 .brand{display:flex;align-items:center;gap:16px;font-family:'IBM Plex Mono';font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,35,90,.76)}
@@ -67,11 +67,12 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
 .addr{position:absolute;left:36px;top:26px;height:58px;padding:0 26px;border-radius:29px;background:#f4f3ef;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;letter-spacing:-.02em;box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:20}
 .addr span{color:#1d3a8f}
 .addr .c{width:4px;height:28px;background:#1d3a8f;border-radius:2px;margin-left:-10px}
-.stage{position:absolute;left:0;top:120px;right:0;bottom:0}
-.card{position:absolute;border-radius:12px;overflow:hidden;background:#15171c;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+.art{position:absolute;left:660px;top:110px;width:900px;height:760px}
+.stage{position:absolute;left:0;top:60px;right:0;bottom:0}
+.card{position:absolute;border-radius:12px;overflow:hidden;background:#15171c;box-shadow:0 30px 60px rgba(10,20,51,.32),0 8px 18px rgba(10,20,51,.18),0 0 0 1px rgba(10,20,51,.08)}
 .card{aspect-ratio:16/10}
 .card img{display:block;width:100%;margin-top:-3.4%}
-.req{position:absolute;left:520px;top:96px;width:330px;z-index:30;border-radius:18px;background:#f4f3ef;padding:20px 22px 18px;transform:rotate(3deg);
+.req{position:absolute;left:500px;top:110px;width:330px;z-index:30;border-radius:18px;background:#f4f3ef;padding:20px 22px 18px;transform:rotate(3deg);
  box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .rq-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
 .rq-dot{width:10px;height:10px;border-radius:50%;background:#1d3a8f}
@@ -90,16 +91,8 @@ body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:'In
   <p class="line">${p.line}</p>
 </div>
 <div class="price"><b><sup>$</sup>${p.price}</b><span>${p.per || 'paid once<br>no required monthly fees'}</span></div>
-<div class="win">
-  <div class="chrome">
-    <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-    <div class="tabs">${p.tabs.map((t, i) => `<div class="tab${i ? '' : ' on'}">${t}</div>`).join('')}</div>
-  </div>
-  <div class="body">
-    <div class="addr"><svg width="16" height="19" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="9" rx="2" fill="#050608"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" stroke="#050608" stroke-width="2" fill="none"/></svg><b style="font-weight:800">yourbusiness<span>.com</span></b><i class="c"></i></div>
-    <div class="stage">${cards(p.shots)}</div>${p.req ? REQ : ''}
-  </div>
-</div>
+<!-- no browser window (Ryder Dec 11: "the product images shouldnt have the brownser design"): the demos sit right on the grey -->
+<div class="art"><div class="stage">${cards(p.shots)}</div>${p.req ? REQ : ''}</div>
 <div class="grain"></div>
 </body></html>`;
 
