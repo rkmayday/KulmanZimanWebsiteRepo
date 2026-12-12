@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v604**. Next version: **v605**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v605**. Next version: **v606**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v605 (Dec 12): Ryder page finale ring was cut at the bottom on desktop (the shader fades all light over main's navy-to-grey hand-off + 170px ramp). 768+: .rz-end is taller by --rz-F (hand-off + 190px), so the ring closes whole.
 v604 (Dec 12): Ryder page on computers uses the stacked layout (the old tablet block is now @media all, overriding the side-by-side one; name clamp(88px,8vw,120px) on 1024+). Name span gets .06em overhang room (WebKit layer cut the r).
 v603 (Dec 12): Ryder page circles still cut on iPhone after v599 (the translateZ guess was wrong): the top pixel of the node's box was shaved (WebKit composited layer at a fractional y). Node is now 32px with 2px padding, background-clip content-box, outline-offset -3px: same 28px ring, a lost edge pixel is empty. Lesson: keep outline rings off the box edge on anything that may be composited.
 v602 (Dec 12): phone DNA "so laggy" (the whole page juddered: GPU overloaded): touch no longer uses the NB pipeline (4x MSAA half-float target + full-screen tone pass, which only tone-mapped since phones have no near blur); it draws direct with antialias, same resolution, same look (screenshots match). The rise's edge fade is now a CSS mask on the canvas (edgeFade). If still laggy: the TP canvases are 1.45vh (hero) and 1.7vh (rise) tall, that oversize is the next cost.
