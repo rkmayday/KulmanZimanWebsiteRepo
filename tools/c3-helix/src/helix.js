@@ -157,7 +157,10 @@ export function start(X) {
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
   // tone maps and writes the canvas. It needs float colour buffers (every WebGL 2 phone of the last years has them);
   // without, the low tier draws straight to the canvas as before
-  const NB = low && CFG.lowNear > 0 && (() => {
+  // Dec 12 (Ryder on iPhone: "The dna is so laggy", the whole page stuttering): touch screens never use the near blur,
+  // so they draw straight to the canvas (4x MSAA, the same resolution) instead of through a multisampled half-float
+  // target and a second full-screen pass: far less GPU work per frame. The rise's edge fade is a CSS mask (edgeFade)
+  const NB = low && !touch && CFG.lowNear > 0 && (() => {
     try { const c = D.createElement('canvas').getContext('webgl2'), ok = !!(c && c.getExtension('EXT_color_buffer_float'));
       const l = c && c.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return ok; } catch (e) { return false; }
   })();
@@ -813,7 +816,13 @@ export function start(X) {
   const warpH = p => PH && p > .4 ? curve(HW, p) : p;   // (up to 40%: the act's own progress, exactly)
   const seen = (r, t0, t1) => r[2] > 0 && r[0] < vw && r[3] > t0 && r[1] < t1;
   // the rise's canvas: its top and bottom EF px fade into the page grey (the hero's: off)
-  function edgeFade(on) { if (NB0) nbMat.uniforms.edge.value = on ? EF / FR : 0; }
+  let edgeAt = '';
+  function edgeFade(on) {
+    if (NB0) { nbMat.uniforms.edge.value = on ? EF / FR : 0; return; }
+    const v = on && touch ? 'linear-gradient(transparent 0,#000 ' + EF + 'px,#000 ' + (FR - EF) + 'px,transparent ' + FR + 'px)' : '';
+    if (v === edgeAt) return; edgeAt = v; maskAt = null;   // (one mask on the canvas: the ending's, below, is set again when needed)
+    cv.style.maskImage = v; cv.style.webkitMaskImage = v;
+  }
   function frameOff() { if (szKey) { szKey = ''; cam.clearViewOffset(); cam.aspect = vw / vh; cam.updateProjectionMatrix(); setSize(vw, vh); } }
   // where the rise's canvas goes: its top (px from the top of the screen the poses were drawn for, ys). The screen the
   // page shows can be ahead of ys: by the glide still to go (y - ys) and, on iOS, by however far the page has scrolled
@@ -881,7 +890,7 @@ export function start(X) {
         const P = Math.round((ys + off - RT0) / GS) * GS + RT0, offY = P - ys;
         frameTo(offY, FR); put(rc, 0, FR); edgeFade(true);
         const tf = 'translate3d(0,' + (P - RT0) + 'px,0)'; if (rc.style.transform !== tf) rc.style.transform = tf;
-      } else if (endOn) { put(null); frameOff(); }
+      } else if (endOn) { put(null); frameOff(); edgeFade(false); }
     } else {
     // the hero runs on its own act's progress (0 .. 1 = the stop point), mapped onto Garri's scroll (poses.js)
     tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, 2);
