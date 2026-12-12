@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v598**. Next version: **v599**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v599**. Next version: **v600**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v599 (Dec 12): Ryder page timeline circles get their own layer (translateZ) so iPhone Safari stops drawing the sticky marker over them ("the circle is cut").
 v598 (Dec 12): phone DNA (Ryder: "scrolls through like dogshit"): the hero and rise DNA now scroll natively with the words on touch, and the rise canvas never shows its edge (helix.js, commits 8540fe6, 456cc8f). Desktop stutter past the reviews: the ending's 3D canvas moves into .c3-end and draws there instead of copying every frame into a 2D canvas (GPU readback stuttered in Safari). Ryder page: the glowing rider on the story spine is gone; a plain white dot (.rz-rail > .rz-mark, CSS sticky) rides the spine. Lesson: anything scroll-linked on iPhone must scroll natively (in-document or sticky), not be redrawn from scrollY.
 v597 (Dec 11): DNA speeds per Ryder: phone spin x0.2 (SPINK in tools/c3-helix/src/helix.js) and 20% more scroll (hero 188svh, inter 163svh); computer spin x0.65 and 10% more scroll (hero 211vh, inter 144vh). Menu bar: Safari 26's see-through toolbar shows the page above a fixed bar unless the bar has a SOLID background-color, so the stuck nav is solid (#ddddde light, #060b1d dark) and its soft fade is a 40px ::before hanging BELOW it (zs-c3.css, c3p.css).
 
