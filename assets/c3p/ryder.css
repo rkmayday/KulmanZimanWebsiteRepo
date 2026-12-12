@@ -193,7 +193,7 @@ html.c3p-nogl .c3p-fallback { background: radial-gradient(70% 60% at 30% 35%, #0
 .rz-ln { display: inline-block; overflow: hidden; padding: .04em .2em .14em .14em; margin: -.04em -.2em -.14em -.14em; vertical-align: top; }
 
 .rz-h1 em { padding: 0 .08em 0 .1em; margin: 0 -.08em 0 -.1em; }
-.rz-ln > span { display: inline-block; }
+.rz-ln > span { display: inline-block; padding-right: .06em; margin-right: -.06em; }   /* (room for the r's overhang: WebKit gives the moving span its own layer, cut at its box) */
 .rz-js .rz-ln > span { transform: translateY(110%); }
 .rz-ln > span { transition: transform 1s var(--rz-e) var(--rd, 0s); }
 .rz-play .rz-ln > span { transform: none; }
