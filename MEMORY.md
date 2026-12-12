@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v600**. Next version: **v601**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v601**. Next version: **v602**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v601 (Dec 12): phones, the hero's scroll-driven turn x1.35 (SCRH in helix.js; idle turn unchanged).
 v600 (Dec 12): desktop stall past the reviews, for real: each switch into/out of the ending field resized every render target (Retina, AO+DOF) and moved the canvas, ~100 ms each time. Now the canvas stays in the section at field size until a helix needs it, and prep() does the switch while the page sits still 300 ms (helix.js leaveField/prep). Phones: hero 232svh (act 132svh, +50%) with spin x1 (SPINH), rise spin x0.24 (SPINR); the ending field keeps SPINK .2.
 v599 (Dec 12): Ryder page timeline circles get their own layer (translateZ) so iPhone Safari stops drawing the sticky marker over them ("the circle is cut").
 v598 (Dec 12): phone DNA (Ryder: "scrolls through like dogshit"): the hero and rise DNA now scroll natively with the words on touch, and the rise canvas never shows its edge (helix.js, commits 8540fe6, 456cc8f). Desktop stutter past the reviews: the ending's 3D canvas moves into .c3-end and draws there instead of copying every frame into a 2D canvas (GPU readback stuttered in Safari). Ryder page: the glowing rider on the story spine is gone; a plain white dot (.rz-rail > .rz-mark, CSS sticky) rides the spine. Lesson: anything scroll-linked on iPhone must scroll natively (in-document or sticky), not be redrawn from scrollY.
