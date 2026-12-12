@@ -259,8 +259,12 @@ html:not(.rz-js) .rz-sig mask path { stroke-dashoffset: 0; stroke-opacity: 1; tr
   box-shadow: 0 0 0 2px #050a1c;   /* (page navy, not a ring: it only hides the spine between the dot and its ring) */
   outline: 1px solid rgba(201, 212, 245, .4); outline-offset: 2px; }
 .rz-node {
-  position: absolute; z-index: 2; left: calc(var(--rz-sp) - 14px); top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-  background-color: #050a1c; outline: 1px solid var(--rz-ring); outline-offset: -1px; transition: outline-color .4s, background-color .4s;
+  /* (Dec 12, Ryder again: "the circle is cut", the top of the ring shaved flat on iPhone. Safari clipped the top pixel of
+     the box, where the ring sat. The box is now 2px bigger all round and the ring sits 2px inside it, so a lost edge pixel
+     is only empty space: the same 28px ring and disc, the same centre) */
+  position: absolute; z-index: 2; left: calc(var(--rz-sp) - 16px); top: -2px; width: 32px; height: 32px; padding: 2px; box-sizing: border-box;
+  border-radius: 50%; display: grid; place-items: center; background-clip: content-box;
+  background-color: #050a1c; outline: 1px solid var(--rz-ring); outline-offset: -3px; transition: outline-color .4s, background-color .4s;
   /* (Dec 12, Ryder on iPhone: "the circle is cut". Safari gives the sticky marker its own layer and then painted it OVER the
      node, its dot and navy edge flattening the top of the circle. Its own layer here keeps every node above the marker) */
   transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden;
