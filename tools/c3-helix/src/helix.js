@@ -279,15 +279,21 @@ export function start(X) {
   // The scroll the poses follow (SY below) is no longer eased in screen space: iOS hands scrollY to the page in steps
   // (about every 120 ms in Ryder's videos, while the words glide on the compositor), and each step is now spread
   // evenly over the time it took to come, so the pose glides at the scroll's own pace (no sawtooth, no long trail).
-  // Both use one canvas FH tall: the screen plus XT above and XB below (Safari 26 shows the page under its bars, where a
-  // fixed canvas ended in a straight edge; the rise's also has room for a scroll that is a step ahead of the page's).
+  // The hero's canvas is FH tall: the screen plus XT above and XB below (Safari 26 shows the page under its bars, where a
+  // fixed canvas ended in a straight edge). The rise's is FR tall (1.7 screens, see riseAt): it is placed from a scroll the
+  // page may already be past (iOS), so it runs on well past the screen on both sides, and its own top and bottom rows
+  // fade into the page grey (EF px), so even a scroll that outran it never shows a straight cut through the helix.
+  // The rise's fade under the solid menu bar is a fixed layer (rf, between the canvas and the words), so it stays put on
+  // the screen whatever the canvas does.
   const TP = touch && !!(hero && pin && inter);
-  let hc = null, rc = null, at = null, RT0 = 0, GS = 1, XT = 0, XB = 0, FH = 0, NAVB = 72, szKey = '', RX = 0;
+  let hc = null, rc = null, rf = null, at = null, RT0 = 0, GS = 1, XT = 0, XB = 0, FH = 0, FR = 0, EF = 0, NAVB = 72, szKey = '', RX = 0;
   if (TP) {
     hc = D.createElement('div'); hc.className = 'c3-heroc'; hc.setAttribute('aria-hidden', 'true'); hc.appendChild(D.createElement('i'));
     hero.insertBefore(hc, hero.firstChild);
     rc = D.createElement('div'); rc.className = 'c3-risec'; rc.setAttribute('aria-hidden', 'true');
     box.parentNode.insertBefore(rc, box.nextSibling);
+    rf = D.createElement('i'); rf.className = 'c3-risef'; rf.setAttribute('aria-hidden', 'true');
+    box.parentNode.insertBefore(rf, rc.nextSibling);
   }
 
   // ---------- the post chain (high tier only) ----------
@@ -356,20 +362,21 @@ export function start(X) {
   // touch screens never use the near blur (lensFor: nearK is always 0 there, so the blur weight is 0 everywhere and the
   // pass wrote the scene's own pixels): their last pass only tone maps. The same pixels, without building the mipmaps
   // and reading 13 more taps per pixel every frame (Dec 12: that GPU time pays for the taller canvases of TP below).
-  // topFade (touch, the rise only): the helix fades into the page grey just under the menu bar (uv y from .x to .y; 2, 3: off)
+  // edge (touch, the rise only): its canvas' top and bottom rows fade into the page grey (uv height of the fade; 0: off)
   const NB0 = NB && touch;
   if (NB) {
     nbRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: false,
       generateMipmaps: !NB0, minFilter: NB0 ? LinearFilter : LinearMipmapLinearFilter, magFilter: LinearFilter });
     nbMat = new ShaderMaterial({
       uniforms: Object.assign({ tMap: { value: nbRT.texture }, px: { value: [1, 1] }, lod: { value: CFG.lowNearLod }, spread: { value: CFG.lowNearSpread },
-        topFade: { value: [2, 3] }, bgc: { value: U.liftColor.value } }, MK),
+        edge: { value: 0 }, bgc: { value: U.liftColor.value } }, MK),
       vertexShader: 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
       fragmentShader: NB0 ? [
-        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform vec2 topFade;\nuniform vec3 bgc;\nvarying vec2 vUv;',
+        '#include <common>\n#include <dithering_pars_fragment>\nuniform sampler2D tMap;\nuniform float edge;\nuniform vec3 bgc;\nvarying vec2 vUv;',
         'void main() {',
         '  vec4 s = texture2D( tMap, vUv );',
-        '  gl_FragColor = vec4( mix( s.rgb, bgc, smoothstep( topFade.x, topFade.y, vUv.y ) ), 1.0 );',
+        '  float f = edge > 0.0 ? smoothstep( 0.0, edge, vUv.y ) * smoothstep( 0.0, edge, 1.0 - vUv.y ) : 1.0;',
+        '  gl_FragColor = vec4( mix( bgc, s.rgb, f ), 1.0 );',
         '  #include <tonemapping_fragment>',
         '  #include <colorspace_fragment>',
         '  #include <dithering_fragment>',
@@ -455,8 +462,13 @@ export function start(X) {
       // (in steps of GS CSS px, GS x the pixel ratio a whole number: the canvas' pixels sit on the same grid as the screen's)
       const r = renderer.getPixelRatio(); GS = 1; while (GS < 8 && Math.abs(GS * r - Math.round(GS * r)) > 1e-6) GS++;
       XT = Math.round(.1 * vh / GS) * GS; XB = Math.round(.35 * vh / GS) * GS; FH = vh + XT + XB;
+      FR = Math.round(1.7 * vh / GS) * GS; EF = Math.round(.05 * vh);
       RT0 = offTop(rc);
       const nb = D.querySelector('.nav'); NAVB = nb ? clamp(nb.getBoundingClientRect().bottom, 0, .3 * vh) : 0;
+      // the fade under the menu bar: page grey at the bar's bottom, clear .16vh lower (a smoothstep, in steps)
+      const F = Math.round(.16 * vh), st = [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1].map(x => {
+        const a = 1 - x * x * (3 - 2 * x); return 'rgba(221,221,222,' + a.toFixed(3) + ') ' + (NAVB + F * x).toFixed(1) + 'px'; });
+      rf.style.height = (NAVB + F) + 'px'; rf.style.backgroundImage = 'linear-gradient(' + st.join(',') + ')';
     }
     M.vis = touch ? vh : innerHeight;   // phones: the canvas height (fixed), so the address bar never shifts an act
     M.hero = { top: offTop(hero), h: hero.offsetHeight, pin: pin ? pin.offsetHeight : innerHeight };
@@ -617,18 +629,21 @@ export function start(X) {
   }
   // TP: the renderer FH tall, showing the screen's rows from offY (a part of the same lens: the view runs on past the
   // screen's top and bottom, it is never stretched), and the canvas in the holder el, top px from its top
-  function frameTo(offY) {
+  // (h: the canvas' height, FH for the hero, FR for the rise; the buffers change size only when the act changes, at a
+  // moment neither helix is on screen)
+  function frameTo(offY, h) {
     if (fieldSized) unField();
-    if (szKey !== 'tp') { szKey = 'tp'; setSize(vw, FH); }
-    cam.fov = FOV; cam.aspect = vw / vh; cam.setViewOffset(vw, vh, 0, offY, vw, FH);
+    if (szKey !== 'tp' + h) { szKey = 'tp' + h; setSize(vw, h); }
+    cam.fov = FOV; cam.aspect = vw / vh; cam.setViewOffset(vw, vh, 0, offY, vw, h);
   }
-  function put(el, top) {
+  function put(el, top, H) {
     if (el !== at) {
       if (inEnd) endIn(false);
       (el === hc ? hc.firstChild : el || box).appendChild(cv); at = el;
-      cv.style.height = el ? FH + 'px' : ''; cv.style.top = '';
+      cv.style.height = el ? H + 'px' : ''; cv.style.top = '';
+      if (rf) D.documentElement.classList.toggle('c3-inrise', el === rc);
     }
-    if (el) { const h = FH + 'px', t = top + 'px'; if (cv.style.height !== h) cv.style.height = h; if (cv.style.top !== t) cv.style.top = t; }
+    if (el) { const h = H + 'px', t = top + 'px'; if (cv.style.height !== h) cv.style.height = h; if (cv.style.top !== t) cv.style.top = t; }
   }
   // the rows and columns of the screen (px, at the lens' own centre) a helix can reach: its bounding box, projected
   const pv = new Vector3();
@@ -663,7 +678,8 @@ export function start(X) {
   function endIn(on) {
     if (on === inEnd) return;
     inEnd = on;
-    if (on) { ecv.parentNode.insertBefore(cv, ecv); ecv.style.visibility = 'hidden'; cv.style.top = ''; cv.style.height = ecv.style.height; at = null; }
+    if (on) { ecv.parentNode.insertBefore(cv, ecv); ecv.style.visibility = 'hidden'; cv.style.top = ''; cv.style.height = ecv.style.height; at = null;
+      if (rf) D.documentElement.classList.remove('c3-inrise'); }
     else { box.appendChild(cv); cv.style.height = ''; ecv.style.visibility = ''; }
   }
   function liveField(dt, last) {
@@ -750,7 +766,7 @@ export function start(X) {
     if (W.i < WARM.length) {
       const s = WARM[W.i++], w0 = performance.now();
       if (s[2]) bits.position.y = 0;
-      if (TP) { RX = 0; frameTo(-XT); }   // (the touch canvases' own size)
+      if (TP) { RX = 0; frameTo(-XT, FH); }   // (the touch canvases' own size)
       stage(s[0], s[1], !!s[2], 1);
       draw(1 / 60);
       W.ms += performance.now() - w0;
@@ -779,17 +795,29 @@ export function start(X) {
   // slower from 40% (HW: the act's progress -> the path's, monotone): the last strand is still leaving as the pin lets
   // go, so it goes off with the headline, carried by the page, while it finishes its slide. Same path, same poses.
   const HW = [[0, 0], [.4, .4], [.75, .72], [1, .83], [1.25, .875], [1.6, .95]];
-  const warpH = p => PH ? curve(HW, p) : p;
+  const warpH = p => PH && p > .4 ? curve(HW, p) : p;   // (up to 40%: the act's own progress, exactly)
   const seen = (r, t0, t1) => r[2] > 0 && r[0] < vw && r[3] > t0 && r[1] < t1;
-  // the rise fades into the page grey over the FADE px under the menu bar (the bar is solid page grey; a helix running
-  // up under it was cut by a straight line)
-  function fade(offY) {
-    if (!NB0) return;
-    const v = nbMat.uniforms.topFade.value, F = Math.round(.16 * vh);
-    if (offY == null) { v[0] = 2; v[1] = 3; return; }
-    v[0] = 1 - (NAVB + F - offY) / FH; v[1] = 1 - (NAVB - offY) / FH;
+  // the rise's canvas: its top and bottom EF px fade into the page grey (the hero's: off)
+  function edgeFade(on) { if (NB0) nbMat.uniforms.edge.value = on ? EF / FR : 0; }
+  function frameOff() { if (szKey) { szKey = ''; cam.clearViewOffset(); cam.aspect = vw / vh; cam.updateProjectionMatrix(); setSize(vw, vh); } }
+  // where the rise's canvas goes: its top (px from the top of the screen the poses were drawn for, ys). The screen the
+  // page shows can be ahead of ys: by the glide still to go (y - ys) and, on iOS, by however far the page has scrolled
+  // since scrollY last changed (it comes in steps, every ~120 ms while the words glide on the compositor). That is
+  // carried on at the scroll's last speed (SM.v) for as long as a step usually takes (SM.T), so the canvas is placed
+  // around where the screen really is (moving it never moves the helix: the picture is drawn for its place). Of the
+  // screen, the rows from the menu bar's bottom down (the bar is solid) and Safari's bottom bar (.15vh) must be covered;
+  // FR leaves ~.3vh to spare on either side of that.
+  function lead(now, y, ys) {
+    const age = now - SM.tc, ext = age < SM.T + 60 ? SM.v * Math.min(age + 16, SM.T + 16) : 0;
+    return clamp(y - ys + ext, -1.2 * vh, 1.2 * vh);   // (a sanity bound)
   }
-  function frameOff() { if (szKey === 'tp') { szKey = ''; cam.clearViewOffset(); cam.aspect = vw / vh; cam.updateProjectionMatrix(); setSize(vw, vh); } }
+  function riseAt(now, y, ys, r) {
+    const d = lead(now, y, ys);
+    let off = d + (NAVB + 1.15 * vh) / 2 - FR / 2;
+    // (never past either end of the helix: the edge fade stays outside it)
+    off = Math.min(Math.max(off, r[1] - EF - 4), r[3] + EF + 4 - FR);
+    return off;
+  }
 
   function frame(now) {
     raf = 0;
@@ -825,18 +853,18 @@ export function start(X) {
         heroOn = pH < 1; riseOn = qI > 0 && qI < 1;
       } else {
         // the hero is on while it is pinned, then while its holder and some of the helix are still on screen
-        heroOn = tH < 1 || (y < M.hero.top + act + vh + XB && (poseHero(pH * LACT, t, 0), seen(reach(H1), -XT, vh + XB)));
-        riseOn = !heroOn && qU > -.02 && (poseRise(qI, t), H2.position.y += RX, seen(reach(H2), -.3 * vh, 1.3 * vh));
+        // (both judged against where the screen really is, ld ahead of ys: an act is on before its helix can show, so
+        // a quick scroll never finds a spot where a helix should be still empty, then fills it at once)
+        const ld = lead(now, y, ys);
+        heroOn = tH < 1 || (Math.min(ys, ys + ld) < M.hero.top + act + vh + XB && (poseHero(pH * LACT, t, 0), seen(reach(H1), -XT, vh + XB)));
+        riseOn = !heroOn && qU > -1 && (poseRise(qI, t), H2.position.y += RX, seen(reach(H2), Math.min(0, ld) - .3 * vh, Math.max(0, ld) + 1.3 * vh));
       }
-      if (heroOn) { frameTo(-XT); put(hc, -XT); fade(null); }
+      if (heroOn) { frameTo(-XT, FH); put(hc, -XT, FH); edgeFade(false); }
       else if (riseOn) {
-        // the rise's canvas: FH tall around the screen, leaning the way the page moves (it is placed from a scroll that
-        // can be a step behind the one on screen), never past either end of the helix; whole CSS pixels in the page
-        const r = reach(H2);
-        let off = -(FH - vh) / 2 + (SM.k < 1 ? clamp(SM.v * 150, -.2 * vh, .2 * vh) : 0);
-        off = Math.min(Math.max(off, r[1] - 4), r[3] + 4 - FH);
+        // the rise's canvas: FR tall around where the screen is (riseAt), in whole steps of the pixel grid in the page
+        const off = riseAt(now, y, ys, reach(H2));
         const P = Math.round((ys + off - RT0) / GS) * GS + RT0, offY = P - ys;
-        frameTo(offY); put(rc, 0); fade(offY);
+        frameTo(offY, FR); put(rc, 0, FR); edgeFade(true);
         const tf = 'translate3d(0,' + (P - RT0) + 'px,0)'; if (rc.style.transform !== tf) rc.style.transform = tf;
       } else if (endOn) { put(null); frameOff(); }
     } else {

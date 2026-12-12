@@ -89,6 +89,11 @@ html.c3-calm .c3-endf, html.zs-no3d .c3-endf { display: none; }
 .c3-risec { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 0; pointer-events: none; }
 .c3-heroc canvas, .c3-risec canvas { display: block; position: absolute; left: 0; top: 0; width: 100%; }
 html.c3-calm .c3-heroc, html.zs-no3d .c3-heroc, html.c3-calm .c3-risec, html.zs-no3d .c3-risec { display: none; }
+/* the rise fades into the page grey under the solid menu bar: a fixed layer above its canvas and under the words (it
+   stays put on the screen, the canvas scrolls with the page); its gradient is set by the script from the bar's height */
+.c3-risef { position: fixed; left: 0; right: 0; top: 0; height: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .4s; }
+html.c3-inrise .c3-risef { opacity: 1; }
+html.c3-calm .c3-risef, html.zs-no3d .c3-risef { display: none; }
 /* the field's top band is opaque grey: keep the section UNDER the reviews before it, as before, so it never cuts the review card's shadow */
 html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 
