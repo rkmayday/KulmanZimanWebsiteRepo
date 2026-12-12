@@ -564,16 +564,17 @@ void main() {
       flipBtn && flipBtn.addEventListener('click', () => setFlip(!fl.on));
       flipEl.addEventListener('click', e => { if (e.target.closest('a')) return; setFlip(!fl.on); });
     }
-    if (tilt && FINE && !RM) {
+    if (tilt && cardBox && FINE && !RM) {
       let r = null, q = 0, px = 0, py = 0;
       const upd = () => { q = 0; if (!r) return;
         const u = cl((px - r.left) / r.width, 0, 1), v = cl((py - r.top) / r.height, 0, 1);
         tilt.style.transform = 'perspective(1400px) rotateX(' + ((.5 - v) * 8).toFixed(2) + 'deg) rotateY(' + ((u - .5) * 10).toFixed(2) + 'deg)';
-        // the sheen: a pre-drawn soft light moved with a transform (the back face is mirrored, so it reads 1 - u)
-        sheens.forEach((sh, i) => { const uu = sh.parentNode === back ? 1 - u : u;
-          sh.style.transform = 'translate(' + (uu * 100).toFixed(1) + '%, ' + (v * 100 - 20).toFixed(1) + '%)'; }); };
-      tilt.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; r = tilt.getBoundingClientRect(); tilt.classList.add('is-hov'); });
-      tilt.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; if (!r) r = tilt.getBoundingClientRect(); px = e.clientX; py = e.clientY; if (!q) q = requestAnimationFrame(upd); });
+        // the sheen: a pre-drawn soft light moved with a transform, its centre right under the pointer (whichever face shows
+        // sits at rotateY(0) then, so neither face is mirrored)
+        const tr = 'translate(' + (u * 100).toFixed(1) + '%, ' + (v * 100).toFixed(1) + '%)';
+        sheens.forEach(sh => { sh.style.transform = tr; }); };
+      tilt.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; r = cardBox.getBoundingClientRect(); tilt.classList.add('is-hov'); });
+      tilt.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; if (!r) r = cardBox.getBoundingClientRect(); px = e.clientX; py = e.clientY; if (!q) q = requestAnimationFrame(upd); });
       tilt.addEventListener('pointerleave', () => { r = null; tilt.classList.remove('is-hov'); tilt.style.transform = ''; });
       addEventListener('scroll', () => { r = null; }, { passive: true });
     }
