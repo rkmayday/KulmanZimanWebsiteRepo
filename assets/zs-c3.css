@@ -80,6 +80,15 @@ html.c3-calm .c3-still, html.zs-no3d .c3-still { display: block; }
 .c3-endf::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(#ddddde, rgba(221, 221, 222, 0)); }
 html.c3-endlive .c3-endf { display: block; }
 html.c3-calm .c3-endf, html.zs-no3d .c3-endf { display: none; }
+/* phones and tablets (Dec 12): the hero and the rise are drawn in holders the browser scrolls too (assets/c3/helix, TP).
+   The hero's is a sticky box exactly as tall as the pinned headline (.c3-pin), so it holds with the headline and lets go
+   with it; its canvas runs on above and below the screen. The rise's sits in the page behind every section (like the
+   fixed canvas) and is placed around the helix. */
+.c3-heroc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.c3-heroc > i { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; }
+.c3-risec { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 0; pointer-events: none; }
+.c3-heroc canvas, .c3-risec canvas { display: block; position: absolute; left: 0; top: 0; width: 100%; }
+html.c3-calm .c3-heroc, html.zs-no3d .c3-heroc, html.c3-calm .c3-risec, html.zs-no3d .c3-risec { display: none; }
 /* the field's top band is opaque grey: keep the section UNDER the reviews before it, as before, so it never cuts the review card's shadow */
 html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 
