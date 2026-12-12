@@ -431,8 +431,9 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 @media (max-width: 767px) {
   body.c3 { font-size: 16px; }
   /* phones (Ryder, Dec 11: "make it move 20% slower"): the helix gets 25% more scroll to leave (88svh, was 70: the hero
-     was 170svh) and to rise (the interlude was 110svh) */
-  .c3-hero { height: 188vh; height: 188svh; }
+     was 170svh) and to rise (the interlude was 110svh). Dec 12 (Ryder: the first strand, "scroll through the dna much
+     slower"): 50% more again to leave, 132svh (the rise keeps its 163svh: "the scroll is perfect") */
+  .c3-hero { height: 232vh; height: 232svh; }
   .c3-h1 { top: 41%; font-size: clamp(28px, 7.7vw, 36px); line-height: 1.14; width: calc(100vw - 40px); }
   .c3-br { display: inline; }
   .c3-foot { bottom: max(22px, env(safe-area-inset-bottom)); gap: 24px; }

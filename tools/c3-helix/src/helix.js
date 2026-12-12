@@ -146,6 +146,9 @@ export function start(X) {
   // how fast the helices turn (Ryder, Dec 11: "it SPINS too quick"): phones 80% slower, computers 35% slower (tablets as before).
   // Scales every turn: the idle turn, the turn with the scroll, the hero's entrance glide and the ending's pieces
   const SPINK = PH ? .2 : touch ? 1 : .65;
+  // phones, Dec 12 (Ryder: the first strand scrolls "much slower, but it needs to spin just as much as it originally did";
+  // the second "spin 20% more"): the hero spins as before Dec 11 (x1), the rise x0.24 (was x0.2)
+  const SPINH = PH ? 1 : SPINK, SPINR = PH ? .24 : SPINK;
   if (X.cfg) Object.assign(CFG, X.cfg);
   const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
@@ -453,6 +456,7 @@ export function start(X) {
     const w = innerWidth;
     // phones: the address bar changes the height all the time while scrolling; only a new width (a turn) resizes
     if (!touch || w !== lastW) {
+      if (inEnd || fieldSized) leaveField();   // (the ending's canvas comes back first; it is sized again when next needed)
       vw = w; vh = touch ? Math.max(lvh(), innerHeight) : innerHeight; lastW = w;
       setSize(vw, vh); szKey = '';
       cam.aspect = vw / vh; cam.updateProjectionMatrix();
@@ -503,7 +507,7 @@ export function start(X) {
     H1.scale.setScalar(R);
     const inner = H1.userData.inner;
     // spinX: a last extra turn as it leaves (Garri's top-right end turns to lie level, pointing right, before it goes)
-    inner.rotation.y = P.ph + SPINK * (t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN);
+    inner.rotation.y = P.ph + SPINH * (t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN);
     inner.position.y = uTop / (R * Math.cos(tl)) - gHero.userData.len / 2;
   }
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
@@ -527,7 +531,7 @@ export function start(X) {
   function poseRise(q, t) {
     const P = KF.rise;
     H2.position.set(0, RZ.y0 + RZ.v * q, 0); H2.rotation.set(RZ.th, 0, 0); H2.scale.setScalar(RZ.R);
-    H2.userData.inner.rotation.y = P.ph + SPINK * (t * idle + TAU * P.spinAct * q); H2.userData.inner.position.y = 0;
+    H2.userData.inner.rotation.y = P.ph + SPINR * (t * idle + TAU * P.spinAct * q); H2.userData.inner.position.y = 0;
   }
   // Act 3, the ending: six still pieces fixed on the screen around the last call to action, their inner ends around an
   // empty middle and their outer ends running off the edges (a phone sees the middle of the same ring)
@@ -606,7 +610,7 @@ export function start(X) {
     let ok = false;
     try { ectx.drawImage(cv, 0, 0); ok = ectx.getImageData(0, ecv.height - 1, 1, 1).data[3] > 0; } catch (e) { ok = false; }
     if (!ok) { TE = false; D.documentElement.classList.remove('c3-endlive'); }
-    unField();
+    if (!inEnd) unField();   // (while the canvas is in the section it keeps the field's size)
     renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
     return true;
   }
@@ -682,15 +686,23 @@ export function start(X) {
       if (rf) D.documentElement.classList.remove('c3-inrise'); }
     else { box.appendChild(cv); cv.style.height = ''; ecv.style.visibility = ''; }
   }
-  function liveField(dt, last) {
-    fieldSize(); fieldScene(); spinField(fieldT); endIn(true); draw(dt);
-    if (last) { try { ectx.clearRect(0, 0, ecv.width, ecv.height); ectx.drawImage(cv, 0, 0); } catch (e) {} endIn(false); }
-    else return;
-    renderer.setRenderTarget(null); renderer.clear(); bits.visible = false;
+  function liveField(dt) { fieldSize(); fieldScene(); spinField(fieldT); endIn(true); draw(dt); }
+  // Dec 12 (Ryder, the same lag still there): switching in and out of the field resized every render target (Retina,
+  // AO + blur passes) and moved the canvas, a ~100 ms stall each time the ending came near or went away again. Now the
+  // canvas stays in the section, at the field's size, until a helix needs the fixed canvas again (so scrolling up and down
+  // around the reviews switches nothing), and the switches themselves happen while the page sits still (prep(), below).
+  // (no copy back on leaving: the section is off the screen whenever its canvas goes, and comes back live before it shows)
+  function leaveField() { if (inEnd) endIn(false); if (fieldSized) unField(); bits.visible = false; }
+  function prep() {
+    if (!TE || FORCE || TP || !M.inter || !M.end) return;
+    const y = scrollY, below = M.inter.top + M.inter.h, toEnd = y > (below + M.end.top - vh) / 2;
+    if (toEnd && !inEnd) { fieldSize(); endIn(true); }
+    else if (!toEnd && (inEnd || fieldSized)) leaveField();
   }
 
   // ---------- one loop for the whole page: it only draws while a helix is on screen and something moves ----------
   const S = { h: 0, i: 0 };
+  let still0 = false, stillT = 0;   // (see the scroll listener)
   let raf = 0, last = 0, dirty = true, drawn = false, t = 0, frozen = false, frames = 0, jsMs = 0;
   const kick = () => { if (!raf && !D.hidden) raf = requestAnimationFrame(frame); };
   // under the loading screen only the first frame is drawn (it tells the loader we are ready); the rest waits for it to
@@ -888,7 +900,8 @@ export function start(X) {
     // touch: the ending's own canvas, live while its section is within a screen of view (never with an act on screen)
     const fieldNear = TE && !FORCE && !heroOn && !riseOn && y + M.vis > M.end.top - .3 * vh && y < M.end.top + M.end.h;
     if (fieldNear || endOn) fieldT += dt;
-    if (fieldNear) { liveField(dt); drawn = false; } else if (inEnd) { liveField(0, true); unField(); } else if (fieldSized) unField();
+    if (fieldNear) { liveField(dt); drawn = false; } else if ((inEnd || fieldSized) && (heroOn || riseOn || endOn)) leaveField();
+    else if (still0 && !heroOn && !riseOn && !endOn) prep();
     // the ending: still pieces that scroll in whole with their section, then stay put once it reaches the top
     if (endOn) bits.position.y = FORCE ? 0 : -Math.max(0, M.end.top - y) / vh;
     // ... and never show above their own section: a soft 160 px fade that starts 80 px above the section's top (a CSS
@@ -912,7 +925,8 @@ export function start(X) {
     ready3d();   // the loader waits for this (after the very first frame)
     if (!hold && (heroOn || riseOn || endOn || fieldNear || moving)) kick();   // (the ending's pieces turn too, Dec 10)
   }
-  addEventListener('scroll', () => { dirty = true; kick(); }, { passive: true });
+  // (the page has sat still for 300 ms: prep() may switch the canvas then, where no one sees the frame it takes)
+  addEventListener('scroll', () => { dirty = true; kick(); still0 = false; clearTimeout(stillT); stillT = setTimeout(() => { still0 = true; kick(); }, 300); }, { passive: true });
   D.addEventListener('visibilitychange', () => { if (!D.hidden) { last = 0; kick(); } });
   // phones and tablets: the address bar showing or hiding only changes the height; nothing on the page moves with it
   addEventListener('resize', () => { if (!touch || innerWidth !== lastW) measure(); });
