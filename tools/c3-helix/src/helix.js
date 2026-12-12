@@ -149,6 +149,9 @@ export function start(X) {
   // phones, Dec 12 (Ryder: the first strand scrolls "much slower, but it needs to spin just as much as it originally did";
   // the second "spin 20% more"): the hero spins as before Dec 11 (x1), the rise x0.24 (was x0.2)
   const SPINH = PH ? 1 : SPINK, SPINR = PH ? .24 : SPINK;
+  // (Dec 12, Ryder: past the first strand "when i scroll the dna should spin 35% more only as i scroll": phones, the hero's
+  // scroll-driven turn x1.35; the idle turn stays)
+  const SCRH = PH ? 1.35 : 1;
   if (X.cfg) Object.assign(CFG, X.cfg);
   const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
@@ -507,7 +510,7 @@ export function start(X) {
     H1.scale.setScalar(R);
     const inner = H1.userData.inner;
     // spinX: a last extra turn as it leaves (Garri's top-right end turns to lie level, pointing right, before it goes)
-    inner.rotation.y = P.ph + SPINH * (t * idle + P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN);
+    inner.rotation.y = P.ph + SPINH * (t * idle + SCRH * P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN);
     inner.position.y = uTop / (R * Math.cos(tl)) - gHero.userData.len / 2;
   }
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
