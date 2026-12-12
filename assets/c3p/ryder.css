@@ -444,6 +444,13 @@ html.c3p-nogl .rz-endin, html.c3p-nogl .rz-endout { position: relative; z-index:
   .rz-it { min-height: 0; padding-bottom: 72px; }
 }
 
+/* tablets and computers (Dec 12, Ryder: "nice cut circle"): the finale's ring is centred in its section and its light
+   fades out over the navy-to-grey hand-off at the end of main (clamp(120px, 20vh, 220px) tall, plus the shader's 170px
+   ramp). The section now runs that much further down, so the whole ring stays above it and closes on clean navy */
+@media (min-width: 768px) {
+  .rz-end { --rz-F: calc(clamp(120px, 20vh, 220px) + 190px); min-height: calc(100svh + var(--rz-F)); padding-bottom: calc(9vh + var(--rz-F)); }
+}
+
 /* computers, stacked: the name a little smaller, so the photo, name and contact row read as one block */
 @media (min-width: 1024px) { .rz-h1 { font-size: clamp(88px, 8vw, 120px); } }
 
