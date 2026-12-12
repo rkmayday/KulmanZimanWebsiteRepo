@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v601**. Next version: **v602**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v602**. Next version: **v603**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v602 (Dec 12): phone DNA "so laggy" (the whole page juddered: GPU overloaded): touch no longer uses the NB pipeline (4x MSAA half-float target + full-screen tone pass, which only tone-mapped since phones have no near blur); it draws direct with antialias, same resolution, same look (screenshots match). The rise's edge fade is now a CSS mask on the canvas (edgeFade). If still laggy: the TP canvases are 1.45vh (hero) and 1.7vh (rise) tall, that oversize is the next cost.
 v601 (Dec 12): phones, the hero's scroll-driven turn x1.35 (SCRH in helix.js; idle turn unchanged).
 v600 (Dec 12): desktop stall past the reviews, for real: each switch into/out of the ending field resized every render target (Retina, AO+DOF) and moved the canvas, ~100 ms each time. Now the canvas stays in the section at field size until a helix needs it, and prep() does the switch while the page sits still 300 ms (helix.js leaveField/prep). Phones: hero 232svh (act 132svh, +50%) with spin x1 (SPINH), rise spin x0.24 (SPINR); the ending field keeps SPINK .2.
 v599 (Dec 12): Ryder page timeline circles get their own layer (translateZ) so iPhone Safari stops drawing the sticky marker over them ("the circle is cut").
