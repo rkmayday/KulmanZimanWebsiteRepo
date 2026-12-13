@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v606**. Next version: **v607**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v607**. Next version: **v608**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v607 (Dec 13): (1) HOME DNA shorter (Ryder: "3 scrolls, make it like 1.75"): the first strand's scroll act x 1.75/3 on every size (zs-c3.css .c3-hero: computers 165vh, tablets 150vh, phones 177svh); the spin keeps its total (progress is normalised). (2) LAMENEE round (Brandon, WhatsApp Dec 13): see the LAMENEE section. Also cleared all 169 old UI-check problems on the 7 LAMENEE pages (letter room on split letters, outline rings, menu lines centred, deliberate crops marked data-uick-crop).
 v606 (Dec 12): Ryder card cursor glow sat in the wrong place: the back face read 1 - u (mirrored) but the showing face is always at rotateY(0), and y had a -20% offset. Now both faces use translate(u%, v%) from the untilted #rz-card rect; centre within 2px of the cursor.
 v605 (Dec 12): Ryder page finale ring was cut at the bottom on desktop (the shader fades all light over main's navy-to-grey hand-off + 170px ramp). 768+: .rz-end is taller by --rz-F (hand-off + 190px), so the ring closes whole.
 v604 (Dec 12): Ryder page on computers uses the stacked layout (the old tablet block is now @media all, overriding the side-by-side one; name clamp(88px,8vw,120px) on 1024+). Name span gets .06em overhang room (WebKit layer cut the r).
@@ -907,6 +908,15 @@ from the notes up to Dec 11.
   the competitor (StreetPoller). Look: black, white, logo cream, deep rose accent `#b4233c` / `#e8607a` used small;
   Cormorant serif body, Jost. Forms go to partnerships@lamenee.com via FormSubmit (they must click the activation
   email). Real videos later: never autoplay a wall; posters, 1-2 clips at a time.
+- Dec 13 (Brandon's notes): "Every format, one team" section REMOVED (same as Build your crew); the "LAMENEE in numbers"
+  figures REMOVED (Trusted by Novig + Forbes stay); the made-up reel cards under What we do REPLACED by their real videos:
+  the Gone viral row now sits right under What we do, no "Our top ten" heading, no 01-10 numbers. VIDS = (kind, id,
+  title), kind yt/tt/ig (TikTok player/v1, Instagram /reel/<code>/embed/); 3 basketball ones out, his 2 TikToks + 1 IG reel
+  in (posters from their covers in lamenee-img/reels). Forms (Home + Contact step 1): "What does your brand need?" chips =
+  Street Interviews, Podcast Production, UGC, Full Social Media Takeover, Photography (select all that apply), then
+  "Anything else" (placeholder "Campaign dates, products, goals"). Footer (all pages): socials (Instagram, TikTok, YouTube,
+  all @lameneeagency; LinkedIn link still unknown), the LAMENEE logo big and faint at the bottom (filled, not outlined),
+  "(c) 2026 Lamenee LLC" and "Company names and logos are property of their owners, used for identification only."
 - Open: the 4th "By the numbers" stat card ("40%+ ... Gen Z", cut off in Brandon's screenshot) when Ryder sends the
   rest; the TikTok note; confirm page names with Brandon; long-form videos from Grace; the Google Sheet editing;
   the "text gets cut out" note (nothing found; ask for a screenshot); payment.

@@ -53,9 +53,19 @@ def nav(cur):
             '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header>'
             f'<div class="mmenu" id="mmenu" hidden><nav aria-label="Menu">{ms}</nav></div>')
 
+# Dec 13 (Brandon): their socials, the logo big at the bottom, "(c) 2026 Lamenee LLC" and a line for legal reasons
+SOCIALS = [("Instagram", "https://www.instagram.com/lameneeagency/",
+            '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/>'),
+           ("TikTok", "https://www.tiktok.com/@lameneeagency",
+            '<g transform="translate(-.7 1)"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></g>'),
+           ("YouTube", "https://www.youtube.com/@lameneeagency",
+            '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>')]
+SOC = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="LAMENEE on {n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg></a>' for n, u, ic in SOCIALS)
 FOOT = ('<footer><div class="wrap"><div class="fb">' + WORDMARK + '<p>We Bring Your Brand To Life.</p></div>'
         '<nav class="fl" aria-label="Footer"><p class="k">Pages</p>' + "".join(f'<a href="/preview/{s}">{n}</a>' for s, n in PAGES) + '</nav>'
-        f'<div class="fc"><p class="k">Start</p><a class="btn calm" href="{WORK}">Work with us</a></div></div></footer>')
+        f'<div class="fc"><p class="k">Start</p><a class="btn calm" href="{WORK}">Work with us</a><div class="soc">{SOC}</div></div></div>'
+        '<div class="wrap fbig-w"><img class="fbig" src="/preview/lamenee-img/wordmark.svg" alt="" width="556" height="78" loading="lazy"></div>'
+        '<div class="wrap fleg-w"><div class="flegal"><p>&copy; 2026 Lamenee LLC</p><p>Company names and logos are property of their owners, used for identification only.</p></div></div></footer>')
 
 def cta(kicker, title):
     return f'<section class="cta2"><div class="wrap"><p class="k rv">{kicker}</p><h2 class="rv">{title}</h2><a class="btn rv calm" href="{WORK}">Work with us</a></div></section>'
@@ -66,10 +76,10 @@ SHARED_CSS = r'''
 .nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:22px}
 .nav ul a[aria-current="page"]{opacity:1;color:var(--rose)}
 .nav .nav-cta{padding:11px 18px;font-size:11px;letter-spacing:.16em}
-.menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;position:relative;cursor:pointer;padding:0}
+.menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:0;outline:1px solid var(--line);outline-offset:-1px;background:transparent;position:relative;cursor:pointer;padding:0}
 .menu-btn i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1)}
-.menu-btn i:first-child{top:17px}.menu-btn i:last-child{top:25px}
-.menu-open .menu-btn i:first-child{top:21px;transform:rotate(45deg)}.menu-open .menu-btn i:last-child{top:21px;transform:rotate(-45deg)}
+.menu-btn i:first-child{top:17.25px}.menu-btn i:last-child{top:25.25px}
+.menu-open .menu-btn i:first-child{top:21.25px;transform:rotate(45deg)}.menu-open .menu-btn i:last-child{top:21.25px;transform:rotate(-45deg)}
 .mmenu{position:fixed;inset:0;z-index:49;background:var(--cream);display:grid;align-content:center;padding:100px max(22px,env(safe-area-inset-left)) 40px;opacity:0;transition:opacity .4s}
 .mmenu.on{opacity:1}
 .mmenu a{display:block;font:300 clamp(2.6rem,11vw,4.2rem)/1.14 var(--serif);text-decoration:none;color:var(--ink);transform:translateY(22px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i) * 45ms)}
@@ -90,6 +100,15 @@ footer .fl a{color:var(--cream);text-decoration:none;font:400 1.2rem var(--serif
 footer .fl a:hover{opacity:1;color:var(--rose2)}
 footer .fc{display:grid;gap:12px;align-content:start}
 footer .fc .btn{background:var(--cream);color:var(--ink)}
+footer .soc{display:flex;gap:10px;margin-top:10px}
+footer .soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--cream);outline:1px solid rgba(246,239,232,.22);outline-offset:-1px;opacity:.85;transition:outline-color .3s,color .3s,opacity .3s,transform .3s}
+footer .soc a:hover{outline-color:var(--rose2);color:var(--rose2);opacity:1;transform:translateY(-2px)}
+footer .soc svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer .fbig-w,footer .fleg-w{display:block;}
+footer .fbig-w{margin-top:clamp(50px,8vw,90px)}
+footer img.fbig{display:block;width:100%;height:auto;opacity:.16}
+footer .flegal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:clamp(24px,3vw,36px);padding-top:20px;border-top:1px solid rgba(246,239,232,.12)}
+footer .flegal p{margin:0;font:400 13px/1.5 var(--sans)!important;opacity:.55}
 /* page openings, sections, the closing band */
 .pgh{padding:clamp(130px,17vh,180px) 0 clamp(60px,9vh,100px);position:relative;overflow:hidden}
 .ph-t{font:300 clamp(3.8rem,10vw,9rem)/.95 var(--serif);letter-spacing:-.03em;margin:16px 0 0}
@@ -101,10 +120,11 @@ footer .fc .btn{background:var(--cream);color:var(--ink)}
 .dark .ph-t em,.dark h2 em{color:var(--rose2)}
 h1 .ch2{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 26ms)}
 h1.in .ch2{opacity:1;transform:none;filter:none}
+h1 .ch2{padding:0 .25em;margin:0 -.25em}
 h1 .wd{display:inline-block;white-space:nowrap}
 .sec{padding:120px 0}
 .sec .s{color:var(--mut);max-width:520px;margin:22px 0 0}
-.lit span{opacity:.16;transition:opacity .4s}.lit span.on{opacity:1}
+.lit span{opacity:.16;transition:opacity .4s;padding:0 .2em;margin:0 -.2em}.lit span.on{opacity:1}
 .cta2{background:var(--ink);color:var(--cream);text-align:center;padding:130px 0}
 .cta2 .k{color:rgba(246,239,232,.55)}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
@@ -305,7 +325,7 @@ TL_BODY = f'''<section class="pgh tl-hero"><div class="wrap">
   <h1 class="split ph-t">The right <em>faces.</em></h1>
   <p class="lede">Creators, comedians, models, hosts and the crew behind the camera. One network, matched to your brand. Drag the ring to spin it.</p>
 </div>
-<div class="ring-wrap" id="ringWrap" aria-label="Talent types" role="img"><div class="ring" id="ring">{ring}</div></div>
+<div class="ring-wrap" id="ringWrap" aria-label="Talent types" role="img"><div class="ring" id="ring" data-uick-crop>{ring}</div></div>
 </section>
 <section class="sec tm"><div class="wrap">
   <p class="k rv">Your dedicated team</p><h2 class="rv">Every client gets <em>a team.</em></h2>
@@ -399,7 +419,7 @@ WK_CSS = r'''
 .ft2{position:absolute;left:16px;right:16px;bottom:44px}
 .ft2 h3{font:300 clamp(1.9rem,3.2vw,2.6rem)/1 var(--serif);font-style:italic;margin:0}
 .ft2 p{margin:10px 0 0!important;font-size:1em!important;opacity:.75}
-.play{position:absolute;left:50%;top:40%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1.5px solid currentColor;opacity:.75}
+.play{position:absolute;left:50%;top:40%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;outline:1px solid currentColor;outline-offset:-1px;opacity:.75}
 .play::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent currentColor}
 .fbar{position:absolute;left:16px;right:16px;bottom:18px;height:2px;background:currentColor;opacity:.3}
 .fbar i{display:block;height:100%;width:30%;background:currentColor;animation:pl 6s linear infinite}
@@ -514,24 +534,24 @@ AB_JS = r'''
 BUDGETS = ["Not sure yet", "Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+"]
 whens = "".join(f'<label class="opt2"><input type="radio" name="when" value="{w}"><span class="ot">{w}</span></label>' for w in ["As soon as possible", "This month", "Next month", "Just exploring"])
 bud_opts = "".join(f'<label class="opt2"><input type="radio" name="budget" value="{b}"><span class="ot">{b}</span>{"" if b == "Not sure yet" else '<span class="od">per month</span>'}</label>' for b in BUDGETS)
-chips = "".join(f'<label class="fc"><input type="checkbox" name="fmt" value="{f[0]}"><span>{f[0]}</span></label>' for f in FORMATS)
+chips = "".join(f'<label class="fc"><input type="checkbox" name="fmt" value="{n}"><span>{n}</span></label>' for n in M["NEEDS_LIST"])
 CT_BODY = f'''<section class="sec ct" id="brief"><div class="wrap ct-g">
   <div class="ct-l">
     <p class="k">Contact</p>
     <h1 class="split ph-t ct-t">Let's <em>talk.</em></h1>
     <p class="lede">Tell us what your brand needs. It takes about a minute, and it goes straight to our team.</p>
     <p class="ct-mail">Or email us at <a href="mailto:partnerships@lamenee.com">partnerships@lamenee.com</a></p>
-    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Budget</dt><dd data-b="budget">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
+    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Needs</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Budget</dt><dd data-b="budget">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
   </div>
   <form class="wiz" id="wiz" novalidate>
     <div class="wz-head"><p class="wz-n" id="wzn">Step 1 of 4</p><div class="wz-bar"><i id="wzbar"></i></div></div>
-    <fieldset class="wz" data-s="0"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips">{chips}</div></fieldset>
+    <fieldset class="wz" data-s="0"><legend>What does your brand need?</legend><p class="hint">Select all that apply.</p><div class="fchips">{chips}</div></fieldset>
     <fieldset class="wz" data-s="1"><legend>What's your monthly budget?</legend><div class="opts2">{bud_opts}</div></fieldset>
     <fieldset class="wz" data-s="2"><legend>When do you want to start?</legend><div class="opts2">{whens}</div></fieldset>
     <fieldset class="wz" data-s="3"><legend>Your details</legend><div class="fgrid">
       <label>Name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
       <label class="full">Email<input type="email" name="email" required autocomplete="email"></label>
-      <label class="full">Anything else?<textarea name="msg" rows="4" placeholder="Campaign dates, street interviewers, podcast, editor, goals"></textarea></label></div></fieldset>
+      <label class="full">Anything else?<textarea name="msg" rows="4" placeholder="Campaign dates, products, goals"></textarea></label></div></fieldset>
     <div class="wz-nav"><button type="button" class="btn ghost" id="wzb">Back</button><button type="button" class="btn" id="wzf">Next</button></div>
     <p class="wz-err" id="wzerr" role="alert" hidden>That did not go through. Please try again, or email partnerships@lamenee.com.</p>
     <div class="wz-done" id="wzdone" hidden><p class="dn-t">Thank you.</p><p>Your brief is on its way to the LAMENEE team. We will be in touch soon.</p></div>
@@ -635,7 +655,7 @@ CT_JS = r'''
   wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===1||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
   var sending=false;
   fw.addEventListener('click',function(){if(!ok()||sending)return;if(cur<steps.length-1){go(cur+1);return}
-    var e=wiz.elements,d={formats:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
+    var e=wiz.elements,d={needs:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
     sending=true;fw.textContent='Sending...';$('#wzerr').hidden=true;
     window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.budget+')',d).then(function(sent){sending=false;
       if(!sent){fw.textContent='Send brief';$('#wzerr').hidden=false;return}
@@ -679,7 +699,7 @@ CR_CSS = r'''
 .jr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:28px 30px;border:1px solid var(--line);border-radius:24px;transition:box-shadow .45s,background .45s,color .45s}
 .jr>svg{width:34px;height:34px;fill:none;stroke:var(--rose);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .jr .k{margin:0}.jr h3{font:400 clamp(1.8rem,3vw,2.4rem)/1.05 var(--serif);margin:6px 0 8px}.jr-t p:not(.k){margin:0;color:var(--mut);max-width:62ch}
-@media (hover:hover){.jr:hover{background:var(--ink);color:var(--cream)}.jr:hover .jr-t p:not(.k){color:rgba(246,239,232,.7)}.jr:hover .btn.ghost{color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}}
+@media (hover:hover){.jr:hover{background:var(--ink);color:var(--cream)}.jr:hover .jr-t p:not(.k){color:rgba(246,239,232,.7)}.jr:hover .btn.ghost{color:var(--cream);outline-color:var(--cream)}}
 .ap-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
 .apply .s{color:rgba(246,239,232,.75)}
 .apf{display:grid;grid-template-columns:1fr 1fr;gap:12px}

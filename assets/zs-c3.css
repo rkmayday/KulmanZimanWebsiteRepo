@@ -98,7 +98,7 @@ html.c3-calm .c3-risef, html.zs-no3d .c3-risef { display: none; }
 html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
-.c3-hero { height: 211vh; }   /* computers: the helix's act is 111vh of scroll (Ryder, Dec 11: "move 10% slower"; was 100vh) */
+.c3-hero { height: 165vh; }   /* computers: the helix's act is 65vh of scroll (Ryder, Dec 13: "3 scrolls, make it like 1.75": 111 x 1.75/3; the spin keeps its total) */
 .c3-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 /* without the live helix (reduced motion, no WebGL) there is nothing to play: the hero is one plain screen */
 html.c3-calm .c3-hero { height: auto; }
@@ -433,7 +433,8 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   /* phones (Ryder, Dec 11: "make it move 20% slower"): the helix gets 25% more scroll to leave (88svh, was 70: the hero
      was 170svh) and to rise (the interlude was 110svh). Dec 12 (Ryder: the first strand, "scroll through the dna much
      slower"): 50% more again to leave, 132svh (the rise keeps its 163svh: "the scroll is perfect") */
-  .c3-hero { height: 232vh; height: 232svh; }
+  /* Dec 13 (Ryder: "3 scrolls, make it like 1.75"): the act is 77svh (132 x 1.75/3), the spin keeps its total */
+  .c3-hero { height: 177vh; height: 177svh; }
   .c3-h1 { top: 41%; font-size: clamp(28px, 7.7vw, 36px); line-height: 1.14; width: calc(100vw - 40px); }
   .c3-br { display: inline; }
   .c3-foot { bottom: max(22px, env(safe-area-inset-bottom)); gap: 24px; }
@@ -471,7 +472,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-facts { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; gap: 8px 22px; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
-  .c3-hero { height: 185vh; }
+  .c3-hero { height: 150vh; }   /* Dec 13: act 85 x 1.75/3 */
   .c3-h1 { font-size: clamp(40px, 5.6vw, 54px); }
   .c3-intro p { font-size: 21px; max-width: 30ch; }
 }

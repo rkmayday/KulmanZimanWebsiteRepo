@@ -22,7 +22,7 @@ h2{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1}
 h2 em,h1 em{font-style:italic}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;font:500 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,outline-color .35s,background .35s,color .35s}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(246,239,232,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s}
@@ -88,12 +88,14 @@ h2 em,h1 em{font-style:italic}
 .row span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-right:12px;vertical-align:.18em}
 .trust{display:flex;align-items:center;gap:28px;margin-top:70px;padding-top:34px;border-top:1px solid rgba(246,239,232,.14);flex-wrap:wrap}
 .trust .k{margin:0}
+/* Dec 13: the numbers are gone, so Trusted by opens this band */
+.nums{padding:80px 0 90px}.nums .trust{margin-top:0;padding-top:0;border-top:0}
 .trust .logo{font:500 clamp(1.6rem,3vw,2.2rem)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.9}
 @media (max-width:860px){.ng{grid-template-columns:1fr}.lead b{font-size:clamp(8rem,40vw,12rem)}}
 /* philosophy */
 .phil{padding:150px 0 120px}
 .phil .big{font:300 clamp(2.2rem,5vw,4.4rem)/1.08 var(--serif);max-width:20ch;margin:22px 0 0}
-.phil .big span{opacity:.16;transition:opacity .4s}.phil .big span.on{opacity:1}
+.phil .big span{opacity:.16;transition:opacity .4s;padding:0 .2em;margin:0 -.2em}.phil .big span.on{opacity:1}
 .phil p.s{max-width:560px;color:var(--mut);margin:34px 0 0}
 /* "Why social media? The numbers don't lie." (Brandon, Dec 9): stat cards, dark and cream in turn, each with its source */
 .why{padding:110px 0 120px}
@@ -254,7 +256,9 @@ h2 em,h1 em{font-style:italic}
 .cta form{max-width:620px;margin:46px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 .cta label{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .cta input,.cta textarea,.cta select{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
-.cta .full{grid-column:1/-1}.cta textarea{min-height:120px;resize:vertical}
+.cta .full{grid-column:1/-1}
+.cta .needs .nl{margin:6px 0 10px!important;font:500 11px/1.4 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.cta .needs .nh{margin:10px 0 4px!important;font:400 13px/1.4 var(--sans)!important;color:var(--mut)}.cta textarea{min-height:120px;resize:vertical}
 .cta .btn{justify-self:start}.cta .sent{grid-column:1/-1;margin:0;color:var(--ink);font:300 1.3rem var(--serif);font-style:italic}
 .cta .note{grid-column:1/-1;margin:0;font-size:12px;color:var(--mut)}
 @media (max-width:560px){.cta form{grid-template-columns:1fr}}
@@ -281,6 +285,7 @@ p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{font-
 h2{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}
 h2 .ch2{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}
 h2.in .ch2,h2.rv.in .ch2{opacity:1;transform:none;filter:none}
+h2 .ch2{padding:0 .25em;margin:0 -.25em}
 h2 .wd{display:inline-block;white-space:nowrap}
 /* a rose glow follows the (normal) pointer and lights what it passes over */
 @media (hover:hover) and (pointer:fine){
@@ -334,8 +339,8 @@ h2 .wd{display:inline-block;white-space:nowrap}
 .cover{position:absolute;inset:0;z-index:1;background:var(--cream);clip-path:inset(0 0 0 0);pointer-events:none;animation:cv 1.25s 1.55s cubic-bezier(.76,0,.24,1) forwards}
 @keyframes cv{to{clip-path:inset(0 0 100% 0)}}
 .hero .tag{opacity:1;animation:none}
-.tw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .16em;margin-bottom:-.16em}
-.tw i{display:inline-block;font-style:inherit;transform:translateY(112%);animation:tw 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(2.1s + var(--w) * 75ms)}
+.tw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .24em;margin:0 -.04em -.24em}
+.tw i{display:inline-block;font-style:inherit;padding-right:.08em;margin-right:-.08em;transform:translateY(112%);animation:tw 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(2.1s + var(--w) * 75ms)}
 @keyframes tw{to{transform:none}}
 .hero .line{animation-delay:2.5s}.hero .acts{animation-delay:2.7s}
 html:has(.hero) .nav{animation:navin 1s 2.3s cubic-bezier(.16,1,.3,1) both}
@@ -422,7 +427,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 .cardrow .reel .w{font-size:clamp(1.3rem,1.9vw,1.75rem)}
 .cardrow.off .cr-t,.cardrow.off .reel .bar i{animation-play-state:paused}
 /* gone viral: their real videos, tap to play */
-.vids{background:var(--ink);color:var(--cream);padding:120px 0 110px;overflow:hidden}
+.vids{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,96px) 0 110px;overflow:hidden}
 .vids .k{color:rgba(246,239,232,.55)}.vids h2 em{color:var(--rose2)}
 .vids p.s{color:rgba(246,239,232,.7);max-width:520px;margin:22px 0 0}
 .vh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
@@ -465,10 +470,10 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 .nav .wrap{gap:22px}.nav nav{margin-left:auto}.nav ul{gap:22px}
 .nav ul a[aria-current="page"]{opacity:1;color:var(--rose)}
 .nav .nav-cta{padding:11px 18px;font-size:11px;letter-spacing:.16em}
-.menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;position:relative;cursor:pointer;padding:0}
+.menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:0;outline:1px solid var(--line);outline-offset:-1px;background:transparent;position:relative;cursor:pointer;padding:0}
 .menu-btn i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1)}
-.menu-btn i:first-child{top:17px}.menu-btn i:last-child{top:25px}
-.menu-open .menu-btn i:first-child{top:21px;transform:rotate(45deg)}.menu-open .menu-btn i:last-child{top:21px;transform:rotate(-45deg)}
+.menu-btn i:first-child{top:17.25px}.menu-btn i:last-child{top:25.25px}
+.menu-open .menu-btn i:first-child{top:21.25px;transform:rotate(45deg)}.menu-open .menu-btn i:last-child{top:21.25px;transform:rotate(-45deg)}
 .mmenu{position:fixed;inset:0;z-index:49;background:var(--cream);display:grid;align-content:center;padding:100px max(22px,env(safe-area-inset-left)) 40px;opacity:0;transition:opacity .4s}
 .mmenu.on{opacity:1}
 .mmenu a{display:block;font:300 clamp(2.6rem,11vw,4.2rem)/1.14 var(--serif);text-decoration:none;color:var(--ink);transform:translateY(22px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i) * 45ms)}
@@ -489,6 +494,15 @@ footer .fl a{color:var(--cream);text-decoration:none;font:400 1.2rem var(--serif
 footer .fl a:hover{opacity:1;color:var(--rose2)}
 footer .fc{display:grid;gap:12px;align-content:start}
 footer .fc .btn{background:var(--cream);color:var(--ink)}
+footer .soc{display:flex;gap:10px;margin-top:10px}
+footer .soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--cream);outline:1px solid rgba(246,239,232,.22);outline-offset:-1px;opacity:.85;transition:outline-color .3s,color .3s,opacity .3s,transform .3s}
+footer .soc a:hover{outline-color:var(--rose2);color:var(--rose2);opacity:1;transform:translateY(-2px)}
+footer .soc svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer .fbig-w,footer .fleg-w{display:block;}
+footer .fbig-w{margin-top:clamp(50px,8vw,90px)}
+footer img.fbig{display:block;width:100%;height:auto;opacity:.16}
+footer .flegal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:clamp(24px,3vw,36px);padding-top:20px;border-top:1px solid rgba(246,239,232,.12)}
+footer .flegal p{margin:0;font:400 13px/1.5 var(--sans)!important;opacity:.55}
 /* page openings, sections, the closing band */
 .pgh{padding:clamp(130px,17vh,180px) 0 clamp(60px,9vh,100px);position:relative;overflow:hidden}
 .ph-t{font:300 clamp(3.8rem,10vw,9rem)/.95 var(--serif);letter-spacing:-.03em;margin:16px 0 0}
@@ -500,10 +514,11 @@ footer .fc .btn{background:var(--cream);color:var(--ink)}
 .dark .ph-t em,.dark h2 em{color:var(--rose2)}
 h1 .ch2{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 26ms)}
 h1.in .ch2{opacity:1;transform:none;filter:none}
+h1 .ch2{padding:0 .25em;margin:0 -.25em}
 h1 .wd{display:inline-block;white-space:nowrap}
 .sec{padding:120px 0}
 .sec .s{color:var(--mut);max-width:520px;margin:22px 0 0}
-.lit span{opacity:.16;transition:opacity .4s}.lit span.on{opacity:1}
+.lit span{opacity:.16;transition:opacity .4s;padding:0 .2em;margin:0 -.2em}.lit span.on{opacity:1}
 .cta2{background:var(--ink);color:var(--cream);text-align:center;padding:130px 0}
 .cta2 .k{color:rgba(246,239,232,.55)}
 .cta2 h2{max-width:15ch;margin:18px auto 34px}
@@ -609,17 +624,17 @@ h1 .wd{display:inline-block;white-space:nowrap}
     <h1 class="split ph-t ct-t">Let's <em>talk.</em></h1>
     <p class="lede">Tell us what your brand needs. It takes about a minute, and it goes straight to our team.</p>
     <p class="ct-mail">Or email us at <a href="mailto:partnerships@lamenee.com">partnerships@lamenee.com</a></p>
-    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Formats</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Budget</dt><dd data-b="budget">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
+    <aside class="brief" aria-live="polite"><p class="k">Your brief</p><dl><div><dt>Needs</dt><dd data-b="fmt">Not chosen yet</dd></div><div><dt>Budget</dt><dd data-b="budget">Not chosen yet</dd></div><div><dt>Start</dt><dd data-b="when">Not chosen yet</dd></div></dl></aside>
   </div>
   <form class="wiz" id="wiz" novalidate>
     <div class="wz-head"><p class="wz-n" id="wzn">Step 1 of 4</p><div class="wz-bar"><i id="wzbar"></i></div></div>
-    <fieldset class="wz" data-s="0"><legend>Which formats interest you?</legend><p class="hint">Pick as many as you like, or skip.</p><div class="fchips"><label class="fc"><input type="checkbox" name="fmt" value="Street interviews"><span>Street interviews</span></label><label class="fc"><input type="checkbox" name="fmt" value="UGC skits"><span>UGC skits</span></label><label class="fc"><input type="checkbox" name="fmt" value="Cinematic videos"><span>Cinematic videos</span></label><label class="fc"><input type="checkbox" name="fmt" value="Podcasts"><span>Podcasts</span></label><label class="fc"><input type="checkbox" name="fmt" value="Lifestyle brand content"><span>Lifestyle brand content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Company culture content"><span>Company culture content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Entertainment content"><span>Entertainment content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Product content"><span>Product content</span></label><label class="fc"><input type="checkbox" name="fmt" value="Drone footage"><span>Drone footage</span></label><label class="fc"><input type="checkbox" name="fmt" value="Photo shoots"><span>Photo shoots</span></label><label class="fc"><input type="checkbox" name="fmt" value="Creator collabs"><span>Creator collabs</span></label><label class="fc"><input type="checkbox" name="fmt" value="Exotic boats and cars"><span>Exotic boats and cars</span></label></div></fieldset>
+    <fieldset class="wz" data-s="0"><legend>What does your brand need?</legend><p class="hint">Select all that apply.</p><div class="fchips"><label class="fc"><input type="checkbox" name="fmt" value="Street Interviews"><span>Street Interviews</span></label><label class="fc"><input type="checkbox" name="fmt" value="Podcast Production"><span>Podcast Production</span></label><label class="fc"><input type="checkbox" name="fmt" value="UGC"><span>UGC</span></label><label class="fc"><input type="checkbox" name="fmt" value="Full Social Media Takeover"><span>Full Social Media Takeover</span></label><label class="fc"><input type="checkbox" name="fmt" value="Photography"><span>Photography</span></label></div></fieldset>
     <fieldset class="wz" data-s="1"><legend>What's your monthly budget?</legend><div class="opts2"><label class="opt2"><input type="radio" name="budget" value="Not sure yet"><span class="ot">Not sure yet</span></label><label class="opt2"><input type="radio" name="budget" value="Under $5,000"><span class="ot">Under $5,000</span><span class="od">per month</span></label><label class="opt2"><input type="radio" name="budget" value="$5,000 to $10,000"><span class="ot">$5,000 to $10,000</span><span class="od">per month</span></label><label class="opt2"><input type="radio" name="budget" value="$10,000 to $25,000"><span class="ot">$10,000 to $25,000</span><span class="od">per month</span></label><label class="opt2"><input type="radio" name="budget" value="$25,000+"><span class="ot">$25,000+</span><span class="od">per month</span></label></div></fieldset>
     <fieldset class="wz" data-s="2"><legend>When do you want to start?</legend><div class="opts2"><label class="opt2"><input type="radio" name="when" value="As soon as possible"><span class="ot">As soon as possible</span></label><label class="opt2"><input type="radio" name="when" value="This month"><span class="ot">This month</span></label><label class="opt2"><input type="radio" name="when" value="Next month"><span class="ot">Next month</span></label><label class="opt2"><input type="radio" name="when" value="Just exploring"><span class="ot">Just exploring</span></label></div></fieldset>
     <fieldset class="wz" data-s="3"><legend>Your details</legend><div class="fgrid">
       <label>Name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
       <label class="full">Email<input type="email" name="email" required autocomplete="email"></label>
-      <label class="full">Anything else?<textarea name="msg" rows="4" placeholder="Campaign dates, street interviewers, podcast, editor, goals"></textarea></label></div></fieldset>
+      <label class="full">Anything else?<textarea name="msg" rows="4" placeholder="Campaign dates, products, goals"></textarea></label></div></fieldset>
     <div class="wz-nav"><button type="button" class="btn ghost" id="wzb">Back</button><button type="button" class="btn" id="wzf">Next</button></div>
     <p class="wz-err" id="wzerr" role="alert" hidden>That did not go through. Please try again, or email partnerships@lamenee.com.</p>
     <div class="wz-done" id="wzdone" hidden><p class="dn-t">Thank you.</p><p>Your brief is on its way to the LAMENEE team. We will be in touch soon.</p></div>
@@ -627,7 +642,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 </div></section>
 
 </main>
-<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee#contact">Work with us</a></div></div></footer>
+<footer><div class="wrap"><div class="fb"><img src="/preview/lamenee-img/wordmark.svg" alt="LAMENEE" width="556" height="78"><p>We Bring Your Brand To Life.</p></div><nav class="fl" aria-label="Footer"><p class="k">Pages</p><a href="/preview/lamenee">Home</a><a href="/preview/lamenee-services">Services</a><a href="/preview/lamenee-talent">Talent</a><a href="/preview/lamenee-about">About</a><a href="/preview/lamenee-work">Work</a><a href="/preview/lamenee-careers">Careers</a><a href="/preview/lamenee-contact">Contact</a></nav><div class="fc"><p class="k">Start</p><a class="btn calm" href="/preview/lamenee#contact">Work with us</a><div class="soc"><a href="https://www.instagram.com/lameneeagency/" target="_blank" rel="noopener" aria-label="LAMENEE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@lameneeagency" target="_blank" rel="noopener" aria-label="LAMENEE on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(-.7 1)"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></g></svg></a><a href="https://www.youtube.com/@lameneeagency" target="_blank" rel="noopener" aria-label="LAMENEE on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a></div></div></div><div class="wrap fbig-w"><img class="fbig" src="/preview/lamenee-img/wordmark.svg" alt="" width="556" height="78" loading="lazy"></div><div class="wrap fleg-w"><div class="flegal"><p>&copy; 2026 Lamenee LLC</p><p>Company names and logos are property of their owners, used for identification only.</p></div></div></footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
@@ -657,7 +672,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
   wiz.addEventListener('input',sum);wiz.addEventListener('change',function(e){sum();if(e.target.type==='radio'&&(cur===1||cur===2))setTimeout(function(){if(ok())go(cur+1)},420)});
   var sending=false;
   fw.addEventListener('click',function(){if(!ok()||sending)return;if(cur<steps.length-1){go(cur+1);return}
-    var e=wiz.elements,d={formats:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
+    var e=wiz.elements,d={needs:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
     sending=true;fw.textContent='Sending...';$('#wzerr').hidden=true;
     window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.budget+')',d).then(function(sent){sending=false;
       if(!sent){fw.textContent='Send brief';$('#wzerr').hidden=false;return}

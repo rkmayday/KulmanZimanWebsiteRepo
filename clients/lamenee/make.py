@@ -89,25 +89,34 @@ def _letters():
     return f'<svg class="mark" viewBox="{vb}" width="556" height="78" role="img" aria-label="LAMENEE">{paths}</svg>'
 LETTERS_SVG = _letters()
 SWAP = ["Brand", "Business", "Product", "Story", "Vision"]
-SWAP_HTML = '<span class="swap" id="swap">' + "".join(f'<span{" class=on" if k == 0 else ""}>{w}</span>' for k, w in enumerate(SWAP)) + '</span>'
+SWAP_HTML = '<span class="swap" id="swap" data-uick-crop>' + "".join(f'<span{" class=on" if k == 0 else ""}>{w}</span>' for k, w in enumerate(SWAP)) + '</span>'
 TAG_HTML = "".join(f'<span class="tw{" tsw" if w == "Brand" else ""}" aria-hidden="true"><i style="--w:{k}">{SWAP_HTML if w == "Brand" else w}</i></span> '
                    for k, w in enumerate("We Bring Your Brand To Life.".split())).strip()
 
 # Dec 8 call: the "Gone viral" carousel. Their own YouTube Shorts with famous faces. The LAMENEE team can swap any of these
 # for their own top 10: change the id (and title), then save the poster from i.ytimg.com/vi/<id>/oardefault.jpg as
 # static/preview/lamenee-img/reels/<id>.webp (400x711).
-VIDS = [("kaPQOvgOYGQ", "Julius Erving and Dennis Rodman"),
-        ("X5fJNGTFiHc", "Rocky vs Drago, part 2"),
-        ("4hmmSLu5h-E", "DJ X, the voice of Spotify"),
-        ("wCloH0heoMs", "Paul O'Neill's funniest Yankees teammate"),
-        ("88FllZ1O4mg", "SteveWillDoIt"),
-        ("7ymzIUAxil4", "Who's the messiest on the Knicks?"),
-        ("TCjqb6pRLSo", "Dennis Rodman in Crocs"),
-        ("udSaQFCSLdE", "Could Dolph Lundgren make it in the UFC?"),
-        ("ur9Lcs9_h-I", "Would Dennis Rodman dominate today's NBA?"),
-        ("uBa3-YG0EB4", "Julius Erving and Nate Archibald")]
-VIDS_HTML = "".join(f'<div class="vc" role="button" tabindex="0" data-v="{v}" aria-label="Play: {t}"><img src="/preview/lamenee-img/reels/{v}.webp" alt="" loading="lazy" width="400" height="711">'
-                    f'<span class="vn">{k + 1:02d}</span><span class="vt">{t}</span><span class="vp" aria-hidden="true"></span></div>' for k, (v, t) in enumerate(VIDS))
+# Dec 13 (Brandon): fewer basketball ones (Rodman in Crocs, Rodman today's NBA, Erving/Archibald out) and his 3 new
+# videos in (2 TikToks + 1 Instagram reel from @lameneeagency; posters saved from their own covers).
+# Each entry: (kind, id, title). kind "yt" = YouTube Short, "tt" = TikTok video id, "ig" = Instagram reel code.
+VIDS = [("yt", "kaPQOvgOYGQ", "Julius Erving and Dennis Rodman"),
+        ("tt", "7686943829718486303", "Diamond District: do you agree?"),
+        ("yt", "X5fJNGTFiHc", "Rocky vs Drago, part 2"),
+        ("tt", "7691460987974716703", "The Watch King"),
+        ("yt", "4hmmSLu5h-E", "DJ X, the voice of Spotify"),
+        ("ig", "DeKw1JgpFd2", "With More Trax NYC"),
+        ("yt", "wCloH0heoMs", "Paul O'Neill's funniest Yankees teammate"),
+        ("yt", "88FllZ1O4mg", "SteveWillDoIt"),
+        ("yt", "7ymzIUAxil4", "Who's the messiest on the Knicks?"),
+        ("yt", "udSaQFCSLdE", "Could Dolph Lundgren make it in the UFC?")]
+VSRC = {"yt": "https://www.youtube-nocookie.com/embed/{}?autoplay=1&playsinline=1&rel=0&modestbranding=1",
+        "tt": "https://www.tiktok.com/player/v1/{}?autoplay=1&rel=0",
+        "ig": "https://www.instagram.com/reel/{}/embed/"}
+VIDS_HTML = "".join(f'<div class="vc" role="button" tabindex="0" data-src="{VSRC[kd].format(v)}" aria-label="Play: {t}"><img src="/preview/lamenee-img/reels/{v}.webp" alt="" loading="lazy" width="400" height="711">'
+                    f'<span class="vt">{t}</span><span class="vp" aria-hidden="true"></span></div>' for kd, v, t in VIDS)
+# Dec 13 (Brandon): the form's "What does your brand need?" options, select all that apply
+NEEDS_LIST = ["Street Interviews", "Podcast Production", "UGC", "Full Social Media Takeover", "Photography"]
+NEEDS = "".join(f'<button type="button" class="chip" aria-pressed="false">{n}</button>' for n in NEEDS_LIST)
 FSTEP_LIST = [("Strategy", "What to post, where and why"), ("Ideation", "Ideas built around your brand"), ("Scripting", "Shoots ready to film"),
               ("Talent", "The right faces for each idea"), ("Filming", "Photo, video, drone and podcast"), ("Editing", "Cut for every platform"),
               ("Delivery", "Ready to post, with hooks, captions and thumbnails"), ("Analytics", "What sells, fed into the next round")]
@@ -139,7 +148,7 @@ h2{{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1}}
 h2 em,h1 em{{font-style:italic}}
 .btn{{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;font:500 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}}
 .btn:hover{{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}}
-.btn.ghost{{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}}
+.btn.ghost{{background:transparent;color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,outline-color .35s,background .35s,color .35s}}
 .rv{{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}}.rv.in{{opacity:1;transform:none}}
 /* nav */
 .nav{{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(246,239,232,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s}}
@@ -205,12 +214,14 @@ h2 em,h1 em{{font-style:italic}}
 .row span::before{{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rose2);margin-right:12px;vertical-align:.18em}}
 .trust{{display:flex;align-items:center;gap:28px;margin-top:70px;padding-top:34px;border-top:1px solid rgba(246,239,232,.14);flex-wrap:wrap}}
 .trust .k{{margin:0}}
+/* Dec 13: the numbers are gone, so Trusted by opens this band */
+.nums{{padding:80px 0 90px}}.nums .trust{{margin-top:0;padding-top:0;border-top:0}}
 .trust .logo{{font:500 clamp(1.6rem,3vw,2.2rem)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;opacity:.9}}
 @media (max-width:860px){{.ng{{grid-template-columns:1fr}}.lead b{{font-size:clamp(8rem,40vw,12rem)}}}}
 /* philosophy */
 .phil{{padding:150px 0 120px}}
 .phil .big{{font:300 clamp(2.2rem,5vw,4.4rem)/1.08 var(--serif);max-width:20ch;margin:22px 0 0}}
-.phil .big span{{opacity:.16;transition:opacity .4s}}.phil .big span.on{{opacity:1}}
+.phil .big span{{opacity:.16;transition:opacity .4s;padding:0 .2em;margin:0 -.2em}}.phil .big span.on{{opacity:1}}
 .phil p.s{{max-width:560px;color:var(--mut);margin:34px 0 0}}
 /* "Why social media? The numbers don't lie." (Brandon, Dec 9): stat cards, dark and cream in turn, each with its source */
 .why{{padding:110px 0 120px}}
@@ -371,7 +382,9 @@ h2 em,h1 em{{font-style:italic}}
 .cta form{{max-width:620px;margin:46px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}}
 .cta label{{display:grid;gap:6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}}
 .cta input,.cta textarea,.cta select{{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}}
-.cta .full{{grid-column:1/-1}}.cta textarea{{min-height:120px;resize:vertical}}
+.cta .full{{grid-column:1/-1}}
+.cta .needs .nl{{margin:6px 0 10px!important;font:500 11px/1.4 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}}
+.cta .needs .nh{{margin:10px 0 4px!important;font:400 13px/1.4 var(--sans)!important;color:var(--mut)}}.cta textarea{{min-height:120px;resize:vertical}}
 .cta .btn{{justify-self:start}}.cta .sent{{grid-column:1/-1;margin:0;color:var(--ink);font:300 1.3rem var(--serif);font-style:italic}}
 .cta .note{{grid-column:1/-1;margin:0;font-size:12px;color:var(--mut)}}
 @media (max-width:560px){{.cta form{{grid-template-columns:1fr}}}}
@@ -398,6 +411,7 @@ p:not(.k):not(.hd):not(.tag):not(.n):not(.one):not(.big):not(.tt),li,.st p{{font
 h2{{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;letter-spacing:-.02em}}
 h2 .ch2{{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--c) * 22ms)}}
 h2.in .ch2,h2.rv.in .ch2{{opacity:1;transform:none;filter:none}}
+h2 .ch2{{padding:0 .25em;margin:0 -.25em}}
 h2 .wd{{display:inline-block;white-space:nowrap}}
 /* a rose glow follows the (normal) pointer and lights what it passes over */
 @media (hover:hover) and (pointer:fine){{
@@ -451,8 +465,8 @@ h2 .wd{{display:inline-block;white-space:nowrap}}
 .cover{{position:absolute;inset:0;z-index:1;background:var(--cream);clip-path:inset(0 0 0 0);pointer-events:none;animation:cv 1.25s 1.55s cubic-bezier(.76,0,.24,1) forwards}}
 @keyframes cv{{to{{clip-path:inset(0 0 100% 0)}}}}
 .hero .tag{{opacity:1;animation:none}}
-.tw{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .16em;margin-bottom:-.16em}}
-.tw i{{display:inline-block;font-style:inherit;transform:translateY(112%);animation:tw 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(2.1s + var(--w) * 75ms)}}
+.tw{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .24em;margin:0 -.04em -.24em}}
+.tw i{{display:inline-block;font-style:inherit;padding-right:.08em;margin-right:-.08em;transform:translateY(112%);animation:tw 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(2.1s + var(--w) * 75ms)}}
 @keyframes tw{{to{{transform:none}}}}
 .hero .line{{animation-delay:2.5s}}.hero .acts{{animation-delay:2.7s}}
 html:has(.hero) .nav{{animation:navin 1s 2.3s cubic-bezier(.16,1,.3,1) both}}
@@ -539,7 +553,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 .cardrow .reel .w{{font-size:clamp(1.3rem,1.9vw,1.75rem)}}
 .cardrow.off .cr-t,.cardrow.off .reel .bar i{{animation-play-state:paused}}
 /* gone viral: their real videos, tap to play */
-.vids{{background:var(--ink);color:var(--cream);padding:120px 0 110px;overflow:hidden}}
+.vids{{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,96px) 0 110px;overflow:hidden}}
 .vids .k{{color:rgba(246,239,232,.55)}}.vids h2 em{{color:var(--rose2)}}
 .vids p.s{{color:rgba(246,239,232,.7);max-width:520px;margin:22px 0 0}}
 .vh{{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}}
@@ -583,7 +597,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 <main id="top">
 <section class="hero" id="hero" aria-label="LAMENEE">
   <div class="pin">
-    <div class="wall-z" aria-hidden="true"><div class="wall" id="wall"></div></div>
+    <div class="wall-z" aria-hidden="true" data-uick-crop><div class="wall" id="wall"></div></div>
     <div class="veil" aria-hidden="true"></div>
     <div class="cover" aria-hidden="true"></div>
     <div class="front">
@@ -602,7 +616,13 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   <p class="big" id="big">We don't just make your brand go viral. We make your sales skyrocket.</p>
   <p class="s rv">LAMENEE is a full service social media content agency. We plan, ideate, film, edit and deliver your content with our own team and talent. Our goal isn't simply to create content. It's to capture attention, build an audience, and turn that attention into customers.</p>
 </div>
-  <div class="cardrow rv" aria-hidden="true"><div class="cr-t" id="crt"></div></div>
+</section>
+
+<section class="vids" id="videos"><div class="wrap">
+  <div class="vh"><p class="k rv">Gone viral</p>
+    <div class="vnav rv"><button type="button" class="vb" data-d="-1" aria-label="Previous videos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="vb" data-d="1" aria-label="Next videos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</div>
+<div class="vrow" id="vrow">{VIDS_HTML}</div>
 </section>
 
 <section class="why" id="why" aria-label="Why social media"><div class="wrap">
@@ -615,24 +635,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   </div>
 </div></section>
 
-<section class="vids" id="videos"><div class="wrap">
-  <div class="vh"><div><p class="k rv">Gone viral</p><h2 class="rv">Our top <em>ten.</em></h2></div>
-    <div class="vnav rv"><button type="button" class="vb" data-d="-1" aria-label="Previous videos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="vb" data-d="1" aria-label="Next videos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-  <p class="s rv">Some of the videos we made that went viral, with names you'll know. Tap one to play it.</p>
-</div>
-<div class="vrow" id="vrow">{VIDS_HTML}</div>
-</section>
-
-<section class="nums" aria-label="LAMENEE in numbers"><div class="wrap">
-  <p class="k rv">LAMENEE in numbers</p>
-  <div class="ng">
-    <div class="lead rv"><b data-n="16">16</b><span>types of creative talent, all under one roof.</span></div>
-    <div class="rows">
-      <div class="row rv"><b data-n="1">1</b><span>point of contact for everything</span></div>
-      <div class="row rv"><b data-n="11">11</b><span>brands that trust us with their content</span></div>
-      <div class="row rv"><b data-n="8">8</b><span>steps, from strategy to analytics</span></div>
-    </div>
-  </div>
+<section class="nums" aria-label="Trusted by"><div class="wrap">
   <div class="trust rv"><p class="k">Trusted by</p>{NOVIG}<p class="k tb">and many other brands</p></div>
   <div class="press rv"><span class="pf">Forbes</span><span class="pt">Our co-founder Grace Grasseth, featured in Forbes</span></div>
 </div></section>
@@ -644,12 +647,6 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
     <div class="rv"><p style="margin:0 0 22px;color:var(--mut);max-width:520px">Every client gets a dedicated team. Tap the roles your brand needs and we shape the team around you.</p>
       <div class="chips" id="chips">{chips}</div></div>
   </div>
-</div></section>
-
-<section class="formats"><div class="wrap g">
-  <div><p class="k rv">Not one format</p><h2 class="rv">Every format, <em>one team.</em></h2>
-    <p class="s rv">LAMENEE brings every format under one roof. With one team, one vision, and execution built around your goals.</p></div>
-  <div class="fg rv" id="fg">{TILES}</div></div>
 </div></section>
 
 <section class="flex"><div class="wrap">
@@ -671,7 +668,8 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
     <label>Company<input name="company" autocomplete="organization"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Monthly budget<select name="budget">{BUDGET_OPTS}</select></label>
-    <label class="full">What does your brand need?<textarea name="msg" placeholder="Campaign dates, street interviewers, podcast, editor, goals"></textarea></label>
+    <div class="full needs" role="group" aria-labelledby="needl"><p class="nl" id="needl">What does your brand need?</p><div class="chips">{NEEDS}</div><p class="nh">Select all that apply.</p></div>
+    <label class="full">Anything else<textarea name="msg" placeholder="Campaign dates, products, goals"></textarea></label>
     <button class="btn" type="submit">Send</button>
     <p class="sent" role="status" aria-live="polite"></p>
     <p class="note">Goes straight to partnerships@lamenee.com</p>
@@ -718,7 +716,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
     $$('.vb').forEach(function(b){{b.addEventListener('click',function(){{var c=vrow.querySelector('.vc');vrow.scrollBy({{left:(+b.dataset.d)*(c.offsetWidth+16)*(innerWidth<760?1:2),behavior:reduce?'auto':'smooth'}})}})}});
     $$('.vc').forEach(function(c){{c.addEventListener('click',function(){{if(c.classList.contains('on'))return;
       $$('.vc.on').forEach(function(o){{o.classList.remove('on');var f=o.querySelector('iframe');if(f)f.remove()}});
-      c.classList.add('on');c.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+c.dataset.v+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')}});c.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();c.click()}}}})}})}}
+      c.classList.add('on');c.insertAdjacentHTML('beforeend','<iframe src="'+c.dataset.src+'" title="LAMENEE video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')}});c.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();c.click()}}}})}})}}
   /* the philosophy lights up word by word as you scroll */
   var big=$('#big');big.innerHTML=big.textContent.split(' ').map(function(w){{return '<span>'+w+'</span>'}}).join(' ');var ws=$$('#big span');
   function onS(){{var r=big.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.4)));ws.forEach(function(s,i){{s.classList.toggle('on',reduce||i<p*ws.length*1.15)}});
@@ -730,14 +728,14 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
     (function st(n){{var k=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}})(t0)}})}},{{threshold:.5}});
   $$('[data-n]').forEach(function(b){{b.textContent=reduce?b.dataset.n:'0';cio.observe(b)}});
   /* the format tiles: appear in order when you reach them; tap opens one on touch screens */
-  var fg=$('#fg'),fio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{fg.classList.add('in');fio.disconnect()}}}})}},{{threshold:.25}});fio.observe(fg);
+  var fg=$('#fg');if(fg){{var fio=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{fg.classList.add('in');fio.disconnect()}}}})}},{{threshold:.25}});fio.observe(fg)}}
   $$('.ft').forEach(function(t){{t.addEventListener('click',function(){{var o=!t.classList.contains('open');$$('.ft').forEach(function(x){{x.classList.remove('open')}});t.classList.toggle('open',o)}})}});
   /* build your crew */
   $$('.chip').forEach(function(c){{c.addEventListener('click',function(){{var o=!c.classList.contains('on');c.classList.toggle('on',o);c.setAttribute('aria-pressed',String(o))}})}});
   /* contact (preview) */
   $('#form').addEventListener('submit',function(e){{e.preventDefault();var f=e.target;for(var i=0;i<f.elements.length;i++){{var el=f.elements[i];if((el.required&&!el.value.trim())||(el.type==='email'&&el.value&&!el.checkValidity())){{el.focus();el.reportValidity&&el.reportValidity();return}}}}
-    var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v}});var o=f.querySelector('.sent');o.textContent='Sending...';
-    window.lamSend('Website enquiry: '+(d.company||d.name),d).then(function(ok){{o.textContent=ok?'Thank you. We will be in touch soon.':'That did not go through. Please email partnerships@lamenee.com.';if(ok)f.reset()}});}});
+    var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v}});d.needs=[].map.call(f.querySelectorAll('.needs .chip.on'),function(c){{return c.textContent}}).join(', ')||'Not picked';var o=f.querySelector('.sent');o.textContent='Sending...';
+    window.lamSend('Website enquiry: '+(d.company||d.name),d).then(function(ok){{o.textContent=ok?'Thank you. We will be in touch soon.':'That did not go through. Please email partnerships@lamenee.com.';if(ok){{f.reset();[].forEach.call(f.querySelectorAll('.needs .chip.on'),function(c){{c.classList.remove('on');c.setAttribute('aria-pressed','false')}})}}}});}});
 }})();
 </script>
 <script>
