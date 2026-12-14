@@ -476,6 +476,12 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-h1 { font-size: clamp(40px, 5.6vw, 54px); }
   .c3-intro p { font-size: 21px; max-width: 30ch; }
 }
+
+/* Dec 14 (Ryder: "by phone I mean all mobile"): every touch device wider than a phone (phones in landscape, tablets)
+   gets the same 1.75/3 shortening of the first strand's act; computers with a mouse keep 211vh / 185vh */
+@media (hover: none) and (pointer: coarse) and (min-width: 768px) { .c3-hero { height: 165vh; height: 165svh; } }
+@media (hover: none) and (pointer: coarse) and (min-width: 768px) and (max-width: 1100px) { .c3-hero { height: 150vh; height: 150svh; } }
+
 /* big screens: a bigger headline over the helix, and a wider demo grid (cards about 620px) so the pictures carry the page */
 @media (min-width: 1600px) {
   body.c3 { --c3-colw: 1400px; }
