@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v611**. Next version: **v612**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v612**. Next version: **v613**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v612 (Dec 14): Team wording (Ryder: site must not read as "no employees, I do all the work"). Help FAQ "Who is behind" + "Who builds", Legal "About" line, Ryder timeline and Organization schema (`member`) now name Charlie Lambrou, Head of Client Relations, and a network of affiliates (outreach, bringing in new clients). The Legal affiliate-independence clause stays (legal).
 v611 (Dec 14): LAMENEE forms (Home + Contact): "Other" added to What does your brand need? (Brandon).
 v610 (Dec 14): LAMENEE footer gets LinkedIn (linkedin.com/company/lamenee; checked: their tagline, Brandon Goldberg and Grace Grasseth on it).
 v609 (Dec 14): Ryder: "by phone I mean all mobile": every touch device (hover:none + pointer:coarse) gets the shorter first strand too: tablets 150svh, bigger touch screens 165svh, landscape phones 1.77 screens; computers with a mouse keep 211vh / 185vh. "Phone" from Ryder = all mobile/touch devices.
@@ -62,8 +63,8 @@ needs fixed (pre-send checklist) · 12 Clients · 13 Backstory · 14 Open items 
 
 ## 2. Ryder and how he works
 
-- **Ryder Ziman**, 14, founder and owner of **Ziman Sites** (zimansites.com). Runs it himself; **Charlie Lambrou** is
-  Head of Client Relations.
+- **Ryder Ziman**, 14, founder and owner of **Ziman Sites** (zimansites.com). Leads it; on the site the team is **Charlie Lambrou**,
+  Head of Client Relations, plus a network of affiliates (outreach, new clients). Never word the site as a one-person shop.
 - **Time zone: US Eastern (ET).** Always give times in ET, never UTC.
 - **Devices:** Mac with Safari, and an iPhone. He deploys from his Mac. Check everything with Safari and iPhone in mind
   (Safari flattens 3D chains and clips text on layers; the iOS address bar resizes the window).
