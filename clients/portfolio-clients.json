@@ -17,11 +17,11 @@
       "domain": "develophd.com",
       "url": "https://develophd.com",
       "work": "/work/hd",
+      "preview": "/preview/hd",
       "about": "Real estate development in New Jersey",
       "listed": true,
       "mono": true,
-      "progress": false,
-      "preview": "/preview/hd"
+      "progress": false
     },
     {
       "slug": "lamenee",
@@ -29,11 +29,11 @@
       "domain": "lamenee.com",
       "url": "",
       "work": "/work/lamenee",
+      "preview": "/preview/lamenee",
       "about": "Social media content, production and talent agency",
       "listed": true,
       "mono": true,
-      "progress": true,
-      "preview": "/preview/lamenee"
+      "progress": false
     },
     {
       "slug": "made-properties",
@@ -41,11 +41,11 @@
       "domain": "Real estate investments",
       "url": "",
       "work": "/work/made-properties",
+      "preview": "/preview/madeproperties",
       "about": "Real estate investments",
       "listed": true,
       "mono": true,
-      "progress": true,
-      "preview": "/preview/madeproperties"
+      "progress": true
     },
     {
       "slug": "made-construction",
@@ -53,11 +53,11 @@
       "domain": "Real estate development",
       "url": "",
       "work": "/work/made-construction",
+      "preview": "/preview/madeconstruction",
       "about": "Real estate development",
       "listed": true,
       "mono": true,
-      "progress": true,
-      "preview": "/preview/madeconstruction"
+      "progress": true
     },
     {
       "slug": "jason-cutaiar",
@@ -65,11 +65,11 @@
       "domain": "Entrepreneur",
       "url": "",
       "work": "/work/jason-cutaiar",
+      "preview": "/preview/jasoncutaiar",
       "about": "Entrepreneur, real estate, investments",
       "listed": true,
       "mono": true,
-      "progress": true,
-      "preview": "/preview/jasoncutaiar"
+      "progress": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v621**. Next version: **v622**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v622**. Next version: **v623**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v622 (Dec 14): LAMENEE COMPLETE (Ryder): Portfolio card = "What we made / See the site we built" -> /work/lamenee (fresh frozen copy, 0.72 MB: 500 KB is the 7 pages' own code, images not squeezed further per Ryder's no-compress rule), no "In progress", new card picture. No "Their live site" button yet: add it (url https://lamenee.com in portfolio-clients.json + the c3pages/portfolio.html card, like HD) once lamenee.com is live. Live-site folder: `python3 clients/lamenee/make-handoff.py` -> lamenee-site.zip (clean links, indexable, no credit). Go-live plan = HD's: Cloudflare Pages (Direct Upload) + move nameservers via GoDaddy delegate access. Their DNS (Dec 14): GoDaddy ns03/ns04.domaincontrol.com; email is Google Workspace (5 aspmx MX), SPF include dc-aa8e722993._spfm (= include:_spf.google.com), google-site-verification TXT, _dmarc p=quarantine: all must survive the move.
 v621 (Dec 14): Brandon Goldberg (LAMENEE) left a 5-star Whop review (rev_YCo5JlU3werg5L, user tiredsnow52). Reviews now show FULL names (Ryder: "use Brandon's full name like u didn't for moshe"): NAMES in zs-draft-page.js = Moshe Heller / Sports Culture, Brandon Goldberg / LAMENEE; built-in copies (zs-home.html, make-drafts.py, c3 pages) carry both, "2 verified reviews". The Ryder page's quote ("What the first client said") keeps Moshe only: data-reviews="rev_..." filters the live list (make-c3pages.py ryder special case).
 v620 (Dec 14): Ryder (screen recording 13-45, furious: "the home page is completely fucked up"): v618 made the phone top worse on his real iPhone (DNA sat bigger/higher, off the top right; emulation did NOT show it). Reverted the helix bundle + source and zs-c3.css to v617 exactly (177svh hero, eased touch path). Lesson: emulated iPhone != real iPhone for the helix; don't ship helix timing/height tweaks without saying they're untested on a real phone. His v618 asks (less lag, longer hold) are still open.
 v619 (Dec 14): LAMENEE (Gracie): new format "Educational content" after Entertainment (13 formats; Services says "Thirteen formats"); Work reel shows all 13 (was 8); home "À la carte" box is now "Project based / Creative support, on your terms." with Gracie's exact paragraph. Gracie said keep the Work with us form options as they are.
@@ -899,7 +900,7 @@ from the notes up to Dec 11.
   to `NAMES` when he leaves a Whop review; his email had 2 attachments we never saw. Marketing before/after images in
   `marketing/` and `linkedin-banners/`.
 
-### LAMENEE (in progress)
+### LAMENEE (complete Dec 14, going live on lamenee.com)
 - Who: Brandon (LinkedIn lead), with Yhonatan and Grace (write "Grace", not "Gracie"). Social media content,
   production and talent agency. WhatsApp group "Lamenee Website". Domain lamenee.com stays on their GoDaddy.
 - Deal so far: pricing sent (Starter 284, Professional 568, Premium 994); Brandon leaned Premium (Nov 29), payment
@@ -917,7 +918,7 @@ from the notes up to Dec 11.
   films"; no talent roster; don't advertise managing their accounts; "Trusted by Novig and many other brands" (real
   Novig logo `static/preview/lamenee-img/novig.svg`); Forbes mention as plain text (no link); Complete flexibility =
   8 steps; Services "What we make" is text only.
-- Rules: **no Ziman Sites credit** (they asked). Our Portfolio name "Lamenee", listed "In progress". Normal cursor;
+- Rules: **no Ziman Sites credit** (they asked). Our Portfolio name "Lamenee", listed as complete (Dec 14) with /work/lamenee. Normal cursor;
   nothing follows the mouse except the Services hover video card (fixed card easing after the pointer). Never name
   the competitor (StreetPoller). Look: black, white, logo cream, deep rose accent `#b4233c` / `#e8607a` used small;
   Cormorant serif body, Jost. Forms go to partnerships@lamenee.com via FormSubmit (they must click the activation
