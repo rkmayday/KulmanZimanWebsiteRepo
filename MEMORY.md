@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v613**. Next version: **v614**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v614**. Next version: **v615**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v614 (Dec 14): LAMENEE: Diamond District TikTok moved to 4th in the video row (Gracie).
 v613 (Dec 14): Refund rule: asking for more than 3 rounds of revisions extends the one-month window and voids the refund for that delay, same as not replying within 72h (Legal Refund Policy, Help FAQ x3, Pricing note).
 v612 (Dec 14): Team wording (Ryder: site must not read as "no employees, I do all the work"). Help FAQ "Who is behind" + "Who builds", Legal "About" line, Ryder timeline and Organization schema (`member`) now name Charlie Lambrou, Head of Client Relations, and a network of affiliates (outreach, bringing in new clients). The Legal affiliate-independence clause stays (legal).
 v611 (Dec 14): LAMENEE forms (Home + Contact): "Other" added to What does your brand need? (Brandon).

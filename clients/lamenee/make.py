@@ -100,9 +100,9 @@ TAG_HTML = "".join(f'<span class="tw{" tsw" if w == "Brand" else ""}" aria-hidde
 # videos in (2 TikToks + 1 Instagram reel from @lameneeagency; posters saved from their own covers).
 # Each entry: (kind, id, title). kind "yt" = YouTube Short, "tt" = TikTok video id, "ig" = Instagram reel code.
 VIDS = [("yt", "kaPQOvgOYGQ", "Julius Erving and Dennis Rodman"),
-        ("tt", "7686943829718486303", "Diamond District: do you agree?"),
         ("yt", "X5fJNGTFiHc", "Rocky vs Drago, part 2"),
         ("tt", "7691460987974716703", "The Watch King"),
+        ("tt", "7686943829718486303", "Diamond District: do you agree?"),   # 4th in the series (Gracie, Dec 14)
         ("yt", "4hmmSLu5h-E", "DJ X, the voice of Spotify"),
         ("ig", "DeKw1JgpFd2", "With More Trax NYC"),
         ("yt", "wCloH0heoMs", "Paul O'Neill's funniest Yankees teammate"),
