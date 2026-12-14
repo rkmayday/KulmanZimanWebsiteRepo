@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v615**. Next version: **v616**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v616**. Next version: **v617**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v616 (Dec 14): Home second strand on touch screens: "Your website should be as unique as your business." is sticky in the middle of the screen while the helix rises behind it (like garrizmudze.com, Ryder's video). zs-c3.css `(hover: none), (pointer: coarse)`. Ryder: text stays navy-black, never too blue.
 v615 (Dec 14): Home DNA on phones (Ryder's iPhone video: the DNA vanished on the first swipe and Safari reloaded the page at the top, "embarrassing"; "look at how garrizmudze.com does it"). Garri's phone site = ONE fixed full-screen WebGL canvas, never moved/resized, 3D eased toward the scroll (Lenis, no touch smoothing). Ours on touch moved the canvas between holders and resized it to 1.7 screens (TP, Dec 12): turned off (`TP = false` in tools/c3-helix/src/helix.js), phones now use the computers' fixed-canvas path. Emulated iPhone: hero, rise, ending all draw like before. If Ryder still sees trouble, next option is a different design.
 v614 (Dec 14): LAMENEE: Diamond District TikTok moved to 4th in the video row (Gracie).
 v613 (Dec 14): Refund rule: asking for more than 3 rounds of revisions extends the one-month window and voids the refund for that delay, same as not replying within 72h (Legal Refund Policy, Help FAQ x3, Pricing note).

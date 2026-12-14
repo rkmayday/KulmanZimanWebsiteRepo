@@ -153,6 +153,13 @@ html.c3-calm .c3-pin { position: relative; }
   html:not(.c3-calm):not(.zs-no3d) .c3-inter { margin-top: -20vh; padding-top: 24vh; padding-bottom: 34vh; min-height: 144vh; pointer-events: none; }
   html:not(.c3-calm):not(.zs-no3d) .c3-inter > * { pointer-events: auto; }
 }
+/* phones and tablets (Dec 14, Ryder: "for the second strand ours should be like theirs where the text doesn't move with
+   the dna", garrizmudze.com): the line comes up to the middle of the screen and stays there while the helix rises behind
+   it (sticky), then leaves with the end of its section. Same words, same colour. */
+@media (hover: none), (pointer: coarse) {
+  html:not(.c3-calm):not(.zs-no3d) .c3-inter { place-items: start center; }
+  html:not(.c3-calm):not(.zs-no3d) .c3-say-one { position: sticky; top: 50%; transform: translateY(-50%); }
+}
 
 /* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
 .c3-how { padding: clamp(60px, 10vh, 120px) var(--c3-gut) clamp(120px, 18vh, 200px); }
