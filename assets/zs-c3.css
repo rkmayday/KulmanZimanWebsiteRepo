@@ -263,6 +263,10 @@ body.c3 .nav { transition: background-color .3s; }
 /* Dec 11 (Ryder: "with the bar you can kinda see ABOVE it, that cant happen"): Safari's see-through toolbar shows a blur
    of the page unless the bar at the top has a SOLID background colour, which it then extends into the toolbar. So the bar
    itself is solid page grey, and its soft fade hangs below it (::before, 40px) */
+/* Safari 26 colours its see-through toolbar from the element at the top middle of the page, and only until the first scroll,
+   when the bar is still clear: this empty strip carries the stuck bar's colour from the start but paints nothing (its
+   content box is 0px tall and the colour is clipped to it), so the toolbar matches the bar instead of showing the page (Dec 14) */
+body.c3 .nav-tb { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 0; padding-top: 16px; background-color: #ddddde; background-clip: content-box; pointer-events: none; }
 body.c3 .nav.stuck { background: #ddddde; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 body.c3 .nav::before {
   content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 40px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
