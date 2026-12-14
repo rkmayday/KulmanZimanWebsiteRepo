@@ -907,11 +907,17 @@ export function start(X) {
       } else if (endOn) { put(null); frameOff(); edgeFade(false); }
     } else {
     // the hero runs on its own act's progress (0 .. 1 = the stop point), mapped onto Garri's scroll (poses.js)
-    tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, touch ? 1 + 2 / HEX : 2);
-    tI = clamp((y + M.vis - M.inter.top) / (M.inter.h + M.vis), 0, 1);
+    // Dec 14 (Ryder: "a tad bit laggy" on his iPhone): iOS hands scrollY to the page in steps (~120 ms apart while the
+    // page glides), and easing toward each step made the helix lurch then slow, step after step. Touch screens follow
+    // SY(): each step is reached evenly over the time it took to come, so the helix moves at the scroll's own steady pace
+    const yy = touch ? SY(now, y, dt) : y;
+    tH = clamp((yy - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, touch ? 1 + 2 / HEX : 2);
+    tI = clamp((yy + M.vis - M.inter.top) / (M.inter.h + M.vis), 0, 1);
+    if (touch) { S.h = tH; S.i = tI; } else {
     const k = 1 - Math.exp(-dt * RATE);
     S.h += (tH - S.h) * k; if (Math.abs(tH - S.h) < 2e-4) S.h = tH;
     S.i += (tI - S.i) * k; if (Math.abs(tI - S.i) < 2e-4) S.i = tI;
+    }
     // the ending's pieces ride in with their own section (offset by its top, until it reaches the top of the screen), so
     // they start a little before it, by as much as they reach above the screen's top
     // (touch: never here, the section's own canvas has the field, see TE)
@@ -921,7 +927,7 @@ export function start(X) {
       qI = FORCE.q != null ? FORCE.q : -1; endOn = !!FORCE.f;
     }
     heroOn = pH < (touch && !FORCE ? 1 + 1.9 / HEX : 1); riseOn = qI > 0 && qI < 1;
-    moving = S.h !== tH || S.i !== tI;
+    moving = touch ? SM.k < 1 : S.h !== tH || S.i !== tI;
     }
     // touch: the ending's own canvas, live while its section is within a screen of view (never with an act on screen)
     const fieldNear = TE && !FORCE && !heroOn && !riseOn && y + M.vis > M.end.top - .3 * vh && y < M.end.top + M.end.h;
