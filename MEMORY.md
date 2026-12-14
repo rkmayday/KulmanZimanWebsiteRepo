@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v609**. Next version: **v610**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v610**. Next version: **v611**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v610 (Dec 14): LAMENEE footer gets LinkedIn (linkedin.com/company/lamenee; checked: their tagline, Brandon Goldberg and Grace Grasseth on it).
 v609 (Dec 14): Ryder: "by phone I mean all mobile": every touch device (hover:none + pointer:coarse) gets the shorter first strand too: tablets 150svh, bigger touch screens 165svh, landscape phones 1.77 screens; computers with a mouse keep 211vh / 185vh. "Phone" from Ryder = all mobile/touch devices.
 v608 (Dec 14): computers and tablets back to the old DNA length (211vh / 185vh): Ryder: the 1.75/3 shortening was for PHONES ONLY (phones stay 177svh). Lesson: if a request doesn't name the device, ask or keep it to the device he's been talking about.
 v607 (Dec 13): (1) HOME DNA shorter (Ryder: "3 scrolls, make it like 1.75"): the first strand's scroll act x 1.75/3 on every size (zs-c3.css .c3-hero: computers 165vh, tablets 150vh, phones 177svh); the spin keeps its total (progress is normalised). (2) LAMENEE round (Brandon, WhatsApp Dec 13): see the LAMENEE section. Also cleared all 169 old UI-check problems on the 7 LAMENEE pages (letter room on split letters, outline rings, menu lines centred, deliberate crops marked data-uick-crop).
@@ -917,7 +918,7 @@ from the notes up to Dec 11.
   in (posters from their covers in lamenee-img/reels). Forms (Home + Contact step 1): "What does your brand need?" chips =
   Street Interviews, Podcast Production, UGC, Full Social Media Takeover, Photography (select all that apply), then
   "Anything else" (placeholder "Campaign dates, products, goals"). Footer (all pages): socials (Instagram, TikTok, YouTube,
-  all @lameneeagency; LinkedIn link still unknown), the LAMENEE logo big and faint at the bottom (filled, not outlined),
+  all @lameneeagency; LinkedIn = linkedin.com/company/lamenee), the LAMENEE logo big and faint at the bottom (filled, not outlined),
   "(c) 2026 Lamenee LLC" and "Company names and logos are property of their owners, used for identification only."
 - Open: the 4th "By the numbers" stat card ("40%+ ... Gen Z", cut off in Brandon's screenshot) when Ryder sends the
   rest; the TikTok note; confirm page names with Brandon; long-form videos from Grace; the Google Sheet editing;

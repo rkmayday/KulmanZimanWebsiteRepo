@@ -53,13 +53,15 @@ def nav(cur):
             '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div></header>'
             f'<div class="mmenu" id="mmenu" hidden><nav aria-label="Menu">{ms}</nav></div>')
 
-# Dec 13 (Brandon): their socials, the logo big at the bottom, "(c) 2026 Lamenee LLC" and a line for legal reasons
+# Dec 13 (Brandon): their socials (LinkedIn added Dec 14: linkedin.com/company/lamenee, checked: their tagline, Brandon and Grace on it), the logo big at the bottom, "(c) 2026 Lamenee LLC" and a line for legal reasons
 SOCIALS = [("Instagram", "https://www.instagram.com/lameneeagency/",
             '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/>'),
            ("TikTok", "https://www.tiktok.com/@lameneeagency",
             '<g transform="translate(-.7 1)"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></g>'),
            ("YouTube", "https://www.youtube.com/@lameneeagency",
-            '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>')]
+            '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>'),
+           ("LinkedIn", "https://www.linkedin.com/company/lamenee/",
+            '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/>')]
 SOC = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="LAMENEE on {n}"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg></a>' for n, u, ic in SOCIALS)
 FOOT = ('<footer><div class="wrap"><div class="fb">' + WORDMARK + '<p>We Bring Your Brand To Life.</p></div>'
         '<nav class="fl" aria-label="Footer"><p class="k">Pages</p>' + "".join(f'<a href="/preview/{s}">{n}</a>' for s, n in PAGES) + '</nav>'
