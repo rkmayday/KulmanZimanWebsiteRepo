@@ -37,6 +37,7 @@ ICONS = {
     "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
     "wave": '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',
     "phone": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    "book": '<path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/>',
     "box": '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
     "car": '<path d="M3 16v-3l2.2-5h13.6L21 13v3z"/><path d="M4 16v2.5h3V16M17 16v2.5h3V16"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>',
     "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
@@ -51,6 +52,7 @@ FORMATS = [
     ("Lifestyle brand content", "Your brand, in your customer's life.", "Content that shows your brand the way your customers live with it, shot with talent that fits your look.", "spark"),
     ("Company culture content", "The people behind your brand.", "Your team, your space and your day to day, turned into content people want to follow.", "people"),
     ("Entertainment content", "Made to be watched to the end.", "Trends, comedy and series built to entertain first, so people stay, share and come back.", "smile"),
+    ("Educational content", "Teach your audience something.", "Explainers, tips and how-tos that teach your audience something useful and make your brand the one they trust.", "book"),   # Dec 14 (Gracie)
     ("Product content", "Make your product look premium.", "Photos and video that make your product look as good in a feed as it does in person.", "box"),
     ("Drone footage", "Big aerial shots of your brand.", "Aerial shots of your location, events and products that make your brand look bigger than life.", "drone"),
     ("Photo shoots", "Lifestyle, product and event photos.", "Lifestyle, product, event and team photography for your feeds, your site and the press.", "camera"),
@@ -582,7 +584,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
 .fstep b{{display:block;font:400 1.7rem/1.1 var(--serif)}}
 .fstep span{{display:block;margin-top:6px;color:var(--mut);font:400 1.05rem/1.35 var(--serif)}}
 .flex .two{{margin-top:70px;gap:22px 60px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.opt2h{{border-top:1px solid var(--line);padding-top:26px}}
+.opt2h{{border-top:1px solid var(--line);padding-top:26px;padding-left:2px}}
 .opt2h .k{{color:var(--rose)}}.opt2h h3{{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.05;margin:12px 0 12px}}.opt2h p:not(.k){{margin:0;color:var(--mut)}}
 .fbtn{{margin-top:40px}}
 @media (max-width:860px){{.fsteps{{grid-template-columns:1fr 1fr;gap:30px 18px}}}}
@@ -655,7 +657,7 @@ html.blend-on :is(input:not([type=range]):not([type=checkbox]):not([type=radio])
   <div class="fsteps rv">{FSTEPS}</div>
   <div class="two">
     <div class="opt2h rv"><p class="k">Our core service</p><h3>Your whole content team</h3><p>Strategy, ideation, scripting, talent, filming, editing, hooks, captions and thumbnails, SEO optimization and analytics, without the overhead of building a team in house.</p></div>
-    <div class="opt2h rv"><p class="k">À la carte</p><h3>Exactly what you need</h3><p>A single video editor, a comedian for a commercial, models for a campaign, a photo shoot, SEO optimization, or hooks, captions and thumbnails. We fit around your business.</p></div>
+    <div class="opt2h rv"><p class="k">Project based</p><h3>Creative support, on your terms.</h3><p>Need a specific campaign, a brand film, a photo shoot, a commercial, or a one-time content production? We bring together the creative direction, talent, and production capabilities to take your project from concept to completion. No long-term commitment required.</p></div>
   </div>
   <a class="btn rv fbtn" href="#contact">Work with us</a>
 </div></section>

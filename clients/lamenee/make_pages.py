@@ -233,7 +233,7 @@ SV_BODY = f'''<section class="pgh sv-hero"><div class="wrap">
   <ol class="ho-stack" id="hoStack">{depts}</ol>
 </div></section>
 <section class="sec sl"><div class="wrap">
-  <p class="k rv">What we make</p><h2 class="rv">Twelve formats, <em>one team.</em></h2>
+  <p class="k rv">What we make</p><h2 class="rv">Thirteen formats, <em>one team.</em></h2>
   <ul class="slist" id="slist">{rows}</ul>
 </div>
 </section>
@@ -383,7 +383,8 @@ TL_JS = r'''
 '''
 
 # ================================================================ WORK
-FS = [(FORMATS[i], tag) for i, tag in [(0, "On the street"), (1, "UGC"), (2, "Film"), (3, "Podcast"), (4, "Lifestyle"), (6, "Entertainment"), (7, "Product"), (11, "Exotic")]]
+# Dec 14 (Gracie): the reel shows every format, all 13
+FS = list(zip(FORMATS, ["On the street", "UGC", "Film", "Podcast", "Lifestyle", "Culture", "Entertainment", "Education", "Product", "Aerial", "Photo", "Collabs", "Exotic"]))
 frames = "".join(f'''<article class="fr" style="--bg:{COLORS[k % 6][0]};--fg:{COLORS[k % 6][1]}"><div class="film"><div class="fi">
   <span class="fn">{k + 1:02d}</span><span class="ftag">{tag}</span><div class="ft2"><h3>{f[0]}</h3><p>{f[1]}</p></div><span class="play" aria-hidden="true"></span><span class="fbar"><i></i></span>
 </div></div></article>''' for k, (f, tag) in enumerate(FS))
