@@ -207,8 +207,8 @@
       mods.push({ m() { st.size(); st.draw(0, .6, null); } });
       whenIn(w);
     };
-    const state = $('.c3-state'); if (state) conn(state, state.firstChild, 'c3m-con-top');
-    ['.c3-work', '.c3-price', '.c3-rvw'].forEach(s => { const hd = $(s + ' > .c3-head'); if (hd) conn(hd, hd.firstChild); });
+    // Dec 14 (Ryder, photo of the line with the little squares): no connectors anywhere ("remove those little things")
+    void conn;
 
     if (RM) { footer(true); return strands; }
 
