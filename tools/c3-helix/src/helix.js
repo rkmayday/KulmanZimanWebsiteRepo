@@ -153,7 +153,9 @@ export function start(X) {
   // scroll-driven turn x1.35; the idle turn stays)
   const SCRH = PH ? 1.35 : 1;
   if (X.cfg) Object.assign(CFG, X.cfg);
-  const DPR = Math.min(window.devicePixelRatio || 1, low ? 1.5 : CFG.highDpr);
+  // Dec 14 (Ryder OK'd it: "Yes, match Garri (1x)"): touch screens draw at 1x like garrizmudze.com, whose iPhone canvas
+  // is 390x664 on a 3x screen; ours at 1.5x was 2.25x the pixels every frame and lagged. Computers unchanged.
+  const DPR = Math.min(window.devicePixelRatio || 1, touch ? 1 : low ? 1.5 : CFG.highDpr);
   // low tier with the near blur (NB): the scene is drawn into a multisampled half-float target, then one pass blurs,
   // tone maps and writes the canvas. It needs float colour buffers (every WebGL 2 phone of the last years has them);
   // without, the low tier draws straight to the canvas as before
@@ -513,24 +515,31 @@ export function start(X) {
     // narrow screens: a last extra slide at the very end, so a phone's narrower crop is empty by p .9 like theirs
     const uTop = (FORCE && FORCE.hu != null ? FORCE.hu : (P.uM ? mix(curve(P.u, s), curve(P.uM, s), HN) : curve(P.u, s)) - P.exitM * HN * sstep(.86, .99, s)) + g * GLIDE_U;
     H1.position.set(vx * v * ZV, vy * v * ZV, P.z || 0);   // z: how far in front of the axis plane it sits (vh, towards the camera)
+    // Dec 14 (Ryder: "the dna strand at top of home should be centered not drift into the top left corner"): touch
+    // screens keep the hero's helix centred on the screen, spinning in place for the whole act; once the act is over it
+    // rides up and off with the page (HEX: the act's length in screen heights), never sliding along its own axis
+    const CEN = touch && !(FORCE && (FORCE.hu != null || FORCE.hv != null));
+    if (CEN) H1.position.set(0, Math.max(0, s / LACT - 1) * HEX, P.z || 0);
     H1.rotation.set(-tl, 0, a - Math.PI / 2, 'ZXY');
     const R = P.R * ZH;
     H1.scale.setScalar(R);
     const inner = H1.userData.inner;
     // spinX: a last extra turn as it leaves (Garri's top-right end turns to lie level, pointing right, before it goes)
     inner.rotation.y = P.ph + SPINH * (t * idle + SCRH * P.spin * s + (P.spinX || 0) * sstep(.73, .98, s) + g * GLIDE_SPIN);
-    inner.position.y = uTop / (R * Math.cos(tl)) - gHero.userData.len / 2;
+    inner.position.y = CEN ? 0 : uTop / (R * Math.cos(tl)) - gHero.userData.len / 2;   // (CEN: the helix is built around its middle)
   }
   // Act 2, the rise (q = 0: just below the screen .. 1: just above it): straight up at a constant speed, axis vertical at
   // the centre, its top leaning a little towards the camera, the same size all the way, a turn and a bit per act on top
   // of the idle turn. Tablets (touch, 768 px and wider): a smaller helix, so it never fills the whole screen
   const RZ = { R: KF.rise.R, th: 0, y0: 0, v: 1 };
   let HN = 0;   // how narrow the screen is (0: a computer, 1: a phone)
+  let HEX = 1;  // touch: the hero act's length in screen heights (its helix rides up by this per act past the end)
   function measurePoses() {
     const P = KF.rise;
     RZ.R = (touch && vw >= 768 ? Math.min(P.R, Math.min(vw * .4, vh * .2) / vh) : P.R) * ZR;
     RZ.th = P.lean * DEG;
     const asp = vw / vh, A = KF.hero.act;
+    HEX = Math.max(1, M.hero.h - M.hero.pin) / vh;
     HN = clamp((1.2 - asp) / .6, 0, 1);
     const h = gRise.userData.len * RZ.R / 2, hs = h * Math.sin(RZ.th), hc = h * Math.cos(RZ.th);
     const kt = CZ / (CZ - hs), kb = CZ / (CZ + hs);   // perspective at the top end (nearer) and the bottom end
@@ -898,7 +907,7 @@ export function start(X) {
       } else if (endOn) { put(null); frameOff(); edgeFade(false); }
     } else {
     // the hero runs on its own act's progress (0 .. 1 = the stop point), mapped onto Garri's scroll (poses.js)
-    tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, 2);
+    tH = clamp((y - M.hero.top) / Math.max(1, M.hero.h - M.hero.pin), 0, touch ? 1 + 2 / HEX : 2);
     tI = clamp((y + M.vis - M.inter.top) / (M.inter.h + M.vis), 0, 1);
     const k = 1 - Math.exp(-dt * RATE);
     S.h += (tH - S.h) * k; if (Math.abs(tH - S.h) < 2e-4) S.h = tH;
@@ -911,7 +920,7 @@ export function start(X) {
       pH = FORCE.s != null ? FORCE.s / LACT : FORCE.h != null ? FORCE.h : 9;
       qI = FORCE.q != null ? FORCE.q : -1; endOn = !!FORCE.f;
     }
-    heroOn = pH < 1; riseOn = qI > 0 && qI < 1;
+    heroOn = pH < (touch && !FORCE ? 1 + 1.9 / HEX : 1); riseOn = qI > 0 && qI < 1;
     moving = S.h !== tH || S.i !== tI;
     }
     // touch: the ending's own canvas, live while its section is within a screen of view (never with an act on screen)
@@ -930,7 +939,7 @@ export function start(X) {
     const on = heroOn || riseOn || endOn;
     if (on) t += dt;
     if (on) {
-      stage(pH, qI, endOn, GLIDE ? (glide0 < 0 ? 1 : Math.pow(1 - Math.min(1, (now - glide0) / 1200), 3)) : 0, TP ? heroOn : null, TP ? riseOn : null);
+      stage(pH, qI, endOn, GLIDE ? (glide0 < 0 ? 1 : Math.pow(1 - Math.min(1, (now - glide0) / 1200), 3)) : 0, TP || touch ? heroOn : null, TP || touch ? riseOn : null);
       if (FP && FP.length < 5000) FP.push(performance.now() - t0);   // tests: our own work, before the GPU calls
       draw(dt);
       drawn = true; frames++;
