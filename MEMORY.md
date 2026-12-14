@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v620**. Next version: **v621**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v621**. Next version: **v622**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v621 (Dec 14): Brandon Goldberg (LAMENEE) left a 5-star Whop review (rev_YCo5JlU3werg5L, user tiredsnow52). Reviews now show FULL names (Ryder: "use Brandon's full name like u didn't for moshe"): NAMES in zs-draft-page.js = Moshe Heller / Sports Culture, Brandon Goldberg / LAMENEE; built-in copies (zs-home.html, make-drafts.py, c3 pages) carry both, "2 verified reviews". The Ryder page's quote ("What the first client said") keeps Moshe only: data-reviews="rev_..." filters the live list (make-c3pages.py ryder special case).
 v620 (Dec 14): Ryder (screen recording 13-45, furious: "the home page is completely fucked up"): v618 made the phone top worse on his real iPhone (DNA sat bigger/higher, off the top right; emulation did NOT show it). Reverted the helix bundle + source and zs-c3.css to v617 exactly (177svh hero, eased touch path). Lesson: emulated iPhone != real iPhone for the helix; don't ship helix timing/height tweaks without saying they're untested on a real phone. His v618 asks (less lag, longer hold) are still open.
 v619 (Dec 14): LAMENEE (Gracie): new format "Educational content" after Entertainment (13 formats; Services says "Thirteen formats"); Work reel shows all 13 (was 8); home "À la carte" box is now "Project based / Creative support, on your terms." with Gracie's exact paragraph. Gracie said keep the Work with us form options as they are.
 v618 (Dec 14): Ryder liked v617 on phone ("a tad bit laggy", "scroll a bit more before going down"). Touch: the helix follows SY() (each ~120 ms iOS scrollY step spread evenly, no exponential lurch). Touch hero heights +23svh: phones 200svh (act = 1 screen, was .77), touch >=768: 188svh, 768-1100: 173svh.
@@ -176,7 +177,7 @@ To be filled in once the repo is private.
 - Reviews: the site reads Whop's public GraphQL (`whop.com/api/graphql/fetchCompanyReviews`) straight from the
   browser (`assets/zs-draft-page.js`). New reviews show up on their own as `@username` unless the review id is added
   to `NAMES` in zs-draft-page.js (do that for uncle Derek / HD Development when he reviews).
-- **The only real review:** Moshe (Sports Culture, Whop user shadyocean12), 5 stars, "Very Impressive work. Awesome
+- **Real reviews (always FULL names):** Brandon Goldberg (LAMENEE, Whop user tiredsnow52, Dec 14), 5 stars, "Super modern website, incredibly easy to work with, and an impressive turnaround time. Couldn't be happier with how the website turned out. Highly recommend!"; and Moshe Heller (Sports Culture, Whop user shadyocean12), 5 stars, "Very Impressive work. Awesome
   turnaround time!". No other testimonials, stats or logos may be shown unless they are real.
 
 ### Domains, email, profiles

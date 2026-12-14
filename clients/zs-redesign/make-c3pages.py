@@ -38,7 +38,7 @@ parts = {
     "POPUP": cut('<div class="stp"', "<main", False).rstrip(),
     "TIERS": norv((lambda t: t[:t.rstrip().rindex("</div>")].rstrip())(cut('<div class="zh-pk ', '<a class="zs-add', False))),
     "GUAR": cut('<p class="zh-guar">', "</p>"),
-    "REVIEWS": norv(cut('<div class="rv-score">', '</figure>') + "</div>"),
+    "REVIEWS": norv(cut('<div class="rv-score">', '</figure></div>')),   # every Whop review (Dec 14: Brandon Goldberg, LAMENEE, then Moshe Heller)
     "FOOTER": cut('<footer class="zf">', "</footer>"),
     "LOGO_D": re.search(r'd="([^"]+)"/></svg></div>', live).group(1),
 }
@@ -68,6 +68,10 @@ for key in keys:
     if not src.exists():
         sys.exit(f"no template {src.relative_to(R)}")
     out = mark(src.read_text(), key)
+    if key == "ryder":   # its quote sits under "What the first client said": Moshe Heller's review only, also once Whop answers
+        rv = parts["REVIEWS"]
+        rv = re.sub(r'<figure class="rcard">(?:(?!</figure>).)*?Brandon Goldberg(?:(?!</figure>).)*?</figure>', '', rv, flags=re.S)
+        out = out.replace("[[REVIEWS]]", rv.replace('<div class="rv-list" data-reviews>', '<div class="rv-list" data-reviews="rev_HL5sG3oCsyaejk">', 1))
     for k, v in parts.items():
         out = out.replace("[[" + k + "]]", v)
     assert "[[" not in out, re.findall(r"\[\[\w+\]\]", out)

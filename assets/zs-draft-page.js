@@ -160,15 +160,18 @@ document.addEventListener('DOMContentLoaded', () => {
     .catch(() => fetch('/api/reviews').then(r => r.ok ? r.json() : null));
   const RVL = $('[data-reviews]');
   if (RVL && location.protocol.indexOf('http') === 0) {
-    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe', 'Sports Culture'] };   // reviewers we know by name (Whop only shows a username)
+    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe Heller', 'Sports Culture'], rev_YCo5JlU3werg5L: ['Brandon Goldberg', 'LAMENEE'] };   // reviewers we know by name (Whop only shows a username)
     const STAR = RVL.querySelector('.rstars') ? RVL.querySelector('.rstars').outerHTML : '';
     whopReviews().then(d => {
       if (!d || !d.reviews || !d.reviews.length) return;
+      const only = RVL.dataset.reviews;   // data-reviews="rev_...": this list shows only those reviews (the Ryder page's first-client quote)
+      const list = only ? d.reviews.filter(r => only.split(',').indexOf(r.id) >= 0) : d.reviews;
+      if (!list.length) return;
       const sc = $('[data-rv="rating"]'), ct = $('[data-rv="count"]');
       if (sc) sc.textContent = (Math.round(d.rating * 10) / 10).toFixed(1);
       if (ct) ct.textContent = d.count + (d.count === 1 ? ' verified review' : ' verified reviews') + ' on Whop ↗';
       RVL.innerHTML = '';
-      d.reviews.forEach(rv => {
+      list.forEach(rv => {
         const f = document.createElement('figure'); f.className = 'rcard rv in';
         const who = NAMES[rv.id] || [rv.name ? '@' + rv.name : 'Verified buyer', ''];
         f.innerHTML = STAR.replace('5 out of 5', rv.stars + ' out of 5') + '<blockquote></blockquote><figcaption><b></b><span></span></figcaption>';
