@@ -294,7 +294,12 @@ export function start(X) {
   // fade into the page grey (EF px), so even a scroll that outran it never shows a straight cut through the helix.
   // The rise's fade under the solid menu bar is a fixed layer (rf, between the canvas and the words), so it stays put on
   // the screen whatever the canvas does.
-  const TP = touch && !!(hero && pin && inter);
+  // Dec 14 (Ryder, filmed on his iPhone: the DNA vanished a moment into the first swipe and the page reloaded at the top;
+  // "look at how garrizmudze.com does it, theirs is perfect"): Garri's phone site keeps ONE fixed, full-screen canvas
+  // behind the page, never moved or resized while scrolling, and eases the 3D toward the scroll. Moving this canvas between
+  // holders and resizing it to 1.7 screens (TP) is off: phones now take the same fixed-canvas path as computers
+  // (eased progress, RATE), like Garri's. The TP code stays below, unused, in case it is ever wanted again.
+  const TP = false && touch && !!(hero && pin && inter);
   let hc = null, rc = null, rf = null, at = null, RT0 = 0, GS = 1, XT = 0, XB = 0, FH = 0, FR = 0, EF = 0, NAVB = 72, szKey = '', RX = 0;
   if (TP) {
     hc = D.createElement('div'); hc.className = 'c3-heroc'; hc.setAttribute('aria-hidden', 'true'); hc.appendChild(D.createElement('i'));
