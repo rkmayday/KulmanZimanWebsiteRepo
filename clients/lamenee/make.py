@@ -115,7 +115,7 @@ VSRC = {"yt": "https://www.youtube-nocookie.com/embed/{}?autoplay=1&playsinline=
 VIDS_HTML = "".join(f'<div class="vc" role="button" tabindex="0" data-src="{VSRC[kd].format(v)}" aria-label="Play: {t}"><img src="/preview/lamenee-img/reels/{v}.webp" alt="" loading="lazy" width="400" height="711">'
                     f'<span class="vt">{t}</span><span class="vp" aria-hidden="true"></span></div>' for kd, v, t in VIDS)
 # Dec 13 (Brandon): the form's "What does your brand need?" options, select all that apply
-NEEDS_LIST = ["Street Interviews", "Podcast Production", "UGC", "Full Social Media Takeover", "Photography"]
+NEEDS_LIST = ["Street Interviews", "Podcast Production", "UGC", "Full Social Media Takeover", "Photography", "Other"]   # "Other" added Dec 14 (Brandon)
 NEEDS = "".join(f'<button type="button" class="chip" aria-pressed="false">{n}</button>' for n in NEEDS_LIST)
 FSTEP_LIST = [("Strategy", "What to post, where and why"), ("Ideation", "Ideas built around your brand"), ("Scripting", "Shoots ready to film"),
               ("Talent", "The right faces for each idea"), ("Filming", "Photo, video, drone and podcast"), ("Editing", "Cut for every platform"),

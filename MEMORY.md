@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v610**. Next version: **v611**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v611**. Next version: **v612**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v611 (Dec 14): LAMENEE forms (Home + Contact): "Other" added to What does your brand need? (Brandon).
 v610 (Dec 14): LAMENEE footer gets LinkedIn (linkedin.com/company/lamenee; checked: their tagline, Brandon Goldberg and Grace Grasseth on it).
 v609 (Dec 14): Ryder: "by phone I mean all mobile": every touch device (hover:none + pointer:coarse) gets the shorter first strand too: tablets 150svh, bigger touch screens 165svh, landscape phones 1.77 screens; computers with a mouse keep 211vh / 185vh. "Phone" from Ryder = all mobile/touch devices.
 v608 (Dec 14): computers and tablets back to the old DNA length (211vh / 185vh): Ryder: the 1.75/3 shortening was for PHONES ONLY (phones stay 177svh). Lesson: if a request doesn't name the device, ask or keep it to the device he's been talking about.
@@ -916,7 +917,7 @@ from the notes up to Dec 11.
   the Gone viral row now sits right under What we do, no "Our top ten" heading, no 01-10 numbers. VIDS = (kind, id,
   title), kind yt/tt/ig (TikTok player/v1, Instagram /reel/<code>/embed/); 3 basketball ones out, his 2 TikToks + 1 IG reel
   in (posters from their covers in lamenee-img/reels). Forms (Home + Contact step 1): "What does your brand need?" chips =
-  Street Interviews, Podcast Production, UGC, Full Social Media Takeover, Photography (select all that apply), then
+  Street Interviews, Podcast Production, UGC, Full Social Media Takeover, Photography, Other (select all that apply), then
   "Anything else" (placeholder "Campaign dates, products, goals"). Footer (all pages): socials (Instagram, TikTok, YouTube,
   all @lameneeagency; LinkedIn = linkedin.com/company/lamenee), the LAMENEE logo big and faint at the bottom (filled, not outlined),
   "(c) 2026 Lamenee LLC" and "Company names and logos are property of their owners, used for identification only."
