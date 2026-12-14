@@ -98,7 +98,7 @@ html.c3-calm .c3-risef, html.zs-no3d .c3-risef { display: none; }
 html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
-.c3-hero { height: 165vh; }   /* computers: the helix's act is 65vh of scroll (Ryder, Dec 13: "3 scrolls, make it like 1.75": 111 x 1.75/3; the spin keeps its total) */
+.c3-hero { height: 211vh; }   /* computers: the helix's act is 111vh of scroll (Ryder, Dec 11: "move 10% slower"; was 100vh). Dec 13: the 1.75/3 shortening is PHONES ONLY */
 .c3-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 /* without the live helix (reduced motion, no WebGL) there is nothing to play: the hero is one plain screen */
 html.c3-calm .c3-hero { height: auto; }
@@ -472,7 +472,7 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
   .c3-facts { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; gap: 8px 22px; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
-  .c3-hero { height: 150vh; }   /* Dec 13: act 85 x 1.75/3 */
+  .c3-hero { height: 185vh; }
   .c3-h1 { font-size: clamp(40px, 5.6vw, 54px); }
   .c3-intro p { font-size: 21px; max-width: 30ch; }
 }

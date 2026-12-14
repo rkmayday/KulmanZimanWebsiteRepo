@@ -1,6 +1,7 @@
 # Ziman Sites handbook (MEMORY.md)
 
-Last updated: Dec 12, 2026. Latest shipped: **v607**. Next version: **v608**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+Last updated: Dec 12, 2026. Latest shipped: **v608**. Next version: **v609**. The NEW design is LIVE at the real addresses since v592 (Dec 11).
+v608 (Dec 14): computers and tablets back to the old DNA length (211vh / 185vh): Ryder: the 1.75/3 shortening was for PHONES ONLY (phones stay 177svh). Lesson: if a request doesn't name the device, ask or keep it to the device he's been talking about.
 v607 (Dec 13): (1) HOME DNA shorter (Ryder: "3 scrolls, make it like 1.75"): the first strand's scroll act x 1.75/3 on every size (zs-c3.css .c3-hero: computers 165vh, tablets 150vh, phones 177svh); the spin keeps its total (progress is normalised). (2) LAMENEE round (Brandon, WhatsApp Dec 13): see the LAMENEE section. Also cleared all 169 old UI-check problems on the 7 LAMENEE pages (letter room on split letters, outline rings, menu lines centred, deliberate crops marked data-uick-crop).
 v606 (Dec 12): Ryder card cursor glow sat in the wrong place: the back face read 1 - u (mirrored) but the showing face is always at rotateY(0), and y had a -20% offset. Now both faces use translate(u%, v%) from the untilted #rz-card rect; centre within 2px of the cursor.
 v605 (Dec 12): Ryder page finale ring was cut at the bottom on desktop (the shader fades all light over main's navy-to-grey hand-off + 170px ramp). 768+: .rz-end is taller by --rz-F (hand-off + 190px), so the ring closes whole.
