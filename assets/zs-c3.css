@@ -447,6 +447,26 @@ body.c3 .zf-base { border-top-color: var(--c3-line); }
 @media (max-width: 767px) {
   body.c3 .stp h2 { margin-top: 30px; text-wrap: balance; }
 }
+/* phones (Dec 15, Ryder: "the popouts on mobile should never be this tall, make it smaller vertically"): the package
+   popup and Settings are compact cards, never taller than about 70% of the screen; their insides scroll */
+@media (max-width: 767px) {
+  body.c3 .stp { padding: 16px; }
+  body.c3 .stp-in { max-height: min(70svh, 600px); padding: 20px 18px 22px; border-radius: 26px; overscroll-behavior: contain; }
+  body.c3 .stp-x { right: 12px; top: 12px; }
+  body.c3 .stp .k { margin: 0; }
+  body.c3 .stp h2 { margin-top: 22px; font-size: 27px; }
+  body.c3 .stp-sub { margin-top: 8px; font-size: 14.5px; line-height: 1.5; }
+  body.c3 .stp-row { gap: 10px; margin-top: 18px; }
+  body.c3 .stp-card { gap: 4px; padding: 16px 18px; border-radius: 20px; }
+  body.c3 .stp-card b { font-size: 19px; }
+  body.c3 .stp-card .pr { font-size: 34px; }
+  body.c3 .stp-card .ln { font-size: 14px; line-height: 1.45; }
+  body.c3 .stp-card .go { margin-top: 4px; }
+  body.c3 .setp { align-items: center; padding: 16px; }
+  body.c3 .setp-in { width: 100%; height: auto; max-height: min(70svh, 600px); padding: 18px 20px 20px; border-radius: 26px; overscroll-behavior: contain;
+    box-shadow: 0 60px 120px -40px rgba(10, 20, 51, .55), 0 0 0 1px var(--c3-line); transform: translateX(calc(100% + 24px)); }
+  body.c3 .setp.open .setp-in { transform: none; }
+}
 /* phones and narrow windows (Dec 11, Ryder: "the footer is sloppy"): one clean column of sections, each under a thin
    line with a small mono heading; Site links in two columns, Order in one (its names are long), Founder last as one row */
 @media (max-width: 800px) {
