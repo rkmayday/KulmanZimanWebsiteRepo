@@ -326,6 +326,12 @@ body.c3 .nav .btn.top-cta { height: 42px; padding: 0 20px; background: #0a1433; 
 body.c3 .gear, body.c3 .burger, body.c3 .setp-x, body.c3 .stp-x {
   color: #0a1433; background: rgba(255, 255, 255, .4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='none' stroke='%230a1433' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
+/* Dec 15 (Ryder: the settings button "just tilts instantly with no animation and looks shitty"): zs-draft.css turned the
+   whole button 60deg on hover, and a later transition list (c3p.css) left transform out, so it snapped. Now the button
+   stays put and only the cog inside turns, eased, and turns back the same way */
+body.c3 .gear, body.c3 .gear:hover { transform: none; }
+body.c3 .gear svg { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) and (pointer: fine) { body.c3 .gear:hover svg { transform: rotate(90deg); } }
 @media (hover: hover) {
   body.c3 .gear:hover, body.c3 .burger:hover { background-color: rgba(255, 255, 255, .85); }
   body.c3 .setp .setp-x:hover, body.c3 .stp-x:hover { background-color: rgba(10, 20, 51, .08); }
