@@ -79,8 +79,21 @@
   if (touch && one && !RM) {
     html.classList.add('c3-one');
     let shown = false, q = 0;
+    // Dec 15 (Ryder: phones, "the texts need to fade in nicely and fade out nicely. It needs to be exactly when the strand
+    // starts and ends"): with the videos (c3-vid) the fade follows the scroll itself: it starts the moment the strand's top
+    // reaches the line and is fully in a fifth of a screen later; on the way out it starts a fifth of a screen before the
+    // strand's bottom reaches the line and is gone exactly as it does (both ends measured past the video's own soft edges)
+    let rv = null, lit = -1;
     const look = () => {
-      q = 0; const r = inter.getBoundingClientRect(), c = innerHeight / 2;
+      q = 0;
+      if (html.classList.contains('c3-vid')) {
+        rv = rv || $('.c3v-rise', inter); const r = (rv || inter).getBoundingClientRect(), c = innerHeight / 2 + one.offsetHeight / 2;
+        const a = r.top + r.height * .04, b = r.bottom - r.height * .04, F = innerHeight * .2;
+        let k = Math.max(0, Math.min(1, (c - a) / F, (b - c) / F)); k = Math.round(k * k * (3 - 2 * k) * 100) / 100;
+        if (k !== lit) { lit = k; one.style.opacity = k; one.style.pointerEvents = k > .5 ? 'auto' : 'none'; }
+        return;
+      }
+      const r = inter.getBoundingClientRect(), c = innerHeight / 2;
       const v = r.top + innerHeight * .1 < c && r.bottom - innerHeight * .15 > c;
       if (v !== shown) { shown = v; one.classList.toggle('c3-on', v); }
     };

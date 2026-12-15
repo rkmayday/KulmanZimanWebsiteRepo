@@ -101,15 +101,22 @@ html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
 .c3v { display: none; }
 html.c3-vid .c3-gl, html.c3-vid .c3-endf canvas { display: none; }
 html.c3-vid .c3v { display: block; position: absolute; left: 0; width: 100%; z-index: -1; pointer-events: none; object-fit: cover; background: #ddddde; }
-html.c3-vid .c3v-hero { top: 0; height: 100vh; height: 100lvh; }
+/* Dec 15 (Ryder, iPhone: "THE FIRST SECOND OR TWO OF SCROLLING NOTHING EVEN WORKS. THE VIDEO AT THE TOP ALSO GETS CUT"):
+   the pinned act was for the live helix (it turned with the scroll); a video can't, so with the videos the hero is one plain
+   screen that scrolls from the first swipe, and its video is exactly the hero's size, fading out softly at its bottom */
+html.c3-vid .c3-hero { height: auto; }
+html.c3-vid .c3-pin { position: relative; z-index: 0; }
+html.c3-vid .c3v-hero { top: 0; height: 100%; }
 html.c3-vid .c3-main > section.c3-inter { position: relative; z-index: 0; }
 html.c3-vid .c3v-rise { top: 0; height: 100%; }
 /* (a video's grey can come out a hair off the page's on some phones: the edges that scroll past fade out, so no line shows) */
-html.c3-vid .c3v-hero { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+html.c3-vid .c3v-hero { -webkit-mask-image: linear-gradient(#000 66%, transparent 99%); mask-image: linear-gradient(#000 66%, transparent 99%); }
 html.c3-vid .c3v-rise { -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
 html.c3-vid .c3-endf { display: block; }
 html.c3-vid .c3-main > section.c3-end { z-index: 0; }
 html.c3-vid .c3v-field { top: 80px; height: 100vh; height: 100lvh; }
+/* (Dec 15, Ryder's screenshot: the ending's video started with a hard flat top edge: it fades in from the top now) */
+html.c3-vid .c3v-field { -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
 .c3-hero { height: 211vh; }   /* computers: the helix's act is 111vh of scroll (Ryder, Dec 11: "move 10% slower"; was 100vh). Dec 13: the 1.75/3 shortening is PHONES ONLY */
@@ -178,6 +185,8 @@ html.c3-calm .c3-pin { position: relative; }
   html.c3-one:not(.c3-calm):not(.zs-no3d) .c3-say-one { position: fixed; top: 50%; left: var(--c3-gut); right: var(--c3-gut); margin: 0 auto;
     opacity: 0; pointer-events: none; transition: opacity .6s ease; }
   html.c3-one:not(.c3-calm):not(.zs-no3d) .c3-say-one.c3-on { opacity: 1; pointer-events: auto; }
+  /* with the videos the opacity follows the scroll (zs-c3.js); the short transition only smooths a fast flick */
+  html.c3-one.c3-vid:not(.c3-calm):not(.zs-no3d) .c3-say-one { transition: opacity .2s linear; }
 }
 
 /* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
