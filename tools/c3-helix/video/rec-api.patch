@@ -1,0 +1,25 @@
+--- tools/c3-helix/src/helix.js	2026-12-15 01:00:45.072879084 +0000
++++ /tmp/claude-0/s/041127703743/scratchpad/rec/src/helix.js	2026-12-15 01:04:10.030342616 +0000
+@@ -996,6 +996,22 @@
+     },
+     // the still pictures shown instead of the canvas (reduced motion, no WebGL) are rendered from this same scene, in the
+     // same poses as the first frame of each act (hero: scroll 0, rise: mid-act, ending: the field)
++    // (recording only: one frame of an act at clock T, for the phone videos)
++    rec(kind, T, o) {
++      o = o || {}; frozen = true;
++      renderer.setPixelRatio(window.devicePixelRatio || 1); setSize(vw, vh);
++      H1.visible = kind === 'hero'; H2.visible = kind === 'rise'; bits.visible = kind === 'field';
++      if (kind === 'hero') poseHero(0, T, 0);
++      if (kind === 'rise') { poseRise(.5, 0); H2.position.set(0, o.y || 0, 0); if (o.R) H2.scale.setScalar(o.R); H2.userData.inner.rotation.y = KF.rise.ph + T * (o.w || .155); }
++      if (kind === 'field') { layoutField(); bits.position.y = 0; spinField(T * (o.k || 1)); }
++      lensFor(kind === 'hero', kind === 'rise');
++      if (ao) ao.configuration.intensity = kind === 'hero' ? CFG.aoIHero : kind === 'rise' ? CFG.aoIRise : CFG.aoI;
++      if (low) expose(CFG.lowExposure * (kind === 'hero' ? CFG.lowHeroK : kind === 'rise' ? CFG.lowRiseK : CFG.lowFieldK));
++      else { const kl = kind === 'hero' ? CFG.highHeroK : kind === 'rise' ? CFG.highRiseK : 1; scene.environmentIntensity = CFG.envI * kl; key.intensity = CFG.key * kl; }
++      actLight(kind);
++      draw(1 / 60);
++      return { R: RZ.R, len: gRise.userData.len, hlen: gHero.userData.len, vw, vh };
++    },
+     freeze(kind, bg) {
+       frozen = true;
+       renderer.setPixelRatio(window.devicePixelRatio || 1); setSize(vw, vh);
