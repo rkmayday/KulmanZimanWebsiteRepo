@@ -272,8 +272,6 @@ html.zc,html.zc *{cursor:var(--zc-dot-w)!important}
 html.zc.zc-dk,html.zc.zc-dk *{cursor:var(--zc-dot-d)!important}
 html.zc :is(a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]),html.zc :is(a,button,summary,label,[role=tab],[role=button]) *{cursor:var(--zc-ring-w)!important}
 html.zc.zc-dk :is(a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]),html.zc.zc-dk :is(a,button,summary,label,[role=tab],[role=button]) *{cursor:var(--zc-ring-d)!important}
-html.zc.zc-round,html.zc.zc-round *{cursor:var(--zc-dot-w)!important}
-html.zc.zc-round.zc-dk,html.zc.zc-round.zc-dk *{cursor:var(--zc-dot-d)!important}
 html.zc :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable]),html.zc :is(input,textarea,[contenteditable]) *{cursor:text!important}
 html.zc:has(dialog[open]) *{cursor:auto!important}
 html.zc:has(dialog[open]) :is(a,button,summary,label){cursor:pointer!important}

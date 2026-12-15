@@ -20,9 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // draws it at full speed however busy the page is (a dot drawn by the page moved at a few frames a second on Ryder's
   // Mac). zs-draft.css holds the images; here only its colour: dark over light backgrounds, white over dark
   if (fineP) {
-    let x = 0, y = 0, toneAt = 0, toneT = 0, dk = null, rnd = false;
-    // over a round button (settings, menu, close...) the cursor stays a small dot, no ring: a second ring off-centre around a centred icon looked wrong (Ryder, Dec 9)
-    const round = el => { if (!el) return null; const r = el.getBoundingClientRect(); if (r.width > 72 || Math.abs(r.width - r.height) > 2) return null; const br = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return br >= r.width / 2 - 1 ? el : null; };
+    let x = 0, y = 0, toneAt = 0, toneT = 0, dk = null;
+    // (Dec 15, Ryder: over the middle of the settings button the cursor showed the plain dot "as if its not hovering over
+    // something clickable": the Dec 9 round-button dot only won over the icon inside, the edge showed the ring. Round
+    // buttons now show the ring everywhere, like every other button)
     const rgb = c => { const m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return null; return [+m[0], +m[1], +m[2]]; };
     const lum = c => c && (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;
     // Dec 11 (Ryder: "make it directly inverted color of whatever its hovering over"): the dot and ring are drawn here, in the
@@ -75,9 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const toneSoon = () => { if (toneT) return; const w = 90 - (performance.now() - toneAt); if (w <= 0) tone(); else toneT = setTimeout(tone, w); };
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !set.cursor) return; x = e.clientX; y = e.clientY; toneSoon(); }, { passive: true });
     addEventListener('scroll', () => { if (set.cursor) toneSoon(); }, { passive: true });
-    const HOT = 'a,button,summary,label,select,[role=tab],[role=button],[role=switch],.idc,.tier,.tool,.dc,.cbox,input[type=range],input[type=checkbox],input[type=radio]';
-    document.addEventListener('pointerover', e => { if (!set.cursor) return; const t = e.target instanceof Element ? e.target : null;
-      const r = !!round(t && t.closest(HOT)); if (r !== rnd) { rnd = r; html.classList.toggle('zc-round', r); } }, { passive: true });
   }
   // smooth scrolling off: a wheel listener that runs first and lets the browser scroll normally
   addEventListener('wheel', e => { if (!set.smooth) e.stopImmediatePropagation(); }, { capture: true, passive: true });
