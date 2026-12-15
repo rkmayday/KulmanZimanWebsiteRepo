@@ -18,3 +18,6 @@ dist-c2/
 dist-c3/
 ship-tmp/
 dist-*/
+
+# the phone DNA videos (v627) are part of the site
+!assets/c3/vid/*.mp4
