@@ -96,6 +96,20 @@ html.c3-inrise .c3-risef { opacity: 1; }
 html.c3-calm .c3-risef, html.zs-no3d .c3-risef { display: none; }
 /* the field's top band is opaque grey: keep the section UNDER the reviews before it, as before, so it never cuts the review card's shadow */
 html.c3-endlive .c3-main > section.c3-end { z-index: 0; }
+/* phones (Dec 15, Ryder: "lets make it a VIDEO"): the three DNA parts are videos that scroll with the page (zs-c3.js
+   videos()); no 3D canvas at all. Each video's background is the page grey exactly, so its edges never show */
+.c3v { display: none; }
+html.c3-vid .c3-gl, html.c3-vid .c3-endf canvas { display: none; }
+html.c3-vid .c3v { display: block; position: absolute; left: 0; width: 100%; z-index: -1; pointer-events: none; object-fit: cover; background: #ddddde; }
+html.c3-vid .c3v-hero { top: 0; height: 100vh; height: 100lvh; }
+html.c3-vid .c3-main > section.c3-inter { position: relative; z-index: 0; }
+html.c3-vid .c3v-rise { top: 0; height: 100%; }
+/* (a video's grey can come out a hair off the page's on some phones: the edges that scroll past fade out, so no line shows) */
+html.c3-vid .c3v-hero { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+html.c3-vid .c3v-rise { -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
+html.c3-vid .c3-endf { display: block; }
+html.c3-vid .c3-main > section.c3-end { z-index: 0; }
+html.c3-vid .c3v-field { top: 80px; height: 100vh; height: 100lvh; }
 
 /* ---------- 1. hero: sticky for one screen on computers, ~0.7 on phones; the helix turns and slides out behind it ---------- */
 .c3-hero { height: 211vh; }   /* computers: the helix's act is 111vh of scroll (Ryder, Dec 11: "move 10% slower"; was 100vh). Dec 13: the 1.75/3 shortening is PHONES ONLY */

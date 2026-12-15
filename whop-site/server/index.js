@@ -39,6 +39,20 @@ export default {
       if (page.status === 200) return page;
     }
     const res = await env.ASSETS.fetch(request);
+    // videos (the phone DNA, Dec 15): iPhones only play a video from a server that answers byte ranges (206). The host
+    // answers every request with the whole file, so the worker cuts the asked-for range out of it (the files are ~2 MB)
+    if (res.status === 200 && /\.(mp4|webm)$/.test(path)) {
+      const range = request.headers.get('range');
+      if (!range) { const r = new Response(res.body, res); r.headers.set('accept-ranges', 'bytes'); return r; }
+      const buf = await res.arrayBuffer(), n = buf.byteLength, m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      let a = -1, b = -1;
+      if (m && m[1] === '' && m[2] !== '') { a = Math.max(0, n - +m[2]); b = n - 1; }   // the last N bytes
+      else if (m && m[1] !== '') { a = +m[1]; b = m[2] !== '' ? Math.min(+m[2], n - 1) : n - 1; }
+      if (a < 0 || a > b || a >= n) return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + n } });
+      const h = new Headers(res.headers);
+      h.set('content-range', 'bytes ' + a + '-' + b + '/' + n); h.set('content-length', String(b - a + 1)); h.set('accept-ranges', 'bytes');
+      return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
+    }
     // the contact card: send it as a vCard so phones open it straight in Contacts
     if (res.status === 200 && path.endsWith('.vcf')) {
       const r = new Response(res.body, res);

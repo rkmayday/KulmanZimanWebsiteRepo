@@ -93,7 +93,51 @@
       if (!g) return false; const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch (e) { return false; }
   };
 
+  // phones (Dec 15, Ryder: "Instead of having the 3d dna as the background and it keeps glitching, Lets make it a VIDEO"):
+  // no WebGL at all. The three DNA parts are videos rendered from the same 3D scene (2x, one full turn in 40 s, a
+  // seamless loop) and they scroll with the page like any picture: the opening's spin in its pinned screen (exactly the
+  // phone opening of Dec 14), the rising one in the interlude (behind the line that never moves), the ending's pieces
+  // behind the last call to action. They play on their own and run 1.75x while the page scrolls, easing back after.
+  const VID = touch && innerWidth < 768;
+  function videos() {
+    html.classList.add('c3-vid');
+    const base = box.dataset.three.replace(/helix\/helix\.js.*$/, 'vid/'), vids = [];
+    let rate = 1, goal = 1, raf = 0, idleT = 0;
+    const mkv = (holder, name, eager) => {
+      if (!holder) return null;
+      const v = D.createElement('video');
+      v.className = 'c3v c3v-' + name; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      ['muted', 'playsinline', 'loop'].forEach(a => v.setAttribute(a, ''));
+      v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true; v.preload = eager ? 'auto' : 'metadata';
+      v.poster = base + name + '.webp'; v.src = base + name + '.mp4';
+      v.addEventListener('playing', () => { v.playbackRate = Math.round(rate * 20) / 20; });
+      holder.insertBefore(v, holder.firstChild); vids.push(v); return v;
+    };
+    const hv = mkv(pin, 'hero', true);
+    mkv(inter, 'rise', false);
+    mkv(end && $('.c3-endf > i', end), 'field', false);
+    // the loader waits for the opening's first picture (never more than 2.5 s)
+    if (hv) { hv.addEventListener('loadeddata', ready3d, { once: true }); hv.addEventListener('error', ready3d, { once: true }); }
+    setTimeout(ready3d, 2500);
+    // each plays only while near the screen (a phone never decodes one nobody sees)
+    const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'auto'; play(e.target); } else e.target.pause(); }), { rootMargin: '60% 0px' });
+      vids.forEach(v => io.observe(v));
+    } else vids.forEach(play);
+    // scrolling: 1.75x, easing up and back down (playback rate in steps of .05, never a jump)
+    const step = () => {
+      raf = 0; rate += (goal - rate) * .14; if (Math.abs(goal - rate) < .02) rate = goal;
+      const r = Math.round(rate * 20) / 20;
+      vids.forEach(v => { if (!v.paused && v.playbackRate !== r) v.playbackRate = r; });
+      if (rate !== goal) raf = requestAnimationFrame(step);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    addEventListener('scroll', () => { goal = 1.75; kick(); clearTimeout(idleT); idleT = setTimeout(() => { goal = 1; kick(); }, 180); }, { passive: true });
+  }
+
   function boot() {
+    if (VID && hero && !RM && box) { videos(); return; }
     const gl = webgl();   // tested first, so "zs-no3d" is set whenever WebGL 2 is missing, whatever path is taken
     if (!cv || !hero || RM || !gl) { still(!gl); return; }
     const go = () => {
