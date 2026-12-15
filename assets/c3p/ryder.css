@@ -327,7 +327,7 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
 /* ---------- 3. THE WORK ---------- */
 .rz-work { width: min(var(--c3p-w), 100%); margin: 0 auto; padding: clamp(110px, 18vh, 200px) var(--c3-gut) clamp(60px, 10vh, 110px); }
 .rz-whead { display: grid; gap: 14px; margin-bottom: clamp(36px, 6vh, 64px); max-width: 640px; }
-.rz-frame { display: block; border-radius: 18px; overflow: hidden; background: #0a1433; outline: 1px solid rgba(201, 212, 245, .16); outline-offset: -1px; box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .9); transition: outline-color .4s; }
+.rz-frame { display: block; border-radius: 18px; overflow: hidden; background: #0a1433; outline: 1px solid rgba(201, 212, 245, .16); outline-offset: 0; box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .9); transition: outline-color .4s; }
 .rz-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #08112b; }
 .rz-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(201, 212, 245, .22); }
 .rz-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 10px; font: 400 11.5px/1.6 var(--c3-mono); color: var(--rz-lab); }
@@ -350,7 +350,8 @@ body.c3 .rz-quote .rcard figcaption span { color: var(--rz-lab); }
 .rz-dm small span { white-space: nowrap; }
 .rz-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: #fff; font: 500 15px/1 var(--c3-sans); }
 .rz-demo { display: grid; align-content: start; border-radius: 18px; overflow: hidden; background: #0a1433; color: inherit; text-decoration: none;
-  outline: 1px solid rgba(201, 212, 245, .14); outline-offset: -1px; transition: outline-color .4s, transform .45s var(--rz-e); }
+  outline: 1px solid rgba(201, 212, 245, .14); outline-offset: 0; transition: outline-color .4s, transform .45s var(--rz-e); }
+/* the ring sits just outside the card (offset 0), not on its clipped inner edge: Mac Safari dropped the bottom edge of an inside ring on these overflow: hidden boxes */
 .rz-dm { display: grid; justify-items: start; gap: 6px; padding: 18px 20px 20px; }
 .rz-dm .rz-ix { color: #8e9cc8; }
 .rz-dm b { color: #fff; font: 500 22px/1.2 var(--c3-sans); }
