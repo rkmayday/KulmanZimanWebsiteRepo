@@ -944,6 +944,10 @@ export function start(X) {
       draw(dt);
       drawn = true; frames++;
     } else { stage(9, -1, false, 0); if (drawn) { renderer.setRenderTarget(null); renderer.clear(); drawn = false; frames++; } }
+    // computers (Dec 15, Ryder: the interlude line "never stays still on desktop... make it still with the strand behind it
+    // like on the mobile version"): the page fades its fixed line from where the rising strand really is on screen (its
+    // top and bottom, px from the top of the screen; null when it is off). zs-c3.js X.onRise
+    if (X.onRise) { const r = !FORCE && !touch && on && riseOn ? reach(H2) : null; X.onRise(r ? r[1] : null, r ? r[3] : null); }
     jsMs = performance.now() - t0;
     if (FT && FT.length < 5000) FT.push(jsMs);
     dirty = false;

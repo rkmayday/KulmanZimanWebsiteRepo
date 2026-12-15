@@ -188,6 +188,12 @@ html.c3-calm .c3-pin { position: relative; }
   /* with the videos the opacity follows the scroll (zs-c3.js); the short transition only smooths a fast flick */
   html.c3-one.c3-vid:not(.c3-calm):not(.zs-no3d) .c3-say-one { transition: opacity .2s linear; }
 }
+/* computers (Dec 15, Ryder: "the text never stays still on desktop... make it still with the strand behind it like on the
+   mobile version"): fixed in the middle of the screen too; its opacity follows the live strand (zs-c3.js onRise) */
+@media (hover: hover) and (pointer: fine) {
+  html.c3-one:not(.c3-calm):not(.zs-no3d) .c3-say-one { position: fixed; top: 50%; left: var(--c3-gut); right: var(--c3-gut); margin: 0 auto;
+    transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .2s linear; }
+}
 
 /* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
 .c3-how { padding: clamp(60px, 10vh, 120px) var(--c3-gut) clamp(120px, 18vh, 200px); }

@@ -100,6 +100,23 @@
     const ask = () => { if (!q) q = requestAnimationFrame(look); };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
   }
+  // computers (Dec 15, Ryder: "the text never stays still on desktop right here. it moves with the strand... make it still
+  // with the strand behind it like on the mobile version"): the same fixed line in the middle of the screen, faded by where
+  // the live 3D strand is (helix.js calls X.onRise every frame with its top and bottom on screen): in from the moment its
+  // top reaches the line, full a fifth of a screen later; out a fifth of a screen before its bottom passes the line
+  let onRise = null;
+  if (!touch && one && !RM) {
+    html.classList.add('c3-one');
+    let lit = -1;
+    onRise = (top, bot) => {
+      let k = 0;
+      if (top != null) {
+        const h = bot - top, a = top + h * .04, b = bot - h * .04, c = innerHeight / 2 + one.offsetHeight / 2, F = innerHeight * .2;
+        k = Math.max(0, Math.min(1, (c - a) / F, (b - c) / F)); k = Math.round(k * k * (3 - 2 * k) * 100) / 100;
+      }
+      if (k !== lit) { lit = k; one.style.opacity = k; one.style.pointerEvents = k > .5 ? 'auto' : 'none'; }
+    };
+  }
 
   const webgl = () => {
     try { const c = D.createElement('canvas'), g = c.getContext('webgl2');   // the helix needs WebGL 2
@@ -155,7 +172,7 @@
     if (!cv || !hero || RM || !gl) { still(!gl); return; }
     const go = () => {
       try {
-        window.ZSHelix.start({ D, cv, box, hero, pin, inter, end, M, touch, still, ready3d, offTop, env: box.dataset.env,
+        window.ZSHelix.start({ D, cv, box, hero, pin, inter, end, M, touch, still, ready3d, offTop, onRise, env: box.dataset.env,
           dev: /[?&]c3dev/.test(location.search) });   // ?c3dev: tuning hooks on window.__c3 (never used by visitors)
       } catch (e) { box.style.display = 'none'; still(true); }
     };
