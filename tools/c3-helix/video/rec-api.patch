@@ -1,5 +1,5 @@
---- tools/c3-helix/src/helix.js	2026-12-15 01:00:45.072879084 +0000
-+++ /tmp/claude-0/s/041127703743/scratchpad/rec/src/helix.js	2026-12-15 01:04:10.030342616 +0000
+--- a/src/helix.js	2026-12-15 01:00:45.072879084 +0000
++++ b/src/helix.js	2026-12-15 02:54:06.828257336 +0000
 @@ -996,6 +996,22 @@
      },
      // the still pictures shown instead of the canvas (reduced motion, no WebGL) are rendered from this same scene, in the
@@ -11,7 +11,7 @@
 +      H1.visible = kind === 'hero'; H2.visible = kind === 'rise'; bits.visible = kind === 'field';
 +      if (kind === 'hero') poseHero(0, T, 0);
 +      if (kind === 'rise') { poseRise(.5, 0); H2.position.set(0, o.y || 0, 0); if (o.R) H2.scale.setScalar(o.R); H2.userData.inner.rotation.y = KF.rise.ph + T * (o.w || .155); }
-+      if (kind === 'field') { layoutField(); bits.position.y = 0; spinField(T * (o.k || 1)); }
++      if (kind === 'field') { layoutField(); bits.position.y = 0; if (o.spread || o.s) FB.forEach(b => { if (o.spread) { b.p.x *= o.spread; b.p.y *= o.spread; } }); if (o.s) FB.R *= o.s; if (o.push) FB.forEach((b, i) => { const m = Array.isArray(o.push) ? o.push[i] : o.push; if (m) b.p.addScaledVector(b.d, m); }); if (o.mv) FB.forEach((b, i) => { const m = o.mv[i]; if (m) { b.p.x += m[0]; b.p.y += m[1]; } }); spinField(T * (o.k || 1)); if (o.only != null) { const Z = new Matrix4().makeScale(0, 0, 0); FB.forEach((b, i) => { if (i !== o.only) bits.setMatrixAt(i, Z); }); bits.instanceMatrix.needsUpdate = true; } }
 +      lensFor(kind === 'hero', kind === 'rise');
 +      if (ao) ao.configuration.intensity = kind === 'hero' ? CFG.aoIHero : kind === 'rise' ? CFG.aoIRise : CFG.aoI;
 +      if (low) expose(CFG.lowExposure * (kind === 'hero' ? CFG.lowHeroK : kind === 'rise' ? CFG.lowRiseK : CFG.lowFieldK));

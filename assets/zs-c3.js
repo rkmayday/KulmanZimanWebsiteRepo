@@ -116,19 +116,19 @@
     html.classList.add('c3-vid');
     const base = box.dataset.three.replace(/helix\/helix\.js.*$/, 'vid/'), vids = [];
     let rate = 1, goal = 1, raf = 0, idleT = 0;
-    const mkv = (holder, name, eager) => {
+    const mkv = (holder, name, eager, ver) => {
       if (!holder) return null;
       const v = D.createElement('video');
       v.className = 'c3v c3v-' + name; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
       ['muted', 'playsinline', 'loop'].forEach(a => v.setAttribute(a, ''));
       v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true; v.preload = eager ? 'auto' : 'metadata';
-      v.poster = base + name + '.webp'; v.src = base + name + '.mp4';
+      v.poster = base + name + '.webp' + (ver || ''); v.src = base + name + '.mp4' + (ver || '');   // (videos carry no hash: a changed one gets a new ?v)
       v.addEventListener('playing', () => { v.playbackRate = Math.round(rate * 20) / 20; });
       holder.insertBefore(v, holder.firstChild); vids.push(v); return v;
     };
     const hv = mkv(pin, 'hero', true);
     mkv(inter, 'rise', false);
-    mkv(end && $('.c3-endf > i', end), 'field', false);
+    mkv(end && $('.c3-endf > i', end), 'field', false, '?v=2');   // v2 (Dec 15): the top strand centred, no two strands ever touch
     // the loader waits for the opening's first picture (never more than 2.5 s)
     if (hv) { hv.addEventListener('loadeddata', ready3d, { once: true }); hv.addEventListener('error', ready3d, { once: true }); }
     setTimeout(ready3d, 2500);
