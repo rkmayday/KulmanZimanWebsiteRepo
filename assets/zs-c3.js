@@ -72,6 +72,22 @@
   const M = { hero: { top: 0, h: 1, pin: 1 }, inter: { top: 1e9, h: 1 }, end: { top: 1e9, h: 1 }, vis: innerHeight };
   if (hero) hero.__heroEnd = () => { hero.dataset.heroEnd = Math.round(offTop(hero) + hero.offsetHeight - innerHeight); };
 
+  // touch screens (Dec 15, Ryder, recording 19-47: "the text moves. IT SHOULD NEVER MOVE"): the interlude's line never
+  // scrolls. It stays still in the middle of the screen (fixed, zs-c3.css) and only fades in while the helix rises through
+  // its section, and out after. Reduced motion or no WebGL ("c3-calm") keep the plain line in the page.
+  const one = inter && $('.c3-say-one', inter);
+  if (touch && one && !RM) {
+    html.classList.add('c3-one');
+    let shown = false, q = 0;
+    const look = () => {
+      q = 0; const r = inter.getBoundingClientRect(), c = innerHeight / 2;
+      const v = r.top + innerHeight * .1 < c && r.bottom - innerHeight * .15 > c;
+      if (v !== shown) { shown = v; one.classList.toggle('c3-on', v); }
+    };
+    const ask = () => { if (!q) q = requestAnimationFrame(look); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
+  }
+
   const webgl = () => {
     try { const c = D.createElement('canvas'), g = c.getContext('webgl2');   // the helix needs WebGL 2
       if (!g) return false; const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch (e) { return false; }

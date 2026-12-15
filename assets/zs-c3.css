@@ -159,6 +159,11 @@ html.c3-calm .c3-pin { position: relative; }
 @media (hover: none), (pointer: coarse) {
   html:not(.c3-calm):not(.zs-no3d) .c3-inter { place-items: start center; }
   html:not(.c3-calm):not(.zs-no3d) .c3-say-one { position: sticky; top: 50%; transform: translateY(-50%); }
+  /* Dec 15 (Ryder: "the text moves. IT SHOULD NEVER MOVE"): it never slides in or out either. It is fixed in the middle
+     of the screen and fades in and out (zs-c3.js adds "c3-one" and turns "c3-on" on while the helix rises behind it) */
+  html.c3-one:not(.c3-calm):not(.zs-no3d) .c3-say-one { position: fixed; top: 50%; left: var(--c3-gut); right: var(--c3-gut); margin: 0 auto;
+    opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+  html.c3-one:not(.c3-calm):not(.zs-no3d) .c3-say-one.c3-on { opacity: 1; pointer-events: auto; }
 }
 
 /* ---------- 5. how it works: Garri's centred small paragraphs, one after another, a thin strand between them ---------- */
