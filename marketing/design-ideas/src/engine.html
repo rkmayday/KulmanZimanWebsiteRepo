@@ -1,0 +1,488 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter Tight";src:url(a/intertight.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Plex";src:url(a/plex400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Plex";src:url(a/plex500.woff2) format("woff2");font-weight:500}
+body{margin:0;background:#888}
+</style>
+<canvas id="c" width="1600" height="2000"></canvas>
+<svg id="sv" width="0" height="0" style="position:absolute"></svg>
+<script>
+const W = 1600, H = 2000, M = 24;
+const G = '#ddddde', N = '#0a1433', C = '#2a4fc4', WH = '#ffffff';
+let LOGS = [];
+const IMG = {};
+let LD, DZ, DS, PALL, PZ, PS, BB = {};
+
+/* ---------- colour ---------- */
+const hex = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const mixc = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
+    const [t0, c0] = stops[i - 1], [t1, c1] = stops[i];
+    return mixc(c0, c1, (t - t0) / (t1 - t0 || 1));
+  }
+  return stops[stops.length - 1][1];
+}
+const R_NAVY_ON_GREY = [[0, [196, 199, 212]], [.35, [138, 148, 186]], [.65, [50, 72, 150]], [.85, [18, 32, 86]], [1, [10, 20, 51]]];
+const R_CHROME = [[0, [20, 38, 108]], [.3, [36, 66, 166]], [.55, [86, 116, 214]], [.78, [160, 180, 242]], [1, [236, 241, 255]]];
+const R_COBALT = [[0, [150, 165, 210]], [.4, [84, 112, 214]], [.75, [42, 79, 196]], [1, [22, 44, 130]]];
+const R_NEON = [[0, [20, 30, 90]], [.4, [40, 90, 255]], [.8, [110, 190, 255]], [1, [225, 245, 255]]];
+
+/* ---------- geometry ---------- */
+function resample(P, step = 2) {
+  const out = [P[0]]; let acc = 0;
+  for (let i = 1; i < P.length; i++) {
+    let [x0, y0] = P[i - 1]; const [x1, y1] = P[i];
+    let d = Math.hypot(x1 - x0, y1 - y0);
+    while (acc + d >= step) {
+      const t = (step - acc) / d; x0 += (x1 - x0) * t; y0 += (y1 - y0) * t;
+      out.push([x0, y0]); d = Math.hypot(x1 - x0, y1 - y0); acc = 0;
+    }
+    acc += d;
+  }
+  out.push(P[P.length - 1]);
+  return out;
+}
+function smooth(P, passes = 20, keepEnds = true) {
+  let Q = P.map(p => p.slice());
+  for (let k = 0; k < passes; k++) {
+    const R = Q.map(p => p.slice());
+    for (let i = 1; i < Q.length - 1; i++) R[i] = [(Q[i - 1][0] + 2 * Q[i][0] + Q[i + 1][0]) / 4, (Q[i - 1][1] + 2 * Q[i][1] + Q[i + 1][1]) / 4];
+    Q = R;
+  }
+  return Q;
+}
+function catmull(pts, n = 24) {
+  const out = [];
+  const p = [pts[0], ...pts, pts[pts.length - 1]];
+  for (let i = 1; i < p.length - 2; i++) for (let j = 0; j < n; j++) {
+    const t = j / n, t2 = t * t, t3 = t2 * t;
+    out.push([0, 1].map(k => .5 * ((2 * p[i][k]) + (-p[i - 1][k] + p[i + 1][k]) * t + (2 * p[i - 1][k] - 5 * p[i][k] + 4 * p[i + 1][k] - p[i + 2][k]) * t2 + (-p[i - 1][k] + 3 * p[i][k] - 3 * p[i + 1][k] + p[i + 2][k]) * t3)));
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function arc(cx, cy, R, a0, a1, n = 400) { const o = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; o.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } return o; }
+function bez(p0, p1, p2, p3, n = 300) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k])); } return o; }
+const xf = (P, k, ox, oy) => P.map(([x, y]) => [ox + x * k, oy + y * k]);
+// logo-unit centrelines
+const ZC = [[22, 34.4], [242.4, 34.4], [53.1, 300.3], [288.5, 300.3]];
+const SC = [[546, 99], [535, 60], [500, 36], [452, 29], [400, 36], [365, 58], [354, 90], [370, 122], [410, 145], [452, 160], [505, 180], [545, 207], [553, 242], [540, 278], [500, 300], [452, 307], [400, 300], [362, 280], [347, 255], [345, 224]];
+function zLine(k, ox, oy, rad = 44) { return smooth(resample(xf(ZC, k, ox, oy), 2), Math.round(rad * k * .9)); }
+function sLine(k, ox, oy) { return resample(xf(catmull(SC, 30), k, ox, oy), 2); }
+
+/* ---------- logo ---------- */
+// cx,cy = centre of the full ZS bounding box, h = full logo height (0..335 units)
+function logoXf(cx, cy, h) { const k = h / 335; return { k, ox: cx - 300 * k, oy: cy - 167.5 * k }; }
+function check(ctx, k, ox, oy, part, tag) {
+  const b = BB[part], m = ctx.getTransform();
+  const pts = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].map(([x, y]) => { const X = ox + x * k, Y = oy + y * k; return [m.a * X + m.c * Y + m.e, m.b * X + m.d * Y + m.f]; });
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const r = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys), part, tag: tag || '' };
+  if (ctx.canvas.id === 'c') {
+    if (r.x0 < M || r.y0 < M || r.x1 > W - M || r.y1 > H - M) throw new Error('LOGO CUT/TOO CLOSE TO EDGE ' + JSON.stringify(r));
+    LOGS.push(r);
+  }
+}
+function logo(ctx, cx, cy, h, fill, part = 'all', tag) {
+  const { k, ox, oy } = logoXf(cx, cy, h);
+  check(ctx, k, ox, oy, part, tag);
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k); ctx.fillStyle = fill;
+  ctx.fill(part === 'all' ? PALL : part === 'z' ? PZ : PS); ctx.restore();
+}
+function logoClip(ctx, cx, cy, h, part = 'all') {
+  const { k, ox, oy } = logoXf(cx, cy, h);
+  check(ctx, k, ox, oy, part, 'clip');
+  const p = new Path2D(); p.addPath(part === 'all' ? PALL : part === 'z' ? PZ : PS, new DOMMatrix([k, 0, 0, k, ox, oy]));
+  ctx.clip(p);
+}
+function logoPath(cx, cy, h, part = 'all') { const { k, ox, oy } = logoXf(cx, cy, h); const p = new Path2D(); p.addPath(part === 'all' ? PALL : part === 'z' ? PZ : PS, new DOMMatrix([k, 0, 0, k, ox, oy])); return p; }
+
+/* ---------- DNA ---------- */
+function helix(ctx, P, o) {
+  o = Object.assign({ r: 60, pitch: 300, phase: 0, w: 18, wb: .55, ramp: R_NAVY_ON_GREY, hl: .55, hlc: [235, 240, 255], rungGap: 26, rw: 5, rungDim: .85, flat: false, color: N, rc: null, gap: 0, bg: G, midZ: 0, mid: null, rungs: true, taper: 0, alpha: 1, strands: [0, 1] }, o);
+  P = resample(P, 2);
+  const n = P.length, S = [0];
+  for (let i = 1; i < n; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const L = S[n - 1];
+  const A = [], B = [], ZA = [], ZB = [];
+  for (let i = 0; i < n; i++) {
+    const a = P[Math.max(0, i - 2)], b = P[Math.min(n - 1, i + 2)];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    const nx = -ty, ny = tx;
+    let r = typeof o.r === 'function' ? o.r(S[i] / L) : o.r;
+    if (o.taper) { const e = Math.min(S[i], L - S[i]) / o.taper; r *= Math.min(1, e); }
+    const th = 2 * Math.PI * S[i] / o.pitch + o.phase, sn = Math.sin(th), cs = Math.cos(th);
+    A.push([P[i][0] + nx * r * sn, P[i][1] + ny * r * sn]); ZA.push(cs);
+    B.push([P[i][0] - nx * r * sn, P[i][1] - ny * r * sn]); ZB.push(-cs);
+  }
+  const items = [];
+  const SS = [[A, ZA], [B, ZB]];
+  for (const si of o.strands) { const [Q, Z] = SS[si]; for (let i = 0; i < n - 1; i++) items.push({ z: (Z[i] + Z[i + 1]) / 2, s: 1, a: Q[i], b: Q[i + 1] }); }
+  if (o.rungs) {
+    for (let s = o.rungGap / 2; s < L; s += o.rungGap) {
+      let i = 0; while (i < n - 1 && S[i] < s) i++;
+      if (o.rungSkip && o.rungSkip(S[i] / L)) continue;
+      const m = 8;
+      for (let j = 0; j < m; j++) {
+        const t0 = j / m, t1 = (j + 1) / m, tm = (t0 + t1) / 2;
+        items.push({ z: (ZA[i] + (ZB[i] - ZA[i]) * tm) * .92 - .03, s: 0, a: [A[i][0] + (B[i][0] - A[i][0]) * t0, A[i][1] + (B[i][1] - A[i][1]) * t0], b: [A[i][0] + (B[i][0] - A[i][0]) * t1, A[i][1] + (B[i][1] - A[i][1]) * t1] });
+      }
+    }
+  }
+  items.sort((p, q) => p.z - q.z);
+  ctx.save(); ctx.globalAlpha = o.alpha;
+  let midDone = !o.mid;
+  const bgc = o.bg;
+  for (const it of items) {
+    if (!midDone && it.z >= o.midZ) { ctx.globalAlpha = 1; o.mid(ctx); ctx.globalAlpha = o.alpha; midDone = true; }
+    const t = (it.z + 1) / 2;
+    ctx.beginPath(); ctx.moveTo(it.a[0], it.a[1]); ctx.lineTo(it.b[0], it.b[1]);
+    if (it.s) {
+      const w = o.w * (o.wb + (1 - o.wb) * t);
+      if (o.gap) { ctx.lineCap = 'butt'; ctx.lineWidth = w + o.gap * 2; ctx.strokeStyle = bgc; ctx.stroke(); }
+      ctx.lineCap = 'round'; ctx.lineWidth = w;
+      ctx.strokeStyle = o.flat ? o.color : rgb(ramp(o.ramp, t)); ctx.stroke();
+      if (!o.flat && o.hl > 0 && t > .45) { ctx.lineWidth = w * .26; ctx.strokeStyle = rgb(o.hlc, o.hl * Math.pow((t - .45) / .55, 2)); ctx.stroke(); }
+    } else {
+      ctx.lineCap = 'butt'; ctx.lineWidth = o.rw;
+      ctx.strokeStyle = o.flat ? (o.rc || o.color) : rgb(ramp(o.ramp, t * o.rungDim)); ctx.stroke();
+    }
+  }
+  if (!midDone) { ctx.globalAlpha = 1; o.mid(ctx); }
+  ctx.restore();
+  return { A, B, ZA, ZB, L };
+}
+function mk(w = W, h = H) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function bgFill(ctx, c) { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+function card(ctx, w = W, h = H) {
+  const g = ctx.createLinearGradient(w * .35, 0, w * .65, h); g.addColorStop(0, '#0d1a45'); g.addColorStop(.34, '#0a1433'); g.addColorStop(1, '#050a1c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+}
+function text(ctx, s, x, y, o = {}) {
+  ctx.save(); ctx.font = o.font || '500 26px Plex'; ctx.fillStyle = o.color || N; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
+  if (o.ls) ctx.letterSpacing = o.ls + 'px';
+  ctx.globalAlpha = o.alpha ?? 1; ctx.fillText(s, x, y); ctx.restore();
+}
+function glow(ctx, off, blur, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.filter = `blur(${blur}px)`; ctx.drawImage(off, 0, 0); ctx.restore(); }
+function grain(ctx, a = .035) {
+  const off = mk(400, 400), o = off.getContext('2d'), d = o.createImageData(400, 400);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 * a; }
+  o.putImageData(d, 0, 0); ctx.save(); ctx.fillStyle = ctx.createPattern(off, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function foot(ctx, s, col = N, a = .7) { text(ctx, s, 96, H - 92, { font: '500 24px Plex', color: col, ls: 6, alpha: a }); }
+
+/* ---------- designs ---------- */
+const D = [];
+// 1 Molded: the DNA forms the letters
+D.push(['Molded', ctx => {
+  bgFill(ctx, G);
+  const h = 860, { k, ox, oy } = logoXf(800, 930, h);
+  logo(ctx, 800, 930, h, 'rgba(10,20,51,.06)');
+  const o = { r: 23 * k, pitch: 120 * k, w: 7.2 * k, rungGap: 9.5 * k, rw: 2.2 * k, ramp: R_NAVY_ON_GREY, taper: 70 };
+  helix(ctx, zLine(k, ox, oy), o); helix(ctx, sLine(k, ox, oy), Object.assign({}, o, { phase: 1.3 }));
+  foot(ctx, 'ZIMAN SITES');
+}]);
+// 2 Molded navy
+D.push(['Molded, navy', ctx => {
+  card(ctx);
+  const h = 860, { k, ox, oy } = logoXf(800, 930, h);
+  logo(ctx, 800, 930, h, 'rgba(120,150,255,.07)');
+  const o = { r: 23 * k, pitch: 120 * k, w: 7.2 * k, rungGap: 9.5 * k, rw: 2.2 * k, ramp: R_CHROME, hl: .7, taper: 70 };
+  helix(ctx, zLine(k, ox, oy), o); helix(ctx, sLine(k, ox, oy), Object.assign({}, o, { phase: 1.3 }));
+  foot(ctx, 'ZIMAN SITES', '#c9d4ff');
+}]);
+// 3 Weave
+D.push(['Weave', ctx => {
+  bgFill(ctx, G);
+  const P = []; for (let x = -200; x <= W + 200; x += 4) P.push([x, 1000 + 70 * Math.sin(x / 260)]);
+  helix(ctx, P, { r: 170, pitch: 760, w: 40, rungGap: 34, rw: 8, phase: .4, mid: c => logo(c, 800, 1000, 560, N) });
+  foot(ctx, 'ZIMAN SITES');
+}]);
+// 4 3D strand in front of and behind the logo
+D.push(['Over / under', ctx => {
+  card(ctx);
+  const im = IMG['diag-navy'], s = H / im.height * 1.02, iw = im.width * s;
+  const dx = (W - iw) / 2 + 120, dy = -20;
+  ctx.drawImage(im, dx, dy, iw, im.height * s);
+  logo(ctx, 800, 1000, 560, WH);
+  ctx.save(); ctx.beginPath();
+  for (let i = -3; i < 8; i++) { const x = i * 430 + 60; ctx.moveTo(x, 0); ctx.lineTo(x + 95, 0); ctx.lineTo(x + 95 - 900, H); ctx.lineTo(x - 900, H); ctx.closePath(); }
+  ctx.clip(); ctx.drawImage(im, dx, dy, iw, im.height * s); ctx.restore();
+  foot(ctx, 'ZIMAN SITES', '#c9d4ff');
+}]);
+// 5 Window
+D.push(['Window', ctx => {
+  bgFill(ctx, G);
+  ctx.save(); logoClip(ctx, 800, 960, 780);
+  card(ctx); const im = IMG['diag-navy'], s = 1.25;
+  ctx.drawImage(im, 800 - im.width * s / 2 + 60, 960 - im.height * s / 2, im.width * s, im.height * s);
+  ctx.restore();
+  foot(ctx, 'ZIMAN SITES');
+}]);
+// 6 Knockout field
+D.push(['Knockout', ctx => {
+  card(ctx);
+  const off = mk(), o = off.getContext('2d');
+  for (let i = 0; i < 9; i++) { const x = 90 + i * 177; const P = [[x, -100], [x, H + 100]]; helix(o, P, { r: 52, pitch: 330, w: 11, rungGap: 15, rw: 2.5, phase: i * 1.1, ramp: R_CHROME, hl: .5 }); }
+  o.globalCompositeOperation = 'destination-out'; o.lineJoin = 'round';
+  const p = logoPath(800, 1000, 820); o.fill(p); o.lineWidth = 56; o.strokeStyle = '#000'; o.stroke(p);
+  ctx.drawImage(off, 0, 0);
+  logo(ctx, 800, 1000, 820, 'rgba(90,120,230,.16)', 'all', 'knockout');
+}]);
+// 7 Swiss poster
+D.push(['Swiss', ctx => {
+  bgFill(ctx, C);
+  helix(ctx, [[-300, 1500], [1900, 100]], { r: 210, pitch: 900, w: 46, rungGap: 46, rw: 14, flat: true, color: WH, rc: 'rgba(255,255,255,.55)', gap: 14, bg: C });
+  logo(ctx, 320, 1660, 300, N);
+  text(ctx, 'ZIMAN', 96, 210, { font: '700 150px "Inter Tight"', color: N, ls: -4 });
+  text(ctx, 'SITES', 96, 350, { font: '700 150px "Inter Tight"', color: WH, ls: -4 });
+  text(ctx, 'WEBSITES', 1504, 1610, { font: '500 26px Plex', color: N, align: 'right', ls: 5 });
+  text(ctx, 'BUILT BY HAND', 1504, 1650, { font: '500 26px Plex', color: N, align: 'right', ls: 5 });
+  text(ctx, 'ZIMANSITES.COM', 1504, 1830, { font: '500 26px Plex', color: WH, align: 'right', ls: 5 });
+}]);
+// 8 Halftone
+D.push(['Halftone', ctx => {
+  bgFill(ctx, G);
+  const off = mk(), o = off.getContext('2d');
+  helix(o, catmull([[800, -150], [1080, 420], [560, 980], [800, 1460]], 60), { r: 230, pitch: 1000, w: 60, rungGap: 52, rw: 16, taper: 380, ramp: [[0, [180, 180, 180]], [1, [0, 0, 0]]], hl: 0 });
+  const d = o.getImageData(0, 0, W, H).data, st = 20;
+  ctx.fillStyle = N;
+  for (let y = st / 2; y < H; y += st) for (let x = st / 2 + ((y / st) % 2 ? st / 2 : 0); x < W; x += st) {
+    const i = ((y | 0) * W + (x | 0)) * 4, a = d[i + 3] / 255; if (a < .05) continue;
+    const v = a * (1 - d[i] / 255 * .75); const r = st * .52 * Math.sqrt(v); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  logo(ctx, 800, 1760, 170, N);
+}]);
+// 9 Monoline
+D.push(['Monoline', ctx => {
+  bgFill(ctx, '#ececec');
+  helix(ctx, catmull([[-100, 300], [500, 520], [1100, 1300], [1700, 1600]], 60), { r: 150, pitch: 640, w: 4, wb: 1, rungGap: 30, rw: 2, flat: true, color: N, rc: 'rgba(10,20,51,.45)', gap: 8, bg: '#ececec', mid: c => { c.save(); c.fillStyle = '#ececec'; c.fill(logoPath(800, 940, 210)); c.lineWidth = 90; c.strokeStyle = '#ececec'; c.lineJoin = 'round'; c.stroke(logoPath(800, 940, 210)); c.restore(); logo(c, 800, 940, 210, N); }, midZ: 2 });
+  foot(ctx, 'ZIMAN SITES');
+}]);
+// 10 Rungs inside the letters
+D.push(['Filled', ctx => {
+  card(ctx);
+  logo(ctx, 800, 1000, 860, 'rgba(140,165,255,.10)');
+  ctx.save(); logoClip(ctx, 800, 1000, 860);
+  for (let i = -6; i < 14; i++) { const x0 = i * 150; helix(ctx, [[x0, -100], [x0 + 1300, 2100]], { r: 50, pitch: 300, w: 10, rungGap: 13, rw: 3, phase: i * .9, ramp: R_CHROME, hl: .6 }); }
+  ctx.restore();
+  foot(ctx, 'ZIMAN SITES', '#c9d4ff');
+}]);
+// 11 Seal
+D.push(['Seal', ctx => {
+  bgFill(ctx, G);
+  helix(ctx, arc(800, 1000, 560, -Math.PI / 2, Math.PI * 1.5, 1400), { r: 58, pitch: 330, w: 16, rungGap: 15, rw: 4 });
+  logo(ctx, 800, 1000, 330, N);
+  ctx.save(); ctx.font = '500 30px Plex'; ctx.fillStyle = N; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const s = 'ZIMAN SITES  ·  ZIMANSITES.COM  ·  ZIMAN SITES  ·  ZIMANSITES.COM  ·  ';
+  const R = 420, tot = Math.PI * 2; let a = -Math.PI / 2;
+  const widths = [...s].map(ch => ctx.measureText(ch).width + 8); const sum = widths.reduce((p, q) => p + q, 0);
+  [...s].forEach((ch, i) => { const da = widths[i] / sum * tot; ctx.save(); ctx.translate(800 + R * Math.cos(a + da / 2), 1000 + R * Math.sin(a + da / 2)); ctx.rotate(a + da / 2 + Math.PI / 2); ctx.fillText(ch, 0, 0); ctx.restore(); a += da; });
+  ctx.restore();
+}]);
+// 12 Six-strand ring
+D.push(['Six', ctx => {
+  card(ctx);
+  for (let i = 0; i < 6; i++) { const a0 = i * Math.PI / 3 - Math.PI / 2 + .13, a1 = a0 + Math.PI / 3 - .26; helix(ctx, arc(800, 1000, 520, a0, a1, 300), { r: 62, pitch: 300, w: 18, rungGap: 16, rw: 4.5, phase: i, ramp: R_CHROME, hl: .7, taper: 70 }); }
+  logo(ctx, 800, 1000, 300, WH);
+  foot(ctx, 'ZIMAN SITES', '#c9d4ff');
+}]);
+// 13 Macro
+D.push(['Macro', ctx => {
+  bgFill(ctx, G);
+  helix(ctx, [[-400, 2300], [1700, -500]], { r: 620, pitch: 3000, w: 170, wb: .5, rungGap: 150, rw: 44, phase: 2.2, hl: 0 });
+  ctx.fillStyle = G; ctx.fillRect(1120, 1720, 420, 230);
+  logo(ctx, 1380, 1840, 80, N);
+  text(ctx, 'ZIMAN SITES', 1280, 1852, { font: '500 22px Plex', color: N, ls: 5, alpha: .8, align: 'right' });
+}]);
+// 14 Blueprint
+D.push(['Blueprint', ctx => {
+  bgFill(ctx, '#0f2263');
+  ctx.strokeStyle = 'rgba(160,185,255,.12)'; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+  const line = 'rgba(225,233,255,.9)';
+  helix(ctx, [[1040, 120], [1040, 1880]], { r: 200, pitch: 820, w: 3, wb: 1, rungGap: 41, rw: 1.5, flat: true, color: line, rc: 'rgba(225,233,255,.45)', gap: 6, bg: '#0f2263' });
+  const dim = (x0, y0, x1, y1, lab, lx, ly) => { ctx.save(); ctx.strokeStyle = line; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); const a = Math.atan2(y1 - y0, x1 - x0); [[x0, y0, a], [x1, y1, a + Math.PI]].forEach(([x, y, b]) => { ctx.beginPath(); ctx.moveTo(x + 14 * Math.cos(b - .35), y + 14 * Math.sin(b - .35)); ctx.lineTo(x, y); ctx.lineTo(x + 14 * Math.cos(b + .35), y + 14 * Math.sin(b + .35)); ctx.stroke(); }); ctx.restore(); text(ctx, lab, lx, ly, { font: '500 22px Plex', color: line, ls: 3 }); };
+  dim(840, 1960 - 40, 1240, 1920, '', 0, 0);
+  dim(840, 1900, 1240, 1900, 'Ø 400', 1000, 1880);
+  dim(1300, 325, 1300, 1145, 'PITCH 820', 1320, 745);
+  logo(ctx, 400, 760, 230, WH);
+  const { k, ox, oy } = logoXf(400, 760, 230);
+  dim(ox + 10.62 * k, 620, ox + 589.38 * k, 620, 'W 579', 360, 600);
+  dim(110, oy, 110, oy + 335 * k, 'H 335', 60, oy - 20);
+  text(ctx, 'ZS / DNA', 100, 1100, { font: '500 34px Plex', color: line, ls: 6 });
+  text(ctx, 'SHEET 01 OF 01', 100, 1150, { font: '400 22px Plex', color: line, ls: 4, alpha: .7 });
+  text(ctx, 'ZIMAN SITES', 100, 1186, { font: '400 22px Plex', color: line, ls: 4, alpha: .7 });
+}]);
+// 15 Neon
+D.push(['Neon', ctx => {
+  bgFill(ctx, '#040817');
+  const off = mk(), o = off.getContext('2d');
+  helix(o, catmull([[-150, 1500], [500, 1150], [1100, 850], [1750, 500]], 60), { r: 190, pitch: 820, w: 18, wb: .4, rungGap: 26, rw: 4, ramp: R_NEON, hl: .9, bg: '#040817' });
+  glow(ctx, off, 40, .9); glow(ctx, off, 12, .7);
+  ctx.drawImage(off, 0, 0);
+  logo(ctx, 800, 1000, 420, WH);
+  // only the front half over the logo
+  const f = mk(), fc = f.getContext('2d');
+  helix(fc, catmull([[-150, 1500], [500, 1150], [1100, 850], [1750, 500]], 60), { r: 190, pitch: 820, w: 18, wb: .4, rungGap: 26, rw: 4, ramp: R_NEON, hl: .9, midZ: 0.15, mid: c => { c.globalCompositeOperation = 'copy'; c.fillStyle = 'rgba(0,0,0,0)'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; } });
+  ctx.drawImage(f, 0, 0);
+  foot(ctx, 'ZIMAN SITES', '#9fc0ff');
+}]);
+// 16 Pattern
+D.push(['Pattern', ctx => {
+  bgFill(ctx, G);
+  const cols = 5, rows = 7, cw = 1400 / cols, rh = 1800 / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = 100 + cw * (c + .5), y = 100 + rh * (r + .5);
+    if ((r + c) % 2) logo(ctx, x, y, 72, (r * cols + c) % 3 ? N : C);
+    else helix(ctx, [[x - 90, y + 40], [x + 90, y - 40]], { r: 26, pitch: 140, w: 8, rungGap: 9, rw: 2, phase: r + c, taper: 24 });
+  }
+}]);
+// 17 Unzip
+D.push(['Unzip', ctx => {
+  bgFill(ctx, G);
+  const hx = helix(ctx, [[800, -60], [800, 860]], { r: 110, pitch: 520, w: 30, rungGap: 26, rw: 7, phase: 0, rungSkip: t => t > .93 });
+  const a = hx.A[hx.A.length - 1], b = hx.B[hx.B.length - 1];
+  const [L, R] = a[0] < b[0] ? [a, b] : [b, a];
+  const { k, ox, oy } = logoXf(800, 1430, 470);
+  const zT = [ox + 150 * k, oy + 5.66 * k + 4], sT = [ox + 452 * k, oy + 4];
+  ctx.lineCap = 'round';
+  const strand = P => { for (let i = 1; i < P.length; i++) { const t = i / P.length; ctx.beginPath(); ctx.moveTo(...P[i - 1]); ctx.lineTo(...P[i]); ctx.lineWidth = 30 * (1 - t * .5); ctx.strokeStyle = N; ctx.stroke(); } };
+  strand(bez(L, [L[0] - 40, L[1] + 160], [zT[0] + 30, zT[1] - 260], zT));
+  strand(bez(R, [R[0] + 40, R[1] + 160], [sT[0] - 30, sT[1] - 260], sT));
+  ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(10,20,51,.35)'; ctx.lineCap = 'butt';
+  for (let i = 0; i < 4; i++) { const y = 905 + i * 46, sp = 70 + i * 52, l = 40 - i * 7; ctx.beginPath(); ctx.moveTo(800 - sp, y); ctx.lineTo(800 - sp + l, y); ctx.moveTo(800 + sp, y); ctx.lineTo(800 + sp - l, y); ctx.stroke(); }
+  logo(ctx, 800, 1430, 470, N);
+  foot(ctx, 'ZIMAN SITES');
+}]);
+// 18 Split
+D.push(['Split', ctx => {
+  bgFill(ctx, G); ctx.fillStyle = N; ctx.fillRect(W / 2 + 18, 0, W, H);
+  const { k, ox } = logoXf(800, 1000, 520); const seam = ox + 299 * k;
+  ctx.fillStyle = G; ctx.fillRect(0, 0, seam, H); ctx.fillStyle = N; ctx.fillRect(seam, 0, W, H);
+  const P = []; for (let x = -100; x <= W + 100; x += 4) P.push([x, 1500 + 40 * Math.sin(x / 300)]);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, seam, H); ctx.clip(); helix(ctx, P, { r: 120, pitch: 600, w: 28, rungGap: 28, rw: 6 }); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(seam, 0, W, H); ctx.clip(); helix(ctx, P, { r: 120, pitch: 600, w: 28, rungGap: 28, rw: 6, ramp: R_CHROME, hl: .7 }); ctx.restore();
+  logo(ctx, 800, 1000, 520, N, 'z'); logo(ctx, 800, 1000, 520, WH, 's');
+  text(ctx, 'ZIMAN', seam - 60, 260, { font: '500 26px Plex', color: N, align: 'right', ls: 6 });
+  text(ctx, 'SITES', seam + 60, 260, { font: '500 26px Plex', color: '#c9d4ff', ls: 6 });
+}]);
+// 19 Wordmark weave
+D.push(['Wordmark', ctx => {
+  bgFill(ctx, G);
+  logo(ctx, 800, 330, 130, N);
+  const P = []; for (let x = -100; x <= W + 100; x += 4) P.push([x, 1040 + 30 * Math.sin(x / 200)]);
+  helix(ctx, P, { r: 200, pitch: 700, w: 30, rungGap: 30, rw: 7, phase: 1.2, mid: c => { text(c, 'ZIMAN', 800, 920, { font: '700 280px "Inter Tight"', color: N, align: 'center', ls: -8 }); text(c, 'SITES', 800, 1250, { font: '700 280px "Inter Tight"', color: N, align: 'center', ls: -8 }); } });
+  text(ctx, 'ZIMANSITES.COM', 800, 1700, { font: '500 26px Plex', color: N, align: 'center', ls: 6, alpha: .7 });
+}]);
+// 20 App icons
+D.push(['Icons', ctx => {
+  bgFill(ctx, G);
+  const S = 440, gx = [200, 800 - S / 2 + S / 2, 1400], cells = [];
+  const pos = [[260, 420], [800, 420], [1340, 420], [260, 1000], [800, 1000], [1340, 1000], [260, 1580], [800, 1580], [1340, 1580]];
+  const rr = (x, y, s, r) => { const p = new Path2D(); p.roundRect(x - s / 2, y - s / 2, s, s, r); return p; };
+  const sz = 400, rad = 92;
+  pos.forEach(([x, y], i) => {
+    const p = rr(x, y, sz, rad);
+    ctx.save(); ctx.shadowColor = 'rgba(10,20,51,.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; ctx.fillStyle = '#000'; ctx.fill(p); ctx.restore();
+    ctx.save(); ctx.clip(p);
+    const L = (h, f, dy = 0, part) => logo(ctx, x, y + dy, h, f, part);
+    if (i === 0) { ctx.fillStyle = N; ctx.fillRect(x - 200, y - 200, 400, 400); helix(ctx, [[x - 260, y + 120], [x + 260, y - 120]], { r: 46, pitch: 250, w: 12, rungGap: 12, rw: 3, ramp: R_CHROME, hl: .6, mid: c => L(120, WH) }); }
+    if (i === 1) { ctx.fillStyle = G; ctx.fillRect(x - 200, y - 200, 400, 400); L(130, N); }
+    if (i === 2) { ctx.fillStyle = C; ctx.fillRect(x - 200, y - 200, 400, 400); helix(ctx, [[x, y - 260], [x, y + 260]], { r: 70, pitch: 330, w: 16, rungGap: 15, rw: 4, flat: true, color: 'rgba(255,255,255,.35)', rc: 'rgba(255,255,255,.2)' }); L(130, WH); }
+    if (i === 3) { ctx.fillStyle = WH; ctx.fillRect(x - 200, y - 200, 400, 400); const { k, ox, oy } = logoXf(x, y, 170); logo(ctx, x, y, 170, 'rgba(10,20,51,.06)'); const o = { r: 23 * k, pitch: 120 * k, w: 7.5 * k, rungGap: 11 * k, rw: 2.2 * k, taper: 6 }; helix(ctx, zLine(k, ox, oy), o); helix(ctx, sLine(k, ox, oy), Object.assign({}, o, { phase: 1.3 })); }
+    if (i === 4) { card(ctx); const im = IMG['diag-navy'], s = .3; ctx.drawImage(im, x - im.width * s / 2, y - im.height * s / 2, im.width * s, im.height * s); L(120, WH); }
+    if (i === 5) { ctx.fillStyle = N; ctx.fillRect(x - 200, y - 200, 400, 400); L(130, WH); ctx.fillStyle = C; ctx.beginPath(); ctx.arc(x + 128, y + 128, 14, 0, 7); ctx.fill(); }
+    if (i === 6) { ctx.fillStyle = '#ececec'; ctx.fillRect(x - 200, y - 200, 400, 400); helix(ctx, [[x - 260, y + 260], [x + 260, y - 260]], { r: 60, pitch: 300, w: 3, wb: 1, rungGap: 18, rw: 1.5, flat: true, color: N, rc: 'rgba(10,20,51,.4)', gap: 4, bg: '#ececec', midZ: 2, mid: c => { c.fillStyle = '#ececec'; c.lineWidth = 30; c.strokeStyle = '#ececec'; c.lineJoin = 'round'; c.fill(logoPath(x, y, 110)); c.stroke(logoPath(x, y, 110)); L(110, N); } }); }
+    if (i === 7) { const g = ctx.createLinearGradient(x - 200, y - 200, x + 200, y + 200); g.addColorStop(0, '#2a4fc4'); g.addColorStop(1, '#0a1433'); ctx.fillStyle = g; ctx.fillRect(x - 200, y - 200, 400, 400); helix(ctx, [[x - 260, y - 60], [x + 260, y + 60]], { r: 58, pitch: 300, w: 14, rungGap: 14, rw: 3.5, ramp: R_CHROME, hl: .7, alpha: .55 }); L(120, WH); }
+    if (i === 8) { ctx.fillStyle = '#040817'; ctx.fillRect(x - 200, y - 200, 400, 400); const off = mk(), o = off.getContext('2d'); helix(o, [[x - 260, y + 110], [x + 260, y - 110]], { r: 48, pitch: 260, w: 9, wb: .4, rungGap: 13, rw: 2.5, ramp: R_NEON, hl: .9 }); glow(ctx, off, 16, .9); ctx.drawImage(off, 0, 0); L(110, WH); }
+    ctx.restore();
+  });
+}]);
+// 21 Bars
+D.push(['Bars', ctx => {
+  bgFill(ctx, G);
+  const cy = 860, r = 300, pitch = 1150, x0 = 140, x1 = 1460;
+  for (let x = x0; x <= x1; x += 22) {
+    const th = (x - x0) / pitch * 2 * Math.PI, a = cy + r * Math.sin(th), b = cy - r * Math.sin(th), za = Math.cos(th);
+    ctx.fillStyle = rgb(ramp(R_NAVY_ON_GREY, .45 + .25 * Math.abs(za))); ctx.fillRect(x - 5, Math.min(a, b), 10, Math.abs(a - b) || 1);
+    [[a, za], [b, -za]].forEach(([y, z]) => { ctx.fillStyle = z > 0 ? N : C; ctx.beginPath(); ctx.arc(x, y, z > 0 ? 13 : 8, 0, 7); ctx.fill(); });
+  }
+  logo(ctx, 800, 1520, 230, N);
+  text(ctx, '01', 140, 300, { font: '500 24px Plex', color: N, ls: 4, alpha: .6 });
+  text(ctx, 'ZIMAN SITES', 1460, 300, { font: '500 24px Plex', color: N, align: 'right', ls: 6, alpha: .7 });
+}]);
+// 22 Swash
+D.push(['Swash', ctx => {
+  bgFill(ctx, G);
+  logo(ctx, 800, 820, 560, N);
+  helix(ctx, bez([150, 1380], [600, 1180], [1000, 1560], [1450, 1300], 500), { r: 70, pitch: 330, w: 20, rungGap: 17, rw: 4.5, taper: 260, ramp: R_COBALT, hl: .6 });
+  text(ctx, 'ZIMAN SITES', 800, 1720, { font: '500 28px Plex', color: N, align: 'center', ls: 8, alpha: .75 });
+}]);
+// 23 Stacked
+D.push(['Stacked', ctx => {
+  bgFill(ctx, G);
+  // Z top, S bottom: Z behind the strand, S in front
+  const h = 620, k = h / 335;
+  const zc = [800 - (149.6 - 300) * k, 0];
+  logo(ctx, 800 + (300 - 149.6) * k, 560 + 167.5 * k - 167.5 * k, h, N, 'z');
+  helix(ctx, [[800, -100], [800, 2100]], { r: 150, pitch: 760, w: 38, rungGap: 32, rw: 8, phase: 1, ramp: R_COBALT, hl: .6 });
+  logo(ctx, 800 - (447 - 300) * k, 1440, h, N, 's');
+}]);
+// 24 Glass
+D.push(['Glass', ctx => {
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0a1433'); g.addColorStop(.6, '#1b3796'); g.addColorStop(1, '#2a4fc4'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  logo(ctx, 800, 1000, 470, WH);
+  const P = catmull([[-200, 1750], [600, 1200], [1000, 800], [1800, 250]], 60);
+  helix(ctx, P, { r: 240, pitch: 1000, w: 64, wb: .6, rungGap: 58, rw: 16, ramp: [[0, [180, 200, 255]], [1, [255, 255, 255]]], hl: .9, hlc: [255, 255, 255], alpha: .17 });
+  const off = mk(), o = off.getContext('2d');
+  helix(o, P, { r: 240, pitch: 1000, w: 64, wb: .6, rungs: false, ramp: [[0, [255, 255, 255]], [1, [255, 255, 255]]], hl: 0 });
+  o.globalCompositeOperation = 'destination-out'; helix(o, P, { r: 240, pitch: 1000, w: 52, wb: .6, rungs: false, ramp: [[0, [0, 0, 0]], [1, [0, 0, 0]]], hl: 0 });
+  ctx.globalAlpha = .4; ctx.drawImage(off, 0, 0); ctx.globalAlpha = 1;
+  foot(ctx, 'ZIMAN SITES', '#c9d4ff');
+}]);
+// 25 Lockups
+D.push(['Lockups', ctx => {
+  bgFill(ctx, G);
+  const rows = [300, 760, 1220, 1680];
+  ctx.strokeStyle = 'rgba(10,20,51,.12)'; ctx.lineWidth = 2;
+  [530, 990, 1450].forEach(y => { ctx.beginPath(); ctx.moveTo(120, y); ctx.lineTo(1480, y); ctx.stroke(); });
+  // a: ZS | helix divider | wordmark
+  logo(ctx, 400, rows[0], 150, N);
+  helix(ctx, [[640, rows[0] - 110], [640, rows[0] + 110]], { r: 22, pitch: 150, w: 6, rungGap: 9, rw: 1.8, taper: 20 });
+  text(ctx, 'Ziman Sites', 720, rows[0] + 34, { font: '600 96px "Inter Tight"', color: N, ls: -2 });
+  // b: wordmark with helix underline
+  text(ctx, 'Ziman Sites', 800, rows[1] + 10, { font: '600 120px "Inter Tight"', color: N, align: 'center', ls: -3 });
+  helix(ctx, [[480, rows[1] + 80], [1120, rows[1] + 80]], { r: 14, pitch: 110, w: 5, rungGap: 7, rw: 1.5, taper: 30, ramp: R_COBALT });
+  // c: helix icon + stacked text
+  helix(ctx, [[470, rows[2] - 130], [470, rows[2] + 130]], { r: 40, pitch: 200, w: 11, rungGap: 11, rw: 3, taper: 30 });
+  logo(ctx, 720, rows[2] - 40, 110, N);
+  text(ctx, 'ZIMAN SITES', 625, rows[2] + 90, { font: '500 30px Plex', color: N, ls: 8 });
+  // d: logo with micro helix through the gap
+  logo(ctx, 800, rows[3], 200, N);
+  helix(ctx, [[260, rows[3]], [1340, rows[3]]], { r: 18, pitch: 120, w: 5, rungGap: 8, rw: 1.5, taper: 60, midZ: 0, mid: c => logo(c, 800, rows[3], 200, N) });
+}]);
+
+async function setup() {
+  const d = await (await fetch('a/logo-d.txt')).text();
+  LD = d.trim(); const i = LD.indexOf(' M', 5); DZ = LD.slice(0, i); DS = LD.slice(i + 1);
+  PALL = new Path2D(LD); PZ = new Path2D(DZ); PS = new Path2D(DS);
+  const sv = document.getElementById('sv');
+  for (const [k, dd] of [['all', LD], ['z', DZ], ['s', DS]]) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', dd); sv.appendChild(p); const b = p.getBBox(); BB[k] = { x: b.x, y: b.y, w: b.width, h: b.height }; }
+  for (const n of ['diag-navy', 'diag-white', 'up-navy']) { const im = new Image(); im.src = 'a/' + n + '.png'; await im.decode(); IMG[n] = im; }
+  await document.fonts.load('600 40px "Inter Tight"'); await document.fonts.load('700 40px "Inter Tight"'); await document.fonts.load('500 20px Plex'); await document.fonts.load('400 20px Plex');
+  return { BB, n: D.length };
+}
+function render(i) {
+  LOGS = [];
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H);
+  D[i][1](ctx);
+  return { name: D[i][0], logs: LOGS, url: c.toDataURL('image/png') };
+}
+</script>
