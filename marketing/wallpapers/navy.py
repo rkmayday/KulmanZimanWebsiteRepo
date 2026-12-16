@@ -8,6 +8,10 @@ Wt = np.asarray(Image.open(w).convert('RGB')).astype(np.float64)
 t = np.clip((Wt - K).mean(2) / BW, 0, 1)          # 1 - alpha
 a = 1 - t
 L = np.where(a > 1e-3, K.mean(2) / np.maximum(a, 1e-3), 0)   # the helix's own grey, unpremultiplied
+import os
+if os.environ.get('FADE'):   # the strand fades out towards the bottom (y0..y1, share of the height)
+    f0, f1 = map(float, os.environ['FADE'].split(','))
+    yy0 = np.arange(a.shape[0]) / a.shape[0]; fk = np.clip((f1 - yy0) / (f1 - f0), 0, 1); fk = fk * fk * (3 - 2 * fk); a = a * fk[:, None]
 H, Wd = a.shape
 # the helix re-lit as navy chrome: its greys mapped onto a cobalt ramp (shadows deep navy, light bands pale periwinkle)
 x = np.clip((L - 140) / (216 - 140), 0, 1) ** 1.15
