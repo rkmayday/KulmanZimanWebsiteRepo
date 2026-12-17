@@ -335,6 +335,14 @@ button.clip{border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align
     <div class="strip" id="strip" aria-label="Clips from the Sports Culture network"><div class="belt" id="belt"></div></div>
   </section>
 
+  <section class="sec" id="network">
+    <div class="wrap">
+      <div class="top rv"><div><p class="k">The roster</p><h2 class="d long"><span data-count="cap">Eight</span> owned Instagram channels<span data-xcount></span> <span class="y">covering and amplifying the moments that move sports culture.</span></h2></div>
+        <div class="drag"><button type="button" aria-label="Previous" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>Swipe the roster</div></div>
+      <div class="roster" id="roster"></div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap">
       <div class="top rv"><div><p class="k">Trusted by</p><h2 class="d">Brands already <span class="y">in the game.</span></h2></div><p>From betting and fantasy to energy drinks and collectibles, brands use our network to reach fans where they actually watch.</p></div>
@@ -347,13 +355,6 @@ button.clip{border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align
     </div>
   </section>
 
-  <section class="sec" id="network" style="padding-top:0">
-    <div class="wrap">
-      <div class="top rv"><div><p class="k">The roster</p><h2 class="d long"><span data-count="cap">Seven</span> owned Instagram brands<span data-xcount></span> <span class="y">covering and amplifying the moments that move sports culture.</span></h2></div>
-        <div class="drag"><button type="button" aria-label="Previous" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>Swipe the roster</div></div>
-      <div class="roster" id="roster"></div>
-    </div>
-  </section>
 
   <section class="sec" id="audience" style="background:var(--k1);border-block:1px solid var(--line)">
     <div class="wrap">
@@ -387,7 +388,7 @@ button.clip{border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align
         <div class="step"><b>Pre-production</b><span>Planning, sets and scripts</span></div>
         <div class="step"><b>Guest booking</b><span>Athletes and creators</span></div>
         <div class="step"><b>Post-production</b><span>Long-form editing, social cut-downs, graphics &amp; animations</span></div>
-        <div class="step"><b>Distribution</b><span>Across all <span data-count>seven</span> brands</span></div>
+        <div class="step"><b>Distribution</b><span>Across all <span data-count>eight</span> channels</span></div>
       </div>
       <div class="webp rv">
         <a class="wp" href="https://basketballnews.com" target="_blank" rel="noopener"><span class="k"><i></i>Live · Web property</span><b>basketballnews.com</b><span>Visit the site →</span></a>
@@ -523,8 +524,8 @@ window.SC_READY.then(() => {
   //   "Account 9" = @handle, "Account 9 label" = what it covers, "Account 9 followers" = e.g. 250K,
   //   "Account 9 logo link" = a link to its profile picture (a Google Drive or Dropbox share link works). An empty "Account 3" removes account 3.
   const BUILT = [['sportsculture', '@sportsculture', 'Flagship'], ['basketballnews', '@basketballnews', 'Hoops'], ['footballnews', '@footballnews', 'Football'],
-    ['tacotuesday', '@tacotuuesday', 'Hoops'], ['logo-jokesofnfl', '@jokesofnfl', 'Football'], ['quarterbacksonly', '@quarterbacksonly', 'Football'], ['dingerculture', '@dingerculture', 'Baseball'],
-    ['collegehoops', '@collegehoops', 'College hoops'],
+    ['collegehoops', '@collegehoops', 'College hoops'], ['tacotuesday', '@tacotuuesday', 'Hoops'], ['logo-jokesofnfl', '@jokesofnfl', 'Football'], ['quarterbacksonly', '@quarterbacksonly', 'Football'],
+    ['dingerculture', '@dingerculture', 'Baseball'],
     ['', '@basketbllnews', 'Hoops', 'x'], ['', '@GridironPosts', 'Football', 'x'], ['', '@CollegeHoopsIG', 'College hoops', 'x']];   // 4th item 'x' = an X account (links to x.com)
   // a Google Drive or Dropbox share link becomes a link to the picture itself
   const directPic = u => { const g = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);
