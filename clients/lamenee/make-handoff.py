@@ -14,6 +14,11 @@ PAGES = {"lamenee": "index.html", **{f"lamenee-{s}": f"{s}.html" for s in SUB}}
 
 tmp = pathlib.Path(tempfile.mkdtemp()) / "lamenee-site"
 shutil.copytree(PV / "lamenee-img", tmp / "img")
+# the site icon (browser tab + the logo next to lamenee.com in Google): their logo, made by clients/lamenee/icon
+for f in (pathlib.Path(__file__).parent / "icon").iterdir():
+    shutil.copy(f, tmp / f.name)
+ICON = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/icon.svg" type="image/svg+xml">\n'
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n')
 for src, out in PAGES.items():
     h = (PV / f"{src}.html").read_text()
     robots = '<meta name="robots" content="noindex, nofollow">'
@@ -25,6 +30,8 @@ for src, out in PAGES.items():
         h = re.sub(r'"/preview/lamenee-' + s + r'(?=["#])', '"/' + s, h)
     h = re.sub(r'"/preview/lamenee(?=["#])', '"/', h)
     assert "/preview/" not in h, (src, re.findall(r".{40}/preview/.{40}", h)[:3])
+    assert h.count("</head>") == 1, src
+    h = h.replace("</head>", ICON + "</head>")
     (tmp / out).write_text(h)
 zp = shutil.make_archive(str(ROOT / "lamenee-site"), "zip", tmp.parent, "lamenee-site")
 print("wrote", zp, f"{pathlib.Path(zp).stat().st_size / 1e6:.2f} MB")
