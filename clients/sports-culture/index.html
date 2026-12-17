@@ -132,6 +132,8 @@ a{color:inherit;text-decoration:none}
 .drag button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--k2);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 .drag button:hover{background:var(--y);color:#000}
 .drag svg{width:16px;height:16px}
+.xnet{margin-top:clamp(56px,7vw,96px)}
+.xnet[hidden]{display:none}
 
 /* audience rings */
 .aud{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -337,9 +339,14 @@ button.clip{border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align
 
   <section class="sec" id="network">
     <div class="wrap">
-      <div class="top rv"><div><p class="k">The roster</p><h2 class="d long"><span data-count="cap">Eight</span> owned Instagram channels<span data-xcount></span> <span class="y">covering and amplifying the moments that move sports culture.</span></h2></div>
-        <div class="drag"><button type="button" aria-label="Previous" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>Swipe the roster</div></div>
+      <div class="top rv"><div><p class="k">The roster</p><h2 class="d long"><span data-count="cap">Eight</span> owned Instagram channels <span class="y">covering and amplifying the moments that move sports culture.</span></h2></div>
+        <div class="drag" data-for="roster"><button type="button" aria-label="Previous" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>Swipe the roster</div></div>
       <div class="roster" id="roster"></div>
+      <div class="xnet" id="xnet">
+        <div class="top rv"><div><p class="k">On X</p><h2 class="d long"><span data-xcount="cap">Three</span> channels on X</h2></div>
+          <div class="drag" data-for="rosterx"><button type="button" aria-label="Previous" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>Swipe X</div></div>
+        <div class="roster" id="rosterx"></div>
+      </div>
     </div>
   </section>
 
@@ -526,7 +533,7 @@ window.SC_READY.then(() => {
   const BUILT = [['sportsculture', '@sportsculture', 'Flagship'], ['basketballnews', '@basketballnews', 'Hoops'], ['footballnews', '@footballnews', 'Football'],
     ['collegehoops', '@collegehoops', 'College hoops'], ['tacotuesday', '@tacotuuesday', 'Hoops'], ['logo-jokesofnfl', '@jokesofnfl', 'Football'], ['quarterbacksonly', '@quarterbacksonly', 'Football'],
     ['dingerculture', '@dingerculture', 'Baseball'],
-    ['', '@basketbllnews', 'Hoops', 'x'], ['', '@GridironPosts', 'Football', 'x'], ['', '@CollegeHoopsIG', 'College hoops', 'x']];   // 4th item 'x' = an X account (links to x.com)
+    ['basketballnews', '@basketbllnews', 'Hoops', 'x'], ['gridiron', '@GridironPosts', 'Football', 'x'], ['collegehoops', '@CollegeHoopsIG', 'College hoops', 'x']];   // 4th item 'x' = an X account (links to x.com)
   // a Google Drive or Dropbox share link becomes a link to the picture itself
   const directPic = u => { const g = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);
     if (g) return 'https://drive.google.com/thumbnail?id=' + g[1] + '&sz=w400';
@@ -552,7 +559,8 @@ window.SC_READY.then(() => {
   const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   const nIG = NET.filter(a => !a.x).length, nX = NET.length - nIG, countWord = WORDS[nIG] || String(nIG);
   document.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.count === 'cap' ? countWord.charAt(0).toUpperCase() + countWord.slice(1) : countWord; });
-  document.querySelectorAll('[data-xcount]').forEach(el => { el.textContent = nX ? ' plus ' + (WORDS[nX] || nX) + ' on X' : ''; });
+  const xWord = WORDS[nX] || String(nX);
+  document.querySelectorAll('[data-xcount]').forEach(el => { el.textContent = xWord.charAt(0).toUpperCase() + xWord.slice(1); });
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
 
   // ticker
@@ -569,7 +577,7 @@ window.SC_READY.then(() => {
   // filmstrip of reels (each card is a slot for one of the network's best clips)
   const caps = ['Top 10 plays', 'Game-winner breakdown', 'Locker room', 'Draft night', 'Best of the week', 'Behind the scenes', 'Fan reactions'];
   const belt = document.getElementById('belt'), strip = document.getElementById('strip');
-  const BG = BUILT.filter(b => b[0]).map(b => b[0]);
+  const BG = BUILT.filter(b => b[0] && b[3] !== 'x').map(b => b[0]);
   // the network's real clips (YouTube Shorts and an episode), each a card that plays on the page; account cards in between
   const clipNos = [...new Set(Object.keys(D).map(k => (k.match(/^Clip (\d+) YouTube link$/) || [])[1]).filter(Boolean).map(Number))].sort((x, y) => x - y);
   const CLIPS = clipNos.map(n => { const link = D['Clip ' + n + ' YouTube link'], tall = /shorts\//.test(link);
@@ -651,14 +659,17 @@ window.SC_READY.then(() => {
   // the roster
   const ro = document.getElementById('roster');
   const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  ro.innerHTML = NET.map((a, i) => {
+  const cardsFor = list => list.map((a, i) => {
     const h = escH(a.handle), first = escH((a.handle.replace(/^@/, '')[0] || '?').toUpperCase());
     const pic = a.pic ? `<img class="pic" src="${escH(a.pic)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;pic mono&quot;>${first}</div>'">` : `<div class="pic mono">${first}</div>`;
     const fl = a.n ? `<div class="fl"><span>Followers</span><b><span class="cu" data-to="${a.n}" data-suf="${escH(a.suf)}">${a.n}${escH(a.suf)}</span></b></div>` : '';
     return `<a class="card${i === 1 ? ' hot' : ''}" href="${a.x ? 'https://x.com/' : 'https://www.instagram.com/'}${encodeURIComponent(a.handle.slice(1))}" target="_blank" rel="noopener">
-      <div class="no">No. ${String(i + 1).padStart(2, '0')}</div>${pic}<h3>${h}</h3><div class="cat">${escH(a.label)}${a.x ? ' · on X' : ''}</div>${fl}</a>`; }).join('')
-    + `<div class="card more"><b>+3M on X.<br><span class="y">+3M more</span> on Instagram.</b><p>Our extended partner network, plus @basketballnews on X, Facebook and YouTube.</p></div>`;
-  document.querySelectorAll('.drag button').forEach(bn => bn.addEventListener('click', () => ro.scrollBy({ left: +bn.dataset.dir * 300, behavior: reduce ? 'auto' : 'smooth' })));
+      <div class="no">No. ${String(i + 1).padStart(2, '0')}</div>${pic}<h3>${h}</h3><div class="cat">${escH(a.label)}</div>${fl}</a>`; }).join('');
+  ro.innerHTML = cardsFor(NET.filter(a => !a.x));
+  const XS = NET.filter(a => a.x);
+  document.getElementById('rosterx').innerHTML = cardsFor(XS);
+  document.getElementById('xnet').hidden = !XS.length;
+  document.querySelectorAll('.drag button').forEach(bn => bn.addEventListener('click', () => document.getElementById(bn.closest('.drag').dataset.for || 'roster').scrollBy({ left: +bn.dataset.dir * 300, behavior: reduce ? 'auto' : 'smooth' })));
 
   // audience rings
   const AUD = [[+num(D['Ages 18-24 (%)'])[0], 'Ages 18–24'], [+num(D['Ages 25-34 (%)'])[0], 'Ages 25–34'], [+num(D['Ages 35-44 (%)'])[0], 'Ages 35–44'], [+num(D['Male audience (%)'])[0], 'Male audience']];
