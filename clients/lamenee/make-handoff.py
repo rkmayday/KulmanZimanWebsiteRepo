@@ -31,7 +31,14 @@ for src, out in PAGES.items():
     h = re.sub(r'"/preview/lamenee(?=["#])', '"/', h)
     assert "/preview/" not in h, (src, re.findall(r".{40}/preview/.{40}", h)[:3])
     assert h.count("</head>") == 1, src
-    h = h.replace("</head>", ICON + "</head>")
+    # branded link preview (iMessage, WhatsApp, LinkedIn, X): page title + description + their share card
+    t = re.search(r"<title>([^<]*)</title>", h).group(1); d = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+    url = "https://lamenee.com/" + ("" if out == "index.html" else out[:-5])
+    og = "".join(f'<meta property="{k}" content="{v}">\n' for k, v in [("og:type", "website"), ("og:site_name", "LAMENEE"), ("og:title", t),
+         ("og:description", d), ("og:url", url), ("og:image", "https://lamenee.com/share.jpg"), ("og:image:width", "1200"), ("og:image:height", "630")])
+    og += f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://lamenee.com/share.jpg">\n<link rel="canonical" href="{url}">\n'
+    assert "og:image" not in h and 'rel="canonical"' not in h, src
+    h = h.replace("</head>", ICON + og + "</head>")
     (tmp / out).write_text(h)
 zp = shutil.make_archive(str(ROOT / "lamenee-site"), "zip", tmp.parent, "lamenee-site")
 print("wrote", zp, f"{pathlib.Path(zp).stat().st_size / 1e6:.2f} MB")

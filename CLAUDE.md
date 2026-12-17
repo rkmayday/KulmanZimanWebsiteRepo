@@ -44,3 +44,9 @@
   `box-shadow`. Symbols in circles are drawn (SVG or CSS bars), never typed characters, and sit dead centre. Run
   `python3 tools/ui-check/serve.py <build-dir> <port>` then `node tools/ui-check/check.js http://localhost:<port> <page> ...`
   on every page before sending it; it must say ALL CLEAR.
+- **Branded link previews + favicons (Ryder, Dec 17, every client site):** "all sites should have branded link previews and
+  favicons of the clients company." Every client site we hand over or put live gets: a favicon of THEIR logo (favicon.ico
+  48x48 + icon.svg + apple-touch-icon 180, linked in every page head; this is also the logo Google shows beside the result),
+  and a branded share card (1200x630 og:image in their look + og:title/description/url + twitter:card summary_large_image) on
+  every page. Check it before sending any handoff. Done: Sports Culture, LAMENEE (Dec 17). HD (develophd.com) has a favicon but
+  no link preview yet.
