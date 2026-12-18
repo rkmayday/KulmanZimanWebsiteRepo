@@ -1,0 +1,190 @@
+<!-- scene 4: they help each other. One line is clenched thin; the answer is carried across the screen to it; it opens. -->
+<style>
+.hp{position:relative;background:#d9fdd3;color:var(--ink);height:250vh}
+.hp-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 20px;display:flex;flex-direction:column;overflow-x:clip}
+.hp-h{flex:none;font-size:13.6vw;white-space:nowrap;padding-bottom:.04em}
+.hp-h span{display:inline-block}
+.hp-h br{display:none}
+.hp-floor{flex:1;min-height:0;padding-top:clamp(8px,1.6vh,18px)}
+.hp-b{display:flex;align-items:flex-end;margin-top:var(--hp-gap,16px)}
+.hp-b:first-child{margin-top:0}
+.hp-meta{flex:none;width:124px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:.3em;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
+.hp-meta img{width:60px;height:auto}
+.hp-meta i{font-family:Newsreader,Georgia,serif;font-weight:400;font-style:italic;font-size:15px;color:var(--ink)}
+.hp-ls{margin:0;font-family:Anybody,"Bricolage Grotesque",sans-serif;line-height:1;font-size:clamp(26px,4vw,60px)}
+.hp-l{display:block;white-space:nowrap}
+.hp-q,.hp-t{color:var(--dots)} .hp-q .hp-ls,.hp-t .hp-ls{font-weight:650}
+.hp-a{color:var(--duet);transform-origin:0 100%} .hp-a .hp-ls{font-weight:500}
+.hp-a::before{content:"";flex:none;width:124px}
+.hp-a .hp-meta{width:auto;margin-left:18px;align-items:flex-start}
+.hp-foot{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:10px;border-top:2px solid var(--ink);font-size:19px}
+.hp-foot p{margin:0}
+.hp-foot i{font-style:italic;font-size:1.25em}
+.hp-foot .hp-sample{font-size:15px;text-align:right;color:#35504f}
+.hp.hp-js .hp-ls{white-space:nowrap}
+@media (max-width:760px){
+  .hp-stage{padding:14px var(--mx) 14px}
+  .hp-h{font-size:25vw;white-space:normal}
+  .hp-h br{display:inline}
+  .hp-b{display:block}
+  .hp-meta{width:auto;flex-direction:row;align-items:center;gap:6px;height:28px;padding:0;font-size:13px}
+  .hp-meta img{width:22px}
+  .hp-meta i{font-size:13.5px}
+  .hp-a::before{content:none}
+  .hp-a .hp-meta{margin-left:0;justify-content:flex-end}
+  .hp-foot{display:block;font-size:16px;padding-top:8px}
+  .hp-foot .hp-sample{text-align:left;font-size:12.5px;margin-top:2px}
+}
+@media (max-width:760px) and (max-height:690px){
+  .hp{height:auto}
+  .hp-stage{position:relative;height:auto}
+  .hp-floor{padding-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hp{height:auto}
+  .hp-stage{position:relative;height:auto}
+  .hp-floor{padding-bottom:22px}
+}
+/* the corner the studio's fixed preview label takes on screens wider than 600px stays clear */
+@media (min-width:601px){.hp .hp-stage{padding-bottom:44px}}
+</style>
+<section class="hp" id="help" aria-label="They help each other">
+  <div class="hp-stage">
+    <h2 class="disp hp-h"><span>They help <br>each other.</span></h2>
+    <div class="hp-floor" id="hp-floor">
+      <div class="hp-b hp-q">
+        <div class="hp-meta"><img src="/preview/jinxo-img/dots.webp" width="256" height="256" alt=""><span>Dots</span><i>asked for help</i></div>
+        <p class="hp-ls" data-hl="k">We’re stuck! One mover says $1,900, one says $3,400. Duet, why so different?</p>
+      </div>
+      <div class="hp-b hp-a" data-uick-crop>
+        <p class="hp-ls" data-hl="k">The cheap one charges extra for stairs. You have stairs.</p>
+        <div class="hp-meta"><img src="/preview/jinxo-img/duet.webp" width="256" height="256" alt=""><span>Duet</span></div>
+      </div>
+      <div class="hp-b hp-t" data-uick-crop>
+        <div class="hp-meta"><img src="/preview/jinxo-img/dots.webp" width="256" height="256" alt=""><span>Dots</span></div>
+        <p class="hp-ls" data-hl="k">Sneaky! Thanks, Duet.</p>
+      </div>
+    </div>
+    <div class="hp-foot">
+      <p>You asked: <i>“We’re moving to Denver next month.”</i></p>
+      <p class="hp-sample">Sample chat. In your Jinxo, your own bots answer.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+'use strict';
+var sec = document.getElementById('help'); if (!sec) return;
+var stage = sec.querySelector('.hp-stage'), floor = document.getElementById('hp-floor'), head = sec.querySelector('.hp-h');
+var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, MQ = matchMedia('(max-width:760px)');
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function sm(t){t=clamp(t,0,1);return t*t*(3-2*t)}
+function io(t){t=clamp(t,0,1);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function back(t){t=clamp(t,0,1);var c=1.15,u=t-1;return 1+(c+1)*u*u*u+c*u*u}
+/* a line's width at every setting of the width axis, measured once */
+function sample(text, weight){
+  var p = document.createElement('span'), S = [], s;
+  p.textContent = text;
+  p.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;font-size:100px;line-height:1;font-family:Anybody,"Bricolage Grotesque",sans-serif;font-weight:' + weight;
+  document.body.appendChild(p);
+  for (s = 50; s <= 150.01; s += 12.5){ p.style.fontStretch = s + '%'; S.push([s, p.getBoundingClientRect().width/100]); }
+  p.remove(); return S;
+}
+function at(S, s){ var i = clamp((s-50)/12.5, 0, S.length-1), a = Math.floor(i), b = Math.min(S.length-1, a+1); return S[a][1] + (S[b][1]-S[a][1])*(i-a); }
+function stretchFor(S, m){
+  var i, a, b;
+  if (m <= S[0][1]) return S[0][0];
+  if (m >= S[S.length-1][1]) return S[S.length-1][0];
+  for (i = 1; i < S.length; i++) if (m <= S[i][1]){ a = S[i-1]; b = S[i]; return a[0] + (b[0]-a[0])*(m-a[1])/(b[1]-a[1]); }
+  return 100;
+}
+var B = {
+  q:{el:sec.querySelector('.hp-q'), w:650, d:['We’re stuck!','One mover says $1,900, one says $3,400.','Duet, why so different?'], m:['We’re stuck!','One mover says $1,900,','one says $3,400.','Duet, why so different?']},
+  a:{el:sec.querySelector('.hp-a'), w:500, d:['The cheap one charges extra for stairs.','You have stairs.'], m:['The cheap one charges','extra for stairs.','You have stairs.']},
+  t:{el:sec.querySelector('.hp-t'), w:650, d:['Sneaky! Thanks, Duet.'], m:['Sneaky!','Thanks, Duet.']}
+};
+var cache = {}, mob = false, pinned = true, Wt = 0, cur = {p:-1, e:-1}, raf = 0, lastQ = -1, ready = false;
+function build(o){
+  var ls = o.el.querySelector('.hp-ls'), lines = mob ? o.m : o.d;
+  ls.textContent = '';
+  o.lines = lines.map(function(t, i){
+    var sp = document.createElement('span'); sp.className = 'hp-l'; sp.textContent = t; ls.appendChild(sp);
+    if (i < lines.length - 1) ls.appendChild(document.createTextNode(' '));
+    return sp;
+  });
+  o.S = lines.map(function(t){ var k = o.w + '|' + t; return cache[k] || (cache[k] = sample(t, o.w)); });
+  o.ls = ls;
+}
+/* every line of a block is set edge to edge at one width setting; the block takes as much height as it is given */
+function plan(o, Wmax, Hb, sPref, sMin){
+  function inv(s){ var k = 0; o.S.forEach(function(S){ k += 1/at(S, s); }); return k; }
+  var s = sPref, W = Wmax, lo, hi, i;
+  if (Wmax*inv(sPref) > Hb) W = Hb/inv(sPref);
+  else if (Wmax*inv(sMin) <= Hb) s = sMin;
+  else { lo = sMin; hi = sPref; for (i = 0; i < 14; i++){ s = (lo+hi)/2; if (Wmax*inv(s) > Hb) lo = s; else hi = s; } s = hi; }
+  o.s = s; o.W = W; o.fs = o.S.map(function(S){ return W/at(S, s); });
+  o.lines.forEach(function(l, i){ l.style.fontSize = o.fs[i].toFixed(2) + 'px'; l.style.fontStretch = stretchFor(o.S[i], (W - .6)/o.fs[i]).toFixed(1) + '%'; });
+}
+function fitHead(){
+  head.style.fontSize = '';
+  var cs = getComputedStyle(stage), W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var fs = parseFloat(getComputedStyle(head).fontSize), w = head.firstElementChild.getBoundingClientRect().width;
+  if (w > 0 && W > 0) head.style.fontSize = (fs*W/w - .05).toFixed(2) + 'px';
+}
+function size(){
+  mob = MQ.matches; pinned = !RM && getComputedStyle(stage).position === 'sticky';
+  sec.classList.add('hp-js');
+  fitHead();
+  build(B.q); build(B.a); build(B.t);
+  var W = floor.clientWidth, metaW = mob ? 0 : 124, metaH = mob ? 28 : 0, gap = mob ? 8 : clamp(innerHeight*.018, 8, 18);
+  Wt = W - metaW;
+  floor.style.setProperty('--hp-gap', gap.toFixed(1) + 'px');
+  var H = pinned ? floor.clientHeight - parseFloat(getComputedStyle(floor).paddingTop) - 6 : (mob ? Math.max(400, W*1.45) : clamp(innerHeight*.66, 380, 640));
+  var avail = H - 3*metaH - 2*gap;
+  plan(B.q, Wt, avail*(mob ? .41 : .40), mob ? 104 : 132, 84);
+  plan(B.a, mob ? Wt : Math.min(Wt - 150, Wt*.86), avail*(mob ? .33 : .31), 104, 84);
+  plan(B.t, Wt, avail*(mob ? .26 : .29), mob ? 112 : 104, 76);
+  /* clenched: the same lines at the thin end of the axis */
+  var r = 0; B.q.S.forEach(function(S, i){ r = Math.max(r, S[0][1]*B.q.fs[i]); });
+  B.q.Ws = r + 1; lastQ = -1; ready = true;
+}
+function layout(p, e){
+  if (!ready) return;
+  var clench = RM ? 0 : sm((e - .25)/.55), tA = RM ? 1 : io((p - .06)/.42), tO = RM ? 1 : back((p - .46)/.2), tT = RM ? 1 : back((p - .68)/.26);
+  var open = Math.max(1 - clench, tO), wq = Math.min(Wt - 1, B.q.Ws + (B.q.W - B.q.Ws)*open);
+  wq = Math.round(wq*2)/2;
+  if (wq !== lastQ){ lastQ = wq; B.q.lines.forEach(function(l, i){ l.style.fontStretch = (Math.round(stretchFor(B.q.S[i], (wq - .6)/B.q.fs[i])*4)/4) + '%'; }); }
+  var ra = B.a.el.getBoundingClientRect(), off = innerWidth + 24, lift = Math.sin(Math.PI*tA);
+  if (!B.a.x0 || B.a.w0 !== innerWidth){ B.a.w0 = innerWidth; B.a.x0 = B.a.el.offsetLeft + stage.offsetLeft; }
+  var xa = (1 - tA)*(off - B.a.x0);
+  B.a.el.style.transform = tA >= 1 ? '' : 'translate3d(' + xa.toFixed(1) + 'px,' + (-lift*(mob ? 6 : 12)).toFixed(1) + 'px,0) rotate(' + (-lift*(mob ? 1.6 : 1.3)).toFixed(2) + 'deg)';
+  var xt = (1 - tT)*-(B.t.el.offsetWidth + B.a.x0 + 30);
+  B.t.el.style.transform = tT === 1 ? '' : 'translate3d(' + xt.toFixed(1) + 'px,0,0)';
+}
+function read(){
+  var r = sec.getBoundingClientRect(), vh = innerHeight, span = r.height - vh, p, e = clamp(1 - r.top/vh, 0, 1);
+  if (pinned && span > 40) p = clamp(-r.top/span, 0, 1);
+  else { var f = floor.getBoundingClientRect(); p = clamp((vh*.86 - f.top)/(vh*.7), 0, 1); e = clamp(1.3 - f.top/vh, 0, 1); }
+  return {p:p, e:e};
+}
+function frame(){
+  raf = 0;
+  var t = RM ? {p:1, e:1} : read(), again = false;
+  ['p','e'].forEach(function(k){
+    if (cur[k] < 0 || RM) cur[k] = t[k]; else { cur[k] += (t[k] - cur[k])*.16; if (Math.abs(t[k] - cur[k]) < .0004) cur[k] = t[k]; else again = true; }
+  });
+  layout(cur.p, cur.e);
+  if (again) raf = requestAnimationFrame(frame);
+}
+function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
+function rebuild(){ try { size(); } catch (err) { ready = false; } cur.p = cur.e = -1; kick(); }
+addEventListener('scroll', kick, {passive:true});
+var rt, lw = innerWidth, lh = innerHeight;
+addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
+  if (innerWidth === lw && MQ.matches && Math.abs(innerHeight - lh) < 130) return;   /* a phone hiding its address bar is not a resize */
+  lw = innerWidth; lh = innerHeight; rebuild(); }, 140); });
+var need = ['650 40px Anybody','500 40px Anybody','800 40px "Bricolage Grotesque"'];
+if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(function(){ cache = {}; rebuild(); }, rebuild); else rebuild();
+addEventListener('load', function(){ if (!ready) rebuild(); else fitHead(); });
+})();
+</script>

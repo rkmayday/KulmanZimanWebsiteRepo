@@ -1,0 +1,81 @@
+<!-- scene 7: Meeting view. The page goes quiet: one photograph, one line, one slow change of light. -->
+<style>
+.mt{position:relative;z-index:1;background:#003425;color:var(--cream);padding:clamp(56px,11vh,120px) var(--mx) 0;container-type:inline-size}
+.mt-h{font-size:14.4cqw;white-space:nowrap;color:var(--cream)}
+.mt-h br{display:none}
+.mt-h span{display:inline-block}
+.mt-g{display:grid;grid-template-columns:minmax(0,1fr) min(880px,64%,calc((100vh - 300px)*1.34));gap:clamp(28px,4.2vw,72px);align-items:stretch;margin-top:clamp(22px,4vh,44px)}
+.mt-t{display:flex;flex-direction:column;max-width:35em;padding-bottom:clamp(96px,13vh,140px)}
+.mt-say{margin:0;font-size:clamp(20px,1.72vw,32px);line-height:1.3}
+.mt-plan{margin:clamp(22px,4vh,40px) 0 0;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 60;font-size:clamp(34px,3.5vw,70px);line-height:.94;color:var(--mint);max-width:9.4em}
+.mt-not{margin:14px 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.35}
+.mt-lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--cheek);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
+.mt-lnk:hover{color:var(--cheek);text-decoration-color:currentColor}
+.mt-cap{margin:auto 0 0;padding-top:28px;font-size:15px;line-height:1.4;color:#b9cfc2;max-width:27em}
+.mt-fig{position:relative;z-index:2;margin:0 0 clamp(-84px,-7vh,-48px);align-self:start}
+.mt-pic{position:relative;background:#021f21}
+.mt-pic img{width:100%;height:auto}
+.mt-pic .mt-night{position:absolute;inset:0;height:100%;opacity:0}
+@media (max-width:760px){
+  .mt{padding-top:54px}
+  .mt-h{font-size:26cqw;white-space:normal}
+  .mt-h br{display:inline}
+  .mt-g{display:block;margin-top:18px}
+  .mt-t{display:block;padding-bottom:0;max-width:none}
+  .mt-say{font-size:19px}
+  .mt-plan{font-size:42px;margin-top:22px}
+  .mt-not{font-size:17px}
+  .mt-lnk{display:inline-block;padding:11px 0;margin:-7px 0}
+  .mt-fig{margin:26px calc(var(--mx)*-1) 0}
+  .mt-cap{margin:0;padding:14px 0 30px;font-size:13.5px;max-width:none}
+}
+</style>
+<section class="mt" id="meeting" aria-labelledby="mt-h">
+  <h2 class="disp mt-h" id="mt-h"><span>Or watch <br>them meet.</span></h2>
+  <div class="mt-g">
+    <div class="mt-t">
+      <p class="mt-say">Switch any chat to Meeting view. Your bots sit around one table, talk in balloons, open their laptops to work and raise a hand when they need you.</p>
+      <p class="mt-plan">Meeting view comes with Plus and Max.</p>
+      <p class="mt-not">It is not on the free plan. <a class="mt-lnk" href="https://getjinxo.com/plans">See what each plan has</a></p>
+      <p class="mt-cap mt-cap-d">The picture is Jinxo’s own Meeting view, at midday. Keep scrolling and it gets late in there. Sample chat. In your Jinxo, your own bots answer.</p>
+    </div>
+    <figure class="mt-fig">
+      <div class="mt-pic" id="mt-pic" data-hlb>
+        <img src="/preview/jinxo-img/meet-day.webp" width="1260" height="939" loading="lazy" decoding="async" alt="Meeting view: Grok Bot, Muse, Dots and Duet around one table with you, Grok Bot saying Found flights for May 3, and the trip to Rome on the screen">
+        <img class="mt-night" data-night="/preview/jinxo-img/meet-night.webp" width="1260" height="939" decoding="async" alt="" aria-hidden="true">
+      </div>
+    </figure>
+  </div>
+</section>
+<script>
+(function(){
+'use strict';
+var sec = document.getElementById('meeting'); if (!sec) return;
+var h = sec.querySelector('.mt-h'), hs = h.firstElementChild, pic = document.getElementById('mt-pic'), night = pic.querySelector('.mt-night');
+var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, MQ = matchMedia('(max-width:760px)');
+/* the line is fitted edge to edge: measure it once at a known size, then scale */
+function fit(){
+  h.style.fontSize = '';
+  var cs = getComputedStyle(sec), W = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var fs = parseFloat(getComputedStyle(h).fontSize), w = hs.getBoundingClientRect().width;
+  if (w > 0 && W > 0) h.style.fontSize = (fs*W/w - .05).toFixed(2) + 'px';
+}
+var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fit, 140); });
+if (document.fonts && document.fonts.load) document.fonts.load('800 40px "Bricolage Grotesque"').then(fit, fit);
+fit(); addEventListener('load', fit);
+if (RM) return;
+/* the one motion: the room goes from midday to night as it passes */
+var loaded = false, raf = 0, last = -1;
+function load(){ if (loaded) return; loaded = true; night.src = night.getAttribute('data-night'); }
+function frame(){
+  raf = 0;
+  var r = pic.getBoundingClientRect(), vh = innerHeight;
+  if (r.top < vh*1.8 && r.bottom > -vh) load();
+  var c = r.top + r.height/2, t = (vh*.5 - c)/(vh*.42);
+  t = t < 0 ? 0 : t > 1 ? 1 : t; t = t*t*(3 - 2*t);
+  if (Math.abs(t - last) > .003){ last = t; night.style.opacity = t.toFixed(3); }
+}
+function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
+addEventListener('scroll', kick, {passive:true}); addEventListener('resize', kick); kick();
+})();
+</script>
