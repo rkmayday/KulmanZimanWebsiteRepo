@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="c3-root c3p-root c3p-dark-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ziman Sites | Posts</title>
+<meta name="description" content="Every website we launch, as we posted it on LinkedIn: Sports Culture, HD Development, the Joule demo and LAMENEE.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a1c">
+<!-- /posts (Dec 18, Ryder: "On the main site make a page that has all of 4 LinkedIn posts"): the four LinkedIn post images
+     (LAMENEE, Joule demo, HD Development before & after, Sports Culture), newest first. Not in the menu.
+     Background: our own stage lights (assets/c3p/posts.js): three soft cobalt beams from above that slowly sweep the
+     navy; the middle one swings to the post you hover (desktop) or the one in the middle of the screen (phones).
+     Clicking a post opens it big (fades in, Esc / click / the X closes it). Images: assets/c3p/posts/<name>-720/1200/2160.webp. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ASSETS}}zs-draft.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.css">
+<link rel="stylesheet" href="{{ASSETS}}zs-c3.phone.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/c3p.css">
+<link rel="stylesheet" href="{{ASSETS}}c3p/posts.css">
+</head>
+<body class="c3 c3p c3p-dark po">
+[[LOADER]]
+[[NAV]]
+[[DRAWER]]
+[[SETTINGS]]
+[[POPUP]]
+<div class="c3p-fallback" aria-hidden="true"></div>
+<main class="c3-main c3p-main">
+
+<section class="c3p-hero c3p-hero-c c3p-wrap po-hero" aria-labelledby="po-h">
+ <p class="c3p-lab">On LinkedIn</p>
+ <h1 class="c3p-h1" id="po-h">Every launch, <em>posted.</em></h1>
+ <p class="c3p-lede">When a site we built goes live, we share it on LinkedIn. Here are the posts, newest first.</p>
+ <div class="c3p-acts"><a class="c3-btn" href="https://www.linkedin.com/in/ryderziman" target="_blank" rel="noopener">Follow on LinkedIn</a><a class="c3-link" href="{{S:zs-portfolio}}">See the portfolio</a></div>
+</section>
+
+<section class="c3p-sec c3p-wrap" aria-label="LinkedIn posts">
+ <div class="po-grid">
+  <article class="po-card rv c3p-rv" data-glow>
+   <button class="po-shot" type="button" data-big="{{ASSETS}}c3p/posts/lamenee-2160.webp" aria-label="Open the LAMENEE launch post">
+    <img src="{{ASSETS}}c3p/posts/lamenee-1200.webp" srcset="{{ASSETS}}c3p/posts/lamenee-720.webp 720w, {{ASSETS}}c3p/posts/lamenee-1200.webp 1200w, {{ASSETS}}c3p/posts/lamenee-2160.webp 2160w" sizes="(max-width: 767px) 92vw, 560px" width="2160" height="2700" alt="LinkedIn post: LAMENEE, new launch. Their videos, now with a website to match." loading="lazy" decoding="async">
+   </button>
+   <div class="po-cap"><p class="c3p-lab">New launch</p><h2 class="po-t">LAMENEE</h2><a class="po-go" href="https://lamenee.com" target="_blank" rel="noopener">See the live site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  </article>
+  <article class="po-card rv c3p-rv" style="--dl:.06s" data-glow>
+   <button class="po-shot" type="button" data-big="{{ASSETS}}c3p/posts/joule-2160.webp" aria-label="Open the Joule demo post">
+    <img src="{{ASSETS}}c3p/posts/joule-1200.webp" srcset="{{ASSETS}}c3p/posts/joule-720.webp 720w, {{ASSETS}}c3p/posts/joule-1200.webp 1200w, {{ASSETS}}c3p/posts/joule-2160.webp 2160w" sizes="(max-width: 767px) 92vw, 560px" width="2160" height="2700" alt="LinkedIn post: Joule, one drink brand, seven working pages." loading="lazy" decoding="async">
+   </button>
+   <div class="po-cap"><p class="c3p-lab">Demo</p><h2 class="po-t">Joule</h2><a class="po-go" href="{{HOME}}samples/joule">Open the demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  </article>
+  <article class="po-card rv c3p-rv" data-glow>
+   <button class="po-shot" type="button" data-big="{{ASSETS}}c3p/posts/hd-2160.webp" aria-label="Open the HD Development before and after post">
+    <img src="{{ASSETS}}c3p/posts/hd-1200.webp" srcset="{{ASSETS}}c3p/posts/hd-720.webp 720w, {{ASSETS}}c3p/posts/hd-1200.webp 1200w, {{ASSETS}}c3p/posts/hd-2160.webp 2160w" sizes="(max-width: 767px) 92vw, 560px" width="2160" height="2700" alt="LinkedIn post: HD Development website redesign, before and after." loading="lazy" decoding="async">
+   </button>
+   <div class="po-cap"><p class="c3p-lab">Website redesign</p><h2 class="po-t">HD Development</h2><a class="po-go" href="https://develophd.com" target="_blank" rel="noopener">See the live site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  </article>
+  <article class="po-card rv c3p-rv" style="--dl:.06s" data-glow>
+   <button class="po-shot" type="button" data-big="{{ASSETS}}c3p/posts/sports-culture-2160.webp" aria-label="Open the Sports Culture launch post">
+    <img src="{{ASSETS}}c3p/posts/sports-culture-1200.webp" srcset="{{ASSETS}}c3p/posts/sports-culture-720.webp 720w, {{ASSETS}}c3p/posts/sports-culture-1200.webp 1200w, {{ASSETS}}c3p/posts/sports-culture-2160.webp 2160w" sizes="(max-width: 767px) 92vw, 560px" width="2160" height="2700" alt="LinkedIn post: Sports Culture is live." loading="lazy" decoding="async">
+   </button>
+   <div class="po-cap"><p class="c3p-lab">New launch</p><h2 class="po-t">Sports Culture</h2><a class="po-go" href="https://sportsculturehq.com" target="_blank" rel="noopener">See the live site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  </article>
+ </div>
+</section>
+
+<section class="c3p-sec c3p-wrap po-end" aria-labelledby="po-cta">
+ <div class="c3p-head c3p-head-c">
+  <p class="c3p-lab">Your business next</p>
+  <h2 class="c3p-h2" id="po-cta">Want to be the <em>next post?</em></h2>
+ </div>
+ <div class="c3p-acts po-acts"><a class="c3-btn c3-btn-lg" href="{{S:zs-pricing}}" data-start>Get started</a></div>
+</section>
+
+</main>
+<div class="po-lb" id="po-lb" hidden>
+ <button class="po-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <img alt="">
+</div>
+[[FOOTER]]
+<script src="{{ASSETS}}smooth.js" defer></script>
+<script src="{{ASSETS}}zs-draft-page.js" defer></script>
+<script src="{{ASSETS}}zs-c3.phone.js" defer></script>
+<script src="{{ASSETS}}c3p/bg.js" defer></script>
+<script src="{{ASSETS}}c3p/posts.js" defer></script>
+</body>
+</html>

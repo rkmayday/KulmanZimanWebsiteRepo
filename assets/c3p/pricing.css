@@ -1,14 +1,13 @@
-/* Ziman Sites, /concept-pricing: the Pricing page in the /concept design. Light page (#ddddde) behind reeded glass with a
+/* Ziman Sites, /concept-pricing: the Pricing page in the /concept design. Light page (#ddddde) behind frosted glass panes with a
    cobalt light that moves to the plan you are looking at (the shader is in assets/c3p/pricing.js). Panes over the glass
    are white at 92% with a hairline, like frosted glass (no backdrop-filter: it would re-blur the moving canvas). Every
    state change eases; phones get the calm version. */
 html.c3p-root { --c3p-bg: #ddddde; }
-/* no WebGL: a still cobalt glow under painted ribs */
+/* no WebGL: a still cobalt glow on the pale panes */
 html.c3p-nogl .c3p-fallback {
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .26) 0 2px, rgba(255, 255, 255, .08) 12px, rgba(255, 255, 255, 0) 26px, rgba(185, 188, 198, .16) 40px, rgba(185, 188, 198, .32) 46px, rgba(255, 255, 255, .26) 46px),
-    radial-gradient(60% 55% at 62% 52%, rgba(42, 79, 196, .55), rgba(42, 79, 196, 0) 70%),
-    radial-gradient(40% 40% at 12% 90%, rgba(10, 20, 51, .14), rgba(10, 20, 51, 0) 70%),
+    radial-gradient(55% 45% at 62% 40%, rgba(42, 79, 196, .45), rgba(42, 79, 196, 0) 70%),
+    radial-gradient(40% 40% at 12% 90%, rgba(29, 58, 143, .12), rgba(29, 58, 143, 0) 70%),
     #ddddde;
 }
 

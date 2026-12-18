@@ -20,7 +20,7 @@ live = (R / "src/samples/zs-home.html").read_text()
 
 # key -> the live page's draft (src/samples/zs-<live>.html, linked as {{S:zs-<live>}})
 PAGES = {"pricing": "pricing", "about": "about", "portfolio": "portfolio", "affiliates": "affiliates",
-         "help": "help", "legal": "legal", "ryder": "ryder"}
+         "help": "help", "legal": "legal", "ryder": "ryder", "posts": None}   # posts: /posts, a new page (Dec 18), no old draft
 
 
 def cut(a, b, keep_b=True):
@@ -46,7 +46,7 @@ parts = {
 
 def mark(html, key):
     """aria-current on this page's own link (the live home marks Home)."""
-    page = PAGES.get(key)
+    page = PAGES.get(key)   # None for a page with no old draft (posts): nothing to mark
     link = 'href="{{S:zs-%s}}"' % page if page else None
     for part in ("NAV", "DRAWER"):
         s = parts[part].replace(" aria-current=page", "")

@@ -5,7 +5,7 @@
    92% with a 1px pale line, so no screenshot ever sits straight on a seam. */
 
 html.c3p-root { --c3p-bg: #0a1433; }
-html.c3p-nogl .c3p-fallback { background: radial-gradient(55% 45% at 25% 20%, rgba(42, 79, 196, .34), rgba(42, 79, 196, 0) 70%), #0a1433; }
+html.c3p-nogl .c3p-fallback { background: repeating-linear-gradient(90deg, rgba(223, 230, 245, .05) 0 2px, rgba(223, 230, 245, 0) 14px, rgba(5, 10, 28, 0) 34px, rgba(5, 10, 28, .35) 46px), radial-gradient(55% 45% at 25% 20%, rgba(42, 79, 196, .34), rgba(42, 79, 196, 0) 70%), #0a1433; }
 body.pf {
   --pf-card: rgba(10, 20, 51, .92);
   --pf-card2: rgba(13, 25, 62, .94);

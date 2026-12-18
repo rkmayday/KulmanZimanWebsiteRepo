@@ -1,5 +1,6 @@
 /* Ziman Sites, /concept-portfolio. Our own code, written from the "Portfolio" spec in clients/zs-redesign/c3pages/backgrounds.json:
-   frosted glass panes on navy (a Voronoi mosaic), one of them lit from behind.
+   reeded glass on navy (Dec 18, Ryder: swap the Pricing and Portfolio backgrounds: Pricing's ribbed glass in this page's navy),
+   a cobalt light behind it.
    - the light finds the project you hover (desktop), otherwise the project nearest the middle of the screen; it glides
      there (time constant .15 s) and the pane under it catches a pale highlight on its seams;
    - scrolling: a faint tide of light runs down the mosaic (phase = scrollY * .004), the panes drift faster while you
@@ -17,21 +18,19 @@
 uniform vec2 u_L;         // the light, CSS px from the bottom left
 uniform float u_lint;     // its strength (0 under the loader, 1, a little more on hover)
 uniform float u_kL;       // its falloff, per pane^2 (softer for big projects)
-uniform float u_phase;    // the panes' drift (integrated in JS, so a speed change never jumps)
-uniform float u_cell;     // pane size, CSS px
+uniform float u_phase;    // the drift (integrated in JS, so a speed change never jumps)
+uniform float u_cell;     // the light's size unit, CSS px
 uniform float u_par;      // parallax, CSS px
 uniform float u_tide;     // the scroll tide
 uniform vec3 u_pulse;     // a client coming in: x, y (CSS px), amount
 uniform vec4 u_guard[6];  // text blocks on screen (CSS px: x0, y0, x1, y1): the light dims under them
+uniform float u_rib;      // rib width, CSS px (fixed per device)
 
-const vec3 PANE0 = vec3(.039, .078, .200);   // #0a1433
-const vec3 PANE1 = vec3(.067, .110, .271);   // #111c45
+const vec3 GROUND = vec3(.039, .078, .200);  // #0a1433
 const vec3 COBALT = vec3(.165, .310, .769);  // #2a4fc4
 const vec3 DEEP = vec3(.114, .227, .561);    // #1d3a8f
 const vec3 ICE = vec3(.875, .902, .961);     // #dfe6f5
 const vec3 VIG = vec3(.020, .039, .110);     // #050a1c
-
-vec2 seedAt(vec2 id) { return .5 + .32 * sin(u_phase + 6.2831 * c3_hash2(id)); }
 
 float guardAt(vec2 q) {
   float g = 0.;
@@ -42,65 +41,46 @@ float guardAt(vec2 q) {
   }
   return g;
 }
+float gs(vec2 p, vec2 c, float k){ vec2 d = p - c; return exp(-dot(d, d) * k); }
+
+// the light behind the glass, in light units (p = CSS px / u_cell)
+vec3 field(vec2 p, vec2 Lc, vec2 c2, vec2 c3, vec2 Q, float k) {
+  vec3 col = GROUND;
+  col = mix(col, DEEP, .30 * gs(p, c2, .35));                       // a deep glow drifting slowly
+  col = mix(col, VIG, .45 * gs(p, c3, .5));                         // a dark pocket
+  float tide = .5 + .5 * sin(p.y * .55 + u_tide); tide *= tide; tide *= tide; tide *= tide;
+  col += COBALT * tide * .07;                                       // the scroll tide: a soft band running down
+  col = mix(col, COBALT, min(.62 * gs(p, Lc, u_kL * .55) * u_lint * k, .75));   // the light on the project you look at
+  col += ICE * .10 * gs(p, Lc, u_kL * 1.6) * u_lint * k;            // its pale core
+  col = mix(col, COBALT, .32 * gs(p, Q, 1.) * u_pulse.z * k);       // a client coming in
+  return col;
+}
 
 void main() {
   vec2 css = gl_FragCoord.xy / u_dpr;
   vec2 uv = gl_FragCoord.xy / u_res;
+  float W = u_res.x / u_dpr, H = u_res.y / u_dpr;
   vec2 p = (css - vec2(0., u_par)) / u_cell;
-  vec2 n = floor(p), f = fract(p);
-
-  // nearest seed (F1), second nearest (F2)
-  vec2 mr = vec2(0.), mg = vec2(0.);
-  float md = 8., md2 = 8.;
-  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-    vec2 g = vec2(float(i), float(j));
-    vec2 r = g + seedAt(n + g) - f;
-    float d = dot(r, r);
-    if (d < md) { md2 = md; md = d; mr = r; mg = g; } else if (d < md2) md2 = d;
-  }
-  float f1 = sqrt(md);
-#ifdef PF_PHONE
-  float ed = (sqrt(md2) - f1) * .5;          // phones: the cheap seam (F2 - F1)
-#else
-  // desktop: the true distance to the pane's edge, for crisp even seams. (F2 - F1) / 2 is never more than it, so where
-  // that cheap value is .2 or more the exact pass is skipped (seam and bevel are both 0 there): pane interiors branch together
-  float ed = (sqrt(md2) - f1) * .5;
-  if (ed < .2) {
-    ed = 8.;
-    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-      vec2 g = mg + vec2(float(i), float(j));
-      vec2 r = g + seedAt(n + g) - f;
-      vec2 dr = r - mr;
-      float l2 = dot(dr, dr);
-      if (l2 > 1e-5) ed = min(ed, dot(.5 * (mr + r), dr) * inversesqrt(l2));
-    }
-  }
-#endif
-  vec2 id = n + mg;
-  vec2 s = p + mr;                           // this pane's seed
-
-  // the pane: graphite navy, a touch lighter toward its upper left, a soft bevel inside its edges
-  vec3 col = mix(PANE0, PANE1, c3_hash(id + 11.7));
-  col *= 1. + .06 * clamp(dot(-mr, vec2(-.6, .8)), -1., 1.);
-  col += DEEP * .09 * max(exp(-ed * 14.) - .061, 0.);   // reaches 0 at ed = .2, so the desktop shortcut below .2 leaves no step
-
-  float k = 1. - .82 * guardAt(css);         // under words the light steps back
+  float k = 1. - .82 * guardAt(css);           // under words the light steps back
   vec2 Lc = (u_L - vec2(0., u_par)) / u_cell;
-  vec2 dS = s - Lc, dP = p - Lc;
-  float lc = exp(-dot(dS, dS) * u_kL) * u_lint;                          // the lit pane, flat like glass
-  float lp = exp(-dot(dP, dP) * u_kL * 1.6) * (1. - f1 * .8) * u_lint;   // the soft core inside it
-  float w = .5 + .5 * sin(dot(id, vec2(.25, 1.)) * 1.1 + u_tide);        // the tide: a narrow band of brighter panes
-  w *= w; w *= w; w *= w;
-  vec2 dQ = s - (u_pulse.xy - vec2(0., u_par)) / u_cell;
-  float pl = exp(-dot(dQ, dQ) * 1.2) * u_pulse.z;                       // a client coming in
-  col += COBALT * ((lc * .55 + pl * .3) * k + w * .12) + vec3(lp * .2 * k);
-
-  // seams: navy lines, pale where the light catches them
-  float lw = .55 / u_cell, aa = 1. / (u_cell * u_dpr);
-  float seam = 1. - smoothstep(lw, lw + aa, ed);
-  float hl = smoothstep(.3, .85, exp(-dot(dP, dP) * u_kL) * min(u_lint, 1.)) * k;
-  col = mix(col, mix(DEEP, ICE, hl), seam * mix(.6, .72, hl));
-
+  vec2 Q = (u_pulse.xy - vec2(0., u_par)) / u_cell;
+  float ph = u_phase * .4;
+  vec2 c2 = vec2(W * (.55 + .34 * sin(ph * .9)), H * (.45 + .30 * sin(ph * .7 + 1.3))) / u_cell;
+  vec2 c3 = vec2(W * (.12 + .08 * sin(ph * .6)), H * (.15 + .08 * cos(ph * .8))) / u_cell;
+  // the rib this pixel looks through: a cylinder, its normal nx runs -1..1 across it
+  float f = fract(css.x / u_rib);
+  float nx = (f - .5) * 2.;
+  float o = nx * u_rib / u_cell;
+  vec3 col;
+  col.r = field(p + vec2(o * .64, 0.), Lc, c2, c3, Q, k).r;
+  col.g = field(p + vec2(o * .72, 0.), Lc, c2, c3, Q, k).g;
+  col.b = field(p + vec2(o * .80, 0.), Lc, c2, c3, Q, k).b;
+  // rib shading on navy: a soft body, a narrow pale highlight (brighter near the light), a dark seam, a hairline catch-light
+  float lit = gs(p, Lc, u_kL * .55) * min(u_lint, 1.) * k;
+  col *= .90 + .10 * cos(nx * 1.5708);
+  col = mix(col, ICE, pow(max(0., 1. - abs(nx - .35)), 10.) * (.05 + .16 * lit));
+  col = mix(col, VIG, smoothstep(.86, 1., f) * .45);
+  col = mix(col, ICE, (1. - smoothstep(0., .045, f)) * (.03 + .08 * lit));
   col = mix(col, VIG, smoothstep(.35, 1.15, length(uv - .5) * 1.4));     // vignette
   col += c3_grain(gl_FragCoord.xy, u_time) * .02;
   gl_FragColor = vec4(col, 1.);
@@ -283,8 +263,8 @@ void main() {
   const kOf = (w, h, cell) => 2 / Math.max(1, Math.pow(Math.sqrt(w * h) / cell * .7, 2));
 
   const bg = C3BG.start({
-    frag: (PHONE ? '#define PF_PHONE 1\n' : '') + FRAG,
-    uniforms: { u_L: Lbuf, u_lint: 0, u_kL: 2, u_phase: 0, u_cell: 300, u_par: 0, u_tide: 0, u_pulse: pulseBuf, u_guard: guardBuf },
+    frag: FRAG,
+    uniforms: { u_L: Lbuf, u_lint: 0, u_kL: 2, u_phase: 0, u_cell: 300, u_par: 0, u_tide: 0, u_pulse: pulseBuf, u_guard: guardBuf, u_rib: PHONE ? Math.max(20, Math.min(30, innerWidth / 16)) : Math.max(34, Math.min(60, innerWidth / 34)) },
     dprCap: 2, phoneDprCap: 1.5, fps: 60, phoneFps: 30, fadeMs: 600, pointerEase: .25, scrollEase: .3,
     onFrame(s) {
       const U = bg.uniforms, cell = cellOf(s), sy = s.scroll, dt = s.dt;

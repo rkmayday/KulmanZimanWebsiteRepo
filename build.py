@@ -651,7 +651,7 @@ def build(preview=False, theme="royal", out=None):
         # the other pages in the /concept design (clients/zs-redesign/make-c3pages.py -> src/samples/zs-c3-<key>.html), each
         # at zimansites.com/concept-<key> (noindex). While a page has a concept version, the menus, footer and links of
         # /concept and of every concept-<key> page lead to it (and Home to /concept); the others keep their live address.
-        C3P = {"pricing": "products", "about": "about", "portfolio": "portfolio", "affiliates": "affiliates", "help": "help", "legal": "legal", "ryder": "ryderziman"}
+        C3P = {"pricing": "products", "about": "about", "portfolio": "portfolio", "affiliates": "affiliates", "help": "help", "legal": "legal", "ryder": "ryderziman", "posts": "posts"}
         c3have = sorted(f.stem[6:] for f in (out_dir / "samples").glob("zs-c3-*.html"))
         c3live = {C3P[k]: k for k in c3have if k in C3P}
         if "products" in c3live:

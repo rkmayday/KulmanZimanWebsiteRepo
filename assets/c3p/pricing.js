@@ -1,9 +1,7 @@
 /* Ziman Sites, /concept-pricing (the Pricing page in the /concept design). All our own code.
-   - THE BACKGROUND: reeded glass over a moving cobalt glow (spec "Pricing" in clients/zs-redesign/c3pages/backgrounds.json).
-     Analytic ribs (a cylinder normal per rib) refract a low-frequency light field: the ground #ddddde, a cobalt "plan glow"
-     (#2a4fc4) that JS steers, a deep #1d3a8f glow, a faint navy #0a1433 pocket and a white bloom drifting on slow
-     Lissajous paths. Each colour channel is refracted a touch more than the last, so the rib edges fringe blue to white.
-     The ribs never move, only the light behind them.
+   - THE BACKGROUND (Dec 18, Ryder: swap the Pricing and Portfolio backgrounds): frosted glass panes on the light grey
+     (a Voronoi mosaic, the Portfolio idea in Pricing's colours). The pane behind the plan you look at turns cobalt
+     (#2a4fc4), its seams catch white, a deep #1d3a8f glow wanders behind the panes, and the panes drift slowly.
    - THE PLAN GLOW follows what you are looking at: the pages slider (it slides along the slider with the number of pages),
      the plan card you picked or hover (at rest: the recommended plan), the included / not included panes, each refinement step, the
      tool grid. It eases there (about .6s). Computers: the pointer pulls it a little; hovering a card brightens it.
@@ -34,46 +32,54 @@
 #include <c3p-noise>
 uniform vec2 u_c1;     // the plan glow's centre, CSS px (y up), steered from JS
 uniform float u_gain;  // the plan glow's strength (G0 at rest, G1 over a card)
-uniform float u_rib;   // rib width, CSS px (fixed per device)
+uniform float u_rib;   // pane size, CSS px (fixed per device)
 const vec3 GROUND = vec3(.867, .867, .871);   // #ddddde
+const vec3 PANE1 = vec3(.898, .898, .906);    // #e5e5e7
 const vec3 ACC = vec3(.165, .310, .769);      // #2a4fc4
 const vec3 DEEP = vec3(.114, .227, .561);     // #1d3a8f
-const vec3 INK = vec3(.039, .078, .200);      // #0a1433
 const vec3 SEAM = vec3(.725, .737, .776);     // #b9bcc6
-float gs(vec2 p, vec2 c, float k){ vec2 d = p - c; return exp(-dot(d, d) * k); }
-// the light behind the glass (p in viewport heights: x 0..aspect, y 0..1)
-vec3 field(vec2 p, vec2 c1, vec2 c2, vec2 c3, vec2 c4){
-  vec3 col = GROUND;
-  col = mix(col, ACC, u_gain * gs(p, c1, 3.5));
-  col = mix(col, DEEP, .25 * gs(p, c2, 5.));
-  col = mix(col, INK, .18 * gs(p, c3, 6.));
-  col = mix(col, vec3(1.), .35 * gs(p, c4, 4.));
-  return col;
-}
+const vec3 EDGE = vec3(.800, .808, .831);     // #cccfd4 (the soft fall-off at the screen edges)
+vec2 seedAt(vec2 id, float t){ return .5 + .32 * sin(t * .18 + 6.2831 * c3_hash2(id)); }
 void main(){
   vec2 css = gl_FragCoord.xy / u_dpr;          // CSS px, y up
-  float H = u_res.y / u_dpr, asp = u_res.x / u_res.y;
+  vec2 uv = gl_FragCoord.xy / u_res;
   float t = u_time;
-  // slow Lissajous drift (periods 23 to 41 s)
-  vec2 c2 = vec2(asp * (.50 + .36 * sin(t * .2167)), .48 + .32 * sin(t * .1698 + 1.3));     // 29 s, 37 s
-  vec2 c3 = vec2(asp * (.10 + .07 * sin(t * .1532)), .10 + .06 * cos(t * .2027));           // 41 s, 31 s
-  vec2 c4 = vec2(asp * (.80 + .14 * sin(t * .2732 + 2.)), .80 + .12 * cos(t * .1848));     // 23 s, 34 s
-  vec2 c1 = u_c1 / H;
-  // the rib this pixel looks through: a cylinder, its normal nx runs -1..1 across it
-  float f = fract(css.x / u_rib);
-  float nx = (f - .5) * 2.;
-  float o = nx * u_rib / H;                    // refraction, in viewport heights (about .72 rib per unit of nx)
-  float y = css.y / H, x = css.x / H;
-  vec3 col;
-  col.r = field(vec2(x + o * .64, y), c1, c2, c3, c4).r;
-  col.g = field(vec2(x + o * .72, y), c1, c2, c3, c4).g;
-  col.b = field(vec2(x + o * .80, y), c1, c2, c3, c4).b;
-  // rib shading: a soft body, a narrow highlight, a seam shadow and a hairline catch-light on the next rib's edge
-  col *= .94 + .06 * cos(nx * 1.5708);
-  col = mix(col, vec3(1.), pow(max(0., 1. - abs(nx - .35)), 10.) * .35);
-  col = mix(col, SEAM, smoothstep(.88, 1., f) * .22);
-  col = mix(col, vec3(1.), (1. - smoothstep(0., .045, f)) * .10);
-  col += c3_grain(gl_FragCoord.xy, t) * .02;   // keeps the blue from banding
+  vec2 p = css / u_rib;
+  vec2 n = floor(p), f = fract(p);
+  // the nearest pane seed (F1) and the second nearest (F2)
+  vec2 mr = vec2(0.), mg = vec2(0.);
+  float md = 8., md2 = 8.;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = vec2(float(i), float(j));
+    vec2 r = g + seedAt(n + g, t) - f;
+    float d = dot(r, r);
+    if (d < md) { md2 = md; md = d; mr = r; mg = g; } else if (d < md2) md2 = d;
+  }
+  float f1 = sqrt(md);
+  float ed = (sqrt(md2) - f1) * .5;            // distance to the pane's edge
+  vec2 id = n + mg, s = p + mr;
+  // the pane: pale frosted grey, a touch lighter toward its upper left, a faint bevel inside its edges
+  vec3 col = mix(GROUND, PANE1, c3_hash(id + 11.7));
+  col *= 1. + .025 * clamp(dot(-mr, vec2(-.6, .8)), -1., 1.);
+  col = mix(col, vec3(1.), .16 * max(exp(-ed * 14.) - .061, 0.));
+  // the plan glow: the pane behind the plan you look at turns cobalt (flat, like glass), with a soft white core
+  vec2 Lc = u_c1 / u_rib;
+  vec2 dS = s - Lc, dP = p - Lc;
+  float lc = exp(-dot(dS, dS) * 1.1);
+  float lp = exp(-dot(dP, dP) * 1.8) * (1. - f1 * .8);
+  col = mix(col, ACC, u_gain * lc);
+  col = mix(col, vec3(1.), .22 * lp);
+  // a slow deep glow wandering behind the panes (37 s, 29 s)
+  vec2 c2 = vec2(u_res.x / u_dpr * (.5 + .36 * sin(t * .1698 + 1.3)), u_res.y / u_dpr * (.48 + .32 * sin(t * .2167))) / u_rib;
+  vec2 d2 = s - c2;
+  col = mix(col, DEEP, .12 * exp(-dot(d2, d2) * .6));
+  // seams: grey lines, white where the light catches them
+  float lw = .55 / u_rib, aa = 1. / (u_rib * u_dpr);
+  float seam = 1. - smoothstep(lw, lw + aa, ed);
+  float hl = smoothstep(.3, .85, exp(-dot(dP, dP) * 1.1) * u_gain / .45);
+  col = mix(col, mix(SEAM, vec3(1.), hl), seam * mix(.6, .8, hl));
+  col = mix(col, EDGE, .5 * smoothstep(.45, 1.2, length(uv - .5) * 1.4));   // soft edges
+  col += c3_grain(gl_FragCoord.xy, t) * .02;
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -138,8 +144,8 @@ void main(){
     if (!window.C3BG) return;
     const W0 = innerWidth;
     const PHONE = C3BG.phone;
-    // rib width in CSS px, fixed per device: about 34 ribs across a 1440 screen, about 16 across a phone
-    const rib = PHONE ? Math.max(20, Math.min(30, W0 / 16)) : Math.max(34, Math.min(60, W0 / 34));
+    // pane size in CSS px, fixed per device: about 12 panes on a computer screen, about 6 on a phone
+    const rib = PHONE ? Math.sqrt(W0 * innerHeight / 5.5) : Math.min(420, Math.max(240, Math.sqrt(W0 * innerHeight / 12)));
     const c1 = [0, 0], T = [0, 0];
     let gain = G0, gainT = G0;
     // the first rest spot is worked out here, before the background starts (never inside its frame)
