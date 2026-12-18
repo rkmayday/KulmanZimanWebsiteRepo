@@ -17,7 +17,7 @@
 .pl-k-muse{color:var(--muse);font-weight:300}
 .pl-k-grok{color:var(--grok);font-weight:900}
 .pl-k-dots{color:var(--dots);font-weight:650}
-.pl-k-duet{color:var(--duet);font-weight:500}
+.pl-k-duet{color:var(--duet);font-weight:450}
 @media (hover:hover){
   .pl-row:hover span{font-stretch:calc((var(--s) - var(--dn))*1%)}
   .pl-row span:hover{font-stretch:calc((var(--s) + var(--up))*1%)}
@@ -147,7 +147,7 @@ function stretchFor(S, m){
 }
 /* read the cast from the markup once, so the names live in the HTML */
 var cast = [].map.call(bill.querySelectorAll('.pl-flow span'), function(sp){ return {t:sp.textContent, c:sp.className}; });
-var W_WEIGHT = {'pl-k-muse':300,'pl-k-grok':900,'pl-k-dots':650,'pl-k-duet':500};
+var W_WEIGHT = {'pl-k-muse':300,'pl-k-grok':900,'pl-k-dots':650,'pl-k-duet':450};
 var measured = false;
 function measure(){
   document.body.appendChild(probe);
@@ -210,5 +210,6 @@ var need = ['300 40px Anybody','500 40px Anybody','600 40px Anybody','650 40px A
 function go(){ measured = false; lastW = innerWidth; all(); }
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(go, go); else go();
 addEventListener('load', fitMax);
+addEventListener('jx:fonts', go);
 })();
 </script>

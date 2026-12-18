@@ -1,7 +1,7 @@
 <!-- scene 5: they ask you first. The page stops mid-layout and waits for the visitor, kindly, for twenty seconds. -->
 <style>
 .q-sec{position:relative;background:var(--cheek);color:var(--deep);height:215vh}
-.q-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 16px;display:flex;flex-direction:column;overflow-x:clip}
+.q-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 16px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
 .q-top{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:min(8.2vw,13.4vh)}
 .q-h{font-size:1em;white-space:nowrap;padding-bottom:.04em}
 .q-h span{display:inline-block}
@@ -77,8 +77,6 @@
   .q-num b.q-bump,.q-say.q-bump{animation:none}
   .q-wait .q-meta img{transform:none}
 }
-/* the corner the studio's fixed preview label takes on screens wider than 600px stays clear */
-@media (min-width:601px){.q-sec .q-stage{padding-bottom:44px}}
 </style>
 <section class="q-sec" id="ask" aria-label="They ask you first">
   <div class="q-stage" data-hlb>
@@ -273,5 +271,6 @@ function go(){ cache = {}; try { size(); } catch (e) { ready = false; } }
 var need = ['900 40px Anybody','800 40px "Bricolage Grotesque"'];
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(go, go); else go();
 addEventListener('load', function(){ if (!ready) go(); });
+addEventListener('jx:fonts', go);
 })();
 </script>

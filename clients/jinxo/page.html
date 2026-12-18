@@ -10,27 +10,44 @@
 <!--PART:meta-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&text=Jinxo&display=swap">
+<script>
+/* still = nothing is pinned and every scene stands complete (reduced motion, or a window too short to pin a scene in: a phone on its side, a page zoomed far in).
+   Decided when the window really changes size, never by a phone's sliding toolbar, so a scene cannot change mode under a thumb. */
+(function(d,w){var rm=w.matchMedia('(prefers-reduced-motion: reduce)'),lw=-1;
+function m(){var W=w.innerWidth,h=Math.min(w.innerHeight,d.clientHeight||w.innerHeight),c=d.classList,ph=W<=760;
+  if(ph&&W===lw)return;lw=W;
+  c.toggle('jx-still',rm.matches||h<(ph?600:560));c.toggle('jx-lo',h<620);c.toggle('jx-mid',h<690)}
+m();w.addEventListener('resize',m);
+function f(){w.jxcss=1;if(w.jxcssf)w.jxcssf()}w.jxfont=f;
+setTimeout(function(){d.classList.add('jx-in')},3200)})(document.documentElement,window);
+</script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" media="print" onload="this.media='all';jxfont()" onerror="jxfont()">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&text=Jinxo&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"><style>.wallbox{visibility:visible!important}</style></noscript>
 <link rel="preload" as="image" href="/preview/jinxo-img/plush-cut.webp">
 <style>
 :root{
   --teal:#0f4142; --deep:#021f21; --ink:#06292b; --cream:#f6ebda; --sage:#749e87; --mint:#65c1a1; --cheek:#faad62; --sun:#ffb41a;
   --grok:#0063cb; --muse:#5e47de; --dots:#17754a; --duet:#ab4827;
   --mx:clamp(18px,4vw,64px);
-  --ph:min(270px,30vh,21vw);
+  --ph:min(clamp(270px,14vw,380px),30vh,21vw);
   --hop:clamp(24px,3.4vh,38px);
+  --bw:clamp(178px,9vw,250px);
   --fs:min(calc((100vw - 2*var(--mx))/6.02),calc((100vh - var(--ph) - 250px)/1.9));
 }
+/* if the web fonts never arrive: the device's own heavy face, sized down to the width the condensed display face would take */
+@font-face{font-family:"JX Disp";font-weight:100 900;src:local("Arial Narrow Bold"),local("ArialNarrow-Bold"),local("Helvetica Neue Condensed Bold"),local("HelveticaNeue-CondensedBold"),local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold");size-adjust:78%}
 *{box-sizing:border-box}
 html{background:var(--teal);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--teal);color:var(--cream);font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.36;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--teal);color:var(--cream);font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.36;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 ::selection{background:var(--cheek);color:var(--deep)}
 img{display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cheek);outline-offset:3px}
 .split :focus-visible,.argue :focus-visible,.end :focus-visible{outline-color:var(--deep)}
-.disp{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;line-height:.86;letter-spacing:0;margin:0}
+.split .sp-q[aria-pressed="true"]:focus-visible{outline-color:var(--cream);outline-offset:-5px}
+.disp{font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;line-height:.86;letter-spacing:0;margin:0}
 .voice{font-family:Anybody,"Bricolage Grotesque",sans-serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--cheek);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s,color .3s}
@@ -38,23 +55,16 @@ a{color:inherit}
 .lnk.hv,.lnk:active{color:var(--cheek);text-decoration-color:currentColor}
 .tick{width:44px;height:44px;border-radius:50%;background:var(--dots);display:grid;place-items:center}
 .tick svg{width:22px;height:22px;display:block}
-/* the old rounded button, kept for any part that still uses it */
-.btn{position:relative;display:inline-flex;align-items:center;gap:.5em;align-self:flex-start;padding:.42em .7em .46em .75em;border-radius:10px;background:var(--cheek);color:var(--deep);text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;line-height:1;font-variation-settings:"wdth" 75,"opsz" 28;cursor:pointer;border:0;transition:font-variation-settings .35s cubic-bezier(.3,1.3,.5,1),background-color .3s,color .3s}
-.btn svg{width:.8em;height:.8em;flex:none;transition:translate .35s cubic-bezier(.3,1.3,.5,1)}
-.btn:hover{font-variation-settings:"wdth" 100,"opsz" 28;background:#fff3df}
-.btn:hover svg{translate:6px 0}
-.btn:active{background:var(--mint)}
-
 /* ---------- the call to action is a block of the wall: the arrow takes the space, the word gets squashed ---------- */
-.cta{display:block;container-type:inline-size;background:var(--cheek);color:var(--deep);text-decoration:none;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-variation-settings:"opsz" 96;line-height:.92;cursor:pointer;transition:background-color .3s,color .3s}
+.cta{display:block;container-type:inline-size;background:var(--cheek);color:var(--deep);text-decoration:none;font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-variation-settings:"opsz" 96;line-height:.92;cursor:pointer;transition:background-color .3s,color .3s}
 .cta .ci{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.16em;align-content:center;height:100%;padding:0 .26em;font-size:min(23.6cqw,.3em)}
 .cta b{font-weight:800;font-stretch:100%;white-space:nowrap;transition:font-stretch .45s cubic-bezier(.3,1.4,.5,1)}
 .cta .k2{grid-row:2;grid-column:1/3}
-.cta .ar{grid-row:1;grid-column:2;position:relative;align-self:center;height:.6em;min-width:.55em}
+.cta .ar{grid-row:1;grid-column:2;position:relative;align-self:center;height:.6em;min-width:.55em;max-width:.8em}
 .cta .ar::before{content:"";position:absolute;left:0;right:.07em;top:50%;height:.15em;margin-top:-.075em;background:currentColor}
 .cta .ar svg{position:absolute;right:0;top:0;width:.42em;height:.6em;display:block}
-.cta:hover{background:#fff3df}
-.cta:hover .k1{font-stretch:75%}
+@media (hover:hover){.cta:hover{background:#fff3df}.cta:hover .k1{font-stretch:75%}}
+.cta:focus-visible .k1{font-stretch:75%}
 .cta:active{background:var(--mint)}
 
 /* ---------- first screen ---------- */
@@ -62,12 +72,12 @@ a{color:inherit}
 .top{position:relative;z-index:4;height:72px;flex:none;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .brand svg{width:47px;height:40px;overflow:visible;transform-origin:50% 90%;transition:rotate .4s cubic-bezier(.3,1.6,.5,1)}
-.brand:hover svg{rotate:-9deg}
-.brand b{font-family:Sora,"Bricolage Grotesque",sans-serif;font-weight:600;font-size:24px;letter-spacing:.04em;line-height:1;color:var(--cream);transition:color .3s}
-.brand:hover b{color:var(--mint)}
+@media (hover:hover){.brand:hover svg{rotate:-9deg}.brand:hover b{color:var(--mint)}.plushb:hover img{rotate:-4deg;translate:0 -5px}}
+.brand b{font-family:Sora,"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:100%;font-size:24px;letter-spacing:.04em;line-height:1;color:var(--cream);transition:color .3s}
 .signin{display:inline-flex;align-items:center;min-height:44px;font-size:19px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:2px;transition:text-decoration-color .3s,color .3s}
 .signin:hover{text-decoration-color:var(--cheek);color:#fff}
 .wallbox{position:relative;font-size:var(--fs)}
+html:not(.jx-in) .wallbox{visibility:hidden}
 .wall{display:block;font-size:1em;font-stretch:var(--wd,75%);white-space:nowrap;color:var(--cream)}
 .wall .r{display:flex;justify-content:space-between;align-items:baseline;line-height:.86}
 .wall .ln{display:block;position:relative}
@@ -81,21 +91,21 @@ a{color:inherit}
 .at{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline}
 .plushb{flex:none;position:relative;z-index:2;display:block;width:calc(var(--ph)*.969);height:var(--ph);margin:var(--hop) 0 -.035em;padding:0;border:0;background:none;border-radius:28%;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
 .plushb img{width:100%;height:100%;transform-origin:50% 100%;transition:rotate .45s cubic-bezier(.3,1.6,.5,1),translate .45s cubic-bezier(.3,1.6,.5,1)}
-.plushb:hover img{rotate:-4deg;translate:0 -5px}
 .bot{position:absolute;height:auto;max-width:none;z-index:3;pointer-events:none}
 .answer{color:var(--mint)}
 /* the cast sits on the letters either side of the plush */
-.b-grok{width:min(.5em,178px);left:calc(var(--wk,1)*-.08em);bottom:.455em}
-.b-muse{width:min(.6em,178px);left:calc(var(--wk,1)*.46em);bottom:.49em}
-.b-duet{width:min(.52em,178px);left:calc(var(--wk,1)*-.1em);bottom:.44em}
-.b-dots{width:min(.74em,178px);left:calc(var(--wk,1)*.98em);bottom:.385em}
+.b-grok{width:min(.5em,var(--bw));left:calc(var(--wk,1)*-.08em);bottom:.455em}
+.b-muse{width:min(.6em,var(--bw));left:calc(var(--wk,1)*.46em);bottom:.49em}
+.b-duet{width:min(.52em,var(--bw));left:calc(var(--wk,1)*-.1em);bottom:.44em}
+.b-dots{width:min(.74em,var(--bw));left:calc(var(--wk,1)*.98em);bottom:.385em}
 .wallbox>.cta{position:absolute;right:0;left:var(--ctal,auto);bottom:var(--ctab,.17em);height:.66em;min-width:1.05em}
 .band{margin-top:auto;display:grid;grid-template-columns:minmax(0,var(--cx,63%)) minmax(0,1fr);align-items:end;padding:20px 0 24px}
 .deck{margin:0;padding-right:clamp(24px,4vw,64px);max-width:31em;font-size:clamp(18px,1.62vw,26px);line-height:1.26;color:var(--cream)}
 .fine{margin:0;font-size:14px;line-height:1.45;color:#c9d6cb;max-width:33em}
 .fine .who{display:block;margin-bottom:3px;font-size:16px;color:var(--cream)}
 .vn{font-family:Anybody,sans-serif;font-size:.97em;white-space:nowrap}
-.vn.g{font-weight:900;font-stretch:112%}.vn.m{font-weight:300;font-stretch:92%}.vn.u{font-weight:500;font-stretch:70%}.vn.d{font-weight:650;font-stretch:100%}
+@media (min-width:2200px){.deck{font-size:31px}.fine{font-size:16.5px}.fine .who{font-size:19px}}
+.vn.g{font-weight:900;font-stretch:112%}.vn.m{font-weight:300;font-stretch:92%}.vn.u{font-weight:450;font-stretch:70%}.vn.d{font-weight:650;font-stretch:100%}
 
 /* load timeline: the plush drops into the gap and shoves the words */
 @media (prefers-reduced-motion:no-preference){
@@ -126,10 +136,13 @@ a{color:inherit}
 .sp-pick{grid-area:pick;align-self:end;min-width:0;padding-bottom:10px}
 .sp-lead{margin:0 0 4px;font-size:17px;line-height:1.3}
 .sp-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.sp-q{display:flex;align-items:center;width:100%;min-height:44px;padding:3px 0;border:0;border-bottom:1px solid rgba(6,41,43,.45);background:none;color:var(--ink);cursor:pointer;text-align:left;font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(19px,1.55vw,23px);line-height:1.12;-webkit-tap-highlight-color:transparent;transition:padding-left .35s cubic-bezier(.3,1.4,.5,1),font-weight .3s,background-color .3s,color .3s}
-.sp-q:hover{padding-left:14px;background:rgba(246,235,218,.4)}
-.sp-q[aria-pressed="true"]{font-weight:700;padding-left:14px;background:var(--cream)}
-.sp-q[aria-pressed="true"]:hover{padding-left:24px;background:#fff7ea}
+.sp-q{display:flex;align-items:center;width:100%;min-height:44px;padding:5px 0;border:0;border-bottom:1px solid rgba(6,41,43,.45);background:none;color:var(--ink);cursor:pointer;text-align:left;font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(20px,1.9vw,31px);line-height:1.06;-webkit-tap-highlight-color:transparent;transition:padding .35s cubic-bezier(.3,1.4,.5,1),font-weight .3s,background-color .3s,color .3s}
+/* the one that was asked is set in ink, heavier, and takes more of the column */
+.sp-q[aria-pressed="true"]{font-weight:700;padding:.3em 12px .34em 14px;background:var(--ink);color:var(--cream)}
+@media (hover:hover){
+  .sp-q:hover{padding-left:14px;background:rgba(246,235,218,.45)}
+  .sp-q[aria-pressed="true"]:hover{padding-left:24px;background:var(--deep)}
+}
 .sp-you{grid-area:you;display:none;margin:0}
 .sp-block{grid-area:block;position:relative;min-height:0;margin-top:8px;border-top:2px solid var(--ink);overflow:hidden}
 .sp-rows{position:absolute;inset:6px 0 0;display:flex;flex-direction:column;justify-content:flex-end}
@@ -137,7 +150,7 @@ a{color:inherit}
 .sp-strip,.sp-band{position:absolute;left:0;right:0;top:0;bottom:0}
 .sp-strip{background:var(--mint)}
 .sp-poster{position:absolute;left:0;right:0;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);white-space:nowrap}
-.sp-poster .sp-pl{display:block;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-variation-settings:"opsz" 96}
+.sp-poster .sp-pl{display:block;font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-variation-settings:"opsz" 96}
 .sp-band{top:3px;bottom:3px;background:var(--cream);display:flex;align-items:center}
 .sp-band .meta{flex:none;width:124px;padding-left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-family:Anybody,sans-serif;font-weight:700;font-size:14px;line-height:1;white-space:nowrap}
 .sp-band .meta img{width:var(--av,56px);height:auto}
@@ -146,13 +159,13 @@ a{color:inherit}
 .sp-row.k-muse{color:var(--muse)} .sp-row.k-muse .blk{font-weight:300}
 .sp-row.k-grok{color:var(--grok)} .sp-row.k-grok .blk{font-weight:900}
 .sp-row.k-dots{color:var(--dots)} .sp-row.k-dots .blk{font-weight:650}
-.sp-row.k-duet{color:var(--duet)} .sp-row.k-duet .blk{font-weight:500}
+.sp-row.k-duet{color:var(--duet)} .sp-row.k-duet .blk{font-weight:450}
 .sp-foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;font-size:15px;line-height:1.25;color:#0d3a3b}
 .sp-foot p{margin:0}
 .sp-more{display:none}
 
 /* ---------- they argue it out ---------- */
-.argue{position:relative;background:var(--cream);color:var(--ink);height:390vh}
+.argue{position:relative;background:var(--cream);color:var(--ink);height:330vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;padding:22px var(--mx) 26px;display:flex;flex-direction:column;overflow:hidden}
 .a-head{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:19px}
 .a-head p{margin:0}
@@ -160,15 +173,15 @@ a{color:inherit}
 .a-head .sample{font-size:15px;text-align:right;color:#35504f}
 .rows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:10px}
 .row{flex:none;display:flex;align-items:flex-end;min-height:0;height:0}
-.row .meta{flex:none;width:124px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:.3em;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
+.row .meta{flex:none;width:124px;overflow:hidden;transform-origin:0 100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:.3em;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
 .row .meta img{width:var(--av,60px);height:auto}
 .row .blk{flex:1;min-width:0;margin:0;font-family:Anybody,sans-serif;line-height:1;white-space:nowrap}
 .row .fl{display:block}
-.row.k-title .blk,.row.k-done .blk{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-variation-settings:"opsz" 96;line-height:.88;color:var(--ink)}
+.row.k-title .blk,.row.k-done .blk{font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-variation-settings:"opsz" 96;line-height:.88;color:var(--ink)}
 .row.k-muse{color:var(--muse)} .row.k-muse .blk{font-weight:300}
 .row.k-grok{color:var(--grok)} .row.k-grok .blk{font-weight:900}
 .row.k-dots{color:var(--dots)} .row.k-dots .blk{font-weight:650}
-.row.k-duet{color:var(--duet)} .row.k-duet .blk{font-weight:500}
+.row.k-duet{color:var(--duet)} .row.k-duet .blk{font-weight:450}
 .row.k-done{color:var(--ink)}
 .row.k-done .meta{font-family:Newsreader,serif;font-weight:500;font-size:16px;white-space:normal;line-height:1.25;gap:8px}
 
@@ -197,7 +210,7 @@ a{color:inherit}
 .s-grok{color:var(--grok)} .s-grok .tx{font-weight:900}
 .s-muse{color:var(--muse)} .s-muse .tx{font-weight:300}
 .s-dots{color:var(--dots)} .s-dots .tx{font-weight:650}
-.s-duet{color:var(--duet)} .s-duet .tx{font-weight:500}
+.s-duet{color:var(--duet)} .s-duet .tx{font-weight:450}
 .done2{flex:none;height:0;overflow:hidden}
 .done2>div{margin-top:12px;display:flex;align-items:center;gap:16px;background:var(--mint);color:var(--deep);padding:14px 18px}
 .done2 h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 48;font-size:clamp(30px,3vw,46px);line-height:.95}
@@ -257,6 +270,9 @@ a{color:inherit}
 .foot .zs-credit a{transition:opacity .3s}
 .foot .zs-credit a:hover{opacity:.6}
 @media (min-width:761px) and (max-height:800px){
+  :root{--ph:min(23vh,21vw);--hop:10px}
+  .top{height:56px}
+  .hero .band{padding-top:12px}
   .end{--jh:min(28vh,25vw)}
   .end .cta{width:clamp(220px,min(27vw,38vh),420px)}
   .end-row{padding:10px 0 20px}
@@ -308,8 +324,7 @@ a{color:inherit}
   .sp-list{flex:1;display:flex;flex-direction:column}
   .sp-list li{flex:1;display:flex;min-height:44px}
   .sp-q{font-size:clamp(18px,5.5vw,22px);line-height:1.1;padding:2px 0}
-  .sp-q:hover{padding-left:0;background:none}
-  .sp-q[aria-pressed="true"],.sp-q[aria-pressed="true"]:hover{padding-left:10px;background:var(--cream)}
+  .sp-q[aria-pressed="true"]{padding:2px 8px 2px 10px}
   .sp-band .meta{width:50px;padding-left:5px}
   .sp-band .meta img{width:40px}
   .sp-band .meta span{position:absolute;left:54px;top:4px;font-size:11.5px}
@@ -317,11 +332,12 @@ a{color:inherit}
   .sp-foot{font-size:12.5px;padding-top:6px}
   .sp-more{display:inline-flex;align-items:center;flex:none;min-height:44px;font-size:16px;white-space:nowrap}
 
+  .argue{height:285vh}
   .stage{padding:14px var(--mx) 16px}
   .a-head{display:block;font-size:16px;padding-bottom:8px}
   .a-head .sample{text-align:left;font-size:12.5px;margin-top:2px}
   .row{flex-direction:column;align-items:stretch;justify-content:flex-end}
-  .row .meta{width:auto;flex:none;flex-direction:row;align-items:center;gap:8px;height:44px;padding:0;font-size:13px}
+  .row .meta{width:auto;flex:none;flex-direction:row;align-items:center;gap:8px;height:44px;padding:0;font-size:13px;transform-origin:0 50%}
   .row .meta img{width:40px}
   .row .blk{flex:none}
   .row.k-done .meta{font-size:13px;line-height:1.2}
@@ -361,38 +377,42 @@ a{color:inherit}
   .foot{padding-bottom:64px}
 }
 @media (min-width:761px) and (max-height:780px){
-  .sp-q{min-height:36px;font-size:clamp(18px,1.45vw,21px)}
+  .sp-q{min-height:38px;padding:3px 0;font-size:clamp(18px,1.62vw,25px)}
+  .sp-q[aria-pressed="true"]{padding:.2em 12px .24em 14px}
   .sp-lead{font-size:15.5px}
 }
+@media (min-width:761px) and (max-height:780px) and (pointer:coarse){.sp-q{min-height:44px}}
 /* a tablet held upright: the heading takes the full width and the questions move under it */
 @media (min-width:761px) and (max-aspect-ratio:10/11){
   .sp-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"h" "pick" "block" "foot"}
   .sp-h{font-size:min(calc((100vw - 2*var(--mx))/4.2),17vh)}
 }
+/* still (see the script in the head): nothing is pinned, every scene stands complete */
+.jx-still .split,.jx-still .argue,.jx-still .away{height:auto}
+.jx-still .sp-stage,.jx-still .stage,.jx-still .stage2{position:relative}
+.jx-still .sp-stage{height:max(100vh,640px)}
+.jx-still .stage{height:max(170vh,1100px)}
+.jx-still .stage2{height:auto;min-height:max(100vh,560px)}
+.jx-still .day{clip-path:none}
 @media (prefers-reduced-motion:reduce){
-  .split,.argue,.away{height:auto}
-  .sp-stage,.stage,.stage2{position:relative}
-  .stage{height:max(170vh,1100px)}
-  .day{clip-path:none}
   .catch,.catch.on,.sp-pick,.sp-block,.split.pk .sp-pick{transition:none}
 }
-@media (prefers-reduced-motion:reduce) and (max-width:760px){
-  .sp-stage{height:auto;grid-template-rows:auto auto auto auto auto;grid-template-areas:"h" "pick" "you" "block" "foot"}
-  .sp-pick{grid-area:pick;transform:none;visibility:visible}
-  .sp-block{height:66vh}
-  .sp-more{display:none}
-  .stage{height:max(124vh,940px)}
+@media (max-width:760px){
+  .jx-still .sp-stage{height:auto;grid-template-rows:auto auto auto auto auto;grid-template-areas:"h" "pick" "you" "block" "foot"}
+  .jx-still .sp-pick{grid-area:pick;transform:none;visibility:visible}
+  .jx-still .sp-block{height:max(66vh,440px)}
+  .jx-still .sp-more{display:none}
+  .jx-still .stage{height:max(124vh,940px)}
+  .jx-still .w-right{flex:none}
 }
-/* ---------- the studio's "Preview by Ziman Sites" label is fixed bottom left on screens wider than 600px (build.py adds it to every preview):
-   every screen that holds still keeps that corner clear, so the label never sits on a word or a button ---------- */
+/* ---------- the studio's "Preview by Ziman Sites" label (build.py adds it to every preview, fixed bottom left on screens wider than 600px):
+   on this page it is printed once, at the foot of the page under the credit line, as it already is on phones, so it never sits on a word.
+   Delete this block and the label is fixed in the corner again. ---------- */
 @media (min-width:601px){
-  .hero .band{padding-bottom:44px}
-  .split .sp-stage,.argue .stage{padding-bottom:44px}
-  .away .s2g{padding-bottom:46px}
-  .end .foot{padding-bottom:max(40px,var(--fpb,0px))}
+  body{position:relative}
+  body .zs-lic{position:absolute;left:var(--mx);bottom:16px}
+  .end .foot{padding-bottom:58px}
 }
-@media (min-width:601px) and (max-width:760px){.end .foot{--fpb:64px}}
-@media (min-width:761px) and (min-height:801px){.end .foot{--fpb:50px}}
 /* fingers: every text link is at least 44px tall to tap, on tablets too */
 @media (pointer:coarse){
   .hint .lnk{min-height:44px;padding:11px 0;margin:-9px 0}
@@ -529,10 +549,12 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
 /* shared: measuring variable type, one scroll loop, the dock the catch-up panel takes */
 window.JX = (function(){
 'use strict';
-var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, MQ = matchMedia('(max-width:760px)');
+var HTML = document.documentElement, MQ = matchMedia('(max-width:760px)');
+/* still: reduced motion, or a window too short to pin a scene in (the script in the head decides) */
+function still(){ return HTML.classList.contains('jx-still'); }
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function sm(t){t=clamp(t,0,1);return t*t*(3-2*t)}
-var FAM = {A:['Anybody,"Bricolage Grotesque",sans-serif',50,125,'normal'], B:['"Bricolage Grotesque",Impact,sans-serif',75,100,'"opsz" 96']};
+var FAM = {A:['Anybody,"Bricolage Grotesque",sans-serif',50,125,'normal'], B:['"Bricolage Grotesque",Impact,"JX Disp",sans-serif',75,100,'"opsz" 96']};
 var probe = null, cache = {};
 /* width of a line in em at both ends of its width axis (it is linear in between) */
 function meas(text, fam, wt){
@@ -548,7 +570,7 @@ function meas(text, fam, wt){
 function emAt(m, w){ return m[0] + (m[1]-m[0])*(w-m[2])/(m[3]-m[2]); }
 function wdFor(m, em){ return clamp(m[2] + (m[3]-m[2])*(em-m[0])/((m[1]-m[0]) || 1), m[2], m[3]); }
 /* each bot has a weight and a width it likes to speak in */
-var VO = {grok:[900,116], muse:[300,86], dots:[650,100], duet:[500,64]};
+var VO = {grok:[900,116], muse:[300,86], dots:[650,100], duet:[450,64]};
 var NAMES = {grok:'Grok Bot', muse:'Muse', dots:'Dots', duet:'Duet'};
 function split2(t){
   var i, best = -1, bd = 1e9, mid = t.length/2;
@@ -574,7 +596,7 @@ function img(k){ return '<img src="/preview/jinxo-img/' + k + '.webp" width="256
 var fns = [], rz = [], raf = 0, dock = {a:0, to:0, rect:null, mode:'side', subs:[]};
 function frame(){
   raf = 0; var again = false, i;
-  if (dock.a !== dock.to){ dock.a += (dock.to-dock.a)*(RM ? 1 : .2); if (Math.abs(dock.to-dock.a) < .004) dock.a = dock.to; else again = true; }
+  if (dock.a !== dock.to){ dock.a += (dock.to-dock.a)*(still() ? 1 : .2); if (Math.abs(dock.to-dock.a) < .004) dock.a = dock.to; else again = true; }
   for (i = 0; i < fns.length; i++){ try { if (fns[i]()) again = true; } catch (e){ console.error(e); } }
   if (again) kick();
 }
@@ -584,18 +606,34 @@ var rt = 0, lastW = innerWidth, lastH = innerHeight;
 addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
   /* phones fire resize when the address bar slides: only a real change of size rebuilds */
   if (innerWidth === lastW && Math.abs(innerHeight-lastH) < 110 && MQ.matches) return;
-  lastW = innerWidth; lastH = innerHeight;
-  rz.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }, 130); });
-var need = ['300 40px Anybody','900 40px Anybody','650 40px Anybody','500 40px Anybody','700 40px Anybody','800 40px "Bricolage Grotesque"'];
-var readyP = (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){
-  return document.fonts && document.fonts.load ? Promise.all(need.map(function(f){ return document.fonts.load(f); })) : 0;
-}).then(function(){ cache = {}; }, function(){ cache = {}; });
+  lastW = innerWidth; lastH = innerHeight; refit(); }, 130); });
+function refit(){ rz.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
+var need = ['300 40px Anybody','900 40px Anybody','650 40px Anybody','450 40px Anybody','700 40px Anybody','800 40px "Bricolage Grotesque"'];
+function loadAll(again){
+  void getComputedStyle(HTML).fontFamily;
+  if (!(document.fonts && document.fonts.load)) return Promise.resolve();
+  return Promise.all(need.map(function(f){ return document.fonts.load(f).then(function(r){ return r && r.length; }, function(){ return 0; }); })).then(function(got){
+    /* a browser that answered before it had read the font rules is asked once more */
+    if (!again && got.some(function(g){ return !g; })) return new Promise(function(res){ setTimeout(res, 350); }).then(function(){ return loadAll(1); });
+  });
+}
+/* the type is fitted with the real fonts if they are here within 1.2 s, with the device's own if not, and fitted again the moment they land */
+var late = false, fontsP = new Promise(function(res){ if (window.jxcss) res(); else window.jxcssf = res; }).then(loadAll);
+var readyP = Promise.race([fontsP, new Promise(function(res){ setTimeout(function(){ late = true; res(); }, 1200); })]).then(function(){ cache = {}; });
+fontsP.then(function(){ cache = {}; if (late) refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){} });
 function ready(f){ readyP.then(function(){ try { f(); } catch (e){ console.error(e); } kick(); }); }
-function prog(sec){ var r = sec.getBoundingClientRect(), span = r.height - innerHeight; return span <= 0 ? 1 : clamp(-r.top/span,0,1); }
+/* how far a pinned scene has travelled: its own stage is the measure, not the window (a phone's toolbar changes the window) */
+function prog(sec){ var r = sec.getBoundingClientRect(), st = sec.firstElementChild, span = r.height - (st ? st.offsetHeight : innerHeight); return span <= 0 ? 1 : clamp(-r.top/span,0,1); }
+/* a headline set on one line never runs past its box, whatever font the device ended up with */
+function fitW(el){ if (!el) return; el.style.fontSize = ''; var w = el.scrollWidth, c = el.clientWidth; if (c > 0 && w > c + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize)*c/w - .05).toFixed(2) + 'px'; }
 function setDock(rect, mode){ dock.rect = rect || dock.rect; dock.mode = mode || dock.mode; dock.to = rect ? 1 : 0;
   dock.subs.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
-return {RM:RM, MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
-  onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock};
+var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
+  onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit};
+Object.defineProperty(api, 'RM', {get:still});
+function heads(){ [].forEach.call(document.querySelectorAll('.sp-h,.s2g>h2,.end-h'), fitW); }
+ready(heads); rz.push(heads);
+return api;
 })();
 </script>
 
@@ -608,6 +646,8 @@ var hero = document.getElementById('top'), band = hero.querySelector('.band'), c
 var T = {a:'Your AIs', b:'can’t talk', c:'to each', d:'other.', e:'Here they can.'}, KEYS = ['a','b','c','d','e'];
 function fit(){
   var mob = J.MQ.matches, W = wall.clientWidth*.992, M = {}, each = J.meas('each','B',800), lo = 75, hi = 100, w, i, top = box.getBoundingClientRect().top + scrollY, vh = innerHeight, budget;
+  var root = document.documentElement, over, ph;
+  root.style.removeProperty('--ph'); top = box.getBoundingClientRect().top + scrollY;
   KEYS.forEach(function(k){ M[k] = J.meas(T[k],'B',800); });
   function apply(w){
     wall.style.setProperty('--wd', w.toFixed(1) + '%'); wall.style.setProperty('--wk', (J.emAt(each,w)/each[0]).toFixed(3));
@@ -618,7 +658,9 @@ function fit(){
   if (mob) box.style.removeProperty('--fs');
   budget = mob ? vh - top - 92 : vh - top - band.offsetHeight - 4;
   if (apply(lo) > budget){
-    if (apply(hi) >= budget) w = hi;
+    if ((over = apply(hi) - budget) >= 0){ w = hi;
+      /* the wall is as narrow as it goes: the plush gives up the rest of the height */
+      ph = plush.offsetHeight; if (!mob && over > 0 && ph - over > 96){ root.style.setProperty('--ph', (ph - over - 1).toFixed(1) + 'px'); } }
     else { for (i = 0; i < 7; i++){ w = (lo+hi)/2; if (apply(w) > budget) lo = w; else hi = w; } w = hi; }
     apply(w);
   }
@@ -630,7 +672,7 @@ function fit(){
   box.style.setProperty('--ctab', Math.round(box.offsetHeight - le.offsetTop - bl.offsetTop) + 'px');
   hero.style.setProperty('--cx', Math.round(ld.offsetLeft + fs*.08) + 'px');
 }
-J.ready(fit); J.onResize(fit);
+J.ready(function(){ fit(); document.documentElement.classList.add('jx-in'); }); J.onResize(fit);
 var busy = false;
 plush.addEventListener('click', function(){
   if (busy || !plush.animate) return; busy = true;
@@ -670,7 +712,7 @@ var P = [
  {q:'Get me ready for my job interview on Friday.', a:[['muse','I’ll research the company.'],['grok','I’ll play the tough interviewer.'],['duet','I’ll polish your answers.'],['dots','We’ll pick your outfit!']]},
  {q:'Plan dinners for my family this week. Two kids, one vegetarian.', a:[['grok','I’ll do the shopping list.'],['dots','We’ll plan the meals!'],['muse','I’ll find recipes the kids will eat.'],['duet','I’ll keep it under $150.']]}
 ];
-var MAXW = {grok:125, dots:118, muse:110, duet:98}, LH = .86, cur = 0, box = null, eased = -1, floor = 0, playT = 0, playFrom = 0, picked = false, userOpen = false, openP = 0, built = false;
+var MAXW = {grok:125, dots:118, muse:110, duet:78}, LH = .86, cur = 0, box = null, eased = -1, floor = 0, playT = 0, playFrom = 0, picked = false, userOpen = false, openP = 0, built = false;
 
 /* the question as a poster: break it into the lines that best fill W x H, every line edge to edge */
 function typeset(q, W, H){
@@ -799,32 +841,47 @@ J.dock.subs.push(function(){ if (built){ var r = sec.getBoundingClientRect(); if
 (function(){
 'use strict';
 var J = window.JX, sec = document.getElementById('argue'), rowsEl = document.getElementById('rows'); if (!J || !sec || !rowsEl) return;
-var T = [.05,.2,.38,.55,.72,.93], MINFS = 28, rowEls = [], cur = -1;
+var T = [.03,.18,.37,.56,.74,.94], MINFS = 28, rowEls = [], cur = -1;
+/* upright windows: a voice is never squeezed thinner than this to fill its row. Its lines break into more rows instead, so Muse stays thin and wide-set and Grok Bot stays wide and black */
+var UPW = {grok:[96,110], muse:[72,84], dots:[86,98], duet:[60,66]};
 /* reduced motion: nothing is pinned, so the whole argument stands as one tall poster */
 var STILL = [.42,.62,.86,.8,.62,1.5];
 var AR = [
- {k:'title', d:['They argue','it out.'], m:['They argue','it out.'], w:[[0,1],[T[0],1],[T[1],.3],[T[2],.2],[T[3],.16],[T[4],.14],[T[5],.2]]},
- {k:'muse', d:['Name idea:','Golden Hour Bakery.'], m:['Name idea:','Golden Hour Bakery.'], w:[[T[0],0],[T[1],1],[T[2],.5],[T[3],.36],[T[4],.24],[T[5],0]], wm:[[T[0],0],[T[1],1],[T[2],.5],[T[3],.3],[T[4],0]]},
- {k:'grok', d:['Sounds like a','candle shop.'], m:['Sounds like a','candle shop.'], w:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.36],[T[5],0]], wm:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.3],[T[5],0]]},
- {k:'dots', d:['We like','Crumb Club!'], m:['We like','Crumb Club!'], w:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.5]], wm:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.2]]},
- {k:'muse', d:['Crumb Club is cute.','I’m not crying.'], m:['Crumb Club is cute.','I’m not crying.'], w:[[T[3],0],[T[4],1],[T[5],.6]], wm:[[T[3],0],[T[4],1],[T[5],.2]]},
- {k:'done', d:['Crumb Club'], m:['Crumb','Club'], w:[[T[4],0],[T[5],1.75]]}
+ /* the scene never arrives empty: Muse's first line is already under the title when the stage pins */
+ {k:'title', d:['They argue','it out.'], m:[['They argue','it out.']], w:[[0,1],[T[0],1],[T[1],.3],[T[2],.2],[T[3],.16],[T[4],.14],[T[5],.2]]},
+ {k:'muse', d:['Name idea:','Golden Hour Bakery.'], m:[['Name idea:','Golden Hour Bakery.'],['Name idea:','Golden Hour','Bakery.'],['Name idea:','Golden','Hour','Bakery.']], w:[[T[0],.62],[T[1],1],[T[2],.5],[T[3],.36],[T[4],.24],[T[5],0]], wm:[[T[0],1.4],[T[1],1.6],[T[2],.5],[T[3],.3],[T[4],0]]},
+ {k:'grok', d:['Sounds like a','candle shop.'], m:[['Sounds like a','candle shop.'],['Sounds like','a candle','shop.'],['Sounds','like a','candle','shop.']], w:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.36],[T[5],0]], wm:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.3],[T[5],0]]},
+ {k:'dots', d:['We like','Crumb Club!'], m:[['We like','Crumb Club!'],['We like','Crumb','Club!']], w:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.5]], wm:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.2]]},
+ {k:'muse', d:['Crumb Club is cute.','I’m not crying.'], m:[['Crumb Club is cute.','I’m not crying.'],['Crumb Club','is cute.','I’m not crying.'],['Crumb Club','is cute.','I’m not','crying.']], w:[[T[3],0],[T[4],1],[T[5],.6]], wm:[[T[3],0],[T[4],1],[T[5],.2]]},
+ {k:'done', d:['Crumb Club'], m:[['Crumb','Club']], w:[[T[4],0],[T[5],1.75]]}
 ];
 var TICK = '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#f6ebda" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 /* an upright window (a phone, a tablet held tall) gets the stacked ending: Crumb over Club */
 function tall(){ return J.MQ.matches || innerHeight > innerWidth*1.1; }
+/* upright: of the ways a speech can be broken, take the one that best fills the height it has when it holds the floor, set in its own width */
+function breaks(r, i, W, H){
+  if (r.m.length === 1) return r.m[0];
+  var kf = r.wm || r.w, pk = kf[0], sum = 0, best = null, wt = J.VO[r.k][0], pref = UPW[r.k][1], hT;
+  kf.forEach(function(k){ if (k[1] > pk[1]) pk = k; });
+  AR.forEach(function(o){ sum += wAt(o.wm || o.w, pk[0]); });
+  hT = Math.max(60, H*pk[1]/sum - 46);
+  r.m.forEach(function(c){ var fs = Infinity, fill; c.forEach(function(t){ fs = Math.min(fs, W/J.emAt(J.meas(t,'A',wt), pref)); });
+    fill = Math.min(1, c.length*fs/hT) - c.length*.012; if (!best || fill > best.f + .02) best = {f:fill, c:c}; });
+  return best.c;
+}
 function build(){
-  var mob = J.MQ.matches, up = tall(); rowsEl.textContent = ''; rowEls = [];
-  AR.forEach(function(r){
+  var mob = J.MQ.matches, up = tall(), Wup = rowsEl.clientWidth - (mob ? 0 : 124), Hup = rowsEl.clientHeight - 10; rowsEl.textContent = ''; rowEls = [];
+  AR.forEach(function(r, ri){
     var row = document.createElement('div'), B = r.k === 'title' || r.k === 'done', meta = '', tag = r.k === 'title' ? 'h2' : 'p';
     row.className = 'row k-' + r.k;
     if (r.k === 'done') meta = '<div class="meta" data-uick-crop>' + TICK + '<span>Done. A spot on Maple Street. Permit list ready. Breakfast menu, 12 items.</span></div>';
     else if (r.k !== 'title') meta = '<div class="meta" data-uick-crop>' + J.img(r.k) + '<span>' + J.NAMES[r.k] + '</span></div>';
-    row.innerHTML = meta + '<' + tag + ' class="blk">' + (up ? r.m : r.d).map(function(t){ return '<span class="fl">' + t + '</span>'; }).join(' ') + '</' + tag + '>';
+    row.innerHTML = meta + '<' + tag + ' class="blk">' + (up ? breaks(r, ri, Wup, Hup) : r.d).map(function(t){ return '<span class="fl">' + t + '</span>'; }).join(' ') + '</' + tag + '>';
     rowsEl.appendChild(row);
-    var lines = [].slice.call(row.querySelectorAll('.fl'));
-    rowEls.push({r:r, B:B, el:row, blk:row.querySelector('.blk'), meta:row.querySelector('.meta'), img:row.querySelector('.meta img'), lines:lines,
-      M:lines.map(function(l){ return J.meas(l.textContent, B ? 'B' : 'A', B ? 800 : J.VO[r.k][0]); })});
+    var lines = [].slice.call(row.querySelectorAll('.fl')), M = lines.map(function(l){ return J.meas(l.textContent, B ? 'B' : 'A', B ? 800 : J.VO[r.k][0]); });
+    /* E: each line's width in em at the narrowest setting it may take */
+    rowEls.push({r:r, B:B, el:row, blk:row.querySelector('.blk'), meta:row.querySelector('.meta'), img:row.querySelector('.meta img'), lines:lines, M:M,
+      E:M.map(function(m){ return up && !B ? J.emAt(m, UPW[r.k][0]) : m[0]; })});
   });
 }
 function wAt(kf, p){
@@ -835,11 +892,13 @@ function wAt(kf, p){
 function layout(p){
   var mob = J.MQ.matches, up = tall(), rr = rowsEl.getBoundingClientRect(), Wall = rowsEl.clientWidth, H = rowsEl.clientHeight - 10, d = J.dock, sum = 0, g = [], hs = [], caps = [], fl = [], pass, extra, free, need, give, y;
   var res = (d.a > 0 && d.rect && d.mode === 'bottom') ? d.a*J.clamp(rr.bottom - d.rect.top + 10, 0, H*.6) : 0;
+  /* upright: Muse already has the floor when the stage pins, so the scroll starts at the first interruption */
+  if (up) p = .13 + .87*p;
   H -= res; if (res || rowsEl.style.paddingBottom){ rowsEl.style.paddingBottom = res ? res.toFixed(1) + 'px' : ''; rr = {bottom:rr.bottom - res, right:rr.right}; }
   rowEls.forEach(function(o, i){ g[i] = J.RM ? STILL[i] : wAt(up && o.r.wm ? o.r.wm : o.r.w, p); sum += g[i]; });
   rowEls.forEach(function(o, i){
     var isT = o.r.k === 'title', isD = o.r.k === 'done', W = Wall - ((isT || mob) ? 0 : 124), fm = Infinity, lh = o.B ? .88 : 1, mh = (!isT && mob) ? 44 : 0, pad = mob ? 2 : 6;
-    o.M.forEach(function(m){ fm = Math.min(fm, W/m[0]); });
+    o.E.forEach(function(e){ fm = Math.min(fm, W/e); });
     hs[i] = H*g[i]/sum; caps[i] = o.lines.length*lh*fm + mh + pad;
     /* nobody who is still in the frame is set smaller than 28px */
     fl[i] = Math.min(caps[i], (o.lines.length*lh*MINFS + mh + pad)*J.clamp(g[i]/.12, 0, 1));
@@ -861,14 +920,15 @@ function layout(p){
     /* the catch-up panel takes its corner: lines beside it give way */
     if (d.a > 0 && d.rect && d.mode === 'side' && top < d.rect.bottom && y > d.rect.top - 6){ cut = rr.right - d.rect.left + 18; if (cut > 0 && cut < W*.6) W -= d.a*cut; }
     y = top;
-    var fsmax = Infinity; o.M.forEach(function(m){ fsmax = Math.min(fsmax, W/m[0]); });
+    var fsmax = Infinity; o.E.forEach(function(e){ fsmax = Math.min(fsmax, W/e); });
     var fs = Math.max(0, Math.min((h - metaH - (mob ? 2 : 6))/(n*lh), fsmax));
     o.el.style.height = h.toFixed(2) + 'px';
     o.el.style.visibility = g[i] < .012 ? 'hidden' : 'visible';
     o.blk.style.fontSize = fs.toFixed(2) + 'px';
     o.lines.forEach(function(l, j){ l.style.fontStretch = J.wdFor(o.M[j], W*.992/Math.max(fs,1)).toFixed(1) + '%'; });
     if (o.img && !mob) o.img.style.width = J.clamp(h*.5, 40, 104).toFixed(1) + 'px';
-    if (o.meta){ o.meta.style.opacity = mo.toFixed(3); o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; }
+    /* a squashed line's face and name are squashed with it, never faded */
+    if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; }
   }
 }
 var built = false;
@@ -880,7 +940,7 @@ J.onFrame(function(){
 });
 function rebuild(){ build(); built = true; cur = -1; }
 J.ready(rebuild); J.onResize(rebuild);
-window.__jxArgue = function(p){ layout(p); return rowEls.map(function(o){ return [o.r.k, parseFloat(o.blk.style.fontSize), o.el.style.visibility, o.lines.map(function(l){ return l.style.fontStretch; }).join('/')]; }); };
+if (location.hash === '#jxtest') window.__jxArgue = function(p){ layout(p); return rowEls.map(function(o){ return [o.r.k, parseFloat(o.blk.style.fontSize), o.el.style.visibility, o.lines.map(function(l){ return l.style.fontStretch; }).join('/')]; }); };
 })();
 </script>
 
@@ -1049,7 +1109,7 @@ J.onFrame(function(){
   return false;
 });
 J.onResize(function(){ if (wantOpen){ var b; measure(); b = choose(); if (open) dockIt(b.i); else shape(cands()[b.i]); } });
-window.__jx = {leave:leave, back:back, say:say, close:closeCatch, choose:function(){ measure(); return choose(); }};
+if (location.hash === '#jxtest') window.__jx = {leave:leave, back:back, say:say, close:closeCatch, choose:function(){ measure(); return choose(); }};
 })();
 </script>
 </body>

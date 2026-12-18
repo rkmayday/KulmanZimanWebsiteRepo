@@ -62,7 +62,7 @@ function fit(){
 }
 var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fit, 140); });
 if (document.fonts && document.fonts.load) document.fonts.load('800 40px "Bricolage Grotesque"').then(fit, fit);
-fit(); addEventListener('load', fit);
+fit(); addEventListener('load', fit); addEventListener('jx:fonts', fit);
 if (RM) return;
 /* the one motion: the room goes from midday to night as it passes */
 var loaded = false, raf = 0, last = -1;
