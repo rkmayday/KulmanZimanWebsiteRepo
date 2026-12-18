@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Share card for the Jinxo concept page. Render to static/preview/jinxo-img/og.jpg (1200x630):
-     node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('file://'+process.cwd()+'/clients/jinxo/og-card.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);await p.screenshot({path:'static/preview/jinxo-img/og.jpg',type:'jpeg',quality:86});await b.close()})()"
-     (run from the repo root; the type is the page's own first screen, composed for 1200x630) -->
+     node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('file://'+process.cwd()+'/clients/jinxo/og-card.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);await p.screenshot({path:'/tmp/jinxo-og.png'});await b.close()})()"
+     python3 -c "from PIL import Image;Image.open('/tmp/jinxo-og.png').convert('RGB').save('static/preview/jinxo-img/og.jpg','JPEG',quality=70,optimize=True,progressive=True,subsampling=2)"
+     (about 62 KB: the page and its pictures have a 540 KB budget; run from the repo root; the type is the page's own first screen, composed for 1200x630) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">

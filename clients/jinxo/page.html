@@ -18,6 +18,8 @@ function m(){var W=w.innerWidth,h=Math.min(w.innerHeight,d.clientHeight||w.inner
   if(ph&&W===lw)return;lw=W;
   c.toggle('jx-still',rm.matches||h<(ph?600:560));c.toggle('jx-lo',h<620);c.toggle('jx-mid',h<690)}
 m();w.addEventListener('resize',m);
+/* the width axis as a registered number: where a browser has this, a change of width glides through it (html.jx-reg); where it has not, font-stretch does the same job */
+try{if(w.CSS&&CSS.registerProperty){CSS.registerProperty({name:'--jw',syntax:'<number>',inherits:false,initialValue:'100'});d.classList.add('jx-reg')}}catch(e){}
 function f(){w.jxcss=1;if(w.jxcssf)w.jxcssf()}w.jxfont=f;
 setTimeout(function(){d.classList.add('jx-in')},2500)})(document.documentElement,window);
 </script>
@@ -70,6 +72,9 @@ a{color:inherit}
 .cta .ar svg{position:absolute;right:0;top:0;width:.42em;height:.6em;display:block}
 @media (hover:hover) and (pointer:fine){.cta:hover{background:#fff3df}.cta:hover .k1{font-stretch:75%}}
 .cta:focus-visible .k1{font-stretch:75%}
+.jx-reg .cta b{font-variation-settings:"opsz" 96,"wdth" var(--jw);transition:--jw .45s cubic-bezier(.3,1.4,.5,1)}
+@media (hover:hover) and (pointer:fine){.jx-reg .cta:hover .k1{--jw:75}}
+.jx-reg .cta:focus-visible .k1{--jw:75}
 .cta:active{background:var(--mint)}
 
 /* ---------- first screen ---------- */
@@ -183,7 +188,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .a-head .sample{font-size:15px;text-align:right;color:#35504f}
 .rows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:10px}
 .row{flex:none;display:flex;align-items:flex-end;min-height:0;height:0}
-.row .meta{flex:none;width:124px;overflow:hidden;transform-origin:0 100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:.3em;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
+.row .meta{flex:none;width:124px;overflow:hidden;transform-origin:0 100%;transition:transform .3s cubic-bezier(.3,1.15,.5,1);display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:.3em;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
 .row .meta img{width:var(--av,60px);height:auto}
 .row .blk{flex:1;min-width:0;margin:0;font-family:Anybody,sans-serif;line-height:1;white-space:nowrap}
 .row .fl{display:block}
@@ -197,8 +202,10 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 
 /* ---------- they keep going while you're away ---------- */
 .away{position:relative;height:300vh;background:var(--deep)}
-.stage2{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep);color:var(--cream)}
-.s2g{padding:30px var(--mx) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:auto minmax(0,1fr);gap:18px clamp(24px,5vw,80px)}
+/* this stage is as tall as the screen is with a phone's toolbar tucked away (lvh), so the night and the cream morning reach the very bottom;
+   everything in it stays inside the height the screen has with the toolbar showing (svh). The other pinned stages are the colour of their own section, so nothing shows under them */
+.stage2{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--deep);color:var(--cream)}
+.s2g{padding:30px var(--mx) 28px;padding-bottom:calc(28px + 100lvh - 100svh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:auto minmax(0,1fr);gap:18px clamp(24px,5vw,80px)}
 .day{position:absolute;inset:0;background:var(--cream);color:var(--ink);clip-path:inset(var(--hz,100%) 0 0 0)}
 .w-left{display:flex;flex-direction:column;min-height:0}
 .s2g>h2{grid-column:1/-1;font-size:min(6.6vw,13vh);line-height:.9;white-space:nowrap}
@@ -208,12 +215,14 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .clock .ap{font-size:.32em}
 .hint{margin:10px 0 0;font-size:18px;max-width:30em}
 .hint .lnk{display:inline-block;min-height:28px}
+.day .sim{outline:3px solid transparent;outline-offset:3px;transition:text-decoration-color .3s,color .3s,outline-color .25s}
+.day .sim.fk{outline-color:var(--deep)}
 .hint .smp{display:block;margin-top:8px;font-size:14px}
 .w-right{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
 .pile{display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
 .strip{flex:none;overflow:hidden}
-.strip>div{margin-top:5px;background:var(--cream);display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:center;padding:6px 12px 7px 8px}
-.strip img{width:44px;height:44px}
+.strip>div{margin-top:5px;background:var(--cream);display:grid;grid-template-columns:var(--sav,44px) minmax(0,1fr);column-gap:10px;align-items:center;padding:6px 12px 7px 8px;transform-origin:0 0}
+.strip img{width:var(--sav,44px);height:var(--sav,44px)}
 .strip b{display:block;margin-bottom:2px;font-family:Anybody,sans-serif;font-weight:700;font-size:12px;line-height:1.1}
 .strip .tx{display:block;font-family:Anybody,sans-serif;line-height:1;white-space:nowrap}
 .strip .fl{display:block}
@@ -222,7 +231,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .s-dots{color:var(--dots)} .s-dots .tx{font-weight:650}
 .s-duet{color:var(--duet)} .s-duet .tx{font-weight:450}
 .done2{flex:none;height:0;overflow:hidden}
-.done2>div{margin-top:12px;display:flex;align-items:center;gap:16px;background:var(--mint);color:var(--deep);padding:14px 18px}
+.done2>div{margin-top:12px;display:flex;align-items:center;gap:16px;background:var(--mint);color:var(--deep);padding:14px 18px;transform-origin:0 0}
 .done2 h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 48;font-size:clamp(30px,3vw,46px);line-height:.95}
 .done2 p{margin:4px 0 0;font-size:17px;line-height:1.3}
 .plush2{position:absolute;left:1.02em;bottom:.69em;width:.72em;max-width:230px;height:auto}
@@ -240,17 +249,36 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .catch .x path{stroke:var(--cream);transition:stroke .3s}
 .catch .x:active path{stroke:var(--deep)}
 .catch p{margin:4px 0 8px;font-size:16px;line-height:1.3}
-.catch.mini #catchl,.catch.bar #catchl{display:none}
-.catch.bar{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;column-gap:18px;align-items:center;padding:7px 12px 7px 18px}
+.catch.mini #catchl,.catch.bar #catchl,.catch .c-last{display:none}
+.catch.mini .c-last,.catch.bar .c-last{display:block}
+/* the small shape: the heading and the sentence beside the close button, then the latest line, then the link */
+.catch.mini{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:8px;padding:10px 12px 8px}
+.catch.mini header{display:contents}
+.catch.mini h3{grid-column:1;grid-row:1;font-size:23px;margin:2px 0 0}
+.catch.mini .x{grid-column:2;grid-row:1/3;margin:-4px -6px 0 0;align-self:start}
+.catch.mini #catchsub{grid-column:1;grid-row:2;margin:3px 0 0;font-size:14.5px;line-height:1.25}
+.catch.mini .c-last{grid-column:1/3;grid-row:3;margin-top:2px}
+.catch.mini .c-foot{grid-column:1/3;grid-row:4;margin-top:4px}
+/* the bar, for the narrow room under a headline: the heading over the sentence on the left, the latest line over the link on the right */
+.catch.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) 44px;grid-template-rows:auto auto auto;column-gap:16px;align-items:start;padding:8px 8px 8px 16px}
 .catch.low{bottom:8px}
-.catch.bar .lnk{min-height:28px}
 .catch.bar header{display:contents}
-.catch.bar h3{grid-column:1;grid-row:1/3;white-space:normal;width:4.6em;margin:0}
-.catch.bar .x{grid-column:3;grid-row:1/3;margin:0}
-.catch.bar #catchsub{grid-column:2;grid-row:1;margin:0 0 1px}
-.catch.bar .c-foot{grid-column:2;grid-row:2;margin:0}
+.catch.bar h3{grid-column:1;grid-row:1;font-size:24px;margin:1px 0 0}
+.catch.bar .x{grid-column:3;grid-row:1/4;margin:-2px 0 0}
+.catch.bar #catchsub{grid-column:1;grid-row:2/4;margin:3px 0 0;font-size:14.5px;line-height:1.24}
+.catch.bar .c-last{grid-column:2;grid-row:1/3}
+.catch.bar .c-last .strip>div{margin-top:0}
+.catch.bar .c-foot{grid-column:2;grid-row:3;flex-wrap:nowrap;align-items:center;gap:12px;margin:4px 0 0}
+.catch.bar .c-foot .lnk{flex:none;min-height:28px;font-size:15.5px}
+.catch.bar .c-foot small{font-size:12px;line-height:1.22}
+/* the narrow bars, for the gap beside the first screen's paragraph: the note goes under the link instead of beside it */
+.catch.bar.nar h3{font-size:20px;margin-top:2px}
+.catch.bar.nar .c-foot{flex-wrap:wrap;gap:0 12px}
 .catch .strip>div{grid-template-columns:40px minmax(0,1fr);column-gap:8px;padding:5px 10px 6px 6px}
 .catch .strip img{width:40px;height:40px}
+.catch .c-last .strip>div{grid-template-columns:30px minmax(0,1fr);padding:3px 8px 4px 6px;margin-top:4px}
+.catch .c-last .strip img{width:30px;height:30px}
+.catch .c-last .strip b{font-size:11.5px;margin-bottom:1px}
 .catch .c-foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin-top:10px}
 .catch .lnk{font-size:16px;display:inline-flex;align-items:center;min-height:32px}
 .catch small{font-size:12.5px;line-height:1.3;color:#c9d6cb}
@@ -274,6 +302,19 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .foot-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 48px}
 .foot .say{margin:0 0 8px;font-size:26px;line-height:1.15;font-style:italic}
 .foot p{margin:0 0 5px;max-width:46em}
+/* the line above is true: here they carry on, one line from the sample chats every few seconds, each one squashing the last one out */
+.foot-cols{position:relative}
+.foot-live{position:relative;height:50px;margin:0 0 10px}
+.foot-live .strip{position:absolute;left:0;bottom:0;max-width:100%;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.15,.4,1)}
+.foot-live .strip>div{margin-top:0;grid-template-columns:30px minmax(0,1fr);column-gap:8px;padding:4px 12px 5px 6px}
+.foot-live .strip img{width:30px;height:30px}
+.foot-live .strip.in{transform:scaleY(0)}
+.foot-live .strip.out{transform:scaleY(0);transform-origin:50% 0}
+@media (min-width:1001px){
+  .foot-live{position:absolute;right:0;bottom:0;width:calc((100% - 48px)*.4);margin:0}
+  .foot-live .strip{left:auto;right:0}
+}
+@media (prefers-reduced-motion:reduce){.foot-live .strip{transition:none}}
 .foot nav{display:flex;flex-wrap:wrap;gap:2px 22px;justify-content:flex-end;align-content:flex-start;font-size:17px}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .foot a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s}
@@ -356,7 +397,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
   .row .blk{flex:none}
   .row.k-done .meta{font-size:13px;line-height:1.2}
   .row .tick{width:40px;height:40px}.row .tick svg{width:20px;height:20px}
-  .s2g{display:flex;flex-direction:column;gap:10px;padding:16px var(--mx) 14px}
+  .s2g{display:flex;flex-direction:column;gap:10px;padding:16px var(--mx) 14px;padding-bottom:calc(14px + 100lvh - 100svh)}
   .w-left{flex:none}
   .s2g>h2{font-size:min(15.4vw,60px);white-space:normal}
   .w-left .ask{font-size:14.5px;line-height:1.25}
@@ -366,9 +407,8 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
   .hint .lnk{min-height:44px;padding:11px 0;margin:-9px 0}
   .catch .lnk{min-height:44px}
   .w-right{flex:1;border-top:2px solid var(--sage)}
-  .strip>div{grid-template-columns:40px minmax(0,1fr);column-gap:8px;padding:5px 8px 6px 5px;margin-top:4px}
-  .strip img{width:40px;height:40px}
-  .done2>div{padding:9px 12px;gap:10px;margin-top:8px}
+  .strip>div{column-gap:8px;padding:5px 8px 6px 5px;margin-top:4px}
+  .done2>div{padding:9px 12px;gap:10px}
   .done2 p{font-size:14px}
   .done2 .tick{width:40px;height:40px;flex:none}.done2 .tick svg{width:20px;height:20px}
   .hint .smp{font-size:12px;margin-top:3px}
@@ -377,6 +417,9 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
   .catch.tr{top:12px;bottom:auto;--off:calc(-100% - 30px)}
   .catch h3{font-size:27px}
   .catch p{font-size:15px}
+  .catch.mini .c-foot{flex-wrap:nowrap;align-items:center;margin-top:0}
+  .catch.mini .c-foot small{text-align:right}
+  .catch.mini .c-foot .lnk{flex:none}
   /* the plush stands on the two ascenders, one foot on the k of Ask and one on the h of them: on the letters, never in front of one */
   .end{--jh:min(52vw,30vh);--efs:calc((100vw - 2*var(--mx))/3.14);--jl:.5em}
   .s-n .jump{display:none}.s-m .jump{display:block;bottom:calc(.775em - var(--jh)*.02)}
@@ -390,6 +433,19 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
   .foot nav{justify-content:flex-start}
   .foot .say{font-size:22px}
   .foot{padding-bottom:64px}
+}
+@media (max-width:760px) and (max-height:700px){
+  .s2g{gap:7px;padding-top:12px}
+  .s2g>h2{font-size:min(11.4vw,44px)}
+  .w-left .ask{font-size:13.5px;line-height:1.2}
+  .w-left .ask i{font-size:18px;margin:.1em 0}
+  .clock{margin-top:3px;font-size:min(20vw,9.4vh)}
+  .hint{font-size:13px;line-height:1.2}
+  .hint .smp{font-size:11.5px;margin-top:1px}
+  .done2 h3{font-size:25px}
+  .done2 p{font-size:13px;margin-top:2px;line-height:1.22}
+  .done2>div{padding:7px 10px}
+  .done2 .tick{width:34px;height:34px}.done2 .tick svg{width:18px;height:18px}
 }
 @media (min-width:761px) and (max-height:780px){
   .sp-q{min-height:38px;padding:3px 0;font-size:clamp(18px,1.62vw,25px)}
@@ -408,6 +464,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .jx-still .sp-stage{height:max(100vh,640px)}
 .jx-still .stage{height:max(170vh,1100px)}
 .jx-still .stage2{height:auto;min-height:max(100vh,560px);grid-template-rows:auto auto}
+.jx-still .s2g{padding-bottom:28px}
 .jx-still .w-right,.jx-still .pile{min-height:auto}
 .jx-still .day{clip-path:none}
 @media (prefers-reduced-motion:reduce){
@@ -420,6 +477,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
   .jx-still .sp-more{display:none}
   .jx-still .stage{height:max(124vh,940px)}
   .jx-still .w-right{flex:none}
+  .jx-still .s2g{padding-bottom:14px}
 }
 /* ---------- the studio's "Preview by Ziman Sites" label (build.py adds it to every preview, fixed bottom left on screens wider than 600px):
    on this page it is printed once, at the foot of the page under the credit line, as it already is on phones, so it never sits on a word.
@@ -432,7 +490,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 /* fingers: every text link is at least 44px tall to tap, on tablets too */
 @media (pointer:coarse){
   .hint .lnk{min-height:44px;padding:11px 0;margin:-9px 0}
-  .catch .lnk,.catch.bar .lnk{min-height:44px}
+  .catch .lnk,.catch.bar .lnk,.catch.bar .c-foot .lnk{min-height:44px}
   .foot .zs-credit a{display:inline-block;padding:15px 2px;margin:-15px -2px}
   .mt .mt-lnk,.pl .pl-lnk{display:inline-block;padding:13px 0;margin:-9px 0}
 }
@@ -456,6 +514,7 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
   <symbol id="arh" viewBox="0 0 14 20"><path d="M2.4 2.4 11 10l-8.6 7.6" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
 </svg>
 
+<main>
 <section class="hero" id="top">
   <header class="top">
     <a class="brand" href="https://getjinxo.com/" aria-label="Jinxo"><svg aria-hidden="true"><use href="#jx"/></svg><b>Jinxo</b></a>
@@ -470,7 +529,7 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
     <a class="cta" id="cta1" href="https://getjinxo.com/" aria-label="Create account"><span class="ci"><b class="k1">Create</b><b class="k2">account</b><span class="ar" aria-hidden="true"><svg><use href="#arh"/></svg></span></span></a>
   </div>
   <div class="band">
-    <p class="deck">A free group chat for you and your AI bots. Ask once. They split up the work, argue it out and ask you before anything big.</p>
+    <p class="deck" data-hl="w">A free group chat for you and your AI bots. Ask once. They split up the work, argue it out and ask you before anything big.</p>
     <p class="fine"><span class="who">On the letters: <span class="vn g">Grok Bot</span>, <span class="vn m">Muse</span>, <span class="vn u">Duet</span> and <span class="vn d">Dots</span>.</span>All bot names and characters belong to their owners. Jinxo is not affiliated with them.</p>
   </div>
 </section>
@@ -529,7 +588,7 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
 
 <section class="end" id="end">
   <div class="end-in">
-    <h2 class="disp end-h" aria-label="Ask them anything."><span class="fl">As<span class="seat s-m">k<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="465" alt="" loading="lazy"></span> them</span> <span class="fl">a<span class="seat s-n">n<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="The Jinxo plush, gold stars for eyes, arms thrown up, sitting on the headline" loading="lazy"></span>ything.</span></h2>
+    <h2 class="disp end-h" aria-label="Ask them anything."><span class="fl">As<span class="seat s-m">k<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="465" alt="" loading="lazy"></span> them</span> <span class="fl">a<span class="seat s-n">n<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="465" alt="The Jinxo plush, gold stars for eyes, arms thrown up, sitting on the headline" loading="lazy"></span>ything.</span></h2>
     <div class="end-row">
       <a class="cta" href="https://getjinxo.com/" aria-label="Create account"><span class="ci"><b class="k1">Create</b><b class="k2">account</b><span class="ar" aria-hidden="true"><svg><use href="#arh"/></svg></span></span></a>
       <p class="caps">Make your free account with your email, or with Google in one tap. Add your bots. <b>Ask once.</b></p>
@@ -540,6 +599,7 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
       <div class="foot-cols">
         <div>
           <p class="say">That’s the page. The bots are still talking.</p>
+          <div class="foot-live" id="footlive" aria-hidden="true"></div>
           <p>This is a concept page made for Jinxo by Ziman Sites. It is not Jinxo’s own site. Every line the bots say here is from the sample chats on getjinxo.com.</p>
           <p>Jinxo is a product of MJ’s Studios, a New Jersey business.</p>
           <p>All bot names and characters belong to their owners. Jinxo is not affiliated with them.</p>
@@ -554,11 +614,13 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
     </div>
   </footer>
 </section>
+</main>
 
 <aside class="catch" id="catch" aria-live="polite" aria-label="While you were away">
   <header><h3>While you were away</h3><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg></button></header>
   <p id="catchsub"></p>
   <div id="catchl"></div>
+  <div id="catchlast" class="c-last"></div>
   <div class="c-foot"><a class="lnk" href="#away">See the whole night</a><small>Sample chat. In your Jinxo, your own bots answer.</small></div>
 </aside>
 
@@ -625,12 +687,26 @@ function frame(){
 }
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
 addEventListener('scroll', kick, {passive:true});
-var rt = 0, lastW = innerWidth, lastH = innerHeight;
-addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
+var rt = 0, lastW = innerWidth, lastH = innerHeight, VH = innerHeight;
+/* a turned phone or a resized window keeps its place: the scene that was on screen, and how far through it the visitor was.
+   The scenes' places are noted while the page is at rest; on a real change of size the place is worked out from the last note, and restored once everything has been rebuilt */
+var secs = [], lastY = 0, lock = false, spot = null, mt = 0, kt = 0;
+/* span: the part of a scene the window travels while the scene fills it (a pinned scene's pinned scroll; a scene that stands complete, its height less one window) */
+function mapSecs(){ secs = [].map.call(document.querySelectorAll('main > section'), function(sc){ var st = sc.firstElementChild, r = sc.getBoundingClientRect(), pin = st && getComputedStyle(st).position === 'sticky';
+  return {top:r.top + scrollY, h:r.height, span:Math.max(0, r.height - (pin ? st.offsetHeight : innerHeight))}; }); }
+function noteSoon(){ clearTimeout(mt); mt = setTimeout(function(){ if (!lock){ mapSecs(); lastY = scrollY; } }, 220); }
+addEventListener('scroll', function(){ if (!lock){ lastY = scrollY; noteSoon(); } }, {passive:true});
+function spotAt(y){ var i, o, u; for (i = secs.length - 1; i >= 0; i--){ o = secs[i]; u = y - o.top; if (u >= -1) return o.span && u <= o.span ? {i:i, pin:Math.max(0, u)/o.span} : {i:i, out:clamp((u - o.span)/Math.max(1, o.h - o.span), 0, 1)}; } return null; }
+function yOf(sp){ var o = secs[sp.i]; return !o ? scrollY : sp.pin !== undefined ? o.top + sp.pin*o.span : o.top + o.span + sp.out*(o.h - o.span); }
+addEventListener('resize', function(){
+  var real = innerWidth !== lastW || Math.abs(innerHeight-lastH) >= 110;
+  if (real && !lock && secs.length && lastY > 4){ lock = true; spot = spotAt(lastY); }
+  if (lock){ clearTimeout(kt); kt = setTimeout(function(){ var y; mapSecs(); if (spot){ y = Math.round(yOf(spot)); if (Math.abs(y - scrollY) > 2) scrollTo(0, y); } lock = false; spot = null; lastY = scrollY; kick(); }, 300); }
+  clearTimeout(rt); rt = setTimeout(function(){
   /* phones fire resize when the address bar slides: only a real change of size rebuilds */
   if (innerWidth === lastW && Math.abs(innerHeight-lastH) < 110 && MQ.matches) return;
-  lastW = innerWidth; lastH = innerHeight; refit(); }, 130); });
-function refit(){ rz.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
+  lastW = innerWidth; lastH = innerHeight; VH = innerHeight; refit(); }, 130); });
+function refit(){ rz.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); noteSoon(); }
 var need = ['300 40px Anybody','900 40px Anybody','650 40px Anybody','450 40px Anybody','700 40px Anybody','800 40px "Bricolage Grotesque"'];
 function loadAll(again){
   void getComputedStyle(HTML).fontFamily;
@@ -644,19 +720,22 @@ function loadAll(again){
 var late = false, fontsP = new Promise(function(res){ if (window.jxcss) res(); else window.jxcssf = res; }).then(loadAll);
 var readyP = Promise.race([fontsP, new Promise(function(res){ setTimeout(function(){ late = true; res(); }, 1200); })]).then(function(){ cache = {}; });
 readyP.then(function(){ try { dispatchEvent(new Event('jx:ready')); } catch (e){} });
-fontsP.then(function(){ cache = {}; if (late) refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){} });
+fontsP.then(function(){ var h0 = innerHeight, w0 = innerWidth; cache = {}; if (late) refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){}
+  /* the moment late fonts land, the scenes still set for the stand-in font can be wider than a phone's window, and the phone reports a taller window for it:
+     once everything has been set again the window is its real size, and what was measured against the wrong one is fitted once more */
+  if (late) setTimeout(function(){ if (innerHeight !== h0 || innerWidth !== w0){ refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){} } }, 300); });
 function ready(f){ readyP.then(function(){ try { f(); } catch (e){ console.error(e); } kick(); }); }
 /* how far a pinned scene has travelled: its own stage is the measure, not the window (a phone's toolbar changes the window) */
-function prog(sec){ var r = sec.getBoundingClientRect(), st = sec.firstElementChild, span = r.height - (st ? st.offsetHeight : innerHeight); return span <= 0 ? 1 : clamp(-r.top/span,0,1); }
+function prog(sec){ var r = sec.getBoundingClientRect(), st = sec.firstElementChild, span = r.height - (st ? st.offsetHeight : VH); return span <= 0 ? 1 : clamp(-r.top/span,0,1); }
 /* a headline set on one line never runs past its box, whatever font the device ended up with */
 function fitW(el){ if (!el) return; el.style.fontSize = ''; var w = el.scrollWidth, c = el.clientWidth; if (c > 0 && w > c + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize)*c/w - .05).toFixed(2) + 'px'; }
 function setDock(rect, mode){ dock.rect = rect || dock.rect; dock.mode = mode || dock.mode; dock.to = rect ? 1 : 0;
   dock.subs.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
 var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, measAt:measAt, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
-  onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit};
+  onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit, vh:function(){ return VH; }};
 Object.defineProperty(api, 'RM', {get:still});
 function heads(){ [].forEach.call(document.querySelectorAll('.sp-h,.s2g>h2,.end-h'), fitW); }
-ready(heads); rz.push(heads);
+ready(heads); rz.push(heads); ready(noteSoon); addEventListener('load', noteSoon);
 return api;
 })();
 </script>
@@ -751,6 +830,7 @@ var P = [
  {q:'Get me ready for my job interview on Friday.', a:[['muse','I’ll research the company.'],['grok','I’ll play the tough interviewer.'],['duet','I’ll polish your answers.'],['dots','We’ll pick your outfit!']]},
  {q:'Plan dinners for my family this week. Two kids, one vegetarian.', a:[['grok','I’ll do the shopping list.'],['dots','We’ll plan the meals!'],['muse','I’ll find recipes the kids will eat.'],['duet','I’ll keep it under $150.']]}
 ];
+J.lines = []; P.forEach(function(c){ c.a.forEach(function(x){ J.lines.push(x); }); });
 var MAXW = {grok:125, dots:118, muse:110, duet:78}, LH = .86, cur = 0, box = null, eased = -1, floor = 0, playT = 0, playFrom = 0, picked = false, userOpen = false, openP = 0, built = false;
 
 /* the question as a poster: break it into the lines that best fill W x H, every line edge to edge */
@@ -976,8 +1056,9 @@ function layout(p){
       if (o.X && want > o.M[j][1]) st = 125 + 25*J.clamp((want - o.M[j][1])/((o.X[j] - o.M[j][1]) || 1), 0, 1);
       l.style.fontStretch = st.toFixed(1) + '%'; });
     if (o.img && !mob) o.img.style.width = J.clamp(h*.5, 40, 104).toFixed(1) + 'px';
-    /* a squashed line's face and name are squashed with it, never faded */
-    if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; o.meta.style.minHeight = mob ? '0' : ''; }
+    /* a squashed line's face and name are squashed with it, never faded; under about 9px of type they leave altogether, in a .3 s squash */
+    if (o.meta){ mo = mo < .6 ? 0 : mo > .97 ? 1 : Math.round(mo*20)/20; if (mo !== o.ms){ o.ms = mo; o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo + ')'; }
+      o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; o.meta.style.minHeight = mob ? '0' : ''; }
   }
 }
 var built = false;
@@ -1004,13 +1085,14 @@ var AWAY = [
  ['duet','I’m stuck at $161. Muse, know any cheaper swaps?'],['muse','Lentils instead of beef in the chili. Saves $14.'],['duet','$147 now. Thank you!'],
  ['grok','Shopping list is ready for Sunday.']
 ];
-var N = AWAY.length, FIRST = 4, strips = [], awayFloor = 0, cur = -1, built = false, kNow = FIRST, right = stage2.querySelector('.w-right');
+var N = AWAY.length, FIRST = 4, strips = [], awayFloor = 0, cur = -1, built = false, kNow = FIRST, right = stage2.querySelector('.w-right'), reached = false;
+var TIGHT = matchMedia('(max-width:760px) and (max-height:700px)');
 /* the morning is a second copy of the left column, uncovered from the bottom up like a horizon */
 var day = document.createElement('div'); day.className = 'day s2g'; day.setAttribute('aria-hidden','true'); day.setAttribute('data-uick-crop','');
 day.appendChild(stage2.querySelector('h2').cloneNode(true)); day.appendChild(stage2.querySelector('.w-left').cloneNode(true));
 day.querySelector('button').tabIndex = -1;
 stage2.insertBefore(day, right);
-var doneV = -1;
+var doneV = -1, doneIn = done2.firstChild;
 var clks = [].slice.call(stage2.querySelectorAll('.clk')), aps = [].slice.call(stage2.querySelectorAll('.ap'));
 function strip(a, W, lo, hi){
   var s = document.createElement('div'), v = J.voice(a[0], a[1], W, lo, hi);
@@ -1019,70 +1101,103 @@ function strip(a, W, lo, hi){
     return '<span class="fl" style="font-stretch:' + v.wd[i].toFixed(1) + '%">' + t + '</span>'; }).join('') + '</span></span></div>';
   return s;
 }
-function textW(host){ var mob = J.MQ.matches; return host.clientWidth - (mob ? 40 + 8 + 13 : 44 + 10 + 20); }
 function build(){
-  var mob = J.MQ.matches, W = textW(pile);
+  /* a short phone gets smaller faces and smaller type, so several lines and the Done card fit; a very wide screen gets bigger ones */
+  var mob = J.MQ.matches, tight = mob && TIGHT.matches, av = mob ? (tight ? 30 : 40) : Math.round(J.clamp(innerWidth*.023, 44, 60)), W, mt = mob ? 4 : 5;
+  stage2.style.setProperty('--sav', av + 'px');
+  W = pile.clientWidth - av - (mob ? 8 + 13 : 10 + 20);
   pile.textContent = ''; strips = [];
-  AWAY.forEach(function(a){ var s = strip(a, W, mob ? 24 : 28, mob ? 40 : 50); pile.appendChild(s); strips.push({el:s, H:0}); });
-  strips.forEach(function(o){ o.H = o.el.firstChild.offsetHeight + (mob ? 4 : 5); });
+  AWAY.forEach(function(a){ var s = strip(a, W, tight ? 18 : mob ? 24 : 28, tight ? 27 : mob ? 40 : J.clamp(innerWidth*.03, 50, 76)); pile.appendChild(s); strips.push({el:s, inn:s.firstChild, H:0, mt:mt}); });
+  strips.forEach(function(o){ o.H = o.inn.offsetHeight + mt; });
 }
-function layout(p){
-  var d = J.dock, rr = right.getBoundingClientRect(), Hav = right.clientHeight, doneH = done2.firstChild.offsetHeight + 12, i, j, m, sumv, hide = [], kk, e, mins, h, mm, tx, tp, dawn, dn;
+/* a row is never cut: it is squashed whole (its box and its type together), and it only ever rests fully in or fully out */
+function squash(o, tv, snap){
+  if (o.v === undefined || snap || Math.abs(tv - o.v) < .004) o.v = tv; else o.v += (tv - o.v)*.22;
+  if (o.v === o.pv) return o.v !== tv;
+  o.pv = o.v;
+  o.el.style.height = (o.H*o.v).toFixed(2) + 'px';
+  o.inn.style.transform = o.v < 1 ? 'scaleY(' + o.v.toFixed(4) + ')' : '';
+  o.inn.style.marginTop = o.v < 1 ? (o.mt*o.v).toFixed(2) + 'px' : '';
+  return o.v !== tv;
+}
+function layout(p, snap){
+  var d = J.dock, rr = right.getBoundingClientRect(), Hav = right.clientHeight, doneH = doneIn.offsetHeight + 12, i, j, m, sumv, hide = [], kq, mq, e, mins, h, mm, tx, tp, dawn, dn;
   var res = (d.a > 0 && d.rect && d.rect.left < rr.right && d.rect.right > rr.left && d.rect.top > rr.top) ? d.a*J.clamp(rr.bottom - d.rect.top + 10, 0, Hav) : 0, moving = false, dt;
   Hav -= res; right.style.paddingBottom = res ? res.toFixed(1) + 'px' : '';
+  /* the clock and the dawn follow the scroll; the lines arrive one whole line at a time */
   var k = J.RM ? N : Math.max(FIRST + J.clamp((p-.05)/.6,0,1)*(N-FIRST), awayFloor);
-  dn = J.RM ? 1 : J.sm((p-.72)/.14); kNow = k; kk = k + dn;
+  dn = J.RM || p > .79 || awayFloor >= N ? 1 : 0; kNow = k; kq = Math.min(N, Math.floor(k + .5)); mq = kq + (kq >= N ? dn : 0);
   /* when the column is full the oldest line leaves as the newest arrives, whole lines only */
   for (i = 0; i < N; i++) hide[i] = Infinity;
   for (m = FIRST + 1; m <= N + 1 && !J.RM; m++){
     sumv = m > N ? doneH : 0; for (i = 0; i < Math.min(m, N); i++) if (hide[i] === Infinity) sumv += strips[i].H;
     for (j = 0; j < N && sumv > Hav; j++) if (hide[j] === Infinity){ hide[j] = m; sumv -= strips[j].H; }
   }
-  /* a line that has to give way (the column filled up, or the catch-up panel took the floor) is squashed out, never popped */
-  strips.forEach(function(o, i){ var t = i < FIRST ? 1 : J.sm(J.clamp(k-i,0,1)), x = hide[i] === Infinity ? 0 : J.sm(J.clamp(kk - hide[i] + 1, 0, 1));
-    if (o.x === undefined || J.RM || Math.abs(x - o.x) < .004) o.x = x; else { o.x += (x - o.x)*.2; moving = true; }
-    o.el.style.height = (o.H*t*(1-o.x)).toFixed(2) + 'px'; });
+  /* a line that has to give way (the column filled up, or the catch-up panel took the floor) is squashed out, never popped and never cut */
+  strips.forEach(function(o, i){ if (squash(o, i < kq && mq < hide[i] ? 1 : 0, snap || J.RM)) moving = true; });
   e = J.clamp((k-FIRST)/(N-FIRST),0,1); mins = Math.round(22*60+12 + 533*e) % 1440; h = Math.floor(mins/60); mm = mins % 60;
   tx = ((h%12)||12) + ':' + (mm<10?'0':'') + mm; tp = h < 12 ? 'AM' : 'PM';
   clks.forEach(function(c){ if (c.textContent !== tx) c.textContent = tx; }); aps.forEach(function(c){ if (c.textContent !== tp) c.textContent = tp; });
   dawn = J.RM ? 1 : J.clamp((e-.6)/.4,0,1);
   stage2.style.setProperty('--hz', ((1-dawn)*100).toFixed(2) + '%');
-  dt = Hav >= doneH || J.RM ? dn : 0;
-  if (doneV < 0 || J.RM || Math.abs(dt - doneV) < .004) doneV = dt; else { doneV += (dt - doneV)*.2; moving = true; }
+  dt = (Hav >= doneH && kq >= N) || J.RM ? dn : 0;
+  if (doneV < 0 || snap || J.RM || Math.abs(dt - doneV) < .004) doneV = dt; else { doneV += (dt - doneV)*.22; moving = true; }
   done2.style.height = (doneH*doneV).toFixed(2) + 'px';
+  doneIn.style.transform = doneV < 1 ? 'scaleY(' + doneV.toFixed(4) + ')' : ''; doneIn.style.marginTop = doneV < 1 ? (12*doneV).toFixed(2) + 'px' : '';
   return moving;
 }
 J.onFrame(function(){
   if (!built) return false;
-  var t = J.RM ? 1 : J.prog(sec), again = false;
+  var t = J.RM ? 1 : J.prog(sec), again = false, snap = cur < 0;
+  if (t > 0) reached = true;
   if (cur < 0 || J.RM) cur = t; else { cur += (t-cur)*.16; if (Math.abs(t-cur) < .0004) cur = t; else again = true; }
-  if (layout(cur)) again = true; return again || (J.dock.a !== J.dock.to);
+  if (layout(cur, snap)) again = true; return again || (J.dock.a !== J.dock.to);
 });
 function rebuild(){ build(); built = true; cur = -1; doneV = -1; }
 J.ready(rebuild); J.onResize(rebuild);
 
 /* ---- true of the page: leave the tab and they carry on ---- */
-var baseTitle = document.title, said = [], next = 0, timer = 0, leftAt = 0, hideT = 0, open = false, lastChk = 0, wantOpen = false;
-var catchEl = document.getElementById('catch'), sub = document.getElementById('catchsub'), list = document.getElementById('catchl');
+var baseTitle = document.title, said = [], next = 0, timer = 0, leftAt = 0, hideT = 0, open = false, lastChk = 0, wantOpen = false, calls = 0, small = false, opener = null, kbOpen = false, chk = 0;
+var catchEl = document.getElementById('catch'), sub = document.getElementById('catchsub'), list = document.getElementById('catchl'), lastEl = document.getElementById('catchlast'), xBtn = catchEl.querySelector('.x');
 function say(){
+  calls++;
   if (next < N){ var a = AWAY[next++]; said.push(a); document.title = J.NAMES[a[0]] + ': ' + a[1]; }
   else document.title = 'Done: Dinners this week';
 }
-function leave(){ said = []; leftAt = Date.now(); next = Math.max(next, Math.floor(Math.min(kNow, N))); say(); clearInterval(timer); timer = setInterval(say, 2600); }
+function leave(){ said = []; calls = 0; leftAt = Date.now(); next = Math.max(next, Math.floor(Math.min(kNow, N))); say(); clearInterval(timer); timer = setInterval(say, 2600); }
 function mmss(s){ s = Math.max(1, Math.round(s)); return Math.floor(s/60) + ':' + (s%60 < 10 ? '0' : '') + (s%60); }
 /* what the panel must never sit on: headline ink and the account buttons that are on screen right now */
-/* hard = it may never be covered at all (links, buttons, the pictures marked data-hlb, the lines marked data-hl="k"); the rest it avoids as well as it can */
-var hard = [];
+/* hard = it may never be covered at all, on any screen: every h1 and h2, the prices and the other lines marked data-hl="k", the Create account blocks and the two answers.
+   On a wide screen every other link, button and picture marked data-hlb is hard as well, and so is the first screen's paragraph (data-hl="w"); the rest it avoids as well as it can */
+var hard = [], cv = null, inkC = {};
+/* a word's box cut down to its ink: a headline's line box is far taller than its letters, and the panel may sit in that air */
+function ink(r, word, el){
+  try {
+    var cs = getComputedStyle(el), f = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, m = inkC[f + word], t, sc;
+    if (!m){ cv = cv || document.createElement('canvas').getContext('2d'); cv.font = f; t = cv.measureText(word);
+      m = inkC[f + word] = [t.fontBoundingBoxAscent, t.fontBoundingBoxDescent, t.actualBoundingBoxAscent, t.actualBoundingBoxDescent]; }
+    if (!(m[0] > 0) || !(m[2] >= 0) || !(m[1] >= 0)) return r;
+    sc = r.height/(m[0] + m[1]);
+    return {left:r.left, right:r.right, top:r.top + Math.max(0, m[0] - m[2])*sc, bottom:r.bottom - Math.max(0, m[1] - Math.max(0, m[3]))*sc};
+  } catch (e){ return r; }
+}
 function heads(){
-  var out = [], els = document.querySelectorAll('h1,h2,[data-hl]'), vh = innerHeight, i, r, tw, n, rg = document.createRange(), cr, j, k, mob = J.MQ.matches;
+  var out = [], els = document.querySelectorAll('h1,h2,[data-hl]'), vh = innerHeight, i, r, tw, n, rg = document.createRange(), cr, j, k, mob = J.MQ.matches, re, w;
   hard = [];
   for (i = 0; i < els.length; i++){
-    if (els[i].closest('.catch,[data-dodge],.sr')) continue;
-    r = els[i].getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > vh) continue;
-    k = els[i].getAttribute('data-hl') === 'k';
+    /* what stands in a scene that makes room for the panel is left out, all but its headline: that is never covered either */
+    if (els[i].closest('.catch,.sr') || (els[i].closest('[data-dodge]') && !els[i].matches('h1,h2'))) continue;
+    r = els[i].getBoundingClientRect(); if (!r.width || r.bottom < -vh*.3 || r.top > vh*1.3) continue;
+    k = els[i].matches('h1,h2,[data-hl="k"]') || (!mob && els[i].matches('[data-hl="w"]'));
     tw = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT);
     while ((n = tw.nextNode())){ if (!n.data.trim()) continue; rg.selectNodeContents(n); cr = rg.getClientRects();
-      for (j = 0; j < cr.length; j++) if (cr[j].width > 2 && cr[j].bottom > 0 && cr[j].top < vh){ out.push(cr[j]); if (k && !mob) hard.push(cr[j]); } }
+      for (j = 0; j < cr.length; j++) if (cr[j].width > 2 && cr[j].bottom > 0 && cr[j].top < vh) out.push(cr[j]);
+      if (!k) continue;
+      /* word by word, each cut down to its ink */
+      re = /\S+/g;
+      while ((w = re.exec(n.data))){ rg.setStart(n, w.index); rg.setEnd(n, w.index + w[0].length); cr = rg.getClientRects();
+        for (j = 0; j < cr.length; j++) if (cr[j].width > 2){ r = ink(cr[j], w[0], n.parentNode); if (r.bottom > 0 && r.top < vh) hard.push(r); } }
+    }
   }
   /* every link and button, and the pictures marked data-hlb, count whole */
   els = document.querySelectorAll('.cta,a,button,[data-hlb]');
@@ -1091,14 +1206,16 @@ function heads(){
 }
 function overlap(rc, H){ var a = 0, i, w, h, P = 8; for (i = 0; i < H.length; i++){ w = Math.min(rc.right + P, H[i].right) - Math.max(rc.left - P, H[i].left); h = Math.min(rc.bottom + P, H[i].bottom) - Math.max(rc.top - P, H[i].top); if (w > 0 && h > 0) a += w*h; } return a; }
 /* the shapes it can take, in order of preference: [width, top?, variant] */
-var CAND = [[340,0,''],[300,0,''],[264,0,''],[340,1,''],[300,1,''],[264,1,''],[620,0,'bar'],[500,0,'bar'],[620,0,'bar',1],[264,0,'mini'],[264,1,'mini']], CANDM = [[0,0,''],[0,0,'mini'],[0,1,'mini']], sizes = [], curC = null, busy = false, shownY = 0;
+var CAND = [[340,0,''],[300,0,''],[264,0,''],[340,1,''],[300,1,''],[264,1,''],[700,0,'bar'],[620,0,'bar'],[700,0,'bar',1],[620,0,'bar',1],[560,0,'bar',1],[480,0,'bar',1],[440,0,'bar',1],[264,0,'mini'],[264,1,'mini']], CANDM = [[0,0,''],[0,0,'mini'],[0,1,'mini']], sizes = [], curC = null, busy = false, shownY = 0;
 function cands(){ return J.MQ.matches ? CANDM : CAND; }
 function shape(c){
   var show = said.slice(-2), W;
-  catchEl.classList.toggle('mini', c[2] === 'mini'); catchEl.classList.toggle('bar', c[2] === 'bar'); catchEl.classList.toggle('tr', !!c[1]); catchEl.classList.toggle('low', !!c[3]);
+  catchEl.classList.toggle('mini', c[2] === 'mini'); catchEl.classList.toggle('bar', c[2] === 'bar'); catchEl.classList.toggle('tr', !!c[1]); catchEl.classList.toggle('low', !!c[3]); catchEl.classList.toggle('nar', c[2] === 'bar' && c[0] < 560);
   catchEl.style.width = c[0] ? c[0] + 'px' : '';
-  list.textContent = ''; if (c[2]) return;
+  list.textContent = ''; lastEl.textContent = '';
   if (!show.length) show = AWAY.slice(N-2);
+  /* the small shapes carry the one latest line, in its speaker's own voice */
+  if (c[2]){ W = lastEl.clientWidth - 52; if (W > 60) lastEl.appendChild(strip(show[show.length-1], W, 15, 23)); return; }
   W = list.clientWidth - 66;
   if (W > 60) show.forEach(function(a){ list.appendChild(strip(a, W, 22, 40)); });
 }
@@ -1107,58 +1224,115 @@ function rectOf(i){ var c = cands()[i], w = sizes[i][0], h = sizes[i][1], l, t;
   if (J.MQ.matches) return c[1] ? {left:12, right:innerWidth - 12, top:12, bottom:12 + h} : {left:12, right:innerWidth - 12, top:innerHeight - 12 - h, bottom:innerHeight - 12};
   l = innerWidth - 20 - w; t = c[1] ? 20 : innerHeight - (c[3] ? 8 : 20) - h; return {left:l, top:t, right:l + w, bottom:t + h}; }
 function choose(){
-  var H = heads(), C = cands(), i, a, k, best = null;
+  var H = heads(), C = cands(), mob = J.MQ.matches, i, a, k, best = null, sr = sec.getBoundingClientRect();
+  /* a phone standing in the night itself: the whole sheet would take the room its lines and the Done card need */
+  var night = mob && sr.top < 1 && sr.bottom > innerHeight - 1 && getComputedStyle(stage2).position === 'sticky';
   for (i = 0; i < C.length; i++){
-    /* on a phone it is a sheet at the bottom; only when that would sit on an account button or on the two answers does it come down from the top instead */
-    if (C[i][1] && J.MQ.matches && best && !best.k) break;
+    /* a phone that has scrolled on only gets the small shape */
+    if (mob && (small || night) && !C[i][2]) continue;
+    if (!mob && C[i][0] > innerWidth - 40) continue;
+    /* the narrow bars are a last resort: only where every wider shape would cover something it may not */
+    if (!mob && C[i][2] === 'bar' && C[i][0] < 560 && best && !best.k) continue;
+    /* on a phone it sits at the bottom; only when that would cover something it may not does it come down from the top instead */
+    if (C[i][1] && mob && best && !best.k) break;
     a = overlap(rectOf(i), H); k = a ? overlap(rectOf(i), hard) : 0; if (!best || k < best.k || (k === best.k && a < best.a)) best = {i:i, a:a, k:k}; if (!a) break; }
   return best;
 }
 function dockIt(i){ var c = cands()[i]; curC = i; shape(c); if (J.MQ.matches && c[1]) J.setDock(null); else J.setDock(rectOf(i), (J.MQ.matches || c[2] === 'bar') ? 'bottom' : 'side'); }
-function show(){
-  var b; catchEl.classList.remove('on'); measure(); b = choose();
-  wantOpen = true; busy = false; shownY = scrollY; clearTimeout(hideT);
-  /* no clear corner on this screen (a wide window full of type): wait, and slide in as soon as the scroll makes room */
-  if (b.k && !J.MQ.matches){ curC = b.i; shape(cands()[b.i]); open = false; hideT = setTimeout(closeCatch, 90000); return; }
-  dockIt(b.i); open = true; catchEl.classList.add('on'); hideT = setTimeout(closeCatch, 22000);
+function reveal(i){
+  /* a panel that is out of sight takes its new shape there, without a glide: it then slides in from its own side, never across the page from the other one */
+  var out = !catchEl.classList.contains('on') && getComputedStyle(catchEl).visibility === 'hidden';
+  if (out) catchEl.style.transition = 'none';
+  dockIt(i); if (out){ void catchEl.offsetWidth; catchEl.style.transition = ''; }
+  open = true; catchEl.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(closeCatch, 22000);
+  /* opened from the keyboard: the focus goes with it */
+  if (kbOpen){ kbOpen = false; if (!opener || document.activeElement === opener) try { xBtn.focus({preventScroll:true}); } catch (e){} }
 }
-function closeCatch(){ open = false; wantOpen = false; catchEl.classList.remove('on'); J.setDock(null); clearTimeout(hideT); }
+function show(){
+  var b; catchEl.classList.remove('on'); small = false; measure(); b = choose();
+  wantOpen = true; busy = false; shownY = scrollY; clearTimeout(hideT);
+  /* some scenes move their lines on their own clock after the scroll has stopped: while the panel is wanted, the check below keeps running */
+  clearInterval(chk); chk = setInterval(J.kick, 250);
+  /* no place on this screen where it would cover nothing it may not: wait, and slide in as soon as the scroll makes room */
+  if (b.k){ curC = b.i; shape(cands()[b.i]); open = false; hideT = setTimeout(closeCatch, 90000);
+    /* the page may still be settling (the opening animation, a late font): look again a few times without waiting for a scroll */
+    [900, 2000, 3400].forEach(function(ms){ setTimeout(function(){ var c; if (!wantOpen || open || busy) return; measure(); c = choose(); if (c && !c.k){ shownY = scrollY; reveal(c.i); } }, ms); }); return; }
+  reveal(b.i);
+}
+function refocus(){ var o = opener; if (o && catchEl.contains(document.activeElement)) try { o.focus({preventScroll:true}); } catch (e){} }
+function closeCatch(){ refocus(); opener = null; kbOpen = false; open = false; wantOpen = false; catchEl.classList.remove('on'); J.setDock(null); clearTimeout(hideT); clearInterval(chk); }
 /* step aside: slide out, take the new shape, slide back in */
-function moveTo(i){ busy = true; catchEl.classList.remove('on'); J.setDock(null);
-  setTimeout(function(){ busy = false; if (!wantOpen) return; if (i < 0){ open = false; return; } dockIt(i); open = true; catchEl.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(closeCatch, 22000); }, J.RM ? 0 : 420); }
+function moveTo(i){ busy = true; refocus(); catchEl.classList.remove('on'); J.setDock(null);
+  setTimeout(function(){ busy = false; if (!wantOpen) return; if (i < 0){ open = false; return; } reveal(i); }, J.RM ? 0 : 420); }
 function back(pretend){
-  var s = pretend ? 42 : (Date.now() - leftAt)/1000;
-  clearInterval(timer); document.title = baseTitle;
-  if (!leftAt && !pretend) return;
-  awayFloor = Math.max(awayFloor, next); J.kick();
+  var s = pretend ? 42 : (Date.now() - leftAt)/1000, due;
+  clearInterval(timer);
+  if (!leftAt && !pretend){ document.title = baseTitle; return; }
+  /* a phone stops the clock of a tab it cannot see: the lines that were due while it was away are said now */
+  if (!pretend){ due = 1 + Math.floor(s/2.6); while (calls < due && next < N) say(); }
+  document.title = baseTitle;
+  /* the night itself only moves on for somebody who has already been to it: anyone else still gets it from the start */
+  if (reached || J.RM){ awayFloor = Math.max(awayFloor, next); J.kick(); }
+  /* and a leave that came before the night was reached is forgotten: a later one starts from the hour on the clock, not from where that one ended */
+  else next = 0;
   sub.textContent = (pretend ? 'Pretend you left the room for ' : 'You left the room for ') + mmss(s) + '. ' + (said.length ? 'Nobody stopped. ' : 'They had already finished. ') + 'Nothing was ordered without you.';
   leftAt = 0; show();
 }
-document.addEventListener('visibilitychange', function(){ if (document.hidden) leave(); else back(false); });
-catchEl.querySelector('.x').addEventListener('click', closeCatch);
-catchEl.querySelector('a').addEventListener('click', closeCatch);
+document.addEventListener('visibilitychange', function(){ if (document.hidden) leave(); else { var f = document.activeElement; opener = f && f !== document.body && !catchEl.contains(f) ? f : null; kbOpen = false; back(false); } });
+xBtn.addEventListener('click', closeCatch);
+/* "See the whole night": the night is wound back and plays from 10:12 PM */
+catchEl.querySelector('a').addEventListener('click', function(){ opener = null; closeCatch(); awayFloor = 0; next = 0; said = []; J.kick(); });
 addEventListener('keydown', function(e){ if (e.key === 'Escape' && wantOpen) closeCatch(); });
 /* the night and the morning each carry a copy of this link: they react as one */
-var sims = [].slice.call(document.querySelectorAll('.sim'));
+var sims = [].slice.call(document.querySelectorAll('.sim')), simN = sims[0], simD = day.querySelector('.sim');
 sims.forEach(function(b){
   b.addEventListener('pointerenter', function(){ sims.forEach(function(x){ x.classList.add('hv'); }); });
   b.addEventListener('pointerleave', function(){ sims.forEach(function(x){ x.classList.remove('hv'); }); });
+  b.addEventListener('click', function(e){ said = []; next = Math.max(next, Math.floor(Math.min(kNow, N))); for (var i = 0; i < 4; i++) say();
+    opener = simN; kbOpen = e.detail === 0; back(true); });
 });
-[].forEach.call(document.querySelectorAll('.sim'), function(b){ b.addEventListener('click', function(){ said = []; next = Math.max(next, Math.floor(Math.min(kNow, N))); for (var i = 0; i < 4; i++) say(); back(true); }); });
+/* the keyboard's focus sits on the night's copy: the morning's copy on top of it shows the ring */
+if (simN && simD){
+  simN.addEventListener('focus', function(){ var fv = true; try { fv = simN.matches(':focus-visible'); } catch (e){} simD.classList.toggle('fk', fv); });
+  simN.addEventListener('blur', function(){ simD.classList.remove('fk'); });
+}
 /* while it is open it keeps out of the way: if the page scrolls a headline under it, it steps aside and comes back when there is room */
 J.onFrame(function(){
   if (!wantOpen || busy || curC === null) return false;
-  var now = performance.now(), b, ck; if (now - lastChk < 180) return false; lastChk = now;
+  var now = performance.now(), b, ck, mob = J.MQ.matches; if (now - lastChk < 180) return false; lastChk = now;
   if (open){
+    /* a phone that scrolls on about 200px: the sheet folds down to its small shape (or steps aside where even that would cover something) */
+    if (mob && !small && Math.abs(scrollY - shownY) > 200){ small = true; b = choose(); moveTo(b && !b.k ? b.i : -1); return false; }
     if (!overlap(rectOf(curC), heads())) return false;
     ck = overlap(rectOf(curC), hard); b = choose();
-    if (!b.a && b.i !== curC) moveTo(b.i);
-    else if (b.a && !J.MQ.matches && (ck || Math.abs(scrollY - shownY) > 140)) moveTo(-1);
-  } else { b = choose(); if (!b.a){ shownY = scrollY; moveTo(b.i); } }
+    if (mob){ if (ck) moveTo(b && !b.k ? b.i : -1); }
+    else if (!b.a && b.i !== curC) moveTo(b.i);
+    else if (b.a && (ck || Math.abs(scrollY - shownY) > 140)) moveTo(-1);
+  } else { b = choose(); if (b && (mob ? !b.k : !b.a)){ shownY = scrollY; moveTo(b.i); } }
   return false;
 });
-J.onResize(function(){ if (wantOpen){ var b; measure(); b = choose(); if (open) dockIt(b.i); else shape(cands()[b.i]); } });
-if (location.hash === '#jxtest') window.__jx = {leave:leave, back:back, say:say, close:closeCatch, choose:function(){ measure(); return choose(); }};
+/* ---- the foot of the page: "The bots are still talking." and they are. Still under reduced motion, quiet while it is off screen or the tab is hidden ---- */
+(function(){
+  var box = document.getElementById('footlive'); if (!box) return;
+  var LN = (J.lines || []).concat(AWAY.slice(FIRST)), li = 0, curS = null, lt = 0, vis = false, rm = matchMedia('(prefers-reduced-motion: reduce)');
+  function put(first){
+    var W = box.clientWidth - 56, s, o; if (W < 80 || !LN.length) return;
+    s = strip(LN[li % LN.length], W, 12, 24);
+    if (first || rm.matches || !curS){ box.textContent = ''; box.appendChild(s); curS = s; return; }
+    s.classList.add('in'); box.appendChild(s); void s.offsetWidth; s.classList.remove('in');
+    o = curS; o.classList.add('out'); setTimeout(function(){ if (o.parentNode) o.parentNode.removeChild(o); }, 560);
+    curS = s;
+  }
+  function tick(){ lt = 0; if (!vis || document.hidden || rm.matches) return; li++; put(false); lt = setTimeout(tick, 3400); }
+  function wake(){ if (!lt && vis && !document.hidden && !rm.matches) lt = setTimeout(tick, 2000); }
+  J.ready(function(){ put(true);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[es.length - 1].isIntersecting; if (!vis){ clearTimeout(lt); lt = 0; } else wake(); }).observe(box);
+    document.addEventListener('visibilitychange', wake); });
+  J.onResize(function(){ put(true); });
+})();
+J.onResize(function(){ if (wantOpen){ var b; measure(); b = choose(); if (open && b && !b.k) dockIt(b.i); else if (open) moveTo(-1); else if (b) shape(cands()[b.i]); } });
+if (location.hash === '#jxtest') window.__jx = {leave:leave, back:back, say:say, close:closeCatch, choose:function(){ measure(); return choose(); },
+  state:function(){ return {next:next, said:said.length, floor:awayFloor, reached:reached, open:open, want:wantOpen, cur:curC, small:small, rect:curC === null ? null : rectOf(curC)}; }, age:function(ms){ leftAt -= ms; }};
 })();
 </script>
 </body>

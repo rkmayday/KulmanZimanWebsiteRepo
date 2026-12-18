@@ -32,6 +32,7 @@
 .q-reply{font-size:0}
 .q-reply:not(:empty){padding-top:.06em}
 .q-l{display:block;transition:font-stretch .6s cubic-bezier(.3,1.15,.4,1)}
+.jx-reg .q-l{font-variation-settings:"wdth" var(--jw);transition:--jw .6s cubic-bezier(.3,1.15,.4,1)}
 .q-settle .q-ques{transition:font-size .6s cubic-bezier(.3,1.15,.4,1),color .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
 .q-opts{flex:none}
 .q-opt{position:relative;display:flex;align-items:center;width:100%;margin:0;padding:.035em 0 .075em;border:0;border-radius:0;background:none;color:var(--deep);font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-variation-settings:"opsz" 96;font-size:clamp(48px,12vw,190px);line-height:.9;text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -79,7 +80,7 @@
   .q-sec{height:auto}
   .q-stage{position:relative;height:auto}
   .q-grok{flex:none;display:block;padding:22px 0 20px}
-  .q-ques,.q-reply,.q-l,.q-settle .q-ques,.q-num,.q-meta img,.q-mark,.q-mark path,.q-opt::before,.q-stamp.q-land{transition-duration:.25s}
+  .q-ques,.q-reply,.q-l,.jx-reg .q-l,.q-settle .q-ques,.q-num,.q-meta img,.q-mark,.q-mark path,.q-opt::before,.q-stamp.q-land{transition-duration:.25s}
   .q-num b.q-bump,.q-say.q-bump{animation:none}
   .q-wait .q-meta img{transform:none}
 }
@@ -150,7 +151,7 @@ function lines(el, arr){
   el.textContent = '';
   return arr.map(function(t, i){ var sp = document.createElement('span'); sp.className = 'q-l'; sp.textContent = t; el.appendChild(sp); if (i < arr.length - 1) el.appendChild(document.createTextNode(' ')); return sp; });
 }
-function fitTo(ls, S, W, fs, cap){ ls.forEach(function(l, i){ l.style.fontStretch = Math.min(cap || 150, stretchFor(S[i], (W - .6)/Math.max(fs, 1))).toFixed(1) + '%'; }); }
+function fitTo(ls, S, W, fs, cap){ ls.forEach(function(l, i){ var st = Math.min(cap || 150, stretchFor(S[i], (W - .6)/Math.max(fs, 1))).toFixed(1); l.style.fontStretch = st + '%'; l.style.setProperty('--jw', st); }); }
 function fitHead(){
   head.style.fontSize = '';
   var cs = getComputedStyle(stage), W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -222,7 +223,7 @@ function onScreen(){
 /* the question is pushed in from the right margin by the scroll and stops short, crooked, until somebody answers. It never crosses the edge of the page */
 function frame(){
   raf = 0; if (!ready) return;
-  var r = sec.getBoundingClientRect(), vh = innerHeight, g = grok.getBoundingClientRect(), on;
+  var r = sec.getBoundingClientRect(), vh = VH, g = grok.getBoundingClientRect(), on;
   if (pickV === null && !RM){
     var e = pinned ? clamp(1 - r.top/vh, 0, 1) : clamp((vh*1.02 - g.top)/(vh*.6), 0, 1);
     if (curE < 0) curE = e; else { curE += (e - curE)*.18; if (Math.abs(e - curE) < .0006) curE = e; else kick(); }
@@ -275,8 +276,10 @@ opts.forEach(function(o){ o.addEventListener('click', function(){ pick(o.getAttr
 if (RM){ lab.textContent = 'Grok Bot is waiting'; num.textContent = 'no rush'; sayEl.textContent = 'Nothing gets booked without you. Take all the time you like.'; }
 addEventListener('scroll', kick, {passive:true});
 document.addEventListener('visibilitychange', kick);
-var rt, lw = innerWidth, lh = innerHeight;
+/* the window's height is read when the window really changes size, never per frame */
+var rt, lw = innerWidth, lh = innerHeight, VH = innerHeight;
 addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
+  if (innerWidth !== lw || Math.abs(innerHeight - lh) >= 130 || !MQ.matches) VH = innerHeight;
   if (innerWidth === lw && MQ.matches) return;
   lw = innerWidth; lh = innerHeight; try { size(); } catch (e) {} }, 140); });
 function go(){ cache = {}; try { size(); } catch (e) { ready = false; } }

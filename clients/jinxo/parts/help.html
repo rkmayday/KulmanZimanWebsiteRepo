@@ -159,13 +159,14 @@ function layout(p, e){
   if (!B.a.x0 || B.a.w0 !== innerWidth){ B.a.w0 = innerWidth; B.a.x0 = B.a.el.offsetLeft + stage.offsetLeft; }
   var off = innerWidth + 24, lift = Math.sin(Math.PI*tA), xa = (1 - tA)*(off - B.a.x0);
   /* stuck, it takes the whole floor; the answer coming in from the right pushes it back to its own rows */
-  var kq = Math.round((1 + (clamp((xa - 30)/B.q.Ws, 1, B.q.K) - 1)*clench)*2000)/2000;
+  var open = Math.max(1 - clench, tO), wq = Math.min(Wt - 1, B.q.Ws + (B.q.W - B.q.Ws)*open);
+  wq = Math.round(wq*2)/2;
+  /* it grows only as fast as it has thinned: grown, it is never wider than the floor */
+  var kq = Math.floor(Math.max(1, Math.min(1 + (clamp((xa - 30)/B.q.Ws, 1, B.q.K) - 1)*clench, (Wt - 2)/wq))*2000)/2000;
   if (kq !== lastK){ lastK = kq; B.q.ls.style.transform = kq > 1.0005 ? 'scale(' + kq + ')' : '';
     if (qMeta) qMeta.style.transform = !mob && kq > 1.0005 ? 'translate3d(0,' + ((kq - 1)*B.q.hq).toFixed(1) + 'px,0)' : ''; }
   var sk = B.q.K > 1.001 ? (kq - 1)/(B.q.K - 1) : 0, wait = (1 - clamp(tT, 0, 1))*slotT, yq = Math.round((dyS*sk + (1 - sk)*wait/3)*2)/2, ya = wait*2/3;
   if (yq !== lastY){ lastY = yq; B.q.el.style.transform = yq ? 'translate3d(0,' + yq + 'px,0)' : ''; }
-  var open = Math.max(1 - clench, tO), wq = Math.min(Wt - 1, B.q.Ws + (B.q.W - B.q.Ws)*open);
-  wq = Math.round(wq*2)/2;
   if (wq !== lastQ){ lastQ = wq; B.q.lines.forEach(function(l, i){ l.style.fontStretch = (Math.round(stretchFor(B.q.S[i], (wq - .6)/B.q.fs[i])*4)/4) + '%'; }); }
   B.a.el.style.transform = tA >= 1 && ya < .25 ? '' : 'translate3d(' + xa.toFixed(1) + 'px,' + (ya - lift*(mob ? 6 : 12)).toFixed(1) + 'px,0) rotate(' + (-lift*(mob ? 1.6 : 1.3)).toFixed(2) + 'deg)';
   var xt = (1 - tT)*-(B.t.el.offsetWidth + B.a.x0 + 30);
@@ -173,7 +174,7 @@ function layout(p, e){
 }
 /* which moment the scroll has reached: 0 stuck, 1 answered, 2 thanked; and how far the scene has come in (that part follows the scroll) */
 function read(){
-  var r = sec.getBoundingClientRect(), vh = innerHeight, span = r.height - stage.offsetHeight, p, st, e = clamp(1 - r.top/vh, 0, 1), f;
+  var r = sec.getBoundingClientRect(), vh = VH, span = r.height - stage.offsetHeight, p, st, e = clamp(1 - r.top/vh, 0, 1), f;
   if (pinned && span > 40){ p = clamp(-r.top/span, 0, 1); st = p < .14 ? 0 : p < .56 ? 1 : 2; }
   else { f = floor.getBoundingClientRect(); e = clamp(1.3 - f.top/vh, 0, 1);
     st = f.top + B.t.el.offsetTop + B.t.el.offsetHeight*.5 < vh*.9 ? 2 : f.top + B.a.el.offsetTop + B.a.el.offsetHeight*.5 < vh*.82 ? 1 : 0; }
@@ -192,10 +193,10 @@ function frame(now){
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
 function rebuild(){ try { size(); } catch (err) { ready = false; } cur.p = cur.e = -1; kick(); }
 addEventListener('scroll', kick, {passive:true});
-var rt, lw = innerWidth, lh = innerHeight;
+var rt, lw = innerWidth, lh = innerHeight, VH = innerHeight;   /* the window's height, read when the window really changes size, never per frame */
 addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
   if (innerWidth === lw && MQ.matches && Math.abs(innerHeight - lh) < 130) return;   /* a phone hiding its address bar is not a resize */
-  lw = innerWidth; lh = innerHeight; rebuild(); }, 140); });
+  lw = innerWidth; lh = innerHeight; VH = innerHeight; rebuild(); }, 140); });
 var need = ['650 40px Anybody','500 40px Anybody','800 40px "Bricolage Grotesque"'];
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(function(){ cache = {}; rebuild(); }, rebuild); else rebuild();
 addEventListener('load', function(){ if (!ready) rebuild(); else fitHead(); });

@@ -23,11 +23,22 @@
   .pl-row span:hover{font-stretch:calc((var(--s) + var(--up))*1%)}
   .pl-row:hover .pl-any{font-stretch:100%}
 }
+.jx-reg .pl-row span:not(.pl-any){--jw:var(--s);font-variation-settings:"wdth" var(--jw);transition:--jw .45s cubic-bezier(.3,1.35,.5,1)}
+@media (hover:hover) and (pointer:fine){
+  .jx-reg .pl-row:hover span:not(.pl-any){--jw:calc(var(--s) - var(--dn))}
+  .jx-reg .pl-row span:not(.pl-any):hover{--jw:calc(var(--s) + var(--up))}
+}
 .pl-own{margin:clamp(16px,2.6vh,26px) 0 0;font-size:15px;line-height:1.4;color:#35504f;max-width:38em}
-/* you stay in charge */
-.pl-charge{display:flex;align-items:flex-end;gap:clamp(24px,3.68vw,64px);gap:clamp(24px,4cqw,64px);margin-top:clamp(64px,12vh,128px);padding-top:clamp(20px,3.4vh,34px);border-top:2px solid var(--ink)}
-.pl-charge h3{flex:none;margin:0;font-size:clamp(40px,5.89vw,112px);font-size:clamp(40px,6.4cqw,112px);line-height:.88}
-.pl-charge p{margin:0 0 .25em;font-size:clamp(18px,1.47vw,23px);font-size:clamp(18px,1.6cqw,23px);line-height:1.32;max-width:27em}
+/* you stay in charge: Jinxo's five controls as five statements, each set a size bigger than the one before, with its one sentence beside it */
+.pl-charge{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:32px;margin-top:clamp(64px,12vh,128px);padding-top:clamp(20px,3.4vh,34px);border-top:2px solid var(--ink)}
+.pl-charge h3{grid-column:1;grid-row:1;margin:0;font-size:clamp(40px,6.81vw,128px);font-size:clamp(40px,7.4cqw,128px);line-height:.88}
+.pl-charge h3 br{display:none}
+.pl-sec{grid-column:2;grid-row:1;margin:0 0 .5em;font-size:clamp(18px,1.47vw,23px);font-size:clamp(18px,1.6cqw,23px);line-height:1.32;text-align:right}
+.pl-ctl{grid-column:1/-1;grid-row:2;list-style:none;margin:clamp(14px,2.4vh,26px) 0 0;padding:0}
+.pl-ctl li{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,3.68vw,64px);gap:clamp(24px,4cqw,64px);border-top:1px solid rgba(6,41,43,.45)}
+.pl-ctl h4{flex:1;min-width:0;margin:0;padding:.13em 0 .15em;font-size:calc(var(--k)*.92vw);font-size:calc(var(--k)*1cqw);line-height:.9}
+.pl-ctl p{flex:none;width:33%;margin:0;padding:8px 0;font-size:clamp(17px,1.47vw,23px);font-size:clamp(17px,1.6cqw,23px);line-height:1.3}
+.pl-ctl li:nth-child(1){--k:3.5}.pl-ctl li:nth-child(2){--k:4.1}.pl-ctl li:nth-child(3){--k:4.8}.pl-ctl li:nth-child(4){--k:5.6}.pl-ctl li:nth-child(5){--k:6.5}
 .pl-lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--duet);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
 @media (hover:hover) and (pointer:fine){.pl-lnk:hover{color:var(--duet);text-decoration-color:currentColor}}
 .pl-lnk:active{color:var(--duet);text-decoration-color:currentColor}
@@ -68,7 +79,12 @@
   .pl-lnk{display:inline-block;padding:11px 0;margin:-7px 0}
   .pl-charge{display:block}
   .pl-charge h3{font-size:16.19vw;font-size:17.6cqw}
-  .pl-charge p{margin-top:14px;font-size:17px}
+  .pl-charge h3 br{display:inline}
+  .pl-ctl{margin-top:16px}
+  .pl-ctl li{display:block;padding:9px 0 13px}
+  .pl-ctl h4{padding:0;font-size:calc(var(--k)*2.25vw);font-size:calc(var(--k)*2.45cqw);line-height:.92}
+  .pl-ctl p{width:auto;padding:0;margin-top:7px;font-size:17px}
+  .pl-sec{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(6,41,43,.45);text-align:left;font-size:17px}
   .pl-plan{display:block}
   .pl-free h3{font-size:17.48vw;font-size:19cqw}
   .pl-plan p{margin-top:8px;padding-bottom:0;font-size:17px;max-width:none}
@@ -86,7 +102,7 @@
   .pl-chair{display:block;width:calc(100% + var(--mx)*2);max-width:none;margin:0 calc(var(--mx)*-1)}
 }
 @media (prefers-reduced-motion:reduce){
-  .pl-row span{transition-duration:.25s}
+  .pl-row span,.jx-reg .pl-row span:not(.pl-any){transition-duration:.25s}
 }
 </style>
 <section class="pl" id="plans" aria-label="The bots it works with, and the plans">
@@ -98,8 +114,15 @@
   <p class="pl-own">All bot names and characters belong to their owners. Jinxo is not affiliated with them.</p>
 
   <div class="pl-charge">
-    <h3 class="disp" data-hl="k">You stay<br>in charge.</h3>
-    <p>Choose what each bot can do. See the actual message or file first, then say yes or no. Pause any bot and it stops right away. <a class="pl-lnk" href="https://getjinxo.com/security">Security and privacy, in plain words</a></p>
+    <h3 class="disp" data-hl="k">You stay <br>in charge.</h3>
+    <ul class="pl-ctl">
+      <li><h4 class="disp" data-hl>Choose what each bot can do.</h4><p>Posting, messaging people, sharing files and more.</p></li>
+      <li><h4 class="disp" data-hl>Approve before it happens.</h4><p>See the actual message or file first, then say yes or no.</p></li>
+      <li><h4 class="disp" data-hl>See who did what.</h4><p>What each bot did, what it asked and what it was stopped from doing.</p></li>
+      <li><h4 class="disp" data-hl>Pause any bot.</h4><p>It stops right away. Resume whenever you like.</p></li>
+      <li><h4 class="disp" data-hl>Keep work and home apart.</h4><p>Give each its own room, with its own people, bots, chats and files.</p></li>
+    </ul>
+    <p class="pl-sec"><a class="pl-lnk" href="https://getjinxo.com/security">Security and privacy, in plain words</a></p>
   </div>
 
   <div class="pl-plans">
