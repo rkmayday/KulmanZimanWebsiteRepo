@@ -98,12 +98,16 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .plushb{flex:none;position:relative;z-index:2;display:block;width:calc(var(--ph)*.969);height:var(--ph);margin:var(--hop) 0 -.035em;padding:0;border:0;background:none;border-radius:28%;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
 .plushb img{width:100%;height:100%;transform-origin:50% 100%;transition:rotate .45s cubic-bezier(.3,1.6,.5,1),translate .45s cubic-bezier(.3,1.6,.5,1)}
 .bot{position:absolute;height:auto;max-width:none;z-index:3;pointer-events:none}
+/* on phones Muse stands beside the plush where there is room and Duet takes its place on "each": the .ph copies show only there */
+.bot.ph{display:none}
+/* small cast portraits: every character whole, inside a square */
+.meta img,.strip img,.q-meta img,.hp-meta img{aspect-ratio:1/1;object-fit:contain}
 .answer{color:var(--mint)}
 /* the cast sits on the letters either side of the plush */
-.b-grok{width:min(.5em,var(--bw));left:calc(var(--wk,1)*-.08em);bottom:.455em}
-.b-muse{width:min(.6em,var(--bw));left:calc(var(--wk,1)*.46em);bottom:.49em}
-.b-duet{width:min(.52em,var(--bw));left:calc(var(--wk,1)*-.1em);bottom:.44em}
-.b-dots{width:min(.74em,var(--bw));left:calc(var(--wk,1)*.98em);bottom:.385em}
+.b-grok{width:calc(min(.5em,calc(var(--bw)*.9))*var(--ck,1));left:calc(var(--wk,1)*0em);bottom:.58em}
+.b-muse{width:calc(min(.54em,calc(var(--bw)*.97))*var(--ck,1));left:calc(var(--wk,1)*.56em);bottom:.56em}
+.b-duet{width:calc(min(.56em,var(--bw))*var(--ck,1));left:calc(var(--wk,1)*-.04em);bottom:.57em}
+.b-dots{width:calc(min(.92em,calc(var(--bw)*1.65))*var(--ck,1));left:calc(var(--wk,1)*.88em);bottom:.6em}
 .wallbox>.cta{position:absolute;right:0;left:var(--ctal,auto);bottom:var(--ctab,.17em);height:.66em;min-width:1.05em}
 .band{margin-top:auto;display:grid;grid-template-columns:minmax(0,var(--cx,63%)) minmax(0,1fr);align-items:end;padding:20px 0 24px}
 .deck{margin:0;padding-right:clamp(24px,4vw,64px);max-width:31em;font-size:clamp(18px,1.62vw,26px);line-height:1.26;color:var(--cream)}
@@ -307,10 +311,11 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
   .le{font-size:var(--fe,calc((100vw - 2*var(--mx))/6.05))}
   .jx-in .w-each{animation-name:shoveD}.jx-in .wall .w-other{animation-name:shoveU}.bot{--sx:0em}
   .plushb{margin:var(--hop) 0 calc(var(--ph)*-.1) 3%}
-  .b-grok{width:.36em;left:calc(var(--wk,1)*-.03em);bottom:.47em}
-  .b-muse{width:.4em;left:calc(var(--wk,1)*.36em);bottom:.5em}
-  .b-duet{width:.3em;left:calc(var(--wk,1)*1.1em);bottom:.455em}
-  .b-dots{width:.46em;left:calc(var(--wk,1)*1.4em);bottom:.425em}
+  .bot.ph{display:block}.w-each .b-muse,.w-other .b-duet{display:none}
+  .b-grok{width:calc(.31em*var(--ck,1));left:calc(var(--wk,1)*.01em);bottom:.47em}
+  .b-muse{width:calc(.46em*var(--ck,1));left:calc(var(--wk,1)*1.11em);bottom:.63em}
+  .b-duet{width:calc(.34em*var(--ck,1));left:calc(var(--wk,1)*.42em);bottom:.5em}
+  .b-dots{width:calc(.5em*var(--ck,1));left:calc(var(--wk,1)*1.5em);bottom:.64em}
   .wallbox>.cta{position:relative;left:auto;right:auto;bottom:auto;height:auto;margin-top:16px}
   .cta .ci{grid-template-columns:auto auto minmax(0,1fr);column-gap:.2em;padding:.36em .32em .4em;font-size:10.85vw;font-size:11.9cqw}
   .cta .k2{grid-row:1;grid-column:2}
@@ -459,7 +464,7 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
   <div class="wallbox" id="wallbox">
     <h1 class="wall disp" id="wall" aria-label="Your AIs can’t talk to each other. Here they can.">
       <span class="r r1"><span class="ln la">Your AIs</span><span class="ln lb"><span class="cant">can’t<i></i></span> talk</span></span>
-      <span class="r r2"><span class="ln lc">to <span class="w-each"><i class="at"><img class="bot b-grok" src="/preview/jinxo-img/grok.webp" width="256" height="256" alt="Grok Bot"><img class="bot b-muse" src="/preview/jinxo-img/muse.webp" width="256" height="256" alt="Muse"></i>each</span></span><button class="plushb" id="plushb" type="button" aria-label="The Jinxo plush. Tap and it hops."><img class="plush" src="/preview/jinxo-img/plush-cut.webp" width="374" height="386" alt="Jinxo, the fuzzy green plush, sitting in the gap between the words"></button><span class="ln ld w-other"><i class="at"><img class="bot b-duet" src="/preview/jinxo-img/duet.webp" width="256" height="256" alt="Duet"><img class="bot b-dots" src="/preview/jinxo-img/dots.webp" width="256" height="256" alt="Dots"></i>other.</span></span>
+      <span class="r r2"><span class="ln lc">to <span class="w-each"><i class="at"><img class="bot b-grok" src="/preview/jinxo-img/grok.webp" width="376" height="374" alt="Grok Bot"><img class="bot b-muse" src="/preview/jinxo-img/muse.webp" width="560" height="645" alt="Muse"><img class="bot b-duet ph" src="/preview/jinxo-img/duet.webp" width="424" height="338" alt="Duet"></i>each</span></span><button class="plushb" id="plushb" type="button" aria-label="The Jinxo plush. Tap and it hops."><img class="plush" src="/preview/jinxo-img/plush-cut.webp" width="374" height="386" alt="Jinxo, the fuzzy green plush, sitting in the gap between the words"></button><span class="ln ld w-other"><i class="at"><img class="bot b-duet" src="/preview/jinxo-img/duet.webp" width="424" height="338" alt="Duet"><img class="bot b-dots" src="/preview/jinxo-img/dots.webp" width="479" height="246" alt="Dots"><img class="bot b-muse ph" src="/preview/jinxo-img/muse.webp" width="560" height="645" alt="Muse"></i>other.</span></span>
       <span class="r r3"><span class="ln le answer">Here they can.<i class="at" id="bl"></i></span></span>
     </h1>
     <a class="cta" id="cta1" href="https://getjinxo.com/" aria-label="Create account"><span class="ci"><b class="k1">Create</b><b class="k2">account</b><span class="ar" aria-hidden="true"><svg><use href="#arh"/></svg></span></span></a>
@@ -609,7 +614,7 @@ function voice(k, text, W, lo, hi){
   }
   return {lines:[text], fs:fs, wd:[wdFor(m,W/fs)]};
 }
-function img(k){ return '<img src="/preview/jinxo-img/' + k + '.webp" width="256" height="256" alt="">'; }
+function img(k){ var d = {muse:[560,645], dots:[276,238], grok:[376,374], duet:[424,338]}[k]; return '<img src="/preview/jinxo-img/' + (k === 'dots' ? 'dots-s' : k) + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="">'; }
 
 var fns = [], rz = [], raf = 0, dock = {a:0, to:0, rect:null, mode:'side', subs:[]};
 function frame(){
@@ -688,6 +693,16 @@ function fit(){
   }
   /* where the plush had to give up height the cast shrinks with it */
   if (!mob){ S = plush.offsetHeight + (parseFloat(getComputedStyle(plush).marginTop) || 0); S = (S - .53*fsNow)/.71; if (S < Math.min(.6*fsNow, J.clamp(innerWidth*.09, 178, 250)) - 1) wall.style.setProperty('--bw', Math.max(44, S).toFixed(1) + 'px'); }
+  /* the cast stays whole and clear of the line above: it shrinks to the air it has */
+  (function(){ var lines = [].slice.call(wall.querySelectorAll('.ln'));
+    lines.forEach(function(l){ l.style.removeProperty('--ck'); l._k = 1; });
+    [].forEach.call(wall.querySelectorAll('.bot'), function(b){ var own = b.closest('.ln'), br = b.getBoundingClientRect(), or = own ? own.getBoundingClientRect() : br, lim = -1e9;
+      if (!br.height || !own) return;
+      lines.forEach(function(l){ var r = l.getBoundingClientRect(); if (l !== own && r.top < or.top - 4 && r.left < br.right && r.right > br.left) lim = Math.max(lim, r.bottom - r.height*(mob ? .14 : .12)); });
+      if (br.top < lim + 5) own._k = Math.min(own._k, (br.bottom - lim - 5)/br.height); });
+    /* side by side on one row the whole cast shrinks together; stacked on phones each line keeps its own size */
+    if (!mob){ var kk = Math.min.apply(null, lines.map(function(l){ return l._k; })); lines.forEach(function(l){ l._k = kk; }); }
+    lines.forEach(function(l){ if (l._k < 1) l.style.setProperty('--ck', Math.max(.45, l._k).toFixed(3)); }); })();
   if (mob){ box.style.removeProperty('--ctal'); box.style.removeProperty('--ctab'); hero.style.removeProperty('--cx'); return; }
   /* the button is the last block of the wall: from the end of "can." to the right edge, as tall as a capital */
   /* offsets, not client rects: the load animation is still moving these words */
