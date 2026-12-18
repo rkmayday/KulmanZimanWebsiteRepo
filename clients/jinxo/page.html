@@ -19,7 +19,7 @@ function m(){var W=w.innerWidth,h=Math.min(w.innerHeight,d.clientHeight||w.inner
   c.toggle('jx-still',rm.matches||h<(ph?600:560));c.toggle('jx-lo',h<620);c.toggle('jx-mid',h<690)}
 m();w.addEventListener('resize',m);
 function f(){w.jxcss=1;if(w.jxcssf)w.jxcssf()}w.jxfont=f;
-setTimeout(function(){d.classList.add('jx-in')},3200)})(document.documentElement,window);
+setTimeout(function(){d.classList.add('jx-in')},2500)})(document.documentElement,window);
 </script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" media="print" onload="this.media='all';jxfont()" onerror="jxfont()">
@@ -45,25 +45,30 @@ body{margin:0;background:var(--teal);color:var(--cream);font-family:Newsreader,G
 img{display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cheek);outline-offset:3px}
-.split :focus-visible,.argue :focus-visible,.end :focus-visible{outline-color:var(--deep)}
+.split :focus-visible,.argue :focus-visible,.end :focus-visible,.hp :focus-visible,.q-sec :focus-visible,.pl :focus-visible{outline-color:var(--deep)}
+.pl .pl-max :focus-visible{outline-color:var(--cheek)}
 .split .sp-q[aria-pressed="true"]:focus-visible{outline-color:var(--cream);outline-offset:-5px}
 .disp{font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;line-height:.86;letter-spacing:0;margin:0}
 .voice{font-family:Anybody,"Bricolage Grotesque",sans-serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--cheek);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s,color .3s}
-@media (hover:hover){.lnk:hover{color:var(--cheek);text-decoration-color:currentColor}}
+@media (hover:hover) and (pointer:fine){.lnk:hover{color:var(--cheek);text-decoration-color:currentColor}}
 .lnk.hv,.lnk:active{color:var(--cheek);text-decoration-color:currentColor}
+/* on the cream morning and on the mint an orange word would vanish: there it turns rust, or keeps its ink and trades the underline */
+.day .lnk.hv,.day .lnk:active{color:var(--duet)}
+.split .lnk:active{color:var(--deep);text-decoration-color:var(--deep)}
+@media (hover:hover) and (pointer:fine){.day .lnk:hover{color:var(--duet)}.split .lnk:hover{color:var(--deep);text-decoration-color:var(--deep)}}
 .tick{width:44px;height:44px;border-radius:50%;background:var(--dots);display:grid;place-items:center}
 .tick svg{width:22px;height:22px;display:block}
 /* ---------- the call to action is a block of the wall: the arrow takes the space, the word gets squashed ---------- */
 .cta{display:block;container-type:inline-size;background:var(--cheek);color:var(--deep);text-decoration:none;font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-variation-settings:"opsz" 96;line-height:.92;cursor:pointer;transition:background-color .3s,color .3s}
-.cta .ci{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.16em;align-content:center;height:100%;padding:0 .26em;font-size:min(23.6cqw,.3em)}
+.cta .ci{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.16em;align-content:center;height:100%;padding:0 .26em;font-size:.24em;font-size:min(23.6cqw,.3em)}
 .cta b{font-weight:800;font-stretch:100%;white-space:nowrap;transition:font-stretch .45s cubic-bezier(.3,1.4,.5,1)}
 .cta .k2{grid-row:2;grid-column:1/3}
-.cta .ar{grid-row:1;grid-column:2;position:relative;align-self:center;height:.6em;min-width:.55em;max-width:.8em}
+.cta .ar{grid-row:1;grid-column:2;position:relative;align-self:center;justify-self:end;height:.6em;width:.55em}
 .cta .ar::before{content:"";position:absolute;left:0;right:.07em;top:50%;height:.15em;margin-top:-.075em;background:currentColor}
 .cta .ar svg{position:absolute;right:0;top:0;width:.42em;height:.6em;display:block}
-@media (hover:hover){.cta:hover{background:#fff3df}.cta:hover .k1{font-stretch:75%}}
+@media (hover:hover) and (pointer:fine){.cta:hover{background:#fff3df}.cta:hover .k1{font-stretch:75%}}
 .cta:focus-visible .k1{font-stretch:75%}
 .cta:active{background:var(--mint)}
 
@@ -72,12 +77,13 @@ a{color:inherit}
 .top{position:relative;z-index:4;height:72px;flex:none;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .brand svg{width:47px;height:40px;overflow:visible;transform-origin:50% 90%;transition:rotate .4s cubic-bezier(.3,1.6,.5,1)}
-@media (hover:hover){.brand:hover svg{rotate:-9deg}.brand:hover b{color:var(--mint)}.plushb:hover img{rotate:-4deg;translate:0 -5px}}
+@media (hover:hover) and (pointer:fine){.brand:hover svg{rotate:-9deg}.brand:hover b{color:var(--mint)}.plushb:hover img{rotate:-4deg;translate:0 -5px}}
 .brand b{font-family:Sora,"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:100%;font-size:24px;letter-spacing:.04em;line-height:1;color:var(--cream);transition:color .3s}
 .signin{display:inline-flex;align-items:center;min-height:44px;font-size:19px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:2px;transition:text-decoration-color .3s,color .3s}
-.signin:hover{text-decoration-color:var(--cheek);color:#fff}
+@media (hover:hover) and (pointer:fine){.signin:hover{text-decoration-color:var(--cheek);color:#fff}}
+.signin:active{text-decoration-color:var(--cheek);color:#fff}
 .wallbox{position:relative;font-size:var(--fs)}
-html:not(.jx-in) .wallbox{visibility:hidden}
+html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .wall{display:block;font-size:1em;font-stretch:var(--wd,75%);white-space:nowrap;color:var(--cream)}
 .wall .r{display:flex;justify-content:space-between;align-items:baseline;line-height:.86}
 .wall .ln{display:block;position:relative}
@@ -107,16 +113,16 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 @media (min-width:2200px){.deck{font-size:31px}.fine{font-size:16.5px}.fine .who{font-size:19px}}
 .vn.g{font-weight:900;font-stretch:112%}.vn.m{font-weight:300;font-stretch:92%}.vn.u{font-weight:450;font-stretch:70%}.vn.d{font-weight:650;font-stretch:100%}
 
-/* load timeline: the plush drops into the gap and shoves the words */
+/* load timeline: the plush drops into the gap and shoves the words. It starts when the wall has been fitted and shown (html.jx-in), not before */
 @media (prefers-reduced-motion:no-preference){
-  .plushb img{animation:drop 1.5s .45s backwards}
-  .w-each{animation:shoveL .8s cubic-bezier(.2,1.6,.4,1) 1.3s backwards}
-  .w-other{animation:shoveR .8s cubic-bezier(.2,1.6,.4,1) 1.3s backwards}
-  .bot{animation:hop .8s cubic-bezier(.2,1.6,.4,1) 1.3s backwards}
+  .jx-in .plushb img{animation:drop 1.5s .3s backwards}
+  .jx-in .w-each{animation:shoveL .8s cubic-bezier(.2,1.6,.4,1) 1.15s backwards}
+  .jx-in .w-other{animation:shoveR .8s cubic-bezier(.2,1.6,.4,1) 1.15s backwards}
+  .jx-in .bot{animation:hop .8s cubic-bezier(.2,1.6,.4,1) 1.15s backwards}
   .b-muse,.b-grok{--sx:.3em}.b-duet,.b-dots{--sx:-.3em}
-  .b-grok,.b-dots{animation-duration:.95s}
-  .cant i{animation:strike .4s cubic-bezier(.7,0,.2,1) 2.05s backwards}
-  .answer{animation:bump .6s cubic-bezier(.3,1.5,.5,1) 2.35s backwards}
+  .jx-in .b-grok,.jx-in .b-dots{animation-duration:.95s}
+  .jx-in .cant i{animation:strike .4s cubic-bezier(.7,0,.2,1) 1.9s backwards}
+  .jx-in .answer{animation:bump .6s cubic-bezier(.3,1.5,.5,1) 2.2s backwards}
 }
 @keyframes drop{0%{transform:translateY(-110vh) rotate(-16deg);animation-timing-function:cubic-bezier(.45,0,.85,.45)}58%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:cubic-bezier(.2,.8,.4,1)}68%{transform:translateY(0) scale(1.13,.83);animation-timing-function:cubic-bezier(.3,1.6,.5,1)}100%{transform:none}}
 @keyframes shoveL{0%{transform:translateX(.3em)}100%{transform:none}}
@@ -139,7 +145,7 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .sp-q{display:flex;align-items:center;width:100%;min-height:44px;padding:5px 0;border:0;border-bottom:1px solid rgba(6,41,43,.45);background:none;color:var(--ink);cursor:pointer;text-align:left;font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(20px,1.9vw,31px);line-height:1.06;-webkit-tap-highlight-color:transparent;transition:padding .35s cubic-bezier(.3,1.4,.5,1),font-weight .3s,background-color .3s,color .3s}
 /* the one that was asked is set in ink, heavier, and takes more of the column */
 .sp-q[aria-pressed="true"]{font-weight:700;padding:.3em 12px .34em 14px;background:var(--ink);color:var(--cream)}
-@media (hover:hover){
+@media (hover:hover) and (pointer:fine){
   .sp-q:hover{padding-left:14px;background:rgba(246,235,218,.45)}
   .sp-q[aria-pressed="true"]:hover{padding-left:24px;background:var(--deep)}
 }
@@ -224,10 +230,11 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .catch header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .catch h3{margin:4px 0 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 40;font-size:30px;line-height:.95;white-space:nowrap}
 .catch .x{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border-radius:50%;border:0;background:var(--teal);cursor:pointer;display:grid;place-items:center;transition:background-color .3s,rotate .4s cubic-bezier(.3,1.4,.5,1)}
-.catch .x:hover{background:var(--cheek);rotate:90deg}
+@media (hover:hover) and (pointer:fine){.catch .x:hover{background:var(--cheek);rotate:90deg}.catch .x:hover path{stroke:var(--deep)}}
+.catch .x:active{background:var(--cheek)}
 .catch .x svg{width:14px;height:14px;display:block}
 .catch .x path{stroke:var(--cream);transition:stroke .3s}
-.catch .x:hover path{stroke:var(--deep)}
+.catch .x:active path{stroke:var(--deep)}
 .catch p{margin:4px 0 8px;font-size:16px;line-height:1.3}
 .catch.mini #catchl,.catch.bar #catchl{display:none}
 .catch.bar{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;column-gap:18px;align-items:center;padding:7px 12px 7px 18px}
@@ -254,8 +261,8 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .jump{position:absolute;z-index:3;left:var(--jl,50%);bottom:calc(.57em - var(--jh)*.02);width:calc(var(--jh)*1.058);height:var(--jh);max-width:none;margin-left:calc(var(--jh)*-.53);rotate:4deg;pointer-events:none}
 .end-row{display:flex;align-items:center;gap:clamp(22px,3.4vw,56px);padding:clamp(14px,2.4vh,26px) 0 clamp(20px,3.6vh,54px)}
 .end .cta{flex:none;width:clamp(250px,min(27vw,40vh),420px);background:var(--deep);color:var(--cream)}
-.end .cta .ci{font-size:23.6cqw;padding:.2em .26em .24em}
-.end .cta:hover{background:var(--teal);color:#fff}
+.end .cta .ci{font-size:clamp(59px,min(6.37vw,9.44vh),99px);font-size:23.6cqw;padding:.2em .26em .24em}
+@media (hover:hover) and (pointer:fine){.end .cta:hover{background:var(--teal);color:#fff}}
 .end .cta:active{background:var(--dots)}
 .end .caps{margin:0;max-width:20em;font-size:clamp(19px,1.7vw,26px);line-height:1.22}
 .end .caps b{font-weight:650;font-variant-numeric:tabular-nums}
@@ -266,13 +273,15 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .foot nav{display:flex;flex-wrap:wrap;gap:2px 22px;justify-content:flex-end;align-content:flex-start;font-size:17px}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .foot a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s}
-.foot a:hover{text-decoration-color:var(--deep)}
+@media (hover:hover) and (pointer:fine){.foot a:hover{text-decoration-color:var(--deep)}.foot .zs-credit a:hover{opacity:.6}}
+.foot a:active{text-decoration-color:var(--deep)}
 .foot .zs-credit a{transition:opacity .3s}
-.foot .zs-credit a:hover{opacity:.6}
-@media (min-width:761px) and (max-height:800px){
+@media (min-width:761px) and (max-height:700px){
   :root{--ph:min(23vh,21vw);--hop:10px}
   .top{height:56px}
   .hero .band{padding-top:12px}
+}
+@media (min-width:761px) and (max-height:800px){
   .end{--jh:min(28vh,25vw)}
   .end .cta{width:clamp(220px,min(27vw,38vh),420px)}
   .end-row{padding:10px 0 20px}
@@ -296,14 +305,14 @@ html:not(.jx-in) .wallbox{visibility:hidden}
   .lc{font-size:var(--fc,calc((100vw - 2*var(--mx))/3.12))}
   .ld{font-size:var(--fd,calc((100vw - 2*var(--mx))/2.44))}
   .le{font-size:var(--fe,calc((100vw - 2*var(--mx))/6.05))}
-  .w-each{animation-name:shoveD}.wall .w-other{animation-name:shoveU}.bot{--sx:0em}
+  .jx-in .w-each{animation-name:shoveD}.jx-in .wall .w-other{animation-name:shoveU}.bot{--sx:0em}
   .plushb{margin:var(--hop) 0 calc(var(--ph)*-.1) 3%}
   .b-grok{width:.36em;left:calc(var(--wk,1)*-.03em);bottom:.47em}
   .b-muse{width:.4em;left:calc(var(--wk,1)*.36em);bottom:.5em}
   .b-duet{width:.3em;left:calc(var(--wk,1)*1.1em);bottom:.455em}
   .b-dots{width:.46em;left:calc(var(--wk,1)*1.4em);bottom:.425em}
   .wallbox>.cta{position:relative;left:auto;right:auto;bottom:auto;height:auto;margin-top:16px}
-  .cta .ci{grid-template-columns:auto auto minmax(0,1fr);column-gap:.2em;padding:.36em .32em .4em;font-size:12.4cqw}
+  .cta .ci{grid-template-columns:auto auto minmax(0,1fr);column-gap:.2em;padding:.36em .32em .4em;font-size:10.85vw;font-size:11.9cqw}
   .cta .k2{grid-row:1;grid-column:2}
   .cta .ar{grid-column:3}
   .band{display:block;padding:14px 0 22px}
@@ -337,7 +346,7 @@ html:not(.jx-in) .wallbox{visibility:hidden}
   .a-head{display:block;font-size:16px;padding-bottom:8px}
   .a-head .sample{text-align:left;font-size:12.5px;margin-top:2px}
   .row{flex-direction:column;align-items:stretch;justify-content:flex-end}
-  .row .meta{width:auto;flex:none;flex-direction:row;align-items:center;gap:8px;height:44px;padding:0;font-size:13px;transform-origin:0 50%}
+  .row .meta{width:auto;flex:none;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0;font-size:13px;transform-origin:0 50%}
   .row .meta img{width:40px}
   .row .blk{flex:none}
   .row.k-done .meta{font-size:13px;line-height:1.2}
@@ -363,13 +372,14 @@ html:not(.jx-in) .wallbox{visibility:hidden}
   .catch.tr{top:12px;bottom:auto;--off:calc(-100% - 30px)}
   .catch h3{font-size:27px}
   .catch p{font-size:15px}
-  .end{--jh:min(52vw,30vh);--efs:calc((100vw - 2*var(--mx))/3.14);--jl:calc(100% + var(--mx) - 8px - var(--jh)*.53)}
-  .s-n .jump{display:none}.s-m .jump{display:block}
-  .end-in{padding-top:calc(var(--jh) - var(--efs)*.29 + 14px)}
+  /* the plush stands on the two ascenders, one foot on the k of Ask and one on the h of them: on the letters, never in front of one */
+  .end{--jh:min(52vw,30vh);--efs:calc((100vw - 2*var(--mx))/3.14);--jl:.5em}
+  .s-n .jump{display:none}.s-m .jump{display:block;bottom:calc(.775em - var(--jh)*.02)}
+  .end-in{padding-top:calc(var(--jh) - var(--efs)*.085 + 14px)}
   .end-h .fl{display:block}
   .end-row{display:block;padding-top:16px}
   .end .cta{width:100%}
-  .end .cta .ci{font-size:12.4cqw;padding:.36em .32em .4em}
+  .end .cta .ci{font-size:10.85vw;font-size:11.9cqw;padding:.36em .32em .4em}
   .end .caps{font-size:18px;margin-top:14px;max-width:none}
   .foot-cols{grid-template-columns:1fr}
   .foot nav{justify-content:flex-start}
@@ -392,7 +402,8 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .jx-still .sp-stage,.jx-still .stage,.jx-still .stage2{position:relative}
 .jx-still .sp-stage{height:max(100vh,640px)}
 .jx-still .stage{height:max(170vh,1100px)}
-.jx-still .stage2{height:auto;min-height:max(100vh,560px)}
+.jx-still .stage2{height:auto;min-height:max(100vh,560px);grid-template-rows:auto auto}
+.jx-still .w-right,.jx-still .pile{min-height:auto}
 .jx-still .day{clip-path:none}
 @media (prefers-reduced-motion:reduce){
   .catch,.catch.on,.sp-pick,.sp-block,.split.pk .sp-pick{transition:none}
@@ -416,7 +427,8 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 /* fingers: every text link is at least 44px tall to tap, on tablets too */
 @media (pointer:coarse){
   .hint .lnk{min-height:44px;padding:11px 0;margin:-9px 0}
-  .catch .lnk{min-height:44px}
+  .catch .lnk,.catch.bar .lnk{min-height:44px}
+  .foot .zs-credit a{display:inline-block;padding:15px 2px;margin:-15px -2px}
   .mt .mt-lnk,.pl .pl-lnk{display:inline-block;padding:13px 0;margin:-9px 0}
 }
 /* upright windows: the argument starts under its rule and is written downwards, so the scene never arrives as an empty field */
@@ -512,7 +524,7 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
 
 <section class="end" id="end">
   <div class="end-in">
-    <h2 class="disp end-h" aria-label="Ask them anything."><span class="fl">Ask the<span class="seat s-m">m<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="" loading="lazy"></span></span> <span class="fl">a<span class="seat s-n">n<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="The Jinxo plush, gold stars for eyes, arms thrown up, sitting on the headline" loading="lazy"></span>ything.</span></h2>
+    <h2 class="disp end-h" aria-label="Ask them anything."><span class="fl">As<span class="seat s-m">k<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="465" alt="" loading="lazy"></span> them</span> <span class="fl">a<span class="seat s-n">n<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="The Jinxo plush, gold stars for eyes, arms thrown up, sitting on the headline" loading="lazy"></span>ything.</span></h2>
     <div class="end-row">
       <a class="cta" href="https://getjinxo.com/" aria-label="Create account"><span class="ci"><b class="k1">Create</b><b class="k2">account</b><span class="ar" aria-hidden="true"><svg><use href="#arh"/></svg></span></span></a>
       <p class="caps">Make your free account with your email, or with Google in one tap. Add your bots. <b>Ask once.</b></p>
@@ -567,6 +579,12 @@ function meas(text, fam, wt){
   probe.style.fontStretch = F[2] + '%'; b = probe.getBoundingClientRect().width/200;
   return (cache[k] = [a, b, F[1], F[2]]);
 }
+/* the same line at one setting of the width axis (for the settings beyond a family's usual range) */
+function measAt(text, fam, wt, st){
+  var k = fam + wt + '@' + st + '|' + text; if (cache[k]) return cache[k];
+  meas('a', fam, wt); probe.style.fontFamily = FAM[fam][0]; probe.style.fontWeight = wt; probe.style.fontVariationSettings = FAM[fam][3]; probe.textContent = text; probe.style.fontStretch = st + '%';
+  return (cache[k] = probe.getBoundingClientRect().width/200);
+}
 function emAt(m, w){ return m[0] + (m[1]-m[0])*(w-m[2])/(m[3]-m[2]); }
 function wdFor(m, em){ return clamp(m[2] + (m[3]-m[2])*(em-m[0])/((m[1]-m[0]) || 1), m[2], m[3]); }
 /* each bot has a weight and a width it likes to speak in */
@@ -620,6 +638,7 @@ function loadAll(again){
 /* the type is fitted with the real fonts if they are here within 1.2 s, with the device's own if not, and fitted again the moment they land */
 var late = false, fontsP = new Promise(function(res){ if (window.jxcss) res(); else window.jxcssf = res; }).then(loadAll);
 var readyP = Promise.race([fontsP, new Promise(function(res){ setTimeout(function(){ late = true; res(); }, 1200); })]).then(function(){ cache = {}; });
+readyP.then(function(){ try { dispatchEvent(new Event('jx:ready')); } catch (e){} });
 fontsP.then(function(){ cache = {}; if (late) refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){} });
 function ready(f){ readyP.then(function(){ try { f(); } catch (e){ console.error(e); } kick(); }); }
 /* how far a pinned scene has travelled: its own stage is the measure, not the window (a phone's toolbar changes the window) */
@@ -628,7 +647,7 @@ function prog(sec){ var r = sec.getBoundingClientRect(), st = sec.firstElementCh
 function fitW(el){ if (!el) return; el.style.fontSize = ''; var w = el.scrollWidth, c = el.clientWidth; if (c > 0 && w > c + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize)*c/w - .05).toFixed(2) + 'px'; }
 function setDock(rect, mode){ dock.rect = rect || dock.rect; dock.mode = mode || dock.mode; dock.to = rect ? 1 : 0;
   dock.subs.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
-var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
+var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, measAt:measAt, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
   onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit};
 Object.defineProperty(api, 'RM', {get:still});
 function heads(){ [].forEach.call(document.querySelectorAll('.sp-h,.s2g>h2,.end-h'), fitW); }
@@ -646,13 +665,16 @@ var hero = document.getElementById('top'), band = hero.querySelector('.band'), c
 var T = {a:'Your AIs', b:'can’t talk', c:'to each', d:'other.', e:'Here they can.'}, KEYS = ['a','b','c','d','e'];
 function fit(){
   var mob = J.MQ.matches, W = wall.clientWidth*.992, M = {}, each = J.meas('each','B',800), lo = 75, hi = 100, w, i, top = box.getBoundingClientRect().top + scrollY, vh = innerHeight, budget;
-  var root = document.documentElement, over, ph;
-  root.style.removeProperty('--ph'); top = box.getBoundingClientRect().top + scrollY;
+  var root = document.documentElement, over, ph, hop0, ph0, fsNow = 0, S;
+  root.style.removeProperty('--ph'); wall.style.removeProperty('--hop'); wall.style.removeProperty('--bw'); top = box.getBoundingClientRect().top + scrollY;
+  hop0 = parseFloat(getComputedStyle(plush).marginTop) || 0; ph0 = plush.offsetHeight;
   KEYS.forEach(function(k){ M[k] = J.meas(T[k],'B',800); });
   function apply(w){
     wall.style.setProperty('--wd', w.toFixed(1) + '%'); wall.style.setProperty('--wk', (J.emAt(each,w)/each[0]).toFixed(3));
     if (mob) KEYS.forEach(function(k){ wall.style.setProperty('--f' + k, (W/J.emAt(M[k],w)).toFixed(2) + 'px'); });
-    else box.style.setProperty('--fs', (W/(J.emAt(M.a,w) + J.emAt(M.b,w) + .17*J.emAt(M.a,w)/M.a[0])).toFixed(2) + 'px');
+    else { fsNow = W/(J.emAt(M.a,w) + J.emAt(M.b,w) + .17*J.emAt(M.a,w)/M.a[0]); box.style.setProperty('--fs', fsNow.toFixed(2) + 'px');
+      /* the cast stands on the second line: that line sits far enough under the first that no head touches a letter above it */
+      wall.style.setProperty('--hop', Math.max(hop0, .97*fsNow - ph0).toFixed(1) + 'px'); }
     return wall.offsetHeight;
   }
   if (mob) box.style.removeProperty('--fs');
@@ -664,6 +686,8 @@ function fit(){
     else { for (i = 0; i < 7; i++){ w = (lo+hi)/2; if (apply(w) > budget) lo = w; else hi = w; } w = hi; }
     apply(w);
   }
+  /* where the plush had to give up height the cast shrinks with it */
+  if (!mob){ S = plush.offsetHeight + (parseFloat(getComputedStyle(plush).marginTop) || 0); S = (S - .53*fsNow)/.71; if (S < Math.min(.6*fsNow, J.clamp(innerWidth*.09, 178, 250)) - 1) wall.style.setProperty('--bw', Math.max(44, S).toFixed(1) + 'px'); }
   if (mob){ box.style.removeProperty('--ctal'); box.style.removeProperty('--ctab'); hero.style.removeProperty('--cx'); return; }
   /* the button is the last block of the wall: from the end of "can." to the right edge, as tall as a capital */
   /* offsets, not client rects: the load animation is still moving these words */
@@ -849,8 +873,8 @@ var STILL = [.42,.62,.86,.8,.62,1.5];
 var AR = [
  /* the scene never arrives empty: Muse's first line is already under the title when the stage pins */
  {k:'title', d:['They argue','it out.'], m:[['They argue','it out.']], w:[[0,1],[T[0],1],[T[1],.3],[T[2],.2],[T[3],.16],[T[4],.14],[T[5],.2]]},
- {k:'muse', d:['Name idea:','Golden Hour Bakery.'], m:[['Name idea:','Golden Hour Bakery.'],['Name idea:','Golden Hour','Bakery.'],['Name idea:','Golden','Hour','Bakery.']], w:[[T[0],.62],[T[1],1],[T[2],.5],[T[3],.36],[T[4],.24],[T[5],0]], wm:[[T[0],1.4],[T[1],1.6],[T[2],.5],[T[3],.3],[T[4],0]]},
- {k:'grok', d:['Sounds like a','candle shop.'], m:[['Sounds like a','candle shop.'],['Sounds like','a candle','shop.'],['Sounds','like a','candle','shop.']], w:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.36],[T[5],0]], wm:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.3],[T[5],0]]},
+ {k:'muse', d:['Name idea:','Golden Hour Bakery.'], m:[['Name idea:','Golden Hour Bakery.'],['Name idea:','Golden Hour','Bakery.'],['Name idea:','Golden','Hour','Bakery.']], w:[[T[0],.62],[T[1],1],[T[2],.5],[T[3],.36],[T[4],.24],[T[5],0]], wm:[[T[0],1.4],[T[1],1.6],[T[2],.5],[T[3],0]]},
+ {k:'grok', d:['Sounds like a','candle shop.'], m:[['Sounds like a','candle shop.'],['Sounds like','a candle','shop.'],['Sounds','like a','candle','shop.']], w:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.36],[T[5],0]], wm:[[T[1],0],[T[2],1],[T[3],.56],[T[4],0]]},
  {k:'dots', d:['We like','Crumb Club!'], m:[['We like','Crumb Club!'],['We like','Crumb','Club!']], w:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.5]], wm:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.2]]},
  {k:'muse', d:['Crumb Club is cute.','I’m not crying.'], m:[['Crumb Club is cute.','I’m not crying.'],['Crumb Club','is cute.','I’m not crying.'],['Crumb Club','is cute.','I’m not','crying.']], w:[[T[3],0],[T[4],1],[T[5],.6]], wm:[[T[3],0],[T[4],1],[T[5],.2]]},
  {k:'done', d:['Crumb Club'], m:[['Crumb','Club']], w:[[T[4],0],[T[5],1.75]]}
@@ -865,6 +889,7 @@ function breaks(r, i, W, H){
   kf.forEach(function(k){ if (k[1] > pk[1]) pk = k; });
   AR.forEach(function(o){ sum += wAt(o.wm || o.w, pk[0]); });
   hT = Math.max(60, H*pk[1]/sum - 46);
+  if (J.RM){ sum = 0; STILL.forEach(function(v){ sum += v; }); hT = Math.max(60, H*STILL[i]/sum - 46); }
   r.m.forEach(function(c){ var fs = Infinity, fill; c.forEach(function(t){ fs = Math.min(fs, W/J.emAt(J.meas(t,'A',wt), pref)); });
     fill = Math.min(1, c.length*fs/hT) - c.length*.012; if (!best || fill > best.f + .02) best = {f:fill, c:c}; });
   return best.c;
@@ -881,12 +906,17 @@ function build(){
     var lines = [].slice.call(row.querySelectorAll('.fl')), M = lines.map(function(l){ return J.meas(l.textContent, B ? 'B' : 'A', B ? 800 : J.VO[r.k][0]); });
     /* E: each line's width in em at the narrowest setting it may take */
     rowEls.push({r:r, B:B, el:row, blk:row.querySelector('.blk'), meta:row.querySelector('.meta'), img:row.querySelector('.meta img'), lines:lines, M:M,
-      E:M.map(function(m){ return up && !B ? J.emAt(m, UPW[r.k][0]) : m[0]; })});
+      E:M.map(function(m){ return up && !B ? J.emAt(m, UPW[r.k][0]) : m[0]; }),
+      /* upright: a line that is pressed flat goes as wide as the face has (150), so it still reaches across */
+      X:up && !B ? lines.map(function(l){ return J.measAt(l.textContent, 'A', J.VO[r.k][0], 150); }) : null});
   });
+  /* phones: the name row above a speech is as tall as its words need (a larger minimum font size makes it taller than 44px) */
+  rowEls.forEach(function(o){ o.mh = mob && o.meta ? Math.max(44, Math.ceil(o.meta.scrollHeight)) : 0; });
 }
-function wAt(kf, p){
-  var i; if (p <= kf[0][0]) return kf[0][1];
-  for (i = 1; i < kf.length; i++) if (p <= kf[i][0]) return kf[i-1][1] + (kf[i][1]-kf[i-1][1])*J.sm((p-kf[i-1][0])/(kf[i][0]-kf[i-1][0]));
+/* hold: each speaker keeps the floor for a while and the hand-over is quicker, so a thumb that stops anywhere mostly finds a settled frame */
+function wAt(kf, p, hold){
+  var i, t; if (p <= kf[0][0]) return kf[0][1];
+  for (i = 1; i < kf.length; i++) if (p <= kf[i][0]){ t = (p-kf[i-1][0])/(kf[i][0]-kf[i-1][0]); if (hold) t = (t - .2)/.6; return kf[i-1][1] + (kf[i][1]-kf[i-1][1])*J.sm(t); }
   return kf[kf.length-1][1];
 }
 function layout(p){
@@ -895,13 +925,13 @@ function layout(p){
   /* upright: Muse already has the floor when the stage pins, so the scroll starts at the first interruption */
   if (up) p = .13 + .87*p;
   H -= res; if (res || rowsEl.style.paddingBottom){ rowsEl.style.paddingBottom = res ? res.toFixed(1) + 'px' : ''; rr = {bottom:rr.bottom - res, right:rr.right}; }
-  rowEls.forEach(function(o, i){ g[i] = J.RM ? STILL[i] : wAt(up && o.r.wm ? o.r.wm : o.r.w, p); sum += g[i]; });
+  rowEls.forEach(function(o, i){ g[i] = J.RM ? STILL[i] : wAt(up && o.r.wm ? o.r.wm : o.r.w, p, up); sum += g[i]; });
   rowEls.forEach(function(o, i){
-    var isT = o.r.k === 'title', isD = o.r.k === 'done', W = Wall - ((isT || mob) ? 0 : 124), fm = Infinity, lh = o.B ? .88 : 1, mh = (!isT && mob) ? 44 : 0, pad = mob ? 2 : 6;
+    var isT = o.r.k === 'title', isD = o.r.k === 'done', W = Wall - ((isT || mob) ? 0 : 124), fm = Infinity, lh = o.B ? .88 : 1, mh = o.mh, pad = mob ? 2 : 6;
     o.E.forEach(function(e){ fm = Math.min(fm, W/e); });
     hs[i] = H*g[i]/sum; caps[i] = o.lines.length*lh*fm + mh + pad;
-    /* nobody who is still in the frame is set smaller than 28px */
-    fl[i] = Math.min(caps[i], (o.lines.length*lh*MINFS + mh + pad)*J.clamp(g[i]/.12, 0, 1));
+    /* nobody who is still in the frame is set smaller than 28px (22px in a very short window) */
+    fl[i] = Math.min(caps[i], (o.lines.length*lh*(H < 560 ? 22 : MINFS) + mh + pad)*J.clamp(g[i]/.12, 0, 1));
   });
   for (pass = 0; pass < 3; pass++){
     extra = 0; free = 0;
@@ -912,11 +942,13 @@ function layout(p){
   need = 0; give = 0;
   hs.forEach(function(h, i){ if (h < fl[i]){ need += fl[i] - h; hs[i] = fl[i]; } else give += h - fl[i]; });
   if (need > 0 && give > 0) hs.forEach(function(h, i){ if (h > fl[i]) hs[i] -= Math.min(1, need/give)*(h - fl[i]); });
+  /* a window too small for those floors: everybody gives a little, nobody is cut */
+  need = 0; hs.forEach(function(h){ need += h; }); if (need > H + .5) hs.forEach(function(h, i){ hs[i] = h*H/need; });
   y = rr.bottom;
   for (var i = rowEls.length - 1; i >= 0; i--){
     var o = rowEls[i], h = hs[i], isT = o.r.k === 'title', isD = o.r.k === 'done';
     var a0 = isD ? (mob ? 100 : 150) : (mob ? 96 : 40), a1 = isD ? 60 : (mob ? 30 : 16), mo = J.sm((h-a0)/a1);
-    var metaW = (isT || mob) ? 0 : 124, metaH = (!isT && mob) ? 44*mo : 0, W = Wall - metaW, lh = o.B ? .88 : 1, n = o.lines.length, top = y - h, cut;
+    var metaW = (isT || mob) ? 0 : 124, metaH = o.mh*mo, W = Wall - metaW, lh = o.B ? .88 : 1, n = o.lines.length, top = y - h, cut;
     /* the catch-up panel takes its corner: lines beside it give way */
     if (d.a > 0 && d.rect && d.mode === 'side' && top < d.rect.bottom && y > d.rect.top - 6){ cut = rr.right - d.rect.left + 18; if (cut > 0 && cut < W*.6) W -= d.a*cut; }
     y = top;
@@ -925,10 +957,12 @@ function layout(p){
     o.el.style.height = h.toFixed(2) + 'px';
     o.el.style.visibility = g[i] < .012 ? 'hidden' : 'visible';
     o.blk.style.fontSize = fs.toFixed(2) + 'px';
-    o.lines.forEach(function(l, j){ l.style.fontStretch = J.wdFor(o.M[j], W*.992/Math.max(fs,1)).toFixed(1) + '%'; });
+    o.lines.forEach(function(l, j){ var want = W*.992/Math.max(fs,1), st = J.wdFor(o.M[j], want);
+      if (o.X && want > o.M[j][1]) st = 125 + 25*J.clamp((want - o.M[j][1])/((o.X[j] - o.M[j][1]) || 1), 0, 1);
+      l.style.fontStretch = st.toFixed(1) + '%'; });
     if (o.img && !mob) o.img.style.width = J.clamp(h*.5, 40, 104).toFixed(1) + 'px';
     /* a squashed line's face and name are squashed with it, never faded */
-    if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; }
+    if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; o.meta.style.minHeight = mob ? '0' : ''; }
   }
 }
 var built = false;
@@ -985,7 +1019,7 @@ function layout(p){
   dn = J.RM ? 1 : J.sm((p-.72)/.14); kNow = k; kk = k + dn;
   /* when the column is full the oldest line leaves as the newest arrives, whole lines only */
   for (i = 0; i < N; i++) hide[i] = Infinity;
-  for (m = FIRST + 1; m <= N + 1; m++){
+  for (m = FIRST + 1; m <= N + 1 && !J.RM; m++){
     sumv = m > N ? doneH : 0; for (i = 0; i < Math.min(m, N); i++) if (hide[i] === Infinity) sumv += strips[i].H;
     for (j = 0; j < N && sumv > Hav; j++) if (hide[j] === Infinity){ hide[j] = m; sumv -= strips[j].H; }
   }
@@ -998,7 +1032,7 @@ function layout(p){
   clks.forEach(function(c){ if (c.textContent !== tx) c.textContent = tx; }); aps.forEach(function(c){ if (c.textContent !== tp) c.textContent = tp; });
   dawn = J.RM ? 1 : J.clamp((e-.6)/.4,0,1);
   stage2.style.setProperty('--hz', ((1-dawn)*100).toFixed(2) + '%');
-  dt = Hav >= doneH ? dn : 0;
+  dt = Hav >= doneH || J.RM ? dn : 0;
   if (doneV < 0 || J.RM || Math.abs(dt - doneV) < .004) doneV = dt; else { doneV += (dt - doneV)*.2; moving = true; }
   done2.style.height = (doneH*doneV).toFixed(2) + 'px';
   return moving;

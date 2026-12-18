@@ -1,7 +1,7 @@
 <!-- scene 7: Meeting view. The page goes quiet: one photograph, one line, one slow change of light. -->
 <style>
 .mt{position:relative;z-index:1;background:#003425;color:var(--cream);padding:clamp(56px,11vh,120px) var(--mx) 0;container-type:inline-size}
-.mt-h{font-size:14.4cqw;white-space:nowrap;color:var(--cream)}
+.mt-h{font-size:13.25vw;font-size:14.4cqw;white-space:nowrap;color:var(--cream)}
 .mt-h br{display:none}
 .mt-h span{display:inline-block}
 .mt-g{display:grid;grid-template-columns:minmax(0,1fr) min(880px,64%,calc((100vh - 300px)*1.34));gap:clamp(28px,4.2vw,72px);align-items:stretch;margin-top:clamp(22px,4vh,44px)}
@@ -10,15 +10,18 @@
 .mt-plan{margin:clamp(22px,4vh,40px) 0 0;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 60;font-size:clamp(34px,3.5vw,70px);line-height:.94;color:var(--mint);max-width:9.4em}
 .mt-not{margin:14px 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.35}
 .mt-lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--cheek);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
-.mt-lnk:hover{color:var(--cheek);text-decoration-color:currentColor}
+@media (hover:hover) and (pointer:fine){.mt-lnk:hover{color:var(--cheek);text-decoration-color:currentColor}}
+.mt-lnk:active{color:var(--cheek);text-decoration-color:currentColor}
 .mt-cap{margin:auto 0 0;padding-top:28px;font-size:15px;line-height:1.4;color:#b9cfc2;max-width:27em}
 .mt-fig{position:relative;z-index:2;margin:0 0 clamp(-84px,-7vh,-48px);align-self:start}
 .mt-pic{position:relative;background:#021f21}
 .mt-pic img{width:100%;height:auto}
 .mt-pic .mt-night{position:absolute;inset:0;height:100%;opacity:0}
+/* a short, wide window (a phone on its side): the picture keeps a readable size */
+@media (min-width:761px) and (max-height:560px){.mt-g{grid-template-columns:minmax(0,1fr) min(880px,50%)}.mt-t{padding-bottom:64px}}
 @media (max-width:760px){
   .mt{padding-top:54px}
-  .mt-h{font-size:26cqw;white-space:normal}
+  .mt-h{font-size:23.92vw;font-size:26cqw;white-space:normal}
   .mt-h br{display:inline}
   .mt-g{display:block;margin-top:18px}
   .mt-t{display:block;padding-bottom:0;max-width:none}
@@ -62,7 +65,7 @@ function fit(){
 }
 var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fit, 140); });
 if (document.fonts && document.fonts.load) document.fonts.load('800 40px "Bricolage Grotesque"').then(fit, fit);
-fit(); addEventListener('load', fit); addEventListener('jx:fonts', fit);
+fit(); addEventListener('load', fit); addEventListener('jx:ready', fit); addEventListener('jx:fonts', fit);
 if (RM) return;
 /* the one motion: the room goes from midday to night as it passes */
 var loaded = false, raf = 0, last = -1;

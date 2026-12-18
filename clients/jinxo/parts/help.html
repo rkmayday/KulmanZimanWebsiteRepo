@@ -1,4 +1,5 @@
-<!-- scene 4: they help each other. One line is clenched thin; the answer is carried across the screen to it; it opens. -->
+<!-- scene 4: they help each other. One line is clenched thin and fills the floor; the answer is carried across the screen to it and pushes it back; it opens.
+     The scroll decides which of the three moments is on (stuck, answered, thanked); each change then plays through on its own, so the scene never rests with a line half in. -->
 <style>
 .hp{position:relative;background:#d9fdd3;color:var(--ink);height:212vh}
 .hp-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 20px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
@@ -101,7 +102,8 @@ var B = {
   a:{el:sec.querySelector('.hp-a'), w:450, d:['The cheap one charges extra for stairs.','You have stairs.'], m:['The cheap one charges','extra for stairs.','You have stairs.']},
   t:{el:sec.querySelector('.hp-t'), w:650, d:['Sneaky! Thanks, Duet.'], m:['Sneaky!','Thanks, Duet.']}
 };
-var cache = {}, mob = false, up = false, pinned = true, Wt = 0, cur = {p:-1, e:-1}, raf = 0, lastQ = -1, lastK = -1, ready = false, qMeta = B.q.el.querySelector('.hp-meta');
+var cache = {}, mob = false, up = false, pinned = true, Wt = 0, cur = {p:-1, e:-1}, raf = 0, lastQ = -1, lastK = -1, lastY = -1, ready = false, qMeta = B.q.el.querySelector('.hp-meta'), dyS = 0, slotT = 0, lastT = 0;
+var STAGE = [.07, .66, 1], RATE = .78;
 function build(o){
   var ls = o.el.querySelector('.hp-ls'), lines = up ? o.m : o.d;
   ls.textContent = '';
@@ -146,7 +148,10 @@ function size(){
   /* clenched: the same lines at the thin end of the axis, grown until they fill the floor. The squeeze is the picture */
   var r = 0, hq = 0; B.q.S.forEach(function(S, i){ r = Math.max(r, S[0][1]*B.q.fs[i]); hq += B.q.fs[i]; });
   B.q.Ws = r + 1; B.q.hq = hq; B.q.K = Math.max(1, Math.min((H - metaH - 4)/hq, (Wt - 2)/(r + 1)));
-  lastQ = -1; lastK = -1; ready = true;
+  /* stuck, the block stands in the middle of the floor; until the thanks arrives, the other two share the room it will take */
+  var fcs = getComputedStyle(floor), Hf = floor.clientHeight - parseFloat(fcs.paddingTop) - parseFloat(fcs.paddingBottom);
+  dyS = Math.max(0, (Hf - B.q.K*hq - metaH)/2); slotT = B.t.el.offsetHeight + gap;
+  lastQ = -1; lastK = -1; lastY = -1; ready = true;
 }
 function layout(p, e){
   if (!ready) return;
@@ -157,27 +162,32 @@ function layout(p, e){
   var kq = Math.round((1 + (clamp((xa - 30)/B.q.Ws, 1, B.q.K) - 1)*clench)*2000)/2000;
   if (kq !== lastK){ lastK = kq; B.q.ls.style.transform = kq > 1.0005 ? 'scale(' + kq + ')' : '';
     if (qMeta) qMeta.style.transform = !mob && kq > 1.0005 ? 'translate3d(0,' + ((kq - 1)*B.q.hq).toFixed(1) + 'px,0)' : ''; }
+  var sk = B.q.K > 1.001 ? (kq - 1)/(B.q.K - 1) : 0, wait = (1 - clamp(tT, 0, 1))*slotT, yq = Math.round((dyS*sk + (1 - sk)*wait/3)*2)/2, ya = wait*2/3;
+  if (yq !== lastY){ lastY = yq; B.q.el.style.transform = yq ? 'translate3d(0,' + yq + 'px,0)' : ''; }
   var open = Math.max(1 - clench, tO), wq = Math.min(Wt - 1, B.q.Ws + (B.q.W - B.q.Ws)*open);
   wq = Math.round(wq*2)/2;
   if (wq !== lastQ){ lastQ = wq; B.q.lines.forEach(function(l, i){ l.style.fontStretch = (Math.round(stretchFor(B.q.S[i], (wq - .6)/B.q.fs[i])*4)/4) + '%'; }); }
-  B.a.el.style.transform = tA >= 1 ? '' : 'translate3d(' + xa.toFixed(1) + 'px,' + (-lift*(mob ? 6 : 12)).toFixed(1) + 'px,0) rotate(' + (-lift*(mob ? 1.6 : 1.3)).toFixed(2) + 'deg)';
+  B.a.el.style.transform = tA >= 1 && ya < .25 ? '' : 'translate3d(' + xa.toFixed(1) + 'px,' + (ya - lift*(mob ? 6 : 12)).toFixed(1) + 'px,0) rotate(' + (-lift*(mob ? 1.6 : 1.3)).toFixed(2) + 'deg)';
   var xt = (1 - tT)*-(B.t.el.offsetWidth + B.a.x0 + 30);
   B.t.el.style.transform = tT === 1 ? '' : 'translate3d(' + xt.toFixed(1) + 'px,0,0)';
 }
+/* which moment the scroll has reached: 0 stuck, 1 answered, 2 thanked; and how far the scene has come in (that part follows the scroll) */
 function read(){
-  var r = sec.getBoundingClientRect(), vh = innerHeight, span = r.height - stage.offsetHeight, p, e = clamp(1 - r.top/vh, 0, 1);
-  if (pinned && span > 40) p = clamp(-r.top/span, 0, 1);
-  else { var f = floor.getBoundingClientRect(); p = clamp((vh*.86 - f.top)/(vh*.7), 0, 1); e = clamp(1.3 - f.top/vh, 0, 1); }
-  return {p:p, e:e};
+  var r = sec.getBoundingClientRect(), vh = innerHeight, span = r.height - stage.offsetHeight, p, st, e = clamp(1 - r.top/vh, 0, 1), f;
+  if (pinned && span > 40){ p = clamp(-r.top/span, 0, 1); st = p < .14 ? 0 : p < .56 ? 1 : 2; }
+  else { f = floor.getBoundingClientRect(); e = clamp(1.3 - f.top/vh, 0, 1);
+    st = f.top + B.t.el.offsetTop + B.t.el.offsetHeight*.5 < vh*.9 ? 2 : f.top + B.a.el.offsetTop + B.a.el.offsetHeight*.5 < vh*.82 ? 1 : 0; }
+  return {p:STAGE[st], e:e};
 }
-function frame(){
+function frame(now){
   raf = 0;
-  var t = RM ? {p:1, e:1} : read(), again = false;
-  ['p','e'].forEach(function(k){
-    if (cur[k] < 0 || RM) cur[k] = t[k]; else { cur[k] += (t[k] - cur[k])*.16; if (Math.abs(t[k] - cur[k]) < .0004) cur[k] = t[k]; else again = true; }
-  });
+  var t = RM ? {p:1, e:1} : read(), again = false, dt = lastT && now ? Math.min(.05, (now - lastT)/1000) : .016, d;
+  lastT = now || 0;
+  if (cur.e < 0 || RM) cur.e = t.e; else { cur.e += (t.e - cur.e)*.16; if (Math.abs(t.e - cur.e) < .0004) cur.e = t.e; else again = true; }
+  /* a change of moment plays through at its own pace, forwards or backwards */
+  if (cur.p < 0 || RM) cur.p = t.p; else if (cur.p !== t.p){ d = t.p - cur.p; cur.p = Math.abs(d) <= RATE*dt ? t.p : cur.p + (d > 0 ? 1 : -1)*RATE*dt; again = cur.p !== t.p; }
   layout(cur.p, cur.e);
-  if (again) raf = requestAnimationFrame(frame);
+  if (again) raf = requestAnimationFrame(frame); else lastT = 0;
 }
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
 function rebuild(){ try { size(); } catch (err) { ready = false; } cur.p = cur.e = -1; kick(); }
@@ -189,6 +199,7 @@ addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(functio
 var need = ['650 40px Anybody','500 40px Anybody','800 40px "Bricolage Grotesque"'];
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(function(){ cache = {}; rebuild(); }, rebuild); else rebuild();
 addEventListener('load', function(){ if (!ready) rebuild(); else fitHead(); });
+addEventListener('jx:ready', function(){ cache = {}; rebuild(); });
 addEventListener('jx:fonts', function(){ cache = {}; rebuild(); });
 })();
 </script>

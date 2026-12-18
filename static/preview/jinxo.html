@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jinxo">
 <meta property="og:title" content="Jinxo: your AIs can’t talk to each other. Here they can.">
-<meta property="og:description" content="A group chat for you and your AI bots. Ask once: they split up the work, argue it out and ask you first.">
+<meta property="og:description" content="A one-page concept for Jinxo by Ziman Sites. Ask once: they split up the work, argue it out and ask you first.">
 <meta property="og:url" content="https://zimansites.com/preview/jinxo">
 <meta property="og:image" content="https://zimansites.com/preview/jinxo-img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Your AIs can’t talk to each other. Here they can. The Jinxo plush sits in the gap between the words, with four bots on the letters.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jinxo: your AIs can’t talk to each other. Here they can.">
-<meta name="twitter:description" content="A group chat for you and your AI bots. Ask once: they split up the work, argue it out and ask you first.">
+<meta name="twitter:description" content="A one-page concept for Jinxo by Ziman Sites. Ask once: they split up the work, argue it out and ask you first.">
 <meta name="twitter:image" content="https://zimansites.com/preview/jinxo-img/og.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@ function m(){var W=w.innerWidth,h=Math.min(w.innerHeight,d.clientHeight||w.inner
   c.toggle('jx-still',rm.matches||h<(ph?600:560));c.toggle('jx-lo',h<620);c.toggle('jx-mid',h<690)}
 m();w.addEventListener('resize',m);
 function f(){w.jxcss=1;if(w.jxcssf)w.jxcssf()}w.jxfont=f;
-setTimeout(function(){d.classList.add('jx-in')},3200)})(document.documentElement,window);
+setTimeout(function(){d.classList.add('jx-in')},2500)})(document.documentElement,window);
 </script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" media="print" onload="this.media='all';jxfont()" onerror="jxfont()">
@@ -61,25 +61,30 @@ body{margin:0;background:var(--teal);color:var(--cream);font-family:Newsreader,G
 img{display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cheek);outline-offset:3px}
-.split :focus-visible,.argue :focus-visible,.end :focus-visible{outline-color:var(--deep)}
+.split :focus-visible,.argue :focus-visible,.end :focus-visible,.hp :focus-visible,.q-sec :focus-visible,.pl :focus-visible{outline-color:var(--deep)}
+.pl .pl-max :focus-visible{outline-color:var(--cheek)}
 .split .sp-q[aria-pressed="true"]:focus-visible{outline-color:var(--cream);outline-offset:-5px}
 .disp{font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;line-height:.86;letter-spacing:0;margin:0}
 .voice{font-family:Anybody,"Bricolage Grotesque",sans-serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--cheek);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s,color .3s}
-@media (hover:hover){.lnk:hover{color:var(--cheek);text-decoration-color:currentColor}}
+@media (hover:hover) and (pointer:fine){.lnk:hover{color:var(--cheek);text-decoration-color:currentColor}}
 .lnk.hv,.lnk:active{color:var(--cheek);text-decoration-color:currentColor}
+/* on the cream morning and on the mint an orange word would vanish: there it turns rust, or keeps its ink and trades the underline */
+.day .lnk.hv,.day .lnk:active{color:var(--duet)}
+.split .lnk:active{color:var(--deep);text-decoration-color:var(--deep)}
+@media (hover:hover) and (pointer:fine){.day .lnk:hover{color:var(--duet)}.split .lnk:hover{color:var(--deep);text-decoration-color:var(--deep)}}
 .tick{width:44px;height:44px;border-radius:50%;background:var(--dots);display:grid;place-items:center}
 .tick svg{width:22px;height:22px;display:block}
 /* ---------- the call to action is a block of the wall: the arrow takes the space, the word gets squashed ---------- */
 .cta{display:block;container-type:inline-size;background:var(--cheek);color:var(--deep);text-decoration:none;font-family:"Bricolage Grotesque",Impact,"JX Disp",sans-serif;font-weight:800;font-variation-settings:"opsz" 96;line-height:.92;cursor:pointer;transition:background-color .3s,color .3s}
-.cta .ci{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.16em;align-content:center;height:100%;padding:0 .26em;font-size:min(23.6cqw,.3em)}
+.cta .ci{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.16em;align-content:center;height:100%;padding:0 .26em;font-size:.24em;font-size:min(23.6cqw,.3em)}
 .cta b{font-weight:800;font-stretch:100%;white-space:nowrap;transition:font-stretch .45s cubic-bezier(.3,1.4,.5,1)}
 .cta .k2{grid-row:2;grid-column:1/3}
-.cta .ar{grid-row:1;grid-column:2;position:relative;align-self:center;height:.6em;min-width:.55em;max-width:.8em}
+.cta .ar{grid-row:1;grid-column:2;position:relative;align-self:center;justify-self:end;height:.6em;width:.55em}
 .cta .ar::before{content:"";position:absolute;left:0;right:.07em;top:50%;height:.15em;margin-top:-.075em;background:currentColor}
 .cta .ar svg{position:absolute;right:0;top:0;width:.42em;height:.6em;display:block}
-@media (hover:hover){.cta:hover{background:#fff3df}.cta:hover .k1{font-stretch:75%}}
+@media (hover:hover) and (pointer:fine){.cta:hover{background:#fff3df}.cta:hover .k1{font-stretch:75%}}
 .cta:focus-visible .k1{font-stretch:75%}
 .cta:active{background:var(--mint)}
 
@@ -88,12 +93,13 @@ a{color:inherit}
 .top{position:relative;z-index:4;height:72px;flex:none;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .brand svg{width:47px;height:40px;overflow:visible;transform-origin:50% 90%;transition:rotate .4s cubic-bezier(.3,1.6,.5,1)}
-@media (hover:hover){.brand:hover svg{rotate:-9deg}.brand:hover b{color:var(--mint)}.plushb:hover img{rotate:-4deg;translate:0 -5px}}
+@media (hover:hover) and (pointer:fine){.brand:hover svg{rotate:-9deg}.brand:hover b{color:var(--mint)}.plushb:hover img{rotate:-4deg;translate:0 -5px}}
 .brand b{font-family:Sora,"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:100%;font-size:24px;letter-spacing:.04em;line-height:1;color:var(--cream);transition:color .3s}
 .signin{display:inline-flex;align-items:center;min-height:44px;font-size:19px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:2px;transition:text-decoration-color .3s,color .3s}
-.signin:hover{text-decoration-color:var(--cheek);color:#fff}
+@media (hover:hover) and (pointer:fine){.signin:hover{text-decoration-color:var(--cheek);color:#fff}}
+.signin:active{text-decoration-color:var(--cheek);color:#fff}
 .wallbox{position:relative;font-size:var(--fs)}
-html:not(.jx-in) .wallbox{visibility:hidden}
+html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 .wall{display:block;font-size:1em;font-stretch:var(--wd,75%);white-space:nowrap;color:var(--cream)}
 .wall .r{display:flex;justify-content:space-between;align-items:baseline;line-height:.86}
 .wall .ln{display:block;position:relative}
@@ -123,16 +129,16 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 @media (min-width:2200px){.deck{font-size:31px}.fine{font-size:16.5px}.fine .who{font-size:19px}}
 .vn.g{font-weight:900;font-stretch:112%}.vn.m{font-weight:300;font-stretch:92%}.vn.u{font-weight:450;font-stretch:70%}.vn.d{font-weight:650;font-stretch:100%}
 
-/* load timeline: the plush drops into the gap and shoves the words */
+/* load timeline: the plush drops into the gap and shoves the words. It starts when the wall has been fitted and shown (html.jx-in), not before */
 @media (prefers-reduced-motion:no-preference){
-  .plushb img{animation:drop 1.5s .45s backwards}
-  .w-each{animation:shoveL .8s cubic-bezier(.2,1.6,.4,1) 1.3s backwards}
-  .w-other{animation:shoveR .8s cubic-bezier(.2,1.6,.4,1) 1.3s backwards}
-  .bot{animation:hop .8s cubic-bezier(.2,1.6,.4,1) 1.3s backwards}
+  .jx-in .plushb img{animation:drop 1.5s .3s backwards}
+  .jx-in .w-each{animation:shoveL .8s cubic-bezier(.2,1.6,.4,1) 1.15s backwards}
+  .jx-in .w-other{animation:shoveR .8s cubic-bezier(.2,1.6,.4,1) 1.15s backwards}
+  .jx-in .bot{animation:hop .8s cubic-bezier(.2,1.6,.4,1) 1.15s backwards}
   .b-muse,.b-grok{--sx:.3em}.b-duet,.b-dots{--sx:-.3em}
-  .b-grok,.b-dots{animation-duration:.95s}
-  .cant i{animation:strike .4s cubic-bezier(.7,0,.2,1) 2.05s backwards}
-  .answer{animation:bump .6s cubic-bezier(.3,1.5,.5,1) 2.35s backwards}
+  .jx-in .b-grok,.jx-in .b-dots{animation-duration:.95s}
+  .jx-in .cant i{animation:strike .4s cubic-bezier(.7,0,.2,1) 1.9s backwards}
+  .jx-in .answer{animation:bump .6s cubic-bezier(.3,1.5,.5,1) 2.2s backwards}
 }
 @keyframes drop{0%{transform:translateY(-110vh) rotate(-16deg);animation-timing-function:cubic-bezier(.45,0,.85,.45)}58%{transform:translateY(0) rotate(0) scale(1,1);animation-timing-function:cubic-bezier(.2,.8,.4,1)}68%{transform:translateY(0) scale(1.13,.83);animation-timing-function:cubic-bezier(.3,1.6,.5,1)}100%{transform:none}}
 @keyframes shoveL{0%{transform:translateX(.3em)}100%{transform:none}}
@@ -155,7 +161,7 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .sp-q{display:flex;align-items:center;width:100%;min-height:44px;padding:5px 0;border:0;border-bottom:1px solid rgba(6,41,43,.45);background:none;color:var(--ink);cursor:pointer;text-align:left;font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(20px,1.9vw,31px);line-height:1.06;-webkit-tap-highlight-color:transparent;transition:padding .35s cubic-bezier(.3,1.4,.5,1),font-weight .3s,background-color .3s,color .3s}
 /* the one that was asked is set in ink, heavier, and takes more of the column */
 .sp-q[aria-pressed="true"]{font-weight:700;padding:.3em 12px .34em 14px;background:var(--ink);color:var(--cream)}
-@media (hover:hover){
+@media (hover:hover) and (pointer:fine){
   .sp-q:hover{padding-left:14px;background:rgba(246,235,218,.45)}
   .sp-q[aria-pressed="true"]:hover{padding-left:24px;background:var(--deep)}
 }
@@ -240,10 +246,11 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .catch header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .catch h3{margin:4px 0 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 40;font-size:30px;line-height:.95;white-space:nowrap}
 .catch .x{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border-radius:50%;border:0;background:var(--teal);cursor:pointer;display:grid;place-items:center;transition:background-color .3s,rotate .4s cubic-bezier(.3,1.4,.5,1)}
-.catch .x:hover{background:var(--cheek);rotate:90deg}
+@media (hover:hover) and (pointer:fine){.catch .x:hover{background:var(--cheek);rotate:90deg}.catch .x:hover path{stroke:var(--deep)}}
+.catch .x:active{background:var(--cheek)}
 .catch .x svg{width:14px;height:14px;display:block}
 .catch .x path{stroke:var(--cream);transition:stroke .3s}
-.catch .x:hover path{stroke:var(--deep)}
+.catch .x:active path{stroke:var(--deep)}
 .catch p{margin:4px 0 8px;font-size:16px;line-height:1.3}
 .catch.mini #catchl,.catch.bar #catchl{display:none}
 .catch.bar{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;column-gap:18px;align-items:center;padding:7px 12px 7px 18px}
@@ -270,8 +277,8 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .jump{position:absolute;z-index:3;left:var(--jl,50%);bottom:calc(.57em - var(--jh)*.02);width:calc(var(--jh)*1.058);height:var(--jh);max-width:none;margin-left:calc(var(--jh)*-.53);rotate:4deg;pointer-events:none}
 .end-row{display:flex;align-items:center;gap:clamp(22px,3.4vw,56px);padding:clamp(14px,2.4vh,26px) 0 clamp(20px,3.6vh,54px)}
 .end .cta{flex:none;width:clamp(250px,min(27vw,40vh),420px);background:var(--deep);color:var(--cream)}
-.end .cta .ci{font-size:23.6cqw;padding:.2em .26em .24em}
-.end .cta:hover{background:var(--teal);color:#fff}
+.end .cta .ci{font-size:clamp(59px,min(6.37vw,9.44vh),99px);font-size:23.6cqw;padding:.2em .26em .24em}
+@media (hover:hover) and (pointer:fine){.end .cta:hover{background:var(--teal);color:#fff}}
 .end .cta:active{background:var(--dots)}
 .end .caps{margin:0;max-width:20em;font-size:clamp(19px,1.7vw,26px);line-height:1.22}
 .end .caps b{font-weight:650;font-variant-numeric:tabular-nums}
@@ -282,13 +289,15 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .foot nav{display:flex;flex-wrap:wrap;gap:2px 22px;justify-content:flex-end;align-content:flex-start;font-size:17px}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .foot a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s}
-.foot a:hover{text-decoration-color:var(--deep)}
+@media (hover:hover) and (pointer:fine){.foot a:hover{text-decoration-color:var(--deep)}.foot .zs-credit a:hover{opacity:.6}}
+.foot a:active{text-decoration-color:var(--deep)}
 .foot .zs-credit a{transition:opacity .3s}
-.foot .zs-credit a:hover{opacity:.6}
-@media (min-width:761px) and (max-height:800px){
+@media (min-width:761px) and (max-height:700px){
   :root{--ph:min(23vh,21vw);--hop:10px}
   .top{height:56px}
   .hero .band{padding-top:12px}
+}
+@media (min-width:761px) and (max-height:800px){
   .end{--jh:min(28vh,25vw)}
   .end .cta{width:clamp(220px,min(27vw,38vh),420px)}
   .end-row{padding:10px 0 20px}
@@ -312,14 +321,14 @@ html:not(.jx-in) .wallbox{visibility:hidden}
   .lc{font-size:var(--fc,calc((100vw - 2*var(--mx))/3.12))}
   .ld{font-size:var(--fd,calc((100vw - 2*var(--mx))/2.44))}
   .le{font-size:var(--fe,calc((100vw - 2*var(--mx))/6.05))}
-  .w-each{animation-name:shoveD}.wall .w-other{animation-name:shoveU}.bot{--sx:0em}
+  .jx-in .w-each{animation-name:shoveD}.jx-in .wall .w-other{animation-name:shoveU}.bot{--sx:0em}
   .plushb{margin:var(--hop) 0 calc(var(--ph)*-.1) 3%}
   .b-grok{width:.36em;left:calc(var(--wk,1)*-.03em);bottom:.47em}
   .b-muse{width:.4em;left:calc(var(--wk,1)*.36em);bottom:.5em}
   .b-duet{width:.3em;left:calc(var(--wk,1)*1.1em);bottom:.455em}
   .b-dots{width:.46em;left:calc(var(--wk,1)*1.4em);bottom:.425em}
   .wallbox>.cta{position:relative;left:auto;right:auto;bottom:auto;height:auto;margin-top:16px}
-  .cta .ci{grid-template-columns:auto auto minmax(0,1fr);column-gap:.2em;padding:.36em .32em .4em;font-size:12.4cqw}
+  .cta .ci{grid-template-columns:auto auto minmax(0,1fr);column-gap:.2em;padding:.36em .32em .4em;font-size:10.85vw;font-size:11.9cqw}
   .cta .k2{grid-row:1;grid-column:2}
   .cta .ar{grid-column:3}
   .band{display:block;padding:14px 0 22px}
@@ -353,7 +362,7 @@ html:not(.jx-in) .wallbox{visibility:hidden}
   .a-head{display:block;font-size:16px;padding-bottom:8px}
   .a-head .sample{text-align:left;font-size:12.5px;margin-top:2px}
   .row{flex-direction:column;align-items:stretch;justify-content:flex-end}
-  .row .meta{width:auto;flex:none;flex-direction:row;align-items:center;gap:8px;height:44px;padding:0;font-size:13px;transform-origin:0 50%}
+  .row .meta{width:auto;flex:none;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0;font-size:13px;transform-origin:0 50%}
   .row .meta img{width:40px}
   .row .blk{flex:none}
   .row.k-done .meta{font-size:13px;line-height:1.2}
@@ -379,13 +388,14 @@ html:not(.jx-in) .wallbox{visibility:hidden}
   .catch.tr{top:12px;bottom:auto;--off:calc(-100% - 30px)}
   .catch h3{font-size:27px}
   .catch p{font-size:15px}
-  .end{--jh:min(52vw,30vh);--efs:calc((100vw - 2*var(--mx))/3.14);--jl:calc(100% + var(--mx) - 8px - var(--jh)*.53)}
-  .s-n .jump{display:none}.s-m .jump{display:block}
-  .end-in{padding-top:calc(var(--jh) - var(--efs)*.29 + 14px)}
+  /* the plush stands on the two ascenders, one foot on the k of Ask and one on the h of them: on the letters, never in front of one */
+  .end{--jh:min(52vw,30vh);--efs:calc((100vw - 2*var(--mx))/3.14);--jl:.5em}
+  .s-n .jump{display:none}.s-m .jump{display:block;bottom:calc(.775em - var(--jh)*.02)}
+  .end-in{padding-top:calc(var(--jh) - var(--efs)*.085 + 14px)}
   .end-h .fl{display:block}
   .end-row{display:block;padding-top:16px}
   .end .cta{width:100%}
-  .end .cta .ci{font-size:12.4cqw;padding:.36em .32em .4em}
+  .end .cta .ci{font-size:10.85vw;font-size:11.9cqw;padding:.36em .32em .4em}
   .end .caps{font-size:18px;margin-top:14px;max-width:none}
   .foot-cols{grid-template-columns:1fr}
   .foot nav{justify-content:flex-start}
@@ -408,7 +418,8 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 .jx-still .sp-stage,.jx-still .stage,.jx-still .stage2{position:relative}
 .jx-still .sp-stage{height:max(100vh,640px)}
 .jx-still .stage{height:max(170vh,1100px)}
-.jx-still .stage2{height:auto;min-height:max(100vh,560px)}
+.jx-still .stage2{height:auto;min-height:max(100vh,560px);grid-template-rows:auto auto}
+.jx-still .w-right,.jx-still .pile{min-height:auto}
 .jx-still .day{clip-path:none}
 @media (prefers-reduced-motion:reduce){
   .catch,.catch.on,.sp-pick,.sp-block,.split.pk .sp-pick{transition:none}
@@ -432,7 +443,8 @@ html:not(.jx-in) .wallbox{visibility:hidden}
 /* fingers: every text link is at least 44px tall to tap, on tablets too */
 @media (pointer:coarse){
   .hint .lnk{min-height:44px;padding:11px 0;margin:-9px 0}
-  .catch .lnk{min-height:44px}
+  .catch .lnk,.catch.bar .lnk{min-height:44px}
+  .foot .zs-credit a{display:inline-block;padding:15px 2px;margin:-15px -2px}
   .mt .mt-lnk,.pl .pl-lnk{display:inline-block;padding:13px 0;margin:-9px 0}
 }
 /* upright windows: the argument starts under its rule and is written downwards, so the scene never arrives as an empty field */
@@ -505,7 +517,8 @@ body .zs-lic{font-family:Newsreader,Georgia,serif;font-size:12.5px;letter-spacin
   </div>
 </section>
 
-<!-- scene 4: they help each other. One line is clenched thin; the answer is carried across the screen to it; it opens. -->
+<!-- scene 4: they help each other. One line is clenched thin and fills the floor; the answer is carried across the screen to it and pushes it back; it opens.
+     The scroll decides which of the three moments is on (stuck, answered, thanked); each change then plays through on its own, so the scene never rests with a line half in. -->
 <style>
 .hp{position:relative;background:#d9fdd3;color:var(--ink);height:212vh}
 .hp-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 20px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
@@ -608,7 +621,8 @@ var B = {
   a:{el:sec.querySelector('.hp-a'), w:450, d:['The cheap one charges extra for stairs.','You have stairs.'], m:['The cheap one charges','extra for stairs.','You have stairs.']},
   t:{el:sec.querySelector('.hp-t'), w:650, d:['Sneaky! Thanks, Duet.'], m:['Sneaky!','Thanks, Duet.']}
 };
-var cache = {}, mob = false, up = false, pinned = true, Wt = 0, cur = {p:-1, e:-1}, raf = 0, lastQ = -1, lastK = -1, ready = false, qMeta = B.q.el.querySelector('.hp-meta');
+var cache = {}, mob = false, up = false, pinned = true, Wt = 0, cur = {p:-1, e:-1}, raf = 0, lastQ = -1, lastK = -1, lastY = -1, ready = false, qMeta = B.q.el.querySelector('.hp-meta'), dyS = 0, slotT = 0, lastT = 0;
+var STAGE = [.07, .66, 1], RATE = .78;
 function build(o){
   var ls = o.el.querySelector('.hp-ls'), lines = up ? o.m : o.d;
   ls.textContent = '';
@@ -653,7 +667,10 @@ function size(){
   /* clenched: the same lines at the thin end of the axis, grown until they fill the floor. The squeeze is the picture */
   var r = 0, hq = 0; B.q.S.forEach(function(S, i){ r = Math.max(r, S[0][1]*B.q.fs[i]); hq += B.q.fs[i]; });
   B.q.Ws = r + 1; B.q.hq = hq; B.q.K = Math.max(1, Math.min((H - metaH - 4)/hq, (Wt - 2)/(r + 1)));
-  lastQ = -1; lastK = -1; ready = true;
+  /* stuck, the block stands in the middle of the floor; until the thanks arrives, the other two share the room it will take */
+  var fcs = getComputedStyle(floor), Hf = floor.clientHeight - parseFloat(fcs.paddingTop) - parseFloat(fcs.paddingBottom);
+  dyS = Math.max(0, (Hf - B.q.K*hq - metaH)/2); slotT = B.t.el.offsetHeight + gap;
+  lastQ = -1; lastK = -1; lastY = -1; ready = true;
 }
 function layout(p, e){
   if (!ready) return;
@@ -664,27 +681,32 @@ function layout(p, e){
   var kq = Math.round((1 + (clamp((xa - 30)/B.q.Ws, 1, B.q.K) - 1)*clench)*2000)/2000;
   if (kq !== lastK){ lastK = kq; B.q.ls.style.transform = kq > 1.0005 ? 'scale(' + kq + ')' : '';
     if (qMeta) qMeta.style.transform = !mob && kq > 1.0005 ? 'translate3d(0,' + ((kq - 1)*B.q.hq).toFixed(1) + 'px,0)' : ''; }
+  var sk = B.q.K > 1.001 ? (kq - 1)/(B.q.K - 1) : 0, wait = (1 - clamp(tT, 0, 1))*slotT, yq = Math.round((dyS*sk + (1 - sk)*wait/3)*2)/2, ya = wait*2/3;
+  if (yq !== lastY){ lastY = yq; B.q.el.style.transform = yq ? 'translate3d(0,' + yq + 'px,0)' : ''; }
   var open = Math.max(1 - clench, tO), wq = Math.min(Wt - 1, B.q.Ws + (B.q.W - B.q.Ws)*open);
   wq = Math.round(wq*2)/2;
   if (wq !== lastQ){ lastQ = wq; B.q.lines.forEach(function(l, i){ l.style.fontStretch = (Math.round(stretchFor(B.q.S[i], (wq - .6)/B.q.fs[i])*4)/4) + '%'; }); }
-  B.a.el.style.transform = tA >= 1 ? '' : 'translate3d(' + xa.toFixed(1) + 'px,' + (-lift*(mob ? 6 : 12)).toFixed(1) + 'px,0) rotate(' + (-lift*(mob ? 1.6 : 1.3)).toFixed(2) + 'deg)';
+  B.a.el.style.transform = tA >= 1 && ya < .25 ? '' : 'translate3d(' + xa.toFixed(1) + 'px,' + (ya - lift*(mob ? 6 : 12)).toFixed(1) + 'px,0) rotate(' + (-lift*(mob ? 1.6 : 1.3)).toFixed(2) + 'deg)';
   var xt = (1 - tT)*-(B.t.el.offsetWidth + B.a.x0 + 30);
   B.t.el.style.transform = tT === 1 ? '' : 'translate3d(' + xt.toFixed(1) + 'px,0,0)';
 }
+/* which moment the scroll has reached: 0 stuck, 1 answered, 2 thanked; and how far the scene has come in (that part follows the scroll) */
 function read(){
-  var r = sec.getBoundingClientRect(), vh = innerHeight, span = r.height - stage.offsetHeight, p, e = clamp(1 - r.top/vh, 0, 1);
-  if (pinned && span > 40) p = clamp(-r.top/span, 0, 1);
-  else { var f = floor.getBoundingClientRect(); p = clamp((vh*.86 - f.top)/(vh*.7), 0, 1); e = clamp(1.3 - f.top/vh, 0, 1); }
-  return {p:p, e:e};
+  var r = sec.getBoundingClientRect(), vh = innerHeight, span = r.height - stage.offsetHeight, p, st, e = clamp(1 - r.top/vh, 0, 1), f;
+  if (pinned && span > 40){ p = clamp(-r.top/span, 0, 1); st = p < .14 ? 0 : p < .56 ? 1 : 2; }
+  else { f = floor.getBoundingClientRect(); e = clamp(1.3 - f.top/vh, 0, 1);
+    st = f.top + B.t.el.offsetTop + B.t.el.offsetHeight*.5 < vh*.9 ? 2 : f.top + B.a.el.offsetTop + B.a.el.offsetHeight*.5 < vh*.82 ? 1 : 0; }
+  return {p:STAGE[st], e:e};
 }
-function frame(){
+function frame(now){
   raf = 0;
-  var t = RM ? {p:1, e:1} : read(), again = false;
-  ['p','e'].forEach(function(k){
-    if (cur[k] < 0 || RM) cur[k] = t[k]; else { cur[k] += (t[k] - cur[k])*.16; if (Math.abs(t[k] - cur[k]) < .0004) cur[k] = t[k]; else again = true; }
-  });
+  var t = RM ? {p:1, e:1} : read(), again = false, dt = lastT && now ? Math.min(.05, (now - lastT)/1000) : .016, d;
+  lastT = now || 0;
+  if (cur.e < 0 || RM) cur.e = t.e; else { cur.e += (t.e - cur.e)*.16; if (Math.abs(t.e - cur.e) < .0004) cur.e = t.e; else again = true; }
+  /* a change of moment plays through at its own pace, forwards or backwards */
+  if (cur.p < 0 || RM) cur.p = t.p; else if (cur.p !== t.p){ d = t.p - cur.p; cur.p = Math.abs(d) <= RATE*dt ? t.p : cur.p + (d > 0 ? 1 : -1)*RATE*dt; again = cur.p !== t.p; }
   layout(cur.p, cur.e);
-  if (again) raf = requestAnimationFrame(frame);
+  if (again) raf = requestAnimationFrame(frame); else lastT = 0;
 }
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
 function rebuild(){ try { size(); } catch (err) { ready = false; } cur.p = cur.e = -1; kick(); }
@@ -696,11 +718,13 @@ addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(functio
 var need = ['650 40px Anybody','500 40px Anybody','800 40px "Bricolage Grotesque"'];
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(function(){ cache = {}; rebuild(); }, rebuild); else rebuild();
 addEventListener('load', function(){ if (!ready) rebuild(); else fitHead(); });
+addEventListener('jx:ready', function(){ cache = {}; rebuild(); });
 addEventListener('jx:fonts', function(){ cache = {}; rebuild(); });
 })();
 </script>
 
-<!-- scene 5: they ask you first. The page stops mid-layout and waits for the visitor, kindly, for twenty seconds. -->
+<!-- scene 5: they ask you first. The page stops mid-layout and waits for the visitor, kindly, for twenty seconds.
+     The count starts only when the question and both answers are on screen, and only runs while they are. Nothing below moves when an answer is tapped. -->
 <style>
 .q-sec{position:relative;background:var(--cheek);color:var(--deep);height:215vh}
 .q-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 16px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
@@ -715,27 +739,30 @@ addEventListener('jx:fonts', function(){ cache = {}; rebuild(); });
 .q-num{display:block;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;font-variant-numeric:tabular-nums;line-height:.86;padding-bottom:.04em;white-space:nowrap;transform-origin:100% 100%;transition:transform .35s cubic-bezier(.5,0,.2,1)}
 .q-num b{display:inline-block;font-weight:inherit}
 .q-num b.q-bump{animation:q-bump .34s cubic-bezier(.3,1.5,.5,1)}
-.q-held .q-num,.q-picked .q-num{transform:scale(1,0)}
+.q-open .q-num,.q-picked .q-num{transform:scale(1,0)}
 .q-stamp{display:block;margin:0 0 .13em;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 60;font-variant-numeric:tabular-nums;font-size:.56em;line-height:1;white-space:nowrap;background:var(--deep);color:var(--cream);padding:.14em .3em .18em;transform-origin:70% 60%;transform:rotate(-10deg) scale(1.9);opacity:0;visibility:hidden}
 .q-stamp.q-land{visibility:visible;opacity:1;transform:rotate(-3deg);transition:transform .34s cubic-bezier(.3,1.5,.5,1),opacity .14s}
 @keyframes q-bump{0%{transform:translateY(.16em)}100%{transform:none}}
 @keyframes q-say{0%{transform:translateY(.5em)}100%{transform:none}}
 .q-grok{flex:1;min-height:0;display:flex;align-items:flex-start;padding:clamp(10px,2.2vh,24px) 0 clamp(6px,1.4vh,14px)}
-.q-meta{flex:none;width:124px;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap;color:var(--grok)}
+.q-meta{flex:none;width:124px;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-family:Anybody,sans-serif;font-weight:700;font-size:15px;line-height:1;white-space:nowrap;color:#003f86}
 .q-meta img{width:60px;height:auto;transform-origin:50% 90%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
 .q-wait .q-meta img{transform:rotate(-9deg)}
 .q-meta i{font-family:Newsreader,Georgia,serif;font-weight:400;font-style:italic;font-size:15px;color:var(--deep)}
 .q-lines{flex:1;min-width:0}
-.q-ques,.q-reply{margin:0;font-family:Anybody,"Bricolage Grotesque",sans-serif;font-weight:900;color:var(--grok);line-height:1;font-size:clamp(24px,4vw,56px);transform-origin:0 100%;transition:font-size .6s cubic-bezier(.3,1.15,.4,1)}
+.q-ques,.q-reply{margin:0;font-family:Anybody,"Bricolage Grotesque",sans-serif;font-weight:900;color:var(--grok);line-height:1;font-size:clamp(24px,4vw,56px);transform-origin:0 100%;transition:font-size .6s cubic-bezier(.3,1.15,.4,1),color .6s}
+/* once it is answered the question is small type: a deeper blue keeps it readable on the orange */
+.q-picked .q-ques{color:#003f86}
 .q-js .q-ques,.q-js .q-reply{white-space:nowrap}
 .q-reply{font-size:0}
 .q-reply:not(:empty){padding-top:.06em}
 .q-l{display:block;transition:font-stretch .6s cubic-bezier(.3,1.15,.4,1)}
-.q-settle .q-ques{transition:font-size .6s cubic-bezier(.3,1.15,.4,1),transform .6s cubic-bezier(.3,1.4,.5,1)}
+.q-settle .q-ques{transition:font-size .6s cubic-bezier(.3,1.15,.4,1),color .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
 .q-opts{flex:none}
 .q-opt{position:relative;display:flex;align-items:center;width:100%;margin:0;padding:.035em 0 .075em;border:0;border-radius:0;background:none;color:var(--deep);font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-variation-settings:"opsz" 96;font-size:clamp(48px,12vw,190px);line-height:.9;text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .q-opt::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--mx)*-1);right:calc(var(--mx)*-1);background:#ffd9a6;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.9,.2,1),background-color .35s}
-.q-opt:hover::before,.q-opt:focus-visible::before{transform:none}
+@media (hover:hover) and (pointer:fine){.q-opt:hover::before{transform:none}}
+.q-opt:focus-visible::before{transform:none}
 .q-opt.q-on::before{transform:none;background:#fff3df}
 .q-opt:focus-visible{outline:3px solid var(--deep);outline-offset:-3px}
 .q-ot{position:relative;display:block;font-stretch:75%}
@@ -746,35 +773,37 @@ addEventListener('jx:fonts', function(){ cache = {}; rebuild(); });
 .q-on .q-mark path{stroke-dashoffset:0}
 .q-foot{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:10px;padding-top:10px;border-top:2px solid var(--deep);font-size:19px;line-height:1.3}
 .q-foot p{margin:0}
-.q-say{max-width:44em;min-height:2.6em}
+/* a hair of room on the right: the line moves when it changes, and no letter may touch the edge of its own layer */
+.q-say{max-width:44em;min-height:2.6em;padding-right:6px}
 .q-say.q-bump{animation:q-say .4s cubic-bezier(.3,1.4,.5,1)}
 .q-sample{flex:none;font-size:15px;text-align:right;color:#4a3113}
-@media (max-width:760px),(max-height:619px){
-  .q-sec{height:auto}
-  .q-stage{position:relative;height:auto}
-  .q-grok{flex:none;display:block;padding:22px 0 20px}
-}
+/* not pinned: a window under 620px tall (html.jx-lo, set by the script in the head). Taller phones are pinned like the desktop */
+.jx-lo .q-sec{height:auto}
+.jx-lo .q-stage{position:relative;height:auto}
+.jx-lo .q-grok{flex:none;display:block;padding:22px 0 20px}
 @media (max-width:760px){
-  .q-stage{padding:44px var(--mx) 30px}
+  .q-stage{padding:14px var(--mx) 12px}
+  .jx-lo .q-stage{padding:44px var(--mx) 30px}
   .q-top{display:block;font-size:26vw}
   .q-h{white-space:normal}
   .q-h br{display:inline}
-  .q-clock{margin-top:14px;justify-content:space-between;font-size:19vw}
+  .q-clock{margin-top:10px;justify-content:space-between;font-size:min(19vw,9.5vh)}
   .q-lab{text-align:left;font-size:16px;margin-bottom:.2em}
-  .q-meta{width:auto;flex-direction:row;align-items:center;gap:6px;height:30px;font-size:13px}
+  .q-grok{flex-direction:column;align-items:stretch;justify-content:center;padding:10px 0 8px}
+  .q-lines{flex:none}
+  .q-meta{width:auto;align-self:flex-start;flex-direction:row;align-items:center;gap:6px;height:30px;font-size:13px}
   .q-meta img{width:24px}
   .q-meta i{font-size:13.5px}
-  .q-opt{display:block;padding:.05em 0 .09em}
+  .q-opt{padding:.05em 0 .09em}
   .q-opt+.q-opt{margin-top:6px}
-  .q-mark{position:absolute;right:0;bottom:.16em;width:.44em;height:.44em}
-  .q-foot{display:block;font-size:16.5px;margin-top:16px}
-  .q-say{min-height:0}
-  .q-sample{text-align:left;font-size:12.5px;margin-top:6px}
+  .q-foot{display:block;font-size:16px;margin-top:12px;padding-top:8px}
+  .q-say{min-height:3.9em}
+  .q-sample{text-align:left;font-size:12.5px;margin-top:4px}
 }
 @media (prefers-reduced-motion:reduce){
   .q-sec{height:auto}
   .q-stage{position:relative;height:auto}
-  .q-grok{flex:none;padding:22px 0 20px}
+  .q-grok{flex:none;display:block;padding:22px 0 20px}
   .q-ques,.q-reply,.q-l,.q-settle .q-ques,.q-num,.q-meta img,.q-mark,.q-mark path,.q-opt::before,.q-stamp.q-land{transition-duration:.25s}
   .q-num b.q-bump,.q-say.q-bump{animation:none}
   .q-wait .q-meta img{transform:none}
@@ -801,7 +830,7 @@ addEventListener('jx:fonts', function(){ cache = {}; rebuild(); });
       <button class="q-opt" type="button" data-v="sat" aria-pressed="false"><span class="q-ot">Saturday morning</span><svg class="q-mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M10 54C21 60 31 73 38 90C47 60 64 31 92 9"/></svg></button>
     </div>
     <div class="q-foot">
-      <p class="q-say" id="q-say" data-hl="k" role="status">Nothing gets booked until you pick one.</p>
+      <p class="q-say" id="q-say" data-hl="k" role="status">Nothing gets booked without you.</p>
       <p class="q-sample">Sample chat. In your Jinxo, your own bots answer.</p>
     </div>
   </div>
@@ -834,47 +863,39 @@ function stretchFor(S, m){
   return 100;
 }
 var VOICE = 'Anybody,"Bricolage Grotesque",sans-serif', DISP = '"Bricolage Grotesque",Impact,sans-serif';
-var Q = {d2:['Fly Friday night or Saturday morning?','Friday is $60 more.'], d3:['Fly Friday night','or Saturday morning?','Friday is $60 more.']};
+var Q = {d2:['Fly Friday night or Saturday morning?','Friday is $60 more.'], d3:['Fly Friday night','or Saturday morning?','Friday is $60 more.'], d5:['Fly Friday night','or Saturday','morning?','Friday is','$60 more.']};
+/* d: the reply on two lines; t: on four, for a tall phone */
 var REPLY = {
-  fri:{label:'Friday night', d:['Friday 7:40 PM it is.','I’ll book when you say.'], w:['Friday','night']},
-  sat:{label:'Saturday morning', d:['Saturday 9:15 AM it is.','I’ll book when you say.'], w:['Saturday','morning']}
+  fri:{label:'Friday night', d:['Friday 7:40 PM it is.','I’ll book when you say.'], t:['Friday 7:40 PM','it is.','I’ll book','when you say.']},
+  sat:{label:'Saturday morning', d:['Saturday 9:15 AM it is.','I’ll book when you say.'], t:['Saturday 9:15 AM','it is.','I’ll book','when you say.']}
 };
-var mob = false, pinned = false, Wr = 0, Fq = 0, Fq2 = 0, Fr = 0, qLines = [], qS = [], rLines = [], rS = [], state = 'idle', pickV = null, left = 20, timer = 0, ready = false, raf = 0, curE = -1;
+var mob = false, pinned = false, Wr = 0, Fq = 0, Fq2 = 0, Fr = 0, rKey = 'd', qLines = [], qS = [], rLines = [], rS = [], state = 'idle', pickV = null, left = 20, timer = 0, ready = false, raf = 0, curE = -1;
+var metaEl = sec.querySelector('.q-meta');
 function lines(el, arr){
   el.textContent = '';
   return arr.map(function(t, i){ var sp = document.createElement('span'); sp.className = 'q-l'; sp.textContent = t; el.appendChild(sp); if (i < arr.length - 1) el.appendChild(document.createTextNode(' ')); return sp; });
 }
 function fitTo(ls, S, W, fs, cap){ ls.forEach(function(l, i){ l.style.fontStretch = Math.min(cap || 150, stretchFor(S[i], (W - .6)/Math.max(fs, 1))).toFixed(1) + '%'; }); }
 function fitHead(){
-  if (!mob){ head.style.fontSize = ''; return; }
   head.style.fontSize = '';
   var cs = getComputedStyle(stage), W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  var fs = parseFloat(getComputedStyle(head).fontSize), w = head.firstElementChild.getBoundingClientRect().width;
-  if (w > 0 && W > 0) head.style.fontSize = (fs*W/w - .05).toFixed(2) + 'px';
+  var fs = parseFloat(getComputedStyle(head).fontSize), w = head.firstElementChild.getBoundingClientRect().width, f;
+  if (!(w > 0 && W > 0)) return;
+  if (mob){ f = fs*W/w - .05;
+    /* pinned on a phone: the heading never takes more than its share of the height */
+    if (pinned) f = Math.min(f, stage.clientHeight*.112);
+    head.style.fontSize = f.toFixed(2) + 'px'; }
+  /* a wide window: it only ever shrinks, so the count beside it keeps its room whatever font arrived */
+  else { W -= sec.querySelector('.q-clock').offsetWidth + 24; if (w > W) head.style.fontSize = (fs*W/w - .05).toFixed(2) + 'px'; }
 }
+/* the two answers, one line each, both exactly as wide as the column leaves beside the tick: the longer one set narrow, the shorter one set wide */
 function sizeOpts(W, cap){
-  var S = {}, k = 1;
-  if (mob){
-    opts.forEach(function(o){
-      var w = REPLY[o.getAttribute('data-v')].w, ot = o.querySelector('.q-ot');
-      if (ot.children.length !== 2){ ot.textContent = ''; w.forEach(function(t, i){ var sp = document.createElement('span'); sp.className = 'q-ol'; sp.textContent = t; ot.appendChild(sp); if (!i) ot.appendChild(document.createTextNode(' ')); }); }
-      ot.style.fontStretch = '';
-    });
-    var fs = W/(sample('morning', DISP, 800, 75, 100)[0][1] + .5);
-    optsEl.style.removeProperty('--q-mk');
-    opts.forEach(function(o){
-      o.style.fontSize = fs.toFixed(2) + 'px';
-      [].forEach.call(o.querySelectorAll('.q-ol'), function(sp, i){ sp.style.fontStretch = stretchFor(sample(sp.textContent, DISP, 800, 75, 100), (W - (i ? .5*fs : 0) - .6)/fs).toFixed(1) + '%'; });
-    });
-    return;
-  }
-  opts.forEach(function(o){ var ot = o.querySelector('.q-ot'), v = REPLY[o.getAttribute('data-v')]; if (ot.children.length) ot.textContent = v.label; });
-  var Sf = sample('Friday night', DISP, 800, 75, 100), Ss = sample('Saturday morning', DISP, 800, 75, 100);
-  var fsS = W/(Ss[0][1] + .7), Wo = fsS*Ss[0][1], fsF = Wo/Sf[Sf.length-1][1], tot = (fsS + fsF)*1.01;
+  var k = 1, Sf = sample('Friday night', DISP, 800, 75, 100), Ss = sample('Saturday morning', DISP, 800, 75, 100);
+  var fsS = W/(Ss[0][1] + (mob ? .62 : .7)), Wo = fsS*Ss[0][1], fsF = Wo/Sf[Sf.length-1][1], tot = (fsS + fsF)*1.01 + (mob ? 12 : 0);
   if (cap && tot > cap) k = cap/tot;
   opts[0].style.fontSize = (fsF*k).toFixed(2) + 'px'; opts[0].querySelector('.q-ot').style.fontStretch = '100%';
   opts[1].style.fontSize = (fsS*k).toFixed(2) + 'px'; opts[1].querySelector('.q-ot').style.fontStretch = '75%';
-  optsEl.style.setProperty('--q-mk', (fsS*k*.58).toFixed(1) + 'px');
+  optsEl.style.setProperty('--q-mk', (fsS*k*(mob ? .46 : .58)).toFixed(1) + 'px');
 }
 function applyGrok(){
   var done = pickV !== null;
@@ -884,77 +905,90 @@ function applyGrok(){
 }
 function buildReply(){
   if (pickV === null){ reply.textContent = ''; rLines = []; rS = []; return; }
-  rLines = lines(reply, REPLY[pickV].d); rS = REPLY[pickV].d.map(function(t){ return sample(t, VOICE, 900, 50, 150); });
+  rLines = lines(reply, REPLY[pickV][rKey]); rS = REPLY[pickV][rKey].map(function(t){ return sample(t, VOICE, 900, 50, 150); });
 }
+function widest(arr, f){ var m = 0; arr.forEach(function(t){ var S = sample(t, VOICE, 900, 50, 150); m = Math.max(m, S[0][1] + (S[1][1] - S[0][1])*f); }); return m; }
 function size(){
   mob = MQ.matches; pinned = !RM && getComputedStyle(stage).position === 'sticky';
   sec.classList.add('q-js'); fitHead();
-  var cs = getComputedStyle(stage), W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), region = 0;
+  var cs = getComputedStyle(stage), W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), region = 0, gcs, pad, arr, best = 0, bestR = 0;
+  var stacked = getComputedStyle(grok).display === 'block' || mob, metaH = stacked ? metaEl.offsetHeight : 0;
   Wr = W - (mob ? 0 : 124);
-  grok.style.height = '';
+  grok.style.height = ''; grok.style.minHeight = '';
+  gcs = getComputedStyle(grok); pad = parseFloat(gcs.paddingTop) + parseFloat(gcs.paddingBottom);
   if (pinned){
-    var Hs = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), rest = Hs - top.offsetHeight - foot.offsetHeight - 10;
-    sizeOpts(W, rest - Math.max(190, rest*.36));
-    region = Hs - top.offsetHeight - foot.offsetHeight - 10 - optsEl.offsetHeight;
+    var Hs = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), rest = Hs - top.offsetHeight - foot.offsetHeight - parseFloat(getComputedStyle(foot).marginTop);
+    sizeOpts(W, rest - Math.max(mob ? 150 : 190, rest*.36));
+    region = rest - optsEl.offsetHeight;
     grok.style.height = region.toFixed(1) + 'px';
-    var gcs = getComputedStyle(grok); region -= parseFloat(gcs.paddingTop) + parseFloat(gcs.paddingBottom);
+    region -= pad + metaH;
   } else sizeOpts(W, 0);
-  var arr = mob || !pinned || region >= 132 ? Q.d3 : Q.d2, widest = 0, widest2 = 0;
+  /* the question is broken the way that lets it be set biggest: it may be this big and still stop short of its full width */
+  (mob && pinned ? [Q.d3, Q.d5] : !pinned || region >= 132 ? [Q.d3] : [Q.d2]).forEach(function(c){
+    var f = Wr*.8/widest(c, .5); if (pinned) f = Math.min(f, (region - 6 - Wr*.021)/c.length);
+    if (f > best + .5){ best = f; arr = c; } });
+  Fq = best;
   qLines = lines(ques, arr); qS = arr.map(function(t){ return sample(t, VOICE, 900, 50, 150); });
-  qS.forEach(function(S){ widest = Math.max(widest, S[0][1] + (S[1][1] - S[0][1])*.5); });
-  REPLY.sat.d.concat(REPLY.fri.d).forEach(function(t){ var S = sample(t, VOICE, 900, 50, 150); widest2 = Math.max(widest2, S[0][1] + (S[1][1] - S[0][1])*.7); });
-  /* the question may be this big and still stop short of its full width */
-  Fq = Wr*.8/widest;
-  Fr = Wr/widest2;
-  if (pinned){
-    Fq = Math.min(Fq, (region - 6 - Wr*.021)/arr.length);
-    Fq2 = clamp(region*.3/arr.length, 15, Fq*.5);
-    Fr = Math.min(Fr, (region - Fq2*arr.length - 12)/2);
-  } else { Fq2 = Math.max(mob ? 17 : 22, Fq*.44); if (!mob) Fr = Math.min(Fr, Fq*1.25); }
+  if (pinned) Fq2 = clamp(region*.3/arr.length, 15, Math.max(15, Fq*.5)); else Fq2 = Math.max(mob ? 17 : 22, Fq*.44);
+  (mob && pinned ? ['d','t'] : ['d']).forEach(function(k){
+    var f = Wr/widest(REPLY.sat[k].concat(REPLY.fri[k]), .7);
+    if (pinned) f = Math.min(f, (region - Fq2*arr.length - 12)/(REPLY.sat[k].length*1.02)); else if (!mob) f = Math.min(f, Fq*1.25);
+    if (f > bestR + .5){ bestR = f; rKey = k; } });
+  Fr = bestR;
+  /* not pinned: the block keeps the height of its taller state, so the answers never move under a finger */
+  if (!pinned) grok.style.minHeight = Math.ceil(pad + metaH + Math.max(arr.length*Fq + Wr*.021 + 6, arr.length*Fq2 + REPLY.sat[rKey].length*Fr*1.03 + 8)) + 'px';
   buildReply(); applyGrok(); ready = true; curE = -1; kick();
 }
-/* the question is shoved in by the scroll and stops short, crooked, until somebody answers */
+/* are the question and both answers on screen (or, in a window shorter than they are, as much of them as fits)? */
+function onScreen(){
+  var g = grok.getBoundingClientRect(), o = optsEl.getBoundingClientRect(), vh = innerHeight;
+  return !document.hidden && Math.min(o.bottom, vh) - Math.max(g.top, 0) >= Math.min(o.bottom - g.top, vh) - 6;
+}
+/* the question is pushed in from the right margin by the scroll and stops short, crooked, until somebody answers. It never crosses the edge of the page */
 function frame(){
   raf = 0; if (!ready) return;
-  var r = sec.getBoundingClientRect(), vh = innerHeight, g = grok.getBoundingClientRect();
+  var r = sec.getBoundingClientRect(), vh = innerHeight, g = grok.getBoundingClientRect(), on;
   if (pickV === null && !RM){
     var e = pinned ? clamp(1 - r.top/vh, 0, 1) : clamp((vh*1.02 - g.top)/(vh*.6), 0, 1);
     if (curE < 0) curE = e; else { curE += (e - curE)*.18; if (Math.abs(e - curE) < .0006) curE = e; else kick(); }
-    var k = out(curE), tx = Wr*(.11 + .86*(1 - k));
+    var k = out(curE), tx = Wr*(.11 + .09*(1 - k));
     ques.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0) rotate(' + (1.3*k).toFixed(2) + 'deg)';
   }
   if (RM) return;
-  var o = optsEl.getBoundingClientRect();
-  if (state === 'idle' && (pinned ? r.top <= 4 && r.bottom > vh*1.15 : o.top < vh*.72 && o.bottom > vh*.3)) startWait();
-  else if (state === 'waiting' && (pinned ? r.bottom < vh*1.12 : o.bottom < vh*.22)) hold();
+  /* the count starts when the question and both answers are on screen, and stops (keeping its place) whenever they are not */
+  on = onScreen();
+  if (state === 'idle' && on) startWait();
+  if (state === 'waiting'){ if (on && !timer) timer = setInterval(tick, 1000); else if (!on && timer){ clearInterval(timer); timer = 0; } }
 }
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
 function now(){ try { return new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); } catch (e) { var d = new Date(); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); } }
 function bump(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 function say(t){ sayEl.textContent = t; bump(sayEl, 'q-bump'); }
-function setState(s){ state = s; sec.classList.toggle('q-wait', s === 'waiting'); sec.classList.toggle('q-held', s === 'held'); sec.classList.toggle('q-picked', s === 'picked'); }
+function setState(s){ state = s; sec.classList.toggle('q-wait', s === 'waiting'); sec.classList.toggle('q-open', s === 'open'); sec.classList.toggle('q-picked', s === 'picked'); }
 function land(label, t){
   lab.textContent = label; stamp.textContent = t;
   stamp.classList.remove('q-land'); void stamp.offsetWidth; stamp.classList.add('q-land');
 }
 function tick(){
+  if (document.hidden) return;
   left--; num.textContent = '0:' + (left < 10 ? '0' : '') + Math.max(0, left); bump(num, 'q-bump');
-  if (left <= 0) hold();
+  if (left <= 0) timeUp();
 }
+var REST = 'Nothing gets booked without you. Say nothing for 20 seconds and the question just waits.';
 function startWait(){
   if (state !== 'idle') return; setState('waiting');
-  lab.textContent = 'Grok Bot is waiting';
-  say('The page has stopped for you. Nothing gets booked until you pick one. Say nothing for 20 seconds and the question is held over.');
-  timer = setInterval(tick, 1000);
+  /* only a pinned stage may say the page has stopped */
+  if (pinned){ lab.textContent = 'Grok Bot is waiting'; say('The page has stopped for you. ' + REST); }
+  else say('Grok Bot is waiting. ' + REST);
 }
-function hold(){
-  if (state !== 'waiting') return; clearInterval(timer); setState('held');
-  var t = now(); land('Held over at', t);
-  say('No answer by ' + t + ', so the question is held over. Nothing was booked, and you can still pick.');
+function timeUp(){
+  if (state !== 'waiting') return; clearInterval(timer); timer = 0; setState('open');
+  var t = now(); land('Still waiting at', t);
+  say('No answer by ' + t + '. The question is still open and nothing was booked. Pick whenever you like.');
 }
 function pick(v){
   if (pickV === v || !REPLY[v]) return;
-  var first = pickV === null, t = now(); clearInterval(timer); pickV = v; setState('picked');
+  var first = pickV === null, t = now(); clearInterval(timer); timer = 0; pickV = v; setState('picked');
   opts.forEach(function(o){ var on = o.getAttribute('data-v') === v; o.classList.toggle('q-on', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   land('You picked at', t);
   say('You picked ' + REPLY[v].label + ' at ' + t + '. Still nothing is booked: Grok Bot books when you say.');
@@ -963,8 +997,9 @@ function pick(v){
   else { reply.style.fontSize = '0px'; setTimeout(function(){ buildReply(); void reply.offsetWidth; applyGrok(); }, RM ? 0 : 330); }
 }
 opts.forEach(function(o){ o.addEventListener('click', function(){ pick(o.getAttribute('data-v')); }); });
-if (RM){ lab.textContent = 'Grok Bot is waiting'; num.textContent = 'no rush'; sayEl.textContent = 'Nothing gets booked until you pick one. Take all the time you like.'; }
+if (RM){ lab.textContent = 'Grok Bot is waiting'; num.textContent = 'no rush'; sayEl.textContent = 'Nothing gets booked without you. Take all the time you like.'; }
 addEventListener('scroll', kick, {passive:true});
+document.addEventListener('visibilitychange', kick);
 var rt, lw = innerWidth, lh = innerHeight;
 addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
   if (innerWidth === lw && MQ.matches) return;
@@ -973,6 +1008,7 @@ function go(){ cache = {}; try { size(); } catch (e) { ready = false; } }
 var need = ['900 40px Anybody','800 40px "Bricolage Grotesque"'];
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(go, go); else go();
 addEventListener('load', function(){ if (!ready) go(); });
+addEventListener('jx:ready', go);
 addEventListener('jx:fonts', go);
 })();
 </script>
@@ -996,7 +1032,7 @@ addEventListener('jx:fonts', go);
 <!-- scene 7: Meeting view. The page goes quiet: one photograph, one line, one slow change of light. -->
 <style>
 .mt{position:relative;z-index:1;background:#003425;color:var(--cream);padding:clamp(56px,11vh,120px) var(--mx) 0;container-type:inline-size}
-.mt-h{font-size:14.4cqw;white-space:nowrap;color:var(--cream)}
+.mt-h{font-size:13.25vw;font-size:14.4cqw;white-space:nowrap;color:var(--cream)}
 .mt-h br{display:none}
 .mt-h span{display:inline-block}
 .mt-g{display:grid;grid-template-columns:minmax(0,1fr) min(880px,64%,calc((100vh - 300px)*1.34));gap:clamp(28px,4.2vw,72px);align-items:stretch;margin-top:clamp(22px,4vh,44px)}
@@ -1005,15 +1041,18 @@ addEventListener('jx:fonts', go);
 .mt-plan{margin:clamp(22px,4vh,40px) 0 0;font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 60;font-size:clamp(34px,3.5vw,70px);line-height:.94;color:var(--mint);max-width:9.4em}
 .mt-not{margin:14px 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.35}
 .mt-lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--cheek);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
-.mt-lnk:hover{color:var(--cheek);text-decoration-color:currentColor}
+@media (hover:hover) and (pointer:fine){.mt-lnk:hover{color:var(--cheek);text-decoration-color:currentColor}}
+.mt-lnk:active{color:var(--cheek);text-decoration-color:currentColor}
 .mt-cap{margin:auto 0 0;padding-top:28px;font-size:15px;line-height:1.4;color:#b9cfc2;max-width:27em}
 .mt-fig{position:relative;z-index:2;margin:0 0 clamp(-84px,-7vh,-48px);align-self:start}
 .mt-pic{position:relative;background:#021f21}
 .mt-pic img{width:100%;height:auto}
 .mt-pic .mt-night{position:absolute;inset:0;height:100%;opacity:0}
+/* a short, wide window (a phone on its side): the picture keeps a readable size */
+@media (min-width:761px) and (max-height:560px){.mt-g{grid-template-columns:minmax(0,1fr) min(880px,50%)}.mt-t{padding-bottom:64px}}
 @media (max-width:760px){
   .mt{padding-top:54px}
-  .mt-h{font-size:26cqw;white-space:normal}
+  .mt-h{font-size:23.92vw;font-size:26cqw;white-space:normal}
   .mt-h br{display:inline}
   .mt-g{display:block;margin-top:18px}
   .mt-t{display:block;padding-bottom:0;max-width:none}
@@ -1057,7 +1096,7 @@ function fit(){
 }
 var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(fit, 140); });
 if (document.fonts && document.fonts.load) document.fonts.load('800 40px "Bricolage Grotesque"').then(fit, fit);
-fit(); addEventListener('load', fit); addEventListener('jx:fonts', fit);
+fit(); addEventListener('load', fit); addEventListener('jx:ready', fit); addEventListener('jx:fonts', fit);
 if (RM) return;
 /* the one motion: the room goes from midday to night as it passes */
 var loaded = false, raf = 0, last = -1;
@@ -1078,12 +1117,12 @@ addEventListener('scroll', kick, {passive:true}); addEventListener('resize', kic
 <!-- scene 8: the cast as a film's billing block, then the plans as three statements that grow with what you get. -->
 <style>
 .pl{position:relative;background:var(--cream);color:var(--ink);padding:clamp(120px,19vh,190px) var(--mx) 0;container-type:inline-size}
-.pl-h{font-size:clamp(34px,5.5cqw,104px);line-height:.9}
-.pl-pre{margin:clamp(22px,4vh,40px) 0 4px;font-style:italic;font-size:clamp(18px,1.6cqw,24px);line-height:1.2}
+.pl-h{font-size:clamp(34px,5.06vw,104px);font-size:clamp(34px,5.5cqw,104px);line-height:.9}
+.pl-pre{margin:clamp(22px,4vh,40px) 0 4px;font-style:italic;font-size:clamp(18px,1.47vw,24px);font-size:clamp(18px,1.6cqw,24px);line-height:1.2}
 /* billing block: every row is fitted edge to edge by the width axis; point at a name and it takes the room */
 .pl-bill{font-family:Anybody,"Bricolage Grotesque",sans-serif;line-height:1;margin:0}
 .pl-bill p{margin:0}
-.pl-flow{font-size:clamp(26px,4.4cqw,64px);font-weight:600;font-stretch:80%;line-height:1.06}
+.pl-flow{font-size:clamp(26px,4.05vw,64px);font-size:clamp(26px,4.4cqw,64px);font-weight:600;font-stretch:80%;line-height:1.06}
 .pl-flow span{display:inline-block;margin-right:.45em;white-space:nowrap}
 .pl-flow .pl-any,.pl-row .pl-any{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-stretch:100%;white-space:nowrap}
 .pl-row{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font-weight:600;--s:80;--up:0;--dn:0}
@@ -1095,64 +1134,66 @@ addEventListener('scroll', kick, {passive:true}); addEventListener('resize', kic
 .pl-k-grok{color:var(--grok);font-weight:900}
 .pl-k-dots{color:var(--dots);font-weight:650}
 .pl-k-duet{color:var(--duet);font-weight:450}
-@media (hover:hover){
+@media (hover:hover) and (pointer:fine){
   .pl-row:hover span{font-stretch:calc((var(--s) - var(--dn))*1%)}
   .pl-row span:hover{font-stretch:calc((var(--s) + var(--up))*1%)}
   .pl-row:hover .pl-any{font-stretch:100%}
 }
 .pl-own{margin:clamp(16px,2.6vh,26px) 0 0;font-size:15px;line-height:1.4;color:#35504f;max-width:38em}
 /* you stay in charge */
-.pl-charge{display:flex;align-items:flex-end;gap:clamp(24px,4cqw,64px);margin-top:clamp(64px,12vh,128px);padding-top:clamp(20px,3.4vh,34px);border-top:2px solid var(--ink)}
-.pl-charge h3{flex:none;margin:0;font-size:clamp(40px,6.4cqw,112px);line-height:.88}
-.pl-charge p{margin:0 0 .25em;font-size:clamp(18px,1.6cqw,23px);line-height:1.32;max-width:27em}
+.pl-charge{display:flex;align-items:flex-end;gap:clamp(24px,3.68vw,64px);gap:clamp(24px,4cqw,64px);margin-top:clamp(64px,12vh,128px);padding-top:clamp(20px,3.4vh,34px);border-top:2px solid var(--ink)}
+.pl-charge h3{flex:none;margin:0;font-size:clamp(40px,5.89vw,112px);font-size:clamp(40px,6.4cqw,112px);line-height:.88}
+.pl-charge p{margin:0 0 .25em;font-size:clamp(18px,1.47vw,23px);font-size:clamp(18px,1.6cqw,23px);line-height:1.32;max-width:27em}
 .pl-lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--duet);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
-.pl-lnk:hover{color:var(--duet);text-decoration-color:currentColor}
+@media (hover:hover) and (pointer:fine){.pl-lnk:hover{color:var(--duet);text-decoration-color:currentColor}}
+.pl-lnk:active{color:var(--duet);text-decoration-color:currentColor}
 /* the plans */
 .pl-plans{margin-top:clamp(64px,12vh,128px)}
-.pl-plan{display:flex;align-items:flex-end;gap:clamp(22px,3.2cqw,52px)}
+.pl-plan{display:flex;align-items:flex-end;gap:clamp(22px,2.94vw,52px);gap:clamp(22px,3.2cqw,52px)}
 .pl-plan h3{flex:none;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pl-plan p{margin:0;font-size:clamp(17px,1.62cqw,23px);line-height:1.32;max-width:26em}
+.pl-plan p{margin:0;font-size:clamp(17px,1.49vw,23px);font-size:clamp(17px,1.62cqw,23px);line-height:1.32;max-width:26em}
 .pl-plan p i{font-style:italic}
-.pl-free h3{font-size:7.4cqw}
-.pl-free p{padding-bottom:.42cqw}
-.pl-free .cta{flex:none;width:clamp(190px,17cqw,264px);margin:0 0 .5cqw auto;align-self:flex-end;background:var(--deep);color:var(--cream)}
-.pl-free .cta .ci{font-size:23.6cqw;padding:.2em .26em .24em}
-.pl-free .cta:hover{background:var(--teal);color:#fff}
+.pl-free h3{font-size:6.81vw;font-size:7.4cqw}
+.pl-free p{padding-bottom:0.39vw;padding-bottom:.42cqw}
+.pl-free .cta{flex:none;width:clamp(190px,15.64vw,264px);width:clamp(190px,17cqw,264px);margin:0 0 0.46vw auto;margin:0 0 .5cqw auto;align-self:flex-end;background:var(--deep);color:var(--cream)}
+.pl-free .cta .ci{font-size:clamp(44.8px,3.69vw,62.3px);font-size:23.6cqw;padding:.2em .26em .24em}
+@media (hover:hover) and (pointer:fine){.pl-free .cta:hover{background:var(--teal);color:#fff}}
 .pl-free .cta:active{background:var(--dots)}
-.pl-plus{margin-top:clamp(26px,3.4cqw,54px)}
-.pl-plus h3{font-size:13.6cqw}
-.pl-plus p{padding-bottom:.9cqw}
-.pl-max{position:relative;margin:clamp(40px,5cqw,84px) calc(var(--mx)*-1) 0;padding:clamp(30px,3.6cqw,60px) var(--mx) 0;background:#003927;color:var(--cream)}
-.pl-max h3{margin:0;font-size:26cqw;white-space:nowrap;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+.pl-plus{margin-top:clamp(26px,3.13vw,54px);margin-top:clamp(26px,3.4cqw,54px)}
+.pl-plus h3{font-size:12.51vw;font-size:13.6cqw}
+.pl-plus p{padding-bottom:0.83vw;padding-bottom:.9cqw}
+.pl-max{position:relative;margin:clamp(40px,4.6vw,84px) calc(var(--mx)*-1) 0;margin:clamp(40px,5cqw,84px) calc(var(--mx)*-1) 0;padding:clamp(30px,3.31vw,60px) var(--mx) 0;padding:clamp(30px,3.6cqw,60px) var(--mx) 0;background:#003927;color:var(--cream)}
+.pl-max h3{margin:0;font-size:23.92vw;font-size:26cqw;white-space:nowrap;font-variant-numeric:tabular-nums;position:relative;z-index:2}
 .pl-max h3 span{display:inline-block}
 .pl-max h3 br{display:none}
 .pl-max h3 b{font-weight:inherit;color:var(--sun)}
 .pl-mg{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
-.pl-mt{padding:clamp(18px,2.4cqw,36px) 0 clamp(36px,5cqw,72px);max-width:25em}
-.pl-mt p{margin:0;font-size:clamp(19px,1.75cqw,26px);line-height:1.3}
+.pl-mt{padding:clamp(18px,2.21vw,36px) 0 clamp(36px,4.6vw,72px);padding:clamp(18px,2.4cqw,36px) 0 clamp(36px,5cqw,72px);max-width:25em}
+.pl-mt p{margin:0;font-size:clamp(19px,1.61vw,26px);font-size:clamp(19px,1.75cqw,26px);line-height:1.3}
 .pl-mt p i{font-style:italic}
-.pl-mt .pl-small{margin-top:1em;font-size:clamp(16px,1.25cqw,18px);color:#cfe0d4}
+.pl-mt .pl-small{margin-top:1em;font-size:clamp(16px,1.15vw,18px);font-size:clamp(16px,1.25cqw,18px);color:#cfe0d4}
 .pl-max .pl-lnk{text-decoration-color:var(--sun)}
-.pl-max .pl-lnk:hover{color:var(--sun)}
-.pl-chair{flex:none;width:min(644px,50cqw);height:auto;margin:clamp(-64px,-3.6cqw,-18px) calc(var(--mx)*-1) 0 0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 11%),linear-gradient(to right,transparent,#000 13%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 11%),linear-gradient(to right,transparent,#000 13%);mask-composite:intersect}
+@media (hover:hover) and (pointer:fine){.pl-max .pl-lnk:hover{color:var(--sun)}}
+.pl-max .pl-lnk:active{color:var(--sun)}
+.pl-chair{flex:none;width:min(644px,46vw);width:min(644px,50cqw);height:auto;margin:clamp(-64px,-3.31vw,-18px) calc(var(--mx)*-1) 0 0;margin:clamp(-64px,-3.6cqw,-18px) calc(var(--mx)*-1) 0 0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 11%),linear-gradient(to right,transparent,#000 13%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 11%),linear-gradient(to right,transparent,#000 13%);mask-composite:intersect}
 @media (max-width:760px){
   .pl{padding-top:92px}
-  .pl-h{font-size:11.4cqw}
+  .pl-h{font-size:10.49vw;font-size:11.4cqw}
   .pl-pre{font-size:17px}
   .pl-own{font-size:13px}
   .pl-lnk{display:inline-block;padding:11px 0;margin:-7px 0}
   .pl-charge{display:block}
-  .pl-charge h3{font-size:17.6cqw}
+  .pl-charge h3{font-size:16.19vw;font-size:17.6cqw}
   .pl-charge p{margin-top:14px;font-size:17px}
   .pl-plan{display:block}
-  .pl-free h3{font-size:19cqw}
+  .pl-free h3{font-size:17.48vw;font-size:19cqw}
   .pl-plan p{margin-top:8px;padding-bottom:0;font-size:17px;max-width:none}
   .pl-free .cta{width:100%;margin:18px 0 0}
-  .pl-free .cta .ci{font-size:12.4cqw;padding:.36em .32em .4em}
+  .pl-free .cta .ci{font-size:10.85vw;font-size:11.9cqw;padding:.36em .32em .4em}
   .pl-plus{margin-top:34px}
-  .pl-plus h3{font-size:29cqw}
+  .pl-plus h3{font-size:26.68vw;font-size:29cqw}
   .pl-max{margin-top:40px;padding-top:28px}
-  .pl-max h3{font-size:38cqw}
+  .pl-max h3{font-size:34.96vw;font-size:38cqw}
   .pl-max h3 br{display:inline}
   .pl-mg{display:block}
   .pl-mt{padding:12px 0 6px;max-width:none}
@@ -1287,6 +1328,7 @@ var need = ['300 40px Anybody','500 40px Anybody','600 40px Anybody','650 40px A
 function go(){ measured = false; lastW = innerWidth; all(); }
 if (document.fonts && document.fonts.load) Promise.all(need.map(function(f){ return document.fonts.load(f); })).then(go, go); else go();
 addEventListener('load', fitMax);
+addEventListener('jx:ready', go);
 addEventListener('jx:fonts', go);
 })();
 </script>
@@ -1294,7 +1336,7 @@ addEventListener('jx:fonts', go);
 
 <section class="end" id="end">
   <div class="end-in">
-    <h2 class="disp end-h" aria-label="Ask them anything."><span class="fl">Ask the<span class="seat s-m">m<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="" loading="lazy"></span></span> <span class="fl">a<span class="seat s-n">n<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="The Jinxo plush, gold stars for eyes, arms thrown up, sitting on the headline" loading="lazy"></span>ything.</span></h2>
+    <h2 class="disp end-h" aria-label="Ask them anything."><span class="fl">As<span class="seat s-m">k<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="465" alt="" loading="lazy"></span> them</span> <span class="fl">a<span class="seat s-n">n<img class="jump" src="/preview/jinxo-img/plush-jump.webp" width="490" height="463" alt="The Jinxo plush, gold stars for eyes, arms thrown up, sitting on the headline" loading="lazy"></span>ything.</span></h2>
     <div class="end-row">
       <a class="cta" href="https://getjinxo.com/" aria-label="Create account"><span class="ci"><b class="k1">Create</b><b class="k2">account</b><span class="ar" aria-hidden="true"><svg><use href="#arh"/></svg></span></span></a>
       <p class="caps">Make your free account with your email, or with Google in one tap. Add your bots. <b>Ask once.</b></p>
@@ -1349,6 +1391,12 @@ function meas(text, fam, wt){
   probe.style.fontStretch = F[2] + '%'; b = probe.getBoundingClientRect().width/200;
   return (cache[k] = [a, b, F[1], F[2]]);
 }
+/* the same line at one setting of the width axis (for the settings beyond a family's usual range) */
+function measAt(text, fam, wt, st){
+  var k = fam + wt + '@' + st + '|' + text; if (cache[k]) return cache[k];
+  meas('a', fam, wt); probe.style.fontFamily = FAM[fam][0]; probe.style.fontWeight = wt; probe.style.fontVariationSettings = FAM[fam][3]; probe.textContent = text; probe.style.fontStretch = st + '%';
+  return (cache[k] = probe.getBoundingClientRect().width/200);
+}
 function emAt(m, w){ return m[0] + (m[1]-m[0])*(w-m[2])/(m[3]-m[2]); }
 function wdFor(m, em){ return clamp(m[2] + (m[3]-m[2])*(em-m[0])/((m[1]-m[0]) || 1), m[2], m[3]); }
 /* each bot has a weight and a width it likes to speak in */
@@ -1402,6 +1450,7 @@ function loadAll(again){
 /* the type is fitted with the real fonts if they are here within 1.2 s, with the device's own if not, and fitted again the moment they land */
 var late = false, fontsP = new Promise(function(res){ if (window.jxcss) res(); else window.jxcssf = res; }).then(loadAll);
 var readyP = Promise.race([fontsP, new Promise(function(res){ setTimeout(function(){ late = true; res(); }, 1200); })]).then(function(){ cache = {}; });
+readyP.then(function(){ try { dispatchEvent(new Event('jx:ready')); } catch (e){} });
 fontsP.then(function(){ cache = {}; if (late) refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){} });
 function ready(f){ readyP.then(function(){ try { f(); } catch (e){ console.error(e); } kick(); }); }
 /* how far a pinned scene has travelled: its own stage is the measure, not the window (a phone's toolbar changes the window) */
@@ -1410,7 +1459,7 @@ function prog(sec){ var r = sec.getBoundingClientRect(), st = sec.firstElementCh
 function fitW(el){ if (!el) return; el.style.fontSize = ''; var w = el.scrollWidth, c = el.clientWidth; if (c > 0 && w > c + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize)*c/w - .05).toFixed(2) + 'px'; }
 function setDock(rect, mode){ dock.rect = rect || dock.rect; dock.mode = mode || dock.mode; dock.to = rect ? 1 : 0;
   dock.subs.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
-var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
+var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, measAt:measAt, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
   onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit};
 Object.defineProperty(api, 'RM', {get:still});
 function heads(){ [].forEach.call(document.querySelectorAll('.sp-h,.s2g>h2,.end-h'), fitW); }
@@ -1428,13 +1477,16 @@ var hero = document.getElementById('top'), band = hero.querySelector('.band'), c
 var T = {a:'Your AIs', b:'can’t talk', c:'to each', d:'other.', e:'Here they can.'}, KEYS = ['a','b','c','d','e'];
 function fit(){
   var mob = J.MQ.matches, W = wall.clientWidth*.992, M = {}, each = J.meas('each','B',800), lo = 75, hi = 100, w, i, top = box.getBoundingClientRect().top + scrollY, vh = innerHeight, budget;
-  var root = document.documentElement, over, ph;
-  root.style.removeProperty('--ph'); top = box.getBoundingClientRect().top + scrollY;
+  var root = document.documentElement, over, ph, hop0, ph0, fsNow = 0, S;
+  root.style.removeProperty('--ph'); wall.style.removeProperty('--hop'); wall.style.removeProperty('--bw'); top = box.getBoundingClientRect().top + scrollY;
+  hop0 = parseFloat(getComputedStyle(plush).marginTop) || 0; ph0 = plush.offsetHeight;
   KEYS.forEach(function(k){ M[k] = J.meas(T[k],'B',800); });
   function apply(w){
     wall.style.setProperty('--wd', w.toFixed(1) + '%'); wall.style.setProperty('--wk', (J.emAt(each,w)/each[0]).toFixed(3));
     if (mob) KEYS.forEach(function(k){ wall.style.setProperty('--f' + k, (W/J.emAt(M[k],w)).toFixed(2) + 'px'); });
-    else box.style.setProperty('--fs', (W/(J.emAt(M.a,w) + J.emAt(M.b,w) + .17*J.emAt(M.a,w)/M.a[0])).toFixed(2) + 'px');
+    else { fsNow = W/(J.emAt(M.a,w) + J.emAt(M.b,w) + .17*J.emAt(M.a,w)/M.a[0]); box.style.setProperty('--fs', fsNow.toFixed(2) + 'px');
+      /* the cast stands on the second line: that line sits far enough under the first that no head touches a letter above it */
+      wall.style.setProperty('--hop', Math.max(hop0, .97*fsNow - ph0).toFixed(1) + 'px'); }
     return wall.offsetHeight;
   }
   if (mob) box.style.removeProperty('--fs');
@@ -1446,6 +1498,8 @@ function fit(){
     else { for (i = 0; i < 7; i++){ w = (lo+hi)/2; if (apply(w) > budget) lo = w; else hi = w; } w = hi; }
     apply(w);
   }
+  /* where the plush had to give up height the cast shrinks with it */
+  if (!mob){ S = plush.offsetHeight + (parseFloat(getComputedStyle(plush).marginTop) || 0); S = (S - .53*fsNow)/.71; if (S < Math.min(.6*fsNow, J.clamp(innerWidth*.09, 178, 250)) - 1) wall.style.setProperty('--bw', Math.max(44, S).toFixed(1) + 'px'); }
   if (mob){ box.style.removeProperty('--ctal'); box.style.removeProperty('--ctab'); hero.style.removeProperty('--cx'); return; }
   /* the button is the last block of the wall: from the end of "can." to the right edge, as tall as a capital */
   /* offsets, not client rects: the load animation is still moving these words */
@@ -1631,8 +1685,8 @@ var STILL = [.42,.62,.86,.8,.62,1.5];
 var AR = [
  /* the scene never arrives empty: Muse's first line is already under the title when the stage pins */
  {k:'title', d:['They argue','it out.'], m:[['They argue','it out.']], w:[[0,1],[T[0],1],[T[1],.3],[T[2],.2],[T[3],.16],[T[4],.14],[T[5],.2]]},
- {k:'muse', d:['Name idea:','Golden Hour Bakery.'], m:[['Name idea:','Golden Hour Bakery.'],['Name idea:','Golden Hour','Bakery.'],['Name idea:','Golden','Hour','Bakery.']], w:[[T[0],.62],[T[1],1],[T[2],.5],[T[3],.36],[T[4],.24],[T[5],0]], wm:[[T[0],1.4],[T[1],1.6],[T[2],.5],[T[3],.3],[T[4],0]]},
- {k:'grok', d:['Sounds like a','candle shop.'], m:[['Sounds like a','candle shop.'],['Sounds like','a candle','shop.'],['Sounds','like a','candle','shop.']], w:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.36],[T[5],0]], wm:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.3],[T[5],0]]},
+ {k:'muse', d:['Name idea:','Golden Hour Bakery.'], m:[['Name idea:','Golden Hour Bakery.'],['Name idea:','Golden Hour','Bakery.'],['Name idea:','Golden','Hour','Bakery.']], w:[[T[0],.62],[T[1],1],[T[2],.5],[T[3],.36],[T[4],.24],[T[5],0]], wm:[[T[0],1.4],[T[1],1.6],[T[2],.5],[T[3],0]]},
+ {k:'grok', d:['Sounds like a','candle shop.'], m:[['Sounds like a','candle shop.'],['Sounds like','a candle','shop.'],['Sounds','like a','candle','shop.']], w:[[T[1],0],[T[2],1],[T[3],.56],[T[4],.36],[T[5],0]], wm:[[T[1],0],[T[2],1],[T[3],.56],[T[4],0]]},
  {k:'dots', d:['We like','Crumb Club!'], m:[['We like','Crumb Club!'],['We like','Crumb','Club!']], w:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.5]], wm:[[T[2],0],[T[3],1],[T[4],.6],[T[5],.2]]},
  {k:'muse', d:['Crumb Club is cute.','I’m not crying.'], m:[['Crumb Club is cute.','I’m not crying.'],['Crumb Club','is cute.','I’m not crying.'],['Crumb Club','is cute.','I’m not','crying.']], w:[[T[3],0],[T[4],1],[T[5],.6]], wm:[[T[3],0],[T[4],1],[T[5],.2]]},
  {k:'done', d:['Crumb Club'], m:[['Crumb','Club']], w:[[T[4],0],[T[5],1.75]]}
@@ -1647,6 +1701,7 @@ function breaks(r, i, W, H){
   kf.forEach(function(k){ if (k[1] > pk[1]) pk = k; });
   AR.forEach(function(o){ sum += wAt(o.wm || o.w, pk[0]); });
   hT = Math.max(60, H*pk[1]/sum - 46);
+  if (J.RM){ sum = 0; STILL.forEach(function(v){ sum += v; }); hT = Math.max(60, H*STILL[i]/sum - 46); }
   r.m.forEach(function(c){ var fs = Infinity, fill; c.forEach(function(t){ fs = Math.min(fs, W/J.emAt(J.meas(t,'A',wt), pref)); });
     fill = Math.min(1, c.length*fs/hT) - c.length*.012; if (!best || fill > best.f + .02) best = {f:fill, c:c}; });
   return best.c;
@@ -1663,12 +1718,17 @@ function build(){
     var lines = [].slice.call(row.querySelectorAll('.fl')), M = lines.map(function(l){ return J.meas(l.textContent, B ? 'B' : 'A', B ? 800 : J.VO[r.k][0]); });
     /* E: each line's width in em at the narrowest setting it may take */
     rowEls.push({r:r, B:B, el:row, blk:row.querySelector('.blk'), meta:row.querySelector('.meta'), img:row.querySelector('.meta img'), lines:lines, M:M,
-      E:M.map(function(m){ return up && !B ? J.emAt(m, UPW[r.k][0]) : m[0]; })});
+      E:M.map(function(m){ return up && !B ? J.emAt(m, UPW[r.k][0]) : m[0]; }),
+      /* upright: a line that is pressed flat goes as wide as the face has (150), so it still reaches across */
+      X:up && !B ? lines.map(function(l){ return J.measAt(l.textContent, 'A', J.VO[r.k][0], 150); }) : null});
   });
+  /* phones: the name row above a speech is as tall as its words need (a larger minimum font size makes it taller than 44px) */
+  rowEls.forEach(function(o){ o.mh = mob && o.meta ? Math.max(44, Math.ceil(o.meta.scrollHeight)) : 0; });
 }
-function wAt(kf, p){
-  var i; if (p <= kf[0][0]) return kf[0][1];
-  for (i = 1; i < kf.length; i++) if (p <= kf[i][0]) return kf[i-1][1] + (kf[i][1]-kf[i-1][1])*J.sm((p-kf[i-1][0])/(kf[i][0]-kf[i-1][0]));
+/* hold: each speaker keeps the floor for a while and the hand-over is quicker, so a thumb that stops anywhere mostly finds a settled frame */
+function wAt(kf, p, hold){
+  var i, t; if (p <= kf[0][0]) return kf[0][1];
+  for (i = 1; i < kf.length; i++) if (p <= kf[i][0]){ t = (p-kf[i-1][0])/(kf[i][0]-kf[i-1][0]); if (hold) t = (t - .2)/.6; return kf[i-1][1] + (kf[i][1]-kf[i-1][1])*J.sm(t); }
   return kf[kf.length-1][1];
 }
 function layout(p){
@@ -1677,13 +1737,13 @@ function layout(p){
   /* upright: Muse already has the floor when the stage pins, so the scroll starts at the first interruption */
   if (up) p = .13 + .87*p;
   H -= res; if (res || rowsEl.style.paddingBottom){ rowsEl.style.paddingBottom = res ? res.toFixed(1) + 'px' : ''; rr = {bottom:rr.bottom - res, right:rr.right}; }
-  rowEls.forEach(function(o, i){ g[i] = J.RM ? STILL[i] : wAt(up && o.r.wm ? o.r.wm : o.r.w, p); sum += g[i]; });
+  rowEls.forEach(function(o, i){ g[i] = J.RM ? STILL[i] : wAt(up && o.r.wm ? o.r.wm : o.r.w, p, up); sum += g[i]; });
   rowEls.forEach(function(o, i){
-    var isT = o.r.k === 'title', isD = o.r.k === 'done', W = Wall - ((isT || mob) ? 0 : 124), fm = Infinity, lh = o.B ? .88 : 1, mh = (!isT && mob) ? 44 : 0, pad = mob ? 2 : 6;
+    var isT = o.r.k === 'title', isD = o.r.k === 'done', W = Wall - ((isT || mob) ? 0 : 124), fm = Infinity, lh = o.B ? .88 : 1, mh = o.mh, pad = mob ? 2 : 6;
     o.E.forEach(function(e){ fm = Math.min(fm, W/e); });
     hs[i] = H*g[i]/sum; caps[i] = o.lines.length*lh*fm + mh + pad;
-    /* nobody who is still in the frame is set smaller than 28px */
-    fl[i] = Math.min(caps[i], (o.lines.length*lh*MINFS + mh + pad)*J.clamp(g[i]/.12, 0, 1));
+    /* nobody who is still in the frame is set smaller than 28px (22px in a very short window) */
+    fl[i] = Math.min(caps[i], (o.lines.length*lh*(H < 560 ? 22 : MINFS) + mh + pad)*J.clamp(g[i]/.12, 0, 1));
   });
   for (pass = 0; pass < 3; pass++){
     extra = 0; free = 0;
@@ -1694,11 +1754,13 @@ function layout(p){
   need = 0; give = 0;
   hs.forEach(function(h, i){ if (h < fl[i]){ need += fl[i] - h; hs[i] = fl[i]; } else give += h - fl[i]; });
   if (need > 0 && give > 0) hs.forEach(function(h, i){ if (h > fl[i]) hs[i] -= Math.min(1, need/give)*(h - fl[i]); });
+  /* a window too small for those floors: everybody gives a little, nobody is cut */
+  need = 0; hs.forEach(function(h){ need += h; }); if (need > H + .5) hs.forEach(function(h, i){ hs[i] = h*H/need; });
   y = rr.bottom;
   for (var i = rowEls.length - 1; i >= 0; i--){
     var o = rowEls[i], h = hs[i], isT = o.r.k === 'title', isD = o.r.k === 'done';
     var a0 = isD ? (mob ? 100 : 150) : (mob ? 96 : 40), a1 = isD ? 60 : (mob ? 30 : 16), mo = J.sm((h-a0)/a1);
-    var metaW = (isT || mob) ? 0 : 124, metaH = (!isT && mob) ? 44*mo : 0, W = Wall - metaW, lh = o.B ? .88 : 1, n = o.lines.length, top = y - h, cut;
+    var metaW = (isT || mob) ? 0 : 124, metaH = o.mh*mo, W = Wall - metaW, lh = o.B ? .88 : 1, n = o.lines.length, top = y - h, cut;
     /* the catch-up panel takes its corner: lines beside it give way */
     if (d.a > 0 && d.rect && d.mode === 'side' && top < d.rect.bottom && y > d.rect.top - 6){ cut = rr.right - d.rect.left + 18; if (cut > 0 && cut < W*.6) W -= d.a*cut; }
     y = top;
@@ -1707,10 +1769,12 @@ function layout(p){
     o.el.style.height = h.toFixed(2) + 'px';
     o.el.style.visibility = g[i] < .012 ? 'hidden' : 'visible';
     o.blk.style.fontSize = fs.toFixed(2) + 'px';
-    o.lines.forEach(function(l, j){ l.style.fontStretch = J.wdFor(o.M[j], W*.992/Math.max(fs,1)).toFixed(1) + '%'; });
+    o.lines.forEach(function(l, j){ var want = W*.992/Math.max(fs,1), st = J.wdFor(o.M[j], want);
+      if (o.X && want > o.M[j][1]) st = 125 + 25*J.clamp((want - o.M[j][1])/((o.X[j] - o.M[j][1]) || 1), 0, 1);
+      l.style.fontStretch = st.toFixed(1) + '%'; });
     if (o.img && !mob) o.img.style.width = J.clamp(h*.5, 40, 104).toFixed(1) + 'px';
     /* a squashed line's face and name are squashed with it, never faded */
-    if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; }
+    if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; o.meta.style.minHeight = mob ? '0' : ''; }
   }
 }
 var built = false;
@@ -1767,7 +1831,7 @@ function layout(p){
   dn = J.RM ? 1 : J.sm((p-.72)/.14); kNow = k; kk = k + dn;
   /* when the column is full the oldest line leaves as the newest arrives, whole lines only */
   for (i = 0; i < N; i++) hide[i] = Infinity;
-  for (m = FIRST + 1; m <= N + 1; m++){
+  for (m = FIRST + 1; m <= N + 1 && !J.RM; m++){
     sumv = m > N ? doneH : 0; for (i = 0; i < Math.min(m, N); i++) if (hide[i] === Infinity) sumv += strips[i].H;
     for (j = 0; j < N && sumv > Hav; j++) if (hide[j] === Infinity){ hide[j] = m; sumv -= strips[j].H; }
   }
@@ -1780,7 +1844,7 @@ function layout(p){
   clks.forEach(function(c){ if (c.textContent !== tx) c.textContent = tx; }); aps.forEach(function(c){ if (c.textContent !== tp) c.textContent = tp; });
   dawn = J.RM ? 1 : J.clamp((e-.6)/.4,0,1);
   stage2.style.setProperty('--hz', ((1-dawn)*100).toFixed(2) + '%');
-  dt = Hav >= doneH ? dn : 0;
+  dt = Hav >= doneH || J.RM ? dn : 0;
   if (doneV < 0 || J.RM || Math.abs(dt - doneV) < .004) doneV = dt; else { doneV += (dt - doneV)*.2; moving = true; }
   done2.style.height = (doneH*doneV).toFixed(2) + 'px';
   return moving;
