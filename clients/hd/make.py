@@ -212,11 +212,12 @@ HOME_CSS = '''
 .shine{fill:url(#shine);opacity:0}
 .drawn .shine{animation:shine 1.4s .5s cubic-bezier(.4,0,.2,1)}
 @keyframes shine{0%{opacity:1;transform:translateX(-700px)}100%{opacity:1;transform:translateX(700px)}}
+.zc{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none}
 .hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;color:var(--navy);opacity:0;transition:opacity .8s}
 .hint i{width:1px;height:38px;background:linear-gradient(var(--navy),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .ready .hint{opacity:.7}
-@media (prefers-reduced-motion:reduce){.intro{height:auto}.stage{position:relative;height:auto;min-height:100svh}.front{display:none}.scene{position:relative;min-height:100svh;padding-top:120px}.scene h1 .ln span,.scene .k,.scene p,.scene .btn{transform:none;opacity:1}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){.intro{height:auto}.stage{position:relative;height:auto;min-height:100svh}.front,.zc{display:none}.scene{position:relative;min-height:100svh;padding-top:120px}.scene h1 .ln span,.scene .k,.scene p,.scene .btn{transform:none;opacity:1}.hint{display:none}}
 '''
 
 def home():
@@ -260,6 +261,7 @@ def home():
       </div>
     </div>
     {front}
+    <canvas class="zc" id="zc" aria-hidden="true"></canvas>
     <div class="hint"><span class="mono">Scroll</span><i></i></div>
   </div>
 </section>
@@ -273,8 +275,39 @@ var front=document.getElementById('front'),cam=document.getElementById('cam'),co
 var plan=hdPlan(document.getElementById('plan')),planEl=document.getElementById('plan'),drawnPlan=false;
 var LC=[527,431],CC=[626,431],LW=572,LH=393,CW=178,CH=242;  /* logo (H+D) centre/size, the D's hole centre/size */
 var vw,vh,k,smax;
-function size(){vw=innerWidth;vh=innerHeight;k=Math.min(.74*vw/LW,.42*vh/LH);front.setAttribute('viewBox',(-vw/2/k)+' '+(-vh/2/k)+' '+(vw/k)+' '+(vh/k));smax=2.4*Math.max(vw/(CW*k),vh/(CH*k))}
+/* the fly-through is painted on a canvas once the logo has finished drawing: the same picture as the SVG, but a phone
+   repaints a handful of shapes per frame instead of the whole drawing (the SVG zoom was what made phones lag) */
+var zc=document.getElementById('zc'),g2=null,PATHS=null,canvasOK=false,cOn=false,dpr=1;
+try{g2=zc.getContext('2d');PATHS={hd:new Path2D(@HD@),counter:new Path2D(@COUNTER@),paper:new Path2D('M-60000 -60000H60000V60000H-60000Z'+@COUNTER@),
+  glyphs:@GLYPHS@.map(function(d){return new Path2D(d)}),
+  dims:['M241 196H813M241 186v20M813 186v20','M203 234V627M193 234h20M193 627h20','M626 431m-10 0h20m-10-10v20'].map(function(d){return new Path2D(d)})}}catch(e){g2=null}
+function size(){vw=innerWidth;vh=innerHeight;k=Math.min(.74*vw/LW,.42*vh/LH);front.setAttribute('viewBox',(-vw/2/k)+' '+(-vh/2/k)+' '+(vw/k)+' '+(vh/k));smax=2.4*Math.max(vw/(CW*k),vh/(CH*k));
+  dpr=Math.min(window.devicePixelRatio||1,3);zc.width=Math.round(vw*dpr);zc.height=Math.round(vh*dpr);last=-1}
+var last=-1;
 size();addEventListener('resize',function(){size();frame()});
+var NAVY='#0f293e',PAPER='#f3f5f4',GRID='rgba(15,41,62,.09)';
+/* the grid of the paper: lines every 44 units, half a unit wide, as the SVG pattern draws them */
+function grid(path,rule,x0,x1,y0,y1){g2.save();g2.clip(path,rule);g2.fillStyle=GRID;var a;
+  for(a=Math.floor(x0/44)*44;a<=x1;a+=44)g2.fillRect(a,y0,.5,y1-y0);
+  for(a=Math.floor(y0/44)*44;a<=y1;a+=44)g2.fillRect(x0,a,x1-x0,.5);g2.restore()}
+/* the dimension labels: 10 unit IBM Plex Mono, spaced .22em, as in the SVG */
+function label(t,x,y,anchor){var i,w=0,ws=[];for(i=0;i<t.length;i++){ws.push(g2.measureText(t[i]).width+2.2);w+=ws[i]}
+  x-=anchor==='middle'?w/2:anchor==='end'?w:0;for(i=0;i<t.length;i++){g2.fillText(t[i],x,y);x+=ws[i]}}
+function paint(s,cx,cy,cov){
+  var m=dpr*k*s,ks=k*s,x0=cx-vw/2/ks-2,x1=cx+vw/2/ks+2,y0=cy-vh/2/ks-2,y1=cy+vh/2/ks+2,gr;
+  g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,zc.width,zc.height);
+  g2.setTransform(m,0,0,m,dpr*vw/2-m*cx,dpr*vh/2-m*cy);
+  g2.fillStyle=PAPER;g2.fill(PATHS.paper,'evenodd');grid(PATHS.paper,'evenodd',x0,x1,y0,y1);
+  if(cov>0){g2.globalAlpha=cov;g2.fillStyle=PAPER;g2.fill(PATHS.counter);grid(PATHS.counter,'nonzero',x0,x1,y0,y1);g2.globalAlpha=1}
+  g2.globalAlpha=.55;g2.strokeStyle=NAVY;g2.lineWidth=1;PATHS.dims.forEach(function(d){g2.stroke(d)});
+  g2.setLineDash([4,7]);g2.beginPath();g2.arc(626,431,128,0,Math.PI*2);g2.stroke();g2.setLineDash([]);
+  g2.globalAlpha=.6;g2.fillStyle=NAVY;g2.font='500 10px "IBM Plex Mono", ui-monospace, monospace';g2.textBaseline='alphabetic';
+  label('ENTITLEMENTS \u2014 SITE WORK',527,182,'middle');label('HD-01',822,770,'end');
+  g2.save();g2.translate(186,430);g2.rotate(-Math.PI/2);label('ON-TIME \u00b7 UP TO SPEC',0,0,'middle');g2.restore();g2.globalAlpha=1;
+  gr=g2.createLinearGradient(241,0,813,0);gr.addColorStop(.36,'#0f293e');gr.addColorStop(.56,'#0c3536');g2.fillStyle=gr;g2.fill(PATHS.hd,'evenodd');
+  g2.strokeStyle=NAVY;g2.lineWidth=1.6;g2.lineJoin='round';g2.stroke(PATHS.hd);
+  g2.fillStyle='#0c3536';PATHS.glyphs.forEach(function(d){g2.fill(d,'evenodd')});
+}
 /* 1. the logo draws itself */
 var ol=document.getElementById('outline'),L=ol.getTotalLength();
 var dims=front.querySelectorAll('.dim');
@@ -286,18 +319,23 @@ ol.style.transition='stroke-dashoffset 2s cubic-bezier(.45,.1,.2,1)';
 requestAnimationFrame(function(){ol.style.strokeDashoffset=0;dims.forEach(function(d){d.style.strokeDashoffset=0})});
 setTimeout(function(){front.classList.add('drawn')},1700);
 setTimeout(function(){root.classList.add('ready')},2600);
+/* the canvas takes over only when every part of the drawing (fill, letters, labels, the shine) has settled */
+setTimeout(function(){canvasOK=!!g2;last=-1;frame()},3700);
 /* 2. scrolling flies through the hole of the D into the next scene */
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function cl(x){return x<0?0:x>1?1:x}
-var on=false,last=-1;
+var on=false;
 function frame(){
   var r=intro.getBoundingClientRect(),run=intro.offsetHeight-vh,p=cl(-r.top/run);
   if(p===last)return;last=p;
-  var open=cl(p/.08);cover.style.opacity=1-open;
+  var open=cl(p/.08);
   var z=ease(cl((p-.04)/.62)),s=Math.exp(Math.log(smax)*z);
   var cx=LC[0]+(CC[0]-LC[0])*cl(z*3),cy=LC[1]+(CC[1]-LC[1])*cl(z*3);
-  cam.setAttribute('transform','scale('+s+') translate('+(-cx)+' '+(-cy)+')');
-  front.style.visibility=z>=.999?'hidden':'visible';
+  var useC=canvasOK&&p>0&&z<.999;
+  if(useC)paint(s,cx,cy,1-open);
+  else{cover.style.opacity=1-open;cam.setAttribute('transform','scale('+s+') translate('+(-cx)+' '+(-cy)+')')}
+  if(useC!==cOn){cOn=useC;zc.style.visibility=cOn?'visible':'hidden'}
+  var fv=z>=.999||cOn?'hidden':'visible';if(front.style.visibility!==fv)front.style.visibility=fv;
   planEl.style.transform='scale('+(1.35-.35*z)+')';
   if(p>.02&&!drawnPlan){drawnPlan=true;plan.draw()}
   var want=z>.9;if(want!==on){on=want;scene.classList.toggle('on',on)}
@@ -309,6 +347,7 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick)},{p
 frame();
 })();
 </script>'''
+    js = js.replace("@HD@", json.dumps(HD)).replace("@COUNTER@", json.dumps(COUNTER)).replace("@GLYPHS@", json.dumps(GLYPHS))
     return (HEAD.replace("{title}", "HD Development: Trusted Development Partner") + HOME_CSS + "</style>\n</head>\n<body>\n"
             + body + COMMON_JS + js + "\n</body>\n</html>\n")
 
