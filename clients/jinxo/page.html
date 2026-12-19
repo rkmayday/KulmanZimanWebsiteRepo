@@ -139,7 +139,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 
 /* ---------- they split up the work ---------- */
 .split{position:relative;height:260vh;background:var(--mint);color:var(--ink)}
-.sp-stage{position:sticky;top:0;height:100vh;height:100svh;padding:22px var(--mx) 18px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h pick" "block block" "foot foot";column-gap:clamp(28px,4.5vw,72px);overflow:hidden}
+.sp-stage{position:sticky;top:0;height:100vh;height:100lvh;padding:22px var(--mx) 18px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h pick" "block block" "foot foot";column-gap:clamp(28px,4.5vw,72px);overflow:hidden}
 .sp-h{grid-area:h;font-size:min(11vw,19vh);white-space:nowrap;padding-bottom:.08em}
 .sp-h .fl{display:block}
 .sp-h .fl:first-child{font-stretch:96%}
@@ -176,7 +176,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 
 /* ---------- they argue it out ---------- */
 .argue{position:relative;background:var(--cream);color:var(--ink);height:330vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;padding:22px var(--mx) 26px;display:flex;flex-direction:column;overflow:hidden}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;padding:22px var(--mx) 26px;display:flex;flex-direction:column;overflow:hidden}
 .a-head{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:19px}
 .a-head p{margin:0}
 .a-head .you i{font-style:italic;font-size:1.25em}
@@ -197,7 +197,7 @@ html:not(.jx-in) .wallbox{visibility:hidden;overflow:hidden}
 
 /* ---------- they keep going while you're away ---------- */
 .away{position:relative;height:300vh;background:var(--deep)}
-.stage2{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep);color:var(--cream)}
+.stage2{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--deep);color:var(--cream)}
 .s2g{padding:30px var(--mx) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:auto minmax(0,1fr);gap:18px clamp(24px,5vw,80px)}
 .day{position:absolute;inset:0;background:var(--cream);color:var(--ink);clip-path:inset(var(--hz,100%) 0 0 0)}
 .w-left{display:flex;flex-direction:column;min-height:0}
@@ -630,7 +630,12 @@ addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(functio
   /* phones fire resize when the address bar slides: only a real change of size rebuilds */
   if (innerWidth === lastW && Math.abs(innerHeight-lastH) < 110 && MQ.matches) return;
   lastW = innerWidth; lastH = innerHeight; refit(); }, 130); });
-function refit(){ rz.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
+/* near: is a scene within a screen and a half of the window? A scene that is not does no work on a scroll frame (after one last frame that leaves it at rest) */
+function near(el){ var o = {on:true, fin:false};
+  if (window.IntersectionObserver){ o.on = false; new IntersectionObserver(function(es){ var v = es[es.length-1].isIntersecting; if (v !== o.on){ o.on = v; o.fin = false; kick(); } }, {rootMargin:'60% 0px'}).observe(el); }
+  o.skip = function(){ return !o.on && o.fin; }; o.done = function(again){ if (!o.on && !again) o.fin = true; return again; };
+  return o; }
+function refit(){ geo = new WeakMap(); rz.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
 var need = ['300 40px Anybody','900 40px Anybody','650 40px Anybody','450 40px Anybody','700 40px Anybody','800 40px "Bricolage Grotesque"'];
 function loadAll(again){
   void getComputedStyle(HTML).fontFamily;
@@ -647,13 +652,20 @@ readyP.then(function(){ try { dispatchEvent(new Event('jx:ready')); } catch (e){
 fontsP.then(function(){ cache = {}; if (late) refit(); try { dispatchEvent(new Event('jx:fonts')); } catch (e){} });
 function ready(f){ readyP.then(function(){ try { f(); } catch (e){ console.error(e); } kick(); }); }
 /* how far a pinned scene has travelled: its own stage is the measure, not the window (a phone's toolbar changes the window) */
-function prog(sec){ var r = sec.getBoundingClientRect(), st = sec.firstElementChild, span = r.height - (st ? st.offsetHeight : innerHeight); return span <= 0 ? 1 : clamp(-r.top/span,0,1); }
+var geo = new WeakMap();
+function prog(sec){ var g = geo.get(sec), r, st;
+  if (!g){ r = sec.getBoundingClientRect(); st = sec.firstElementChild; g = {top:r.top + scrollY, span:r.height - (st ? st.offsetHeight : innerHeight)}; geo.set(sec, g); }
+  return g.span <= 0 ? 1 : clamp((scrollY - g.top)/g.span,0,1); }
+/* the cache is dropped whenever the page changes height (fonts, a rebuilt scene) */
+function regeo(){ geo = new WeakMap(); kick(); }
+if (window.ResizeObserver) new ResizeObserver(regeo).observe(document.body);
+addEventListener('load', regeo);
 /* a headline set on one line never runs past its box, whatever font the device ended up with */
 function fitW(el){ if (!el) return; el.style.fontSize = ''; var w = el.scrollWidth, c = el.clientWidth; if (c > 0 && w > c + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize)*c/w - .05).toFixed(2) + 'px'; }
 function setDock(rect, mode){ dock.rect = rect || dock.rect; dock.mode = mode || dock.mode; dock.to = rect ? 1 : 0;
   dock.subs.forEach(function(f){ try { f(); } catch (e){ console.error(e); } }); kick(); }
 var api = {MQ:MQ, clamp:clamp, sm:sm, split2:split2, meas:meas, measAt:measAt, emAt:emAt, wdFor:wdFor, voice:voice, VO:VO, NAMES:NAMES, img:img,
-  onFrame:function(f){ fns.push(f); }, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit};
+  onFrame:function(f){ fns.push(f); }, near:near, onResize:function(f){ rz.push(f); }, ready:ready, kick:kick, prog:prog, dock:dock, setDock:setDock, fitW:fitW, refit:refit};
 Object.defineProperty(api, 'RM', {get:still});
 function heads(){ [].forEach.call(document.querySelectorAll('.sp-h,.s2g>h2,.end-h'), fitW); }
 ready(heads); rz.push(heads);
@@ -857,8 +869,9 @@ function pick(i){
 }
 qs.forEach(function(b, i){ b.addEventListener('click', function(){ pick(i); }); });
 if (more) more.addEventListener('click', function(){ userOpen = true; openP = J.prog(sec); sec.classList.add('pk'); });
+var nr = J.near(sec);
 J.onFrame(function(){
-  if (!built) return false;
+  if (!built || nr.skip()) return false;
   var t = J.RM ? 1 : J.prog(sec), again = false, mob = J.MQ.matches, now;
   if (eased < 0 || J.RM) eased = t; else { eased += (t-eased)*.16; if (Math.abs(t-eased) < .0004) eased = t; else again = true; }
   if (playT){ now = performance.now(); if (now >= playT){ floor = Math.max(floor, playFrom + (1-playFrom)*(now-playT)/1900); if (floor >= 1){ floor = 1; playT = 0; } } again = again || !!playT; }
@@ -867,9 +880,9 @@ J.onFrame(function(){
     sec.classList.toggle('pk', userOpen || (!picked && t < .07 && floor === 0));
   }
   apply(box, pe());
-  return again;
+  return nr.done(again);
 });
-function rebuild(){ built = true; if (box){ box.el.remove(); box = null; } eased = -1; swap(cur, true); }
+function rebuild(){ nr.fin = false; built = true; if (box){ box.el.remove(); box = null; } eased = -1; swap(cur, true); }
 J.ready(rebuild); J.onResize(rebuild);
 J.dock.subs.push(function(){ if (built){ var r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) swap(cur); else swap(cur, true); } });
 })();
@@ -935,7 +948,7 @@ function wAt(kf, p, hold){
   return kf[kf.length-1][1];
 }
 function layout(p){
-  var mob = J.MQ.matches, up = tall(), rr = rowsEl.getBoundingClientRect(), Wall = rowsEl.clientWidth, H = rowsEl.clientHeight - 10, d = J.dock, sum = 0, g = [], hs = [], caps = [], fl = [], pass, extra, free, need, give, y;
+  var d = J.dock, mob = J.MQ.matches, up = tall(), rr = d.a > 0 && d.rect ? rowsEl.getBoundingClientRect() : {bottom:0, right:0}, Wall = rbx.W, H = rbx.H - 10, sum = 0, g = [], hs = [], caps = [], fl = [], pass, extra, free, need, give, y;
   var res = (d.a > 0 && d.rect && d.mode === 'bottom') ? d.a*J.clamp(rr.bottom - d.rect.top + 10, 0, H*.6) : 0;
   /* upright: Muse already has the floor when the stage pins, so the scroll starts at the first interruption */
   if (up) p = .13 + .87*p;
@@ -980,14 +993,18 @@ function layout(p){
     if (o.meta){ o.meta.style.transform = mo >= 1 ? '' : 'scale(' + mo.toFixed(3) + ')'; o.meta.style.visibility = mo < .02 ? 'hidden' : ''; o.meta.style.height = mob ? metaH.toFixed(1) + 'px' : ''; o.meta.style.minHeight = mob ? '0' : ''; }
   }
 }
-var built = false;
+var built = false, rbx = {W:0, H:0};
+/* the rows box is measured once per build (and again only when it changes size), never on a scroll frame */
+function boxIt(){ rbx.W = rowsEl.clientWidth; rbx.H = rowsEl.clientHeight; }
+if (window.ResizeObserver) new ResizeObserver(function(){ boxIt(); J.kick(); }).observe(rowsEl, {box:'border-box'});
+var nr = J.near(sec);
 J.onFrame(function(){
-  if (!built) return false;
+  if (!built || nr.skip()) return false;
   var t = J.RM ? 1 : J.prog(sec), again = false;
   if (cur < 0 || J.RM) cur = t; else { cur += (t-cur)*.16; if (Math.abs(t-cur) < .0004) cur = t; else again = true; }
-  layout(cur); return again || (J.dock.a !== J.dock.to);
+  layout(cur); return nr.done(again || (J.dock.a !== J.dock.to));
 });
-function rebuild(){ build(); built = true; cur = -1; }
+function rebuild(){ build(); boxIt(); built = true; cur = -1; nr.fin = false; }
 J.ready(rebuild); J.onResize(rebuild);
 if (location.hash === '#jxtest') window.__jxArgue = function(p){ layout(p); return rowEls.map(function(o){ return [o.r.k, parseFloat(o.blk.style.fontSize), o.el.style.visibility, o.lines.map(function(l){ return l.style.fontStretch; }).join('/')]; }); };
 })();
@@ -1027,7 +1044,7 @@ function build(){
   strips.forEach(function(o){ o.H = o.el.firstChild.offsetHeight + (mob ? 4 : 5); });
 }
 function layout(p){
-  var d = J.dock, rr = right.getBoundingClientRect(), Hav = right.clientHeight, doneH = done2.firstChild.offsetHeight + 12, i, j, m, sumv, hide = [], kk, e, mins, h, mm, tx, tp, dawn, dn;
+  var d = J.dock, rr = d.a > 0 && d.rect ? right.getBoundingClientRect() : {top:0, bottom:0, left:0, right:0}, Hav = abx.H, doneH = abx.done, i, j, m, sumv, hide = [], kk, e, mins, h, mm, tx, tp, dawn, dn;
   var res = (d.a > 0 && d.rect && d.rect.left < rr.right && d.rect.right > rr.left && d.rect.top > rr.top) ? d.a*J.clamp(rr.bottom - d.rect.top + 10, 0, Hav) : 0, moving = false, dt;
   Hav -= res; right.style.paddingBottom = res ? res.toFixed(1) + 'px' : '';
   var k = J.RM ? N : Math.max(FIRST + J.clamp((p-.05)/.6,0,1)*(N-FIRST), awayFloor);
@@ -1052,13 +1069,18 @@ function layout(p){
   done2.style.height = (doneH*doneV).toFixed(2) + 'px';
   return moving;
 }
+var nr = J.near(sec);
 J.onFrame(function(){
-  if (!built) return false;
+  if (!built || nr.skip()) return false;
   var t = J.RM ? 1 : J.prog(sec), again = false;
   if (cur < 0 || J.RM) cur = t; else { cur += (t-cur)*.16; if (Math.abs(t-cur) < .0004) cur = t; else again = true; }
-  if (layout(cur)) again = true; return again || (J.dock.a !== J.dock.to);
+  if (layout(cur)) again = true; return nr.done(again || (J.dock.a !== J.dock.to));
 });
-function rebuild(){ build(); built = true; cur = -1; doneV = -1; }
+var abx = {H:0, done:0};
+/* measured once per build, and again only when they change size */
+function boxIt(){ abx.H = right.clientHeight; abx.done = done2.firstChild.offsetHeight + 12; }
+if (window.ResizeObserver){ var ro = new ResizeObserver(function(){ boxIt(); J.kick(); }); ro.observe(right, {box:'border-box'}); ro.observe(done2.firstChild); }
+function rebuild(){ build(); boxIt(); built = true; cur = -1; doneV = -1; nr.fin = false; }
 J.ready(rebuild); J.onResize(rebuild);
 
 /* ---- true of the page: leave the tab and they carry on ---- */

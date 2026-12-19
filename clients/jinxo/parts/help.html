@@ -2,7 +2,7 @@
      The scroll decides which of the three moments is on (stuck, answered, thanked); each change then plays through on its own, so the scene never rests with a line half in. -->
 <style>
 .hp{position:relative;background:#d9fdd3;color:var(--ink);height:212vh}
-.hp-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 20px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
+.hp-stage{position:sticky;top:0;height:100vh;height:100lvh;padding:20px var(--mx) 20px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
 .hp-h{flex:none;font-size:13.6vw;white-space:nowrap;padding-bottom:.04em}
 .hp-h span{display:inline-block}
 .hp-h br{display:none}
@@ -179,18 +179,21 @@ function read(){
     st = f.top + B.t.el.offsetTop + B.t.el.offsetHeight*.5 < vh*.9 ? 2 : f.top + B.a.el.offsetTop + B.a.el.offsetHeight*.5 < vh*.82 ? 1 : 0; }
   return {p:STAGE[st], e:e};
 }
+/* far from the window (a screen and a half away), the scene does no work on a scroll frame, after one last frame that leaves it at rest */
+var nr = {on:!window.IntersectionObserver, fin:false, skip:function(){ return !nr.on && nr.fin; }, done:function(a){ if (!nr.on && !a) nr.fin = true; return a; }};
+if (window.IntersectionObserver) new IntersectionObserver(function(es){ var v = es[es.length-1].isIntersecting; if (v !== nr.on){ nr.on = v; nr.fin = false; kick(); } }, {rootMargin:'60% 0px'}).observe(sec);
 function frame(now){
-  raf = 0;
+  raf = 0; if (nr.skip()){ lastT = 0; return; }
   var t = RM ? {p:1, e:1} : read(), again = false, dt = lastT && now ? Math.min(.05, (now - lastT)/1000) : .016, d;
   lastT = now || 0;
   if (cur.e < 0 || RM) cur.e = t.e; else { cur.e += (t.e - cur.e)*.16; if (Math.abs(t.e - cur.e) < .0004) cur.e = t.e; else again = true; }
   /* a change of moment plays through at its own pace, forwards or backwards */
   if (cur.p < 0 || RM) cur.p = t.p; else if (cur.p !== t.p){ d = t.p - cur.p; cur.p = Math.abs(d) <= RATE*dt ? t.p : cur.p + (d > 0 ? 1 : -1)*RATE*dt; again = cur.p !== t.p; }
   layout(cur.p, cur.e);
-  if (again) raf = requestAnimationFrame(frame); else lastT = 0;
+  if (nr.done(again)) raf = requestAnimationFrame(frame); else lastT = 0;
 }
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
-function rebuild(){ try { size(); } catch (err) { ready = false; } cur.p = cur.e = -1; kick(); }
+function rebuild(){ try { size(); } catch (err) { ready = false; } cur.p = cur.e = -1; nr.fin = false; kick(); }
 addEventListener('scroll', kick, {passive:true});
 var rt, lw = innerWidth, lh = innerHeight;
 addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){

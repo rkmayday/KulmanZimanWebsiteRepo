@@ -2,7 +2,7 @@
      The count starts only when the question and both answers are on screen, and only runs while they are. Nothing below moves when an answer is tapped. -->
 <style>
 .q-sec{position:relative;background:var(--cheek);color:var(--deep);height:215vh}
-.q-stage{position:sticky;top:0;height:100vh;height:100svh;padding:20px var(--mx) 16px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
+.q-stage{position:sticky;top:0;height:100vh;height:100lvh;padding:20px var(--mx) 16px;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
 .q-top{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:min(8.2vw,13.4vh)}
 .q-h{font-size:1em;white-space:nowrap;padding-bottom:.04em}
 .q-h span{display:inline-block}
@@ -212,7 +212,7 @@ function size(){
   Fr = bestR;
   /* not pinned: the block keeps the height of its taller state, so the answers never move under a finger */
   if (!pinned) grok.style.minHeight = Math.ceil(pad + metaH + Math.max(arr.length*Fq + Wr*.021 + 6, arr.length*Fq2 + REPLY.sat[rKey].length*Fr*1.03 + 8)) + 'px';
-  buildReply(); applyGrok(); ready = true; curE = -1; kick();
+  buildReply(); applyGrok(); ready = true; curE = -1; nr.fin = false; kick();
 }
 /* are the question and both answers on screen (or, in a window shorter than they are, as much of them as fits)? */
 function onScreen(){
@@ -220,8 +220,11 @@ function onScreen(){
   return !document.hidden && Math.min(o.bottom, vh) - Math.max(g.top, 0) >= Math.min(o.bottom - g.top, vh) - 6;
 }
 /* the question is pushed in from the right margin by the scroll and stops short, crooked, until somebody answers. It never crosses the edge of the page */
+/* far from the window (a screen and a half away), the scene does no work on a scroll frame, after one last frame that leaves it at rest */
+var nr = {on:!window.IntersectionObserver, fin:false, skip:function(){ return !nr.on && nr.fin; }, done:function(a){ if (!nr.on && !a) nr.fin = true; return a; }};
+if (window.IntersectionObserver) new IntersectionObserver(function(es){ var v = es[es.length-1].isIntersecting; if (v !== nr.on){ nr.on = v; nr.fin = false; kick(); } }, {rootMargin:'60% 0px'}).observe(sec);
 function frame(){
-  raf = 0; if (!ready) return;
+  raf = 0; if (!ready || nr.skip()) return;
   var r = sec.getBoundingClientRect(), vh = innerHeight, g = grok.getBoundingClientRect(), on;
   if (pickV === null && !RM){
     var e = pinned ? clamp(1 - r.top/vh, 0, 1) : clamp((vh*1.02 - g.top)/(vh*.6), 0, 1);
@@ -234,6 +237,7 @@ function frame(){
   on = onScreen();
   if (state === 'idle' && on) startWait();
   if (state === 'waiting'){ if (on && !timer) timer = setInterval(tick, 1000); else if (!on && timer){ clearInterval(timer); timer = 0; } }
+  nr.done(!!raf);
 }
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
 function now(){ try { return new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); } catch (e) { var d = new Date(); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); } }
