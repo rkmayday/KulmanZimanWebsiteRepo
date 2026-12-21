@@ -66,8 +66,9 @@ body.c3 .rv-score b .c3m-od { --lh: .9em; }
   .c3m-deckbar { display: flex; align-items: center; gap: 10px; padding: 0 20px; margin-top: 4px; }
   .c3m-count { flex: none; min-width: 64px; font: 500 12px/1 var(--c3-mono); letter-spacing: .08em !important; color: var(--c3-lab); font-variant-numeric: tabular-nums; }
   .c3m-count b { font-weight: 500; color: #0a1433; }
-  .c3m-deckbar canvas { flex: 1 1 auto; min-width: 0; height: 40px; display: block; }
-  .c3m-arw { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #0a1433; background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .16), 0 8px 18px -12px rgba(10, 20, 51, .5); cursor: pointer; transition: opacity .25s, background .2s, scale .2s; -webkit-tap-highlight-color: transparent; }
+  .c3m-rail { flex: 1 1 auto; min-width: 0; height: 2px; margin: 0 8px 0 2px; border-radius: 2px; background: rgba(10, 20, 51, .12); overflow: hidden; }
+  .c3m-rail i { display: block; height: 100%; border-radius: inherit; background: #0a1433; transform: scaleX(0); transform-origin: 0 50%; }
+  .c3m-arw { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #0a1433; background: rgba(255, 255, 255, .6); outline: 1px solid rgba(10, 20, 51, .16); outline-offset: -1px; box-shadow: 0 8px 18px -12px rgba(10, 20, 51, .5); cursor: pointer; transition: opacity .25s, background .2s, scale .2s; -webkit-tap-highlight-color: transparent; }
   .c3m-arw svg { display: block; width: 16px; height: 16px; }
   .c3m-arw:active { scale: .92; background: #fff; }
   .c3m-arw:disabled { opacity: .35; cursor: default; }

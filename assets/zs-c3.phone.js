@@ -256,14 +256,14 @@
     const cws = cards.map(c => { const w = mk('span', 'c3m-cw'); w.append(...c.childNodes); c.appendChild(w); return w; });
     const shades = cards.map((c, i) => { const s = mk('span', 'c3m-x c3m-shade'); s.setAttribute('aria-hidden', 'true'); cws[i].appendChild(s); c.style.zIndex = 40 - i; return s; });
     const bar = mk('div', 'c3m-x c3m-deckbar',
-      '<span class="c3m-count" aria-live="polite"><b>01</b> / ' + String(n).padStart(2, '0') + '</span><canvas aria-hidden="true"></canvas>' +
+      '<span class="c3m-count" aria-live="polite"><b>01</b> / ' + String(n).padStart(2, '0') + '</span><span class="c3m-rail" aria-hidden="true"><i></i></span>' +
       '<button type="button" class="c3m-arw" data-d="-1" aria-label="Previous demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '<button type="button" class="c3m-arw" data-d="1" aria-label="Next demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
     grid.after(bar);
     const cnt = $('.c3m-count b', bar), pv = $('[data-d="-1"]', bar), nx = $('[data-d="1"]', bar);
-    const st = new Strand($('canvas', bar), { axis: 'h', amp: 8.5, pitch: 62, rung: 8, tube: 3.6, bead: 2.4, fade: 14, key: () => sl | 0 });
+    // Dec 21 (Ryder: the strand here "looks like shit"): a plain rail whose fill follows the deck, 1/n per card
+    const fill = $('.c3m-rail i', bar); let lastF = '';
     cws.forEach((w, i) => w.style.setProperty('--i', i));
-    strands.push(st);
     let pad = 20, step = 300, top = 0, h = 0, sl = 0, idx = -1, max = 1, dealt = false, live = false;
     // Dec 10 (iOS shake): the deck no longer scrolls natively. Mixing the browser's sideways scroll with JS
     // counter-transforms made the cards shake on a real iPhone (JS always ran a frame behind the compositor).
@@ -302,7 +302,7 @@
       if (d > .5) { e.preventDefault(); go(i); }
     });
     mods.push({
-      m() { if (grid.scrollTop) grid.scrollTop = 0; pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); if (grid.scrollLeft) grid.scrollLeft = 0; sl = tgt = cl(Math.round(tgt / step), 0, n - 1) * step; st.size(); },
+      m() { if (grid.scrollTop) grid.scrollTop = 0; pad = cards[0].offsetLeft; step = cards[1].offsetLeft - pad || 300; top = offTop(grid); h = grid.offsetHeight; max = Math.max(1, grid.scrollWidth - grid.clientWidth); if (grid.scrollLeft) grid.scrollLeft = 0; sl = tgt = cl(Math.round(tgt / step), 0, n - 1) * step; },
       f(y, vh) {
         const t = top - y;
         setLive(!(t > vh * 2 || t + h < -vh));   // GPU layers for the cards only while the deck is about a screen away
@@ -333,9 +333,8 @@
           co = Math.round(co * 100) / 100; if (co !== L.c) { L.c = co; if (caps[i]) caps[i].style.opacity = co; }
         }
         const k = cl(Math.round(sl / step), 0, n - 1); if (k !== idx) { idx = k; cnt.textContent = String(k + 1).padStart(2, '0'); pv.disabled = k <= 0; nx.disabled = k >= n - 1; }
-        const p = cl(sl / ((n - 1) * step));
-        const L = st.L();
-        st.draw(0, sl * .018, U => cl(((p * .92 + .08) * (L + 30) - U) / 30));
+        const p = cl(sl / ((n - 1) * step)), f = 'scaleX(' + (1 / n + p * (1 - 1 / n)).toFixed(4) + ')';
+        if (f !== lastF) { lastF = f; fill.style.transform = f; }
         return more;
       },
       r() { cws.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); setLive(false); }
