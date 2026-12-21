@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { ['zs-lite', 'zs-q3d', 'zs-q3d-home'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   const DEF = { theme: 'dark', size: 'm', cursor: true, smooth: true };   // the custom cursor is ON by default (Ryder, Dec 9 night: 'the site should automatically have the custom cursor on'); it was off for a few hours for the hover lag, now fixed without the colour-invert blend   // the 3D scene and animations are part of the site: always on
   let set = { ...DEF }; try { Object.assign(set, JSON.parse(localStorage.getItem('zs-settings') || '{}')); } catch (e) {}
-  set.theme = 'dark'; if (!['m', 'l', 'xl'].includes(set.size)) set.size = 'm';
+  set.theme = 'dark'; set.size = 'm';   // the text size setting is gone (Ryder, Dec 21): a saved bigger size no longer applies
   if (!set.cursorPicked2) set.cursor = true;   // a saved 'off' from before this counts only if it was chosen in Settings after the cursor came back on   // no white theme any more; a bad saved text size is reset
   const save = () => { try { localStorage.setItem('zs-settings', JSON.stringify(set)); } catch (e) {} };
   // the custom cursor (Dec 11): the computer's own cursor showing our dot (a ring over anything clickable), so the system
