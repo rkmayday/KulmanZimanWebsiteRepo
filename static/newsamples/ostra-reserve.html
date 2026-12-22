@@ -213,7 +213,10 @@ button{background:none;border:0;cursor:pointer}
 .fs h3{font-size:26px}
 .gift{padding:12vh 0 10vh}.faq{padding:12vh 0 10vh}.fq{grid-template-columns:1fr;gap:30px}
 .fq summary{font-size:20px}.fq details p{padding-right:0}
-}</style>
+}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+.belt>*{will-change:transform}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wv" d="M0 40 C 60 20, 120 20, 180 40 S 300 60, 360 40 S 480 20, 540 40 S 660 60, 720 40 S 840 20, 900 40 S 1020 60, 1080 40 S 1200 20, 1260 40 S 1380 60, 1440 40 V 80 H 0 Z"/></defs></svg>

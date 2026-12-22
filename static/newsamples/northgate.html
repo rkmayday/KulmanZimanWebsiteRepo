@@ -324,6 +324,8 @@ footer{background:var(--mid);color:var(--ivory);padding:90px var(--pad) 26px;ove
   .houses .pin{position:relative;height:auto;padding:110px 0}
   .track{transform:none !important;width:auto;overflow-x:auto}
 }
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#track>*{will-change:transform}
 </style>
 </head>
 <body>

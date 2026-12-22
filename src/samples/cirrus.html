@@ -170,7 +170,10 @@ h2 em{color:var(--sky)}
 .foot{border-top:1px solid var(--line);padding-block:30px 60px}
 </style>
 <style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
-.cr-word{will-change:transform}.cr-word .o{will-change:opacity}.cr-copy{will-change:transform,opacity}#tape{will-change:transform}</style>
+.cr-word{will-change:transform}.cr-word .o{will-change:opacity}.cr-copy{will-change:transform,opacity}#tape{will-change:transform}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#tape>*{will-change:transform}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

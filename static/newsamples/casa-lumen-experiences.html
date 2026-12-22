@@ -200,6 +200,8 @@ footer .fbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 
 .d7:before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--terra)}
 @media (max-width:899px){.days7{grid-template-columns:repeat(7,72vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:0;padding-right:var(--pad);scrollbar-width:none}.days7::-webkit-scrollbar{display:none}.d7{scroll-snap-align:start}}
 @media (max-width:599px){.xc .im{aspect-ratio:16/10.5}}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+.row>figure{will-change:transform}
 </style>
 </head>
 <body class="pg-experiences">

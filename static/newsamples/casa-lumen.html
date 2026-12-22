@@ -397,7 +397,10 @@ body.lock{overflow:hidden}
 }
 </style>
 <style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
-#archDawn{will-change:opacity}#bigclock .col>span{will-change:transform}</style>
+#archDawn{will-change:opacity}#bigclock .col>span{will-change:transform}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#track>*,#marq>*{will-change:transform}
+</style>
 </head>
 <body>
 

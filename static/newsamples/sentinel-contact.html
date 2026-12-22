@@ -193,6 +193,8 @@ form{display:grid;gap:18px;margin-top:24px}
   .chan a{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.open i::after,.phone,.ekg .strip,.map .arc,.done h4{animation:none}}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+.strip>svg{will-change:transform}
 </style>
 </head>
 <body>

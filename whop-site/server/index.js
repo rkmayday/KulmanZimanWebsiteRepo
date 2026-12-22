@@ -24,6 +24,10 @@ export default {
     if (url.hostname === 'www.zimansites.com') return Response.redirect('https://zimansites.com' + path + url.search, 301);
     // photo 4 was taken down (Nov 28): its old page and image answer 410 Gone so Google drops them
     if (GONE.has(path)) return new Response('Gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' } });
+    // finished clients (Dec 22): their old preview links open the same site in our portfolio copies
+    if (/^\/preview\/(hd|lamenee)(-[a-z]+)?(\.html|\/)?$/.test(path)) return Response.redirect(new URL(path.replace('/preview/', '/work/').replace(/(\.html|\/)$/, '') + url.search, url), 301);
+    if (path === '/preview/madeconstruction-img/m20-04.webp') return Response.redirect(new URL('/preview/madeconstruction-img/m20-01.webp', url), 301);   // the same photo, stored once
+    if (path === '/assets/og-zs2.jpg') return Response.redirect(new URL('/og-zs2.jpg', url), 301);
     // every demo is at /samples/ now (Dec 22); links to the old /newsamples/ addresses keep working
     if (path.startsWith('/newsamples/')) return Response.redirect(new URL(path.replace('/newsamples/', '/samples/').replace(/(\.html|\/)$/, '') + url.search, url), 301);
     if (REDIRECTS[path]) return Response.redirect(new URL(REDIRECTS[path] + url.search, url), 301);

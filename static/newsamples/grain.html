@@ -295,6 +295,8 @@ footer{padding:60px var(--pad) 24px;border-top:1px solid var(--line)}
   .fig img{animation:none}
   *{transition:none!important}
 }
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+.run>*,#reel>*{will-change:transform}
 </style>
 </head>
 <body>

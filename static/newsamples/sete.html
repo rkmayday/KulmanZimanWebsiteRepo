@@ -446,6 +446,8 @@ input,select{font:inherit;color:inherit}
   #anatomy .pin{position:relative}
   .card{position:relative;top:0}
 }
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#band>*{will-change:transform}
 </style>
 </head>
 <body>

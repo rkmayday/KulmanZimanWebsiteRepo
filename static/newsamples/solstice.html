@@ -110,11 +110,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad);margin-bottom:clamp(40px,6vw,80px);position:relative}
 .sechead h2{font-family:var(--disp);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:1;text-transform:uppercase}
 .sechead p{max-width:36ch;color:var(--dim)}
-.row{display:flex;white-space:nowrap;will-change:transform;line-height:1.08;padding:.06em 0}
-.row span{font-family:var(--disp);text-transform:uppercase;padding-right:.42em;display:inline-flex;align-items:center;gap:.42em}
+.row{display:flex;white-space:nowrap;line-height:1.08;padding:.06em 0}
+.row span{font-family:var(--disp);text-transform:uppercase;padding-right:.42em;display:inline-flex;align-items:center;gap:.42em;flex:none;will-change:transform} /* each name is its own small layer: one strip several screens wide made Safari redraw it on every scroll frame */
 .row span::after{content:"";width:.2em;height:.2em;border-radius:50%;background:currentColor;opacity:.5;flex:none}
 .t1{font-size:clamp(64px,12.5vw,200px);color:var(--cream)}
-.t2{font-size:clamp(44px,8vw,128px);background:linear-gradient(90deg,var(--sun),var(--ember) 40%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.t2{font-size:clamp(44px,8vw,128px)}
+.t2 span{background:linear-gradient(90deg,var(--sun),var(--ember) 40%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
 .t2 span::after{background:var(--ember)}
 .t3{font-size:clamp(34px,5.6vw,88px);color:var(--mag)}
 .t4{font-size:clamp(28px,4vw,62px);color:rgba(255,241,224,.85)}
@@ -337,7 +338,10 @@ html.menu-open{overflow:hidden}
 @media (max-width:379px){ .clock{display:none} }
 </style>
 <style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
-#pglow,#gmag,#gvio,#pbeams,#pstars{will-change:opacity}</style>
+#pglow,#gmag,#gvio,#pbeams,#pstars{will-change:opacity}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#track>*{will-change:transform}
+</style>
 </head>
 <body>
 
@@ -777,14 +781,23 @@ function setClock(y) {
   const hh = Math.floor(mins / 60) % 24, mm = mins % 60;
   ctime.textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   cday.textContent = mins < 20 * 60 + 25 ? 'Sunset' : mins < 24 * 60 + 4 * 60 + 40 ? 'Night' : 'Sunrise';
+  clock.classList.toggle('night', mins > 20 * 60 + 20 && mins < 24 * 60 + 5 * 60);
   const hr = mins / 60, pct = clamp((hr - H0) / (H1 - H0), 0, 1);
+  if (!schedOn) return; // the schedule's clock line and Live badges only move while the schedule is near the screen
   for (const n of nows) { n.style.transform = `translate3d(${(pct * M.laneW).toFixed(1)}px,0,0)`; n.firstChild.textContent = 'Now ' + ctime.textContent; }
   allSets.forEach(o => { const on = hr >= o.a && hr < o.b; if (o.on !== on) { o.on = on; o.el.classList.toggle('live', on); } });
-  clock.classList.toggle('night', mins > 20 * 60 + 20 && mins < 24 * 60 + 5 * 60);
 }
 
 /* ---------- loop ---------- */
 const nav = document.querySelector('.nav'); let navSolid = false;
+// the opening photos and the schedule sleep while they are off screen, so scrolling the lineup between them only moves the lineup
+let schedOn = true, heroOn = true;
+const heroPin = hero.querySelector('.pin');
+function sleep(y) {
+  const h = y < M.hero.top + M.hero.h + vh * .4, s = y + vh * 1.1 > M.sched.top && y < M.sched.top + M.sched.h + vh * .1;
+  if (h !== heroOn) { heroOn = h; heroPin.style.visibility = h ? '' : 'hidden'; }
+  if (s !== schedOn) { schedOn = s; track.style.visibility = s ? '' : 'hidden'; lastMin = -1; }
+}
 let dirty = true, heroCur = 0, heroVis = true, t0 = performance.now();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.target === hero) heroVis = e.isIntersecting; }));
 io.observe(hero);
@@ -799,6 +812,7 @@ function frame(now) {
   const heroMoving = Math.abs(target - heroCur) > 1e-4;
   if (heroVis && glOK) drawGL(heroCur, (now - t0) / 1000);
   if (dirty || heroMoving) {
+    sleep(y);
     if (heroVis) {
       const t = heroCur;
       word.style.transform = `translate3d(0,${(-t * 5).toFixed(2)}vh,0) scale(${(1 - t * .06).toFixed(4)})`;
@@ -814,10 +828,12 @@ function frame(now) {
       r.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     }
     // schedule
+    if (schedOn) {
     const sp2 = clamp((y - M.sched.top) / (M.sched.h - vh), 0, 1);
     const pos = ease2(sp2 < .12 ? 0 : sp2 > .88 ? 1 : (sp2 - .12) / .76) * 2;
     track.style.transform = `translate3d(${(-pos * vw).toFixed(1)}px,0,0)`;
     const di = Math.round(pos); tabs.forEach((b, i) => b.classList.toggle('on', i === di));
+    }
     // final parallax
     if (y + vh > M.final.top) finbg.style.transform = `translate3d(0,${((y + vh - M.final.top) * -.08).toFixed(1)}px,0)`;
     setClock(y);

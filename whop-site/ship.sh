@@ -11,6 +11,7 @@ cp -R "$DIST" "$OUT/site"
 S="$OUT/site"
 rm -f "$S/_redirects" "$S/vercel.json"
 rm -f "$S"/newsamples/{aurel,afterglow,synthra,ironpath,deduction}.html "$S"/newsamples/ember-roast*.html   # unlinked duplicates of /samples/ demos
+python3 "$HERE/trim.py" "$S"                                                                           # files nobody can see (list and reasons in trim.py)
 for p in "$@"; do rm -rf "$S"/$p; done                                                                     # held back (not ready)
 # leave out unused files: images in assets/u2/demos no page names, and old share images (every name is written out in full there,
 # none is built from pieces, so "not named anywhere" really means unused)

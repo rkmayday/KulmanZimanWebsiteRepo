@@ -230,6 +230,8 @@ h1 em{font-style:normal;color:var(--cherry);display:block}
 .mnav{overflow-y:auto}
 @media (max-height:760px){.mnav nav{margin-top:16px}.mnav nav a{font-size:34px;padding:10px 0}}
 
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#cal>*{will-change:transform}
 </style>
 </head>
 <body>

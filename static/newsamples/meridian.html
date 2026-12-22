@@ -339,7 +339,10 @@ html.rm .card{position:relative;visibility:visible!important;transform:none!impo
 html.rm .card .lead{display:none!important}
 </style>
 <style>/* Phones (Safari) repaint anything that moves or fades by script unless it has its own layer: these change every scroll frame, so they get one and are only re-composited */
-#hPhoto{will-change:transform}#hDark{will-change:opacity}</style>
+#hPhoto{will-change:transform}#hDark{will-change:opacity}
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+#cTrack>*{will-change:transform}
+</style>
 </head>
 <body>
 

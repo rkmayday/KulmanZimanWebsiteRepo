@@ -72,6 +72,8 @@
 .st-cta{min-height:calc(100 * var(--vh, 1vh));display:grid;place-items:end center;text-align:center;padding-bottom:clamp(60px,12vh,140px)}
 .st-cta h2{font:900 clamp(2.8rem,8vw,7rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.04em}
 
+/* each piece of a wide moving strip is its own small layer, so Safari slides it instead of redrawing the whole strip (Dec 22) */
+.ing-track>*{will-change:transform}
 </style>
 </head>
 <body id="top" class="jl-page" data-jstage>
