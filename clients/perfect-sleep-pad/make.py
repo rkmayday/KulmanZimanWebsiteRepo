@@ -40,7 +40,7 @@ HEAD = '''<!doctype html>
 <header class="bar">
  <nav aria-label="Products"><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button><a href="#sizes">Sleep pads</a><a href="#therapy">Therapy pads</a><a class="t" href="#how">How it works</a></nav>
  <a class="logo" href="#top" aria-label="Perfect Sleep Pad, back to the top"><img src="perfectsleeppad-img/logo.webp" alt="Perfect Sleep Pad" width="154" height="122"></a>
- <nav aria-label="More"><a class="t" href="#reviews">Reviews</a><a class="t" href="#contact">Contact</a><a class="cart" href="{S}/cart/" target="_blank" rel="noopener" aria-label="Cart">{cart}</a><a class="btn" href="#sizes">Shop pads</a></nav>
+ <nav aria-label="More"><a class="t" href="#reviews">Reviews</a><a class="t" href="#contact">Contact</a><button type="button" class="wab" aria-label="WhatsApp">{wa}</button><a class="cart" href="{S}/cart/" target="_blank" rel="noopener" aria-label="Cart">{cart}</a><a class="btn" href="#sizes">Shop pads</a></nav>
 </header>
 <div class="sheet"><a href="#sizes">Sleep pads</a><a href="#therapy">Therapy pads</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a class="btn" href="#sizes">Shop pads</a></div>
 <main id="main">
@@ -58,7 +58,7 @@ FOOT = '''</main>
 </html>
 '''
 def page(name, title, desc, body):
-    h = HEAD.replace('{title}', title).replace('{desc}', desc).replace('{cart}', CART).replace('{S}', S).replace('{css}', (H / 'site.css').read_text())
+    h = HEAD.replace('{title}', title).replace('{desc}', desc).replace('{cart}', CART).replace('{wa}', WA).replace('{S}', S).replace('{css}', (H / 'site.css').read_text())
     f = FOOT.replace('{S}', S).replace('{wa}', WA).replace('{js}', (H / 'site.js').read_text())
     (OUT / name).write_text(h.replace('<body>', '<body id="top">') + body + f); print(name, (OUT / name).stat().st_size)
-page('perfectsleeppad.html', 'Bed Cooling and Heating System | Perfect Sleep Pad', 'Water-based bed cooling and heating from 55°F to 118°F. Dual zone control on Queen and King, free shipping and a 30-day money-back guarantee.', (H / 'home.html').read_text().replace('{{FAQ}}', faq))
+page('perfectsleeppad.html', 'Bed Cooling and Heating System | Perfect Sleep Pad', 'Water-based bed cooling and heating from 55°F to 118°F. Dual zone control on Queen and King, free shipping and a 30-day money-back guarantee.', (H / 'home.html').read_text().replace('{{FAQ}}', faq).replace('{{WA}}', WA))

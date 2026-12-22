@@ -6,79 +6,95 @@
   <div class="cta"><a class="btn" href="#sizes">Choose your size</a><a class="btn w" href="#bed">Try the controls</a></div>
   <div class="reel">
    <button type="button" class="pp" aria-label="Pause the video"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="#fff"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-10 6z" fill="#fff"/></svg></button>
-   <button type="button" data-at="0"><span>Set it</span><i><b></b></i></button>
-   <button type="button" data-at="2.95"><span>Lie down</span><i><b></b></i></button>
-   <button type="button" data-at="6.9"><span>Add water</span><i><b></b></i></button>
-   <button type="button" data-at="9.3"><span>Sleep</span><i><b></b></i></button>
+   <div class="tabs dark"><i class="lens" aria-hidden="true"><b></b></i><button type="button" data-at="0">Set it</button><button type="button" data-at="2.95">Lie down</button><button type="button" data-at="6.9">Add water</button><button type="button" data-at="9.3">Sleep</button></div>
   </div>
  </div>
 </section>
-<section class="facts" aria-label="At a glance"><dl class="wrap">
- <div><dt>55 to 118°F</dt><dd>Set one degree at a time</dd></div>
- <div><dt>40 dB</dt><dd>About as loud as a computer fan</dd></div>
- <div><dt>80 watts</dt><dd>In normal use, per control unit</dd></div>
- <div><dt>30 days</dt><dd>To try it, or your money back</dd></div>
- <div><dt>2 years</dt><dd>Warranty on the control unit</dd></div>
-</dl></section>
+
+<section class="one"><div class="wrap">
+ <h2>One quiet box beside your bed.</h2>
+ <div class="stage">
+  <img class="unit" src="perfectsleeppad-img/unit.webp" alt="The Perfect Sleep Pad control unit and its remote" width="1500" height="1352">
+  <div class="tag a"><strong>Fill it here</strong><span>Water goes in at the top</span><i></i></div>
+  <div class="tag b"><strong>From bed</strong><span>The remote moves it one degree at a time</span><i></i></div>
+  <div class="tag c"><strong>40 dB</strong><span>About as loud as a computer fan</span><i></i></div>
+  <div class="tag d"><strong>55 to 118°F</strong><span>It cools and it heats</span><i></i></div>
+ </div>
+ <dl class="facts"><div><dt>80 watts</dt><dd>In normal use, per control unit</dd></div><div><dt>30 days</dt><dd>To try it, or your money back</dd></div><div><dt>2 years</dt><dd>Warranty on the control unit</dd></div><div><dt>Free shipping</dt><dd>On every order</dd></div></dl>
+</div></section>
 
 <section class="bed" id="bed">
  <div class="flat"></div><canvas aria-hidden="true"></canvas>
- <div class="wrap top"><div><h2>Set your side of the bed.</h2><p class="lede">The Queen and King have two zones, so you can sleep cool next to someone who sleeps warm. Go ahead, move both.</p></div>
-  <div class="unit" role="group" aria-label="Temperature unit"><button type="button" data-u="f" aria-pressed="true">°F</button><button type="button" data-u="c" aria-pressed="false">°C</button></div></div>
+ <div class="wrap top"><div><h2>Set your side of the bed.</h2><p class="lede">The Queen and King have two zones, so you can sleep cool next to someone who sleeps warm. Turn both dials.</p></div>
+  <div class="tabs unitsw" role="group" aria-label="Temperature unit"><i class="lens" aria-hidden="true"></i><button type="button" data-u="f" aria-pressed="true">°F</button><button type="button" data-u="c" aria-pressed="false">°C</button></div></div>
  <div class="wrap sides">
-  <div class="side"><p class="who">Your side</p><p class="num">62°</p><p class="feel">Cool sheets</p><div class="dial"><button type="button" data-d="-1" aria-label="Your side, one degree cooler"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8h14v2H2z" fill="currentColor"/></svg></button><input type="range" min="55" max="118" value="62" aria-label="Your side, temperature"><button type="button" data-d="1" aria-label="Your side, one degree warmer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v6h6v2h-6v6H8v-6H2V8h6z" fill="currentColor"/></svg></button></div></div>
-  <div class="side"><p class="who">Their side</p><p class="num">96°</p><p class="feel">Warm as a bath</p><div class="dial"><button type="button" data-d="-1" aria-label="Their side, one degree cooler"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8h14v2H2z" fill="currentColor"/></svg></button><input type="range" min="55" max="118" value="96" aria-label="Their side, temperature"><button type="button" data-d="1" aria-label="Their side, one degree warmer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v6h6v2h-6v6H8v-6H2V8h6z" fill="currentColor"/></svg></button></div></div>
+  <div class="side"><p class="who">Your side</p><div class="dial"><svg viewBox="0 0 400 400" aria-hidden="true"></svg><input type="range" min="55" max="118" value="62" aria-label="Your side, temperature"><p class="num roll" aria-hidden="true">62°</p><p class="feel">Cool sheets</p><span class="knob" aria-hidden="true"></span></div><div class="pm"><button type="button" data-d="-1" aria-label="Your side, one degree cooler"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8h14v2H2z" fill="currentColor"/></svg></button><button type="button" data-d="1" aria-label="Your side, one degree warmer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v6h6v2h-6v6H8v-6H2V8h6z" fill="currentColor"/></svg></button></div></div>
+  <div class="side"><p class="who">Their side</p><div class="dial"><svg viewBox="0 0 400 400" aria-hidden="true"></svg><input type="range" min="55" max="118" value="96" aria-label="Their side, temperature"><p class="num roll" aria-hidden="true">96°</p><p class="feel">Warm as a bath</p><span class="knob" aria-hidden="true"></span></div><div class="pm"><button type="button" data-d="-1" aria-label="Their side, one degree cooler"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8h14v2H2z" fill="currentColor"/></svg></button><button type="button" data-d="1" aria-label="Their side, one degree warmer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v6h6v2h-6v6H8v-6H2V8h6z" fill="currentColor"/></svg></button></div></div>
  </div>
+ <div class="wrap pre"><div class="tabs" role="group" aria-label="Examples"><i class="lens" aria-hidden="true"></i><button type="button" data-p="60,64" aria-pressed="false">Both cool</button><button type="button" data-p="62,96" aria-pressed="true">One of each</button><button type="button" data-p="98,104" aria-pressed="false">Both warm</button></div>
+  <figure><blockquote>“My side stays cool while my husband prefers it warmer.”</blockquote><figcaption>Patricia Connell, customer</figcaption></figure></div>
 </section>
-<section class="said"><div class="wrap"><blockquote>“My side stays cool while my husband prefers it warmer.”</blockquote><cite>Patricia Connell, customer</cite></div></section>
 
-<section class="how" id="how"><div class="wrap">
- <h2>Water does the work.</h2><p class="lede">No fan blowing under the covers. The unit beside your bed cools or heats the water, then moves it through microtubes in the pad all night.</p>
- <div class="cols"><div class="stick"><div class="frame"><img src="perfectsleeppad-img/pour.webp" alt="Water being poured into the control unit" width="1280" height="720" loading="lazy"><img class="off" src="perfectsleeppad-img/remote.webp" alt="The control unit with its remote" width="1280" height="720" loading="lazy"><img class="off" src="perfectsleeppad-img/night.webp" alt="Two people asleep" width="1280" height="720" loading="lazy"><video muted playsinline preload="none" class="off" aria-hidden="true"></video></div></div>
-  <ol class="steps">
-   <li data-a="6.95" data-b="9.15"><h3>Add water</h3><p>Lay the pad over your mattress, connect the tube and fill the control unit from the top.</p></li>
-   <li data-a="4.8" data-b="6.75"><h3>Set it from the remote</h3><p>Go up or down one degree at a time without getting out of bed. When it turns on again, it goes back to your last setting.</p></li>
-   <li data-a="9.75" data-b="12.85"><h3>Go to sleep</h3><p>It holds the temperature you picked while the unit runs at about 40 decibels.</p></li>
-  </ol></div>
+<section class="how" id="how"><div class="pin">
+ <div class="head wrap"><h2><span>Water</span> <i class="slot" aria-hidden="true"></i> <span>does the work.</span></h2><p class="lede">No fan blowing under the covers. The unit cools or heats the water, then moves it through microtubes in the pad all night.</p></div>
+ <div class="screen"><img src="perfectsleeppad-img/pour.webp" alt="Water being poured into the control unit" width="1920" height="1080" loading="lazy"><img class="off" src="perfectsleeppad-img/remote.webp" alt="The control unit with its remote" width="1920" height="1080" loading="lazy"><img class="off" src="perfectsleeppad-img/night.webp" alt="Two people asleep" width="1920" height="1080" loading="lazy"><video muted playsinline preload="none" class="off" aria-hidden="true"></video></div>
+ <div class="card"><div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="win"><ol>
+  <li data-a="6.95" data-b="8.6"><h3>Add water</h3><p>Lay the pad over your mattress, connect the tube and fill the control unit from the top.</p></li>
+  <li data-a="4.8" data-b="6.6"><h3>Set it from the remote</h3><p>Go up or down one degree at a time. When it turns on again, it goes back to your last setting.</p></li>
+  <li data-a="9.75" data-b="12.6"><h3>Go to sleep</h3><p>It holds the temperature you picked while the unit runs at about 40 decibels.</p></li>
+ </ol></div></div>
 </div></section>
 
-<section class="range"><div class="sky" aria-hidden="true"><div><i class="cold"></i><i class="hot"></i></div></div>
- <div class="wrap cols"><div class="big" aria-hidden="true"><div class="num">55°</div></div>
- <ul class="stops">
-  <li><p class="num" data-f="55">55°</p><h3>The coldest it goes</h3><p>Chilled water under you, not cold air in your face.</p></li>
-  <li><p class="num" data-f="68">68°</p><h3>For the nights you kick off the covers</h3><p>You cool the bed, not the whole house, on about 80 watts.</p></li>
-  <li><p class="num" data-f="96">96°</p><h3>For cold feet in January</h3><p>The same pad heats too, so there is nothing to swap when the season changes.</p></li>
-  <li><p class="num" data-f="118">118°</p><h3>The warmest it goes</h3><p>Water carries the heat, and the design is EMF-free.</p></li>
- </ul></div>
-</section>
+<section class="range"><div class="pin"><canvas aria-hidden="true"></canvas><p class="num alt" aria-hidden="true">55°</p>
+ <div class="wrap caps"><h2 class="sr">From 55 to 118 degrees</h2><div class="win"><ul>
+  <li><h3>The coldest it goes</h3><p>Chilled water under you, not cold air in your face.</p></li>
+  <li><h3>For the nights you kick off the covers</h3><p>You cool the bed, not the whole house, on about 80 watts.</p></li>
+  <li><h3>For cold feet in January</h3><p>The same pad heats too, so there is nothing to swap when the season changes.</p></li>
+  <li><h3>The warmest it goes</h3><p>Water carries the heat, and the design is EMF-free.</p></li>
+ </ul></div></div>
+</div></section>
 
 <section class="pick" id="sizes"><div class="wrap">
- <h2>What size is your bed?</h2>
- <div class="sizes" role="group" aria-label="Bed size"><button type="button" data-k="twin" aria-pressed="false">Twin</button><button type="button" data-k="xl" aria-pressed="false">Twin XL</button><button type="button" data-k="dbl" aria-pressed="false">Double</button><button type="button" data-k="queen" aria-pressed="true">Queen</button><button type="button" data-k="king" aria-pressed="false">King</button></div>
- <div class="cols"><div class="plan"><div><div class="mat" aria-hidden="true"><div><s></s><s></s></div></div><p></p></div></div>
-  <div class="item"><div class="shots"><img class="d" src="perfectsleeppad-img/dual.webp" alt="Dual zone system: folded pad, two control units and two remotes" width="780" height="660" loading="lazy"><img class="s off" src="perfectsleeppad-img/single.webp" alt="Single zone system: folded pad, control unit and remote" width="780" height="576" loading="lazy"></div>
-   <div class="price"><strong class="pr">$1,200</strong><span class="dm">80 × 60 in</span></div>
-   <ul><li class="zn"></li><li class="bx"></li><li>Free shipping, and 30 days to change your mind</li><li>Four interest-free payments available</li></ul>
-   <div class="cta"><a class="btn go" href="https://www.perfectsleeppad.com/perfect-sleep-pad-queen/" target="_blank" rel="noopener">Shop the Queen</a><a class="lnk" href="https://www.perfectsleeppad.com/perfect-sleep-pad-single/" target="_blank" rel="noopener">Single pad, from $600</a></div></div></div>
+ <div class="ph"><h2>What size is your bed?</h2>
+ <div class="tabs sizes" role="group" aria-label="Bed size"><i class="lens" aria-hidden="true"></i><button type="button" data-k="twin" aria-pressed="false">Twin</button><button type="button" data-k="xl" aria-pressed="false">Twin XL</button><button type="button" data-k="dbl" aria-pressed="false">Double</button><button type="button" data-k="queen" aria-pressed="true">Queen</button><button type="button" data-k="king" aria-pressed="false">King</button></div></div>
+ <div class="cols"><div class="plan"><div class="mat" aria-hidden="true"><div><s></s><s></s><em class="dw"></em><em class="dh"></em></div></div><p></p></div>
+  <div class="item"><p class="nm">Queen</p><p class="price"><span class="sr pr">$1,200</span><strong class="roll" aria-hidden="true">$1,200</strong><span>USD</span></p>
+   <ul><li class="zn"></li><li>Free shipping</li><li>30 days to change your mind</li><li>Four interest-free payments available</li></ul>
+   <div class="cta"><a class="btn go" href="https://www.perfectsleeppad.com/perfect-sleep-pad-queen/" target="_blank" rel="noopener">Shop the Queen</a><a class="lnk" href="https://www.perfectsleeppad.com/perfect-sleep-pad-single/" target="_blank" rel="noopener">Single pad, $600</a></div></div></div>
+ <h3 class="bh">What comes in the box</h3>
+ <ul class="box"><li><img src="perfectsleeppad-img/box-pad.webp" alt="" width="640" height="640" loading="lazy"><p><b class="q1 roll">1</b><span>Pad</span></p></li><li><img src="perfectsleeppad-img/box-tube.webp" alt="" width="640" height="640" loading="lazy"><p><b class="qn roll">2</b><span class="p1">Tubes</span></p></li><li><img class="u" src="perfectsleeppad-img/unit.webp" alt="" width="1500" height="1352" loading="lazy"><p><b class="qn roll">2</b><span class="p2">Control units</span></p></li><li><img src="perfectsleeppad-img/box-remote.webp" alt="" width="640" height="640" loading="lazy"><p><b class="qn roll">2</b><span class="p3">Remotes</span></p></li></ul>
 </div></section>
 
-<section class="ppl" id="reviews"><div class="wrap">
+<section class="ath" id="reviews"><div class="wrap">
+ <h2>They train all day. This is how they recover.</h2>
+ <div class="cards">
+  <article class="on"><img src="perfectsleeppad-img/nic.webp" alt="Nic Lamb riding a very large wave" width="1200" height="821" loading="lazy" style="--x:37%"><button type="button" aria-label="Nic Lamb" aria-expanded="true"></button><div class="cap"><p class="nm2">Nic Lamb</p><p class="jb">Professional surfer</p><blockquote>“Being able to control the temperature of my bed helps me recover faster after long training days in the water.”</blockquote></div></article>
+  <article><img src="perfectsleeppad-img/steve.webp" alt="Steve Claggett holding his title belts" width="1200" height="800" loading="lazy" style="--x:51%"><button type="button" aria-label="Steve Claggett" aria-expanded="false"></button><div class="cap"><p class="nm2">Steve Claggett</p><p class="jb">Professional boxer</p><blockquote>“Since using the Perfect Sleep Pad my recovery has improved dramatically.”</blockquote></div></article>
+  <article><img src="perfectsleeppad-img/jack.webp" alt="Jack Burke racing on a time trial bike" width="1200" height="798" loading="lazy" style="--x:50%"><button type="button" aria-label="Jack Burke" aria-expanded="false"></button><div class="cap"><p class="nm2">Jack Burke</p><p class="jb">Professional cyclist</p><blockquote>“Sleeping cool has improved my recovery.”</blockquote></div></article>
+ </div></div></section>
+
+<section class="ppl"><div class="wrap">
  <blockquote class="shout">“My wife would return me before returning the Perfect Sleep Pad!”</blockquote><cite class="who2">Steven Strickland, customer</cite>
- <div class="ath">
-  <figure><img src="perfectsleeppad-img/nic.webp" alt="Nic Lamb" width="104" height="104" loading="lazy"><blockquote>“Being able to control the temperature of my bed helps me recover faster after long training days in the water.”</blockquote><cite>Nic Lamb<span>Professional surfer</span></cite></figure>
-  <figure><img src="perfectsleeppad-img/steve.webp" alt="Steve Claggett with his title belts" width="104" height="104" loading="lazy"><blockquote>“Since using the Perfect Sleep Pad my recovery has improved dramatically.”</blockquote><cite>Steve “The Dragon” Claggett<span>Professional boxer</span></cite></figure>
-  <figure><img src="perfectsleeppad-img/zack.webp" alt="Zack Arnold" width="104" height="104" loading="lazy"><blockquote>“I’ve tried other sleep pads with minimal effects, but the Perfect Sleep Pad has a temperature range from ‘Sleeping in the Arctic’ to ‘Sleeping on the Equator.’”</blockquote><cite>Zack Arnold<span>Athlete and entrepreneur</span></cite></figure>
+ <div class="wall">
+  <figure class="k1"><blockquote>“My sleep has improved drastically sleeping with the temperature set in the 60s.”</blockquote><figcaption>Patricia Mikolainis</figcaption></figure>
+  <figure class="k2"><blockquote>“Living in Texas, this product helps tremendously with hot nights.”</blockquote><figcaption>Joseph</figcaption></figure>
+  <figure class="k3"><blockquote>“I tried many products but this is the only one that actually works.”</blockquote><figcaption>Karen Salsman</figcaption></figure>
+  <figure class="k4"><blockquote>“It keeps both my husband and I comfortable all night.”</blockquote><figcaption>Gretchen Kottler</figcaption></figure>
+  <figure class="k5"><blockquote>“A temperature range from ‘Sleeping in the Arctic’ to ‘Sleeping on the Equator.’”</blockquote><figcaption>Zack Arnold</figcaption></figure>
+  <figure class="k6"><blockquote>“It’s the best sleep of our lives.”</blockquote><figcaption>Nicole Sauve</figcaption></figure>
  </div>
  <p class="cr"><span>Consumer Reports tested the Perfect Sleep Pad.</span><a class="lnk" href="https://www.perfectsleeppad.com/2021/04/19/consumer-reports-ranks-perfect-sleep-pad-as-one-of-the-best-mattress-cooling-pads/" target="_blank" rel="noopener">Read the report</a></p>
 </div></section>
 
-<section class="story"><div class="wrap cols"><h2>Henry made it so his father could sleep.</h2><div><p>Henry Zeifman was a mattress designer for many years. When his 90-year-old father couldn’t sleep because he was too hot, Henry started researching how water could control the temperature of a bed.</p><p>He refined that idea into the Perfect Sleep Pad. Today it ships from Buffalo, New York and North York, Ontario.</p></div></div></section>
+<section class="story"><div class="pic"><img src="perfectsleeppad-img/room.webp" alt="The control unit on a nightstand, next to a bed with the quilted pad on it" width="900" height="1200" loading="lazy"></div><div class="tx"><h2>Henry made it so his father could sleep.</h2><p>Henry Zeifman was a mattress designer for many years. When his 90-year-old father couldn’t sleep because he was too hot, Henry started researching how water could control the temperature of a bed.</p><p>He refined that idea into the Perfect Sleep Pad. Today it ships from Buffalo, New York and North York, Ontario.</p></div></section>
 
 <section class="ther" id="therapy"><div class="wrap"><h2>One control unit, more ways to use it.</h2><p class="lede">These therapy pads run on the same Perfect Sleep Pad control unit, hot or cold.</p>
- <div class="row"><a href="https://www.perfectsleeppad.com/lumbar-belt/" target="_blank" rel="noopener"><img src="perfectsleeppad-img/lumbar.webp" alt="" width="210" height="210" loading="lazy"><span>Lumbar belt</span></a><a href="https://www.perfectsleeppad.com/knee-pad/" target="_blank" rel="noopener"><img src="perfectsleeppad-img/knee.webp" alt="" width="210" height="210" loading="lazy"><span>Knee pad</span></a><a href="https://www.perfectsleeppad.com/foot-pad/" target="_blank" rel="noopener"><img src="perfectsleeppad-img/foot.webp" alt="" width="210" height="210" loading="lazy"><span>Foot pad</span></a><a href="https://www.perfectsleeppad.com/cooling-heating-vest/" target="_blank" rel="noopener"><img src="perfectsleeppad-img/vest.webp" alt="" width="210" height="210" loading="lazy"><span>Therapy vest</span></a></div></div></section>
+ <div class="row"><a href="https://www.perfectsleeppad.com/lumbar-belt/" target="_blank" rel="noopener"><span class="im lb"><img src="perfectsleeppad-img/lumbar.webp" alt="" width="900" height="624" loading="lazy"></span><span class="tt">Lumbar belt</span></a><a href="https://www.perfectsleeppad.com/knee-pad/" target="_blank" rel="noopener"><span class="im"><img src="perfectsleeppad-img/knee.webp" alt="" width="800" height="900" loading="lazy"></span><span class="tt">Knee pad</span></a><a href="https://www.perfectsleeppad.com/foot-pad/" target="_blank" rel="noopener"><span class="im"><img src="perfectsleeppad-img/foot.webp" alt="" width="800" height="900" loading="lazy"></span><span class="tt">Foot pad</span></a><a href="https://www.perfectsleeppad.com/cooling-heating-vest/" target="_blank" rel="noopener"><span class="im"><img src="perfectsleeppad-img/vest.webp" alt="" width="800" height="900" loading="lazy"></span><span class="tt">Therapy vest</span></a></div></div></section>
 
-<section class="faq"><div class="wrap cols"><h2>Before you buy</h2><div>
+<section class="faq"><div class="wrap cols"><div class="l"><h2>Before you buy</h2><p>Still deciding? Ask a person.</p><div class="ask"><button type="button" class="btn g wab">{{WA}}WhatsApp</button><a class="btn w2" href="tel:+18885357446">1-888-535-7446</a></div></div><div>
  {{FAQ}}
 </div></div></section>
 
-<section class="bye"><div class="film"><img src="perfectsleeppad-img/night.webp" alt="" width="1280" height="720" loading="lazy"><video muted playsinline preload="none" class="off" aria-hidden="true"></video></div><div class="wrap"><h2>Goodnight.</h2><div class="cta"><a class="btn w" href="#sizes">Choose your size</a></div></div></section>
+<section class="bye"><div class="film dk"><img src="perfectsleeppad-img/night.webp" alt="Two people asleep in the dark" width="1920" height="1080" loading="lazy"><video muted playsinline preload="none" class="off" aria-hidden="true"></video></div><div class="film lt"><img src="perfectsleeppad-img/lamp.webp" alt="Someone in bed with the lamps on" width="2000" height="1326" loading="lazy"></div>
+ <div class="wrap"><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Bedroom light"><i><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.640 5.640l1.420 1.420M16.940 16.940l1.420 1.420M18.360 5.640l-1.420 1.420M7.060 16.940l-1.420 1.420"/></g><path class="moon" fill="currentColor" d="M19.500 14.600A8 8 0 0 1 9.400 4.500a8 8 0 1 0 10.100 10.100z"/></svg></i></button>
+ <div class="win"><h2><span>Ready for bed?</span><span>Goodnight.</span></h2></div><div class="cta"><a class="btn w" href="#sizes">Choose your size</a></div></div></section>
