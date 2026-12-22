@@ -799,6 +799,9 @@ def build(preview=False, theme="royal", out=None):
             'function s(e){if(e&&e.type==="scroll"){S=Date.now();clearTimeout(Z);Z=setTimeout(k,140);if(q||s.t)return;s.t=setTimeout(function(){s.t=0;k()},200);return}k()}'
             'addEventListener("scroll",s,{passive:true});addEventListener("resize",s);'
             'addEventListener("load",s);setInterval(function(){if(!D.hidden&&Date.now()-S>400)k()},700);s()})();</script>')
+    from back import add_back
+    for f in (out_dir / "work").glob("*.html"):
+        f.write_text(add_back(f.read_text()))
     demos = [f for f in (out_dir / "samples").glob("*.html") if not f.stem.startswith("zs-") and f.stem != "joule-legal"]
     demos += [f for f in (out_dir / "newsamples").glob("*.html")]
     # phones: the address bar sliding in and out changes the window height mid-scroll, which made every demo's opening
@@ -821,6 +824,7 @@ def build(preview=False, theme="royal", out=None):
         t = f.read_text()
         if 'class="zs-back"' not in t and "</body>" in t:
             t = t.replace("</body>", back + "</body>", 1)
+        t = add_back(t)   # the button goes back to where the visitor came from (clients/back.py)
         if "zs-steady" not in t and "<head>" in t:   # after the charset line (it must stay in the first 1024 bytes)
             sc = steady.replace("<script>", '<script id="zs-steady">', 1)
             m = re.search(r'<meta charset=[^>]*>', t[:1024], re.I)

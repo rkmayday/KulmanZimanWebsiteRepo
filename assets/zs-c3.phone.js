@@ -328,7 +328,7 @@
           if (o === 0 && L.o === 0) continue;   // out of the stack and already hidden: nothing to move
           const tf = 'translate(' + (tx - sl).toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
           if (tf !== L.t) { L.t = tf; cws[i].style.transform = tf; }
-          if (o !== L.o) { L.o = o; cws[i].style.opacity = o; }
+          if (o !== L.o) { L.o = o; cws[i].style.opacity = o; cws[i].style.pointerEvents = o < .5 ? 'none' : ''; }
           sh = Math.round(sh * 100) / 100; if (sh !== L.s) { L.s = sh; shades[i].style.opacity = sh; }
           co = Math.round(co * 100) / 100; if (co !== L.c) { L.c = co; if (caps[i]) caps[i].style.opacity = co; }
         }
@@ -337,7 +337,7 @@
         if (f !== lastF) { lastF = f; fill.style.transform = f; }
         return more;
       },
-      r() { cws.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); setLive(false); }
+      r() { cws.forEach((c, i) => { c.style.transform = ''; c.style.opacity = ''; c.style.pointerEvents = ''; if (caps[i]) caps[i].style.opacity = ''; }); last.forEach(L => { L.t = ''; L.o = L.c = L.s = -1; }); setLive(false); }
     });
   }
 
