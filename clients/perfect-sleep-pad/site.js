@@ -6,12 +6,14 @@ var VIDEO='https://www.perfectsleeppad.com/wp-content/uploads/2024/03/Perfectsle
 var cl=function(v,a,b){return v<a?a:v>b?b:v};
 /* bar */
 var bar=$('.bar'),burger=$('.burger');
-var hw=$('.wa');
+var hw=$('.wa'),abt=$('.abt'),mega=$('.mega');
+function drop2(o){if(!abt)return;abt.setAttribute('aria-expanded',o);mega.classList.toggle('on',o)}
+if(abt){abt.addEventListener('click',function(e){e.stopPropagation();drop2(!mega.classList.contains('on'))});D.addEventListener('click',function(e){if(!mega.contains(e.target))drop2(false)});mega.addEventListener('focusout',function(e){if(e.relatedTarget&&!mega.contains(e.relatedTarget)&&e.relatedTarget!==abt)drop2(false)})}
 addEventListener('scroll',function(){R.classList.toggle('small',scrollY>60)},{passive:true});R.classList.toggle('small',scrollY>60);
 function menu(o){R.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
 burger&&burger.addEventListener('click',function(){menu(!R.classList.contains('open'))});
 $$('.sheet a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
-addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);$('.wa')&&$('.wa').classList.remove('on')}});
+addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);drop2(false);hub(false);shut()}});
 /* runs f(true/false) as an element comes near / leaves the screen */
 function near(el,f,m){if(!el)return;new IntersectionObserver(function(e){f(e[e.length-1].isIntersecting)},{rootMargin:m||'0px'}).observe(el)}
 function film(v){v.muted=true;v.playsInline=true;if(!v.src)v.src=VIDEO;return v}
@@ -170,15 +172,26 @@ var rg=$('.range');if(rg){(function(){
  near(rg,function(o){seen=o;if(o)wake();else if(raf){cancelAnimationFrame(raf);raf=0}},'60px');new ResizeObserver(meas).observe(D.body);watch.push(function(){last='';pos();wake()});if(D.fonts&&D.fonts.load)D.fonts.load('200 100px Outfit','0123456789\u00b0').then(function(){last='';pos();wake()});meas();
 })()}
 
+/* money: his own USD and CAD prices, one switch for the whole page */
+var G=__GOODS__,IM='perfectsleeppad-img/',cad=0,moneyw=[];
+function mem(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+function cost(id){return G[id][1+cad]}
+var curs=$$('.tabs.cur').map(lens);
+function swap(e,t){if(e.textContent===t)return;clearTimeout(e._t);e.classList.add('x');e._t=setTimeout(function(){e.textContent=t;e.classList.remove('x')},160)}
+function money(first){curs.forEach(function(c){c.set(c.all[cad])});var n=cad?'CAD':'USD';$$('.cc').forEach(function(e){e.textContent=n});$$('.mny').forEach(function(e){var t=fmt(+e.dataset[cad?'cad':'usd']);if(first)e.textContent=t;else swap(e,t)});moneyw.forEach(function(f){f()})}
+curs.forEach(function(c){c.all.forEach(function(b){b.addEventListener('click',function(){cad=b.dataset.c==='cad'?1:0;mem('psp-cur',b.dataset.c);money()})})});
+
 /* 5. sizes (his live prices and measurements) */
-var P={twin:['Twin',75,38,1,660,'perfect-sleep-pad-twin'],xl:['Twin XL',80,38,1,700,'perfect-sleep-pad-twin-xl'],dbl:['Double',75,53,1,860,'perfect-sleep-pad-double'],queen:['Queen',80,60,2,1200,'perfect-sleep-pad-queen'],king:['King',80,76,2,1500,'perfect-sleep-pad-king']},now='queen',paint=function(){};
+var P={twin:['Twin',75,38,1,'perfect-sleep-pad-twin'],xl:['Twin XL',80,38,1,'perfect-sleep-pad-twin-xl'],dbl:['Double',75,53,1,'perfect-sleep-pad-double'],queen:['Queen',80,60,2,'perfect-sleep-pad-queen'],king:['King',80,76,2,'perfect-sleep-pad-king']},now='queen',paint=function(){};
 var pk=$('.pick');if(pk){(function(){var mat=$('.mat div',pk),z=$$('s',mat),sz=lens($('.sizes',pk)),pr=$('.price .roll',pk);
  paint=function(){z.forEach(function(e,i){e.style.backgroundColor='rgb('+rgb((tint()[i]-55)/63).map(Math.round)+')'});var two=P[now][3]>1;$('.plan>p',pk).textContent=two?'Two zones, colored by the dials you set above':'One zone, colored by the left dial you set above'};
+ function price(){var v=cost(now),t=fmt(v);$('.pr',pk).textContent=t;roll(pr,t);swap($('.fp',pk),fmt(v/4))}moneyw.push(price);
  function pick(k){now=k;var o=P[k],two=o[3]>1;sz.set(sz.all.filter(function(b){return b.dataset.k===k})[0]);mat.style.width=o[2]/76*100+'%';mat.style.height=o[1]/80*100+'%';mat.classList.toggle('one1',!two);$('.dw',pk).textContent=o[2]+' in';$('.dh',pk).textContent=o[1]+' in';
-  var usd='$'+o[4].toLocaleString('en-US');$('.pr',pk).textContent=usd;roll(pr,usd);$('.nm',pk).textContent=o[0];$('.zn',pk).textContent=two?'Two zones, one for each side of the bed':'One zone, one temperature across the bed';
+  price();$('.nm',pk).textContent=o[0];$('.zn',pk).textContent=two?'Two zones, one for each side of the bed':'One zone, one temperature across the bed';
   $$('.qn',pk).forEach(function(e){roll(e,two?'2':'1')});$('.p1',pk).textContent=two?'Tubes':'Tube';$('.p2',pk).textContent=two?'Control units':'Control unit';$('.p3',pk).textContent=two?'Remotes':'Remote';
-  var a=$('.go',pk);a.textContent='Shop the '+o[0];a.href='https://www.perfectsleeppad.com/'+o[5]+'/';paint()}
- sz.all.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.k)})});roll($('.q1',pk),'1');pick(now)})()}
+  var a=$('.go',pk);a.textContent='Add the '+o[0]+' to cart';a.dataset.id=k;var f=$('.full',pk);f.href='https://www.perfectsleeppad.com/'+o[4]+'/';paint()}
+ sz.all.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.k)})});$$('[data-go]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.go)})});roll($('.q1',pk),'1');pick(now)})()}
 
 /* 6. athletes */
 var cards=$('.cards');if(cards){(function(){var A=$$('article',cards),hov=matchMedia('(hover:hover) and (pointer:fine)'),tm=0;
@@ -195,7 +208,47 @@ var bye=$('.bye');if(bye){(function(){var bm=moment($('video',bye),9.75,12.6),sw
  near(bye,bm.show);new IntersectionObserver(function(e){var o=e[e.length-1].isIntersecting;clearTimeout(tm);if(o&&!used)tm=setTimeout(function(){used=true;off(true)},2200)},{threshold:.7}).observe(bye);
 })()}
 
-/* questions, WhatsApp */
-$$('.q button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')})});
-if(hw){var note=function(e){e.stopPropagation();hw.classList.toggle('on')};$('button',hw).addEventListener('click',note);$$('.wab').forEach(function(b){b.addEventListener('click',note)});D.addEventListener('click',function(){hw.classList.remove('on')})}
+/* 8. parts: the replacement pad has its own size list */
+$$('.xr').forEach(function(x){var s=$('select',x),m=$('.mny',x);s.addEventListener('change',function(){var g=G[s.value];$('.add',x).dataset.id=s.value;m.dataset.usd=g[1];m.dataset.cad=g[2];swap(m,fmt(cost(s.value)))})});
+
+/* 9. the cart */
+var dr=$('.drawer'),sc=$('.scrim'),inert=[],back=null,shut=function(){};
+if(dr){(function(){var list=$('ul',dr),cart=[],pic={unit:1},co=$('.co',dr),dn=$('.dn',dr),sbt=$('.sbt',dr),cq=$$('.cq'),sr=D.createElement('span');sr.className='sr';sr.setAttribute('role','status');dr.appendChild(sr);inert=$$('.util,.bar,main,footer,.wa');
+ try{cart=JSON.parse(mem('psp-cart')||'[]').filter(function(c){return Array.isArray(c)&&G[c[0]]&&c[1]>0&&c[1]<100})}catch(e){cart=[]}
+ function show(o){dr.classList.toggle('on',o);sc.classList.toggle('on',o);inert.forEach(function(e){e.inert=o});if(o){menu(false);drop2(false);dr.focus({preventScroll:true})}else{dn.classList.remove('on');if(back)back.focus({preventScroll:true})}}
+ shut=function(){if(dr.classList.contains('on'))show(false)};
+ function row(c){var g=G[c[0]],li=D.createElement('li'),sv=function(p){return '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="'+p+'" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};li.dataset.id=c[0];
+  li.innerHTML='<div><img src="'+IM+g[3]+'" alt=""><div><strong></strong><div class="qt"><button type="button" data-q="-1">'+sv('M2 7h10')+'</button><span></span><button type="button" data-q="1">'+sv('M2 7h10M7 2v10')+'</button></div></div><span class="mny"></span></div>';
+  $('strong',li).textContent=g[0];var B=$$('button',li);B[0].setAttribute('aria-label','One less: '+g[0]);B[1].setAttribute('aria-label','One more: '+g[0]);
+  B.forEach(function(b){b.addEventListener('click',function(){var x=cart.filter(function(k){return k[0]===c[0]})[0];if(!x)return;x[1]=Math.min(99,x[1]+ +b.dataset.q);if(x[1]<1){cart.splice(cart.indexOf(x),1);li.classList.add('no');setTimeout(function(){li.remove()},still?0:360);dr.focus({preventScroll:true})}draw()})});
+  return li}
+ function draw(fresh){var n=0,sum=0;cart.forEach(function(c){n+=c[1];sum+=c[1]*cost(c[0]);var li=$$('li:not(.no)',list).filter(function(l){return l.dataset.id===c[0]})[0];if(!li){li=row(c);if(!fresh){li.classList.add('no');list.appendChild(li);void li.offsetWidth;li.classList.remove('no')}else list.appendChild(li)}
+   $('.qt span',li).textContent=c[1];var m=$('.mny',li);m.dataset.usd=G[c[0]][1]*c[1];m.dataset.cad=G[c[0]][2]*c[1];if(m.textContent)swap(m,fmt(+m.dataset[cad?'cad':'usd']));else m.textContent=fmt(+m.dataset[cad?'cad':'usd'])});
+  $('.de',dr).hidden=!!n;co.disabled=!n;roll(sbt,fmt(sum));sbt.setAttribute('aria-label',fmt(sum));cq.forEach(function(q){if(n)q.textContent=n;q.classList.toggle('on',n>0)});$$('.cart').forEach(function(b){b.setAttribute('aria-label','Open the cart, '+n+(n===1?' item':' items'))});if(!fresh)mem('psp-cart',JSON.stringify(cart))}
+ $$('.add').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.id,x=cart.filter(function(c){return c[0]===id})[0];if(x)x[1]=Math.min(99,x[1]+1);else cart.push([id,1]);back=b;draw();sr.textContent=G[id][0]+' added to the cart';show(true)})});
+ $$('.cart').forEach(function(b){b.addEventListener('click',function(){back=b;show(true)})});$('.dx',dr).addEventListener('click',shut);sc.addEventListener('click',shut);
+ co.addEventListener('click',function(){dn.textContent='This is a preview, so nothing is charged. On the finished site this button opens your secure checkout.';dn.classList.add('on')});
+ moneyw.push(function(){draw(true)});draw(true)})()}
+
+/* 10. videos: YouTube only loads once you press play */
+var vr=$('.vr'),pl=$('.play');if(vr&&pl){(function(){var A=$$('.ar button'),box=$('div',pl),tm=0;
+ function ends(){A[0].disabled=vr.scrollLeft<8;A[1].disabled=vr.scrollLeft>vr.scrollWidth-vr.clientWidth-8}
+ A.forEach(function(b){b.addEventListener('click',function(){vr.scrollBy({left:b.dataset.n*vr.clientWidth*.7,behavior:still?'auto':'smooth'})})});vr.addEventListener('scroll',ends,{passive:true});new ResizeObserver(ends).observe(vr);ends();
+ function close(){pl.classList.remove('on');clearTimeout(tm);tm=setTimeout(function(){box.textContent='';if(pl.open)pl.close()},still?0:300)}
+ $$('button',vr).forEach(function(b){b.addEventListener('click',function(){clearTimeout(tm);var f=D.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1';f.title=$('strong',b).textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.textContent='';box.appendChild(f);if(!pl.open)pl.showModal();void pl.offsetWidth;pl.classList.add('on')})});
+ $('button',pl).addEventListener('click',close);pl.addEventListener('click',function(e){if(e.target===pl)close()});pl.addEventListener('cancel',function(e){e.preventDefault();close()})})()}
+
+/* 11. Chris's chart, all the reviews, the therapy pads, the newsletter */
+var ch=$('.chart');if(ch)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){ch.classList.add('in');o.disconnect()}},{threshold:.35}).observe(ch);
+var wm=$('.wm button');if(wm)wm.addEventListener('click',function(){var o=wm.getAttribute('aria-expanded')!=='true';wm.setAttribute('aria-expanded',o);$('#rest').classList.toggle('on',o)});
+var tl=$('.tl');if(tl){(function(){var B=$$('.q>button',tl),I=$$('.tv img');B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(x){if(x!==b)x.setAttribute('aria-expanded',false)});I.forEach(function(m,j){m.classList.toggle('off',j!==i)})})})})()}
+var sf=$('.mail form');if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var p=$('p',sf),bad=null;$$('input',sf).forEach(function(i){var no=!i.value.trim()||!i.checkValidity();i.classList.toggle('bad',no);i.setAttribute('aria-invalid',no);if(no&&!bad)bad=i});p.textContent=bad?(bad.type==='email'?'Please check the email address.':'Please add your name.'):'This is a preview, so nothing was sent. On the finished site this joins your newsletter list.';p.classList.add('on');if(bad)bad.focus()});
+$$('.mail input').forEach(function(i){i.addEventListener('input',function(){i.classList.remove('bad')})});
+
+/* questions, and one button for WhatsApp, chat and the phone */
+$$('.q>button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')})});
+function hub(o){if(!hw)return;hw.classList.toggle('on',o);$('.wo',hw).setAttribute('aria-expanded',o);if(!o)$('.hub p',hw).classList.remove('on')}
+if(hw){var tog=function(e){e.stopPropagation();menu(false);drop2(false);hub(!hw.classList.contains('on'))},say=function(t){return function(){var p=$('.hub p',hw);p.textContent=t;p.classList.add('on')}};$('.wo',hw).addEventListener('click',tog);$$('.wab').forEach(function(b){b.addEventListener('click',tog)});
+ $('.wh',hw).addEventListener('click',say('This opens a WhatsApp chat as soon as your number is added.'));$('.ch',hw).addEventListener('click',say('On the finished site your live chat opens here.'));D.addEventListener('click',function(e){if(!hw.contains(e.target))hub(false)})}
+cad=mem('psp-cur')==='cad'?1:0;money(true);
 })();

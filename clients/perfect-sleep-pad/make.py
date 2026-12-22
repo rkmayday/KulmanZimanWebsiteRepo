@@ -1,6 +1,6 @@
 """Perfect Sleep Pad (Henry Zeifman, perfectsleeppad.com). Redesigned around his own banner video, which plays straight
 from his site (never copied here). python3 clients/perfect-sleep-pad/make.py writes static/preview/perfectsleeppad.html."""
-import pathlib
+import pathlib, parts
 H = pathlib.Path(__file__).parent; OUT = H.parent.parent / 'static' / 'preview'
 S = 'https://www.perfectsleeppad.com'
 FAQ = [
@@ -9,6 +9,10 @@ FAQ = [
  ('How loud is it?', 'The control unit runs at about 40 decibels, close to a desktop computer fan.'),
  ('Which sizes have two temperature zones?', 'The Queen and King. Each side has its own control. The Twin, Twin XL and Double hold one temperature across the whole pad.'),
  ('Should I still use a mattress protector?', 'Yes. Put one between your mattress and the pad. If you run it more than about 25°F away from the room temperature, some condensation can form near the tubes in rare cases.'),
+ ('What is the best bed heating and cooling system?', 'One that circulates water. Unlike passive gel or air-based systems, a water-based pad holds a precise temperature and keeps it consistent all night.'),
+ ('How does a temperature control bed work?', 'It pumps heated or cooled water through channels inside the pad, so the surface of the bed stays at the temperature you set.'),
+ ('Is a water-based system safe?', 'Yes. It uses low-voltage components and energy-efficient technology, and it is safe for everyday use.'),
+ ('Can couples control their sides separately?', 'Yes, with a dual zone Queen or King. Each of you sets your own side.'),
  ('What if I don’t like it?', 'You have 30 days to try it. If it isn’t right for you, send it back for a full refund of the purchase price.'),
 ]
 faq = '\n '.join(f'<div class="q"><button type="button" aria-expanded="false">{q}<i aria-hidden="true"></i></button><div class="a"><div><p>{a}</p></div></div></div>' for q, a in FAQ)
@@ -37,28 +41,36 @@ HEAD = '''<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="util"><p>Free shipping<span> on every order</span></p><nav aria-label="Account"><a class="t" href="{S}/contact/" target="_blank" rel="noopener">Contact</a><a class="t" href="{S}/dealer-enquiries/" target="_blank" rel="noopener">Dealer enquiries</a><a class="t" href="{S}/my-account/" target="_blank" rel="noopener">My account</a>{cur}</nav></div>
 <header class="bar">
  <nav aria-label="Products"><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button><a href="#sizes">Sleep pads</a><a href="#therapy">Therapy pads</a><a class="t" href="#how">How it works</a></nav>
  <a class="logo" href="#top" aria-label="Perfect Sleep Pad, back to the top"><img src="perfectsleeppad-img/logo.webp" alt="Perfect Sleep Pad" width="154" height="122"></a>
- <nav aria-label="More"><a class="t" href="#reviews">Reviews</a><a class="t" href="#contact">Contact</a><button type="button" class="wab" aria-label="WhatsApp">{wa}</button><a class="cart" href="{S}/cart/" target="_blank" rel="noopener" aria-label="Cart">{cart}</a><a class="btn" href="#sizes">Shop pads</a></nav>
+ <nav aria-label="More"><a class="t" href="#reviews">Reviews</a><button type="button" class="abt t" aria-expanded="false" aria-controls="mega">About<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="wab" aria-label="Contact and WhatsApp">{wa}</button><button type="button" class="cart" aria-label="Open the cart">{cart}<b class="cq" aria-hidden="true"></b></button><a class="btn" href="#sizes">Shop pads</a></nav>
+<div class="mega" id="mega"><div class="wrap">{lists}</div></div>
+<div class="sheet"><a href="#sizes">Sleep pads</a><a href="#therapy">Therapy pads</a><a href="#parts">Parts and extras</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a class="btn" href="#sizes">Shop pads</a><div class="sl">{lists}</div></div>
 </header>
-<div class="sheet"><a href="#sizes">Sleep pads</a><a href="#therapy">Therapy pads</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a class="btn" href="#sizes">Shop pads</a></div>
 <main id="main">
 '''
 FOOT = '''</main>
 <footer id="contact"><div class="wrap cols">
- <div><img class="logo2" src="perfectsleeppad-img/logo.webp" alt="Perfect Sleep Pad" width="150" height="119" loading="lazy"><p>2501 Broadway, Buffalo, NY 14227, USA<br>5787 Steeles Ave W, North York, ON M9L 2W3, Canada</p><p><a href="tel:+18885357446">1-888-535-7446</a></p><p><a href="mailto:info@perfectsleeppad.com">info@perfectsleeppad.com</a></p></div>
- <div><h3>Shop</h3><ul><li><a href="{S}/sleeping-pads/" target="_blank" rel="noopener">All sleep pads</a></li><li><a href="{S}/therapy-pads/" target="_blank" rel="noopener">Therapy pads</a></li><li><a href="{S}/replacement-pad-queen/" target="_blank" rel="noopener">Replacement pads</a></li><li><a href="{S}/splitter/" target="_blank" rel="noopener">Splitter</a></li><li><a href="{S}/shop/" target="_blank" rel="noopener">Everything</a></li></ul></div>
- <div><h3>Help</h3><ul><li><a href="{S}/insomnia-cures-faqs/" target="_blank" rel="noopener">Questions</a></li><li><a href="{S}/natural-sleep-remedies/" target="_blank" rel="noopener">Guarantee and warranty</a></li><li><a href="{S}/wp-content/uploads/2020/02/PSP-Manual.pdf" target="_blank" rel="noopener">Manual (PDF)</a></li><li><a href="{S}/how-to-sync-my-remote-with-my-perfect-sleep-pad/" target="_blank" rel="noopener">Sync your remote</a></li><li><a href="{S}/contact/" target="_blank" rel="noopener">Contact form</a></li></ul></div>
-</div></footer>
-<div class="wa"><p role="status">Preview: this opens a WhatsApp chat with Perfect Sleep Pad once the number is added.</p><button type="button">{wa}<span>WhatsApp</span></button></div>
+ <div><img class="logo2" src="perfectsleeppad-img/logo.webp" alt="Perfect Sleep Pad" width="150" height="119" loading="lazy"><p>2501 Broadway, Buffalo, NY 14227, USA<br>5787 Steeles Ave W, North York, ON M9L 2W3, Canada</p><p><a href="tel:+18885357446">1-888-535-7446</a></p><p><a href="mailto:info@perfectsleeppad.com">info@perfectsleeppad.com</a></p>{soc}</div>
+ {lists}
+</div><div class="wrap fin"><p>© 2026 The Perfect Sleep Pad. All rights reserved.</p><p>Visa, Mastercard, American Express, Discover and PayPal</p></div></footer>
+<div class="wa"><div class="hub" role="dialog" aria-label="Contact Perfect Sleep Pad"><button type="button" class="wh">{wa}<span>WhatsApp<small>Chat with us from your phone</small></span></button><button type="button" class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11H11l-4.500 3.500v-3.500H4z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>Live chat<small>Type to us right here</small></span></button><a href="tel:+18885357446"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4 10 8.500 8 10.500a11 11 0 0 0 5.500 5.500l2-2 4.500 2.500c0 2-1.500 3.500-3.500 3.500C10 19.500 4.500 14 4 7.500 4 5.500 5.500 4 7.500 4z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>1-888-535-7446<small>Call us</small></span></a><p role="status"></p></div><button type="button" class="wo" aria-expanded="false">{wa}<span>WhatsApp</span></button></div>
+<div class="scrim"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="Your cart" tabindex="-1"><div class="dt"><h2>Your cart</h2><button type="button" class="dx" aria-label="Close the cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+ <div class="dl"><ul></ul><p class="de">Nothing in here yet.</p></div>
+ <div class="db"><div class="dc">{cur}<p>Subtotal<strong class="roll sbt"></strong></p></div><p class="ds">Free shipping. 30 days to change your mind.</p><button type="button" class="btn co">Check out</button><p class="dn" role="status"></p></div></aside>
+<dialog class="play" aria-label="Video"><button type="button" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div></div></dialog>
 <script>
 {js}</script>
 </body>
 </html>
 '''
 def page(name, title, desc, body):
-    h = HEAD.replace('{title}', title).replace('{desc}', desc).replace('{cart}', CART).replace('{wa}', WA).replace('{S}', S).replace('{css}', (H / 'site.css').read_text())
-    f = FOOT.replace('{S}', S).replace('{wa}', WA).replace('{js}', (H / 'site.js').read_text())
+    h = HEAD.replace('{title}', title).replace('{desc}', desc).replace('{cart}', CART).replace('{wa}', WA).replace('{cur}', parts.CUR).replace('{lists}', parts.lists()).replace('{S}', S).replace('{css}', (H / 'site.css').read_text())
+    f = FOOT.replace('{cur}', parts.CUR).replace('{lists}', parts.lists()).replace('{soc}', parts.SOCIAL).replace('{S}', S).replace('{wa}', WA).replace('{js}', (H / 'site.js').read_text().replace('__GOODS__', parts.GOODS))
     (OUT / name).write_text(h.replace('<body>', '<body id="top">') + body + f); print(name, (OUT / name).stat().st_size)
-page('perfectsleeppad.html', 'Bed Cooling and Heating System | Perfect Sleep Pad', 'Water-based bed cooling and heating from 55°F to 118°F. Dual zone control on Queen and King, free shipping and a 30-day money-back guarantee.', (H / 'home.html').read_text().replace('{{FAQ}}', faq).replace('{{WA}}', WA))
+body = (H / 'home.html').read_text()
+for k, v in parts.BLOCKS.items(): body = body.replace('{{' + k + '}}', v)
+page('perfectsleeppad.html', 'Bed Cooling and Heating System | Perfect Sleep Pad', 'Water-based bed cooling and heating from 55°F to 118°F. Dual zone control on Queen and King, free shipping and a 30-day money-back guarantee.', body.replace('{{FAQ}}', faq).replace('{{WA}}', WA))
