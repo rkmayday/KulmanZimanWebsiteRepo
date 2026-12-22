@@ -13,7 +13,7 @@ addEventListener('scroll',function(){R.classList.toggle('small',scrollY>60)},{pa
 function menu(o){R.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
 burger&&burger.addEventListener('click',function(){menu(!R.classList.contains('open'))});
 $$('.sheet a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
-addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);drop2(false);hub(false);shut()}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('dialog[open]')){menu(false);drop2(false);hub(false);shut()}});
 /* runs f(true/false) as an element comes near / leaves the screen */
 function near(el,f,m){if(!el)return;new IntersectionObserver(function(e){f(e[e.length-1].isIntersecting)},{rootMargin:m||'0px'}).observe(el)}
 function film(v){v.muted=true;v.playsInline=true;if(!v.src)v.src=VIDEO;return v}
@@ -224,10 +224,14 @@ if(dr){(function(){var list=$('ul',dr),cart=[],pic={unit:1},co=$('.co',dr),dn=$(
   return li}
  function draw(fresh){var n=0,sum=0;cart.forEach(function(c){n+=c[1];sum+=c[1]*cost(c[0]);var li=$$('li:not(.no)',list).filter(function(l){return l.dataset.id===c[0]})[0];if(!li){li=row(c);if(!fresh){li.classList.add('no');list.appendChild(li);void li.offsetWidth;li.classList.remove('no')}else list.appendChild(li)}
    $('.qt span',li).textContent=c[1];var m=$('.mny',li);m.dataset.usd=G[c[0]][1]*c[1];m.dataset.cad=G[c[0]][2]*c[1];if(m.textContent)swap(m,fmt(+m.dataset[cad?'cad':'usd']));else m.textContent=fmt(+m.dataset[cad?'cad':'usd'])});
-  $('.de',dr).hidden=!!n;co.disabled=!n;roll(sbt,fmt(sum));sbt.setAttribute('aria-label',fmt(sum));cq.forEach(function(q){if(n)q.textContent=n;q.classList.toggle('on',n>0)});$$('.cart').forEach(function(b){b.setAttribute('aria-label','Open the cart, '+n+(n===1?' item':' items'))});if(!fresh)mem('psp-cart',JSON.stringify(cart))}
+  $('.de',dr).hidden=!!n;co.disabled=!n;$('.rm',dr).classList.toggle('no',!n);roll(sbt,fmt(sum));sbt.setAttribute('aria-label',fmt(sum));cq.forEach(function(q){if(n)q.textContent=n;q.classList.toggle('on',n>0)});$$('.cart').forEach(function(b){b.setAttribute('aria-label','Open the cart, '+n+(n===1?' item':' items'))});if(!fresh)mem('psp-cart',JSON.stringify(cart))}
  $$('.add').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.id,x=cart.filter(function(c){return c[0]===id})[0];if(x)x[1]=Math.min(99,x[1]+1);else cart.push([id,1]);back=b;draw();sr.textContent=G[id][0]+' added to the cart';show(true)})});
  $$('.cart').forEach(function(b){b.addEventListener('click',function(){back=b;show(true)})});$('.dx',dr).addEventListener('click',shut);sc.addEventListener('click',shut);
  co.addEventListener('click',function(){dn.textContent='This is a preview, so nothing is charged. On the finished site this button opens your secure checkout.';dn.classList.add('on')});
+ /* the reminder email a shopper would get for this very cart */
+ var nt=$('.note'),rm=$('.rm',dr);if(nt){var ntm=0,nclose=function(back2){nt.classList.remove('on');clearTimeout(ntm);ntm=setTimeout(function(){if(nt.open)nt.close();if(back2&&!dr.classList.contains('on'))show(true)},still?0:300)};
+  rm.addEventListener('click',function(){var ul=$('ul',nt),sum=0;ul.textContent='';cart.forEach(function(c){var g=G[c[0]],v=c[1]*cost(c[0]),li=D.createElement('li'),im=D.createElement('img'),t=D.createElement('span'),b=D.createElement('b'),m=D.createElement('span');sum+=v;im.src=IM+g[3];im.alt='';b.textContent=g[0];t.appendChild(b);t.appendChild(D.createTextNode('Quantity '+c[1]));m.textContent=fmt(v);li.appendChild(im);li.appendChild(t);li.appendChild(m);ul.appendChild(li)});$('.ntot strong',nt).textContent=fmt(sum)+(cad?' CAD':' USD');clearTimeout(ntm);if(!nt.open)nt.showModal();$('.nb',nt).scrollTop=0;void nt.offsetWidth;nt.classList.add('on')});
+  $('.nx',nt).addEventListener('click',function(){nclose()});$('.btn',nt).addEventListener('click',function(){nclose(true)});nt.addEventListener('click',function(e){if(e.target===nt)nclose()});nt.addEventListener('cancel',function(e){e.preventDefault();nclose()})}
  moneyw.push(function(){draw(true)});draw(true)})()}
 
 /* 10. videos: YouTube only loads once you press play */
@@ -237,6 +241,11 @@ var vr=$('.vr'),pl=$('.play');if(vr&&pl){(function(){var A=$$('.ar button'),box=
  function close(){pl.classList.remove('on');clearTimeout(tm);tm=setTimeout(function(){box.textContent='';if(pl.open)pl.close()},still?0:300)}
  $$('button',vr).forEach(function(b){b.addEventListener('click',function(){clearTimeout(tm);var f=D.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1';f.title=$('strong',b).textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.textContent='';box.appendChild(f);if(!pl.open)pl.showModal();void pl.offsetWidth;pl.classList.add('on')})});
  $('button',pl).addEventListener('click',close);pl.addEventListener('click',function(e){if(e.target===pl)close()});pl.addEventListener('cancel',function(e){e.preventDefault();close()})})()}
+
+/* his two clips: play once as they arrive, rest on the last frame, play again on request */
+$$('.cv').forEach(function(c){var v=$('video',c),done=false,see=false;function go(){if(!v.src){v.src=v.dataset.src;v.muted=true}try{v.currentTime=0}catch(e){}play(v,function(){v.classList.add('off')})}
+ v.addEventListener('playing',function(){v.classList.remove('off')});$('button',c).addEventListener('click',go);
+ new IntersectionObserver(function(e){var o=e[e.length-1].isIntersecting;if(o&&!done&&!still){done=true;go()}else if(!o&&!v.paused)v.pause()},{threshold:.6}).observe(c)});
 
 /* 11. Chris's chart, all the reviews, the therapy pads, the newsletter */
 var ch=$('.chart');if(ch)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){ch.classList.add('in');o.disconnect()}},{threshold:.35}).observe(ch);

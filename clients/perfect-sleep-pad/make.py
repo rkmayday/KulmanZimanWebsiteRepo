@@ -55,12 +55,17 @@ FOOT = '''</main>
 <footer id="contact"><div class="wrap cols">
  <div><img class="logo2" src="perfectsleeppad-img/logo.webp" alt="Perfect Sleep Pad" width="150" height="119" loading="lazy"><p>2501 Broadway, Buffalo, NY 14227, USA<br>5787 Steeles Ave W, North York, ON M9L 2W3, Canada</p><p><a href="tel:+18885357446">1-888-535-7446</a></p><p><a href="mailto:info@perfectsleeppad.com">info@perfectsleeppad.com</a></p>{soc}</div>
  {lists}
-</div><div class="wrap fin"><p>© 2026 The Perfect Sleep Pad. All rights reserved.</p><p>Visa, Mastercard, American Express, Discover and PayPal</p></div></footer>
+</div><div class="wrap fin"><p>© 2026 The Perfect Sleep Pad. All rights reserved.</p>{pay}</div></footer>
 <div class="wa"><div class="hub" role="dialog" aria-label="Contact Perfect Sleep Pad"><button type="button" class="wh">{wa}<span>WhatsApp<small>Chat with us from your phone</small></span></button><button type="button" class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11H11l-4.500 3.500v-3.500H4z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>Live chat<small>Type to us right here</small></span></button><a href="tel:+18885357446"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4 10 8.500 8 10.500a11 11 0 0 0 5.500 5.500l2-2 4.500 2.500c0 2-1.500 3.500-3.500 3.500C10 19.500 4.500 14 4 7.500 4 5.500 5.500 4 7.500 4z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>1-888-535-7446<small>Call us</small></span></a><p role="status"></p></div><button type="button" class="wo" aria-expanded="false">{wa}<span>WhatsApp</span></button></div>
 <div class="scrim"></div>
 <aside class="drawer" role="dialog" aria-modal="true" aria-label="Your cart" tabindex="-1"><div class="dt"><h2>Your cart</h2><button type="button" class="dx" aria-label="Close the cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
  <div class="dl"><ul></ul><p class="de">Nothing in here yet.</p></div>
- <div class="db"><div class="dc">{cur}<p>Subtotal<strong class="roll sbt"></strong></p></div><p class="ds">Free shipping. 30 days to change your mind.</p><button type="button" class="btn co">Check out</button><p class="dn" role="status"></p></div></aside>
+ <div class="db"><div class="dc">{cur}<p>Subtotal<strong class="roll sbt"></strong></p></div><p class="ds">Free shipping. 30 days to change your mind.</p><button type="button" class="btn co">Check out</button><p class="dn" role="status"></p><button type="button" class="lnk rm">See the reminder email for this cart</button></div></aside>
+<dialog class="note" aria-label="Cart reminder email"><button type="button" class="nx" aria-label="Close the email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <div class="nb"><p class="nt">Sample reminder email. Sent automatically when someone leaves without buying. The timing and the wording are yours to choose.</p>
+ <div class="ns"><p><b>Perfect Sleep Pad</b> info@perfectsleeppad.com</p><p>You left something in your cart</p></div>
+ <div class="nm3"><img src="perfectsleeppad-img/logo.webp" alt="Perfect Sleep Pad" width="150" height="119"><h2>Your cart is still here.</h2><p>We saved everything you picked, so you can finish whenever you’re ready.</p><ul></ul><p class="ntot"><span>Subtotal</span><strong></strong></p><button type="button" class="btn">Go back to my cart</button><p class="nf">Free shipping. 30 days to try it, or your money back.</p>
+ <blockquote>“Best deep sleep ever with temperature control for both heating and cooling.”<cite>Steven Strickland</cite></blockquote><p>Not sure which size or zone you need? Reply to this email or call <span class="nw">1-888-535-7446</span>.</p><p class="nu">The Perfect Sleep Pad, 2501 Broadway, Buffalo, NY 14227<br><span>Unsubscribe</span></p></div></div></dialog>
 <dialog class="play" aria-label="Video"><button type="button" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div></div></dialog>
 <script>
 {js}</script>
@@ -69,7 +74,7 @@ FOOT = '''</main>
 '''
 def page(name, title, desc, body):
     h = HEAD.replace('{title}', title).replace('{desc}', desc).replace('{cart}', CART).replace('{wa}', WA).replace('{cur}', parts.CUR).replace('{lists}', parts.lists()).replace('{S}', S).replace('{css}', (H / 'site.css').read_text())
-    f = FOOT.replace('{cur}', parts.CUR).replace('{lists}', parts.lists()).replace('{soc}', parts.SOCIAL).replace('{S}', S).replace('{wa}', WA).replace('{js}', (H / 'site.js').read_text().replace('__GOODS__', parts.GOODS))
+    f = FOOT.replace('{cur}', parts.CUR).replace('{lists}', parts.lists()).replace('{soc}', parts.SOCIAL).replace('{pay}', parts.PAY).replace('{S}', S).replace('{wa}', WA).replace('{js}', (H / 'site.js').read_text().replace('__GOODS__', parts.GOODS))
     (OUT / name).write_text(h.replace('<body>', '<body id="top">') + body + f); print(name, (OUT / name).stat().st_size)
 body = (H / 'home.html').read_text()
 for k, v in parts.BLOCKS.items(): body = body.replace('{{' + k + '}}', v)
