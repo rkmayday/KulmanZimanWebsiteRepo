@@ -159,9 +159,9 @@ var rg=$('.range');if(rg){(function(){
  var gl=gls(cv,fs);if(!gl){cv.remove();rg.classList.add('nogl')}
  else{['r','t','L','k','s','b'].forEach(function(n){u[n]=gl.u(n)});var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1])});
   var nc=D.createElement('canvas'),nx=nc.getContext('2d')}
- function number(str){if(!gl)return;var W0=cv.width,Hh=cv.height,ph=!wide.matches,g=parseFloat(getComputedStyle($('.caps',rg)).paddingLeft)*dp,fz=Math.min(ph?W0*.46:W0*.285,Hh*.56),w=Math.ceil(fz*2.35),h=Math.ceil(fz*1.04);
+ function number(str){if(!gl)return;var W0=cv.width,Hh=cv.height,ph=!wide.matches,g=parseFloat(getComputedStyle($('.caps',rg)).paddingLeft)*dp,fz=Math.min(ph?W0*.46:W0*.285,Hh*.56,Math.max(Hh*.3,(Hh-342*dp)/.7)),w=Math.ceil(fz*2.35),h=Math.ceil(fz*1.04);
   if(nc.width!==w||nc.height!==h){nc.width=w;nc.height=h}else nx.clearRect(0,0,w,h);nx.font='200 '+fz+'px Outfit,sans-serif';nx.textBaseline='alphabetic';nx.fillStyle='#fff';nx.fillText(str,0,fz*.86);
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,nc);box=[g-fz*.045,Hh*(ph?.70:.625)-h*.5,w,h]}
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,nc);box=[g-fz*.045,Math.min(Hh*(ph?.70:.625),Hh-(ph?130:142)*dp-fz*.36)-h*.5,w,h]}
  function meas(){var b=rg.getBoundingClientRect();top=b.top+scrollY;len=Math.max(1,b.height-pin.offsetHeight);if(gl){dp=Math.min(W.devicePixelRatio||1,wide.matches?1.6:2);var w=pin.offsetWidth,h=pin.offsetHeight,m=Math.sqrt(3000000/(w*h*dp*dp));if(m<1)dp*=m;w=Math.round(w*dp);h=Math.round(h*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}}last='';pos();wake()}
  function pos(){want=cl((scrollY-top)/len,0,1);var x=cl((want-.05)/.87,0,1),s=deg(55+63*x);if(s!==last){last=s;if(gl)number(s);else alt.textContent=s}
   var k=x<.1?0:x<.46?1:x<.9?2:3;if(k!==cur){cur=k;ul.style.transform='translateY('+(-k*li[0].offsetHeight)+'px)'}}
