@@ -9,10 +9,10 @@ FAQ = [
  ('How loud is it?', 'The control unit runs at about 40 decibels, close to a desktop computer fan.'),
  ('Which sizes have two temperature zones?', 'The Queen and King. Each side has its own control. The Twin, Twin XL and Double hold one temperature across the whole pad.'),
  ('Should I still use a mattress protector?', 'Yes. Put one between your mattress and the pad. If you run it more than about 25°F away from the room temperature, some condensation can form near the tubes in rare cases.'),
- ('What is the best bed heating and cooling system?', 'One that circulates water. Unlike passive gel or air-based systems, a water-based pad holds a precise temperature and keeps it consistent all night.'),
- ('How does a temperature control bed work?', 'It pumps heated or cooled water through channels inside the pad, so the surface of the bed stays at the temperature you set.'),
- ('Is a water-based system safe?', 'Yes. It uses low-voltage components and energy-efficient technology, and it is safe for everyday use.'),
- ('Can couples control their sides separately?', 'Yes, with a dual zone Queen or King. Each of you sets your own side.'),
+ ('What is the best bed heating and cooling system?', 'One that uses water circulation for precise temperature control. Unlike passive gel or air-based systems, water-based pads regulate temperature more effectively and stay comfortable and consistent throughout the night.'),
+ ('How does a temperature control bed work?', 'It pumps heated or cooled water through internal channels inside the pad. That adjusts the surface temperature of the bed, helping you stay comfortable and maintain deeper sleep cycles.'),
+ ('Is a water-based system safe?', 'Yes. It is designed with low-voltage components and energy-efficient technology. It is safe for everyday use and regulates temperature consistently without overheating.'),
+ ('Can couples control their sides separately?', 'Yes. With Dual Zone technology in the Queen and King, each sleeper independently controls the temperature on their side of the bed.'),
  ('What if I don’t like it?', 'You have 30 days to try it. If it isn’t right for you, send it back for a full refund of the purchase price.'),
 ]
 faq = '\n '.join(f'<div class="q"><button type="button" aria-expanded="false">{q}<i aria-hidden="true"></i></button><div class="a"><div><p>{a}</p></div></div></div>' for q, a in FAQ)
