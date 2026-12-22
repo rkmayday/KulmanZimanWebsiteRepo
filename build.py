@@ -856,6 +856,19 @@ def build(preview=False, theme="royal", out=None):
         for f in (out_dir / "work").glob("*.html"):
             t = f.read_text(); t = re.sub(r'href="/work/([a-z0-9-]+)(#[^"]*)?"', r'href="\1.html\2"', t)
             f.write_text(t.replace('href="/portfolio#clients"', 'href="../portfolio.html#clients"').replace('href="/portfolio"', 'href="../portfolio.html"'))
+    # every demo lives at /samples/<slug> (Ryder, Dec 22: "it should just be /samples for all demos"). The newer ones are still
+    # written in static/newsamples; the finished site moves them over and points every link and picture there. The seven that
+    # also exist in src/samples keep that version. Old /newsamples links are forwarded by whop-site/server/index.js.
+    if not preview and (out_dir / "newsamples").is_dir():
+        new, old = out_dir / "samples", out_dir / "newsamples"
+        for f in sorted(old.glob("*.html")):
+            if not (new / f.name).exists(): f.rename(new / f.name)
+        (old / "img").rename(new / "img")
+        shutil.rmtree(old)
+        for f in out_dir.rglob("*"):
+            if f.suffix in (".html", ".js", ".css", ".json", ".xml", ".txt"):
+                t = f.read_text(errors="surrogateescape")
+                if "newsamples/" in t: f.write_text(t.replace("newsamples/", "samples/"), errors="surrogateescape")
     # photo pages: one page per photo of Ryder, the photo filling the screen, so they can show up in Google Images
     # when someone searches "Ryder Ziman". Not in any menu; they are in the sitemap (with their images).
     if not preview:
@@ -879,12 +892,13 @@ def build(preview=False, theme="royal", out=None):
         (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
         (out_dir / "vercel.json").write_text('{"cleanUrls": true, "trailingSlash": false}\n')
         # Netlify / Cloudflare Pages: serve each page at its clean address, and forward old links
-        rules = ["/fitness-sample /samples/ironpath 301", "/ironpath-app /samples/ironpath 301", "/rexkulman /about 301", "/samples/ashgrove /portfolio 301"]
+        rules = ["/fitness-sample /samples/ironpath 301", "/ironpath-app /samples/ironpath 301", "/rexkulman /about 301", "/samples/ashgrove /portfolio 301", "/newsamples/* /samples/:splat 301"]
         rules += [f"/{p.stem}/ /{p.stem} 301" for p in pages if p.stem != "index"]
         rules += [f"/{p.stem} /{p.stem}.html 200" for p in pages if p.stem != "index"]
         rules += [f"/samples/{sp.stem} /samples/{sp.stem}.html 200" for sp in sorted((SRC / "samples").glob("*.html"))]
         (out_dir / "_redirects").write_text("\n".join(rules) + "\n")
         (out_dir / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False, "redirects": [
+            {"source": "/newsamples/:path*", "destination": "/samples/:path*", "permanent": True},
             {"source": "/fitness-sample", "destination": "/samples/ironpath", "permanent": True},
             {"source": "/ironpath-app", "destination": "/samples/ironpath", "permanent": True}]}, indent=2) + "\n")
 

@@ -24,6 +24,8 @@ export default {
     if (url.hostname === 'www.zimansites.com') return Response.redirect('https://zimansites.com' + path + url.search, 301);
     // photo 4 was taken down (Nov 28): its old page and image answer 410 Gone so Google drops them
     if (GONE.has(path)) return new Response('Gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' } });
+    // every demo is at /samples/ now (Dec 22); links to the old /newsamples/ addresses keep working
+    if (path.startsWith('/newsamples/')) return Response.redirect(new URL(path.replace('/newsamples/', '/samples/').replace(/(\.html|\/)$/, '') + url.search, url), 301);
     if (REDIRECTS[path]) return Response.redirect(new URL(REDIRECTS[path] + url.search, url), 301);
     if (path.length > 1 && path.endsWith('/')) return Response.redirect(new URL(path.slice(0, -1) + url.search, url), 301);
     // Google Search Console ownership check (HTML-file method): answer /google<id>.html with the content Google expects
