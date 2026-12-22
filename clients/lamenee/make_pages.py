@@ -660,8 +660,8 @@ CT_JS = r'''
   fw.addEventListener('click',function(){if(!ok()||sending)return;if(cur<steps.length-1){go(cur+1);return}
     var e=wiz.elements,d={needs:fmts().join(', ')||'-',budget:val('budget'),start:val('when'),name:e.name.value,company:e.company.value,email:e.email.value,message:e.msg.value};
     sending=true;fw.textContent='Sending...';$('#wzerr').hidden=true;
-    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.budget+')',d).then(function(sent){sending=false;
-      if(!sent){fw.textContent='Send brief';$('#wzerr').hidden=false;return}
+    window.lamSend('Website brief: '+(d.company||d.name)+' ('+d.budget+')',d,$('#wzerr')).then(function(sent){sending=false;
+      if(!sent){fw.textContent='Send brief';return}$('#wzerr').hidden=true;
       steps.forEach(function(s){s.classList.remove('on')});$('.wz-nav',wiz).hidden=true;$('.wz-head',wiz).hidden=true;$('#wzdone').hidden=false})});
   bk.addEventListener('click',function(){if(cur>0)go(cur-1,true)});
   wiz.addEventListener('submit',function(e){e.preventDefault();fw.click()});
@@ -720,8 +720,8 @@ CR_JS = r'''
   $$('[data-role]').forEach(function(a){a.addEventListener('click',function(){apf.elements.role.value=a.dataset.role})});
   apf.addEventListener('submit',function(e){e.preventDefault();var el=apf.elements;
     for(var i=0;i<el.length;i++){var x=el[i];if((x.required&&!x.value.trim())||(x.type==='email'&&x.value&&!x.checkValidity())){x.focus();x.reportValidity&&x.reportValidity();return}}
-    var d={};new FormData(apf).forEach(function(v,k){d[k]=v});out.textContent='Sending...';
-    window.lamSend('Careers application: '+d.role+' ('+d.name+')',d).then(function(ok){out.textContent=ok?'Thank you. Your application is in, we will be in touch.':'That did not go through. Please email partnerships@lamenee.com.';if(ok)apf.reset()})});
+    var d={};new FormData(apf).forEach(function(v,k){d[k]=v});out.textContent='Sending...';var bt=apf.querySelector('button[type=submit]');bt.disabled=true;
+    window.lamSend('Careers application: '+d.role+' ('+d.name+')',d,out).then(function(ok){bt.disabled=false;if(ok){out.textContent='Thank you. Your application is in, we will be in touch.';apf.reset()}})});
 '''
 
 page("lamenee-services", "Services | LAMENEE", "A full content team or just the piece you need: street interviews, UGC skits, cinematic videos, podcasts, drone and more.", SV_BODY, SV_CSS, SV_JS)

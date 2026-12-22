@@ -38,7 +38,9 @@ for src, out in PAGES.items():
          ("og:description", d), ("og:url", url), ("og:image", "https://lamenee.com/share.jpg"), ("og:image:width", "1200"), ("og:image:height", "630")])
     og += f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://lamenee.com/share.jpg">\n<link rel="canonical" href="{url}">\n'
     assert "og:image" not in h and 'rel="canonical"' not in h, src
-    h = h.replace("</head>", ICON + og + "</head>")
+    # one address only: FormSubmit treats www.lamenee.com as a separate form that needs its own activation
+    www = "<script>if(location.hostname==='www.lamenee.com')location.replace('https://lamenee.com'+location.pathname+location.search+location.hash)</script>\n"
+    h = h.replace("</head>", ICON + og + www + "</head>")
     (tmp / out).write_text(h)
 zp = shutil.make_archive(str(ROOT / "lamenee-site"), "zip", tmp.parent, "lamenee-site")
 print("wrote", zp, f"{pathlib.Path(zp).stat().st_size / 1e6:.2f} MB")
