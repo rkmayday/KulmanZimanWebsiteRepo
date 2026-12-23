@@ -2,7 +2,9 @@
    the copy button. All our own code. Dec 23: replaces the eclipse (Ryder: "its to glowwy").
    The background: six sheets of navy paper stacked toward you, each cut with a smooth wavy edge. The deepest, darkest sheet
    lies behind the card and the words, the others step up toward the corners. Each sheet drops a soft plain shadow on the
-   ones under it. No light source on show, no glow, nothing follows the mouse; the edges only drift, very slowly. */
+   ones under it. No light source on show, no glow, nothing follows the mouse; the edges only drift, very slowly.
+   It opens with ONE fade, every sheet already in place (Ryder, Dec 23: the sheets used to draw back through the middle one
+   after another, so the same shape swept past again and again: "it like repeats itself"). Never bring that opening back. */
 (() => {
   'use strict';
   const D = document, W = window, html = D.documentElement;
@@ -10,7 +12,7 @@
   const $ = s => D.querySelector(s), $$ = s => [...D.querySelectorAll(s)];
 
   const FRAG = `
-uniform float u_open; uniform vec2 u_half;
+uniform vec2 u_half;
 #include <c3p-noise>
 // smooth gradient noise, about -.7 .. .7
 float gn(vec2 p){ vec2 i = floor(p), f = p - i, u = f * f * f * (f * (f * 6. - 15.) + 10.);
@@ -22,7 +24,7 @@ float H(vec2 p){
   vec2 q = (p - mid) / u_half; float e = length(q);
   vec2 n = (p - mid) / sc; float t = u_time * .022;
   float w = gn(n + vec2(t, -t * .7) + 3.7) + .32 * gn(n * 2.1 + vec2(-t * 1.3, t) + 11.3);
-  return e * .62 + w * .5 + (1. - u_open) * .9;
+  return e * .62 + w * .5;
 }
 void main(){
   vec2 S = u_res / u_dpr, p = gl_FragCoord.xy / u_dpr;
@@ -51,15 +53,12 @@ void main(){
     const body = D.body;
     // ---------- the background ----------
     let t0 = -1;
-    const U = { u_open: RM ? 1 : 0, u_half: [720, 450] };
-    const bg = W.C3BG && C3BG.start({
-      frag: FRAG, uniforms: U, dprCap: 2, phoneDprCap: 2, fps: 30, phoneFps: 24, fadeMs: 500, stillTime: 12, clear: '#070d22',
+    const U = { u_half: [720, 450] };
+    if (W.C3BG) C3BG.start({
+      frag: FRAG, uniforms: U, dprCap: 2, phoneDprCap: 2, fps: 30, phoneFps: 24, fadeMs: 900, stillTime: 12, clear: '#070d22',
       onFrame(s) {
         U.u_half = [Math.max(s.w * .62, 300), Math.max(s.h * .62, 300)];
-        if (RM) { U.u_open = 1; return false; }
-        const u = t0 < 0 ? 0 : Math.min(1, (performance.now() - t0) / 1900);
-        U.u_open = 1 - Math.pow(1 - u, 3.2);      // the sheets draw back from the middle
-        return u < 1;
+        return false;
       }
     });
 
@@ -69,7 +68,6 @@ void main(){
       t0 = performance.now();
       html.classList.add('rz-live');
       requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('rz-play')));
-      if (bg && bg.ok) bg.invalidate();
     };
     if (html.classList.contains('loading')) { addEventListener('zs:shown', go, { once: true }); setTimeout(go, 11000); }
     else requestAnimationFrame(go);
