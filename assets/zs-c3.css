@@ -321,7 +321,13 @@ body.c3 .nav .brand img { height: 24px; width: 43px; }
 body.c3 .zf-brand img { height: 30px; width: 54px; }
 body.c3 .nav .brand { display: block; line-height: 0; }
 body.c3 .nav .brand:hover, body.c3 .zf-brand:hover { filter: none; opacity: .72; }
-body.c3 .nav ul a { color: var(--c3-ink2); font: 500 14.5px/1 var(--c3-sans); padding: 10px 13px; }
+/* the menu sits in the middle of the SCREEN, not of the gap between the logo and the buttons (Ryder, Dec 23): equal side columns */
+body.c3 .nav .wrap { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+body.c3 .nav .brand { justify-self: start; }
+body.c3 .nav .nav-r { justify-self: end; }
+/* a solid neutral charcoal: the see-through navy read "super blue" over the grey helix (Ryder, Dec 23) */
+body.c3 .nav ul a { color: #383b45; font: 500 14.5px/1 var(--c3-sans); padding: 10px 13px; }
+@media (max-width: 960px) { body.c3 .nav ul a { padding-inline: 8px; } }   /* so it still fits dead centre in a narrow window */
 body.c3 .nav ul a[aria-current=page] { color: var(--c3-ink); }
 @media (hover: hover) { body.c3 .nav ul a:hover { color: var(--c3-ink); } }
 body.c3 .nav ul a { transition: color .3s, opacity .3s; }
