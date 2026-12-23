@@ -20,6 +20,7 @@ JOBS = [
     dict(slug="made-construction", root=str(ROOT / "static"), page="/preview/madeconstruction.html", click='[data-go="5"]', wait=5000),   # page 5 = M14
     dict(slug="jason-cutaiar", root=str(ROOT / "static"), page="/preview/jasoncutaiar.html", wait=5000),
     dict(slug="hd", root=str(ROOT / "static"), page="/preview/hd.html", wait=6500),
+    dict(slug="perfect-sleep-pad", root=str(ROOT / "static"), page="/work/perfect-sleep-pad.html", wait=6000),
 ]
 JS = r"""
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');

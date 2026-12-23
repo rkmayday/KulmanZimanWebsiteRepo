@@ -70,6 +70,17 @@
       "listed": true,
       "mono": true,
       "progress": true
+    },
+    {
+      "slug": "perfect-sleep-pad",
+      "name": "Perfect Sleep Pad",
+      "domain": "Bed cooling and heating",
+      "url": "",
+      "work": "/work/perfect-sleep-pad",
+      "about": "Bed cooling and heating pads",
+      "listed": true,
+      "mono": false,
+      "progress": true
     }
   ]
 }

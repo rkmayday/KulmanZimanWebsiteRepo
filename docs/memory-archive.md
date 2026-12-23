@@ -340,3 +340,4 @@ Last updated: Dec 5, 2026 (after v522).
   - The desktop menu bar's frosted blur (backdrop-filter over the helix) became the plain fade that phones already had. Restore it if Ryder asks.
 - RULE (Ryder, Dec 11): "try to have half of the pages have a dark theme and half light (including ryder ziman page). example, home is light, pricing is light, about is dark". The plan already matches: LIGHT = Home, Pricing, Help (ascii-paper), Legal (dot-screen); DARK = About, Portfolio (cells-mono), Affiliates (dither-ripple), Ryder (total-eclipse). Keep it 4/4.
 - RULE (Ryder, Dec 11): "once u finish each page, update the version so i can see them as soon as they are done": for the 7 new /concept-<key> pages, ship a new version (zip + deploy command + screenshots) as soon as EACH page is finished, not in batches.
+- Dec 23, 2026: v654, Perfect Sleep Pad added to Portfolio clients (In progress) with a /work copy that has no links to his real site.
