@@ -100,7 +100,9 @@ html.c3p-nogl .c3p-fallback { background: #0a1433; }
 .cb-ic svg.fill { fill: #fff; stroke: none; }
 @media (hover: hover) and (pointer: fine) { .cb-lines a:hover { color: #fff; } .cb-lines a:hover .cb-ic { outline-color: #fff; background-color: rgba(42, 79, 196, .5); } }
 .cb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cb-save { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; white-space: nowrap; border-radius: 999px; background: #fff; color: #0a1433; font: 500 15px/1.2 var(--c3-sans); text-decoration: none; transition: background-color .3s; }
+.cb-save { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; white-space: nowrap; border-radius: 999px; background: #fff; color: #0a1433; font: 500 13.5px/1.2 var(--c3-sans); text-decoration: none; transition: background-color .3s; }
+.cb-save::before { content: ""; position: absolute; inset: -6px -4px; }   /* still a full size target */
+.rz .cb-save { min-height: 36px; }   /* (over c3p.css's 44px touch minimum: the target above is 48px) */
 @media (hover: hover) and (pointer: fine) { .cb-save:hover { background-color: #e1e7f7; } }
 /* the QR stays black on a white tile (it must scan), 2px modules at 2x */
 .cb-qr { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; background: #fff; }
@@ -120,7 +122,7 @@ html.c3p-nogl .c3p-fallback { background: #0a1433; }
   .cb-lines a::before { content: ""; position: absolute; inset: -4px 0; }
   .cb-ic { width: 24px; height: 24px; }
   .cb-ic svg { width: 12px; height: 12px; }
-  .cb-save { padding: 0 18px; font-size: 14px; }
+  .cb-save { padding: 0 14px; font-size: 13px; }
   .cb-qr { width: 66px; height: 66px; border-radius: 10px; }
   .cb-art { top: -10%; right: -22%; width: 64%; }
 }
@@ -136,10 +138,11 @@ html.c3p-nogl .c3p-fallback { background: #0a1433; }
   .cb-lines a::before { inset: -6px 0; }
 }
 
-.rz-flipbtn { background-color: #0a1433; padding: 0 20px 0 8px; }
+.rz-flipbtn { position: relative; min-height: 34px; gap: 6px; background-color: #0a1433; padding: 0 14px 0 6px; font-size: 13px; }
+.rz-flipbtn::before { content: ""; position: absolute; inset: -6px 0; border-radius: 999px; }   /* small to look at, still a 46px tall target */
 @media (hover: hover) and (pointer: fine) { .rz-flipbtn:hover { background-color: #12235a; } }
-.rz-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .1); transition: background-color .3s; }
-.rz-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--rz-e); }
+.rz-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .1); transition: background-color .3s; }
+.rz-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--rz-e); }
 .rz-flipbtn.is-on .rz-ic svg { transform: rotate(180deg); }
 
 /* the words */
@@ -182,15 +185,15 @@ html.c3p-nogl .c3p-fallback { background: #0a1433; }
 }
 @media (max-width: 767px), (max-height: 560px) {
   .rz-hero { padding: calc(var(--c3p-navh) + 8px) var(--c3-gut) 20px; }
-  /* the flip control: a round button on the card's lower right corner */
-  .rz-flipbtn { position: absolute; z-index: 3; right: 8px; bottom: 8px; width: 44px; padding: 0; gap: 0; outline-color: rgba(201, 212, 245, .5); }
-  .rz-ic { background: none; }
+  /* the flip control: a small 28px circle in the card's lower right corner, inside an unseen 44px target */
+  .rz-flipbtn, .rz-flipbtn:hover { position: absolute; z-index: 3; right: 0; bottom: 0; width: 44px; min-height: 44px; padding: 0; gap: 0; background: none; outline-color: rgba(0, 0, 0, 0); }
+  .rz-flipbtn::before { display: none; }
+  .rz-flipbtn .rz-ic { width: 28px; height: 28px; background-color: #0a1433; outline: 1px solid rgba(201, 212, 245, .5); outline-offset: -1px; }
   .rz-flipbtn .rz-swap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rzf-face { border-radius: 18px; }
   .cb-lines a:nth-child(3) { display: none; }
   .cb-lines a { gap: 8px; }
-  .cb-foot { justify-content: flex-start; padding-right: 58px; }
-  .cb-save { flex: 1; padding: 0 12px; }
+  .cb-foot { justify-content: flex-start; padding-right: 40px; }
 }
 /* short phones (an iPhone SE with Safari's bars): the name moves beside the card so everything still fits */
 @media (max-width: 767px) and (max-height: 640px) and (orientation: portrait) {
@@ -214,13 +217,15 @@ html.c3p-nogl .c3p-fallback { background: #0a1433; }
   .rz-contact { margin-top: 12px; gap: 10px; }
   .rz-mail { font-size: 18px; }
 }
-/* the smallest cards: just the name, the email and LinkedIn, big enough to read (Save contact is right under the card) */
+/* the smallest cards: the name, the email, LinkedIn and a small Save contact, all big enough to read */
 @container (max-width: 219.98px) {
-  .cb-host, .cb-ic, .cb-save, .cb-tag { display: none; }
-  .rzf-back { padding: 14px 13px 12px; }
+  .cb-host, .cb-ic, .cb-tag { display: none; }
+  .rzf-back { padding: 14px 13px 8px; }
   .cb-lines a { font-size: 12px; }
-  .cb-foot { min-height: 40px; }
+  .cb-save, .rz .cb-save { min-height: 28px; padding: 0 11px; font-size: 11.5px; }
+  .cb-save::before { inset: -8px -6px; }
 }
+@container (max-width: 149.98px) { .rz .cb-save { min-height: 26px; padding: 0 8px; font-size: 10.5px; } }
 @media (max-width: 359px) {
   .rz-copy, .rz-btnrow .rz-li { display: none; }
   .rz-btnrow > * { padding: 0 4px; font-size: 13.5px; }
