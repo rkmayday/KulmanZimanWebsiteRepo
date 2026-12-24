@@ -1,0 +1,3 @@
+<?php defined('ABSPATH') || exit ?>
+<section class="vids" id="videos"><div class="wrap sh"><h2><?php psp('Videos|vids_watch_what_people_say', 'Watch what people say about it.') ?></h2><div class="ar"><button type="button" data-n="-1" aria-label="Earlier videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-n="1" aria-label="More videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+ <ul class="vr"><?php psp_videos() ?></ul></section>

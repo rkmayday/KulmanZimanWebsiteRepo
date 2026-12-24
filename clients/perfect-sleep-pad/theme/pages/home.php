@@ -1,0 +1,24 @@
+<?php
+/* Template Name: Home page */
+get_header();
+psp_part('hero');
+psp_part('one');
+psp_part('bed');
+psp_part('zone');
+psp_part('how');
+psp_part('range');
+psp_part('pick');
+psp_part('xtra');
+psp_part('vids');
+psp_part('ath');
+psp_part('ppl');
+psp_part('press');
+psp_part('tech');
+psp_part('ben');
+psp_part('story');
+psp_part('ther');
+psp_part('news');
+psp_part('faq');
+psp_part('mail');
+psp_part('bye');
+get_footer();

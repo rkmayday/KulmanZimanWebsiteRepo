@@ -1,0 +1,2 @@
+<?php defined('ABSPATH') || exit ?>
+<section class="ben"><div class="wrap"><h2><?php psp('Benefits|ben_what_better_sleep_gives', 'What better sleep gives back.') ?></h2><p class="lede"><?php psp('Benefits|ben_sleep_benefits_backed_by', 'Sleep benefits backed by science. Quality sleep directly impacts overall wellness. With proper bed heating and cooling regulation, users report significant improvements in sleep quality and daily performance.') ?></p><ul><?php psp_benefits() ?></ul></div></section>

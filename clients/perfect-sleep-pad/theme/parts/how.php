@@ -1,0 +1,10 @@
+<?php defined('ABSPATH') || exit ?>
+<section class="how" id="how"><div class="pin">
+ <div class="head wrap"><h2><span><?php psp('How it works|how_water', 'Water') ?></span> <i class="slot" aria-hidden="true"></i> <span><?php psp('How it works|how_does_the_work', 'does the work.') ?></span></h2><p class="lede"><?php psp('How it works|how_no_fan_blowing_under', 'No fan blowing under the covers. The unit cools or heats the water, then moves it through microtubes in the pad all night.') ?></p></div>
+ <div class="screen"><img src="<?php psp_img('How it works|how_picture_pour', 'pour.webp') ?>" alt="Water being poured into the control unit" width="1920" height="1080" loading="lazy"><img class="off" src="<?php psp_img('How it works|how_picture_remote', 'remote.webp') ?>" alt="The control unit with its remote" width="1920" height="1080" loading="lazy"><img class="off" src="<?php psp_img('How it works|how_picture_night', 'night.webp') ?>" alt="Two people asleep" width="1920" height="1080" loading="lazy"><video muted playsinline preload="none" class="off" aria-hidden="true"></video></div>
+ <div class="card"><div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="win"><ol>
+  <li data-a="6.95" data-b="8.6"><h3><?php psp('How it works|how_add_water', 'Add water') ?></h3><p><?php psp('How it works|how_lay_the_pad_over', 'Lay the pad over your mattress, connect the tube and fill the control unit from the top.') ?></p></li>
+  <li data-a="4.8" data-b="6.6"><h3><?php psp('How it works|how_set_it_from_the', 'Set it from the remote') ?></h3><p><?php psp('How it works|how_go_up_or_down', 'Go up or down one degree at a time. When it turns on again, it goes back to your last setting.') ?></p></li>
+  <li data-a="9.75" data-b="12.6"><h3><?php psp('How it works|how_go_to_sleep', 'Go to sleep') ?></h3><p><?php psp('How it works|how_it_holds_the_temperature', 'It holds the temperature you picked while the unit runs at about 40 decibels.') ?></p></li>
+ </ol></div></div>
+</div></section>
