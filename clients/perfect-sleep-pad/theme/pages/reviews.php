@@ -9,5 +9,5 @@ get_header(); $GLOBALS['psp_page'] = psp_home_id(); $R = psp_reviews(); $GLOBALS
  <p class="cr"><span>Consumer Reports tested the Perfect Sleep Pad.</span><a class="lnk" href="<?php echo esc_url(home_url('/2021/04/19/consumer-reports-ranks-perfect-sleep-pad-as-one-of-the-best-mattress-cooling-pads/')) ?>">Read the report</a></p>
 </div></section>
 <?php foreach (['vids', 'ath', 'press'] as $p) psp_part($p); ?>
-<section class="plain end"><div class="wrap two"><h2 class="rv"><?php psp('End of the page|heading', 'Try it on your own bed for 30 days.') ?></h2><div class="rv"><p><?php psp('End of the page|text', 'If it isn’t right for you, send it back within 30 days of receiving it for a full refund.') ?></p><p class="cta"><a class="btn" href="<?php echo esc_url(home_url('/sleeping-pads/')) ?>">Choose your size</a></p></div></div></section>
+<section class="plain end"><div class="wrap two"><h2 class="rv"><?php psp('End of the page|heading', 'Try it on your own bed for 30 days.') ?></h2><div class="rv"><p><?php psp('End of the page|text', 'If it isn’t right for you, send it back within 30 days of receiving it for a full refund. You pay for return shipping.') ?></p><p class="cta"><a class="btn" href="<?php echo esc_url(home_url('/sleeping-pads/')) ?>">Choose your size</a></p></div></div></section>
 <?php get_footer();

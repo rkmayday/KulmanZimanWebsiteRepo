@@ -67,7 +67,7 @@ add_action('woocommerce_single_product_summary', function () {
 	global $product; if ((float) $product->get_price() >= 200 && $product->is_in_stock() && !$product->is_type('variable')) echo '<p class="four">Or 4 interest-free payments of ' . esc_html(psp_fmt(wc_get_price_to_display($product) / 4)) . '</p>';
 }, 11);
 add_action('woocommerce_single_product_summary', function () {
-	echo '<ul class="sure"><li><strong>Free shipping</strong><span>On every order</span></li><li><strong>30 days to try it</strong><span>Full refund if you return it</span></li><li><strong>2-year warranty</strong><span>On the control unit</span></li></ul>';
+	echo '<ul class="sure"><li><strong>Free shipping</strong><span>On every order</span></li><li><strong>30 days to try it</strong><span>Full refund, you pay return shipping</span></li><li><strong>2-year warranty</strong><span>On the control unit, 1 year on the pad and hose</span></li></ul>';
 }, 45);
 /* facts for the sleep pads, from his own size list */
 function psp_specs($k) {

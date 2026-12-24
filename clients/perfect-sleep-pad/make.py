@@ -13,7 +13,7 @@ FAQ = [
  ('How does a temperature control bed work?', 'It pumps heated or cooled water through internal channels inside the pad. That adjusts the surface temperature of the bed, helping you stay comfortable and maintain deeper sleep cycles.'),
  ('Is a water-based system safe?', 'Yes. It is designed with low-voltage components and energy-efficient technology. It is safe for everyday use and regulates temperature consistently without overheating.'),
  ('Can couples control their sides separately?', 'Yes. With Dual Zone technology in the Queen and King, each sleeper independently controls the temperature on their side of the bed.'),
- ('What if I don’t like it?', 'You have 30 days to try it. If it isn’t right for you, send it back for a full refund of the purchase price.'),
+ ('What if I don’t like it?', 'You have 30 days to try it. If it isn’t right for you, send it back for a full refund of the purchase price. You pay for return shipping.'),
 ]
 faq = '\n '.join(f'<div class="q"><button type="button" aria-expanded="false">{q}<i aria-hidden="true"></i></button><div class="a"><div><p>{a}</p></div></div></div>' for q, a in FAQ)
 CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4h3l2.300 11.200h10.400L20.500 7.500H6.300"/><circle cx="9.300" cy="19.200" r="1.300"/><circle cx="16.700" cy="19.200" r="1.300"/></svg>'
