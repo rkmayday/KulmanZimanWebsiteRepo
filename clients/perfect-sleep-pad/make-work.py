@@ -1,40 +1,28 @@
-"""The Portfolio copy of Perfect Sleep Pad: zimansites.com/work/perfect-sleep-pad (Ryder, Dec 23: "add the PerfectSleepPad website to the
-clients list as an in progress, only show the pages we built there should be no links to his real site on the /work version").
-Made from the current preview, so run make.py first:  python3 clients/perfect-sleep-pad/make.py && python3 clients/perfect-sleep-pad/make-work.py
-Links to pages we have not built are taken out; the ones whose content is on our page jump to that section instead. The preview
-(/preview/perfectsleeppad, what Henry sees) keeps all his links. Pictures are shared with the preview folder (saves upload room)."""
+"""The Portfolio copy of Perfect Sleep Pad: zimansites.com/work/perfect-sleep-pad and its pages. Same pages as Henry's preview, but nothing leads
+to his real site: a link to a page we did not build says so instead (Ryder, Dec 24: "it should say Page not built by Ziman Sites").
+Order: make.py, make-pages.py, make-work.py. Pictures, styles and scripts are shared with the preview folder (saves upload room)."""
 import pathlib, re, runpy, sys
 H = pathlib.Path(__file__).resolve().parent; ROOT = H.parents[1]; sys.path.insert(0, str(H.parent)); sys.argv = sys.argv[:1]
 from protect import protect
 PILL = runpy.run_path(str(H.parent / 'make-portfolio-clients.py'), run_name='pill'); IMG = '/preview/perfectsleeppad-img/'
-s = (ROOT / 'static/preview/perfectsleeppad.html').read_text(); HIS = 'https://www.perfectsleeppad.com'
-def one(a, b, n=1):
-    global s
-    assert s.count(a) == n, (s.count(a), a[:90]); s = s.replace(a, b)
-
-# the menus (About, phone menu, footer): only what is on our page
-L = [('Learn', [('#how', 'How the sleep pad works'), ('#therapy', 'Therapy pads for pain relief'), ('#faq', 'Questions and answers'), ('#reviews', 'Reviews'), ('#news', 'Articles')]),
-     ('Shop', [('#sizes', 'Sleep pads'), ('#therapy', 'Therapy pads'), ('#parts', 'Parts and extras'), ('#contact', 'Contact')])]
-NEW = ''.join(f'<div><h3>{t}</h3><ul>' + ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in x) + '</ul></div>' for t, x in L)
-sys.path.insert(0, str(H)); import parts
-one(parts.lists(), NEW, 3)
-one('<section class="faq">', '<section class="faq" id="faq">'); one('<section class="news">', '<section class="news" id="news">')
-one(f'href="{HIS}/contact/" target="_blank" rel="noopener"', 'href="#contact"')
-# blog cards stay as they look, without a link; every other link to his site goes
-s = re.sub(r'<li><a href="' + re.escape(HIS) + r'/20[^"]*" target="_blank" rel="noopener">(<span class="im">.*?)</a></li>', r'<li><a>\1</a></li>', s)
-s = re.sub(r'<a [^>]*href="' + re.escape(HIS) + r'[^"]*"[^>]*>[^<]*</a>', '', s)
-s, n = re.subn(r"var f=\$\('\.full',pk\);f\.href='[^']*'\+o\[4\]\+'/';", '', s); assert n == 1
-
-s = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">', s, count=1)
-s = s.replace('/preview/perfectsleeppad"', '/work/perfect-sleep-pad"').replace('https://zimansites.com' + IMG, '\0').replace('"perfectsleeppad-img/', '"' + IMG).replace("'perfectsleeppad-img/", "'" + IMG).replace('(perfectsleeppad-img/', '(' + IMG).replace('\0', 'https://zimansites.com' + IMG)
-CSS = ('.mega .wrap{grid-template-columns:repeat(2,minmax(0,300px))}footer .cols{grid-template-columns:1.7fr 1fr 1fr}.news li a{cursor:default}.news li a:hover h3{color:inherit}.news li a:hover img{transform:none}'
-       '@media (max-width:1100px){footer .cols{grid-template-columns:1fr 1fr}}\n')
-one('</style>\n</head>', CSS + '</style>\n</head>')
-JS = '<script>document.querySelectorAll(".mega a").forEach(function(a){a.addEventListener("click",function(){var b=document.querySelector(".abt[aria-expanded=true]");b&&b.click()})})</script>\n'
-j = s.rindex('</body>'); s = s[:j] + JS + PILL['PILL'] % PILL['POS']['bl'] + '\n' + s[j:]
-
-# nothing on this copy may lead to his real site: only his film and two clips still stream from there (not links)
-assert not re.search(r'href=[^>]*perfectsleeppad\.com/', s) and "f.href" not in s
-left = re.findall(r'https?://(?:www\.)?perfectsleeppad\.com[^"\']*', s); assert len(left) == 3 and all(u.endswith('.mp4') for u in left), left
-ids = set(re.findall(r'id="([^"]+)"', s)); miss = {h for h in re.findall(r'href="#([^"]+)"', s)} - ids; assert not miss, miss
-out = ROOT / 'static/work/perfect-sleep-pad.html'; out.write_text(protect(s, visible=False)); print(out.name, out.stat().st_size)
+SRC = sorted((ROOT / 'static/preview').glob('perfectsleeppad*.html')); assert len(SRC) > 5 and 'data-pages' in SRC[0].read_text() + SRC[-1].read_text() + (ROOT / 'static/preview/perfectsleeppad.html').read_text(), 'run make.py and make-pages.py first'
+NB = '''<style>.nbt{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:calc(100vw - 32px);padding:15px 24px;border-radius:99px;background:#0f1a26;color:#fff;font-size:16px;line-height:1.3;text-align:center;white-space:nowrap;outline:1px solid #45525f;outline-offset:-1px;opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .3s,transform .3s}.nbt.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){.nbt{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}@media (prefers-reduced-motion:reduce){.nbt{transform:translate(-50%,0);transition:opacity .3s}}</style>
+<div class="nbt" role="status"></div>
+<script>(function(){var t=document.querySelector('.nbt'),h=0;document.addEventListener('click',function(e){if(!e.target.closest)return;var c=e.target.closest('a[data-oc]');if(c){e.preventDefault();var b=document.querySelector('.bar .bagb,.bar .cart');b&&setTimeout(function(){b.click()},0);return}var a=e.target.closest('a[data-nb]');if(!a)return;e.preventDefault();t.textContent='Page not built by Ziman Sites';t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},2600)})})()</script>
+'''
+HIS = r'https?://(?:www\.)?perfectsleeppad\.com'
+for f in SRC:
+    s = f.read_text(); name = f.stem.replace('perfectsleeppad', 'perfect-sleep-pad')
+    s = re.sub(r'href="' + HIS + r'/cart/"(?: target="_blank")?(?: rel="noopener")?', 'href="#cart" data-oc', s)   # the cart is built: open it
+    s = re.sub(r'href="' + HIS + r'[^"]*"(?: target="_blank")?(?: rel="noopener")?', 'href="#not-built" data-nb', s)
+    s = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">', s, count=1)
+    s = s.replace('https://zimansites.com' + IMG, '\0').replace('/preview/perfectsleeppad', '/work/perfect-sleep-pad')
+    s = re.sub(r'(["\'(])perfectsleeppad-img/', r'\1' + IMG, s).replace('\0', 'https://zimansites.com' + IMG)
+    s = re.sub(r'(href=[\'"])perfectsleeppad(?=[-"#])', r'\1perfect-sleep-pad', s).replace("f.href='perfectsleeppad-'", "f.href='perfect-sleep-pad-'")
+    j = s.rindex('</body>'); s = s[:j] + NB + PILL['PILL'] % PILL['POS']['bl'] + '\n' + s[j:]
+    # only his film and clips still stream from his site: no link leads there
+    left = re.findall(HIS + r'[^"\'\s<]*', s); assert all(u.endswith('.mp4') for u in left), (name, left[:4]); assert 'perfectsleeppad-' not in s.replace(IMG, ''), name
+    for u in re.findall(r'href="(perfect-sleep-pad[\w-]*)', s): assert (ROOT / 'static/preview' / (u.replace('perfect-sleep-pad', 'perfectsleeppad') + '.html')).exists(), (name, u)
+    ids = set(re.findall(r'id="([^"]+)"', s)) | {'not-built', 'cart'}; miss = {h for h in re.findall(r'href="#([^"]+)"', s)} - ids; assert not miss, (name, miss)
+    out = ROOT / f'static/work/{name}.html'; out.write_text(protect(s, visible=False)); print(out.name, out.stat().st_size)

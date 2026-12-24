@@ -71,7 +71,7 @@ i = js.index('if(hw){var tog='); js = js[:i] + (T / 'assets/src/end.js').read_te
 assert 'preview' not in js.lower(), js[js.lower().index('preview') - 80:][:160]
 js = js.replace("'.cart'", "'.bagb'"); (T / 'assets/site.js').write_text(js)
 (T / 'assets/img').mkdir(exist_ok=True)
-for f in IMG.iterdir():
+for f in (x for x in IMG.iterdir() if not x.name.startswith(('art-', 'pages.'))):   # those belong to the preview pages only
     shutil.copy2(f, T / 'assets/img' / f.name)
 print('sections', len(body), 'editable', n)
 if len(sys.argv) > 1:

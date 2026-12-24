@@ -3,7 +3,7 @@
 get_header();
 $sizes = ['twin' => [38, 75], 'xl' => [38, 80], 'dbl' => [53, 75], 'queen' => [60, 80], 'king' => [76, 80]];
 ?>
-<section class="lead line-lead"><div class="wrap">
+<section id="sizes" class="lead line-lead"><div class="wrap">
  <h1><?php psp('Top of the page|title', 'Every size, side by side.') ?></h1>
  <p class="lede"><?php psp('Top of the page|intro', 'The Perfect Sleep Pad fits over the mattress you already own and runs temperature-controlled water through a network of microtubes. Pick your bed, then pick any temperature from 55°F to 118°F.') ?></p>
  <ul class="lineup rv">
