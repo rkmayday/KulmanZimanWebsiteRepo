@@ -11,4 +11,6 @@ Start only on Ryder's go-ahead. Nothing here deletes his pages, products, articl
    WP Rocket saves Canadian prices and shows them to US visitors today; inc/goods.php keeps one saved copy per currency. Clear its cache.
 6. Settings to look at: Yoast default share picture, payment buttons on product, cart and checkout, WooCommerce emails.
 7. PHP update last. If WPBakery 5.0.1 breaks, switch it off: inc/legacy.php draws its pages.
-8. Test an order in USD and CAD, show him, get his OK in writing, then (on Ryder's go-ahead) push staging live.
+8. Test an order in USD and CAD, show him, get his OK in writing, then (on Ryder's go-ahead) go live.
+   Do NOT push the staging database over the live one: orders placed since the copy was made would be lost. Fresh backup, then either
+   push files only and repeat the page and settings steps on live, or pause orders for a moment and re-copy first. Test an order after.
