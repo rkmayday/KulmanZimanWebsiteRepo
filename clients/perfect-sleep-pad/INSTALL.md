@@ -1,0 +1,14 @@
+# Installing on the store (staging copy first, never the live site)
+Start only on Ryder's go-ahead. Nothing here deletes his pages, products, articles or addresses.
+1. SiteGround: full backup, then make a staging copy. Work only there.
+2. `python3 clients/perfect-sleep-pad/make-theme.py out.zip`, then Appearance > Themes > Add New > Upload, and activate.
+3. Pages: pick the Template (right side of the edit screen) and update. Old content stays saved underneath.
+   Home = Home page; /sleeping-pads/ = Sleep pads; /how-it-works-...-chili-technology/ = How it works;
+   /cooling-pad-heating-pad-the-perfect-sleep-pad/ = Reviews; /contact/ = Contact; /the-perfect-sleep-pad-news/ = Articles.
+   Warranty page: only if he says yes to it, and only with answers he has confirmed (shipping cost, one-year pad cover).
+4. Appearance > Customize > Store details: phone, email, WhatsApp number, video, newsletter form shortcode.
+5. Check SKUs match inc/goods.php, then prices in USD and CAD, in a private window with no cookies.
+   WP Rocket saves Canadian prices and shows them to US visitors today; inc/goods.php keeps one saved copy per currency. Clear its cache.
+6. Settings to look at: Yoast default share picture, payment buttons on product, cart and checkout, WooCommerce emails.
+7. PHP update last. If WPBakery 5.0.1 breaks, switch it off: inc/legacy.php draws its pages.
+8. Test an order in USD and CAD, show him, get his OK in writing, then (on Ryder's go-ahead) push staging live.

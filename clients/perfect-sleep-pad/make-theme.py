@@ -55,7 +55,8 @@ const = lambda n: re.search(rf"^{n} = '(.*?)'$", src, re.M).group(1)
 PIN = json.dumps(dict(cart=const('CART'), wa=const('WA').replace('fill="#fff"', 'fill="currentColor"'), pay=parts.PAY, soc=parts.SOCIAL), ensure_ascii=False); (T / 'inc/icons.json').write_text(PIN)
 
 # styles: same file, pictures from the theme
-css = (H / 'site.css').read_text().replace('perfectsleeppad-img/', 'img/'); (T / 'assets/site.css').write_text(css)
+css = (H / 'site.css').read_text().replace('perfectsleeppad-img/', 'img/'); css = re.sub(r'\.cart\b', '.bagb', css)  # WooCommerce already uses .cart for its buy form
+(T / 'assets/site.css').write_text(css)
 # script: prices, cart, chat and newsletter now talk to the real store
 js = (H / 'site.js').read_text()
 def cut(a, b, new):
@@ -68,10 +69,10 @@ cut('/* 8. parts:', '/* 10. videos', (T / 'assets/src/cart.js').read_text() + '\
 i = js.index("var sf=$('.mail form')"); j = js.index('/* questions, and one button'); js = js[:i] + js[j:]
 i = js.index('if(hw){var tog='); js = js[:i] + (T / 'assets/src/end.js').read_text() + '})();\n'
 assert 'preview' not in js.lower(), js[js.lower().index('preview') - 80:][:160]
-(T / 'assets/site.js').write_text(js)
+js = js.replace("'.cart'", "'.bagb'"); (T / 'assets/site.js').write_text(js)
 (T / 'assets/img').mkdir(exist_ok=True)
 for f in IMG.iterdir():
-    if f.name not in ('share.jpg',): shutil.copy2(f, T / 'assets/img' / f.name)
+    shutil.copy2(f, T / 'assets/img' / f.name)
 print('sections', len(body), 'editable', n)
 if len(sys.argv) > 1:
     v = re.search(r'Version: (.*)', (T / 'style.css').read_text()).group(1)

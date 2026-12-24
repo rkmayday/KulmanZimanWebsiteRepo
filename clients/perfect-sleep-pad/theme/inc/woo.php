@@ -42,6 +42,9 @@ add_action('wc_ajax_psp_qty', function () {
 	WC_AJAX::get_refreshed_fragments();
 });
 
+/* the same short names in the cart, at checkout and on receipts on the site */
+add_filter('woocommerce_cart_item_name', function ($n, $i) { $p = $i['data'] ?? null; if (!$p || !psp_key($p)) return $n; $u = psp_good(psp_key($p))->url ?? $p->get_permalink(); return is_checkout() ? esc_html(psp_name($p)) : '<a href="' . esc_url($u) . '">' . esc_html(psp_name($p)) . '</a>'; }, 20, 2);
+add_filter('the_title', fn($t, $id = 0) => $id && in_the_loop() && function_exists('is_order_received_page') && is_order_received_page() && (int) $id === wc_get_page_id('checkout') ? 'Thank you.' : $t, 10, 2);
 /* product page */
 remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
 remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10);

@@ -2,8 +2,8 @@
 /* Template Name: Warranty, returns and reliability */
 $W = [
  'leaks' => ['Leaks and care', [
-  ['Do Perfect Sleep Pads leak?', psp_get('Leaks and care|do_they_leak', 'Rarely. If your pad does leak, contact us and we will replace it.')],
-  ['What should I do if I find a leak?', psp_get('Leaks and care|what_to_do', 'Turn the control unit off, unplug it, and take the pad off the bed. Then call or message us with your order details and we will arrange the replacement.')],
+  ['What happens if my pad leaks?', psp_get('Leaks and care|if_it_leaks', 'We replace it. Contact us and we will take care of it.')],
+  ['What should I do first?', psp_get('Leaks and care|what_to_do', 'Turn the control unit off, unplug it, and take the pad off the bed. Then call or message us with your order details and we will arrange the replacement.')],
   ['How do I look after the pad and tube?', psp_get('Leaks and care|maintenance', 'Check the tube now and then for wear, cracks or poor circulation. If you notice any of those, the extension tube can be replaced on its own. The manual covers cleaning and storage.')]]],
  'warranty' => ['Warranty', [
   ['How long is the warranty?', psp_get('Warranty|how_long', 'The control unit is covered for two years from the date you bought it. The mattress pad and tubing are covered for 90 days.')],

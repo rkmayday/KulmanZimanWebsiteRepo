@@ -3,7 +3,8 @@ defined('ABSPATH') || exit;
 function psp_anchor($id) { return is_page_template('pages/home.php') || $id === 'sizes' && is_page_template('pages/sleep-pads.php') ? "#$id" : home_url("/#$id"); }
 function psp_plus() { return '<i aria-hidden="true"></i>'; }
 function psp_faq() {
-	foreach (psp_rows('Questions|faq', 'question,answer', 'faq') as [$q, $a]) echo '<div class="q"><button type="button" aria-expanded="false">' . esc_html($q) . psp_plus() . '</button><div class="a"><div><p>' . wp_kses_post($a) . "</p></div></div></div>\n";
+	$r = psp_rows('Questions|faq', 'question,answer', 'faq'); if (is_front_page()) psp_faq_schema($r);
+	foreach ($r as [$q, $a]) echo '<div class="q"><button type="button" aria-expanded="false">' . esc_html($q) . psp_plus() . '</button><div class="a"><div><p>' . wp_kses_post($a) . "</p></div></div></div>\n";
 }
 function psp_figs($r, $o = 0) { $s = ''; foreach (array_values($r) as $i => [$q, $n]) $s .= '<figure class="k' . (($i + $o) % 6 + 1) . '"><blockquote>“' . esc_html(trim($q, '“”"')) . '”</blockquote><figcaption>' . esc_html($n) . '</figcaption></figure>'; return $s; }
 function psp_reviews() { return psp_rows('Customer reviews|reviews', 'quote,name', 'reviews'); }
