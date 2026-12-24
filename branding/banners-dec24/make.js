@@ -10,7 +10,8 @@ const root = path.resolve(__dirname, '../..');
 const LP = fs.readFileSync(path.join(root, 'assets/kz-logo.svg'), 'utf8').match(/d="([^"]+)"/)[1];
 // dna: [centre x, height of the picture in css px]; the strand is upright-ish and runs off the top and bottom
 const B = {
-  'whop-company': { w: 1500, h: 500, x: 96, h1: 134, pill: 54, dsf: 4, dna: [[1330, 590]] },
+  // Whop lays the round-cornered logo over the bottom left (x 26 to 280, y 370 down, of 1500x500 on his Mac): keep words out of x < 470
+  'whop-company': { w: 1500, h: 500, x: 500, h1: 120, pill: 54, dsf: 4, dna: [[172, 545]] },
   'linkedin-ryder': { w: 1584, h: 396, x: 628, h1: 108, pill: 46, dsf: 7680 / 1584, dna: [[270, 430]] },
   'linkedin-company': { w: 1050, h: 175, x: 272, h1: 74, pill: 0, dsf: 4, dna: [[118, 192], [944, 192]] },
 };
