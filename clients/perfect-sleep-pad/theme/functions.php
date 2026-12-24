@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 define('PSP_VER', wp_get_theme()->get('Version'));
-foreach (['settings', 'fields', 'goods', 'blocks', 'woo', 'schema', 'contact', 'legacy'] as $f) require get_theme_file_path("inc/$f.php");
+foreach (['settings', 'fields', 'goods', 'blocks', 'woo', 'schema', 'contact', 'legacy', 'setup'] as $f) require get_theme_file_path("inc/$f.php");
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');

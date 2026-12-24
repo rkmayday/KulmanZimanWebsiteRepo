@@ -2,7 +2,9 @@
 Start only on Ryder's go-ahead. Nothing here deletes his pages, products, articles or addresses.
 1. SiteGround: full backup, then make a staging copy. Work only there.
 2. `python3 clients/perfect-sleep-pad/make-theme.py out.zip`, then Appearance > Themes > Add New > Upload, and activate.
-3. Pages: pick the Template (right side of the edit screen) and update. Old content stays saved underneath.
+3. WordPress opens Appearance > Site setup by itself. Press "Turn on the new designs": it sets the template on all six pages below
+   (the second button puts the old ones back). Copy the Report box and send it: pages, SKUs and prices, payment methods, plugins.
+   If a page says MISSING, set it by hand: Pages > the page > Template. Old content stays saved underneath.
    Home = Home page; /sleeping-pads/ = Sleep pads; /how-it-works-...-chili-technology/ = How it works;
    /cooling-pad-heating-pad-the-perfect-sleep-pad/ = Reviews; /contact/ = Contact; /the-perfect-sleep-pad-news/ = Articles.
    Warranty page: only if he says yes to it, and only with answers he has confirmed (shipping cost, one-year pad cover).
