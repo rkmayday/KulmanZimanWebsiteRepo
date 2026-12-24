@@ -904,7 +904,7 @@ from the notes up to Dec 11.
 - **Home Buying Newark**: 7 pages built; waiting for Shalom's go (nothing charged).
 - **Sevy's Electrical**: free homepage preview sent.
 - **Builder Lake**: free landing page preview sent.
-- **Perfect Sleep Pad (Henry)**: home page preview at /preview/perfectsleeppad, listed on Portfolio In progress (v654); waiting on payment. Store work not started.
+- **Perfect Sleep Pad (Henry)**: home page preview at /preview/perfectsleeppad, listed on Portfolio In progress (v654); waiting on payment. Store work not started. **Texts to Henry fail (red, not delivered): only call or email, never suggest a text.** Dec 23: agreed by email, half now and half when finished and before it goes live; hand-designed pages are Home, Sleep Pads, How It Works, Reviews and Contact, plus one product design and one article design, cart and checkout styled, the rest gets the new menu, footer, fonts and colours; 3 rounds of changes; backlinks, new content and plugin fees not included. No work until the first payment shows in Whop.
 - **Jinxo (Motty Jacobs, CEO)**: LinkedIn lead who challenged Ryder to build a one-page site that does not look like a template. Free concept page built for Jinxo itself at /preview/jinxo (v636, Dec 18). Waiting for Ryder to deploy and send it. Not a client yet; nothing charged.
 
 ### Sports Culture (finished)
