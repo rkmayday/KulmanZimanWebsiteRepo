@@ -7,9 +7,10 @@ Start only on Ryder's go-ahead. Nothing here deletes his pages, products, articl
    If a page says MISSING, set it by hand: Pages > the page > Template. Old content stays saved underneath.
    Home = Home page; /sleeping-pads/ = Sleep pads; /how-it-works-...-chili-technology/ = How it works;
    /cooling-pad-heating-pad-the-perfect-sleep-pad/ = Reviews; /contact/ = Contact; /the-perfect-sleep-pad-news/ = Articles.
-   Warranty page: only if he says yes to it, and facts confirmed by email Dec 24, 2026: pad and connecting
+   Warranty page: he said "not yet" to the $50 page (Dec 24), so it is NOT in the theme. If he says yes, move extras/warranty.php to
+   theme/pages/, rebuild, and use it facts confirmed by email Dec 24, 2026: pad and connecting
    hose one year, new orders only; control unit two years; leaking pad replaced only within the warranty; customer pays return shipping;
-   ships within two days. Still to confirm: free shipping on every order. His old guarantee page (/natural-sleep-remedies/), product
+   ships within two days. Free shipping on every order confirmed for the US and Canada. His old guarantee page (/natural-sleep-remedies/), product
    pages and PDF manual may still say 90 days: find and fix those on staging, or they contradict the new page.
 4. Appearance > Customize > Store details: phone, email, WhatsApp number, video, newsletter form shortcode.
 5. Check SKUs match inc/goods.php, then prices in USD and CAD, in a private window with no cookies.
