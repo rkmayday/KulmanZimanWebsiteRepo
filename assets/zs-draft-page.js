@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .catch(() => fetch('/api/reviews').then(r => r.ok ? r.json() : null));
   const RVL = $('[data-reviews]');
   if (RVL && location.protocol.indexOf('http') === 0) {
-    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe Heller', 'Sports Culture'], rev_YCo5JlU3werg5L: ['Brandon Goldberg', 'LAMENEE'] };   // reviewers we know by name (Whop only shows a username)
+    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe Heller', 'Sports Culture'], rev_YCo5JlU3werg5L: ['Brandon Goldberg', 'LAMENEE'], rev_n9Dbklxk1lBP8B: ['Derek Jacobs', 'HD Development, Ryder’s uncle'] };   // reviewers we know by name (Whop only shows a username)
     const STAR = RVL.querySelector('.rstars') ? RVL.querySelector('.rstars').outerHTML : '';
     whopReviews().then(d => {
       if (!d || !d.reviews || !d.reviews.length) return;
@@ -174,7 +174,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const who = NAMES[rv.id] || [rv.name ? '@' + rv.name : 'Verified buyer', ''];
         f.innerHTML = STAR.replace('5 out of 5', rv.stars + ' out of 5') + '<blockquote></blockquote><figcaption><b></b><span></span></figcaption>';
         f.querySelectorAll('.rstars svg').forEach((s, i) => { if (i >= rv.stars) s.style.opacity = '.25'; });
-        f.querySelector('blockquote').textContent = '“' + rv.text + '”';
+        // a long review shows its first line like the others; a button opens the rest (its sign-off is dropped, the caption already says it)
+        const ps = rv.text.trim().split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+        if (ps.length > 2 && ps[ps.length - 1].indexOf(who[0]) === 0) ps.pop();
+        const long = rv.text.length > 320 && ps.length > 1 && ps[0].length < 160;
+        f.querySelector('blockquote').textContent = '“' + (long ? ps[0] : rv.text) + '”';
+        if (long) {
+          const m = document.createElement('div'), n = document.createElement('div'), bt = document.createElement('button');
+          m.className = 'rfull'; m.id = 'rf-' + rv.id; m.inert = true;
+          ps.slice(1).forEach(t => { const e = document.createElement('p'); e.textContent = t; n.appendChild(e); }); m.appendChild(n);
+          bt.type = 'button'; bt.className = 'rmore'; bt.textContent = 'Read the full review'; bt.setAttribute('aria-expanded', 'false'); bt.setAttribute('aria-controls', m.id);
+          bt.addEventListener('click', () => { const on = f.classList.toggle('open'); m.inert = !on;
+            bt.setAttribute('aria-expanded', on); bt.textContent = on ? 'Show less' : 'Read the full review'; });
+          f.insertBefore(m, f.querySelector('figcaption')); f.insertBefore(bt, f.querySelector('figcaption'));
+        }
         f.querySelector('figcaption b').textContent = who[0];
         f.querySelector('figcaption span').textContent = (who[1] ? who[1] + ' · ' : '') + 'Verified purchase on Whop';
         RVL.appendChild(f);

@@ -258,6 +258,14 @@ body.c3 .rv-list { display: flex; flex-wrap: wrap; justify-content: center; gap:
 body.c3 .rcard { margin: 0; flex: 0 1 600px; display: grid; gap: 18px; padding: 32px 34px; text-align: left; border-radius: 22px; background: #fff; border: 0; box-shadow: 0 0 0 1px var(--c3-line), var(--c3-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; opacity: 1; transform: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 body.c3 .rcard .rstars svg { width: 15px; height: 15px; }
 body.c3 .rcard blockquote { margin: 0; font: 400 clamp(24px, 2.3vw, 32px)/1.22 var(--c3-sans); color: var(--c3-ink); }
+/* a long review: first line big, the rest opens under it */
+body.c3 .rfull { display: grid; grid-template-rows: 0fr; margin-top: -28px; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.2, .8, .2, 1), margin-top .5s cubic-bezier(.2, .8, .2, 1), opacity .35s; }
+body.c3 .rfull > div { overflow: hidden; min-height: 0; display: grid; gap: 14px; }
+body.c3 .rfull p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--c3-ink2); }
+body.c3 .rcard.open .rfull { grid-template-rows: 1fr; margin-top: 0; opacity: 1; }
+body.c3 .rmore { justify-self: start; margin: -8px 0; padding: 12px 0; border: 0; background: none; font: 500 16px/1.2 var(--c3-sans); color: var(--c3-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer; transition: opacity .25s; }
+@media (hover: hover) { body.c3 .rmore:hover { opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { body.c3 .rfull, body.c3 .rmore { transition: none; } }
 body.c3 .rcard figcaption { display: grid; gap: 3px; }
 body.c3 .rcard figcaption b { font-weight: 500; }
 body.c3 .rcard figcaption span { color: var(--c3-ink2); font-size: 14.5px; }
