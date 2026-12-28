@@ -198,6 +198,9 @@ To be filled in once the repo is private.
 - How an order works: Get started popup or a package button -> our order form (name, email, business, domain,
   details; sent by FormSubmit to ryder@zimansites.com) -> the Whop checkout. "Skip & pay now" skips the form.
   Payment happens only on Whop; we never see card details.
+- **Tab and home screen icon = the app icon set in Whop**, not our files: Whop injects it (plus the title and description) into every page and
+  a script puts it back if we change it. The old one was see-through, so iPhone home screens showed black on black (Dec 28).
+  White version to upload in Whop: `branding/app-icon/ziman-sites-icon.png` (sent to Ryder Dec 28, not confirmed yet).
 - **Ryder has never given a Whop API key; don't ask for one.**
 - Reviews: the site reads Whop's public GraphQL (`whop.com/api/graphql/fetchCompanyReviews`) straight from the
   browser (`assets/zs-draft-page.js`). New reviews show up on their own as `@username` unless the review id is added
