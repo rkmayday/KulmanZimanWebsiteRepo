@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .catch(() => fetch('/api/reviews').then(r => r.ok ? r.json() : null));
   const RVL = $('[data-reviews]');
   if (RVL && location.protocol.indexOf('http') === 0) {
-    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe Heller', 'Sports Culture'], rev_YCo5JlU3werg5L: ['Brandon Goldberg', 'LAMENEE'], rev_n9Dbklxk1lBP8B: ['Derek Jacobs', 'HD Development, Ryder’s uncle'] };   // reviewers we know by name (Whop only shows a username)
+    const NAMES = { rev_HL5sG3oCsyaejk: ['Moshe Heller', 'Sports Culture'], rev_YCo5JlU3werg5L: ['Brandon Goldberg', 'LAMENEE'], rev_n9Dbklxk1lBP8B: ['Derek Jacobs', 'HD Development'] };   // reviewers we know by name (Whop only shows a username)
     const STAR = RVL.querySelector('.rstars') ? RVL.querySelector('.rstars').outerHTML : '';
     whopReviews().then(d => {
       if (!d || !d.reviews || !d.reviews.length) return;
