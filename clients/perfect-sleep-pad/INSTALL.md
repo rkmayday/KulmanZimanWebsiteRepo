@@ -21,7 +21,11 @@ Start only on Ryder's go-ahead. Nothing here deletes his pages, products, articl
    Do NOT push the staging database over the live one: orders placed since the copy was made would be lost. Fresh backup, then either
    push files only and repeat the page and settings steps on live, or pause orders for a moment and re-copy first. Test an order after.
 
-## Where it stands (Dec 26, 2026)
+## Where it stands (Dec 30, 2026)
+The DNS record is in and points to the right place (checked Dec 30). The copy still needs its own security certificate (step one in SiteGround), then
+steps 2 to 7. Not live until: orders tested in USD and CAD, client OK in writing, second payment, and a fresh backup.
+
+## Earlier (Dec 26, 2026)
 Full backup and a password-protected private copy exist (made Dec 24 by the Claude extension in Ryder's Chrome). Waiting on the client to add one
 DNS record at his registrar so the copy opens (asked Dec 24, 9 PM; follow up Monday Dec 28, 10 AM). Then steps 2 to 7 on the copy.
 Another person has worked on this site before (older copies exist): do not touch those, ask the client.
