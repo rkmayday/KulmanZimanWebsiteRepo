@@ -3,6 +3,8 @@ defined('ABSPATH') || exit;
 /* Appearance > Customize > Store details */
 function psp_opts() { return [
 	'bar' => ['Text in the top bar', 'Free shipping on every order', 'text'],
+	'sale' => ['Sale message above the menu (empty hides it)', '', 'text'],
+	'sale_end' => ['Last day of the sale (it hides itself after this day)', '', 'date'],
 	'phone' => ['Phone number', '1-888-535-7446', 'text'],
 	'email' => ['Email address', 'info@perfectsleeppad.com', 'text'],
 	'whatsapp' => ['WhatsApp number, with country code (empty hides the button)', '', 'text'],
@@ -19,5 +21,7 @@ add_action('customize_register', function ($c) {
 		$c->add_control("psp_$k", ['label' => $l, 'section' => 'psp', 'type' => $t]);
 	}
 });
+/* the sale strip: hides itself once the last day is over, in the store's own time zone */
+function psp_sale() { $t = trim((string) psp_opt('sale')); $e = (string) psp_opt('sale_end'); return $t && (!preg_match('/^\d{4}-\d\d-\d\d$/', $e) || wp_date('Y-m-d') <= $e) ? $t : ''; }
 function psp_tel() { return 'tel:+' . preg_replace('/\D/', '', psp_opt('phone')); }
 function psp_wa() { $n = preg_replace('/\D/', '', psp_opt('whatsapp')); return $n ? "https://wa.me/$n" : ''; }

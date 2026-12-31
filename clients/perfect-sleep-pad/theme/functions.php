@@ -27,6 +27,8 @@ add_action('wp_enqueue_scripts', function () {
 		'ajax' => $on ? WC_AJAX::get_endpoint('%%endpoint%%') : '',
 	]);
 }, 20);
+/* the store strips version numbers from file addresses, so browsers kept old styles for a year after an update: put ours back last */
+foreach (['style_loader_src', 'script_loader_src'] as $f) add_filter($f, fn($u) => is_string($u) && strpos($u, '/themes/' . get_template() . '/assets/') !== false ? strtok($u, '?') . '?v=' . PSP_VER : $u, PHP_INT_MAX);
 add_action('wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url(get_theme_file_uri('assets/img/outfit.woff2')) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	if (!has_site_icon()) echo '<link rel="icon" type="image/png" href="' . esc_url(get_theme_file_uri('assets/img/icon.png')) . '">' . "\n";

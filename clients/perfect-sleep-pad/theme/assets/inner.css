@@ -65,7 +65,10 @@ input:where([type=text],[type=email],[type=tel],[type=password],[type=number],[t
 /* what the store's plugins add on top: our bar already has the currency switch, and their top button sat over Add to cart */
 .woocommerce-multi-currency.wmc-sidebar,.wmc-price-switcher,#scroll-to-top,.scroll-to-top,a.totop{display:none!important}
 /* old product pages open with a second, white title above the product */
-.has-product .old>.vc_row:has(.uvc-heading,.vc_custom_heading):has(~.vc_row .single-product){display:none}
+.has-product .old>.vc_row:has(.uvc-heading,.vc_custom_heading):has(~.vc_row .single-product),.has-product .old>:is(.upb_bg_img,.upb_color,p:empty):has(~.vc_row .single-product){display:none}
+.has-product .old>.vc_row:has(.single-product)>.vc_column_container>.vc_column-inner{padding-top:0}
+/* the sale strip above the menu, set in Appearance > Customize > Store details */
+.sale{display:block;background:var(--blue);color:#fff;text-align:center;text-decoration:none;font-weight:500;font-size:16px;line-height:1.35;padding:10px var(--g);transition:background-color .25s}.sale:hover{background:#0f4f9f}
 /* checkout boxes: two side by side when they are a pair, full width when not, in whatever order the store sets */
 .woocommerce-billing-fields__field-wrapper,.woocommerce-shipping-fields__field-wrapper{display:flex;flex-wrap:wrap;gap:0 16px;align-items:flex-end}
 .woocommerce form :is(.woocommerce-billing-fields__field-wrapper,.woocommerce-shipping-fields__field-wrapper) .form-row{float:none;clear:none;width:auto;min-width:0;flex:1 1 100%}

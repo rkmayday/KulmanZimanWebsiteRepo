@@ -10,6 +10,7 @@
 <body <?php body_class() ?>>
 <?php wp_body_open() ?>
 <a class="skip" href="#main">Skip to content</a>
+<?php if ($sale = psp_sale()): ?><a class="sale" href="<?php echo esc_url(home_url('/sleeping-pads/')) ?>"><?php echo esc_html($sale) ?></a><?php endif ?>
 <div class="util"><p><?php echo esc_html(psp_opt('bar')) ?></p><nav aria-label="Account"><a class="t" href="<?php echo esc_url(psp_tel()) ?>"><?php echo esc_html(psp_opt('phone')) ?></a><a class="t" href="<?php echo esc_url(home_url('/dealer-enquiries/')) ?>">Dealer enquiries</a><a class="t" href="<?php echo esc_url(home_url('/my-account/')) ?>">My account</a><?php echo psp_cur() ?></nav></div>
 <header class="bar">
  <nav aria-label="Products"><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button><?php echo psp_menu('left', 'm') ?></nav>
