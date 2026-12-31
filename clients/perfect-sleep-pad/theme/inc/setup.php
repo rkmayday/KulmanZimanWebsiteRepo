@@ -19,7 +19,7 @@ add_action('admin_post_psp_setup', function () {
 		foreach (psp_setup_list() as [$n, $id, $t]) if ($id) { if (!isset($was[$id])) $was[$id] = (string) get_post_meta($id, '_wp_page_template', true); update_post_meta($id, '_wp_page_template', "pages/$t.php"); }
 		update_option('psp_setup_was', $was, false);
 	}
-	if (function_exists('rocket_clean_domain')) rocket_clean_domain(); wp_cache_flush();
+	if (function_exists('rocket_clean_domain')) rocket_clean_domain();
 	wp_safe_redirect(admin_url('themes.php?page=psp-setup&done=' . ($undo ? 'undo' : '1'))); exit;
 });
 function psp_setup_report() {

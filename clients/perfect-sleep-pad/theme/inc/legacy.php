@@ -6,7 +6,7 @@ add_action('init', function () {
 	if (shortcode_exists('vc_row')) return;
 	$in = fn($c) => do_shortcode(shortcode_unautop(trim((string) $c)));
 	$link = function ($s) { $o = []; foreach (explode('|', (string) $s) as $p) { [$k, $v] = array_pad(explode(':', $p, 2), 2, ''); $o[$k] = rawurldecode($v); } return $o; };
-	$row = fn($a, $c = '') => '<div class="vr">' . $in($c) . '</div>';
+	$row = fn($a, $c = '') => '<div class="vrow">' . $in($c) . '</div>';
 	$col = function ($a, $c = '') use ($in) { $w = $a['width'] ?? '1/1'; [$x, $y] = array_map('intval', explode('/', $w) + [1 => 1]); return '<div class="vcol" style="--c:' . ($y ? round(12 * $x / $y) : 12) . '">' . $in($c) . '</div>'; };
 	foreach (['vc_row', 'vc_row_inner', 'vc_section'] as $t) add_shortcode($t, $row);
 	foreach (['vc_column', 'vc_column_inner'] as $t) add_shortcode($t, $col);
