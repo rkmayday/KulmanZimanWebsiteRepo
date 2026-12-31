@@ -25,6 +25,14 @@ function psp_is_pad($k) { return in_array($k, ['single', 'twin', 'xl', 'dbl', 'q
 remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
 add_action('woocommerce_shop_loop_item_title', function () { global $product; echo '<h2 class="woocommerce-loop-product__title">' . esc_html(psp_name($product)) . '</h2>'; }, 10);
 
+/* related products: only the ones the store sells today, never an old copy with other prices */
+add_filter('woocommerce_related_products', function ($ids, $id) {
+	$me = wc_get_product($id); $k = $me ? psp_key($me) : ''; if (!$k) return $ids;
+	$set = psp_is_pad($k) ? ['unit', 'tube', 'split', 'multi', 'lumbar', 'knee'] : ['queen', 'king', 'tube', 'split', 'multi', 'lumbar'];
+	$o = []; foreach ($set as $s) if ($s !== $k && ($g = psp_good($s)) && $g->buy) $o[] = $g->id;
+	return $o ?: $ids;
+}, 20, 2);
+
 /* the drawer */
 function psp_drawer_list() {
 	$c = WC()->cart; $n = $c ? $c->get_cart_contents_count() : 0; $o = '';

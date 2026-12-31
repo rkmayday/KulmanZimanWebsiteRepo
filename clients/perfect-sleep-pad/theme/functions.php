@@ -55,5 +55,6 @@ function psp_svg($n) {
 add_filter('the_content', function ($c) {
 	return is_admin() ? $c : preg_replace('/\[\/?(?:affiliate_area|affiliate_login|affiliate_registration|trustindex|smartslider3|vc_[a-z_]+|rev_slider)\b[^\]]*\]/i', '', $c);
 }, 99);
+add_filter('get_the_excerpt', fn($t) => preg_replace('/^[\s:;,.\x{2013}\x{2014}-]+/u', '', (string) $t) ?? $t, 99);
 add_filter('excerpt_length', fn() => 24);
 add_filter('excerpt_more', fn() => '...');
