@@ -278,6 +278,8 @@ To be filled in once the repo is private.
 ### Current brand assets (upload-ready HD set: `branding/hd-dec11/`)
 | File | Size | What it is for |
 |---|---|---|
+| `hoodies/` (folder) | 10 designs | Hoodie mockups (Jan 1, 2027): 1-5 big back graphics in the Hollister style (Race Day, Web Surf Club, Build Higher, Chrome, Silk Poster), 6-10 simple; `print-files/` = clear-background art, `source/` = the scripts (they run from a work folder with fonts). Not ordered or sold yet |
+| `profile-pictures/` (folder) | 1536x1536 | ZS profile pictures in the navy wallpaper style; Ryder loved the audio one. No mushrooms, nothing cute |
 | `linkedin-ryder.png` | 3168x792 | Ryder's LinkedIn banner ("Founder • CEO") |
 | `linkedin-charlie.png` | 3168x792 | Charlie's LinkedIn banner ("Head of Client Relations") |
 | `linkedin-company.png` | 2256x382 | Ziman Sites LinkedIn company page banner |
