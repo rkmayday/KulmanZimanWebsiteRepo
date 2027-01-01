@@ -1,3 +1,4 @@
+**Contact with this client: calls and email only. Texts to the number do not go through. Never promise to text anything.**
 # Installing on the store (staging copy first, never the live site)
 Start only on Ryder's go-ahead. Nothing here deletes his pages, products, articles or addresses.
 1. SiteGround: full backup, then make a staging copy. Work only there.
