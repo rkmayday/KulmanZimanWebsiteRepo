@@ -212,7 +212,7 @@ To be filled in once the repo is private.
 - **zimansites.com**: on Whop. Domain transfer lock ends about Jan 12, 2027; then consider moving the domain to
   Cloudflare and maybe hosting off Whop.
 - **kulmanziman.com** 301-redirects to zimansites.com (the old name).
-- Email: **ryder@zimansites.com** (Amazon mail, MX inbound-smtp.us-east-1.amazonaws.com). Apple Mail scripting froze
+- Email: **ryder@zimansites.com** (Amazon mail, MX inbound-smtp.us-east-1.amazonaws.com). It is a WHOP mailbox (found Jan 1): mail apps use imap.whop.com / smtp.whop.com (both exist in DNS, not written in Whop's docs), username = the full address, password = the mailbox's own password shown in Whop. Whop also offers an Apple setup file (configuration profile) for iPhone and Mac. Apple Mail scripting froze
   repeatedly during outreach; the plan was a free Gmail for cold outreach and later Google Workspace.
 - Forms everywhere use **FormSubmit** (the first message to a new address sends an "Activate form" email that must be
   clicked once). Sends race a timer (brief 6 s, order form 8 s) because FormSubmit can be very slow. A Resend + Whop
